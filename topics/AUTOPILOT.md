@@ -16,7 +16,7 @@ Si falta algo que no se puede instalar, no producir: dejar el motivo en el resum
 - **70/30:** ~70 % termina en muerte cartoon y ~30 % sobrevive con final bizarro. Si los últimos 3 producidos murieron, el de hoy no muere.
 - **Cierre para suscribirse** ~1 de cada 4, nunca 2 seguidos.
 - **Títulos** con mayúsculas variadas (HUMAN.md §2): no todos en Title Case.
-- `meta.json`: `series: "Useless Facts"`, `experiment.format = "useless_facts"`, `experiment.ending = "death"` o `"bizarre_survive"`, `experiment.cta = true/false`, `human_angle` y `promise_check` como siempre.
+- `meta.json`: `series: "Useless Facts"`, `experiment.format = "useless_facts"`, `experiment.ending = "death"` o `"bizarre_survive"`, `experiment.cta = true/false`, `experiment.variant` ("A_chain", "B_overkill", "D_overreaction" o "E_celebrity", para que el análisis del 4/12 compare qué variante viraliza), `human_angle` y `promise_check` como siempre.
 - Voces: `tools/voices.json` → `casting` "deadpan" (xr10, xr12) o "comedy" (xr8, xr7, xr9, xr2); rotar, no repetir la del video anterior.
 - Siguen valiendo §1d (alternar motor), §3, §3c, §4, §5, revisión visual independiente hasta PASS y 1 Short por día. La noticia caliente (§1b) y EVERYDAY (§1c) quedan en pausa hasta el análisis.
 - El 4/12/2026 una tarea programada compara este formato contra los videos anteriores y decide si sigue.
