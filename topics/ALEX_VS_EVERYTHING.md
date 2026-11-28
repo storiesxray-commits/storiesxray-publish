@@ -26,17 +26,19 @@ Las series se permiten (HUMAN.md §7); lo que no se repite entre videos es el es
 
 Un video usa 1 a 3 del elenco, nunca todos. No cambiarles la ropa ni el peinado (salvo pijama/abrigo pedido por la historia).
 
-## 4. Narrador
-- Inglés de EE. UU. conversacional, frases cortas, contracciones, ironía, pausa antes del remate. Una persona graciosa e impaciente con la estupidez humana, no un documental.
-- Voz: ElevenLabs, `tone: "comedy"` (xr8, xr7, xr9, xr2), distinta del video anterior. 1–3 etiquetas ([sighs], [chuckles], [whispers]).
+## 4. Narrador (dueña, 28/11/2026: subido de tono, con cambios de tono y volumen)
+- Inglés de EE. UU. conversacional, frases cortas, contracciones. Una persona graciosa, sarcástica e impaciente con la estupidez humana, nunca un documental parejo.
+- **Actuación extrema, no lectura plana.** La voz sube, baja, explota y susurra dentro del mismo video. En esta variante se permiten **4 a 8 etiquetas** de eleven_v3 (excepción a HUMAN.md §1 pedida por la dueña): `[shouting]`, `[whispers]`, `[laughs]`, `[sighs]`, `[gasps]`, `[excited]`, `[sarcastic]`, `[groans]`. Mínimo 1 grito y 1 susurro por video, y una pausa (`[pause]` o "…") antes del remate.
+- Palabras en MAYÚSCULAS para golpes de énfasis ("You had ONE job."). Volumen por frase con `"gain_db": {"N": dB}` en `script.json` (+3 a +6 en el grito si queda bajo; +6 a +9 en el susurro). `mix.py` igual deja todo en −14 LUFS.
+- Voz: ElevenLabs, `tone: "comedy"` (xr8, xr7, xr9, xr2: las más histriónicas), distinta del video anterior.
 - 55–75 palabras para 20–30 s.
-- Frases tipo: "Congratulations, genius." · "Of course it doesn't work." · "You had one job." · "Fantastic decision, Brian."
 
-### Groserías (decisión por monetización, 28/11/2026)
-El canal vive de anuncios: YouTube limita los anuncios con insultos fuertes al principio del video, en el título o en la miniatura, o repetidos.
-- **Nunca** "f*ck" ni derivados, ni insultos fuertes. Nunca groserías en título, miniatura, descripción ni en los primeros 7 s.
-- Después de los 7 s, como mucho 1–2 suaves ("hell", "damn", "screwed", "idiot") y solo si mejoran el chiste.
-- El chiste tiene que funcionar igual sin la grosería. Nada escatológico explícito ni sexual.
+### Groserías (dueña, 28/11/2026: se permiten palabras subidas de tono)
+Van cuando suman al chiste, con estos límites para no perder los anuncios (YouTube limita la monetización por insultos fuertes al inicio, en el título o en la miniatura):
+- **Permitidas en el guion después de los 7 s:** "damn", "hell", "ass", "screwed", "idiot", "pissed", "sh*t" y hasta **1 "f*ck"** por video, dicho en el remate o el clímax, nunca dos.
+- **Nunca** en título, miniatura, descripción, tags, comentario fijado ni en los primeros 7 s. Nada de insultos sexuales, racistas, homófobos ni contra grupos; nada escatológico gráfico.
+- Subtítulos: la palabra completa (el guion y los subtítulos tienen que coincidir para `qa.py`); agregarla a `meta.json` → `qa_words_ok` si el corrector la marca.
+- Anotar en `meta.json` → `experiment.profanity`: `"none"`, `"mild"` o `"strong"`, para que el análisis compare rendimiento y monetización.
 
 ## 5. Estructura de 25 s (orientativa, la historia manda)
 | Tramo | Qué pasa |
@@ -55,8 +57,12 @@ El canal vive de anuncios: YouTube limita los anuncios con insultos fuertes al p
 ## 7. Mecanismos de humor (usar 2–4 por video, anotar en `experiment.humor`)
 Enojo desproporcionado · identificación · literalización ("my brain is fried" se fríe de verdad) · escalada absurda · objeto con voluntad · narrador antagonista · exceso de confianza y fracaso · anticlímax · anacronismo · exageración de escala · ironía visual (la imagen contradice al narrador) · comparación ridícula · seriedad aplicada a estupideces · vergüenza social · inversión de expectativa · consecuencia visual imposible · humor científico · remate silencioso · indicadores en pantalla (paciencia %, dinero perdido, vergüenza social: si es inventado, que se note).
 
-## 8. Puntaje antes de escribir (mínimo 80/100; si no llega, otra idea)
-Hook 15 · identificación universal 15 · originalidad 15 · humor 15 · desenlace 15 · potencial visual 10 · ganas de compartir 10 · viabilidad técnica 5. Anotar en `meta.json` → `experiment.score`. Escribir 3 hooks y 3 remates y quedarse con el más gracioso y claro, no el más exagerado.
+## 8. Filtro de ABSURDO EXTREMO (dueña, 28/11/2026: "si no llega al extremo de absurdidez, no")
+Antes de escribir, puntaje sobre 100: hook 15 · identificación universal 15 · **absurdo 20** · originalidad 10 · humor 15 · desenlace 15 · potencial visual 5 · ganas de compartir 5.
+- **Corte duro: absurdo ≥ 17/20 y total ≥ 85.** Si no llega, no se produce: se escala la idea o se toma otra.
+- Prueba del absurdo: la escalada tiene que terminar en algo FÍSICAMENTE IMPOSIBLE o ridículamente desproporcionado (el carrito cruza la frontera, el cargador exige un puente de ingeniería, la deuda de Brian aparece en la NASA). Una frustración "graciosa pero realista" no pasa.
+- Escribir 3 hooks y 3 remates; quedarse con el más absurdo que se entienda en 1 s.
+- Anotar en `meta.json` → `experiment.score` y `experiment.absurd_score`.
 
 ## 9. Datos
 Si el video afirma algo real (ciencia, cuerpo, cifras), 2 fuentes en `meta.json` como siempre. Si el chiste es inventado (ángulo de 47°, "the only cart possessed"), que se entienda como exageración. `human_angle` y `promise_check` obligatorios.
@@ -64,7 +70,7 @@ Si el video afirma algo real (ciencia, cuerpo, cifras), 2 fuentes en `meta.json`
 ## 10. Guiones de arranque (adaptados del documento, limpios para anuncios)
 
 ### F01 · The cart · cartoon · object_enemy · todo
-"Out of two hundred carts, you picked the cursed one. Three wheels work perfectly. This little guy has other plans. You want milk. Your cart wants to go to Canada. So you abandon it, and carry forty pounds of groceries like a medieval peasant. [sighs] Then a stranger takes your cart. It rolls perfectly."
+"Out of two hundred carts, you picked the cursed one. Three wheels work perfectly. [whispers] This little ass has other plans. You want milk. [shouting] Your cart wants to go to CANADA. It crosses the border. It gets a passport. You carry forty pounds of groceries home like a medieval peasant. [sighs] A stranger takes your cart. [pause] It rolls perfectly. [groans] Of course it does."
 - Alex + desconocido. Plano a ras del piso de la rueda que tiembla; indicador "PATIENCE 100% → 3%"; remate: Alex cargando todo mira a cámara, música se corta.
 
 ### F02 · The 47-degree charger · cartoon · expectation_reality · todo
