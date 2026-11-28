@@ -70,7 +70,7 @@ Si el video afirma algo real (ciencia, cuerpo, cifras), 2 fuentes en `meta.json`
 ## 10. Guiones de arranque (adaptados del documento, limpios para anuncios)
 
 ### F01 · The cart · cartoon · object_enemy · todo
-"Out of two hundred carts, you picked the cursed one. Three wheels work perfectly. [whispers] This little ass has other plans. You want milk. [shouting] Your cart wants to go to CANADA. It crosses the border. It gets a passport. You carry forty pounds of groceries home like a medieval peasant. [sighs] A stranger takes your cart. [pause] It rolls perfectly. [groans] Of course it does."
+"Out of two hundred carts, you picked the cursed one. Three wheels work perfectly. [whispers] This little guy has other plans. You want milk. [shouting] Your cart wants to go to CANADA. It crosses the border. It gets a passport. You carry forty pounds of groceries home like a medieval peasant. [sighs] A stranger takes your cart. [pause] It rolls perfectly. [groans] Of course it damn does."
 - Alex + desconocido. Plano a ras del piso de la rueda que tiembla; indicador "PATIENCE 100% → 3%"; remate: Alex cargando todo mira a cámara, música se corta.
 
 ### F02 · The 47-degree charger · cartoon · expectation_reality · todo
