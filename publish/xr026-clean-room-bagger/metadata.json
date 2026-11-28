@@ -101,71 +101,62 @@
     "FT"
   ],
   "thumbnail": {
-    "time": 0.9,
+    "time": 6.5,
     "zoom": 1.0,
     "focus": [
       0.5,
       0.5
     ],
     "protect": [
-      220,
-      800,
-      1000,
-      1480
+      0,
+      520,
+      1080,
+      1200
     ],
     "circle": false,
     "rays": false,
-    "badge": "315 FT",
-    "tilt": -4,
-    "text_y": 150,
+    "badge": false,
+    "tilt": 0,
+    "text_y": 1220,
     "lines": [
       {
-        "text": "DON'T",
-        "color": "#FF4D4D"
+        "text": "TALLER"
       },
       {
-        "text": "CLEAN WITH",
-        "color": "#FFFFFF"
+        "text": "THAN HER",
+        "color": "#FFD23A"
       }
     ],
-    "glow": "#FFD23A",
+    "glow": "#2F6FD0",
     "variants": [
       {},
       {
+        "time": 2.5,
         "lines": [
           {
-            "text": "NO OHIO",
-            "box": "#FF3B30"
+            "text": "ROOM CLEANER"
           }
         ],
-        "time": 13.9,
         "protect": [
-          260,
-          900,
-          860,
-          1480
+          0,
+          250,
+          1080,
+          1150
         ]
       },
       {
         "lines": [
           {
-            "text": "NO OHIO",
-            "box": "#FF3B30"
+            "text": "315 FT"
           }
         ],
-        "time": 14.2,
-        "protect": [
-          100,
-          1000,
-          1000,
-          1480
-        ]
+        "tilt": -2
       }
     ],
-    "pick": 1,
-    "saturation": 1.1,
-    "contrast": 1.1,
-    "design_note": "HUMAN.md §2: purple bedroom + yellow wheel; text top."
+    "pick": 0,
+    "saturation": 1.05,
+    "contrast": 1.05,
+    "design_note": "Auditor 28/11 (HUMAN.md §2): comparison frame (Statue of Liberty vs Bagger 293) on a daylight sky, no badge/circle/rays/box, plain white+yellow text in the sky (the subject fills the bottom). Frame taken from the final video (subtitle band cropped out)."
   },
   "id": "xr026-clean-room-bagger",
   "duration_s": 16.73,

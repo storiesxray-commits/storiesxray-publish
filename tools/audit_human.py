@@ -84,7 +84,8 @@ def items(limit, only=None):
         })
     if only:
         target = [x for x in out if x["id"] == only]
-        rest = [x for x in out if x["id"] != only][-limit:]
+        # compara contra los videos ANTERIORES al auditado (orden de producción), no contra los que vinieron después
+        rest = [x for x in out if x["id"] < only][-limit:]
         return rest + target
     return out[-limit:]
 
@@ -145,6 +146,35 @@ def audit(vs, focus=None):
     repeated("first", "guiones", 2, 3)
     repeated("last", "cierres de guion", 2, 3)
     repeated("desc", "descripciones", 3, 3)
+    # Moldes que no se ven en las 2 primeras palabras (auditoría 28/11/2026: "X won't save you." abrió 5 seguidos,
+    # "[whispers] …" cerró 6 seguidos, fijados "The <animal> has asked us…" 7 seguidos). HUMAN.md §1: no repetir
+    # la fórmula de apertura ni de cierre de los últimos 5 -> 3+ de los últimos 5 con la misma = ROJO.
+    def strip_tags(s):
+        return re.sub(r"\[[^\]]*\]", "", s or "").strip()
+    def open_tail(v):
+        w = re.findall(r"[a-z0-9']+", strip_tags(v["first"]).lower())
+        return " ".join(w[-3:]) if len(w) >= 4 else ""
+    def close_tag(v):
+        m = re.match(r"\s*\[([^\]]+)\]", v["last"] or "")
+        return m.group(1).lower() if m else ""
+    def pinned_mold(v):
+        p = (v["pinned"] or "").lower()
+        if re.search(r"\b(has|have) asked (us|me)\b|would like (you )?to know|wants you to know|would like to remind", p):
+            return "personaje que 'pide' algo (has asked us / would like to know)"
+        if re.search(r"\b(did not|didn't)\.?\s*$", p.strip()) or re.search(r"\byou didn't\b|\byour friend did not\b", p):
+            return "'X did. You didn't.'"
+        return ""
+    def desc_mold(v):
+        d = (v["desc"] or "").split("\n")[0].lower()
+        m = re.search(r"\b(settled|tested) by (physics|the [a-z]+)", d) or re.search(r"advice nobody (asked for|needed)", d)
+        return m.group(0) if m else ""
+    for sig, label in ((open_tail, "aperturas con el mismo final"), (close_tag, "cierres con la misma etiqueta"),
+                       (pinned_mold, "comentarios fijados con el mismo molde"), (desc_mold, "descripciones con el mismo molde")):
+        c = Counter(sig(v) for v in last5)
+        for s, cnt in c.items():
+            if s and cnt >= 3:
+                flag("ROJO", label, f"\"{s}\" en {cnt} de los últimos 5 (HUMAN.md §1–2: máx. 2)",
+                     [v["id"] for v in last5 if sig(v) == s])
     # cierres pidiendo lo mismo (send/share/comment/follow)
     cta = Counter(next((w for w in ("send", "share", "comment", "follow", "subscribe", "tag") if w in v["last"].lower()), "") for v in vs)
     for w, cnt in cta.items():

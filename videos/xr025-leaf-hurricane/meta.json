@@ -101,71 +101,55 @@
     "mph"
   ],
   "thumbnail": {
-    "time": 1.6,
+    "time": 9.3,
     "zoom": 1.0,
     "focus": [
       0.5,
       0.5
     ],
     "protect": [
-      150,
-      560,
+      80,
+      120,
       1000,
-      1680
+      1100
     ],
     "circle": false,
     "rays": false,
-    "badge": "CAT 5",
-    "tilt": -4,
-    "text_y": 150,
+    "badge": false,
+    "tilt": 0,
+    "text_y": 1180,
     "lines": [
       {
-        "text": "WRONG",
-        "color": "#FF4D4D"
-      },
-      {
-        "text": "WAY",
-        "box": "#FF3B30"
+        "text": "157 MPH",
+        "color": "#FFD23A"
       }
     ],
-    "glow": "#8AF05A",
+    "glow": "#FFFFFF",
     "variants": [
       {},
       {
         "lines": [
           {
-            "text": "NO HOA",
-            "box": "#FF3B30"
+            "text": "WRONG"
+          },
+          {
+            "text": "BLOWER",
+            "color": "#FFD23A"
           }
-        ],
-        "time": 24.6,
-        "protect": [
-          260,
-          900,
-          860,
-          1700
-        ],
-        "badge": "CAT 5"
+        ]
       },
       {
         "lines": [
           {
-            "text": "157 MPH",
-            "color": "#FFD23A"
+            "text": "HOLD ON"
           }
         ],
-        "time": 9.8,
-        "protect": [
-          380,
-          360,
-          1000,
-          920
-        ]
+        "tilt": -3
       }
     ],
     "pick": 1,
-    "saturation": 1.1,
-    "contrast": 1.1,
-    "design_note": "HUMAN.md §2: bright suburban sky blue + green, hurricane on a leash; text top."
+    "saturation": 1.05,
+    "contrast": 1.08,
+    "design_note": "Auditor 28/11 (HUMAN.md §2): xr022-xr031 all badge + text on top. Design (d): storm-grey wind scene, giant number (157 MPH) at the bottom, no badge/circle/rays/box, text at the bottom, no red. Frame taken from the final video (subtitle band cropped out)."
   }
 }
