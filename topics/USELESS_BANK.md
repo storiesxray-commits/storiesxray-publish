@@ -48,6 +48,19 @@ Ideas D (EE. UU.; verificar la cifra):
 
 **C · "Ni lo uno ni lo otro" (tanda 2, ya usado).** Dos conductas opuestas, mismo final. Usar poco; la dueña pidió no hacer todo "vs.".
 
+**E · "Eres [famoso]" (dueña, 28/11/2026: gente ultra conocida, historia parte real parte bizarrísima).** Anatomía:
+1. "You're [nombre real]." Segunda persona, voz del narrador del canal (nunca imitar ni clonar la voz del famoso).
+2. Su día o su carrera con datos REALES y verificables: a qué hora se levanta, qué hace, cuánto gana, convertido a plata por segundo, minuto o siesta. Cuentas hechas con la cifra de la fuente (Forbes, contratos publicados), dicho "about" cuando es un promedio.
+3. Un hecho real raro de su vida pública (la aparición en que internet creyó que era un clon, el récord, la anécdota documentada).
+4. Giro: "Now you're you." Lo bizarro le pasa al ESPECTADOR o a un objeto, con remate seco por orden invertido de pérdidas (bathos).
+Reglas fijas (HUMAN.md §5, decisión de la dueña 28/11/2026):
+- **Nunca inventarle hechos al famoso**: nada de muertes, accidentes, delitos, salud, relaciones ni frases que no dijo. Todo lo que se diga de él, con 2 fuentes serias en `meta.json`. Rumores solo como rumores ("the internet decided…") y con el desmentido.
+- Sin parecido físico: figura genérica del motor con 1 detalle neutro (camiseta sin escudo ni número oficial, traje amarillo genérico), sin logos ni marcas de sus sponsors, sin fotos.
+- Nada de su familia más allá de lo público y positivo; menores, nunca.
+- `altered_or_synthetic_realistic: false` (caricatura genérica). Título sin "official" ni nada que sugiera que participó.
+- Cifras que dependen del largo final del video (lo que ganó "mientras mirabas esto") se recalculan con la duración real de la voz.
+Ideas E (verificar antes de escribir): Taylor Swift (ingresos de la gira por minuto de show), MrBeast (vistas por segundo), Messi en Miami, Elon Musk (patrimonio por segundo, solo cifras de Forbes/Bloomberg), Gordon Ramsay, Kim Kardashian (ingresos publicados de Skims).
+
 ## Guiones listos (datos verificados el 27/11/2026)
 Estado: `todo` → `done (xrNNN)` cuando se produce. Tomar el primer `todo` que encaje en el motor que toca (AUTOPILOT §1d: cartoon = adentro de una casa con personas; HyperFrames = acumulación con gráficos, números, cortes).
 
@@ -75,6 +88,19 @@ Estado: `todo` → `done (xrNNN)` cuando se produce. Tomar el primer `todo` que 
 "Every morning, your neighbor shovels his driveway. Onto your side. Every morning. All winter. Wet snow weighs about twenty pounds per cubic foot. By February, the pile on your garage roof weighs more than a pickup truck. You open the garage. The roof was rated for twenty. You die under his driveway. He waves."
 - Nieve húmeda ≈ 20 lb/ft³ (CNY Central "The weight of snow"); 1 ft de nieve húmeda = 21 lb/ft² (FEMA P-957, vía PNNL BASC); techos residenciales ~20 lb/ft² antes de sufrir (Fox Weather, citando a FEMA).
 - Calcular el "más que una pickup" con el área y la altura de la pila que se dibuje (pickup ≈ 4.500–5.500 lb).
+
+### U06 · LeBron's paid nap · cartoon · variante E · NO MUERE · todo
+"You're LeBron James. You wake up at 6:30. Fifteen minutes in a cold plunge. That's about four thousand dollars of shivering. At noon, you nap for two hours. Thirty-one thousand dollars. Asleep. Now you're you. While you watched this, LeBron made about ninety dollars. You made eye contact with a pigeon. It won."
+- $137,8 M en 12 meses (Forbes 2026, 4.º atleta mejor pago; $85 M fuera de la cancha): bleacherreport.com/articles/25430214 · Forbes 2025: $133,8 M (forbes.com.au, "The world's 10 highest-paid athletes 2025"). $137,8 M / 31.536.000 s = $4,37/s → 15 min ≈ $3.930; 2 h ≈ $31.460; "about ninety" = 20–21 s (recalcular con la duración real).
+- Rutina de día de partido: se levanta 6:30, cold plunge 10–15 min, siesta de 12 a 14 (Fortune, "LeBron James biohacking regimen", 4/11/2024; olympics.com "LeBron James' fitness routine"). Los $1,5 M/año "en su cuerpo" NO van: es un rumor (Bill Simmons, 2016) que él no confirmó.
+- Visual: figura genérica muy alta con camiseta violeta sin número ni escudo; tina de hielo con contador de dólares; siesta con monedas cayendo; vuelta al espectador en el sillón con la paloma en la ventana.
+
+### U07 · Jim Carrey, clone of himself · HyperFrames · variante E · NO MUERE · CTA · todo
+"You're Jim Carrey. In 1996, a studio paid you twenty million dollars for one movie. It runs ninety-six minutes. That's two hundred eight thousand dollars per minute of being weird. Last February, Paris gave you a lifetime award. You practiced your French speech for months. The internet decided you were a clone. Your own team had to confirm it was really you. Now you're you. Nobody has ever checked. Follow before they do."
+- $20 M por The Cable Guy (1996): filmstories.co.uk "How The Cable Guy shattered the star salary ceiling" (2023); variety.com 1995 "Carrey set to land top-tier salary for Cable Guy". NO decir "the first" (Variety 1995 menciona un pago prometido de $20 M a Stallone).
+- Duración 96 min: verificar con 2 fuentes (Wikipedia / BFI) antes de producir. $20 M / 96 = $208.333 por minuto.
+- César de honor, 51.ª ceremonia, París, 26/02/2026; internet dijo que era un doble o un clon; su equipo confirmó que fue él y el delegado general de los César, Grégory Caulier, dijo que trabajó el discurso en francés durante meses (Variety 2/3/2026, au.variety.com/2026/film/news/jim-carry-clone-conspiracy-theory-denied-cesar-awards-speech-33749; KTLA 2/3/2026 "Yes, that was really Jim Carrey at the César Awards"). El pelo/barba de esa noche NO está descrito en estas fuentes: no mencionarlo salvo que se verifique.
+- Visual: figura genérica con traje amarillo y sombrero genéricos (nada de máscara verde ni personajes con copyright), escenario del teatro, pantallas de celulares con "CLONE?", sello "IT'S REALLY HIM"; vuelta al espectador en la fila del súper, nadie lo mira.
 
 ## Ideas para desarrollar (verificar cifras antes de escribir)
 - La sopladora del vecino: hojas de 7 robles al techo (un roble grande ≈ 200.000 hojas: verificar).
