@@ -1,0 +1,64 @@
+{
+ "lang": "en-us",
+ "sentences": [
+  [
+   "You're unconscious now. But you're not dead.",
+   0.3
+  ],
+  [
+   "Your body goes through a sequence: paralysis, then convulsions, then paralysis again.",
+   0.3
+  ],
+  [
+   "It looks terrible. But if pressure comes back in time, it reverses.",
+   0.3
+  ],
+  [
+   "So how much time is \"in time\"?",
+   0.55
+  ],
+  [
+   "In the nineteen fifties and sixties, researchers tested this on animals. Experiments nobody would repeat today.",
+   0.3
+  ],
+  [
+   "Dogs exposed to near-vacuum for ninety seconds still had a heartbeat. Barely. Around ten beats a minute.",
+   0.3
+  ],
+  [
+   "Past two minutes, most didn't make it.",
+   0.3
+  ],
+  [
+   "Some chimpanzees lasted longer. A few recovered after three and a half minutes.",
+   0.3
+  ],
+  [
+   "For humans, the conclusion was this:",
+   0.3
+  ],
+  [
+   "Get someone back to even a quarter of normal pressure within sixty to ninety seconds, and they'll usually survive and recover.",
+   0.3
+  ],
+  [
+   "Astronaut Chris Hadfield puts it simply. Under about thirty seconds, with luck, you could walk away fine. Past ninety seconds, it's probably fatal.",
+   0.3
+  ],
+  [
+   "Fifteen seconds to act. Ninety for someone to save you.",
+   0.3
+  ],
+  [
+   "So the answer is obvious, right? Wear a suit.",
+   0.3
+  ],
+  [
+   "Except the very first man to step into space found out that the suit can try to kill you too.",
+   0.2
+  ]
+ ],
+ "tone": "awe",
+ "voice": "xr10",
+ "chapter": "SECONDS 15 TO 90 — THE CLOCK NOBODY SEES"
+}

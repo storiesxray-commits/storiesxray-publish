@@ -1,0 +1,68 @@
+{
+ "lang": "en-us",
+ "sentences": [
+  [
+   "Out of everyone who has ever flown to space, only three people have died up there.",
+   0.3
+  ],
+  [
+   "Not on a spacewalk. Inside their own capsule. Minutes from home.",
+   0.3
+  ],
+  [
+   "June, nineteen seventy-one. Three Soviet cosmonauts, Georgy Dobrovolsky, Vladislav Volkov and Viktor Patsayev, are coming back from twenty-two days aboard Salyut One. The first space station in history.",
+   0.3
+  ],
+  [
+   "They were the first crew ever to live on one.",
+   0.3
+  ],
+  [
+   "They're flying without pressure suits. With three people aboard, there simply wasn't room for them.",
+   0.3
+  ],
+  [
+   "On the way down, the capsule separates from the rest of the spacecraft.",
+   0.3
+  ],
+  [
+   "And at that moment, a small valve jerks open.",
+   0.3
+  ],
+  [
+   "It was meant to open only near the ground, about four kilometers up, to let fresh air in.",
+   0.3
+  ],
+  [
+   "Instead, it's open in space. And the cabin air starts rushing out.",
+   0.3
+  ],
+  [
+   "The valve is under a seat. Hard to reach. Impossible to close in time.",
+   0.3
+  ],
+  [
+   "According to some accounts, Patsayev managed to get it partly closed before he passed out.",
+   0.3
+  ],
+  [
+   "You already know what the next fifteen seconds feel like.",
+   0.3
+  ],
+  [
+   "The capsule kept going. It came through the atmosphere, opened its parachute, and landed exactly as planned.",
+   0.3
+  ],
+  [
+   "The recovery team ran up and knocked on the hatch.",
+   0.3
+  ],
+  [
+   "Nobody answered.",
+   0.2
+  ]
+ ],
+ "tone": "awe",
+ "voice": "xr10",
+ "chapter": "THE ONLY THREE"
+}

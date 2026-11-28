@@ -1,0 +1,52 @@
+{
+ "lang": "en-us",
+ "sentences": [
+  [
+   "Picture it. You're standing in an airlock. No suit. The outer door starts to open.",
+   0.3
+  ],
+  [
+   "Every instinct you have screams the same thing: hold your breath.",
+   0.3
+  ],
+  [
+   "Don't.",
+   0.55
+  ],
+  [
+   "Right now your lungs are full of air at normal pressure.",
+   0.3
+  ],
+  [
+   "Outside, there's almost nothing pushing back.",
+   0.3
+  ],
+  [
+   "So that air wants out. Fast.",
+   0.3
+  ],
+  [
+   "If you clamp your mouth shut, it expands inside you, and your lungs can tear.",
+   0.3
+  ],
+  [
+   "So the first rule of space without a suit is the opposite of what you'd do underwater.",
+   0.3
+  ],
+  [
+   "Breathe out. Let it go.",
+   0.3
+  ],
+  [
+   "Congratulations. You survived second zero.",
+   0.3
+  ],
+  [
+   "Now the strange part starts.",
+   0.2
+  ]
+ ],
+ "tone": "awe",
+ "voice": "xr10",
+ "chapter": "SECOND ZERO"
+}

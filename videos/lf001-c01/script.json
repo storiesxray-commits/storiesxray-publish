@@ -1,0 +1,52 @@
+{
+ "lang": "en-us",
+ "sentences": [
+  [
+   "You have fifteen seconds.",
+   0.55
+  ],
+  [
+   "That's how long you stay awake if you're thrown into space without a suit.",
+   0.3
+  ],
+  [
+   "Forget the movies. You won't explode. You won't freeze into a statue.",
+   0.3
+  ],
+  [
+   "What actually happens is stranger. And we know, because it has happened to real people.",
+   0.3
+  ],
+  [
+   "One man felt the saliva boil on his tongue.",
+   0.3
+  ],
+  [
+   "Another watched his own hand swell to twice its size, and kept climbing.",
+   0.3
+  ],
+  [
+   "The first man to ever walk in space got stuck outside his own spaceship.",
+   0.3
+  ],
+  [
+   "One astronaut almost drowned... in space.",
+   0.3
+  ],
+  [
+   "And three men never made it home at all.",
+   0.3
+  ],
+  [
+   "Today, we X-ray all of it. What happens to your body without a suit, second by second.",
+   0.3
+  ],
+  [
+   "Starting with the mistake that would kill you before second one is even over.",
+   0.2
+  ]
+ ],
+ "tone": "awe",
+ "voice": "xr10",
+ "chapter": "COLD OPEN"
+}

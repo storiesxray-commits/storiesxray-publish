@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="UTF-8">
+<script src="../../../out/lf001/hf/assets/timing.js"></script>
+<script src="../../../engine/hyperframes/lib.js"></script>
+<script src="../hyperframes/lf.js"></script>
+<style>
+@font-face { font-family: "Anton"; src: url("../../../assets/fonts/Anton-Regular.ttf"); }
+@font-face { font-family: "PlexMono"; src: url("../../../assets/fonts/IBMPlexMono-Bold.woff2"); font-weight: 700; }
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000} svg{position:absolute;left:0;top:0;width:1280px;height:720px}
+</style></head><body>
+<svg id="defs" width="0" height="0" style="position:absolute"><defs>
+  <radialGradient id="gSpace" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#1a2450"/><stop offset=".6" stop-color="#080b20"/><stop offset="1" stop-color="#020309"/></radialGradient>
+  <radialGradient id="gAtmo" cx="50%" cy="50%" r="50%"><stop offset=".86" stop-color="#7fd6ff" stop-opacity=".9"/><stop offset="1" stop-color="#7fd6ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gNight" cx="28%" cy="30%" r="95%"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#020617" stop-opacity=".85"/></radialGradient>
+  <radialGradient id="gGlowR" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff3b3b" stop-opacity=".7"/><stop offset="1" stop-color="#ff3b3b" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gGlowC" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#22d3ee" stop-opacity=".6"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+  <radialGradient id="eyeW" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6e9f2"/></radialGradient>
+  <radialGradient id="blush" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff6f8a" stop-opacity=".75"/><stop offset="1" stop-color="#ff6f8a" stop-opacity="0"/></radialGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs></svg>
+<svg id="main" viewBox="0 0 1920 1080"></svg>
+<script>
+const v = new URLSearchParams(location.search).get("v") || "A";
+const { big, xbody, OL } = LF;
+const T = (x, y, s, size, col, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot})"><text text-anchor="middle" font-family="Anton" font-size="${size}" fill="${col}" stroke="#05060d" stroke-width="${size * 0.12}" paint-order="stroke fill" letter-spacing="2">${s}</text></g>`;
+const face = (id) => XR.person(id, 1, { hairStyle: "short", hair: "#2a1a10", shirt: "#3a6fd6" });
+let s = "";
+if (v === "A") {
+  s = `${LF.space(7)}${LF.earth("e", 1500, 1300, 700)}<circle cx="700" cy="560" r="560" fill="url(#gGlowR)" opacity=".7"/>
+    <g transform="translate(640 640) scale(1.6)">${face("p")}</g>
+    ${T(1420, 470, "15", 470, "#ffcf3a")}${T(1420, 640, "SECONDS", 170, "#ffffff")}
+    <g transform="translate(1420 820) rotate(-6)"><rect x="-230" y="-70" width="460" height="120" rx="12" fill="#ff3b3b" stroke="#05060d" stroke-width="10"/><text y="28" text-anchor="middle" font-family="Anton" font-size="96" fill="#fff">NO SUIT</text></g>`;
+} else if (v === "B") {
+  s = `<rect width="1920" height="1080" fill="#2a0712"/><circle cx="820" cy="560" r="700" fill="url(#gGlowR)"/>
+    <ellipse cx="820" cy="580" rx="820" ry="470" fill="#ffb38a" stroke="${OL}" stroke-width="14"/>
+    <path d="M190 470 Q820 220 1450 470 Q1410 900 820 940 Q230 900 190 470Z" fill="#5a1220" stroke="${OL}" stroke-width="14"/>
+    <path d="M280 470 Q820 320 1360 470 L1340 505 Q820 380 300 505Z" fill="#fff" stroke="${OL}" stroke-width="6"/>
+    <path d="M380 790 Q380 560 820 560 Q1260 560 1260 790 Q1100 920 820 920 Q540 920 380 790Z" fill="#e2656f" stroke="${OL}" stroke-width="10"/>
+    ${(() => { const r = LF.rand(99); return [...Array(60)].map((_, i) => { const x = 420 + r() * 800, y = 580 + r() * 300, rr = 10 + r() * 34; return `<circle cx="${x}" cy="${y - (i % 7) * 40}" r="${rr}" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="5"/>`; }).join(""); })()}
+    <circle cx="820" cy="700" r="330" fill="none" stroke="#ff3b3b" stroke-width="18"/>
+    ${T(1560, 420, "IT", 260, "#ffffff", -4)}${T(1560, 700, "BOILS", 270, "#22d3ee", -4)}`;
+} else {
+  s = `${LF.space(9)}<circle cx="560" cy="560" r="560" fill="url(#gGlowC)" opacity=".6"/>
+    <g transform="translate(560 600) scale(1.25)">${xbody("x2")}</g>
+    <path d="M980 520 L760 560" stroke="#ffcf3a" stroke-width="30" stroke-linecap="round"/><path d="M790 520 L720 568 L800 600Z" fill="#ffcf3a" stroke="#05060d" stroke-width="6"/>
+    ${T(1400, 520, "0:15", 380, "#ffffff")}${T(1400, 720, "DON'T HOLD", 150, "#ff3b3b")}${T(1400, 880, "YOUR BREATH", 150, "#ff3b3b")}`;
+}
+document.getElementById("main").innerHTML = s;
+if (v === "A") XR.personLife("p", 0.5, { open: 1, smile: -1, mw: 34, brow: 1, pupil: 0.6, gaze: [0, 0], noBlink: true });
+document.title = "ready";
+</script></body></html>

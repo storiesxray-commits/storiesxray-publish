@@ -1,0 +1,88 @@
+{
+ "lang": "en-us",
+ "sentences": [
+  [
+   "Remember the air you breathed out?",
+   0.55
+  ],
+  [
+   "Now there's nothing left in your lungs.",
+   0.3
+  ],
+  [
+   "And here's the cruel part. Normally, your lungs load oxygen into your blood.",
+   0.3
+  ],
+  [
+   "In a vacuum, it runs the other way. The low pressure pulls oxygen out of your blood.",
+   0.3
+  ],
+  [
+   "That oxygen-poor blood leaves your lungs, goes through your heart, and heads for your brain.",
+   0.3
+  ],
+  [
+   "The trip takes around nine to twelve seconds.",
+   0.3
+  ],
+  [
+   "When it arrives, your brain runs out of fuel.",
+   0.3
+  ],
+  [
+   "At roughly fourteen seconds, you're unconscious.",
+   0.3
+  ],
+  [
+   "We know that number because of one man.",
+   0.3
+  ],
+  [
+   "December fourteenth, nineteen sixty-six. Houston, Texas.",
+   0.3
+  ],
+  [
+   "A NASA engineer named Jim LeBlanc is testing a spacesuit prototype inside a giant vacuum chamber.",
+   0.3
+  ],
+  [
+   "Mid-test, the hose feeding air into his suit comes loose.",
+   0.3
+  ],
+  [
+   "In less than ten seconds, the pressure in his suit crashes to almost nothing. The equivalent of a hundred and twenty thousand feet up.",
+   0.3
+  ],
+  [
+   "He stays conscious for about fourteen seconds.",
+   0.3
+  ],
+  [
+   "And his last memory before blacking out?",
+   0.55
+  ],
+  [
+   "The saliva on his tongue, starting to bubble.",
+   0.3
+  ],
+  [
+   "The team brings the pressure back. And Jim LeBlanc wakes up.",
+   0.3
+  ],
+  [
+   "He survived, with no lasting damage.",
+   0.3
+  ],
+  [
+   "Which raises the real question.",
+   0.3
+  ],
+  [
+   "How long do you actually have?",
+   0.2
+  ]
+ ],
+ "tone": "awe",
+ "voice": "xr10",
+ "chapter": "SECONDS 10 TO 15 — LIGHTS OUT"
+}

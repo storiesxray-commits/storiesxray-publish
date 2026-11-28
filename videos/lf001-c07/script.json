@@ -1,0 +1,80 @@
+{
+ "lang": "en-us",
+ "sentences": [
+  [
+   "July sixteenth, twenty thirteen. The International Space Station.",
+   0.3
+  ],
+  [
+   "Italian astronaut Luca Parmitano is outside on a spacewalk. Just a week earlier, he became the first Italian ever to do one.",
+   0.3
+  ],
+  [
+   "About forty-four minutes in, he reports something strange.",
+   0.3
+  ],
+  [
+   "There's water. On the back of his head. Inside his helmet.",
+   0.3
+  ],
+  [
+   "Nobody knows where it's coming from.",
+   0.3
+  ],
+  [
+   "And here's what makes it terrifying.",
+   0.3
+  ],
+  [
+   "On Earth, water in your helmet would fall to the bottom. In space, nothing falls.",
+   0.3
+  ],
+  [
+   "Water clings. It spreads across surfaces. Across your skin.",
+   0.3
+  ],
+  [
+   "It covers his ears. His radio cuts out. He can't hear his partner anymore.",
+   0.3
+  ],
+  [
+   "It creeps over his eyes. Into his nose.",
+   0.3
+  ],
+  [
+   "And it's moving toward his mouth.",
+   0.3
+  ],
+  [
+   "He can't wipe it away. You can't open a helmet in space.",
+   0.3
+  ],
+  [
+   "Mission Control calls off the spacewalk. Parmitano has to make his way back to the airlock, half blind and mostly deaf.",
+   0.3
+  ],
+  [
+   "When the crew inside finally pulled off his helmet, they found between one and one and a half liters of water inside.",
+   0.3
+  ],
+  [
+   "More than enough to drown in.",
+   0.3
+  ],
+  [
+   "The suspected source? The suit's own cooling system. Water that runs through tubes in the underwear astronauts wear beneath the suit, to keep them from overheating.",
+   0.3
+  ],
+  [
+   "A suit that can protect you from the vacuum of space... nearly drowned a man with a liter of water.",
+   0.3
+  ],
+  [
+   "Which brings us to the last story. The one where nothing could save them.",
+   0.2
+  ]
+ ],
+ "tone": "awe",
+ "voice": "xr10",
+ "chapter": "DROWNING IN SPACE"
+}

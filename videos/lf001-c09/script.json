@@ -1,0 +1,56 @@
+{
+ "lang": "en-us",
+ "sentences": [
+  [
+   "After Soyuz Eleven, everything changed.",
+   0.3
+  ],
+  [
+   "Cosmonauts were required to wear pressure suits during the trip home. That rule is still in place today.",
+   0.3
+  ],
+  [
+   "Every time you see astronauts launching in those bulky suits, you're seeing a lesson written by those three men.",
+   0.3
+  ],
+  [
+   "So let's run it back one last time.",
+   0.3
+  ],
+  [
+   "You don't explode. Your blood doesn't boil. You don't freeze into ice.",
+   0.3
+  ],
+  [
+   "You swell. Your tongue fizzes. Your face goes numb.",
+   0.3
+  ],
+  [
+   "And in about fifteen seconds, the lights go out.",
+   0.3
+  ],
+  [
+   "So if you ever find yourself in an airlock, and the door starts to open...",
+   0.55
+  ],
+  [
+   "breathe out.",
+   0.55
+  ],
+  [
+   "Then start counting.",
+   0.55
+  ],
+  [
+   "Fifteen seconds to do something smart.",
+   0.3
+  ],
+  [
+   "About ninety for someone to save you.",
+   0.2
+  ]
+ ],
+ "tone": "awe",
+ "voice": "xr10",
+ "chapter": "THE RULE"
+}

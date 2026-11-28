@@ -1,0 +1,36 @@
+{
+  "id": "lf001-space-no-suit",
+  "format": "longform",
+  "title": "You Have 15 Seconds in Space Without a Suit",
+  "title_variants": [
+    "What Happens to Your Body in Space Without a Suit",
+    "The Only 3 People Who Ever Died in Space"
+  ],
+  "description": "Without a spacesuit you'd stay awake for about 15 seconds. You wouldn't explode and you wouldn't freeze solid — but the saliva on your tongue would boil, your body would swell, and after about 90 seconds your chances collapse.\n\nSecond by second, with the real people it happened to: Jim LeBlanc's 1966 NASA vacuum-chamber accident, Joe Kittinger's swollen hand at 102,800 ft, Alexei Leonov stuck outside his spacecraft, Luca Parmitano nearly drowning inside his helmet, and Soyuz 11 — the only three people who ever died in space.\n\nChapters\n0:00 The 15-second clock\n0:55 Second zero: the mistake that kills you\n1:41 Why your body starts to boil\n4:04 Lights out: the 1966 NASA accident\n5:34 The 90-second clock\n6:58 Leonov: the suit that tried to kill him\n8:57 Parmitano: drowning in space\n10:51 Soyuz 11: the only three\n12:18 The rule\n\nSources\n- Guinness World Records — Jim LeBlanc, 14 Dec 1966: https://guinnessworldrecords.com/world-records/447311-highest-equivalent-altitude-exposure-survived\n- Aerospaceweb — Human exposure to the vacuum of space: https://aerospaceweb.org/question/atmosphere/q0291.shtml\n- Oikofuge — Human exposure to vacuum (summary of NASA CR-1223): https://oikofuge.com/human-exposure-to-vacuum-part-2/\n- Wikipedia — Space exposure: https://en.wikipedia.org/wiki/Space_exposure\n- Wikipedia — Armstrong limit: https://en.wikipedia.org/wiki/Armstrong_limit\n- Wikipedia — Joseph Kittinger: https://en.wikipedia.org/wiki/Joseph_Kittinger\n- Wikipedia — Voskhod 2: https://en.wikipedia.org/wiki/Voskhod_2\n- Wikipedia — Luca Parmitano: https://en.wikipedia.org/wiki/Luca_Parmitano\n- Wikipedia — Soyuz 11: https://en.wikipedia.org/wiki/Soyuz_11\n\nAnimated reconstruction: people are stylized, not real likenesses.\n\n#space #spacesuit #science",
+  "tags": [
+    "space without a suit",
+    "what happens in space without a spacesuit",
+    "human body in space",
+    "vacuum exposure",
+    "ebullism",
+    "armstrong line",
+    "jim leblanc",
+    "joe kittinger",
+    "alexei leonov",
+    "luca parmitano",
+    "soyuz 11",
+    "how long can you survive in space",
+    "space science",
+    "second by second"
+  ],
+  "pinned_comment": "Jim LeBlanc got about 14 seconds before he blacked out. How long do you think YOU would last?",
+  "playlist": "X-Ray Deep Dives",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "language": "en",
+  "chapters": "0:00 The 15-second clock\n0:55 Second zero: the mistake that kills you\n1:41 Why your body starts to boil\n4:04 Lights out: the 1966 NASA accident\n5:34 The 90-second clock\n6:58 Leonov: the suit that tried to kill him\n8:57 Parmitano: drowning in space\n10:51 Soyuz 11: the only three\n12:18 The rule",
+  "voice": "ElevenLabs xr10 Midnight Documentary (eleven_v3), 9 chapter takes",
+  "render": "HyperFrames 2560x1440 30 fps",
+  "status": "hold",
+  "status_reason": "Long video: exceeds the 100 MB GitHub/Make path; owner uploads it in YouTube Studio."
+}
