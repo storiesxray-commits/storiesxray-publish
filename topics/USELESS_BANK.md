@@ -46,6 +46,8 @@ Ideas D (EE. UU.; verificar la cifra):
 - Alguien estornuda → "Bless you" → no una manguera de bomberos a la presión de la ficha → "you lose the coworker. And the PowerPoint."
 - Tu tía pregunta "So when are you getting married?" en Thanksgiving → "Soon, Aunt Linda" → no lanzarle el pavo de 20 libras a 100 mph → "you lose the turkey. And the inheritance."
 
+**F · "Alex vs. Everything" (dueña, 28/11/2026).** Situación cotidiana + narrador sarcástico + escalada absurda + remate seco, con elenco fijo (Alex, Brian, Emily, Frank, The Brain). Reglas, groserías permitidas (casi ninguna, por anuncios) y guiones F01–F03 en `topics/ALEX_VS_EVERYTHING.md`.
+
 **C · "Ni lo uno ni lo otro" (tanda 2, ya usado).** Dos conductas opuestas, mismo final. Usar poco; la dueña pidió no hacer todo "vs.".
 
 **E · "Eres [famoso]" (dueña, 28/11/2026: gente ultra conocida, historia parte real parte bizarrísima).** Anatomía:
