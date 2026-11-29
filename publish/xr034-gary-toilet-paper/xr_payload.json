@@ -1,15 +1,15 @@
 {
   "content_id": "xr-034",
   "repo_id": "xr034-gary-toilet-paper",
-  "sha256": "5e25c7ad939c1c5bfb2045da30fb4d43a42ac7eb7acee2147292db7842ffa93f",
-  "file_size_bytes": 19791196,
-  "duration_seconds": 31.252,
+  "sha256": "3038297561b7eb612ccefa3f52d0fde6ef76857b1c04efd15144917bb820922e",
+  "file_size_bytes": 20271941,
+  "duration_seconds": 32.18,
   "width": 1080,
   "height": 1920,
   "video_codec": "h264",
   "audio_codec": "aac",
-  "fps": 29.979,
-  "video_bit_rate": 4934597,
+  "fps": 29.98,
+  "video_bit_rate": 4907742,
   "faststart": true,
   "title_youtube": "the toilet paper was on sale",
   "description_youtube": "A standard 96-roll case of toilet paper weighs about 25.5 pounds, so one roll is roughly a quarter of a pound.\n\n48 rolls every Saturday for a year is about 2,500 rolls, roughly 660 pounds. Put that in a 4 by 5 foot closet and it's about 33 pounds per square foot. US code designs bedroom floors for a 30-pound live load. Real floors are built with a big safety margin, so this is a cartoon, not a real risk. Gary is still not allowed to buy more.\n\nSources:\n- Wasserstrom spec sheet, Right Choice 2-ply standard bath tissue 78000039: 96 rolls, net weight 25.50 lb: https://www.wasserstrom.com/wcsstore/WasserstromCatalogAssetStore/Attachment/RightChoiceTP78000039Spec.pdf\n- Staples technical data sheet 365377, 2-ply standard toilet paper: 96 rolls/case, 33.64 lb shipping weight: https://marketingassets.staples.com/m/17e6be4233f6af23/original/TDS-365377.pdf\n- ICC, 2015 International Residential Code, Chapter 5 Floors (R502.3.1: sleeping areas, 30 psf live load): https://codes.iccsafe.org/content/IRC2015P3/chapter-5-floors\n- JLC, Calculating Live Loads (30 psf sleeping rooms, 40 psf other living areas): https://www.jlconline.com/how-to/framing/calculating-live-loads_o\n\n#toiletpaper #uselessfacts #neighbors",
@@ -52,6 +52,6 @@
   "publishing_targets": [
     "youtube"
   ],
-  "publish_time_local": "22:23",
+  "publish_time_local": "22:22",
   "checks_failed": []
 }

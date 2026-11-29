@@ -94,10 +94,16 @@ export default function story(E, tm) {
   const packC = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#dff1ff'; g.fillRect(0, 0, w, h); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const cx = 32 + i * 64, cy = 32 + j * 64;
       g.fillStyle = '#ffffff'; g.beginPath(); g.arc(cx, cy, 29, 0, 7); g.fill(); g.strokeStyle = '#b8c8d8'; g.lineWidth = 3; g.stroke(); g.fillStyle = '#c9b48a'; g.beginPath(); g.arc(cx, cy, 9, 0, 7); g.fill(); }
     g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(0, 0, w, 20); });
-  const sideC = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#eaf6ff'; g.fillRect(0, 0, w, h); g.fillStyle = '#3f8fd6'; g.fillRect(0, 150, w, 70); g.fillStyle = '#fff'; g.font = '900 64px Inter, Arial Black'; g.textAlign = 'center'; g.fillText('48', w / 2, 207);
-    g.strokeStyle = '#c8d8e8'; g.lineWidth = 4; for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, 150); g.stroke(); } });
+  // owner 30/11/2026: "rolls" alone reads as dinner rolls in the US -> the pack must SHOW toilet paper from frame 0:
+  // roll ends through clear wrap on the faces the camera sees, white roll sides on the others, label band "48 ROLLS"
+  const endC = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#cfe8ff'; g.fillRect(0, 0, w, h); for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { const cx = 32 + i * 64, cy = 30 + j * 58;
+      g.fillStyle = '#ffffff'; g.beginPath(); g.arc(cx, cy, 28, 0, 7); g.fill(); g.strokeStyle = '#9fb4c8'; g.lineWidth = 4; g.stroke(); g.fillStyle = '#b8935a'; g.beginPath(); g.arc(cx, cy, 10, 0, 7); g.fill(); }
+    g.fillStyle = '#3f8fd6'; g.fillRect(0, 190, w, 66); g.fillStyle = '#fff'; g.font = '900 44px Inter, Arial Black'; g.textAlign = 'center'; g.fillText('48 ROLLS', w / 2, 238); });
+  const sideC = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#cfe8ff'; g.fillRect(0, 0, w, h); for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { const x = 4 + i * 63, y = 4 + j * 93;
+      g.fillStyle = '#ffffff'; g.fillRect(x, y, 55, 87); g.strokeStyle = '#9fb4c8'; g.lineWidth = 4; g.strokeRect(x, y, 55, 87); g.fillStyle = 'rgba(160,180,200,.35)'; g.fillRect(x + 40, y + 2, 13, 83); }
+    g.fillStyle = '#3f8fd6'; g.fillRect(0, 190, w, 66); g.fillStyle = '#fff'; g.font = '900 56px Inter, Arial Black'; g.textAlign = 'center'; g.fillText('48', w / 2, 243); });
   const PW = 0.5, PH = 0.42, PD = 0.42;
-  const packMats = [new THREE.MeshToonMaterial({ map: sideC.t }), new THREE.MeshToonMaterial({ map: sideC.t }), new THREE.MeshToonMaterial({ map: packC.t }), new THREE.MeshToonMaterial({ map: packC.t }), new THREE.MeshToonMaterial({ map: sideC.t }), new THREE.MeshToonMaterial({ map: sideC.t })];
+  const packMats = [new THREE.MeshToonMaterial({ map: sideC.t }), new THREE.MeshToonMaterial({ map: sideC.t }), new THREE.MeshToonMaterial({ map: packC.t }), new THREE.MeshToonMaterial({ map: packC.t }), new THREE.MeshToonMaterial({ map: endC.t }), new THREE.MeshToonMaterial({ map: endC.t })];
   const pack = (parent) => { const m = new THREE.Mesh(box(PW, PH, PD), packMats); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
   // the stack: 3 across x 3 deep x 6 high = 54 slots, filled front-to-back, bottom-to-top
   const slots = []; for (let yy = 0; yy < 6; yy++) for (let zz = 0; zz < 3; zz++) for (let xx = 0; xx < 3; xx++) slots.push([CL.x0 + 0.29 + xx * 0.52, F2 + PH / 2 + yy * (PH + 0.004), CL.z1 - 0.24 - zz * 0.44]);
@@ -125,7 +131,7 @@ export default function story(E, tm) {
       g.lineTo(40, 220); g.quadraticCurveTo(10, 220, 10, 190); g.lineTo(10, 50); g.quadraticCurveTo(10, 20, 40, 20); g.closePath(); g.fill(); g.stroke();
       g.fillStyle = ink; g.textAlign = 'center'; g.font = sub ? 'italic 900 70px Inter, Arial Black' : '900 74px Inter, Arial Black'; g.fillText(txt, W2 / 2, sub ? 108 : 145); if (sub) g.fillText(sub, W2 / 2, 182); });
     const m = add(new THREE.PlaneGeometry(w, w * 300 / 640), new THREE.MeshBasicMaterial({ map: c.t, transparent: true, fog: false, depthTest: false }), 0, -9, 0, E.scene, { cast: false, noink: true, ndSkip: true }); m.renderOrder = 10; m.visible = false; return m; };
-  const bubSale = bubble('48 ROLLS.', 'ON SALE!', 1.2, 0, '#c4501a', '#fff2e0');
+  const bubSale = bubble('TOILET PAPER!', '48 ROLLS. ON SALE!', 1.2, 0, '#c4501a', '#fff2e0');
   const bubMore = bubble('just one', 'more pack...', 1.25, 0, '#3a4a7a', '#e8eeff');
 
   // ================= shots =================
@@ -262,7 +268,7 @@ export default function story(E, tm) {
     if (s === 's09') { o.title = M_('SATURDAY,') + M_('3 AM', 'y'); o.titleK = (t - T.s09) / 0.3; }
     if (s === 's11') { o.title = M_('EXTREMELY') + M_('SOFT', 'y'); o.titleK = (t - wd(11, 0) + 0.1) / 0.3; if (t < wd(11, 0) - 0.1) delete o.title; }
     if (s === 's12') { o.title = M_('NEXT SALE:') + M_('SATURDAY', 'y'); o.titleK = (t - T.s12) / 0.3; }
-    if (s === 's01') { o.capY = 1520; o.bubble = { at: [GX + 0.1, F2 + 1.7, GZ], l1: '48 ROLLS.', l2: 'ON SALE!', ink: '#c4501a', bg: '#fff2e0', fs: 68, w: 440, italic: true, dx: 60 }; }
+    if (s === 's01') { o.capY = 1520; o.bubble = { at: [GX + 0.1, F2 + 1.7, GZ], l1: 'TOILET PAPER!', l2: '48 ROLLS. ON SALE!', ink: '#c4501a', bg: '#fff2e0', fs: 54, w: 560, italic: true, dx: 60 }; }
     if (s === 's09' && t > st(9) + 0.02 && t < we(9, 3) + 0.4) o.bubble = { at: [garyX9(t), F2 + 1.7, GZ], l1: 'just one', l2: 'more pack...', ink: '#3a4a7a', bg: '#e8eeff', fs: 62, w: 440, italic: true, dx: -100 };
     return o;
   };

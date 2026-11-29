@@ -2,7 +2,7 @@
   "lang": "en-us",
   "sentences": [
     [
-      "[excited] Forty-eight rolls. On sale!",
+      "[excited] Forty-eight rolls of toilet paper. On sale!",
       0.15,
       "gary"
     ],
@@ -56,7 +56,7 @@
     "gary": "xr4"
   },
   "gain_db": {
-    "9": 7
+    "9": 10
   },
   "tone": "deadpan",
   "voice": "xr10",
