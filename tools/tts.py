@@ -41,7 +41,47 @@ def out_name(vid, script):
     h = hashlib.sha1((key + "|" + CFG["model"] + "|" + full_text(script) + (f"|seed{script['seed']}" if script.get("seed") is not None else "")).encode()).hexdigest()[:10]
     return f"{vid}-{key}-{h}", key
 
+# ---- several voices (owner 29/11/2026: "when another person speaks the voice must change, a totally different one") ----
+# script.json: "cast": {"kevin": "xr8", "you": "xr9"} and a sentence gets a 3rd item with its speaker:
+#   ["Enjoy your meal!", 0.2, "kevin"]. Sentences without it are the narrator ("voice").
+# One ElevenLabs take per speaker (all that speaker's lines, in order); voice.py slices every take into its
+# sentences and interleaves them in script order. Without "cast" nothing changes (one take, same file name).
+def speaker_of(sent):
+    return sent[2] if len(sent) > 2 and sent[2] else "narrator"
+
+def takes(vid, script):
+    cast = script.get("cast") or {}
+    if not cast:
+        name, key = out_name(vid, script)
+        return [dict(speaker="narrator", key=key, name=name, idx=list(range(len(script["sentences"]))), text=full_text(script))]
+    base = script.get("tts_id", vid); out = []
+    order = ["narrator"] + [k for k in cast if k != "narrator"]
+    for sp in order:
+        idx = [i for i, s in enumerate(script["sentences"]) if speaker_of(s) == sp]
+        if not idx: continue
+        key = pick_voice(vid, script) if sp == "narrator" else cast[sp]
+        if key not in CFG["voices"] or CFG["voices"][key].get("deleted"): sys.exit(f"cast voice {key} for {sp} is not available")
+        text = " ".join(script["sentences"][i][0].strip() for i in idx)
+        seed = script.get("seed")
+        h = hashlib.sha1((key + "|" + CFG["model"] + "|" + text + (f"|seed{seed}" if seed is not None else "")).encode()).hexdigest()[:10]
+        out.append(dict(speaker=sp, key=key, name=f"{base}-{sp}-{key}-{h}", idx=idx, text=text))
+    return out
+
 def request(vid):
+    script = json.load(open(f"{ROOT}/videos/{vid}/script.json"))
+    if script.get("cast"):
+        reqs = []
+        for tk in takes(vid, script):
+            v = CFG["voices"][tk["key"]]
+            body = {"text": tk["text"], "model_id": CFG["model"], "voice_settings": {"stability": v.get("stability", 0.5), "similarity_boost": 0.8}}
+            if script.get("seed") is not None: body["seed"] = int(script["seed"])
+            reqs.append({"speaker": tk["speaker"], "voice_id": v["voice_id"], "out_name": tk["name"],
+                         "payload_b64": base64.b64encode(json.dumps(body, ensure_ascii=False).encode()).decode()})
+            print(f"# {tk['speaker']}: voice {tk['key']} = {v['name']}  ({len(tk['text'])} chars)", file=sys.stderr)
+        print(json.dumps(reqs, indent=1)); return
+    _request_single(vid)
+
+def _request_single(vid):
     script = json.load(open(f"{ROOT}/videos/{vid}/script.json"))
     name, key = out_name(vid, script)
     v = CFG["voices"][key]

@@ -105,6 +105,113 @@ def elevenlabs():
     [print(m["i"], m["start"], m["end"], m["text"][:40]) for m in meta]
     return True
 
+def multi():
+    """Several speakers (script "cast", owner 29/11/2026): one take per speaker, each sliced into its sentences at the
+    quietest point between them, every take levelled to the same loudness, then interleaved in script order."""
+    sr = 24000; takes = TTS.takes(VID, cfg); segs = {}
+    for tk in takes:
+        mp3, js = f"{ROOT}/tts/{tk['name']}.mp3", f"{ROOT}/tts/{tk['name']}.json"
+        if not (os.path.exists(mp3) and os.path.exists(js)):
+            print(f"WARNING: no ElevenLabs audio at tts/{tk['name']}.* -> run `python tools/tts.py request {VID}` + Make XR-07 (one run per speaker), then git pull")
+            return False
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+        a = np.frombuffer(pcm, dtype=np.float32).copy()
+        fr = int(0.02 * sr); en = np.array([np.sqrt(np.mean(a[i:i + fr] ** 2)) for i in range(0, len(a) - fr, fr)])
+        act = en[en > 10 ** (-40 / 20)]; a = a * (0.1 / (np.sqrt(np.mean(act ** 2)) if len(act) else 0.1))   # same level for every voice
+        al = json.load(open(js)); chars = base64.b64decode(al["chars_b64"]).decode("utf-8"); cs, ce = al["s"], al["e"]
+        text = tk["text"]
+        if chars == text: amap = list(range(len(text)))
+        else:
+            amap = [None] * len(text)
+            for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, text, chars, autojunk=False).get_opcodes():
+                if tag == "equal":
+                    for k in range(i2 - i1): amap[i1 + k] = j1 + k
+            last = 0
+            for k in range(len(text)):
+                if amap[k] is None: amap[k] = last
+                last = amap[k]
+        T = lambda k, arr: float(arr[min(amap[k], len(arr) - 1)])
+        sents = []; off = 0
+        for i in tk["idx"]:
+            txt = S[i][0].strip(); blank = TAG.sub(lambda m: " " * len(m.group(0)), txt)
+            ws = [(m.group(0), off + m.start(), off + m.end() - 1) for m in re.finditer(r"\S+", blank)]
+            sents.append(dict(i=i, words=[dict(w=w, s=T(i0, cs), e=T(i1, ce)) for w, i0, i1 in ws], first_char=T(off, cs)))
+            off += len(txt) + 1
+        L = len(a) / sr
+        def quietest(t0, t1):
+            i0, i1 = max(0, int(t0 * sr)), min(len(a), int(t1 * sr)); w = int(0.01 * sr)
+            if i1 - i0 <= w: return (t0 + t1) / 2
+            e = np.convolve(a[i0:i1] ** 2, np.ones(w) / w, mode="valid"); return (i0 + int(np.argmin(e)) + w // 2) / sr
+        lv = lambda x: 20 * np.log10(np.sqrt(np.mean(a[max(0, int((x - 0.01) * sr)):int((x + 0.01) * sr)] ** 2)) + 1e-9)
+        cuts = [quietest(max(0.0, sents[0]["first_char"] - 0.25), sents[0]["words"][0]["s"] + 0.02)]
+        for k in range(1, len(sents)):
+            e0, s1 = sents[k - 1]["words"][-1]["e"], sents[k]["words"][0]["s"]
+            c = quietest(min(e0, s1) - 0.04, max(e0, s1) + 0.12)
+            if lv(c) > -40: c = quietest(max(sents[k - 1]["words"][-1]["s"] + 0.08, min(e0, s1) - 0.7), max(e0, s1) + 0.12)
+            cuts.append(c)
+        cuts.append(L)
+        for k, se in enumerate(sents):
+            c0, c1 = cuts[k], cuts[k + 1]; seg = a[int(c0 * sr):int(c1 * sr)].copy()
+            if k == len(sents) - 1:   # end of a take: drop the long tail of silence (keep 0.35 s after the last word, faded)
+                c1 = min(c1, se["words"][-1]["e"] + 0.35); seg = a[int(c0 * sr):int(c1 * sr)].copy()
+            fz = min(int(0.006 * sr), len(seg) // 4); ramp = np.linspace(0, 1, fz)
+            if fz: seg[:fz] *= ramp; seg[-fz:] *= ramp[::-1]
+            if k == len(sents) - 1: n = min(int(0.12 * sr), len(seg) // 3); seg[-n:] *= np.linspace(1, 0, n)
+            segs[se["i"]] = dict(seg=seg, words=[dict(w=w["w"], s=w["s"] - c0, e=w["e"] - c0) for w in se["words"]],
+                                 lead=se["words"][0]["s"] - c0, trail=c1 - se["words"][-1]["e"], speaker=tk["speaker"], key=tk["key"], tts=tk["name"])
+    g0 = segs[0]
+    if g0["lead"] > 0.1:   # the first word must start almost at frame 0 (opening rule): trim a leading audio-tag breath
+        cut = int((g0["lead"] - 0.04) * sr); g0["seg"] = g0["seg"][cut:].copy(); n0 = min(int(0.006 * sr), len(g0["seg"]) // 4)
+        g0["seg"][:n0] *= np.linspace(0, 1, n0); g0["words"] = [dict(w=w["w"], s=w["s"] - cut / sr, e=w["e"] - cut / sr) for w in g0["words"]]; g0["lead"] = 0.04
+    from scipy import signal as SG
+    for k, f in (cfg.get("fx") or {}).items():   # "fx": {"10": "radio"} -> drive-thru speaker / phone / headset sound
+        g = segs[int(k) - 1]
+        if f == "radio":
+            b, a2 = SG.butter(4, [350 / (sr / 2), 3200 / (sr / 2)], "band"); x = SG.lfilter(b, a2, g["seg"]) * 2.2
+            y = np.tanh(x * 1.6) / np.tanh(1.6); y = y * (0.085 / max(1e-6, np.sqrt(np.mean(y[np.abs(y) > 0.01] ** 2))))
+            g["seg"] = np.clip(y, -0.95, 0.95).astype(np.float32)
+    out = [np.zeros(int(sr * 0.03), dtype=np.float32)]; t = 0.03; meta = []; seams = []
+    n = len(S)
+    for i in range(n):
+        g = segs[i]; sh = t
+        ws = [dict(w=w["w"], s=round(w["s"] + sh, 3), e=round(w["e"] + sh, 3)) for w in g["words"]]
+        meta.append(dict(i=i + 1, text=clean(S[i][0]), start=ws[0]["s"], end=ws[-1]["e"], words=ws, gaps=1, punct=1, speaker=g["speaker"], voice=g["key"]))
+        nat = (g["trail"] + segs[i + 1]["lead"]) if i + 1 < n else 0
+        extra = max(0.0, S[i][1] - nat)
+        out.append(g["seg"]); out.append(np.zeros(int(sr * extra), dtype=np.float32)); seams.append(round(t + len(g["seg"]) / sr, 4)); t += len(g["seg"]) / sr + extra
+    audio = np.concatenate(out).astype(np.float32); audio = audio / np.abs(audio).max() * 0.9
+    allw = [w for m in meta for w in m["words"]]
+    lvl = lambda t0, t1: 20 * np.log10(np.sqrt(np.mean(audio[int(t0 * sr):max(int(t0 * sr) + 1, int(t1 * sr))] ** 2)) + 1e-9)
+    for k, w in enumerate(allw):   # a word whose timestamp window is silent starts at the next onset (same rule as one voice)
+        if lvl(w["s"], w["e"]) > -42: continue
+        lim = allw[k + 1]["e"] if k + 1 < len(allw) else len(audio) / sr
+        t = w["s"]
+        while t < lim and lvl(t, t + 0.01) < -36: t += 0.01
+        if t < lim:
+            d = round(t - 0.02 - w["s"], 3); nxt = allw[k + 1]["s"] if k + 1 < len(allw) else 1e9
+            w["s"] = round(w["s"] + d, 3); w["e"] = round(max(w["s"] + 0.12, min(w["e"] + d, nxt)), 3)
+        if k + 1 < len(allw) and allw[k + 1]["s"] < w["e"]: allw[k + 1]["s"] = w["e"]
+    for k in range(1, len(allw)):
+        if allw[k]["s"] < allw[k - 1]["s"]: allw[k]["s"] = allw[k - 1]["s"]
+        if allw[k]["e"] < allw[k]["s"]: allw[k]["e"] = allw[k]["s"]
+    for m in meta: m["start"], m["end"] = m["words"][0]["s"], m["words"][-1]["e"]
+    for k, g in (cfg.get("gain_db") or {}).items():
+        m = meta[int(k) - 1]; a0 = int(max(0, m["start"] - 0.08) * sr); a1 = int(min(len(audio) / sr, m["end"] + 0.25) * sr)
+        ramp = np.ones(a1 - a0); nn = min(int(0.03 * sr), len(ramp) // 4); ramp[:nn] = np.linspace(0, 1, nn); ramp[-nn:] = np.linspace(1, 0, nn)
+        audio[a0:a1] = audio[a0:a1] * (1 + (10 ** (g / 20) - 1) * ramp)
+    audio = np.clip(audio, -0.99, 0.99)
+    sf.write(f"{OUT}/voice.wav", audio, sr)
+    key = TTS.pick_voice(VID, cfg); v = TTS.CFG["voices"][key]
+    json.dump(dict(total=round(meta[-1]["end"] + 1.1, 3), voice=key, voice_key=key, voice_name=v["name"], engine="elevenlabs:" + TTS.CFG["model"],
+                   cast={tk["speaker"]: tk["key"] for tk in takes}, tts_file=[f"tts/{tk['name']}.mp3" for tk in takes],
+                   seams=seams[:-1], sentences=meta), open(f"{OUT}/timing.json", "w"), indent=1)
+    print("elevenlabs multi-voice", {tk["speaker"]: tk["key"] for tk in takes}, "total", round(meta[-1]["end"] + 1.1, 2))
+    [print(m["i"], m["speaker"], m["voice"], m["start"], m["end"], m["text"][:40]) for m in meta]
+    return True
+
+if "--kokoro" not in sys.argv and cfg.get("cast"):
+    sys.exit(0 if multi() else 1)
+
 if "--kokoro" not in sys.argv and elevenlabs():
     sys.exit(0)
 

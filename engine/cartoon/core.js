@@ -299,8 +299,8 @@ const capEl = document.getElementById('cap'), titleEl = document.getElementById(
 if (clean) capEl.style.display = titleEl.style.display = 'none';
 const KEY = new Set((S.KEY || []).map((k) => k.toLowerCase()));
 const chunks = [];
-for (const s of sen) { let cur = [];
-  const flush = () => { if (cur.length) { chunks.push({ s: cur[0].s, e: cur[cur.length - 1].e, words: cur.map((w) => w.w) }); cur = []; } };
+for (const s of sen) { let cur = []; const sp = s.speaker || 'narrator';   // speaker -> caption colour (owner 29/11/2026, S.SPEAKERS)
+  const flush = () => { if (cur.length) { chunks.push({ s: cur[0].s, e: cur[cur.length - 1].e, words: cur.map((w) => w.w), sp }); cur = []; } };
   for (const w of s.words) { if (cur.length && (cur.map((x) => x.w).join(' ') + ' ' + w.w).replace(/[.,!?…]/g, '').length > 12) flush(); cur.push(w); if (cur.length >= 3 || /[,.!?]$/.test(w.w)) flush(); }
   flush(); }
 for (let i = 0; i < chunks.length - 1; i++) if (chunks[i + 1].s - chunks[i].e < 0.4) chunks[i].e = chunks[i + 1].s;
@@ -341,6 +341,7 @@ window.renderAt = (T) => {
   const ch = chunks.find((c) => T >= c.s - 0.03 && T < c.e - 0.03) || (chunks.length && T < chunks[0].s ? chunks[0] : null);
   if (ch && !ui.noCap) { const k = T < ch.s ? 1 : (T - ch.s + 0.03) / 0.12;
     capEl.innerHTML = ch.words.map((w) => { const b = w.replace(/[.,:!…]/g, '').replace(/\.\.\.$/, ''); return KEY.has(b.toLowerCase().replace(/[?]/g, '')) ? `<span class="y">${b}</span>` : b; }).join(' ');
+    capEl.style.color = (S.SPEAKERS && S.SPEAKERS[ch.sp]) || '';
     fit(capEl, 760); capEl.style.opacity = 1; capEl.style.transform = `scale(${0.82 + 0.18 * back(k)})`; }
   else capEl.style.opacity = 0;
   // ---------- automatic frame audit (tools/render.py stores it, tools/qa.py judges it) ----------

@@ -1,18 +1,18 @@
 {
   "content_id": "xr-033",
   "repo_id": "xr033-drive-thru-kevin",
-  "sha256": "be3fc3ae06b7be4a18043541893ec62dec301c0841fc822a930b7fbf6afb7e48",
-  "file_size_bytes": 10462754,
-  "duration_seconds": 18.072,
+  "sha256": "157204cd8550e324dfd4130deac51a3ac5f03bcd395a49900a0435b3dff36bde",
+  "file_size_bytes": 12781505,
+  "duration_seconds": 22.604,
   "width": 1080,
   "height": 1920,
   "video_codec": "h264",
   "audio_codec": "aac",
-  "fps": 29.965,
-  "video_bit_rate": 4496657,
+  "fps": 29.972,
+  "video_bit_rate": 4388041,
   "faststart": true,
   "title_youtube": "Do not launch the drive-thru guy into space",
-  "description_youtube": "Earth's escape velocity is about 25,000 miles per hour (NASA lists 11.186 km per second): fast enough to leave the planet and never fall back.\n\nSo, at the drive-thru: \"Thanks\" is correct. \"You too\" is weird, but legal. Launching Kevin out the window at escape velocity is not on the list. For the record, cartoon Kevin is fine. He has the fries. He is just very far away.\n\nSources:\n- NASA Goddard (NSSDC): Earth Fact Sheet (escape velocity 11.186 km/s, about 25,000 mph): https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\n- Smithsonian National Air and Space Museum, How Things Fly: what speed does a spacecraft need to escape Earth's gravity (about 25,000 mph): https://howthingsfly.si.edu/ask-an-explainer/what-speed-spacecraft-has-reach-it-escapes-earths-gravitational-field-and-able-trav\n\n#drivethru #uselessfacts #escapevelocity #youtoo",
+  "description_youtube": "Earth's escape velocity is about 25,000 miles per hour (NASA lists 11.186 km per second): fast enough to leave the planet and never fall back.\n\nThe drive-thru worker says \"Enjoy your meal.\" You say \"You too.\" It's weird, but legal. The right move is to drive away forever. Launching the only witness out the window is not on the list. For the record, cartoon Kevin is fine. He has the fries. He is just very far away, and still polite.\n\nSources:\n- NASA Goddard (NSSDC): Earth Fact Sheet (escape velocity 11.186 km/s, about 25,000 mph): https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\n- Smithsonian National Air and Space Museum, How Things Fly: what speed does a spacecraft need to escape Earth's gravity (about 25,000 mph): https://howthingsfly.si.edu/ask-an-explainer/what-speed-spacecraft-has-reach-it-escapes-earths-gravitational-field-and-able-trav\n\n#drivethru #uselessfacts #escapevelocity #youtoo",
   "caption_instagram": "\"You too\" is legal. This is not. #drivethru #uselessfacts",
   "tags": [
     "escape velocity",
@@ -45,8 +45,6 @@
   "publishing_targets": [
     "youtube"
   ],
-  "publish_time_local": "18:55",
-  "checks_failed": [],
-  "status": "hold",
-  "hold_reason": "owner 29/11/2026: rework with a different voice for each speaker (Kevin, customer); do not publish this version"
+  "publish_time_local": "20:41",
+  "checks_failed": []
 }

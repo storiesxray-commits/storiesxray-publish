@@ -9,7 +9,7 @@
     "youtube"
   ],
   "title": "Do not launch the drive-thru guy into space",
-  "description": "Earth's escape velocity is about 25,000 miles per hour (NASA lists 11.186 km per second): fast enough to leave the planet and never fall back.\n\nSo, at the drive-thru: \"Thanks\" is correct. \"You too\" is weird, but legal. Launching Kevin out the window at escape velocity is not on the list. For the record, cartoon Kevin is fine. He has the fries. He is just very far away.\n\nSources:\n- NASA Goddard (NSSDC): Earth Fact Sheet (escape velocity 11.186 km/s, about 25,000 mph): https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\n- Smithsonian National Air and Space Museum, How Things Fly: what speed does a spacecraft need to escape Earth's gravity (about 25,000 mph): https://howthingsfly.si.edu/ask-an-explainer/what-speed-spacecraft-has-reach-it-escapes-earths-gravitational-field-and-able-trav\n\n#drivethru #uselessfacts #escapevelocity #youtoo",
+  "description": "Earth's escape velocity is about 25,000 miles per hour (NASA lists 11.186 km per second): fast enough to leave the planet and never fall back.\n\nThe drive-thru worker says \"Enjoy your meal.\" You say \"You too.\" It's weird, but legal. The right move is to drive away forever. Launching the only witness out the window is not on the list. For the record, cartoon Kevin is fine. He has the fries. He is just very far away, and still polite.\n\nSources:\n- NASA Goddard (NSSDC): Earth Fact Sheet (escape velocity 11.186 km/s, about 25,000 mph): https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\n- Smithsonian National Air and Space Museum, How Things Fly: what speed does a spacecraft need to escape Earth's gravity (about 25,000 mph): https://howthingsfly.si.edu/ask-an-explainer/what-speed-spacecraft-has-reach-it-escapes-earths-gravitational-field-and-able-trav\n\n#drivethru #uselessfacts #escapevelocity #youtoo",
   "tags": [
     "escape velocity",
     "drive thru",
@@ -38,21 +38,27 @@
       "url": "https://howthingsfly.si.edu/ask-an-explainer/what-speed-spacecraft-has-reach-it-escapes-earths-gravitational-field-and-able-trav"
     }
   ],
-  "human_angle": "Uses the most universal awkward moment in America (answering \"You too\" when the drive-thru worker says \"Enjoy your meal\") as a manners guide, and measures the wrong answer in the real number NASA gives for leaving Earth: 25,000 mph.",
-  "promise_check": "0:00 'ENJOY YOUR MEAL.' at the pickup window, roof catapult already on the car; 0:06 'YOU TOO.' bubble and LEGAL stamp; 0:09 the catapult scoops Kevin out the window; 0:10-0:12 counter climbs to 25,000 MPH; 0:12 he leaves Earth (ESCAPE VELOCITY); 0:15 FRIES: 0; 0:16 Kevin floats in space, alive, waving.",
+  "human_angle": "Turns the most universal awkward moment in America (answering \"You too\" when the drive-thru worker says \"Enjoy your meal\") into a chain with a reason: the embarrassment makes you want to get rid of the only witness, and the wrong way to do it is measured with the real number NASA gives for leaving Earth, 25,000 mph. Each person speaks with their own voice.",
+  "promise_check": "0:00 Kevin (his own voice) says 'Enjoy your meal!' at the pickup window, catapult already on the car; 0:01 the customer (her own voice) answers 'You too!'; 0:04 LEGAL stamp; 0:05 RIGHT MOVE: she drives away; 0:08 WRONG MOVE + WITNESS tag; 0:10 the catapult launches Kevin out the window; 0:11-0:13 counter climbs to 25,000 MPH; 0:14 ESCAPE VELOCITY; 0:16 WITNESSES: 0; 0:17 FRIES: 0; 0:19 Kevin floats in space, alive; 0:20 he says 'Enjoy your meal!' again through his headset.",
   "experiment": {
     "engine": "hyperframes",
     "format": "useless_facts",
     "variant": "D_overreaction",
     "ending": "bizarre_survive",
     "cta": false,
-    "opening": "quote",
+    "opening": "character_line",
     "voice": "xr12",
     "tone": "deadpan",
     "duration": "short",
     "hook_type": "situation",
     "topic_type": "evergreen",
-    "loop": "framing"
+    "loop": "framing",
+    "cast": {
+      "narrator": "xr12",
+      "kevin": "xr8",
+      "you": "xr9"
+    },
+    "multi_voice": true
   },
   "seo": {
     "keyword": "escape velocity",
@@ -89,19 +95,19 @@
     ]
   },
   "qa_words_ok": [
-    "NASA",
-    "mph",
+    "Kevin",
     "MPH",
-    "km",
-    "uselessfacts",
+    "NASA",
+    "NSSDC",
     "drivethru",
     "escapevelocity",
-    "youtoo",
-    "Kevin",
-    "NSSDC"
+    "km",
+    "mph",
+    "uselessfacts",
+    "youtoo"
   ],
   "thumbnail": {
-    "time": 1.6,
+    "time": 0.8,
     "zoom": 1.2,
     "focus": [
       0.55,
@@ -128,11 +134,11 @@
     "variants": [
       {},
       {
-        "time": 8.93,
+        "time": 10.62,
         "zoom": 1.3,
         "focus": [
-          0.6,
-          0.55
+          0.45,
+          0.5
         ],
         "protect": [
           80,
@@ -148,7 +154,7 @@
         "text_y": 1200
       },
       {
-        "time": 10.9,
+        "time": 12.5,
         "zoom": 1.15,
         "focus": [
           0.5,
@@ -176,8 +182,7 @@
     "design_note": "HUMAN.md §2 / PLAYBOOK 28/11: design (e), 1-2 words, no circle, rays, badge or red box, text at the BOTTOM, light warm frame (peach sky, cream kitchen)."
   },
   "id": "xr033-drive-thru-kevin",
-  "duration_s": 18.07,
-  "status": "hold",
-  "publish_time_local": "18:55",
-  "hold_reason": "owner 29/11/2026: rework with a different voice for each speaker (Kevin, customer); do not publish this version"
+  "duration_s": 22.6,
+  "status": "ready",
+  "publish_time_local": "20:41"
 }

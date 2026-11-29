@@ -280,7 +280,9 @@
     const chunks = [];
     for (const s of tm.sentences) { let cur = [];
       const flush = () => { if (cur.length) { chunks.push({ s: cur[0].s, e: cur[cur.length - 1].e, words: cur.map((w) => w.w) }); cur = []; } };
+      const sp = s.speaker || "narrator";
       for (const w of s.words) { if (cur.length && (cur.map((x) => x.w).join(" ") + " " + w.w).replace(/[.,!?…]/g, "").length > 12) flush(); cur.push(w); if (cur.length >= 3 || /[,.!?]$/.test(w.w)) flush(); }
+      for (let k = chunks.length - 1; k >= 0 && chunks[k].sp == null; k--) chunks[k].sp = sp;
       flush(); }
     for (let i = 0; i < chunks.length - 1; i++) if (chunks[i + 1].s - chunks[i].e < 0.4) chunks[i].e = chunks[i + 1].s;
     const shots = window.SHOTS || [];
@@ -296,6 +298,7 @@
       const txt = ch.words.join(" ").replace(/\.\.\.$/, "…");
       if (el.textContent !== txt) el.textContent = txt;
       const k = Math.min(1, Math.max(0, (t - ch.s + 0.03) / 0.1));
+      if (opt.colors) el.style.color = opt.colors[ch.sp] || opt.colors.narrator || "";   // one caption colour per speaker (owner 29/11/2026)
       el.style.opacity = 1;   // always fully opaque (reviewer 22/11: faded subtitles read as ghosted)
       el.style.top = capY(t) + "px";
       el.style.transform = `scale(${(0.94 + 0.06 * k).toFixed(3)})`;
