@@ -1,0 +1,182 @@
+{
+  "render_style": "hyperframes",
+  "language": "en-US",
+  "category": "Comedy",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
+  ],
+  "title": "Do not launch the drive-thru guy into space",
+  "description": "Earth's escape velocity is about 25,000 miles per hour (NASA lists 11.186 km per second): fast enough to leave the planet and never fall back.\n\nSo, at the drive-thru: \"Thanks\" is correct. \"You too\" is weird, but legal. Launching Kevin out the window at escape velocity is not on the list. For the record, cartoon Kevin is fine. He has the fries. He is just very far away.\n\nSources:\n- NASA Goddard (NSSDC): Earth Fact Sheet (escape velocity 11.186 km/s, about 25,000 mph): https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\n- Smithsonian National Air and Space Museum, How Things Fly: what speed does a spacecraft need to escape Earth's gravity (about 25,000 mph): https://howthingsfly.si.edu/ask-an-explainer/what-speed-spacecraft-has-reach-it-escapes-earths-gravitational-field-and-able-trav\n\n#drivethru #uselessfacts #escapevelocity #youtoo",
+  "tags": [
+    "escape velocity",
+    "drive thru",
+    "enjoy your meal you too",
+    "saying you too to the waiter",
+    "awkward you too",
+    "how fast is escape velocity",
+    "25000 mph",
+    "escape velocity of earth in mph",
+    "drive thru worker",
+    "fast food fries",
+    "deadpan comedy",
+    "useless facts",
+    "awkward social moments"
+  ],
+  "pinned_comment": "Looking this up, I learned NASA lists Earth's escape velocity as 11.186 km per second. That's roughly 7 miles every single second, Kevin and the fries included.",
+  "series": "Useless Facts",
+  "caption_instagram": "\"You too\" is legal. This is not. #drivethru #uselessfacts",
+  "sources": [
+    {
+      "title": "NASA Goddard (NSSDC): Earth Fact Sheet (escape velocity 11.186 km/s, about 25,000 mph)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "title": "Smithsonian National Air and Space Museum, How Things Fly: what speed does a spacecraft need to escape Earth's gravity (about 25,000 mph)",
+      "url": "https://howthingsfly.si.edu/ask-an-explainer/what-speed-spacecraft-has-reach-it-escapes-earths-gravitational-field-and-able-trav"
+    }
+  ],
+  "human_angle": "Uses the most universal awkward moment in America (answering \"You too\" when the drive-thru worker says \"Enjoy your meal\") as a manners guide, and measures the wrong answer in the real number NASA gives for leaving Earth: 25,000 mph.",
+  "promise_check": "0:00 'ENJOY YOUR MEAL.' at the pickup window, roof catapult already on the car; 0:06 'YOU TOO.' bubble and LEGAL stamp; 0:09 the catapult scoops Kevin out the window; 0:10-0:12 counter climbs to 25,000 MPH; 0:12 he leaves Earth (ESCAPE VELOCITY); 0:15 FRIES: 0; 0:16 Kevin floats in space, alive, waving.",
+  "experiment": {
+    "engine": "hyperframes",
+    "format": "useless_facts",
+    "variant": "D_overreaction",
+    "ending": "bizarre_survive",
+    "cta": false,
+    "opening": "quote",
+    "voice": "xr12",
+    "tone": "deadpan",
+    "duration": "short",
+    "hook_type": "situation",
+    "topic_type": "evergreen",
+    "loop": "framing"
+  },
+  "seo": {
+    "keyword": "escape velocity",
+    "playlist": "Useless Facts",
+    "title_alts": [
+      "The right answer to 'Enjoy your meal' (it's not this)",
+      "Escape velocity, explained at a drive-thru"
+    ],
+    "questions": [
+      {
+        "q": "What should you say when a server says 'Enjoy your meal'?",
+        "a": "'Thanks' or 'Thank you' is the usual answer. Saying 'You too' by accident is extremely common and harmless."
+      },
+      {
+        "q": "What is Earth's escape velocity in mph?",
+        "a": "About 25,000 miles per hour. NASA's Earth Fact Sheet lists 11.186 kilometers per second."
+      },
+      {
+        "q": "What does escape velocity mean?",
+        "a": "It is the speed an object needs to break free of a planet's gravity without any more push, so it never falls back."
+      }
+    ],
+    "demand": [
+      {
+        "query": "waiter says enjoy your meal you say you too",
+        "evidence": "Long-running humor and etiquette pieces about the accidental 'You too' (Medium 'Waiter Quits Job to Enjoy Dinner with Customer Who Accidentally Said You Too'; The Allusionist episode 'Enjoy')",
+        "url": "https://medium.com/humordarling/waiter-quits-job-to-enjoy-dinner-with-customer-who-accidentally-said-you-too-a206c3d8c3d"
+      },
+      {
+        "query": "why does a rocket have to go 25000 mph",
+        "evidence": "Explainers answering it from Georgia Tech, the Smithsonian (How Things Fly) and Northwestern",
+        "url": "https://howthingsfly.si.edu/ask-an-explainer/what-speed-spacecraft-has-reach-it-escapes-earths-gravitational-field-and-able-trav"
+      }
+    ]
+  },
+  "qa_words_ok": [
+    "NASA",
+    "mph",
+    "MPH",
+    "km",
+    "uselessfacts",
+    "drivethru",
+    "escapevelocity",
+    "youtoo",
+    "Kevin",
+    "NSSDC"
+  ],
+  "thumbnail": {
+    "time": 1.6,
+    "zoom": 1.2,
+    "focus": [
+      0.55,
+      0.62
+    ],
+    "protect": [
+      200,
+      380,
+      1040,
+      1110
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "tilt": -4,
+    "text_y": 1200,
+    "lines": [
+      {
+        "text": "YOU TOO?",
+        "color": "#FFD23A"
+      }
+    ],
+    "glow": "#FF9A3C",
+    "variants": [
+      {},
+      {
+        "time": 8.93,
+        "zoom": 1.3,
+        "focus": [
+          0.6,
+          0.55
+        ],
+        "protect": [
+          80,
+          250,
+          1000,
+          1150
+        ],
+        "lines": [
+          {
+            "text": "YOU TOO"
+          }
+        ],
+        "text_y": 1200
+      },
+      {
+        "time": 10.9,
+        "zoom": 1.15,
+        "focus": [
+          0.5,
+          0.52
+        ],
+        "protect": [
+          150,
+          250,
+          950,
+          1160
+        ],
+        "lines": [
+          {
+            "text": "25,000 MPH",
+            "color": "#FFD23A"
+          }
+        ],
+        "text_y": 1200,
+        "glow": "#7FC4FF"
+      }
+    ],
+    "pick": 0,
+    "saturation": 1.08,
+    "contrast": 1.06,
+    "design_note": "HUMAN.md §2 / PLAYBOOK 28/11: design (e), 1-2 words, no circle, rays, badge or red box, text at the BOTTOM, light warm frame (peach sky, cream kitchen)."
+  },
+  "id": "xr033-drive-thru-kevin",
+  "duration_s": 18.07,
+  "status": "ready",
+  "publish_time_local": "18:55"
+}

@@ -1,0 +1,50 @@
+{
+  "content_id": "xr-033",
+  "repo_id": "xr033-drive-thru-kevin",
+  "sha256": "be3fc3ae06b7be4a18043541893ec62dec301c0841fc822a930b7fbf6afb7e48",
+  "file_size_bytes": 10462754,
+  "duration_seconds": 18.072,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 29.965,
+  "video_bit_rate": 4496657,
+  "faststart": true,
+  "title_youtube": "Do not launch the drive-thru guy into space",
+  "description_youtube": "Earth's escape velocity is about 25,000 miles per hour (NASA lists 11.186 km per second): fast enough to leave the planet and never fall back.\n\nSo, at the drive-thru: \"Thanks\" is correct. \"You too\" is weird, but legal. Launching Kevin out the window at escape velocity is not on the list. For the record, cartoon Kevin is fine. He has the fries. He is just very far away.\n\nSources:\n- NASA Goddard (NSSDC): Earth Fact Sheet (escape velocity 11.186 km/s, about 25,000 mph): https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\n- Smithsonian National Air and Space Museum, How Things Fly: what speed does a spacecraft need to escape Earth's gravity (about 25,000 mph): https://howthingsfly.si.edu/ask-an-explainer/what-speed-spacecraft-has-reach-it-escapes-earths-gravitational-field-and-able-trav\n\n#drivethru #uselessfacts #escapevelocity #youtoo",
+  "caption_instagram": "\"You too\" is legal. This is not. #drivethru #uselessfacts",
+  "tags": [
+    "escape velocity",
+    "drive thru",
+    "enjoy your meal you too",
+    "saying you too to the waiter",
+    "awkward you too",
+    "how fast is escape velocity",
+    "25000 mph",
+    "escape velocity of earth in mph",
+    "drive thru worker",
+    "fast food fries",
+    "deadpan comedy",
+    "useless facts",
+    "awkward social moments"
+  ],
+  "series": "Useless Facts",
+  "sources": [
+    {
+      "title": "NASA Goddard (NSSDC): Earth Fact Sheet (escape velocity 11.186 km/s, about 25,000 mph)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "title": "Smithsonian National Air and Space Museum, How Things Fly: what speed does a spacecraft need to escape Earth's gravity (about 25,000 mph)",
+      "url": "https://howthingsfly.si.edu/ask-an-explainer/what-speed-spacecraft-has-reach-it-escapes-earths-gravitational-field-and-able-trav"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "18:55",
+  "checks_failed": []
+}

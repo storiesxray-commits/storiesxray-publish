@@ -41,7 +41,7 @@ Ideas B (verificar fichas antes de escribir):
 4. Remate por **orden invertido de pérdidas**: primero lo trivial, después lo importante, seco ("Otherwise, you'll probably lose the window. And Grandma."). Este truco (bathos) sirve en todas las variantes.
 Cartoon puro y físicamente imposible (sale volando y queda en órbita, saluda desde la ventanilla de la Estación Espacial): nunca golpe realista, nunca sangre, la víctima se ve bien al final. Cuenta como "sobrevive bizarro" si la víctima aparece viva en el espacio.
 Ideas D (EE. UU.; verificar la cifra):
-- El mozo dice "Enjoy your meal" → "You too" es incómodo pero correcto → no catapultarlo por la ventana del drive-thru a velocidad de escape (~25.000 mph) → "you lose the fries. And Kevin from the drive-thru."
+- (usada en xr033, U08) El mozo dice "Enjoy your meal" → "You too" es incómodo pero correcto → no catapultarlo por la ventana del drive-thru a velocidad de escape (~25.000 mph) → "you lose the fries. And Kevin from the drive-thru."
 - El conductor de Uber pregunta "How's your day going?" → "Good, you?" → no salir eyectado por el techo solar a Mach 1 (767 mph) → "you lose your five stars. And the sunroof."
 - Alguien estornuda → "Bless you" → no una manguera de bomberos a la presión de la ficha → "you lose the coworker. And the PowerPoint."
 - Tu tía pregunta "So when are you getting married?" en Thanksgiving → "Soon, Aunt Linda" → no lanzarle el pavo de 20 libras a 100 mph → "you lose the turkey. And the inheritance."
@@ -103,6 +103,11 @@ Estado: `todo` → `done (xrNNN)` cuando se produce. Tomar el primer `todo` que 
 - Duración 96 min: verificar con 2 fuentes (Wikipedia / BFI) antes de producir. $20 M / 96 = $208.333 por minuto.
 - César de honor, 51.ª ceremonia, París, 26/02/2026; internet dijo que era un doble o un clon; su equipo confirmó que fue él y el delegado general de los César, Grégory Caulier, dijo que trabajó el discurso en francés durante meses (Variety 2/3/2026, au.variety.com/2026/film/news/jim-carry-clone-conspiracy-theory-denied-cesar-awards-speech-33749; KTLA 2/3/2026 "Yes, that was really Jim Carrey at the César Awards"). El pelo/barba de esa noche NO está descrito en estas fuentes: no mencionarlo salvo que se verifique.
 - Visual: figura genérica con traje amarillo y sombrero genéricos (nada de máscara verde ni personajes con copyright), escenario del teatro, pantallas de celulares con "CLONE?", sello "IT'S REALLY HIM"; vuelta al espectador en la fila del súper, nadie lo mira.
+
+### U08 · drive-thru Kevin · HyperFrames · variante D · NO MUERE · done (xr033)
+"Drive-thru Kevin says, "Enjoy your meal." The correct answer is, "Thanks." "You too" is weird, but legal. Do not launch him out the window. At twenty-five thousand miles per hour. That's escape velocity. You lose the fries. And Kevin."
+- Velocidad de escape de la Tierra 11,186 km/s ≈ 25.000 mph (NASA NSSDC, Earth Fact Sheet; Smithsonian NASM "How Things Fly").
+- Escrito desde la idea D del drive-thru (28/11/2026). Kevin queda vivo flotando en el espacio con las papas (sobrevive bizarro). Sin CTA.
 
 ## Ideas para desarrollar (verificar cifras antes de escribir)
 - La sopladora del vecino: hojas de 7 robles al techo (un roble grande ≈ 200.000 hojas: verificar).

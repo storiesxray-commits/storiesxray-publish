@@ -1,0 +1,16 @@
+{
+  "lang": "en-us",
+  "sentences": [
+    ["Drive-thru Kevin says, \"Enjoy your meal.\"", 0.2],
+    ["The correct answer is, \"Thanks.\"", 0.15],
+    ["\"You too\" is weird, but legal.", 0.25],
+    ["Do not launch him out the window.", 0.1],
+    ["At twenty-five thousand miles per hour.", 0.15],
+    ["That's escape velocity.", 0.4],
+    ["You lose the fries.", 0.35],
+    ["And Kevin. [pause]", 0.0]
+  ],
+  "tone": "deadpan",
+  "voice": "xr12",
+  "seed": 3317
+}
