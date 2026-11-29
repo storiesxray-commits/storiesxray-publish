@@ -177,6 +177,7 @@
   },
   "id": "xr033-drive-thru-kevin",
   "duration_s": 18.07,
-  "status": "ready",
-  "publish_time_local": "18:55"
+  "status": "hold",
+  "publish_time_local": "18:55",
+  "hold_reason": "owner 29/11/2026: rework with a different voice for each speaker (Kevin, customer); do not publish this version"
 }

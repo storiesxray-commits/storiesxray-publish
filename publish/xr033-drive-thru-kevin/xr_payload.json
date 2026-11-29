@@ -46,5 +46,7 @@
     "youtube"
   ],
   "publish_time_local": "18:55",
-  "checks_failed": []
+  "checks_failed": [],
+  "status": "hold",
+  "hold_reason": "owner 29/11/2026: rework with a different voice for each speaker (Kevin, customer); do not publish this version"
 }
