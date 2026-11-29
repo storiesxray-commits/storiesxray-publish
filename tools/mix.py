@@ -86,9 +86,21 @@ if MUSIC["dip"]: menv = menv * (1 - 0.92 * np.clip(1 - np.abs(t - MUSIC["dip"]) 
 menv = menv * (np.clip((TOT - t) / 0.25, 0, 1) * 0.6 + 0.4); mus = mus * menv
 v, sr = sf.read(f"{OUT}/voice.wav"); v = signal.resample_poly(v, SR // sr if SR % sr == 0 else 2, 1); v = np.pad(v, (0, max(0, N - len(v))))[:N]
 v = hp(v, 70); v = v / np.abs(v).max() * 0.89
+# THE MIRROR (BIBLE.md, Voices): the double on the phone = narrator through a phone band-pass + an 80 ms echo.
+# script.json -> "phone_filter_sentences": 0-based sentence indexes.
+_scr = json.load(open(f"{ROOT}/videos/{VID}/script.json"))
+for _k in _scr.get("phone_filter_sentences", []):
+    _w = tm["sentences"][_k]["words"]; _a, _b = int(SR * max(0, _w[0]["s"] - 0.05)), int(SR * min(TOT, _w[-1]["e"] + 0.25))
+    _seg = bp(v[_a:_b], 320, 3300) * 1.8; _d = int(SR * 0.08); _seg[_d:] += 0.45 * _seg[:-_d]
+    _x = np.clip(np.arange(_b - _a) / (0.02 * SR), 0, 1) * np.clip((_b - _a - np.arange(_b - _a)) / (0.02 * SR), 0, 1)
+    v[_a:_b] = v[_a:_b] * (1 - _x) + _seg * _x
+v = v / np.abs(v).max() * 0.89
 ve = lp(np.abs(v), 6); duck = 1 - 0.45 * np.clip(ve / 0.08, 0, 1)
 MG = 0.075
 bedL = mus * MG * duck + sfxL * duck ** 0.5; bedR = np.roll(mus, 137) * MG * duck + sfxR * duck ** 0.5
+# optional hard cut of the whole bed (THE MIRROR: "audio cuts dead when the options appear")
+if MUSIC.get("bed_cut"):
+    _c = int(SR * MUSIC["bed_cut"]); bedL[_c:] = 0; bedR[_c:] = 0
 out = np.stack([v + bedL, v + bedR], 1); out = np.tanh(out * 1.1) / 1.1; pk = np.abs(out).max(); out = out / pk * 0.95
 # owner 21/11/2026: nothing may sound cut -> 15 ms fade-in and a smooth music tail after the last word (fade to silence)
 _fi = int(0.015 * SR); out[:_fi] *= np.linspace(0, 1, _fi)[:, None]

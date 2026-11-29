@@ -78,7 +78,7 @@ def items(limit, only=None):
             "sents": sents, "style": vm.get("render_style", "toon"),
             "thumbcfg": vm.get("thumbnail") or {},
             "angle": m.get("human_angle") or vm.get("human_angle") or "",
-            "sources": [x for x in m.get("sources", []) if str(x.get("url", "")).startswith("https://")],
+            "sources": [x for x in m.get("sources", []) if str(x.get("url", "")).startswith("https://")], "mirror_fiction": m.get("series") == "THE MIRROR" and m.get("fiction") is True,
             "promise": m.get("promise_check") or "",
             "sensitive_review": m.get("sensitive_review") or "",
         })
@@ -226,7 +226,7 @@ def audit(vs, focus=None):
     for v in vs:
         if len(v["angle"].strip()) < 40:
             flag(lvl, "sin ángulo propio", "human_angle vacío o corto: ¿qué aporta que no esté en Wikipedia?", [v["id"]])
-        if len(v["sources"]) < 2:
+        if len(v["sources"]) < 2 and not v.get("mirror_fiction"):   # owner 28/11/2026: THE MIRROR is fiction, nothing to source
             flag(lvl, "menos de 2 fuentes https", "datos verificados con 2+ fuentes (BLINDAJE_YPP)", [v["id"]])
         if focus and len(v["promise"].strip()) < 20:
             flag("ROJO", "falta promise_check",

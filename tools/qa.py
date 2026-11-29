@@ -48,8 +48,12 @@ for s in tm["sentences"]:
         prev = w["s"]
 vcfg = json.load(open(f"{ROOT}/tools/voices.json"))
 tone = script.get("tone"); cast = vcfg.get("casting", {}).get(tone)
+# Owner 28/11/2026: THE MIRROR series exception (series/mirror/BIBLE.md). Narrator xr10 per the bible; the closing
+# vote screen ("SIGNAL LOST", last shot) is static and silent by design. Nothing else is relaxed.
+MIRROR = meta.get("series") == "THE MIRROR" and meta.get("fiction") is True
+VOTE_T = json.load(open(f"{OUT}/shots.json"))[-1]["start"] if MIRROR else None
 if not cast: errs.append("script_tone_missing_or_unknown(see tools/voices.json casting)")
-elif tm.get("voice_key", script.get("voice")) not in cast["voices"]: errs.append(f"voice_not_cast_for_{tone}:{tm.get('voice_key', script.get('voice'))}")
+elif tm.get("voice_key", script.get("voice")) not in cast["voices"] and not (MIRROR and tm.get("voice_key", script.get("voice")) == "xr10"): errs.append(f"voice_not_cast_for_{tone}:{tm.get('voice_key', script.get('voice'))}")
 # ---- VIDEO / AUDIO ----
 pr = json.loads(run("ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", final).stdout)
 v = next(s for s in pr["streams"] if s["codec_type"] == "video"); a = next((s for s in pr["streams"] if s["codec_type"] == "audio"), None)
@@ -70,8 +74,10 @@ mr = f"{OUT}/mix_report.json"
 margin = json.load(open(mr))["smallest_voice_margin_db"] if os.path.exists(mr) else None
 if margin is None or margin < 6: errs.append(f"voice_margin_{margin}")
 fz = run("ffmpeg", "-hide_banner", "-i", final, "-vf", "freezedetect=n=0.0015:d=0.6,blackdetect=d=0.05:pix_th=0.06", "-an", "-f", "null", "-").stderr
-if "freeze_start" in fz: errs.append("frozen_picture_" + ",".join(re.findall(r"freeze_start: ([\d.]+)", fz))[:60])
-if "black_start" in fz: errs.append("black_frames_" + ",".join(re.findall(r"black_start:([\d.]+)", fz))[:60])
+_fz = [x for x in re.findall(r"freeze_start: ([\d.]+)", fz) if not (MIRROR and float(x) >= VOTE_T - 0.05)]
+_bk = [x for x in re.findall(r"black_start:([\d.]+)", fz) if not (MIRROR and float(x) >= VOTE_T - 0.05)]
+if _fz: errs.append("frozen_picture_" + ",".join(_fz)[:60])
+if _bk: errs.append("black_frames_" + ",".join(_bk)[:60])
 # ---- START / END / CUTS (owner 21/11/2026: nothing may sound or look cut, at the start, at the end or in between) ----
 import numpy as np, soundfile as sf
 last_txt = TAG.sub(" ", script["sentences"][-1][0]).strip()
@@ -80,7 +86,7 @@ first_w, last_w = tm["sentences"][0]["words"][0], tm["sentences"][-1]["words"][-
 if first_w["s"] > 0.25: errs.append(f"voice_starts_late_{first_w['s']}")
 tail = dur - last_w["e"]
 if tail < 0.7: errs.append(f"ends_{tail:.2f}s_after_last_word_(min_0.7)")
-if tail > 3.0: errs.append(f"dead_air_{tail:.2f}s_after_last_word")
+if tail > (6.0 if MIRROR else 3.0): errs.append(f"dead_air_{tail:.2f}s_after_last_word")
 vst = next(s for s in pr["streams"] if s["codec_type"] == "video"); ast = next((s for s in pr["streams"] if s["codec_type"] == "audio"), {})
 if abs(float(vst.get("start_time", 0)) - float(ast.get("start_time", 0))) > 0.02: errs.append(f"audio_video_offset_{float(vst.get('start_time', 0)) - float(ast.get('start_time', 0)):.3f}s")
 wav = f"{OUT}/_qa_audio.wav"; run("ffmpeg", "-y", "-loglevel", "error", "-i", final, "-vn", "-ac", "1", "-ar", "48000", wav)

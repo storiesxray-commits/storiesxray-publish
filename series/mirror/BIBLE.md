@@ -12,6 +12,8 @@ The owner wants the series made in the HyperFrames engine ("looks better, more p
 - Figures: `XRM.backFigure` (protagonist, always from behind or POV) and `XRM.reflection` (face always in shadow until Part 5).
 
 ## Look rules (from the doc)
+- **Owner 28/11/2026 (overrides the overlay rules below from Part 2 on):** the REC / timestamp / data-band camera overlay takes too much space and hides the picture. Keep the camera image as large as possible; on screen only subtitles and, if needed, one small temporary element. Part 1 stays as published.
+- Hidden frame Part 1 moved to 29.40 s after retiming to the narration (log below is the original plan).
 - Must feel like real recordings; the monster is almost never seen. Fear comes from offset movement and implication.
 - Desaturated palette, deep blacks, only alert colour = REC red. Green = our side, amber = mirror side; amber leaking into a green shot = danger.
 - Overlays every part: REC, timestamp, camera number, data bands, 2–4 frame glitches on every scare.

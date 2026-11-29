@@ -1,0 +1,142 @@
+{
+  "render_style": "hyperframes",
+  "language": "en-US",
+  "category": "Film & Animation",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/Argentina/Cordoba",
+  "platforms": [
+    "youtube"
+  ],
+  "publish_at_local": "2026-11-29T20:00:00",
+  "series": "THE MIRROR",
+  "part": 1,
+  "title": "Your reflection smiled. You didn't. | THE MIRROR · Part 1",
+  "description": "Fictional interactive story. You decide what happens next: comment A, B or C. The most voted option decides Part 2, dropping in 48 hours.\n\nA = Open the door\nB = Break the mirror\nC = Run\n\nTHE MIRROR is an original fiction series. All characters and events are invented.\n\n#shorts #horrorstory #interactivestory",
+  "tags": [
+    "interactive horror story",
+    "the mirror",
+    "horror story",
+    "scary story",
+    "mirror horror",
+    "choose your own horror story",
+    "what would you do horror",
+    "your reflection smiled at you",
+    "creepy story",
+    "horror shorts",
+    "interactive story",
+    "3:17 am"
+  ],
+  "pinned_comment": "Voting closes in 48 hours. A = Open the door · B = Break the mirror · C = Run. Comment one letter only; the most voted decides Part 2.",
+  "sources": [],
+  "human_angle": "Second-person micro horror built to be answered: the viewer is the protagonist and picks Part 2 in the comments.",
+  "promise_check": "0:00 the reflection smiles and he doesn't; 0:11 the reflection moves half a second late; 0:15 LET ME OUT from inside; 0:19 a call from his own number; 0:33 he sees himself through the peephole; 0:38 vote A/B/C.",
+  "experiment": {
+    "engine": "hyperframes",
+    "format": "the_mirror",
+    "voice": "xr10",
+    "tone": "mystery",
+    "duration": "long",
+    "hook_type": "uncanny",
+    "topic_type": "fiction_series",
+    "ending": "vote",
+    "loop": "none"
+  },
+  "seo": {
+    "keyword": "interactive horror story",
+    "playlist": "THE MIRROR · Interactive Horror Story",
+    "title_alts": [
+      "The Man Inside Your Mirror · Part 1",
+      "Your reflection moved first. What do you do?"
+    ],
+    "questions": [
+      {
+        "q": "What is THE MIRROR?",
+        "a": "An original interactive horror series on Stories X-Ray: every part ends with an A/B/C choice and the most voted comment decides the next part."
+      },
+      {
+        "q": "How do I vote in THE MIRROR?",
+        "a": "Comment one letter, A, B or C, on the Short. Voting closes 48 hours after the part goes live and the most voted option decides the next part."
+      },
+      {
+        "q": "Is THE MIRROR a true story?",
+        "a": "No. THE MIRROR is fiction written for the channel; the characters, the phone number and the events are invented."
+      }
+    ],
+    "demand": []
+  },
+  "qa_words_ok": [
+    "CAM",
+    "HALLWAY",
+    "HANDHELD",
+    "PEEPHOLE",
+    "horrorstory",
+    "interactivestory",
+    "PIP",
+    "OPEN_DOOR",
+    "BREAK_MIRROR"
+  ],
+  "thumbnail": {
+    "time": 2.0,
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "protect": [
+      0,
+      555,
+      1080,
+      1365
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "tilt": 0,
+    "text_y": 150,
+    "lines": [
+      {
+        "text": "THE MIRROR"
+      },
+      {
+        "text": "PART 1",
+        "color": "#E5322D"
+      }
+    ],
+    "glow": "#E5322D",
+    "variants": [
+      {},
+      {
+        "time": 12.6,
+        "lines": [
+          {
+            "text": "IT MOVED LATE"
+          }
+        ]
+      },
+      {
+        "time": 17.9,
+        "lines": [
+          {
+            "text": "LET ME OUT"
+          }
+        ],
+        "protect": [
+          0,
+          555,
+          1080,
+          1365
+        ]
+      }
+    ],
+    "pick": 0,
+    "saturation": 1.0,
+    "contrast": 1.08,
+    "design_note": "Series look (BIBLE.md): black, red REC, THE MIRROR · Part N + one frame of the part."
+  },
+  "fiction": true,
+  "publish_time_local": "18:00",
+  "id": "mr01-reflection-smiled",
+  "duration_s": 43.94,
+  "status": "ready"
+}

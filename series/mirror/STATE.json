@@ -1,8 +1,17 @@
 {
  "status": "active",
  "engine": "hyperframes",
- "next_part": 1,
- "parts": [],
+ "next_part": 2,
+ "parts": [
+  {
+   "part": 1,
+   "id": "mr01-reflection-smiled",
+   "content_id": "xr-mr01",
+   "publish": "2026-11-29T23:00:00Z",
+   "vote": "A=OPEN_DOOR B=BREAK_MIRROR C=RUN",
+   "hidden_frame": "29.40 s PIP + 03:17 · 2001"
+  }
+ ],
  "voices": {
   "narrator": null,
   "other_side": null,
@@ -15,5 +24,8 @@
  "playlist_scenario_id": 7159275,
  "vote_store": "xr_mirror",
  "part1_dir": "videos/mr01-reflection-smiled",
- "part1_publish": "2026-11-26T20:00:00[America/Argentina/Cordoba]"
+ "part1_publish": "2026-11-29T20:00:00[America/Argentina/Cordoba]",
+ "owner_notes": [
+  "28/11/2026: the REC / data-band camera overlay takes too much screen space. Part 1 keeps it; from Part 2 on, minimal overlay (subtitles + at most one small, temporary element), camera image as large as possible."
+ ]
 }

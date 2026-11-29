@@ -53,7 +53,9 @@ else:
     q = json.load(open(qrep))
     if q.get("sha256") != h.hexdigest(): errs.append("qa_report_is_for_another_file")
     elif not q.get("pass"): errs.append("qa_failed:" + ",".join(q.get("errors") or ["visual_signoff_pending"])[:200])
-for k in ("title", "description", "caption_instagram", "series", "sources"):
+# Owner 28/11/2026: THE MIRROR is declared fiction -> no sources; YouTube only -> no Instagram caption.
+_mirror = meta.get("series") == "THE MIRROR" and meta.get("fiction") is True
+for k in ("title", "description", "series") + (() if _mirror else ("caption_instagram", "sources")):
     if not meta.get(k): errs.append(f"{k}_missing")
 for s in meta.get("sources", []):
     if not str(s.get("url", "")).startswith("https://"): errs.append("source_url_not_https")
