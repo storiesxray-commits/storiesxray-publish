@@ -77,6 +77,7 @@ Antes de escribir el guion, leer `topics/PLAYBOOK.md`: tiene las reglas ganadora
 ## 2b. Apertura anti-swipe (regla de la dueña, 16/11/2026 — OBLIGATORIA)
 Dato del canal (YouTube Studio, 16/11): **solo 58–62 % "Stayed to watch"** en todos los Shorts; la prueba inicial corta en ~1.200 vistas. Objetivo: **≥ 70 %**. Todo video nuevo cumple:
 - **Primera frase de 7 palabras o menos, y el dato más fuerte dicho completo antes de 1,5 s.** Nada de preparación ni preguntas genéricas ("Do you want to live to 100?" ✗ → "She smoked until she was 117." ✓). El giro va en la frase 1, no en la 2.
+- **Cero ambigüedad (dueña, 30/11/2026):** la primera vez que se nombra el objeto o tema, nombre completo y sin doble sentido para EE. UU. ("rolls of toilet paper", nunca "rolls" solo), y la imagen del cuadro 0 muestra ese mismo objeto reconocible. Detalle y prueba en QUALITY.md §2 y §6 (3b).
 - **Frame 0 = la imagen más extrema del video ya en movimiento** (el fuego, la ola, el objeto imposible), con el sujeto grande. Nunca un plano general tranquilo, una portada o un fundido.
 - **Título del gancho a tamaño completo y primer subtítulo visibles desde el frame 0** (lo hace `player.html` solo). La voz arranca a los 0,03 s (`voice.py`).
 - **El título de pantalla del plano 1 dice lo mismo que la voz**, en 2–5 palabras grandes; no un rótulo de tema ("THE HOT COFFEE LAWSUIT" ✗).

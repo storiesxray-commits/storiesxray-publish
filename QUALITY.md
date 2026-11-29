@@ -12,6 +12,7 @@ Todo lo que se aprendió corrigiendo los videos 1 a 3. Un video no se publica si
 - Gancho completo antes de 1,5 s, primera frase ≤ 7 palabras, con el dato más fuerte (ver `topics/AUTOPILOT.md` §2b, regla del 16/11/2026: el canal pierde ~40 % en el swipe).
 - 28 a 40 segundos. Nunca más de 59.
 - Una idea por frase. Frases cortas para que los subtítulos no se amontonen.
+- **Cero errores de entendimiento (dueña, 30/11/2026: "no pueden haber errores de entendimiento, muy perfecto tiene que ser").** Lo primero que se dice y se ve tiene que entenderse igual para cualquier estadounidense, sin sonido y sin contexto. La primera vez que se nombra el objeto o el tema, con su nombre completo y sin ambigüedad ("rolls of toilet paper", no "rolls": en EE. UU. "rolls" es pancito); después ya se puede acortar. Nada de palabras con doble sentido, regionalismos ni jerga que no sea de EE. UU. La imagen tiene que mostrar lo mismo que dice la voz desde el cuadro 0 (el objeto reconocible: rollos con agujero, no una caja con un número), y el globo o título de pantalla lo confirma. Prueba antes de renderizar: leer solo la primera frase y mirar solo el cuadro 0 y preguntarse "¿un estadounidense podría pensar en otra cosa?". Si la respuesta es sí o quizás, se reescribe. Caso que lo originó: xr034 "Forty-eight rolls. On sale!" con un paquete gris → corregido a "Forty-eight rolls of toilet paper" con rollos visibles.
 - Final: la última frase completa, la música cierra con una caída suave (≥ 0,8 s después de la última palabra) y, si se puede, la última imagen vuelve a la primera. Nunca una frase cortada ni un corte seco.
 - Revisar cómo pronuncia la voz los nombres propios (`python -c` con `k.tokenizer.phonemize`). Si suena mal, escribirlo como se pronuncia.
 
@@ -75,6 +76,7 @@ La hace `tools/thumbnail.py` con el bloque `"thumbnail"` de `meta.json` (ver el 
 1. `review.jpg`: una imagen cada 1,1 s. Recorrerla entera buscando los errores de la sección 4.
 2. `review_mid.jpg`: el cuadro central de cada plano, grande.
 3. Extraer a tamaño real cualquier momento dudoso y mirarlo.
+3b. Prueba de entendimiento (dueña, 30/11/2026): con el cuadro 0 y la primera frase solos, ¿un estadounidense sin sonido entiende exactamente de qué se trata y no lo puede confundir con otra cosa? Si no, se corrige antes de publicar (§2). El revisor visual independiente tiene que contestarlo explícitamente; si duda, FAIL.
 4. Duración < 59 s, loudness −14 LUFS, sin errores de página en el render.
 5. Escuchar el video entero con sonido (esto lo hace una persona: Claude no puede escuchar audio).
 6. Regla de la dueña (15/11/2026): no hay aprobación previa. Todo lo que está en `publish/` se publica salvo que `metadata.json` tenga `"status": "hold"`. Si algo de este archivo no se cumple, poner `hold` y avisar.
