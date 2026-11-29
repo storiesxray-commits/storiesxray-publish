@@ -13,6 +13,7 @@ Medidos: xr023, xr027 (publicados 27/11), xr024–xr026, xr028–xr031 (en cola)
 7. **Cierre para suscribirse ~1 de cada 4**, dentro del chiste ("Follow before you open yours."). Nunca 2 seguidos.
 8. Cifras verificadas con 2 fuentes serias; fuentes en `meta.json`. Si un número es exageración del chiste, que el guion lo deje claro ("nobody told the ice maker").
 9. **Títulos humanos:** no todos en Title Case. Mezclar oración normal, minúsculas y alguno en Title Case. Sin repetir molde (HUMAN.md §2, `audit_human.py` lo marca).
+11. **Cuando habla otra persona, otra voz (dueña, 29/11/2026).** Toda frase dicha por un personaje ("Enjoy your meal!", "On sale!") va con su propia voz de ElevenLabs, totalmente distinta del narrador: en `script.json` → `"cast": {"kevin": "xr8"}` y la frase con el personaje como 3.er elemento (`["Enjoy your meal!", 0.15, "kevin"]`). Se ve quién habla: globo de diálogo desde ese personaje y subtítulo de otro color (HyperFrames: `XR.captions({colors})`; cartoon: `SPEAKERS` + `ui.bubble`). Y la cadena tiene que cerrar: cada paso es CONSECUENCIA del anterior (en xr033 v1 faltaba el porqué de lanzar a Kevin).
 10. Duración 15–25 s. Personajes: algunos raros a propósito (muy bajo, cabeza enorme, rodillas al revés) y otros normales.
 
 ## Variantes de estructura (alternar: nunca 3 seguidos de la misma)
@@ -66,10 +67,12 @@ Ideas E (verificar antes de escribir): Taylor Swift (ingresos de la gira por min
 ## Guiones listos (datos verificados el 27/11/2026)
 Estado: `todo` → `done (xrNNN)` cuando se produce. Tomar el primer `todo` que encaje en el motor que toca (AUTOPILOT §1d: cartoon = adentro de una casa con personas; HyperFrames = acumulación con gráficos, números, cortes).
 
-### U01 · toilet paper upstairs · cartoon · MUERE · todo
+### U01 · toilet paper upstairs · cartoon · MUERE · done (xr034)
 "Your upstairs neighbor buys a 48-pack of toilet paper every Saturday. He never runs out. He never throws any away. After one year, that's two thousand five hundred rolls. All in the closet. Right above your bed. Bedroom floors in America are built for thirty pounds per square foot. His closet is at thirty-three. At 3 AM, the ceiling gives. You die under two thousand rolls. Extremely soft."
 - 96 rollos estándar = 25,5 lb netas (ficha Right Choice 78000039, Wasserstrom) → ~0,27 lb/rollo → 2.496 rollos ≈ 670 lb; placard 4×5 ft = 20 ft² → 33,5 lb/ft².
 - IRC tabla R301.5: 40 psf ambientes habitables, 30 psf dormitorios (jlconline.com "Calculating Live Loads"; codes.iccsafe.org IRC cap. 5).
+
+- Producido como xr034 (29/11/2026) con dos voces (narrador xr10, Gary xr4): "[Gary] Forty-eight rolls. On sale! Gary. Upstairs. Every Saturday. He never opens them. One year: twenty-five hundred rolls. Six hundred sixty pounds. Right above your bed. Bedroom floors are built for thirty pounds a square foot. His closet: thirty-three. [Gary, 3 AM] Just one more pack. You die under two thousand rolls. Extremely soft. Follow before Saturday." Segunda fuente del peso: Staples TDS 365377 (96 rollos, 33,64 lb con embalaje).
 
 ### U02 · bag of bags · HyperFrames · MUERE · CTA · todo
 "You keep every plastic grocery bag. Under the sink. Inside one bag. For thirty years. That's eleven thousand bags pressed into one cabinet. One morning, you open the door. They come out at two hundred miles an hour. Same speed as an airbag. You die. Inside a bag. Follow before you open yours."

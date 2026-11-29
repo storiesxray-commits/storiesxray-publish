@@ -1,0 +1,64 @@
+{
+  "lang": "en-us",
+  "sentences": [
+    [
+      "[excited] Forty-eight rolls. On sale!",
+      0.15,
+      "gary"
+    ],
+    [
+      "Gary. Upstairs. Every Saturday.",
+      0.15
+    ],
+    [
+      "He never opens them.",
+      0.2
+    ],
+    [
+      "One year: twenty-five hundred rolls.",
+      0.15
+    ],
+    [
+      "Six hundred sixty pounds.",
+      0.1
+    ],
+    [
+      "Right above your bed.",
+      0.3
+    ],
+    [
+      "Bedroom floors are built for thirty pounds a square foot.",
+      0.1
+    ],
+    [
+      "His closet: thirty-three.",
+      0.3
+    ],
+    [
+      "[whispers] Just one more pack.",
+      0.35,
+      "gary"
+    ],
+    [
+      "You die under two thousand rolls.",
+      0.4
+    ],
+    [
+      "Extremely soft.",
+      0.45
+    ],
+    [
+      "Follow before Saturday.",
+      0.0
+    ]
+  ],
+  "cast": {
+    "gary": "xr4"
+  },
+  "gain_db": {
+    "9": 7
+  },
+  "tone": "deadpan",
+  "voice": "xr10",
+  "seed": 4512
+}

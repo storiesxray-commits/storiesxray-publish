@@ -1,0 +1,203 @@
+{
+  "render_style": "cartoon",
+  "language": "en-US",
+  "category": "Comedy",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
+  ],
+  "title": "the toilet paper was on sale",
+  "description": "A standard 96-roll case of toilet paper weighs about 25.5 pounds, so one roll is roughly a quarter of a pound.\n\n48 rolls every Saturday for a year is about 2,500 rolls, roughly 660 pounds. Put that in a 4 by 5 foot closet and it's about 33 pounds per square foot. US code designs bedroom floors for a 30-pound live load. Real floors are built with a big safety margin, so this is a cartoon, not a real risk. Gary is still not allowed to buy more.\n\nSources:\n- Wasserstrom spec sheet, Right Choice 2-ply standard bath tissue 78000039: 96 rolls, net weight 25.50 lb: https://www.wasserstrom.com/wcsstore/WasserstromCatalogAssetStore/Attachment/RightChoiceTP78000039Spec.pdf\n- Staples technical data sheet 365377, 2-ply standard toilet paper: 96 rolls/case, 33.64 lb shipping weight: https://marketingassets.staples.com/m/17e6be4233f6af23/original/TDS-365377.pdf\n- ICC, 2015 International Residential Code, Chapter 5 Floors (R502.3.1: sleeping areas, 30 psf live load): https://codes.iccsafe.org/content/IRC2015P3/chapter-5-floors\n- JLC, Calculating Live Loads (30 psf sleeping rooms, 40 psf other living areas): https://www.jlconline.com/how-to/framing/calculating-live-loads_o\n\n#toiletpaper #uselessfacts #neighbors",
+  "tags": [
+    "toilet paper",
+    "how much does toilet paper weigh",
+    "toilet paper weight per roll",
+    "upstairs neighbor",
+    "bedroom floor live load",
+    "30 psf floor",
+    "hoarding toilet paper",
+    "48 pack toilet paper",
+    "useless facts",
+    "deadpan comedy",
+    "apartment life",
+    "ceiling collapse cartoon"
+  ],
+  "pinned_comment": "For the record, real floors carry far more than 30 before anything happens. The 33 is just enough to make Gary nervous, and not enough to make him stop.",
+  "series": "Useless Facts",
+  "caption_instagram": "It was on sale. #toiletpaper #uselessfacts",
+  "sources": [
+    {
+      "title": "Wasserstrom spec sheet, Right Choice 2-ply standard bath tissue 78000039: 96 rolls, net weight 25.50 lb",
+      "url": "https://www.wasserstrom.com/wcsstore/WasserstromCatalogAssetStore/Attachment/RightChoiceTP78000039Spec.pdf"
+    },
+    {
+      "title": "Staples technical data sheet 365377, 2-ply standard toilet paper: 96 rolls/case, 33.64 lb shipping weight",
+      "url": "https://marketingassets.staples.com/m/17e6be4233f6af23/original/TDS-365377.pdf"
+    },
+    {
+      "title": "ICC, 2015 International Residential Code, Chapter 5 Floors (R502.3.1: sleeping areas, 30 psf live load)",
+      "url": "https://codes.iccsafe.org/content/IRC2015P3/chapter-5-floors"
+    },
+    {
+      "title": "JLC, Calculating Live Loads (30 psf sleeping rooms, 40 psf other living areas)",
+      "url": "https://www.jlconline.com/how-to/framing/calculating-live-loads_o"
+    }
+  ],
+  "human_angle": "Takes the most American impulse buy (the giant toilet paper pack 'on sale') and turns the weight printed on a case spec sheet into a chain: one neighbor, one closet, one year, and the floor load number from the building code, ending with the same soft object that started it.",
+  "promise_check": "0:00 Gary (his own voice) shows the 48-pack 'On sale!'; 0:05 OPENED: 0; 0:07-0:10 the closet fills, counter to 2,500 ROLLS; 0:11 660 LB; 0:13 the closet is right above your bed; 0:15 BUILT FOR 30 LB/SQ FT; 0:18 HIS CLOSET 33, cracks; 0:21 3 AM, Gary carries one more pack to the top of the stack: 'Just one more pack'; 0:23 the floor gives, rolls bury the bed; 0:25 sneakers poking out, EXTREMELY SOFT; 0:27 Gary with a new pack: NEXT SALE SATURDAY.",
+  "notes": "USELESS FACTS chain (variant A), cartoon, two voices (owner 29/11/2026: the other person speaks with another voice): narrator xr10, Gary xr4. 0.27 lb/roll = 25.5 lb net / 96 rolls (Wasserstrom spec; Staples TDS 33.64 lb shipping for 96). 48 x 52 = 2,496 rolls x 0.266 = ~663 lb. 4 x 5 ft closet = 20 sq ft -> ~33 psf. IRC R502.3.1 sleeping areas 30 psf design live load (ICC; JLC). The collapse is the joke: design loads carry safety margins, the description says it. Cartoon only: no injury on screen, a pile of rolls and two sneaker soles. Generic packs, no brands.",
+  "experiment": {
+    "engine": "cartoon",
+    "format": "useless_facts",
+    "variant": "A_chain",
+    "ending": "death",
+    "cta": true,
+    "opening": "character_line",
+    "voice": "xr10",
+    "tone": "deadpan",
+    "cast": {
+      "narrator": "xr10",
+      "gary": "xr4"
+    },
+    "multi_voice": true,
+    "duration": "medium",
+    "hook_type": "absurd",
+    "topic_type": "evergreen",
+    "loop": "none"
+  },
+  "seo": {
+    "keyword": "toilet paper",
+    "playlist": "Useless Facts",
+    "title_alts": [
+      "How much 2,500 rolls of toilet paper weigh",
+      "Your upstairs neighbor and his toilet paper"
+    ],
+    "questions": [
+      {
+        "q": "How much does a roll of toilet paper weigh?",
+        "a": "A standard 2-ply roll weighs about a quarter of a pound: a 96-roll case is about 25.5 pounds net."
+      },
+      {
+        "q": "How much weight can a bedroom floor hold?",
+        "a": "US residential code designs sleeping rooms for a 30 pounds per square foot live load (40 for other rooms), with large safety margins built in."
+      },
+      {
+        "q": "How much does a year of 48-packs weigh?",
+        "a": "48 rolls a week for 52 weeks is about 2,500 rolls, roughly 660 pounds."
+      }
+    ],
+    "demand": [
+      {
+        "query": "how much does a roll of toilet paper weigh",
+        "evidence": "Asked across retailer spec sheets and Q&A (Walmart, Staples TDS, Zoro size chart guide)",
+        "url": "https://www.zoro.com/resourcehub/toilet-paper-size-chart-guide/"
+      },
+      {
+        "query": "how much weight can a bedroom floor hold",
+        "evidence": "Live-load explainers for homeowners and builders (JLC Calculating Live Loads, Boise Cascade IJ-12)",
+        "url": "https://www.jlconline.com/how-to/framing/calculating-live-loads_o"
+      }
+    ]
+  },
+  "qa_words_ok": [
+    "lb",
+    "LB",
+    "psf",
+    "IRC",
+    "ICC",
+    "JLC",
+    "Wasserstrom",
+    "Staples",
+    "uselessfacts",
+    "toiletpaper",
+    "Gary",
+    "sq",
+    "ft"
+  ],
+  "thumbnail": {
+    "time": 11.8,
+    "zoom": 1.2,
+    "focus": [
+      0.5,
+      0.6
+    ],
+    "protect": [
+      150,
+      700,
+      950,
+      1480
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "tilt": -4,
+    "text_y": 150,
+    "lines": [
+      {
+        "text": "660 LB",
+        "color": "#FFD60A"
+      },
+      {
+        "text": "ABOVE YOU"
+      }
+    ],
+    "glow": "#FFB020",
+    "variants": [
+      {},
+      {
+        "time": 24.4,
+        "zoom": 1.2,
+        "focus": [
+          0.5,
+          0.6
+        ],
+        "protect": [
+          150,
+          750,
+          950,
+          1450
+        ],
+        "lines": [
+          {
+            "text": "IT WAS"
+          },
+          {
+            "text": "ON SALE",
+            "color": "#7FE0FF"
+          }
+        ],
+        "text_y": 170
+      },
+      {
+        "time": 0.6,
+        "zoom": 1.1,
+        "focus": [
+          0.45,
+          0.55
+        ],
+        "protect": [
+          120,
+          560,
+          820,
+          1460
+        ],
+        "lines": [
+          {
+            "text": "IT WAS"
+          },
+          {
+            "text": "ON SALE",
+            "color": "#FFD60A"
+          }
+        ],
+        "text_y": 170
+      }
+    ],
+    "pick": 1,
+    "saturation": 1.1,
+    "contrast": 1.06,
+    "design_note": "HUMAN.md §2: xr033 had 1 line at the bottom over a warm wall; this one is 2 lines at the TOP over the roll pile with the sneaker soles (the payoff), no circle/rays/badge/box."
+  }
+}

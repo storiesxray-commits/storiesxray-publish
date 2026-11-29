@@ -297,6 +297,11 @@ window.SHOTS = shots;
 const clean = qs.get('clean');
 const capEl = document.getElementById('cap'), titleEl = document.getElementById('title');
 if (clean) capEl.style.display = titleEl.style.display = 'none';
+// speech bubble overlay (owner 29/11/2026: when a character speaks, a bubble from that character). Drawn over the ink pass,
+// so no set line can cross it. ui.bubble = { at: [x, y, z] (world point just above the speaker's head), l1, l2, ink, bg, italic, dx }
+const bubEl = document.createElement('div'); bubEl.id = 'bubble';
+bubEl.style.cssText = 'position:absolute;left:0;top:0;z-index:5;pointer-events:none;opacity:0;font-family:Inter,"Arial Black",Arial;font-weight:900;text-align:center;line-height:1.05;';
+document.getElementById('stage').appendChild(bubEl);
 const KEY = new Set((S.KEY || []).map((k) => k.toLowerCase()));
 const chunks = [];
 for (const s of sen) { let cur = []; const sp = s.speaker || 'narrator';   // speaker -> caption colour (owner 29/11/2026, S.SPEAKERS)
@@ -336,6 +341,12 @@ window.renderAt = (T) => {
   if (ui.title) { titleEl.innerHTML = ui.title; titleEl.style.opacity = 1; for (const sp of titleEl.querySelectorAll('span')) fit(sp, 800);
     const k = ui.titleK ?? 1; titleEl.style.transform = `scale(${0.55 + 0.45 * back(k)}) rotate(${-2 + 0.6 * Math.sin(T * 2)}deg)`; }
   else titleEl.style.opacity = 0;
+  if (ui.bubble && !clean) { const B = ui.bubble, v = new THREE.Vector3(...B.at).project(camera), x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H;
+    const bw = B.w || 470, bx = Math.max(100, Math.min(W - 150 - bw, x - bw * 0.3 + (B.dx || 0))), by = Math.max(300, y - (B.h || 190) - 70), tail = Math.max(30, Math.min(bw - 60, x - bx));
+    bubEl.innerHTML = `<div style="position:absolute;left:${bx}px;top:${by}px;width:${bw}px;padding:22px 18px;background:${B.bg || '#fff8ec'};border:9px solid #1d1b22;border-radius:34px;color:${B.ink || '#1d1b22'};font-size:${B.fs || 66}px;${B.italic ? 'font-style:italic;' : ''}box-shadow:0 10px 0 rgba(0,0,0,.25)">${B.l1}${B.l2 ? '<br>' + B.l2 : ''}
+      <div style="position:absolute;left:${tail - 26}px;bottom:-52px;width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-top:52px solid #1d1b22"></div>
+      <div style="position:absolute;left:${tail - 15}px;bottom:-34px;width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:34px solid ${B.bg || '#fff8ec'}"></div></div>`;
+    bubEl.style.opacity = 1; } else bubEl.style.opacity = 0;
   // captions: first one visible from frame 0 (muted viewers); position per shot so the action stays visible
   capEl.style.top = (ui.capY ?? 1290) + 'px';
   const ch = chunks.find((c) => T >= c.s - 0.03 && T < c.e - 0.03) || (chunks.length && T < chunks[0].s ? chunks[0] : null);
