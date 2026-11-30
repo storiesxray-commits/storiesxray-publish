@@ -1,0 +1,59 @@
+{
+  "content_id": "xr-035",
+  "repo_id": "xr035-pizza-press",
+  "sha256": "ddffa1d0e8a0d8618d58dd01d8d74c24fcd24003aab34b6292b5a09be2ac66be",
+  "file_size_bytes": 11639682,
+  "duration_seconds": 23.138,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 29.972,
+  "video_bit_rate": 3889644,
+  "faststart": true,
+  "title_youtube": "Flattening pizza dough with a 50,000-ton press",
+  "description_youtube": "Nobody should flatten pizza dough with it, but Cleveland, Ohio, really does have a 50,000-ton forging press. It went to work in May 1955, it stands about 12 stories tall (roughly 36 feet of it below the floor), and it normally squeezes aircraft parts, not dinner.\n\nThe correct pizza tool is still a rolling pin. The press is shown here in cartoon form only: no real kitchen, counter or basement was harmed.\n\nSources:\n- ASME, Landmark #71: ALCOA 50,000-ton Hydraulic Forging Press, Cleveland, Ohio: https://www.asme.org/about-asme/engineering-history/landmarks/71-ALCOA-50000-ton-Hydraulic-Forging-Press\n- New Equipment Digest, History in the Making (the 12-story press returns after its $100 million rebuild, 2012): https://www.newequipment.com/metal-forming/article/21922750/history-in-the-making\n- Aviation Week, Alcoa Touts Precision, Savings Of Rebuilt Mega-Press (2012): https://aviationweek.com/alcoa-touts-precision-savings-rebuilt-mega-press\n- Wikipedia, Alcoa 50,000-ton forging press (87 ft tall, 36 ft below ground, in operation since May 5, 1955): https://en.wikipedia.org/wiki/Alcoa_50,000-ton_forging_press\n\n#pizzadough #uselessfacts #cleveland",
+  "caption_instagram": "Wooden. Gentle. Center out. #pizzadough #uselessfacts",
+  "tags": [
+    "pizza dough",
+    "how to flatten pizza dough",
+    "rolling pin for pizza dough",
+    "50,000 ton press",
+    "Alcoa 50,000 ton forging press",
+    "Cleveland forging press",
+    "biggest hydraulic press in America",
+    "heavy press program",
+    "useless facts",
+    "deadpan comedy",
+    "kitchen safety manual",
+    "cartoon short"
+  ],
+  "series": "Useless Facts",
+  "sources": [
+    {
+      "title": "ASME, Landmark #71: ALCOA 50,000-ton Hydraulic Forging Press (Cleveland, Ohio)",
+      "url": "https://www.asme.org/about-asme/engineering-history/landmarks/71-ALCOA-50000-ton-Hydraulic-Forging-Press"
+    },
+    {
+      "title": "New Equipment Digest, History in the Making: 50,000 tons of force, 12-story machine, $100 million rebuild (2012)",
+      "url": "https://www.newequipment.com/metal-forming/article/21922750/history-in-the-making"
+    },
+    {
+      "title": "Aviation Week, Alcoa Touts Precision, Savings Of Rebuilt Mega-Press: 50,000-ton, 12-story machine (2012)",
+      "url": "https://aviationweek.com/alcoa-touts-precision-savings-rebuilt-mega-press"
+    },
+    {
+      "title": "Wikipedia, Alcoa 50,000-ton forging press: 87 ft tall, 36 ft below ground, began operation May 5, 1955",
+      "url": "https://en.wikipedia.org/wiki/Alcoa_50,000-ton_forging_press"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "17:37",
+  "checks_failed": [
+    "qa_failed:visual_signoff_pending"
+  ]
+}

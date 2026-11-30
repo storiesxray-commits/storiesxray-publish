@@ -1,0 +1,32 @@
+# xr035 (HyperFrames, USELESS FACTS, variant B "technical overkill"): read like a kitchen safety manual.
+# Soft rolling under the opening, soft rolling on the board, pen scratches on the blueprint, a rubber stamp on "no",
+# counter ticks to 50,000 tons, snow wind in Cleveland with story ticks, a hiss + slam + bright ding for "perfectly",
+# three crunches (counter, floor, basement), a creak while you look up, paper flutter, the envelope slide and a postmark thunk.
+MUSIC.update(tension_start=5.0, tension_len=11.0, resolve=None, dip=18.45, dip_w=0.9)
+def creak(d=0.35): t = t_(d); return bp(np.sign(np.sin(2 * np.pi * (60 + 140 * t) * t)) * 0.5 + 0.2 * rng.standard_normal(len(t)), 300, 2400) * env(d, 0.03, 0.1)
+def wind(d): t = t_(d); return bp(rng.standard_normal(len(t)), 250, 1800) * env(d, 0.25, 0.4) * (0.7 + 0.3 * np.sin(2 * np.pi * 1.3 * t))
+def roll(d): t = t_(d); return lp(rng.standard_normal(len(t)), 600) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.5 * t)) * env(d, 0.2, 0.3)
+def crunch(): t = t_(0.5); return (lp(rng.standard_normal(len(t)), 1800) * np.exp(-t * 9) + np.sin(2 * np.pi * (60 * t - 40 * t * t)) * np.exp(-t * 7))
+for c in cuts:
+    if 0.1 < c < 20.0 and abs(c - 18.38) > 0.2: put(whoosh(0.22), c - 0.11, 0.025, pan=rng.uniform(-.4, .4))
+put(roll(2.35), 0.0, 0.025)
+put(roll(2.5), 2.45, 0.03)
+put(click(1200, 0.04), wd(2, 0), 0.04); put(click(1000, 0.04), wd(2, 1), 0.04); put(click(1400, 0.04), wd(2, 2), 0.04)
+for k in range(5): put(paper(0.1), 5.1 + k * 0.28, 0.02, pan=rng.uniform(-.3, .3))
+put(thud(), wd(3, 1) - 0.02, 0.08)
+for k in range(9): put(tick(k % 2 == 0), wd(3, 5) - 0.1 + k * 0.09, 0.015)
+put(thump(45, 0.5, 0.4), wd(3, 6) + 0.05, 0.06)
+put(wind(2.7), 9.02, 0.03)
+for k in range(12): put(tick(k % 2 == 0), wd(5, 0) - 0.1 + k * 0.05, 0.012)
+put(blip(700, 0.08), wd(4, 0) - 0.05, 0.03)
+put(hiss(0.5), wd(6, 2) - 0.15, 0.025)
+put(boom(1.0), wd(6, 2) + 0.3, 0.09); put(thud(), wd(6, 2) + 0.3, 0.08)
+put(bell(1568), wd(6, 5), 0.03)
+put(crunch(), wd(7, 2) + 0.1, 0.07); put(crunch(), wd(8, 1) + 0.12, 0.07); put(crunch(), wd(9, 1) + 0.18, 0.08)
+put(rumble(1.6), 16.8, 0.03); put(creak(0.4), wd(10, 2), 0.03)
+put(thud(), 18.38, 0.05)
+put(paper(0.15), wd(11, 0) + 0.45, 0.04); put(paper(0.15), wd(11, 0) + 0.7, 0.04)
+put(whoosh(0.3), wd(12, 0) - 0.1, 0.03)
+put(thud(), wd(12, 3) - 0.02, 0.07); put(click(800, 0.05), wd(12, 3) - 0.02, 0.04)
+put(bell(1318), wd(13, 0), 0.02); put(roll(2.0), wd(13, 0), 0.03)
+for k in range(3): put(blip(500 - k * 80, 0.06), 20.64 + k * 0.1, 0.02)

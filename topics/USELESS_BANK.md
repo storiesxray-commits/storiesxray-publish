@@ -113,6 +113,11 @@ Estado: `todo` → `done (xrNNN)` cuando se produce. Tomar el primer `todo` que 
 - Velocidad de escape de la Tierra 11,186 km/s ≈ 25.000 mph (NASA NSSDC, Earth Fact Sheet; Smithsonian NASM "How Things Fly").
 - Escrito desde la idea D del drive-thru (28/11/2026). Kevin queda vivo flotando en el espacio con las papas (sobrevive bizarro). Sin CTA.
 
+### U09 · pizza dough vs. the 50,000-ton press · HyperFrames · variante B · NO MUERE · done (xr035)
+"[matter-of-fact] Flattening pizza dough? Use a rolling pin. Wooden. Gentle. Center out. Under no circumstances use a 50,000-ton forging press. Cleveland has one. It's twelve stories tall. It will flatten your dough perfectly. Also the counter. The floor. The basement. You were leaning on the counter. [flatly] You'll live. Flat enough to mail. Use the rolling pin."
+- 50.000 t de fuerza: ASME Landmark #71 (asme.org) y New Equipment Digest 2012 ("pressing force 50,000 tons (450 MN)"). 12 pisos: New Equipment Digest ("12-stories-tall machine") y Aviation Week 2012 ("its 12-story machine"); Wikipedia: 87 ft, 36 bajo el piso, en marcha desde el 5/5/1955. Se rajó en 2008 y se rehízo por US$100 M (2012).
+- Primera variante B (overkill técnico) producida. Voz xr12 deadpan, sin CTA. La cocinera queda plana y viva, la mandan por correo; el cierre vuelve al primer plano con "REWIND". Quedó en hold: 5 rondas de revisor visual sin PASS (ver hold_reason en publish/xr035-pizza-press/metadata.json).
+
 ## Ideas para desarrollar (verificar cifras antes de escribir)
 - La sopladora del vecino: hojas de 7 robles al techo (un roble grande ≈ 200.000 hojas: verificar).
 - Pesas del vecino de arriba: un disco de 45 lb cada 90 s.

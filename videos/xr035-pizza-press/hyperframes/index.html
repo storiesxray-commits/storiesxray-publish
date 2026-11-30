@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/lib.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #1f2a1c; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .scene svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .cap { position: absolute; left: 0; width: 1080px; text-align: center; z-index: 20; }
+      .ln { display: block; font-family: "Anton"; font-size: 150px; line-height: 1.0; color: #fffaf0; -webkit-text-stroke: 14px #1f2a1c;
+            paint-order: stroke fill; text-shadow: 0 10px 0 rgba(31,42,28,.35); letter-spacing: 1px; }
+      .ln.r { color: #ff5a3c; } .ln.g { color: #8fe07a; } .ln.y { color: #ffd23a; } .ln.sm { font-size: 118px; }
+      .plate { display: inline-block; background: rgba(31,42,28,.55); padding: 4px 34px; border-radius: 26px; }
+      #grain { position: absolute; inset: 0; z-index: 30; opacity: .05; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 58%, rgba(20,30,15,.38) 100%); }
+      #flash { position: absolute; inset: 0; z-index: 31; background: #fff; opacity: 0; }
+      html.clean .cap, html.clean #subs, html.clean .ttl { opacity: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <svg id="gdefs" width="0" height="0" style="position:absolute"><g id="defsHost"></g>
+      <defs>
+        <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3c424a"/><stop offset=".22" stop-color="#6c747e"/><stop offset=".5" stop-color="#525a64"/><stop offset=".8" stop-color="#727a84"/><stop offset="1" stop-color="#3a4048"/></linearGradient>
+        <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9eccf"/><stop offset="1" stop-color="#bfdcb3"/></linearGradient>
+        <linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d8e6"/><stop offset=".7" stop-color="#e9eef2"/><stop offset="1" stop-color="#f6efe4"/></linearGradient>
+        <linearGradient id="bpG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16437a"/><stop offset="1" stop-color="#0e2f58"/></linearGradient>
+        <linearGradient id="shadeTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d120b" stop-opacity=".9"/><stop offset="1" stop-color="#0d120b" stop-opacity="0"/></linearGradient>
+        <linearGradient id="concrete" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4beb2"/><stop offset="1" stop-color="#a8a294"/></linearGradient>
+        <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5e3c"/><stop offset="1" stop-color="#5e3e26"/></linearGradient>
+        <radialGradient id="pinGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="beam" cx="50%" cy="0%" r="90%"><stop offset="0" stop-color="#fff6dc" stop-opacity=".8"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient>
+        <pattern id="haz" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="28" height="56" fill="#1d1d1d"/><rect x="28" width="28" height="56" fill="#ffc21a"/></pattern>
+        <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0 H0 V60" fill="none" stroke="#2c5f99" stroke-width="2"/></pattern>
+        <filter id="ds" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#1f2a1c" flood-opacity=".3"/></filter>
+        <filter id="bgBlur"><feGaussianBlur stdDeviation="7"/></filter>
+        <filter id="paper" x="-25%" y="-15%" width="150%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="9" result="d"/><feFlood flood-color="#ffffff"/><feComposite in2="d" operator="in" result="w"/>
+          <feOffset in="d" dx="6" dy="8" result="o"/><feFlood flood-color="#1f2a1c" flood-opacity=".28"/><feComposite in2="o" operator="in" result="sh"/>
+          <feMerge><feMergeNode in="sh"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <clipPath id="clip9"><rect x="0" y="0" width="1080" height="1552"/></clipPath>
+      </defs>
+    </svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="23.12" data-width="1080" data-height="1920">
+
+      <!-- S1 kitchen: pizza dough + rolling pin; the cook leans on the counter; a steel ram hangs at the top of the frame -->
+      <div id="s1" class="clip scene" data-start="0" data-duration="2.4" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s1cam">
+          <g id="kit1"></g>
+          <g id="glow1"></g>
+          <g id="pin1"></g>
+          <g transform="translate(190 1560)"><g id="ck1p"></g></g>
+        </g></svg>
+      </div>
+
+      <!-- S2 top view: the correct way. Wooden. Gentle. Center out. -->
+      <div id="s2" class="clip scene" data-start="2.4" data-duration="2.62" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s2cam">
+          <g id="board2"></g>
+          <g id="dough2"></g>
+          <g id="arrows2" opacity="0"></g>
+          <g id="pin2p"><g id="pin2"></g></g>
+          <g id="tagW2" class="ttl" opacity="0"></g>
+          <g id="tagG2" class="ttl" opacity="0"></g>
+          <g id="tagC2" class="ttl" opacity="0"></g>
+        </g></svg>
+      </div>
+
+      <!-- S3 blueprint: the 50,000-ton forging press, drawn line by line; DO NOT stamp -->
+      <div id="s3" class="clip scene" data-start="5.02" data-duration="3.98" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s3cam">
+          <rect x="-60" y="-60" width="1200" height="2040" fill="url(#bpG)"/>
+          <rect x="-60" y="-60" width="1200" height="2040" fill="url(#grid)" opacity=".8"/>
+          <g transform="translate(54 40) scale(0.9)"><g id="press3"></g>
+          <g id="ram3p"><g id="ram3"></g></g></g>
+          <g id="label3" class="ttl" opacity="0"></g>
+          <g transform="translate(540 1130)"><g id="stamp3" class="ttl" opacity="0"></g></g>
+          <g transform="translate(510 412)"><g id="ctr3" class="ttl" opacity="0">
+            <rect x="-395" y="-98" width="790" height="184" rx="28" fill="#0e2f58" stroke="#ffd23a" stroke-width="10"/>
+            <text id="ctr3t" y="50" text-anchor="middle" font-family="Anton" font-size="136" fill="#ffd23a">0 TONS</text></g></g>
+        </g></svg>
+      </div>
+
+      <!-- S4 outside, Cleveland, snow: the twelve-story press next to a normal house -->
+      <div id="s4" class="clip scene" data-start="9.0" data-duration="2.8" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s4cam">
+          <rect x="-80" y="-80" width="1240" height="2080" fill="url(#skyC)"/>
+          <rect x="-80" y="1330" width="1240" height="700" fill="#f6f8fb"/>
+          <g transform="translate(108 58) scale(0.8)">
+          <g id="sky4"></g>
+          <g id="press4"></g>
+          <g id="ticks4"></g>
+          <g id="house4"></g>
+          <g id="snowg4"></g>
+          <g id="sign4p" class="ttl" opacity="0"><g id="sign4"></g></g>
+          </g>
+          <g id="flakes4"></g>
+        </g></svg>
+      </div>
+
+      <!-- S5 the ram comes down on the dough: perfect -->
+      <div id="s5" class="clip scene" data-start="11.8" data-duration="1.78" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s5cam">
+          <g id="kit5"></g>
+          <g id="d5g"></g>
+          <g id="spark5" opacity="0"></g>
+          <g id="ram5"></g>
+        </g></svg>
+      </div>
+
+      <!-- S6 cross-section of the house: counter, floor, basement -->
+      <div id="s6" class="clip scene" data-start="13.58" data-duration="3.22" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s6cam">
+          <g id="house6"></g>
+          <g transform="translate(262 880)"><g id="ck6p"></g></g>
+          <g id="ram6"></g>
+          <g id="dust6"></g>
+        </g></svg>
+      </div>
+
+      <!-- S7 close-up: you were leaning on the counter; the shadow comes down -->
+      <div id="s7" class="clip scene" data-start="16.8" data-duration="1.58" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s7cam">
+          <g id="kit7" filter="url(#bgBlur)"></g>
+          <g transform="translate(330 2350)"><g id="ck7p"></g></g>
+          <g id="ctr7"></g>
+          <rect id="shd7" x="-60" y="-60" width="1200" height="1500" fill="url(#shadeTop)" opacity="0"/>
+          <g id="ram7"></g>
+        </g></svg>
+      </div>
+
+      <!-- S8 you'll live: paper-thin cook, then mailed in an envelope -->
+      <div id="s8" class="clip scene" data-start="18.38" data-duration="2.24" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s8cam">
+          <g id="bg8"></g>
+          <g id="env8bp"><g id="env8b"></g></g>
+          <g id="ck8pp"><g id="ck8w" filter="url(#paper)"><g id="ck8p"></g></g></g>
+          <g id="env8fp"><g id="env8f"></g></g>
+          <g transform="translate(740 1560)"><g id="pm8" opacity="0"></g></g>
+        </g></svg>
+      </div>
+
+      <!-- S9 back to the first framing: use the rolling pin -->
+      <div id="s9" class="clip scene" data-start="20.62" data-duration="2.5" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s9cam">
+          <g id="kit9"></g>
+          <g id="dough9"></g>
+          <g id="pin9"></g>
+          <g transform="translate(190 1560)"><g id="ck9p"></g></g>
+          <g id="vhs9" opacity="0"></g>
+        </g></svg>
+      </div>
+
+      <div id="c1" class="clip cap" data-start="0" data-duration="2.4" data-track-index="1" style="top:300px"><span id="c1a" class="ln" style="font-size:132px">PIZZA DOUGH?</span></div>
+      <div id="c4" class="clip cap" data-start="10.2" data-duration="1.6" data-track-index="1" style="top:290px"><span id="c4a" class="ln y">1 STORY</span></div>
+      <div id="c5" class="clip cap" data-start="12.86" data-duration="0.72" data-track-index="1" style="top:300px"><span id="c5a" class="ln g sm plate">PERFECT ✓</span></div>
+      <div id="c6a" class="clip cap" data-start="14.28" data-duration="0.86" data-track-index="1" style="top:300px"><span id="c6aa" class="ln r sm plate">COUNTER ✗</span></div>
+      <div id="c6b" class="clip cap" data-start="15.14" data-duration="0.74" data-track-index="1" style="top:300px"><span id="c6ba" class="ln r sm plate">FLOOR ✗</span></div>
+      <div id="c6c" class="clip cap" data-start="15.88" data-duration="0.92" data-track-index="1" style="top:300px"><span id="c6ca" class="ln r sm plate">BASEMENT ✗</span></div>
+      <div id="c7" class="clip cap" data-start="16.84" data-duration="1.0" data-track-index="1" style="top:300px"><span id="c7a" class="ln y plate" style="font-size:84px">3 SECONDS EARLIER</span></div>
+      <div id="c9r" class="clip cap" data-start="20.62" data-duration="0.34" data-track-index="1" style="top:300px"><span class="ln sm plate">◀◀ REWIND</span></div>
+      <div id="c9" class="clip cap" data-start="20.96" data-duration="2.16" data-track-index="1" style="top:300px"><span id="c9a" class="ln g sm plate">ROLLING PIN ✓</span></div>
+
+      <audio id="mix" class="clip" data-start="0" data-duration="23.12" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="subs"></div>
+      <div id="vig"></div>
+      <div id="grain"></div>
+      <div id="flash"></div>
+    </div>
+
+    <script>
+      const X = window.XR, T = X.tf;
+      document.getElementById("defsHost").outerHTML = X.defs();
+      { const st = document.createElement("style"); st.textContent = X.CAP_CSS + "#subs{-webkit-text-stroke:10px #1f2a1c;}"; document.head.appendChild(st); }
+      const w = (s, i) => window.TIMING[s][i];
+      const S1 = window.TIMING_FULL.sentences;
+      const C = [0, 2.4, 5.02, 9.0, 11.8, 13.58, 16.8, 18.38, 20.62, 23.12];
+      X.captions({ capY: (t) => (t < C[1] ? 1400 : t < C[2] ? 1430 : t < C[3] ? 1410 : t < C[4] ? 1400 : t < C[5] ? 1400 : t < C[6] ? 470 : t < C[7] ? 700 : t < C[8] ? 400 : 1400) });
+      const OL = "#1f2a1c";
+      const R = X.rand(3535);
+
+      // ---------- cast ----------
+      // The cook: weird on purpose: very long torso, short legs, small head, long arms. White chef jacket, tomato apron, bun.
+      const COOK = { skin: "#9a6240", skinD: "#7a4a2c", hair: "#1a1210", hairStyle: "bun", shirt: "#f6f2e8", pants: "#2e3a2a", shoes: "#1a1210", apron: "#d8432e", h: 0.62, torso: 1.45, headS: 0.85, arm: 1.25 };
+      const cook = (id, s) => X.fig(id, s, COOK);
+
+      // ---------- props ----------
+      const ram = (W, H = 2200) => `<g filter="url(#ds)"><rect x="0" y="${-H}" width="${W}" height="${H}" fill="url(#steel)" stroke="${OL}" stroke-width="10"/>
+        ${[...Array(Math.floor(W / 130))].map((_, i) => `<circle cx="${70 + i * 130}" cy="-124" r="15" fill="#2c3036" stroke="${OL}" stroke-width="5"/><circle cx="${70 + i * 130}" cy="-124" r="5" fill="#9aa2ac"/>`).join("")}
+        <rect x="0" y="-84" width="${W}" height="56" fill="url(#haz)" stroke="${OL}" stroke-width="6"/>
+        <rect x="0" y="-28" width="${W}" height="28" fill="#2c3036" stroke="${OL}" stroke-width="6"/>
+        <path d="M${W * 0.2} ${-H} V-150" stroke="#9aa2ac" stroke-width="10" opacity=".5"/></g>`;
+      const pinSide = (x0, x1, y, r = 24) => `<g><rect x="${x0 - 40}" y="${y - 13}" width="${x1 - x0 + 80}" height="26" rx="13" fill="#d8432e" stroke="${OL}" stroke-width="6"/>
+        <rect x="${x0}" y="${y - r}" width="${x1 - x0}" height="${2 * r}" rx="${r}" fill="#e2b06a" stroke="${OL}" stroke-width="7"/>
+        <path d="M${x0 + 20} ${y - r * 0.45} H${x1 - 20}" stroke="#fff3d6" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+        <path d="M${x0 + 40} ${y + r * 0.35} H${x0 + 90} M${x1 - 80} ${y + r * 0.3} H${x1 - 30}" stroke="#b8803e" stroke-width="5" stroke-linecap="round"/></g>`;
+      // pizza dough: wide, low, matte dome, flour dusting, a few air bubbles (no gloss: reviewers read a glossy oval as an egg)
+      const doughDome = (cx, by, rx, ry) => `<path d="M${cx - rx} ${by} C${cx - rx * 0.98} ${by - ry * 1.36} ${cx + rx * 0.98} ${by - ry * 1.36} ${cx + rx} ${by}Z" fill="#efd9b0" stroke="${OL}" stroke-width="7" stroke-linejoin="round"/>
+        ${[...Array(14)].map((_, i) => { const a = -0.85 + i * 0.12, x = cx + Math.sin(a) * rx * 0.8, y = by - ry * 0.95 * Math.cos(a) + ((i * 37) % 11); return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(2.5 + (i % 3) * 1.5).toFixed(1)}" fill="#fffaf0"/>`; }).join("")}
+        <circle cx="${cx - rx * 0.35}" cy="${by - ry * 0.45}" r="${Math.max(3, rx * 0.04).toFixed(1)}" fill="none" stroke="#c9a874" stroke-width="3"/><circle cx="${cx + rx * 0.3}" cy="${by - ry * 0.6}" r="${Math.max(3, rx * 0.035).toFixed(1)}" fill="none" stroke="#c9a874" stroke-width="3"/>`;
+      const flour = (x0, x1, y, n) => [...Array(n)].map(() => `<circle cx="${(x0 + R() * (x1 - x0)).toFixed(0)}" cy="${(y - R() * 6).toFixed(0)}" r="${(2 + R() * 4).toFixed(1)}" fill="#fffaf0" opacity=".9"/>`).join("");
+      const tomatoCan = (x, by) => `<g transform="translate(${x} ${by})"><rect x="-40" y="-110" width="80" height="110" rx="8" fill="#c9ccd2" stroke="${OL}" stroke-width="6"/>
+        <rect x="-40" y="-88" width="80" height="62" fill="#d8432e" stroke="${OL}" stroke-width="5"/><circle cx="0" cy="-57" r="18" fill="#e8603a" stroke="${OL}" stroke-width="4"/><path d="M0 -75 L6 -84 L12 -78" fill="#4fa04a" stroke="${OL}" stroke-width="3"/></g>`;
+
+      // ---------- sets ----------
+      // kitchen: basil-green wall, tomato cabinets, white tiles, butcher-block counter, green lower cabinets, checker floor
+      const kitchen = (opt = {}) => {
+        let tiles = ""; for (let y = 860; y < 1150; y += 58) tiles += `<path d="M280 ${y} H1080" stroke="#d8d2c2" stroke-width="4"/>`; for (let x = 280; x < 1080; x += 72) tiles += `<path d="M${x} 860 V1150" stroke="#d8d2c2" stroke-width="4"/>`;
+        let floor = ""; for (let r = 0; r < 5; r++) for (let c = 0; c < 10; c++) if ((r + c) % 2) floor += `<rect x="${c * 120 - 20}" y="${1560 + r * 90}" width="120" height="90" fill="#e2c49a"/>`;
+        return `<rect width="1080" height="1920" fill="url(#wallG)"/>
+          ${[...Array(14)].map((_, i) => `<path d="M${i * 80 + 20} 0 V1150" stroke="#c6dfbb" stroke-width="16"/>`).join("")}
+          <g transform="translate(160 640)"><circle r="62" fill="#fffaf0" stroke="${OL}" stroke-width="8"/><path d="M0 0 V-40 M0 0 L28 14" stroke="${OL}" stroke-width="7" stroke-linecap="round"/></g>
+          <rect x="330" y="480" width="680" height="300" rx="10" fill="#d9503c" stroke="${OL}" stroke-width="9"/>
+          ${[0, 1, 2, 3].map((i) => `<rect x="${348 + i * 166}" y="498" width="146" height="264" rx="8" fill="none" stroke="#b33e2c" stroke-width="7"/><rect x="${i % 2 ? 360 + i * 166 : 470 + i * 166}" y="700" width="12" height="44" rx="6" fill="#fff0d6" stroke="${OL}" stroke-width="4"/>`).join("")}
+          <rect x="280" y="860" width="800" height="292" fill="#fbf6ea"/>${tiles}
+          <rect x="280" y="1150" width="820" height="40" rx="6" fill="#d9a35f" stroke="${OL}" stroke-width="8"/>
+          <path d="M300 1162 H1080" stroke="#f0c888" stroke-width="5" opacity=".7"/>
+          <rect x="280" y="1190" width="820" height="370" fill="#3f7d55" stroke="${OL}" stroke-width="8"/>
+          ${[0, 1, 2, 3].map((i) => `<rect x="${300 + i * 200}" y="1214" width="180" height="300" rx="10" fill="none" stroke="#2f6243" stroke-width="7"/><rect x="${370 + i * 200}" y="1240" width="40" height="12" rx="6" fill="#fff0d6" stroke="${OL}" stroke-width="4"/>`).join("")}
+          <rect x="280" y="1520" width="820" height="40" fill="#24452f"/>
+          <rect y="1560" width="1080" height="360" fill="#f3e7cf"/>${floor}
+          <path d="M0 1560 H1080" stroke="${OL}" stroke-width="8"/>
+          ${opt.board === false ? "" : `<rect x="330" y="1124" width="610" height="28" rx="8" fill="#c88a4a" stroke="${OL}" stroke-width="7"/>${flour(360, 920, 1124, 26)}`}
+          ${opt.dough === false ? "" : doughDome(620, 1126, 190, 64)}
+          ${opt.pin === false ? "" : pinSide(415, 575, 1044)}
+          ${tomatoCan(1000, 1150)}`;
+      };
+      X.put("kit1", kitchen({ pin: false })); X.put("kit9", kitchen({ pin: false, dough: false }));
+      X.put("pin1", pinSide(415, 575, 1044));
+      X.put("dough9", `<g id="d9">${doughDome(620, 1126, 190, 64)}</g>`);
+      X.put("pin9", `<g id="pin9i"><ellipse cx="495" cy="1044" rx="230" ry="110" fill="url(#pinGlow)" id="glow9" opacity="0"/>${pinSide(415, 575, 1044)}</g>`);
+      X.put("vhs9", [...Array(16)].map((_, i) => `<rect x="-40" y="${i * 120 + 30}" width="1160" height="${6 + (i % 3) * 4}" fill="#ffffff" opacity=".55"/>`).join(""));
+      X.put("ck1p", cook("ck1", 1.9));
+
+      // S2 board (top view)
+      { let g = ""; for (let i = 0; i < 16; i++) { const y = 140 + i * 120 + R() * 40; g += `<path d="M-40 ${y.toFixed(0)} C260 ${(y - 30).toFixed(0)} 620 ${(y + 40).toFixed(0)} 1120 ${(y - 10).toFixed(0)}" fill="none" stroke="#c48a48" stroke-width="${(4 + R() * 6).toFixed(1)}" opacity=".7"/>`; }
+        X.put("board2", `<rect x="-60" y="-60" width="1200" height="2040" fill="#dba765"/>${g}${[...Array(140)].map(() => `<circle cx="${(R() * 1080).toFixed(0)}" cy="${(600 + R() * 900).toFixed(0)}" r="${(2 + R() * 5).toFixed(1)}" fill="#fffaf0" opacity="${(0.4 + R() * 0.5).toFixed(2)}"/>`).join("")}`); }
+      X.put("dough2", `<circle id="d2c" cx="540" cy="1010" r="200" fill="#f2dcae" stroke="${OL}" stroke-width="8"/><circle id="d2h" cx="470" cy="930" r="60" fill="#fff6e2" opacity=".7"/>`);
+      X.put("arrows2", [0, 1, 2, 3].map((k) => { const a = k * Math.PI / 2 + Math.PI / 4; return `<g transform="translate(540 1010) rotate(${(a * 180 / Math.PI).toFixed(0)})"><path id="ar2_${k}" d="M40 0 H190" stroke="#d8432e" stroke-width="16" stroke-linecap="round"/><path d="M160 -26 L196 0 L160 26" fill="none" stroke="#d8432e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g>`; }).join("") + `<circle cx="540" cy="1010" r="16" fill="#d8432e"/>`);
+      X.put("pin2", `<rect x="-450" y="-26" width="900" height="52" rx="26" fill="#d8432e" stroke="${OL}" stroke-width="7"/>
+        <rect x="-330" y="-52" width="660" height="104" rx="52" fill="#e2b06a" stroke="${OL}" stroke-width="8"/>
+        <path d="M-300 -22 H300" stroke="#fff3d6" stroke-width="9" stroke-linecap="round" opacity=".7"/><path d="M-240 22 H-150 M120 26 H230" stroke="#b8803e" stroke-width="6" stroke-linecap="round"/>
+        ${[-1, 1].map((d) => `<g transform="translate(${d * 400} 6)"><ellipse rx="54" ry="60" fill="#9a6240" stroke="${OL}" stroke-width="7"/><path d="M${-d * 30} -40 Q${-d * 4} -60 ${d * 22} -44 M${-d * 34} -6 Q${-d * 4} -24 ${d * 26} -8 M${-d * 32} 28 Q${-d * 4} 12 ${d * 24} 26" fill="none" stroke="#7a4a2c" stroke-width="6" stroke-linecap="round"/></g>`).join("")}`);
+      const tag = (x, y, txt, wdt, col = "#1f2a1c") => `<g transform="translate(${x} ${y})"><rect x="${-wdt / 2}" y="-58" width="${wdt}" height="112" rx="22" fill="#fffaf0" stroke="${col}" stroke-width="9"/><text y="34" text-anchor="middle" font-family="Anton" font-size="92" fill="${col}">${txt}</text></g>`;
+      X.put("tagW2", tag(300, 440, "WOOD ✓", 330, "#2f6243"));
+      X.put("tagG2", `<g transform="translate(735 430)"><rect x="-170" y="-110" width="340" height="210" rx="24" fill="#fffaf0" stroke="#2f6243" stroke-width="9"/>
+        <path d="M-110 30 A110 110 0 0 1 110 30" fill="none" stroke="#d8d2c2" stroke-width="24"/><path d="M-110 30 A110 110 0 0 1 -78 -48" fill="none" stroke="#4fa04a" stroke-width="24"/>
+        <g id="needle2"><path d="M0 30 L-86 -8" stroke="${OL}" stroke-width="9" stroke-linecap="round"/></g><circle cy="30" r="14" fill="${OL}"/>
+        <text y="82" text-anchor="middle" font-family="Anton" font-size="40" fill="#2f6243">GENTLE</text></g>`);
+      X.put("tagC2", tag(520, 612, "CENTER → OUT", 620, "#d8432e"));
+
+      // S3 blueprint press
+      const bl = (d, extra = "") => `<path class="bp" d="${d}" pathLength="1" fill="none" stroke="#eaf4ff" stroke-width="6" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1" ${extra}/>`;
+      X.put("press3", [
+        bl("M230 1380 H850 V1480 H230Z"), bl("M200 1480 H880"), bl("M290 760 V1380 M340 760 V1380 M740 760 V1380 M790 760 V1380"),
+        bl("M210 640 H870 V760 H210Z"), bl("M330 560 H420 V640 H330Z M495 560 H585 V640 H495Z M660 560 H750 V640 H660Z"),
+        bl("M400 1340 H680 V1380 H400Z"), bl("M150 640 V1480 M130 640 H170 M130 1480 H170"), bl("M375 600 V560 M540 600 V540 M705 600 V560"),
+        bl("M260 700 H820", 'stroke-width="3" opacity=".6"'), bl("M240 1430 H840", 'stroke-width="3" opacity=".6"'),
+      ].join(""));
+      X.put("ram3", `<path class="bp" d="M340 860 H740 V1000 H340Z M400 1000 H680 V1040 H400Z" pathLength="1" fill="none" stroke="#eaf4ff" stroke-width="6" stroke-dasharray="1" stroke-dashoffset="1"/>
+        <path id="arr3" d="M540 790 V840 M520 815 L540 845 L560 815" fill="none" stroke="#ffd23a" stroke-width="8" stroke-linecap="round" opacity="0"/>`);
+      X.put("label3", `<g transform="translate(540 1545)"><rect x="-290" y="-52" width="580" height="96" rx="12" fill="none" stroke="#eaf4ff" stroke-width="5"/><text y="26" text-anchor="middle" font-family="Anton" font-size="70" fill="#eaf4ff" letter-spacing="4">FORGING PRESS</text></g>`);
+      X.put("stamp3", `<g transform="rotate(-9)"><rect x="-330" y="-110" width="660" height="220" rx="22" fill="rgba(14,47,88,.6)" stroke="#ff4a3a" stroke-width="18"/><rect x="-306" y="-86" width="612" height="172" rx="12" fill="none" stroke="#ff4a3a" stroke-width="6"/>
+        <text y="56" text-anchor="middle" font-family="Anton" font-size="156" fill="#ff4a3a">DO NOT</text></g>`);
+
+      // S4 outside: press tower, story ticks, house, sign, snow
+      const SY0 = 1600, STORY = 88;
+      X.put("sky4", `<path d="M120 1600 V1470 H170 V1420 H230 V1500 H300 V1440 H340 V1600Z M640 1600 V1480 H690 V1420 H740 V1460 H800 V1380 H850 V1490 H930 V1440 H980 V1600Z" fill="#c2cfdc"/>`);
+      X.put("press4", `<g filter="url(#ds)">
+        <rect x="240" y="${SY0 - 1056 - 64}" width="70" height="66" rx="8" fill="#5a6270" stroke="${OL}" stroke-width="7"/><rect x="390" y="${SY0 - 1056 - 64}" width="70" height="66" rx="8" fill="#5a6270" stroke="${OL}" stroke-width="7"/><rect x="540" y="${SY0 - 1056 - 64}" width="70" height="66" rx="8" fill="#5a6270" stroke="${OL}" stroke-width="7"/>
+        <rect x="250" y="${SY0 - 1040}" width="64" height="960" fill="#7a828c" stroke="${OL}" stroke-width="8"/><rect x="536" y="${SY0 - 1040}" width="64" height="960" fill="#7a828c" stroke="${OL}" stroke-width="8"/>
+        <rect x="180" y="${SY0 - 1056}" width="490" height="140" fill="url(#steel)" stroke="${OL}" stroke-width="9"/><rect x="180" y="${SY0 - 1080}" width="490" height="36" fill="url(#haz)" stroke="${OL}" stroke-width="5"/>
+        <rect x="290" y="${SY0 - 700}" width="270" height="140" fill="url(#steel)" stroke="${OL}" stroke-width="8"/><rect x="320" y="${SY0 - 560}" width="210" height="30" fill="#2c3036" stroke="${OL}" stroke-width="6"/>
+        <rect x="320" y="${SY0 - 150}" width="210" height="30" fill="#2c3036" stroke="${OL}" stroke-width="6"/>${doughDome(425, SY0 - 150, 62, 26)}<g transform="translate(425 ${SY0 - 300})"><rect x="-82" y="-36" width="164" height="62" rx="12" fill="#fffaf0" stroke="${OL}" stroke-width="5"/><text y="14" text-anchor="middle" font-family="Anton" font-size="44" fill="${OL}">DOUGH</text><path d="M0 26 V82 M-14 66 L0 84 L14 66" fill="none" stroke="${OL}" stroke-width="6" stroke-linecap="round"/></g>
+        <rect x="170" y="${SY0 - 120}" width="510" height="120" fill="url(#steel)" stroke="${OL}" stroke-width="9"/>
+        <path d="M180 ${SY0 - 1056} H670" stroke="#f6f8fb" stroke-width="16" stroke-linecap="round"/></g>`);
+      X.put("ticks4", `<path d="M120 ${SY0} V${SY0 - 1056}" stroke="${OL}" stroke-width="6"/>` + [...Array(13)].map((_, k) => `<path id="tk4_${k}" d="M104 ${SY0 - k * STORY} H140" stroke="${OL}" stroke-width="6"/>`).join("")
+        + [...Array(12)].map((_, k) => `<text id="tn4_${k}" x="156" y="${SY0 - k * STORY - 34}" text-anchor="middle" font-family="Anton" font-size="34" fill="${OL}" opacity=".35">${k + 1}</text>`).join(""));
+      X.put("house4", `<g filter="url(#ds)"><rect x="730" y="1470" width="180" height="130" fill="#f0c84a" stroke="${OL}" stroke-width="7"/>
+        <path d="M710 1474 L820 1394 L930 1474Z" fill="#b33e2c" stroke="${OL}" stroke-width="7" stroke-linejoin="round"/><path d="M724 1462 L820 1402 L916 1462" fill="none" stroke="#f6f8fb" stroke-width="12" stroke-linecap="round"/>
+        <rect x="752" y="1500" width="54" height="44" fill="#fff2b0" stroke="${OL}" stroke-width="5"/><rect x="840" y="1520" width="46" height="80" fill="#6a4a2a" stroke="${OL}" stroke-width="5"/>
+        <rect x="955" y="1520" width="10" height="80" fill="#6a4a2a"/><rect x="935" y="1500" width="50" height="32" rx="14" fill="#3f6fb0" stroke="${OL}" stroke-width="5"/></g>`);
+      X.put("snowg4", `<path d="M-400 1600 C200 1580 500 1610 800 1590 C950 1582 1060 1600 1500 1596 V2400 H-400Z" fill="#f6f8fb"/><path d="M-400 1600 C200 1580 500 1610 800 1590 C950 1582 1060 1600 1500 1596" fill="none" stroke="#c9d8e6" stroke-width="6"/>
+        <path d="M60 1700 C200 1680 340 1710 480 1690 M560 1780 C700 1760 860 1790 1000 1770" fill="none" stroke="#d8e4ee" stroke-width="8" stroke-linecap="round"/>`);
+      X.put("sign4", `<rect x="672" y="1150" width="14" height="450" fill="#8a8a94" stroke="${OL}" stroke-width="4"/>
+        <rect x="660" y="1020" width="270" height="140" rx="14" fill="#2f7a4a" stroke="#f6f8fb" stroke-width="7"/><rect x="660" y="1020" width="270" height="140" rx="14" fill="none" stroke="${OL}" stroke-width="3"/>
+        <text x="795" y="1086" text-anchor="middle" font-family="Anton" font-size="62" fill="#f6f8fb">CLEVELAND</text><text x="795" y="1142" text-anchor="middle" font-family="Anton" font-size="42" fill="#f6f8fb" letter-spacing="6">OHIO</text>`);
+      X.put("flakes4", [...Array(46)].map((_, i) => `<circle id="fl4_${i}" r="${(3 + R() * 5).toFixed(1)}" fill="#fff" opacity="${(0.6 + R() * 0.4).toFixed(2)}"/>`).join(""));
+
+      // S5 close kitchen
+      { let tiles = ""; for (let y = 760; y < 1300; y += 80) tiles += `<path d="M0 ${y} H1080" stroke="#d8d2c2" stroke-width="5"/>`; for (let x = 0; x < 1080; x += 100) tiles += `<path d="M${x} 760 V1300" stroke="#d8d2c2" stroke-width="5"/>`;
+        X.put("kit5", `<rect width="1080" height="1920" fill="url(#wallG)"/><rect y="760" width="1080" height="540" fill="#fbf6ea"/>${tiles}
+          <rect x="-20" y="1296" width="1120" height="52" rx="6" fill="#d9a35f" stroke="${OL}" stroke-width="9"/><rect x="-20" y="1348" width="1120" height="600" fill="#3f7d55" stroke="${OL}" stroke-width="8"/>
+          <rect x="60" y="1380" width="420" height="420" rx="12" fill="none" stroke="#2f6243" stroke-width="8"/><rect x="600" y="1380" width="420" height="420" rx="12" fill="none" stroke="#2f6243" stroke-width="8"/>
+          <rect x="150" y="1268" width="780" height="30" rx="8" fill="#c88a4a" stroke="${OL}" stroke-width="7"/>${flour(170, 910, 1268, 22)}`); }
+      X.put("d5g", `<ellipse id="d5" cx="540" cy="1173" rx="200" ry="95" fill="#efd9b0" stroke="${OL}" stroke-width="8"/><g id="d5h">${[...Array(16)].map((_, i) => `<circle cx="${(400 + i * 18 + (i % 3) * 5).toFixed(0)}" cy="${(1100 + Math.abs(i - 7.5) * 4 + (i % 2) * 8).toFixed(0)}" r="${3 + (i % 3) * 1.5}" fill="#fffaf0"/>`).join("")}<circle cx="470" cy="1190" r="8" fill="none" stroke="#c9a874" stroke-width="3"/><circle cx="610" cy="1170" r="7" fill="none" stroke="#c9a874" stroke-width="3"/></g><ellipse id="d5r" cx="540" cy="1250" rx="300" ry="14" fill="none" stroke="#e2c08a" stroke-width="7" opacity="0"/>`);
+      X.put("spark5", [[170, 1150], [910, 1170], [260, 1080], [820, 1080]].map(([x, y], i) => `<path id="sk5_${i}" transform="translate(${x} ${y})" d="M0 -30 L8 -8 L30 0 L8 8 L0 30 L-8 8 L-30 0 L-8 -8Z" fill="#ffd23a" stroke="${OL}" stroke-width="4"/>`).join(""));
+      X.put("ram5", `<g id="ram5i">${ram(980)}</g>`);
+
+      // S6 cross-section
+      X.put("house6", `<rect x="-60" y="-60" width="1200" height="2040" fill="url(#skyC)"/>
+        <rect x="-60" y="880" width="1200" height="1100" fill="url(#soil)"/>
+        ${[...Array(26)].map(() => `<ellipse cx="${(R() * 1080).toFixed(0)}" cy="${(1490 + R() * 420).toFixed(0)}" rx="${(14 + R() * 26).toFixed(0)}" ry="${(10 + R() * 16).toFixed(0)}" fill="#7a7068" stroke="${OL}" stroke-width="4" opacity=".9"/>`).join("")}
+        <path d="M-60 880 H100 M980 880 H1140" stroke="#f6f8fb" stroke-width="22"/>
+        <rect x="100" y="240" width="880" height="640" fill="url(#wallG)" stroke="${OL}" stroke-width="10"/>
+        <path d="M100 240 L540 40 L980 240Z" fill="#b33e2c" stroke="${OL}" stroke-width="10" stroke-linejoin="round"/>
+        <rect x="130" y="470" width="170" height="210" rx="8" fill="#d9503c" stroke="${OL}" stroke-width="7"/><g opacity="0"><circle r="44" fill="#fffaf0" stroke="${OL}" stroke-width="6"/><path d="M0 0 V-28 M0 0 L20 10" stroke="${OL}" stroke-width="5" stroke-linecap="round"/></g>
+        <g id="ctr6"><rect x="340" y="720" width="540" height="30" rx="5" fill="#d9a35f" stroke="${OL}" stroke-width="7"/><rect x="340" y="750" width="540" height="130" fill="#3f7d55" stroke="${OL}" stroke-width="7"/>
+          <rect x="360" y="766" width="240" height="98" rx="6" fill="none" stroke="#2f6243" stroke-width="6"/><rect x="620" y="766" width="240" height="98" rx="6" fill="none" stroke="#2f6243" stroke-width="6"/></g>
+        <ellipse id="pz6" cx="610" cy="714" rx="210" ry="9" fill="#f2dcae" stroke="${OL}" stroke-width="5"/>
+        <g id="flA6"><rect x="100" y="880" width="50" height="60" fill="#a8743e" stroke="${OL}" stroke-width="7"/><rect x="930" y="880" width="50" height="60" fill="#a8743e" stroke="${OL}" stroke-width="7"/></g>
+        <g id="flB6"><rect x="150" y="880" width="780" height="60" fill="#a8743e" stroke="${OL}" stroke-width="7"/>${[0, 1, 2, 3, 4].map((i) => `<path d="M${360 + i * 110} 892 V928" stroke="#7a522a" stroke-width="7"/>`).join("")}</g>
+        <rect x="100" y="940" width="880" height="480" fill="url(#concrete)" stroke="${OL}" stroke-width="10"/>
+        ${[0, 1, 2, 3].map((i) => `<path d="M100 ${1000 + i * 110} H980" stroke="#9e988a" stroke-width="4"/>`).join("")}
+        <g id="heat6"><g transform="translate(220 1420)"><rect x="-60" y="-300" width="120" height="300" rx="50" fill="#e8e2d4" stroke="${OL}" stroke-width="7"/><rect x="-30" y="-230" width="60" height="40" rx="6" fill="#d8432e" stroke="${OL}" stroke-width="4"/><path d="M-20 -300 V-370 M20 -300 V-340" stroke="#8a8a94" stroke-width="12"/></g></g>
+        <g id="box6"><rect x="400" y="1290" width="150" height="130" fill="#c99a5a" stroke="${OL}" stroke-width="7"/><path d="M400 1340 H550 M475 1290 V1340" stroke="#a87a3e" stroke-width="6"/><rect x="430" y="1200" width="110" height="90" fill="#d8ac6a" stroke="${OL}" stroke-width="7"/></g>
+        <g id="bike6"><path d="M640 1420 L660 1300 L800 1300 L790 1420" fill="none" stroke="#3a3f52" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="720" cy="1380" r="36" fill="#5a6270" stroke="${OL}" stroke-width="7"/>
+          <path d="M660 1300 L650 1250 M630 1250 H680 M800 1300 L815 1235" stroke="#3a3f52" stroke-width="14" stroke-linecap="round"/><rect x="795" y="1222" width="60" height="18" rx="6" fill="${OL}"/></g>
+        <rect x="100" y="1420" width="880" height="56" fill="#8a8478" stroke="${OL}" stroke-width="8"/>
+        <path d="M80 240 V1476 M1000 240 V1476" stroke="${OL}" stroke-width="12"/>`);
+      X.put("ram6", `<g id="ram6i">${ram(780)}</g>`);
+      X.put("ck6p", cook("ck6", 0.72));
+      X.put("dust6", [...Array(14)].map((_, i) => `<circle id="du6_${i}" r="${18 + (i % 4) * 9}" fill="#e8dcc6" stroke="${OL}" stroke-width="4" opacity="0"/>`).join("")
+        + [...Array(6)].map((_, i) => `<rect id="pc6_${i}" x="-26" y="-14" width="52" height="28" fill="#a8743e" stroke="${OL}" stroke-width="5" opacity="0"/>`).join(""));
+
+      // S7 close-up
+      X.put("kit7", `<g transform="translate(540 960) scale(1.5) translate(-660 -980)">${kitchen({ board: false, dough: false, pin: false })}</g>`);
+      X.put("ck7p", cook("ck7", 3.6));
+      X.put("ctr7", `<rect x="520" y="1560" width="600" height="48" rx="6" fill="#d9a35f" stroke="${OL}" stroke-width="9"/><rect x="520" y="1608" width="600" height="360" fill="#3f7d55" stroke="${OL}" stroke-width="9"/>
+        <rect x="560" y="1640" width="250" height="300" rx="10" fill="none" stroke="#2f6243" stroke-width="8"/><rect x="840" y="1640" width="250" height="300" rx="10" fill="none" stroke="#2f6243" stroke-width="8"/>
+        <path d="M540 1574 H1080" stroke="#f0c888" stroke-width="6" opacity=".7"/>`);
+      X.put("ram7", `<g id="ram7i">${ram(1200)}</g>`);
+
+      // S8 flat cook + envelope
+      X.put("bg8", `<rect x="-60" y="-60" width="1200" height="2040" fill="#f3e7cf"/>
+        ${[...Array(12)].map((_, i) => `<path d="M${i * 100} -60 V1540" stroke="#ead9b8" stroke-width="18"/>`).join("")}
+        <path d="M200 -60 L-60 1400 H880 L700 -60Z" fill="url(#beam)" opacity=".6"/>
+        <rect x="-60" y="1540" width="1200" height="440" fill="#e2c49a"/><path d="M-60 1540 H1140" stroke="${OL}" stroke-width="8"/>
+        ${[...Array(18)].map((_, i) => `<circle id="dp8_${i}" r="${(3 + R() * 4).toFixed(1)}" fill="#fffaf0" opacity=".7"/>`).join("")}`);
+      const envBack = (W, H) => `<rect x="${-W / 2}" y="${-H}" width="${W}" height="${H}" rx="14" fill="#c9974e" stroke="${OL}" stroke-width="8"/>`;
+      const envFront = (W, H, big) => { const pH = H * 0.76;
+        return `<path d="M${-W / 2} ${-pH} L0 ${-pH * 0.8} L${W / 2} ${-pH} V-14 Q${W / 2} 0 ${W / 2 - 14} 0 H${-W / 2 + 14} Q${-W / 2} 0 ${-W / 2} -14Z" fill="#e8c27a" stroke="${OL}" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M${-W / 2} -10 L${-W * 0.12} ${-pH * 0.5} M${W / 2} -10 L${W * 0.12} ${-pH * 0.5}" stroke="#c9974e" stroke-width="6"/>
+        ${[...Array(9)].map((_, i) => `<rect x="${-W / 2 + 18 + i * (W - 36) / 9}" y="-26" width="${(W - 36) / 18}" height="12" fill="${i % 2 ? "#2f6fd0" : "#d8432e"}"/>`).join("")}
+        <g transform="translate(${W * 0.33} ${-pH * 0.52})"><rect x="-${W * 0.08}" y="-${W * 0.1}" width="${W * 0.16}" height="${W * 0.2}" fill="#fffaf0" stroke="${OL}" stroke-width="5"/><rect x="-${W * 0.06}" y="-${W * 0.08}" width="${W * 0.12}" height="${W * 0.16}" fill="#4fa04a"/><circle r="${W * 0.035}" fill="#ffd23a"/></g>
+        ${big ? `<path d="M${-W * 0.36} ${-pH * 0.28} H${-W * 0.02} M${-W * 0.36} ${-pH * 0.16} H${-W * 0.08}" stroke="#8a6a3a" stroke-width="10" stroke-linecap="round"/>` : ""}`; };
+      X.put("env8b", envBack(680, 520)); X.put("env8f", envFront(680, 520, true));
+      X.put("pm8", `<g transform="rotate(-14)"><circle r="96" fill="none" stroke="#d8432e" stroke-width="10"/><circle r="78" fill="none" stroke="#d8432e" stroke-width="4"/><text y="18" text-anchor="middle" font-family="Anton" font-size="52" fill="#d8432e">MAILED</text>
+        <path d="M108 -40 C130 -56 150 -24 172 -40 M108 0 C130 -16 150 16 172 0 M108 40 C130 24 150 56 172 40" fill="none" stroke="#d8432e" stroke-width="8"/></g>`);
+      X.put("ck8p", cook("ck8", 2.2));
+      X.put("ck9p", cook("ck9", 1.9));
+
+      // ---------- life ----------
+      ["ck6", "ck7", "ck8"].forEach((id) => X.attr(`${id}-shadow`, "opacity", 0));
+      const W_ = (t, a, b) => t >= a - 0.05 && t < b + 0.05;
+      const shake = (t, at, amp = 14, dur = 0.3) => { const d = t - at; return d > 0 && d < dur ? amp * (1 - d / dur) * Math.sin(d * 90) : 0; };
+      const pinP = (t) => 0.5 + 0.5 * Math.sin((t - C[1]) * 3.2);
+      X.life((t) => {
+        if (W_(t, C[0], C[1])) {   // S1
+          const rl = Math.sin(t * 3.4);
+          X.figLife("ck1", t, { smile: 0.45, look: [6, 4], lean: 7, brow: 0.1, arms: { A: [-90 + rl * 2, -1], B: [-90 + rl * 2, -1] } });
+          T("pin1", `translate(${(rl * 8).toFixed(1)} 0)`);
+        }
+        if (W_(t, C[1], C[2])) {   // S2
+          const d = t - C[1], p = pinP(t), r = 200 + X.sm(0, 2.6, d) * 110;
+          X.attr("d2c", "r", r.toFixed(1)); X.attr("d2h", "r", (60 + d * 12).toFixed(1));
+          T("pin2p", `translate(540 ${(1010 + (p - 0.5) * 2 * (r * 0.62)).toFixed(1)})`);
+          X.attr("tagW2", "opacity", t > w(2, 0) - 0.05 ? 1 : 0);
+          X.attr("tagG2", "opacity", t > w(2, 1) - 0.05 ? 1 : 0);
+          T("needle2", `rotate(${(Math.sin(t * 7) * 3).toFixed(1)} 0 30)`);
+          const ca = X.sm(w(2, 2) - 0.1, w(2, 2) + 0.15, t);
+          X.attr("arrows2", "opacity", ca.toFixed(2)); X.attr("tagC2", "opacity", ca.toFixed(2));
+          for (let k = 0; k < 4; k++) T(`ar2_${k}`, `translate(${(ca * 40 + Math.sin(t * 8) * 6).toFixed(1)} 0)`);
+        }
+        if (W_(t, C[2], C[3])) {   // S3
+          const d = t - C[2], els = document.querySelectorAll("#press3 .bp, #ram3 .bp");
+          els.forEach((e, i) => e.setAttribute("stroke-dashoffset", (1 - X.sm(-0.35 + i * 0.07, 0.25 + i * 0.07, d)).toFixed(3)));
+          const pump = X.sm(w(3, 6) - 0.1, w(3, 6) + 0.2, t) - X.sm(w(3, 7) + 0.2, w(3, 7) + 0.5, t);
+          T("ram3p", `translate(0 ${(pump * 290).toFixed(1)})`); X.attr("arr3", "opacity", pump > 0.05 ? 1 : 0);
+          X.attr("stamp3", "opacity", t > w(3, 1) - 0.03 ? 1 : 0);
+          X.attr("ctr3", "opacity", t > w(3, 5) - 0.45 ? 1 : 0);
+          const m = X.sm(w(3, 5) - 0.45, w(3, 5) - 0.12, t);
+          document.getElementById("ctr3t").textContent = (Math.round((0.2 + 0.8 * m) * 50) * 1000).toLocaleString("en-US") + " TONS";
+          X.attr("label3", "opacity", 0);
+        }
+        if (W_(t, C[3], C[4])) {   // S4
+          const d = t - C[3];
+          for (let i = 0; i < 46; i++) { const x = (i * 211 + Math.sin(t * 0.8 + i) * 40) % 1100, y = ((i * 97 + d * (90 + (i % 5) * 25)) % 1700) + 150; T(`fl4_${i}`, `translate(${x.toFixed(1)} ${y.toFixed(1)})`); }
+          const n = Math.round(X.sm(w(5, 0) - 0.05, w(5, 1) - 0.02, t) * 12);
+          for (let k = 0; k < 12; k++) { X.attr(`tn4_${k}`, "opacity", k < n ? 1 : 0.3); X.attr(`tn4_${k}`, "fill", k < n ? "#d8432e" : OL); }
+          for (let k = 0; k <= 12; k++) X.attr(`tk4_${k}`, "stroke", k <= n && n > 0 ? "#d8432e" : OL);
+          const c4 = document.getElementById("c4a"); const nn = Math.max(2, n), tx = nn + " STORIES"; if (c4.textContent !== tx) c4.textContent = tx;
+          X.attr("sign4p", "opacity", t > w(4, 0) - 0.08 ? 1 : 0);
+          const sp = X.sm(w(4, 0) - 0.08, w(4, 0) + 0.15, t);
+          T("sign4", `translate(795 1300) scale(${(0.6 + 0.4 * sp + Math.sin(t * 3) * 0.006).toFixed(3)}) translate(-795 -1300)`);
+        }
+        if (W_(t, C[4], C[5])) {   // S5
+          const tA = w(6, 2) - 0.15, tB = w(6, 2) + 0.22, tC = tB + 0.08, tU = w(6, 5) - 0.05;
+          let by;
+          if (t < tA) by = -80 + Math.sin(t * 3) * 6;
+          else if (t < tB) by = -80 + (1268 - 95 * 2 - -80 + 10) * Math.pow(X.sm(tA, tB, t), 2);
+          else if (t < tC) by = 1088 + (1246 - 1088) * X.sm(tB, tC, t);
+          else if (t < tU) by = 1246;
+          else by = 1246 - 520 * X.sm(tU, tU + 0.35, t);
+          T("ram5i", `translate(50 ${(by + shake(t, tC, 6)).toFixed(1)})`);
+          const sq = X.sm(tB, tC, t), ry = 95 - 77 * sq, rx = 200 + 110 * sq;
+          X.attr("d5", "rx", rx.toFixed(1)); X.attr("d5", "ry", ry.toFixed(1)); X.attr("d5", "cy", (1268 - ry).toFixed(1));
+          X.attr("d5h", "opacity", sq > 0.05 ? 0 : 1); X.attr("d5r", "opacity", sq > 0.95 ? 1 : 0);
+          const sk = X.sm(tU + 0.05, tU + 0.3, t); X.attr("spark5", "opacity", sk.toFixed(2));
+          for (let i = 0; i < 4; i++) X.attr(`sk5_${i}`, "transform", `${document.getElementById(`sk5_${i}`).getAttribute("transform").replace(/ scale\([^)]*\)/, "")} scale(${(0.6 + 0.4 * Math.abs(Math.sin(t * 6 + i))).toFixed(2)})`);
+        }
+        if (W_(t, C[5], C[6])) {   // S6
+          const tc = w(7, 2) - 0.02, tf = w(8, 1) - 0.02, tb = w(9, 1) - 0.02;
+          let by = 520 + Math.sin(t * 3) * 6;
+          if (t >= tc - 0.12) by = 520 + 345 * Math.pow(X.sm(tc - 0.12, tc + 0.1, t), 2);
+          if (t >= tf) by = 865 + 135 * X.sm(tf, tf + 0.14, t);
+          if (t >= tb) by = 1000 + 418 * X.sm(tb, tb + 0.2, t);
+          const sh = shake(t, tc + 0.12, 12) + shake(t, tf + 0.14, 14) + shake(t, tb + 0.2, 18, 0.4);
+          T("ram6i", `translate(150 ${(by + sh).toFixed(1)})`);
+          X.figLife("ck6", t, { smile: 0.45, look: [4, 1], lean: 6, brow: 0.1, arms: { A: [-78, -14], B: [-78, -14] } }); const k6 = X.clamp((875 - by) / 270, 0, 1); T("ck6p", `scale(${(1 + (1 - k6) * 0.35).toFixed(3)} ${Math.max(0.02, k6).toFixed(3)})`); X.attr("ck6p", "opacity", k6 > 0.03 ? 1 : 0);
+          const cq = X.sm(tc, tc + 0.12, t);
+          T("ctr6", `translate(0 880) scale(1 ${(1 - 0.86 * cq).toFixed(3)}) translate(0 -880)`);
+          X.attr("pz6", "opacity", t < tc ? 1 : 0);
+          X.attr("flB6", "opacity", t < tf + 0.04 ? 1 : 0);
+          const bq = X.sm(tb, tb + 0.2, t);
+          T("box6", `translate(0 1420) scale(1 ${(1 - 0.85 * bq).toFixed(3)}) translate(0 -1420)`);
+          T("bike6", `translate(0 1420) scale(1 ${(1 - 0.85 * bq).toFixed(3)}) translate(0 -1420)`);
+          T("heat6", `translate(0 1420) scale(1 ${(1 - 0.85 * bq).toFixed(3)}) translate(0 -1420)`);
+          for (let i = 0; i < 6; i++) { const d = t - tf - 0.1; X.attr(`pc6_${i}`, "opacity", d > 0 && d < 0.9 ? 1 : 0); if (d > 0) T(`pc6_${i}`, `translate(${(i < 3 ? 160 - i * 20 - d * 60 : 920 + (i - 3) * 15 + d * 60).toFixed(1)} ${(905 + d * 300 + d * d * 900).toFixed(1)}) rotate(${(d * (i % 2 ? 300 : -260)).toFixed(0)})`); }
+          for (let i = 0; i < 14; i++) { const ev = i < 5 ? tc + 0.12 : i < 10 ? tf + 0.14 : tb + 0.2, yy = i < 5 ? 870 : i < 10 ? 990 : 1410, d = t - ev;
+            X.attr(`du6_${i}`, "opacity", d > 0 && d < 0.8 ? (0.9 * (1 - d / 0.8)).toFixed(2) : 0);
+            if (d > 0) T(`du6_${i}`, `translate(${((i % 2 ? 920 : 160) + (i % 2 ? 1 : -1) * (6 + d * 50 * (1 + (i % 3) * 0.4))).toFixed(1)} ${(yy - d * 60 * (1 + (i % 4) * 0.3)).toFixed(1)}) scale(${(0.6 + d * 1.2).toFixed(2)})`); }
+        }
+        if (W_(t, C[6], C[7])) {   // S7
+          const up = X.sm(w(10, 2) - 0.1, w(10, 5), t);
+          X.figLife("ck7", t, { smile: 0.35 - up * 0.9, look: [3 + up * 2, 1 - up * 10], eyes: 1 - up * 0.35, brow: up * 1.1, lean: 7, mouth: up * 0.35, noBlink: up > 0.2, arms: { A: [-58, -32], B: [-12, -20] } });
+          const dk = X.sm(C[6], C[7], t);
+          X.attr("shd7", "opacity", (dk * 0.75).toFixed(3));
+          T("ram7i", `translate(-60 ${(-60 + 560 * dk * dk).toFixed(1)})`);
+        }
+        if (W_(t, C[7], C[8])) {   // S8
+          const tl1 = w(11, 0), tm = w(12, 0);
+          const turn = X.sm(tl1 + 0.22, tl1 + 0.36, t) - X.sm(tm + 0.14, tm + 0.3, t), sx = 1 - 0.96 * turn;
+          const slide = X.sm(tm - 0.02, tm + 0.3, t), envIn = X.sm(tm - 0.3, tm - 0.04, t);
+          T("ck8pp", `translate(520 ${(1500 + slide * 158 + Math.sin(t * 2.4) * 4).toFixed(1)}) scale(${sx.toFixed(3)} 1) rotate(${(Math.sin(t * 2.1) * 2).toFixed(2)} 0 -300)`);
+          const wave = t > tl1 - 0.05 && t < tl1 + 0.3;
+          X.figLife("ck8", t, { flip: true, smile: 0.8, look: [4, 0], brow: 0.3, mouth: 0.1, arms: { A: wave ? [-50, -100 + Math.sin(t * 12) * 18] : [-20, -10], B: [-8, -14] } });
+          T("env8bp", `translate(540 ${(2500 - envIn * 800).toFixed(1)})`); T("env8fp", `translate(540 ${(2500 - envIn * 800).toFixed(1)})`);
+          X.attr("pm8", "opacity", t > w(12, 3) - 0.02 ? 1 : 0);
+          const pk = X.sm(w(12, 3) - 0.02, w(12, 3) + 0.1, t); T("pm8", `scale(${(1.4 - 0.4 * pk).toFixed(3)})`);
+          for (let i = 0; i < 18; i++) T(`dp8_${i}`, `translate(${((i * 151 + Math.sin(t * 0.7 + i) * 50) % 1000 + 40).toFixed(1)} ${((i * 113 + (t - C[7]) * 40) % 1300 + 120).toFixed(1)})`);
+        }
+        if (W_(t, C[8], C[9])) {   // S9
+          const d = t - C[8];
+          X.attr("vhs9", "opacity", d < 0.36 ? (0.9 * (1 - d / 0.36)).toFixed(2) : 0); T("vhs9", `translate(0 ${((d * 900) % 120).toFixed(1)})`);
+          const g = X.sm(w(13, 0) - 0.1, w(13, 0) + 0.2, t), roll = X.sm(w(13, 0), D - 0.6, t);
+          X.attr("glow9", "opacity", (g * (0.75 + 0.25 * Math.sin(t * 6))).toFixed(2));
+          const px = Math.sin(roll * Math.PI * 3) * 26; T("pin9i", `translate(${px.toFixed(1)} ${(roll * 12).toFixed(1)})`);
+          T("d9", `translate(620 1126) scale(${(1 + roll * 0.25).toFixed(3)} ${(1 - roll * 0.3).toFixed(3)}) translate(-620 -1126)`);
+          const ra = -90 - px * 0.06 + roll * 2; X.figLife("ck9", t, { smile: 0.6, look: [6, 4], lean: 7 + px * 0.05, brow: 0.1, arms: { A: [ra, -1], B: [ra, -1] } });
+        }
+      });
+
+      const D = 23.12;
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
+      const pop = (sel, at, from = 0.4) => tl.fromTo(sel, { scale: from, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2.6)" }, at);
+      tl.fromTo("#s1cam", { scale: 1.0, svgOrigin: "560 1100" }, { scale: 1.06, svgOrigin: "560 1100", duration: C[1], ease: "sine.inOut" }, 0);
+      tl.fromTo("#c1a", { scale: 1.06 }, { scale: 1, duration: 0.2, ease: "back.out(2.6)" }, 0);
+      tl.fromTo("#s2cam", { scale: 1.08, svgOrigin: "540 1010" }, { scale: 1.0, svgOrigin: "540 1010", duration: C[2] - C[1], ease: "sine.out" }, C[1]);
+      tl.fromTo("#tagW2", { scale: 0.5, svgOrigin: "300 440" }, { scale: 1, svgOrigin: "300 440", duration: 0.22, ease: "back.out(2.6)", immediateRender: false }, w(2, 0) - 0.05);
+      tl.fromTo("#tagG2", { scale: 0.5, svgOrigin: "735 430" }, { scale: 1, svgOrigin: "735 430", duration: 0.22, ease: "back.out(2.6)", immediateRender: false }, w(2, 1) - 0.05);
+      tl.fromTo("#s3cam", { scale: 1.0, svgOrigin: "540 1000" }, { scale: 1.03, svgOrigin: "540 1000", duration: C[3] - C[2], ease: "sine.inOut" }, C[2]);
+      tl.fromTo("#stamp3", { scale: 1.12, svgOrigin: "0 0" }, { scale: 1, svgOrigin: "0 0", duration: 0.12, ease: "power3.in", immediateRender: false }, w(3, 1) - 0.03);
+      tl.fromTo("#ctr3", { scale: 0.3, svgOrigin: "0 0" }, { scale: 1, svgOrigin: "0 0", duration: 0.25, ease: "back.out(2.6)", immediateRender: false }, w(3, 5) - 0.45);
+      tl.fromTo("#s4cam", { scale: 1.0, svgOrigin: "540 900" }, { scale: 1.04, svgOrigin: "540 900", duration: C[4] - C[3], ease: "sine.inOut" }, C[3]);
+      pop("#c4a", 10.22, 1.4);
+      tl.fromTo("#s5cam", { y: 0 }, { keyframes: [{ y: 22, duration: 0.04 }, { y: -16, duration: 0.04 }, { y: 9, duration: 0.04 }, { y: 0, duration: 0.05 }] , immediateRender: false }, w(6, 2) + 0.3);
+      pop("#c5a", 12.88, 1.5);
+      tl.fromTo("#s6cam", { scale: 1.22, svgOrigin: "560 760" }, { scale: 1.0, svgOrigin: "560 760", duration: 2.5, ease: "sine.inOut" }, C[5]);
+      pop("#c6aa", 14.3, 1.5); pop("#c6ba", 15.16, 1.5); pop("#c6ca", 15.9, 1.5);
+      tl.fromTo("#s7cam", { scale: 1.0, svgOrigin: "430 1200" }, { scale: 1.1, svgOrigin: "430 1200", duration: C[7] - C[6], ease: "sine.in" }, C[6]);
+      tl.fromTo("#s8cam", { scale: 1.04, svgOrigin: "540 1300" }, { scale: 1.0, svgOrigin: "540 1300", duration: C[8] - C[7], ease: "sine.out" }, C[7]);
+      tl.fromTo("#s9cam", { scale: 1.0, svgOrigin: "330 1300" }, { scale: 1.05, svgOrigin: "330 1300", duration: D - C[8], ease: "sine.inOut" }, C[8]);
+      pop("#c9a", 20.98, 1.5); pop("#c7a", 16.86, 1.3);
+      tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.14, ease: "power2.out", immediateRender: false }, w(6, 2) + 0.3);
+      const gr = { k: 0 };
+      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); document.getElementById("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
+      window.__timelines["main"] = tl;
+      X.tick(0);
+      tl.seek(0);
+    </script>
+  </body>
+</html>

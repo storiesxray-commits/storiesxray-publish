@@ -1,0 +1,21 @@
+{
+  "lang": "en-us",
+  "sentences": [
+    ["[matter-of-fact] Flattening pizza dough? Use a rolling pin.", 0.25],
+    ["Wooden. Gentle. Center out.", 0.3],
+    ["Under no circumstances use a 50,000-ton forging press.", 0.2],
+    ["Cleveland has one.", 0.1],
+    ["It's twelve stories tall.", 0.3],
+    ["It will flatten your dough perfectly.", 0.2],
+    ["Also the counter.", 0.1],
+    ["The floor.", 0.1],
+    ["The basement.", 0.35],
+    ["You were leaning on the counter.", 0.35],
+    ["[flatly] You'll live.", 0.15],
+    ["Flat enough to mail.", 0.45],
+    ["Use the rolling pin. [pause]", 0.0]
+  ],
+  "tone": "deadpan",
+  "voice": "xr12",
+  "seed": 3535
+}
