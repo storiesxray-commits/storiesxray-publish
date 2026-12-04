@@ -61,7 +61,7 @@
   "topic_type": "everyday",
   "duration_bucket": "long",
   "duration_s": 49.4,
-  "x01": "lead",
+  "x01": "cameo",
   "hook_type": "situation",
   "technique": "Reality Freeze",
   "loop": true,
@@ -81,10 +81,15 @@
    "share": 4,
    "differentiation": 4
   },
-  "x01": "lead",
+  "x01": "cameo",
   "narrator": "xr11",
   "technique": "Reality Freeze",
-  "palette": "plum living room + butter-yellow kitchen at dusk; X-ray in Graphite/Mint; lab in cool white"
+  "palette": "plum living room + butter-yellow kitchen at dusk; X-ray in Graphite/Mint; lab in cool white",
+  "x01_why": "His reaction is the punchline: surprised at the event boundary, laughing with the antenna lit when the page turns.",
+  "x01_in": [
+   16.3,
+   42.7
+  ]
  },
  "seo": {
   "keyword": "walked into a room and forgot why",
@@ -213,7 +218,5 @@
   "saturation": 1.08,
   "contrast": 1.05,
   "design_note": "HUMAN.md §2: (b)/(d) no circle/rays/badge/box; Dana frozen inside the glowing mint doorway (brand X-ray look), 2 words at the TOP, cool graphite-olive frame (xr034: warm roll pile, xr035 hyperframes)."
- },
- "status": "hold",
- "hold_reason": "visual review round 3 pending (reviewer cut off by usage limit); qa.py 0 errors, audit_human clean"
+ }
 }

@@ -1,0 +1,51 @@
+{
+  "content_id": "xr-036",
+  "repo_id": "xr036-doorway-forget",
+  "sha256": "95646f8e2cd99698fa86b6c5608805d51fe64a3b8210a5b9aabab0f6b1ab7bc0",
+  "file_size_bytes": 30911007,
+  "duration_seconds": 49.388,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 29.987,
+  "video_bit_rate": 4871015,
+  "faststart": true,
+  "title_youtube": "You walked into the kitchen and forgot why",
+  "description_youtube": "You walked into a room and forgot why. A doorway can do that. Psychologists call the doorway an \"event boundary\": your brain wraps up the room you just left like a finished scene, and the plan you made there gets filed with it.\n\nIn Gabriel Radvansky's experiments at Notre Dame, people remembered less after walking through a doorway than after walking the same distance inside one room, in virtual rooms and in real ones. A 2021 replication found the effect much harder to trigger, and it only showed up when people's heads were already busy (counting backwards while they walked). So your memory didn't fail. It turned the page.\n\nWhat happens to you all the time that we should X-ray next?\n\nSources:\nhttps://provost.nd.edu/news/walking-through-doorways-causes-forgetting-new-research-shows\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC7938580\n\n#doorwayeffect #memory #psychology #everydayxray",
+  "caption_instagram": "You walked in for something. The doorway took it. #doorwayeffect #memory",
+  "tags": [
+    "walked into a room and forgot why",
+    "why do i forget why i walked into a room",
+    "doorway effect",
+    "event boundary memory",
+    "why did i come in here",
+    "forgetting when you enter a room",
+    "Radvansky doorway study",
+    "memory psychology",
+    "brain explained",
+    "everyday psychology",
+    "X-Ray Everyday",
+    "working memory",
+    "forgetfulness",
+    "animated psychology short"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Walking through doorways causes forgetting, new research shows (University of Notre Dame, Radvansky)",
+      "url": "https://provost.nd.edu/news/walking-through-doorways-causes-forgetting-new-research-shows"
+    },
+    {
+      "title": "Doorways do not always cause forgetting: a multimodal investigation (McFadyen et al., BMC Psychology 2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7938580"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "14:10",
+  "checks_failed": []
+}

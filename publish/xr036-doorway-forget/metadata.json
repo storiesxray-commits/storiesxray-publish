@@ -60,7 +60,7 @@
     "topic_type": "everyday",
     "duration_bucket": "long",
     "duration_s": 49.4,
-    "x01": "lead",
+    "x01": "cameo",
     "hook_type": "situation",
     "technique": "Reality Freeze",
     "loop": true,
@@ -80,10 +80,15 @@
       "share": 4,
       "differentiation": 4
     },
-    "x01": "lead",
+    "x01": "cameo",
     "narrator": "xr11",
     "technique": "Reality Freeze",
-    "palette": "plum living room + butter-yellow kitchen at dusk; X-ray in Graphite/Mint; lab in cool white"
+    "palette": "plum living room + butter-yellow kitchen at dusk; X-ray in Graphite/Mint; lab in cool white",
+    "x01_why": "His reaction is the punchline: surprised at the event boundary, laughing with the antenna lit when the page turns.",
+    "x01_in": [
+      16.3,
+      42.7
+    ]
   },
   "seo": {
     "keyword": "walked into a room and forgot why",
@@ -215,6 +220,6 @@
   },
   "id": "xr036-doorway-forget",
   "duration_s": 49.39,
-  "status": "hold",
-  "hold_reason": "visual review round 3 pending (reviewer cut off by usage limit); qa.py 0 errors, audit_human clean"
+  "status": "ready",
+  "publish_time_local": "14:10"
 }

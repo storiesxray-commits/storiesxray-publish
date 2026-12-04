@@ -322,7 +322,7 @@ export default function story(E, tm) {
 
   // ================= X-01 overlay =================
   let x01Key = '';
-  const X01P = (t) => { const s = shotAt(t);  // { at: world point at his feet, h: metres tall, face, alpha }
+  const X01P = (t) => null; const X01P_old = (t) => { const s = shotAt(t);  // { at: world point at his feet, h: metres tall, face, alpha }
     if (s === 's05') return { at: [0.62, 1.0, -0.5], h: 0.48, face: t < wd(5, 4) ? 'sorprendido' : 'curioso', enter: T.s05 + 0.15, from: [1, 0] };
     if (s === 's06') return { at: [-0.65, 0.85, 1.0], h: 0.5, face: t < wd(6, 9) ? 'pensando' : 'sorprendido' };
     if (s === 's07') return { at: [CT.x + 0.75, 0.48, CT.z + 0.1], h: 0.42, face: 'avergonzado', reach: true };
@@ -400,5 +400,24 @@ export default function story(E, tm) {
     return o;
   };
   const KEY = ['kitchen', 'gone', 'doorway', 'boundary', 'scene', 'filed', 'forgot', 'room', 'busy', 'page', 'doors'];
-  return { shots, cam, dof, light, update, actors, ui, KEY };
+  // Exi 3D (engine/x01, CRAFT §6): 2 short entries only (~5 s, ~10 %): reacts to "event boundary" and lights his antenna on "page"
+  const A0 = we(5, 5) + 0.2, A1 = wd(6, 9) + 0.45, B0 = wd(12, 3) + 0.2, B1 = T.s13 - 0.05;
+  const x01 = [
+    { t: 0, visible: 0, x: 2.6, y: -1.0, scale: 0.5, expr: 'neutral' },
+    { t: A0 - 0.01, visible: 0, x: 2.6 },
+    { t: A0, visible: 1, x: 2.6, y: -1.0, expr: 'curious', lookX: -1, yaw: -0.3 },
+    { t: A0 + 0.35, x: 1.45, ease: 'backOut' },
+    { t: A0 + 0.9, expr: 'surprised', antenna: 0.6, squash: 0.15, ease: 'out' },
+    { t: A0 + 1.3, squash: 0 },
+    { t: wd(6, 9) + 0.15, expr: 'amazed', lookX: -0.8 },
+    { t: A1 - 0.3, x: 1.45 },
+    { t: A1, x: 2.7, ease: 'backIn' },
+    { t: A1 + 0.01, visible: 0 },
+    { t: B0 - 0.01, visible: 0, x: -1.05, y: -2.6, expr: 'happy', antenna: 0, lookX: 0.6 },
+    { t: B0, visible: 1, y: -3.6 },
+    { t: B0 + 0.35, y: -2.2, ease: 'backOut' },
+    { t: B0 + 0.6, expr: 'laughing', antenna: 1, armR: 1, waveR: 1 },
+    { t: B1, y: -2.2 },
+  ];
+  return { shots, cam, dof, light, update, actors, ui, KEY, x01, x01Opts: { style: 'toon' } };
 }
