@@ -1,6 +1,6 @@
 # Piloto automático: un video nuevo por corrida
 
-La tarea programada de Claude corre esto **todos los días**. Make (XR-00 → XR-01 → XR-02) toma lo que quede en `publish/` y lo programa en YouTube (privado con fecha, **un video por día, cada uno a una hora distinta** que elige `tools/handoff.py`). A esa misma hora XR-03 lo publica como Reel en Facebook (página Stories Xray) e Instagram (@storiesxray) usando `publish/<id>/video_social.mp4` (la portada propia es el primer cuadro).
+La tarea programada de Claude corre esto **todos los días**. Make (XR-00 → XR-01 → XR-02) toma lo que quede en `publish/` y lo programa en YouTube (privado con fecha, **dos videos por día desde el 4/12/2026 (carriles A y B), cada uno a una hora distinta** que elige `tools/handoff.py`). A esa misma hora XR-03 lo publica como Reel en Facebook (página Stories Xray) e Instagram (@storiesxray) usando `publish/<id>/video_social.mp4` (la portada propia es el primer cuadro).
 
 ## 0. Preparar el entorno (cada corrida arranca de cero)
 ```bash
@@ -9,17 +9,12 @@ command -v ffmpeg && ls /usr/bin/google-chrome
 ```
 Si falta algo que no se puede instalar, no producir: dejar el motivo en el resumen final.
 
-## 0b. MODO USELESS FACTS (dueña, 27/11/2026 — GANA sobre §1, §1a, §1b, §1c y §2a hasta el análisis del 4/12/2026)
-"Por ahora pasamos a este contenido y después en una semana analiza todo."
-- **Todos los videos del día salen del formato USELESS FACTS, modelo cadena:** seguir `topics/USELESS_BANK.md` (reglas 1–10 y guiones verificados). Tomar el primer `todo` del banco que encaje en el motor que toca por §1d; si no queda ninguno listo, escribir uno nuevo con la lista "Ideas para desarrollar" cumpliendo TODAS las reglas del banco (cifras con 2 fuentes) y agregarlo al banco.
-- **Variantes:** rotar la A "cadena", la B "overkill técnico", la D "respuesta correcta vs. reacción desproporcionada" la E "Eres [famoso]" y la F "Alex vs. Everything" (dueña, 28/11/2026: humor absurdo cotidiano con elenco fijo, guiones y reglas en `topics/ALEX_VS_EVERYTHING.md`; puede no tener cifras, pero lo real que diga va con 2 fuentes) (dueña, 28/11/2026: datos reales del famoso + remate bizarro sobre el espectador, nunca hechos inventados sobre él; reglas en el banco) (nunca 2 seguidos de la misma); la C ("uno vs. otro") casi nunca.
-- **70/30:** ~70 % termina en muerte cartoon y ~30 % sobrevive con final bizarro. Si los últimos 3 producidos murieron, el de hoy no muere.
-- **Cierre para suscribirse** ~1 de cada 4, nunca 2 seguidos.
-- **Títulos** con mayúsculas variadas (HUMAN.md §2): no todos en Title Case.
-- `meta.json`: `series: "Useless Facts"`, `experiment.format = "useless_facts"`, `experiment.ending = "death"` o `"bizarre_survive"`, `experiment.cta = true/false`, `experiment.variant` ("A_chain", "B_overkill", "D_overreaction", "E_celebrity" o "F_sitcom", para que el análisis del 4/12 compare qué variante viraliza), `human_angle` y `promise_check` como siempre.
-- Voces: `tools/voices.json` → `casting` "deadpan" (xr10, xr12) o "comedy" (xr8, xr7, xr9, xr2); rotar, no repetir la del video anterior.
-- Siguen valiendo §1d (alternar motor), §3, §3c, §4, §5, revisión visual independiente hasta PASS y 1 Short por día. La noticia caliente (§1b) y EVERYDAY (§1c) quedan en pausa hasta el análisis.
-- El 4/12/2026 una tarea programada compara este formato contra los videos anteriores y decide si sigue.
+## 0b. MODO BRAND BIBLE (dueño, 4/12/2026 — GANA sobre §1, §1a, §1b, §1c y §2a)
+"Activar ya y empezar a publicar estos videos súper perfectos y virales pero a la vez con mucha identidad; 2 por día, ir jugando con temas, con duraciones y más."
+- **Todos los videos nuevos siguen `topics/BRAND_BIBLE.md`:** universos X-Ray Everyday / Life / Culture (70/20/10), tema con puntaje ≥ 80 y evidencia ≥ 4, gramática Reality → Break → X-Ray → Reveal, motor de enganche, X-01 del kit `assets/x01/` y bloque `experiment` + `brand` en `meta.json`.
+- **2 Shorts por día:** hay dos corridas diarias de producción; cada una hace UN video. Make reparte en dos carriles por número de id (par = carril B, impar = carril A), así que salen 2 por día a horas distintas. Siguen valiendo §1d (motor CONTRARIO al del último video producido), HUMAN.md, §3, §3c, §4, §5 y la revisión visual independiente hasta PASS. Calidad antes que cantidad: si un video no llega, `hold`, nunca publicar algo flojo para cumplir el cupo.
+- **Duraciones:** se prueban "short" 15–22 s, "core" 23–32 s y "long" 33–50 s (reemplaza el 28–40 s de §3 y §3c para este modo); nunca la misma franja que el video anterior.
+- Useless Facts queda en pausa (los ya programados en YouTube salen igual). Su análisis del 4/12 queda como dato, no cambia este modo salvo que la dueña lo decida.
 
 ## 1. Elegir el tema
 - **`topics/queue_v3.json`** (desde el 16/11/2026): las **100 mejores ideas** calificadas por viralidad extrema. Tomar el ítem `todo` del **nivel de puntaje más alto** (95–100, después 90–94, 85–89, 80–84) y, dentro del nivel, el primero en el orden de la lista. La lista ya viene ordenada así, así que en la práctica es el primer `todo`. `queue.json` y `queue_v2.json` quedaron solo como historial.

@@ -3,6 +3,7 @@
 Este repo produce los Shorts del canal Stories X-Ray (YouTube @StoriesXray, Instagram @storiesxray). Objetivo del canal: audiencia de habla inglesa (EE. UU., Australia) y monetizar; Instagram sirve para llevar gente a YouTube.
 
 ## Reglas
+- **Brand Bible (dueño, 4/12/2026): todos los videos nuevos siguen `topics/BRAND_BIBLE.md` y el personaje X-01 de `assets/x01/`. 2 Shorts por día (AUTOPILOT §0b).**
 - **`HUMAN.md` primero (19/11/2026): el canal tiene que verse y sentirse hecho por personas, video por video. Gana sobre PLAYBOOK, AUTOPILOT y QUALITY cuando chocan.**
 - **Dos motores desde 22/11/2026 (pedido de la dueña): mitad de los videos en `"render_style": "cartoon"` (`engine/cartoon/`, `tools/build.py`) y mitad en `"render_style": "hyperframes"` (`engine/hyperframes/README.md`, `tools/hf_build.py`).** Qué motor toca y qué temas van a cada uno: `topics/AUTOPILOT.md` §1d. Los estilos "pro" y "toon" quedan dados de baja; su código queda solo para poder rehacer videos viejos. `handoff.py` rechaza cualquier otro estilo. **Subtítulos siempre** en los dos motores.
 - **Serie THE MIRROR (dueña, 23/11/2026): se hace en HyperFrames**, con el modo "señal intervenida" de `engine/hyperframes/mirror.js`. Biblia, estado y reglas: `series/mirror/BIBLE.md` y `STATE.json`. Las partes van en `videos/mrNN-<slug>/` (fuera de la numeración `xrNNN` y de la alternancia diaria de AUTOPILOT §1d).

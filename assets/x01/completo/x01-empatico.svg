@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420">
+<g id="x01">
+<ellipse id="sombra" cx="200" cy="392" rx="70" ry="12" fill="#101820" opacity="0.15"/>
+<g id="brazos"><ellipse cx="134" cy="290" rx="16" ry="26" fill="#F3F5F2" stroke="#101820" stroke-width="4" transform="rotate(20 134 290)"/><ellipse cx="266" cy="290" rx="16" ry="26" fill="#F3F5F2" stroke="#101820" stroke-width="4" transform="rotate(-20 266 290)"/></g>
+<g id="cuerpo"><rect x="138" y="222" width="124" height="138" rx="48" fill="#F3F5F2" stroke="#101820" stroke-width="4"/><circle id="luz-pecho" cx="200" cy="295" r="12" fill="#86E8DB"/></g>
+<g id="cabeza" transform="rotate(0 200 240)">
+<g id="antena"><line x1="200" y1="72" x2="185" y2="34" stroke="#101820" stroke-width="5" stroke-linecap="round"/><circle id="luz-antena" cx="183" cy="26" r="11" fill="#D7A968"/></g>
+<rect x="100" y="70" width="200" height="160" rx="72" fill="#F3F5F2" stroke="#101820" stroke-width="4"/>
+<rect id="visor" x="124" y="98" width="152" height="100" rx="42" fill="#101820"/>
+<g id="cara"><path d="M154 124 L182 116" stroke="#86E8DB" stroke-width="5" stroke-linecap="round"/><path d="M246 124 L218 116" stroke="#86E8DB" stroke-width="5" stroke-linecap="round"/><ellipse cx="170" cy="146" rx="12" ry="15" fill="#86E8DB"/><ellipse cx="230" cy="146" rx="12" ry="15" fill="#86E8DB"/><path d="M188 182 Q200 176 212 182" fill="none" stroke="#86E8DB" stroke-width="5" stroke-linecap="round"/></g>
+</g>
+</g>
+</svg>
