@@ -212,6 +212,46 @@ Ninguna variable cumple la regla de retención (≥ 3 por nivel y ≥ 3 puntos):
 - **Shares: 0 nuevos en 3 días (2 en 20.805 vistas).** Ni el cierre "share" (xr013) ni el "comment" movieron nada. El cierre no es la palanca; el tema sí.
 - **Etiquetado:** xr017 (31,1 s) y xr019 (30,7 s) salieron con `duration: "short"` pero duran como MEDIO. Desde hoy cuenta la duración real del mp4; "short" = ≤ 22 s.
 
+## Useless Facts — análisis de la semana (4/12/2026, XR-06 14:17 UTC)
+Pedido del dueño (27/11): pasar todo a USELESS FACTS y decidir a la semana con datos. Fuente: XR-06 (YouTube Analytics, totales de vida) + ledger 202379 (`yt_publish_at`, `metrics_24h_json` de XR-04, que en la práctica se toma a ~35–46 h del estreno = "vistas ~40 h"). Retención inicial = engagedViews/views. Tasas por 1.000 vistas sobre la suma del grupo.
+
+**Qué hay para medir:** de 13 Useless Facts producidos (xr023–xr035), solo 4 están maduros (≥ 72 h y > 300 vistas): xr023, xr024, xr025, xr027 — **todos de la tanda 1 y todos HyperFrames**. xr026 tiene 63 h (53 vistas en Analytics, 132 en XR-04 a 39 h). xr030 aparece con 1.207 vistas aunque su `publishAt` es 5/12 04:35 UTC (ver anomalías): se muestra aparte. xr028/xr029 recién salen (≤ 6 vistas, demora de Analytics); xr031–xr034 todavía programados; xr035 en hold. **El modelo cadena (xr032–xr034) no tiene ni un dato.**
+
+| Grupo | n | Vistas prom. (mediana) | Vistas ~40 h | Ret. inicial | % visto | Dur. | Likes/1k | Shares/1k | Coment./1k | Subs/1k |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Anteriores xr001–xr021 (todos) | 21 | 1.392 (1.317) | 1.302 (n 9) | 51,7 % | 69,9 % | 33,5 s | 14,8 | 0,10 | 0,48 | 0,79 |
+| Anteriores recientes xr014–xr021 (mismos motores) | 8 | 1.211 (1.178) | 1.367 (n 2) | 47,4 % | 77,6 % | 26,4 s | 14,0 | 0,10 | 0,41 | 0,83 |
+| **Useless Facts maduros (xr023–025, xr027)** | 4 | **1.254 (1.282)** | **1.234 (n 4)** | **48,4 %** | **75,2 %** | 24,4 s | 13,6 | 0,20 | 0,40 | **1,40** |
+| UF + xr030 (cartoon, fecha dudosa) | 5 | 1.245 (1.207) | — | 47,7 % | 77,0 % | 23,8 s | 12,4 | 0,16 | 0,32 | 1,12 |
+
+Por video (UF): xr023 soda/pop 1.512 v · 47,2 % · 90,9 % visto · 0 subs · xr12 · 20,5 s | xr027 carrito/vaca 1.492 · 48,7 % · 80,1 % · 4 subs · xr8 · 20,1 s | xr025 hojas/huracán 1.072 · 51,0 % · 74,5 % · 3 subs · xr10 · 25,9 s | xr024 air fryer 940 · 46,9 % · 55,2 % · 0 subs · xr10 · 30,9 s | xr030 alce 1.207 · 44,7 % · 84,4 % · 0 subs · xr7 · cartoon · 21,7 s | xr026 excavadora 132 a 39 h (no pasó el lote inicial, como xr013).
+
+**Dentro del formato (qué se puede decir y qué no):**
+| Corte | Niveles (n) | Lectura |
+|---|---|---|
+| Tanda 1 (consejo absurdo / "won't save you", xr023–027) vs tanda 2 ("uno vs. otro" con animal, xr028–031) vs modelo cadena (xr032–035) | 4 / 1 (xr030) / 0 | **Sin comparación posible.** Solo la tanda 1 tiene datos. |
+| Muere vs. sobrevive | 0 / 0 maduros | Sin datos (las etiquetas existen solo en la cadena, que no salió). |
+| Cierre para suscribirse | 0 con CTA publicado (xr034 sale 9/12) | Sin datos. |
+| Motor cartoon vs. HyperFrames | 1 (xr030) / 4 | Ruido (n = 1 y fecha dudosa). |
+| Voz | xr10 2, xr12 1, xr8 1, xr7 1 | Ruido. Ninguna voz con n ≥ 3 dentro del formato. |
+| Duración ~20–22 s vs 26–31 s | 3 (xr023, 027, 030) / 2 (xr024, 025) | 1.404 vs 1.006 vistas, 85 % vs 65 % visto, retención inicial igual (47,0 vs 49,1 %). **No cumple n ≥ 3 por nivel**, pero va en la misma dirección que todo el canal (xr012: 15,7 s, 2.979 v, 91,8 % visto): señal coherente, no prueba. |
+| Título en Title Case vs. no | 2 (xr023, 027) / 3 (xr024, 025, 030) | 1.502 vs 1.073 vistas, pero los dos Title Case son también los dos más cortos y los primeros en salir (Black Friday): **confundido, ruido.** |
+
+**Hallazgos:**
+1. **Useless Facts no movió la aguja, ni para arriba ni para abajo.** Vistas, vistas a ~40 h, retención inicial y % visto quedan dentro del mismo techo de 1.000–1.500 vistas del formato anterior (UF 1.254 prom. vs 1.211 de los recientes; 48,4 % vs 47,4 %). Ningún UF superó 1.512 vistas; el récord del canal sigue siendo xr012 (2.979) y después xr009 (2.089).
+2. **La retención inicial sigue siendo el cuello de botella en los dos formatos (47–52 %, objetivo 70 %).** El formato cambió el tono y el remate, pero la decisión de deslizar se toma en el primer segundo y ahí no hubo diferencia: no es el formato lo que falla, es la apertura/primer cuadro.
+3. **Única mejora con algo de volumen: suscriptores (1,40 vs 0,79 por 1.000).** Son 7 suscriptores en 5.016 vistas (xr025: 3, xr027: 4) contra ~23 en 29.000: **ruido hasta tener ≥ 3 videos más con suscriptores.** Shares siguen en ~0 (1 en 5.016).
+4. **Riesgo nuevo: xr026 quedó en 132 vistas a 39 h** (no pasó la prueba inicial, como xr013). n = 1, pero muestra que el formato no garantiza la distribución.
+
+**Anomalías a revisar en YouTube Studio (sin tocar nada desde acá):** (a) xr022 (`_eNQspDeVC4`, publishAt 28/11 23:42 UTC) tiene solo 15 vistas a 5,6 días: probable que siga privado. (b) xr030 (`6m16-sH4k6w`, publishAt 5/12 04:35 UTC) ya tiene 1.207 vistas: salió antes de fecha (¿publicado a mano?). (c) Los `yt_status` del ledger están atrasados (xr008, xr011, xr016–xr021 figuran YT_SCHEDULED pero tienen vistas). (d) `sbybpof8ZMA` (16 vistas, ~13 min) es el long-form LF001, fuera del análisis.
+
+**Recomendación (4/12/2026):** **no volver a Useless Facts al 100 % ni rehabilitarlo como formato principal; mezclar.** Los datos no dan ganador: UF rinde igual que lo anterior, así que el formato no es la palanca. El modo Brand Bible del dueño (§0b, mismo 4/12) ya lo pausó y este análisis no da motivos para revertirlo. Propuesta para cuando la dueña quiera: **Useless Facts como máximo 1 de cada 5 videos** (≈ 20 %, como variante de humor dentro de X-Ray Everyday o Life, con revelación real), y **re-evaluar el 12/12** cuando el modelo cadena (xr032 6/12, xr033 8/12, xr034 9/12) y la tanda 2 (xr028–xr031) tengan ≥ 72 h. Ajustes si se sigue haciendo UF:
+- **Duración 15–22 s** (única variable que apunta a algo, coherente con todo el canal).
+- **Atacar el primer segundo, no el remate:** frame 0 con el objeto cotidiano ya en peligro + la cifra real en la primera frase (la tanda 1 abría con un consejo/negación: "Never…", "won't save you", que no frenó el scroll: 47–51 %).
+- Probar el **cierre para suscribirse** (xr034) y **muere vs. sobrevive** recién con datos: hoy no hay ninguno.
+- Títulos: seguir mezclando (la diferencia Title Case es confusión con duración y fecha).
+- **Sin cambios en AUTOPILOT §0b**: la producción diaria ya está en modo Brand Bible con UF en pausa; este veredicto no la cambia.
+
 ## Narradores — 23/11
 | Narrador | n (≥ 300 v, ≥ 48 h) | Videos | Ret. inicial | % visto | Vistas prom. | Subs/1.000 |
 |---|---|---|---|---|---|---|
