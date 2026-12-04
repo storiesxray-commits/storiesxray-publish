@@ -1,6 +1,6 @@
-# X-01 en 3D (dueño, 4/12/2026)
+# Exi en 3D (dueño, 4/12/2026)
 
-X-01 es un personaje 3D real hecho por código con three.js: gratis, sin IA generativa y idéntico en cada video. Se renderiza en los dos motores. Fuente: `src/x01.js`. Bundle para usar: `x01.bundle.js`; lo regenera `node_modules/.bin/esbuild engine/x01/src/x01.js --bundle --format=iife --global-name=X01 --minify --outfile=engine/x01/x01.bundle.js`.
+Exi es un personaje 3D real hecho por código con three.js: gratis, sin IA generativa y idéntico en cada video. Se renderiza en los dos motores. Fuente: `src/x01.js`. Bundle para usar: `x01.bundle.js`; lo regenera `node_modules/.bin/esbuild engine/x01/src/x01.js --bundle --format=iife --global-name=X01 --minify --outfile=engine/x01/x01.bundle.js`.
 
 - **Estilo "studio"** (por defecto, HyperFrames): plástico blanco satinado, visor de vidrio oscuro con brillo, luces menta y ámbar reales, sombra de contacto suave.
 - **Estilo "toon"** (motor cartoon): `{ style: "toon" }`, con sombreado plano de 3 pasos y contorno de tinta del mismo grosor que el resto del dibujo.
@@ -21,7 +21,7 @@ Propiedades: `x y z scale` (lugar; con `dist` 16 el cuadro visible es de unas ±
 Una propiedad que no aparece en una fila mantiene su valor. Antes de su primera fila vale lo de fábrica y empieza a moverse desde la fila anterior.
 Easing: `inOut` (por defecto), `out`, `in`, `backOut` (rebote final), `backIn` (anticipación), `elastic`, `linear`.
 Expresiones: `neutral curious thinking surprised happy laughing empathetic embarrassed amazed xray`.
-Automático: parpadeo con doble parpadeo a veces, microdesvíos de la mirada, respiración, flotación y antena con inercia (rebota sola cuando X-01 se mueve).
+Automático: parpadeo con doble parpadeo a veces, microdesvíos de la mirada, respiración, flotación y antena con inercia (rebota sola cuando Exi se mueve).
 
 ## En HyperFrames
 `hf_build.py` copia `x01.bundle.js` a `assets/`. En el `index.html`: `<script src="assets/x01.bundle.js"></script>`, un `<canvas id="x01c" width="1080" height="1920">` dentro de la escena (arriba del SVG, abajo de los subtítulos) y `XR.life((t) => rig.render(t, tr))`. Render: unos 14 s por cada segundo de video. Crear un solo rig por video y moverlo entre escenas con `visible`.

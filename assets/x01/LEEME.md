@@ -1,9 +1,9 @@
-# Kit X-01 para HyperFrames
+# Kit Exi para HyperFrames
 
 Personaje oficial de Stories X-Ray. Todo es vectorial, editable y de costo cero para animar.
 
 ## Carpetas
-- `completo/`: X-01 de cuerpo entero con cada una de las 8 expresiones (400x420).
+- `completo/`: Exi de cuerpo entero con cada una de las 8 expresiones (400x420).
 - `visor/`: solo el visor con la cara (152x100), para cambiar de emoción durante la animación.
 - `poses/`: inclinado curioso, festejo con brazos arriba, descubrimiento con antena encendida y risa inclinado.
 - `x01-hoja-de-personaje.png/svg`: vista general.

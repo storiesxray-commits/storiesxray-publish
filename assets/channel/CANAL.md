@@ -3,7 +3,7 @@
 Todo esto lo carga el dueño a mano en YouTube Studio → Personalización. Hecho a mano es mejor: es la señal humana más clara del canal.
 
 ## Imágenes
-- `avatar.png` (800×800): X-01 contento. Se lee bien en círculo chico.
+- `avatar.png` (800×800): Exi contento. Se lee bien en círculo chico.
 - `banner.png` (2560×1440): todo lo importante está dentro de la zona segura central (1546×423), así que se ve bien en celular, PC y TV.
 
 ## Sección "Información" (descripción del canal)
@@ -12,7 +12,7 @@ There's more to the story.
 
 Why do you forget what you came into a room for? Why does missing the bus by two seconds hurt so much? Why do the things you dreamed about feel different once you have them?
 
-Stories X-Ray reveals the hidden explanations behind everyday life. Short animated stories, a curious little robot called X-01, and research-backed answers, with sources in every description.
+Stories X-Ray reveals the hidden explanations behind everyday life. Short animated stories, a curious little robot called Exi, and research-backed answers, with sources in every description.
 
 Got a "why does this always happen to me?" moment? Tell us in the comments. It might become the next X-ray.
 ```

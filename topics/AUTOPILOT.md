@@ -11,7 +11,7 @@ Si falta algo que no se puede instalar, no producir: dejar el motivo en el resum
 
 ## 0b. MODO BRAND BIBLE (dueño, 4/12/2026 — GANA sobre §1, §1a, §1b, §1c y §2a)
 "Activar ya y empezar a publicar estos videos súper perfectos y virales pero a la vez con mucha identidad; 2 por día, ir jugando con temas, con duraciones y más."
-- **Todos los videos nuevos siguen `topics/BRAND_BIBLE.md`:** universos X-Ray Everyday / Life / Culture (70/20/10), tema con puntaje ≥ 80 y evidencia ≥ 4, gramática Reality → Break → X-Ray → Reveal, motor de enganche, X-01 del kit `assets/x01/` y bloque `experiment` + `brand` en `meta.json`.
+- **Todos los videos nuevos siguen `topics/BRAND_BIBLE.md`:** universos X-Ray Everyday / Life / Culture (70/20/10), tema con puntaje ≥ 80 y evidencia ≥ 4, gramática Reality → Break → X-Ray → Reveal, motor de enganche, Exi del kit `assets/x01/` y bloque `experiment` + `brand` en `meta.json`.
 - **2 Shorts por día:** hay dos corridas diarias de producción; cada una hace UN video. Make reparte en dos carriles por número de id (par = carril B, impar = carril A), así que salen 2 por día a horas distintas. Siguen valiendo §1d (motor CONTRARIO al del último video producido), HUMAN.md, §3, §3c, §4, §5 y la revisión visual independiente hasta PASS. Calidad antes que cantidad: si un video no llega, `hold`, nunca publicar algo flojo para cumplir el cupo.
 - **Duraciones:** se prueban "short" 15–22 s, "core" 23–32 s y "long" 33–50 s (reemplaza el 28–40 s de §3 y §3c para este modo); nunca la misma franja que el video anterior.
 - Useless Facts queda en pausa (los ya programados en YouTube salen igual). Su análisis del 4/12 queda como dato, no cambia este modo salvo que la dueña lo decida.
