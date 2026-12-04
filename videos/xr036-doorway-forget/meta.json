@@ -61,7 +61,7 @@
   "topic_type": "everyday",
   "duration_bucket": "long",
   "duration_s": 49.4,
-  "x01": "cameo",
+  "x01": "none",
   "hook_type": "situation",
   "technique": "Reality Freeze",
   "loop": true,
@@ -81,15 +81,10 @@
    "share": 4,
    "differentiation": 4
   },
-  "x01": "cameo",
+  "x01": "none",
   "narrator": "xr11",
   "technique": "Reality Freeze",
-  "palette": "plum living room + butter-yellow kitchen at dusk; X-ray in Graphite/Mint; lab in cool white",
-  "x01_why": "His reaction is the punchline: surprised at the event boundary, laughing with the antenna lit when the page turns.",
-  "x01_in": [
-   16.3,
-   42.7
-  ]
+  "palette": "plum living room + butter-yellow kitchen at dusk; X-ray in Graphite/Mint; lab in cool white"
  },
  "seo": {
   "keyword": "walked into a room and forgot why",

@@ -419,5 +419,5 @@ export default function story(E, tm) {
     { t: B0 + 0.6, expr: 'laughing', antenna: 1, armR: 1, waveR: 1 },
     { t: B1, y: -2.2 },
   ];
-  return { shots, cam, dof, light, update, actors, ui, KEY, x01, x01Opts: { style: 'toon' } };
+  return { shots, cam, dof, light, update, actors, ui, KEY };  // owner 4/12/2026: no Exi in any video
 }
