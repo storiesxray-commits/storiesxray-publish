@@ -293,6 +293,16 @@ const END = tm.total;
 const shots = S.shots.map((s, i) => ({ id: s.id, start: s.start, end: i + 1 < S.shots.length ? S.shots[i + 1].start : END }));
 window.SHOTS = shots;
 
+// ---------- X-01 (Brand Bible 4/12/2026): optional 3D overlay. The video's cartoon.js returns S.x01 = [ {t, ...pose}, ... ] (X01.track rows)
+// (and optionally S.x01Opts = {dist, seed}); X-01 is drawn on its own transparent canvas above the scene, under captions.
+let x01rig = null, x01track = null;
+if (S.x01) {
+  await new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = '../x01/x01.bundle.js'; sc.onload = ok; sc.onerror = () => ko(new Error('x01.bundle.js not found')); document.head.appendChild(sc); });
+  const xc = document.createElement('canvas'); xc.width = 1080; xc.height = 1920; xc.id = 'x01c'; xc.style.zIndex = 2;
+  document.getElementById('stage').insertBefore(xc, document.getElementById('title'));
+  x01rig = window.X01.create(xc, Object.assign({ dist: 16, seed: 7 }, S.x01Opts || {})); x01track = window.X01.track(S.x01);
+}
+
 // ---------- captions (channel style: Inter 900, white, black stroke, keywords yellow, max 3 words / 12 letters) ----------
 const clean = qs.get('clean');
 const capEl = document.getElementById('cap'), titleEl = document.getElementById('title');
@@ -337,6 +347,7 @@ window.renderAt = (T) => {
   renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
   dofU.focus.value = D.focus; dofU.cinf.value = D.cinf; dofU.near.value = D.near ?? 1;
   renderer.setRenderTarget(null); renderer.render(dofScene, fsCam);
+  if (x01rig) x01rig.render(T, x01track);
   // titles (top band, used sparingly: hook and key beats)
   if (ui.title) { titleEl.innerHTML = ui.title; titleEl.style.opacity = 1; for (const sp of titleEl.querySelectorAll('span')) fit(sp, 800);
     const k = ui.titleK ?? 1; titleEl.style.transform = `scale(${0.55 + 0.45 * back(k)}) rotate(${-2 + 0.6 * Math.sin(T * 2)}deg)`; }

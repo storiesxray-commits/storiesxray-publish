@@ -1,7 +1,7 @@
 # Brand Bible Stories X-Ray (dueño, 4/12/2026)
 
 Documento completo para la dueña: https://claude.ai/artifact/QbKRoK3azuxQj9ZCWD7oFF
-Este archivo es la versión operativa para la producción automática. Gana sobre el formato Useless Facts (§0b viejo de AUTOPILOT). HUMAN.md, QUALITY.md y las reglas de honestidad siguen ganando sobre todo.
+Este archivo es la versión operativa para la producción automática. **Estándar de ejecución obligatorio: `topics/CRAFT.md`** (gancho, retención, escritura, viralización, suscripción, actuación de X-01, dirección visual, tipografía, sonido y rúbrica de calidad suprema). Gana sobre el formato Useless Facts (§0b viejo de AUTOPILOT). HUMAN.md, QUALITY.md y las reglas de honestidad siguen ganando sobre todo.
 
 ## Promesa
 **There's more to the story.** Cada Short revela la historia oculta detrás de algo que el espectador vive todos los días, con una explicación visual que no ve en otro canal. Emociones: sorpresa inteligente ("never thought of it that way") + reconocimiento ("this is literally me"). Objetivo: que vea uno más y se suscriba.
@@ -37,13 +37,12 @@ Reality (escena cotidiana creíble) → Break (algo detiene el tiempo) → X-Ray
 1. El video entrega su revelación: nunca termina en suspenso vacío.
 2. Loop: la última imagen conecta con la primera.
 3. Cierre que abre la pregunta siguiente del mismo universo ("And that's also why…"), sin prometer un video que no existe.
-4. Pedido de suscripción: a lo sumo 1 de cada 3, una frase breve dentro del cierre, nunca 2 seguidos.
+4. Pedido de suscripción: 1 de cada 3 videos, nunca 2 seguidos, solo después de la revelación y con un motivo concreto (el próximo tema), hecho con X-01 (formatos a/b/c/d de CRAFT.md §5).
 5. Comentario fijado: invitar a proponer situaciones ("What happens to you that we should X-ray next?").
 
-## X-01 (personaje, `assets/x01/`)
-Robot chico, redondo, blanco roto, visor oscuro con ojos menta, antena con luz ámbar. Simpático, curioso, un poco torpe, empático. Sin voz: bips. Kit vectorial con 8 expresiones y 4 poses; capas e ideas de animación en `assets/x01/LEEME.md`.
-- En HyperFrames se usa el SVG directo. En el motor cartoon, como overlay SVG o en ese estilo.
-- Nunca en los primeros 3 s: entra en el Break o el X-Ray. Reacciona a la persona, detiene el tiempo, enciende la antena en la revelación.
+## X-01 (personaje 3D, `engine/x01/`)
+Robot chico, redondo, blanco satinado, visor de vidrio oscuro con ojos menta, orejas con luz menta, antena con luz ámbar. Simpático, curioso, un poco torpe, empático. Sin voz: bips. **En los videos va siempre en 3D** (`engine/x01/README.md`): estilo "studio" en HyperFrames y "toon" (contorno de tinta) en el motor cartoon. El kit SVG de `assets/x01/` queda para miniaturas y gráficos chicos.
+- Nunca en los primeros 3 s: entra en el Break o el X-Ray. Reacciona a la persona, detiene el tiempo, enciende la antena y escanea (`expr: "xray"`) en la revelación. Actuación según CRAFT.md §6.
 - Variar entrada, lugar y protagonismo. `meta.json` → `brand.x01` = "lead" (protagonista del X-Ray), "cameo" (< 2 s) o "none" (solo su luz o sonido). Rotar los tres.
 
 ## Identidad

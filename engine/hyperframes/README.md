@@ -6,6 +6,9 @@ Rinde mejor en temas que se **explican por dentro o con gráficos** (cuerpo, cer
 
 Videos de referencia (aprobados por la dueña): `videos/xr017-face-mites/` (primer video), `videos/xr018-false-memories/`, `videos/xr019-no-sleep/`. **No copiar escenas entre videos** (HUMAN.md §2): cada video con paleta, personajes, fondos y planos propios.
 
+## X-01 en 3D (4/12/2026)
+El personaje de la marca va en 3D real con `assets/x01.bundle.js` (lo copia `hf_build.py`): canvas transparente dentro de la escena + `XR.life((t) => rig.render(t, tr))`. Guía completa: `engine/x01/README.md`. Tipografía de marca: `assets/fonts/SpaceGrotesk-700.ttf` (también la copia `hf_build.py`).
+
 ## Archivos
 | Archivo | Qué hace |
 |---|---|

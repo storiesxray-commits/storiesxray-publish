@@ -30,6 +30,9 @@ def assemble(dst, clean=False):
     shutil.copy(f"{ENG}/hyperframes.json", f"{dst}/hyperframes.json")
     shutil.copy(f"{ROOT}/node_modules/gsap/dist/gsap.min.js", f"{dst}/assets/gsap.min.js")
     shutil.copy(f"{ROOT}/assets/fonts/Anton-Regular.ttf", f"{dst}/assets/fonts/Anton-Regular.ttf")
+    # Brand Bible (4/12/2026): X-01 3D character + brand typography
+    shutil.copy(f"{ROOT}/engine/x01/x01.bundle.js", f"{dst}/assets/x01.bundle.js")
+    for fnt in ("SpaceGrotesk-500.ttf", "SpaceGrotesk-700.ttf"): shutil.copy(f"{ROOT}/assets/fonts/{fnt}", f"{dst}/assets/fonts/{fnt}")
     # THE MIRROR series (23/11/2026): "hijacked signal" overlay + its mono fonts. Unused by regular Shorts.
     shutil.copy(f"{ENG}/mirror.js", f"{dst}/assets/mirror.js")
     for fnt in ("VT323-Regular.woff2", "IBMPlexMono-Bold.woff2"): shutil.copy(f"{ROOT}/assets/fonts/{fnt}", f"{dst}/assets/fonts/{fnt}")
