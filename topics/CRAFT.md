@@ -42,6 +42,8 @@ La pregunta de control en cada decisión: **¿lo publicaría así uno de los 10 
 - Rotando formas: (a) botón pill blanco que dice "Subscribe" con una campanita ámbar (genérico, nunca el logo de YouTube) que aparece con un pop; (b) cartel "+1 X-ray" en Space Grotesk; (c) una flecha menta fina que señala hacia abajo, al botón real; (d) solo la frase de la voz. Exi participa solo si ya estaba en ese video; no se lo trae solo para pedir la suscripción.
 - `meta.json` → `experiment.cta` = "a" / "b" / "c" / "d" / false, para medir cuál suma más suscriptores por 1.000 vistas.
 
+> **4/12/2026, dueño: sin Exi en ningún video; en la rúbrica, el punto 7 se califica 10 si no aparece. Voces: muy actuadas y al menos 2 por video en diálogo (CLAUDE.md).**
+
 ## 6. Exi: actuación de nivel estudio (`engine/x01/README.md`)
 - Los 12 principios de la animación, aplicados: **anticipación** (0,1–0,15 s en sentido contrario antes de cada movimiento grande, `backIn`), **rebote** al llegar (`backOut`), **estirar y aplastar** en saltos y aterrizajes (máx. ±0,25), **inercia** (la antena es automática), **arcos** en los gestos y **timing** variado: nunca todos los movimientos de igual duración.
 - **Mirada:** Exi siempre mira lo que importa (a la persona, al dato, a cámara en la revelación). El espectador mira hacia donde mira Exi.

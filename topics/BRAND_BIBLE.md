@@ -40,6 +40,8 @@ Reality (escena cotidiana creíble) → Break (algo detiene el tiempo) → X-Ray
 4. Pedido de suscripción: 1 de cada 3 videos, nunca 2 seguidos, solo después de la revelación y con un motivo concreto (el próximo tema), en las formas a/b/c/d de CRAFT.md §5 (Exi solo si ya estaba en ese video).
 5. Comentario fijado: invitar a proponer situaciones ("What happens to you that we should X-ray next?").
 
+> **4/12/2026, dueño: Exi queda FUERA de todos los videos ("no suma"). Esta sección queda solo como referencia por si se crea un formato propio para él. Ver CLAUDE.md.**
+
 ## Exi (personaje 3D, `engine/x01/`)
 **Nombre: Exi** (dueño, 4/12/2026; antes "X-01"). En el código y las carpetas sigue `x01`. Si alguna vez se lo nombra en un video, título o comentario, es "Exi". Antes de usarlo como marca comercial, verificar que no choque con otra marca registrada.
 Robot chico, redondo, blanco satinado, visor de vidrio oscuro con ojos menta, orejas con luz menta, antena con luz ámbar. Simpático, curioso, un poco torpe, empático. Sin voz: bips. **En los videos va siempre en 3D** (`engine/x01/README.md`): estilo "studio" en HyperFrames y "toon" (contorno de tinta) en el motor cartoon. El kit SVG de `assets/x01/` queda para miniaturas y gráficos chicos.
