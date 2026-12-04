@@ -17,7 +17,9 @@ Instagram inhabilitó @storiesxray el 19/11/2026. Pedido de la dueña: que a You
 
 ## 3. Ritmo de persona, no de máquina
 - Horario de publicación distinto cada día dentro de la franja buena (no siempre la misma hora).
-- Máx. 1 Short por día + la serie THE MIRROR. Si un día no hay tema que pase el filtro, no se publica: un hueco es normal en un canal humano.
+- **Máx. 2 Shorts por día (dueño, 4/12/2026)** + la serie THE MIRROR + el largo semanal. YouTube no castiga la frecuencia; castiga lo repetitivo. Por eso los 2 del día tienen que verse hechos por dos manos distintas: otro universo o tema, otro motor, otra duración, otra paleta, otra miniatura y otra forma de título. Nunca 3 en un día.
+- Separación: los 2 del día salen con al menos 3 h de diferencia (`handoff.py` lo controla) y a minutos "humanos" (nunca :00, :15, :30 o :45).
+- Si un día no hay tema que pase el filtro, sale uno solo o ninguno: un hueco es normal en un canal humano. Nunca bajar la vara para llenar el cupo.
 - Metadata de videos publicados: **máx. 1 cambio de título por video cada 30 días** sumando todo (XR-11, optimizador diario y semanal). Descripciones y tags: máx. 1 edición por semana por video. Nunca editar en masa muchos videos el mismo día.
 
 ## 4. Comentarios
@@ -41,6 +43,7 @@ Crecer y verse humano no chocan: lo que YouTube premia (gente que mira, vuelve a
 - **Embudo Short → video largo:** cada Short del mismo tema enlaza al largo como video relacionado; el largo cita al Short.
 - **Series** (THE MIRROR y las que surjan de los ganadores): dan razones para suscribirse y volver.
 - **Lo que sí o sí hace una persona (la dueña):** responder a mano los primeros comentarios en la primera hora, y de vez en cuando una encuesta o post en Comunidad. Es la señal humana más fuerte y no se automatiza.
+- **Rutina humana del dueño (Brand Bible, 4/12/2026), ~15 min por día:** mirar en YouTube Studio los 2 programados y frenar el que no guste; responder a mano 3–5 comentarios de cada video nuevo en su primera hora; fijar a mano, de vez en cuando, el mejor comentario del público; 1 post de Comunidad por semana (encuesta "¿qué te pasa siempre que no entendés por qué?"); usar esas respuestas como temas reales (crédito al usuario). Guía: `assets/channel/CANAL.md`.
 
 ## Historial de auditorías
 - 19/11/2026 — Primera auditoría (xr004–xr013): 9/9 miniaturas con la misma receta (círculo + rayos + sello) y 5 comentarios fijados que arrancan con "Be honest". Los guiones abren variados.

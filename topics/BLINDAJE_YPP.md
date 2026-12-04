@@ -15,12 +15,12 @@ YouTube desmonetiza 3 cosas: (1) genérico/repetitivo/plantilla, (2) insatisfact
 - Si el dato está igual en el primer resultado de Google, no alcanza: sumar comparación, consecuencia, conexión o giro.
 - Exagerar no es viral: un "secreto" falso es contenido insatisfactorio. Clickbait sí, mentira no.
 - Nada de angustia/sangre/animales o personas en peligro como gancho.
-- Ritmo máximo: 1 Short/día + serie + 1 largo/semana. Nunca escalar volumen para crecer.
+- Ritmo máximo (dueño, 4/12/2026): 2 Shorts/día + serie + 1 largo/semana, solo si cada uno pasa todos los controles por sí mismo. Nunca 3 por día y nunca bajar la vara para llenar el cupo.
 
 ## Antes de pedir el YPP (no automatizable)
 - Primera postulación = la que importa (rechazo 1 → 30 días; rechazo 2 o suspensión → 90 días).
 - Lista oficial de lo que mira el revisor (support.google.com/youtube/answer/1311392): tema principal, más vistos, más recientes, **mayor tiempo de visualización**, metadatos (títulos, miniaturas, descripciones) y **sección "Información"**. Revisar todo eso con este archivo; ocultar los videos que no pasen.
 - Frase clave de la política: el contenido debe "entretener o informar", no existir "con el único propósito de conseguir visualizaciones". Viral sí, pero cada video tiene que enseñar o entretener de verdad.
-- Sección "Información" (23/11/2026): "Weird but true stories, explained." + investigación y fuentes en la descripción; sin afirmar nada falso sobre cómo se hacen los videos.
+- Sección "Información" (4/12/2026, Brand Bible): texto en `assets/channel/CANAL.md` ("There's more to the story."); sin afirmar nada falso sobre cómo se hacen los videos.
 - La dueña: responder comentarios a mano, posts de Comunidad propios, "Acerca de" honesto.
 - Nunca usar otro canal para esquivar una desmonetización.

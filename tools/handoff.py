@@ -84,7 +84,9 @@ def pick_time(avoid):
     for _ in range(200):
         (a, b, _w), = rng.choices(WINDOWS, weights=[w[2] for w in WINDOWS])
         m = rng.randint(a[0] * 60 + a[1], b[0] * 60 + b[1])
-        if m % 15 == 0 or any(abs(m - _mins(t)) < 75 for t in avoid):
+        # Owner rule (4/12/2026, 2 Shorts/day): >= 3 h from the previous video (the other one that day),
+        # >= 45 min from the two before it, never on :00/:15/:30/:45.
+        if m % 15 == 0 or any(abs(m - _mins(t)) < (180 if i == len(avoid) - 1 else 45) for i, t in enumerate(avoid)):
             continue
         return f"{m // 60:02d}:{m % 60:02d}"
     return "17:47"
