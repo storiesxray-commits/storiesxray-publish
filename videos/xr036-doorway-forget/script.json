@@ -1,0 +1,65 @@
+{
+ "lang": "en-us",
+ "tone": "mystery",
+ "voice": "xr11",
+ "seed": 3601,
+ "sentences": [
+  [
+   "You walked into the kitchen for something.",
+   0.1
+  ],
+  [
+   "And now it's gone.",
+   0.35
+  ],
+  [
+   "Ten seconds ago, you knew exactly what.",
+   0.2
+  ],
+  [
+   "Then you stepped through this doorway.",
+   0.25
+  ],
+  [
+   "Psychologists call that an event boundary.",
+   0.2
+  ],
+  [
+   "Your brain closes the last room like a finished scene.",
+   0.1
+  ],
+  [
+   "And your plan gets filed back there.",
+   0.3
+  ],
+  [
+   "In lab tests, people forgot more after walking through a doorway.",
+   0.05
+  ],
+  [
+   "Than after the same walk inside one room.",
+   0.3
+  ],
+  [
+   "It hits hardest when your head is already busy.",
+   0.35
+  ],
+  [
+   "[whispers] Your memory didn't fail.",
+   0.15
+  ],
+  [
+   "It just turned the page.",
+   0.4
+  ],
+  [
+   "So how many doors have you walked through today? [pause]",
+   0.2
+  ]
+ ],
+ "gain_db": {
+  "1": -3.0,
+  "8": -2.0,
+  "13": -2.0
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "render_style": "cartoon",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "title": "You walked into the kitchen and forgot why",
+ "description": "You walked into a room and forgot why. A doorway can do that. Psychologists call the doorway an \"event boundary\": your brain wraps up the room you just left like a finished scene, and the plan you made there gets filed with it.\n\nIn Gabriel Radvansky's experiments at Notre Dame, people remembered less after walking through a doorway than after walking the same distance inside one room, in virtual rooms and in real ones. A 2021 replication found the effect much harder to trigger, and it only showed up when people's heads were already busy (counting backwards while they walked). So your memory didn't fail. It turned the page.\n\nWhat happens to you all the time that we should X-ray next?\n\nSources:\nhttps://provost.nd.edu/news/walking-through-doorways-causes-forgetting-new-research-shows\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC7938580\n\n#doorwayeffect #memory #psychology #everydayxray",
+ "tags": [
+  "walked into a room and forgot why",
+  "why do i forget why i walked into a room",
+  "doorway effect",
+  "event boundary memory",
+  "why did i come in here",
+  "forgetting when you enter a room",
+  "Radvansky doorway study",
+  "memory psychology",
+  "brain explained",
+  "everyday psychology",
+  "X-Ray Everyday",
+  "working memory",
+  "forgetfulness",
+  "animated psychology short"
+ ],
+ "pinned_comment": "What's the tiny everyday glitch that happens to you all the time? Tell us the situation and we'll put it under the X-ray.",
+ "caption_instagram": "You walked in for something. The doorway took it. #doorwayeffect #memory",
+ "human_angle": "Instead of the usual 'blame the doorway' trivia, it shows the honest version: the brain closes the old room like a finished scene, the lab compared a doorway against the same walk in one room, and a 2021 replication says it mostly bites when your head is already busy, so forgetting is your brain turning the page, not failing.",
+ "promise_check": "0:00 Dana frozen just inside the kitchen, 'YOU CAME IN FOR... WHAT?'; 0:05 ten seconds earlier she knew (scissors); 0:11 she steps through the doorway and time stops; 0:13 EVENT BOUNDARY with the doorway glowing (thumbnail frame); 0:17 the living room is closed like a finished scene (clapperboard); 0:22 her scissors plan is filed back there; 0:25-0:34 lab: the doorway walker forgets, the one-room walker keeps it; 0:34 busy head forgets more; 0:39-0:44 'Your memory didn't fail. It just turned the page.'",
+ "sources": [
+  {
+   "title": "Walking through doorways causes forgetting, new research shows (University of Notre Dame, Radvansky)",
+   "url": "https://provost.nd.edu/news/walking-through-doorways-causes-forgetting-new-research-shows"
+  },
+  {
+   "title": "Doorways do not always cause forgetting: a multimodal investigation (McFadyen et al., BMC Psychology 2021)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7938580"
+  }
+ ],
+ "notes": "Brand Bible season 1 topic #1 (doorway effect). Radvansky, Krawietz & Tamplin 2011 (Quarterly Journal of Experimental Psychology; Notre Dame release): more forgetting after a doorway than after the same distance in one room, virtual and real; going back to the first room did not restore memory, so the script does NOT say 'walk back and you'll remember'. McFadyen et al. 2021 (BMC Psychology, 4 experiments): no overall effect; it only showed up (as false alarms) under heavy working-memory load -> the script says 'can', 'in lab tests' and 'hits hardest when your head is already busy'. 'Ten seconds' and the scissors are dramatization. Cartoon, no real people, no brands. Audio: script.json gain_db lowers sentences 1, 8 and 13 by 2-3 dB (spiky onsets in the take made the AAC encode overshoot to +0.6 dBTP); the take itself is untouched.",
+ "everyday": {
+  "concept": "You walk into the kitchen and the reason is gone.",
+  "emotion": "frustration, a little embarrassment",
+  "question": "Why does walking into another room wipe out what you came for?",
+  "phenomenon": "Doorway effect / event boundaries (event segmentation)",
+  "evidence": [
+   "https://provost.nd.edu/news/walking-through-doorways-causes-forgetting-new-research-shows",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7938580"
+  ],
+  "closing_line": "Your memory didn't fail. It just turned the page.",
+  "human_angle": "Forgetting at a doorway is the brain closing a scene, and it bites hardest when the head is busy."
+ },
+ "experiment": {
+  "engine": "cartoon",
+  "universe": "X-Ray Everyday",
+  "format": "brand_bible",
+  "topic_type": "everyday",
+  "duration_bucket": "long",
+  "duration_s": 49.4,
+  "x01": "lead",
+  "hook_type": "situation",
+  "technique": "Reality Freeze",
+  "loop": true,
+  "cta": false,
+  "voice": "xr11",
+  "tone": "mystery",
+  "opening": "situation_you",
+  "ending": "question_next"
+ },
+ "brand": {
+  "score": 87,
+  "score_detail": {
+   "identification": 5,
+   "surprise": 4,
+   "evidence": 4,
+   "visual": 5,
+   "share": 4,
+   "differentiation": 4
+  },
+  "x01": "lead",
+  "narrator": "xr11",
+  "technique": "Reality Freeze",
+  "palette": "plum living room + butter-yellow kitchen at dusk; X-ray in Graphite/Mint; lab in cool white"
+ },
+ "seo": {
+  "keyword": "walked into a room and forgot why",
+  "playlist": "X-Ray Everyday: why your brain does that",
+  "title_alts": [
+   "Why walking through a doorway makes you forget",
+   "The doorway effect: why you forget what you came for"
+  ],
+  "questions": [
+   {
+    "q": "Why do I forget why I walked into a room?",
+    "a": "Walking through a doorway acts as an event boundary: the brain wraps up the previous room as a finished episode, so the plan you made there becomes harder to retrieve in the new room (Radvansky, University of Notre Dame)."
+   },
+   {
+    "q": "Is the doorway effect real?",
+    "a": "Several experiments by Radvansky's lab found more forgetting after a doorway than after the same walk in one room. A 2021 multi-experiment replication found it much weaker, showing up only when people were mentally busy."
+   },
+   {
+    "q": "Does going back to the first room help you remember?",
+    "a": "Not in Radvansky's 2011 study: walking back to the original room did not restore memory, which suggests the doorway itself, not the room, is what matters."
+   }
+  ],
+  "demand": [
+   {
+    "query": "why do i forget why i walked into a room",
+    "evidence": "Recurring explainer articles and viral posts on the 'doorway effect' (IFLScience, Upworthy, Psychology Today, UCL analysis)",
+    "url": "https://www.iflscience.com/why-did-i-come-in-here-how-the-doorway-effect-makes-us-forget-what-we-were-doing-77674"
+   },
+   {
+    "query": "doorway effect",
+    "evidence": "Wikipedia page and university news releases (Notre Dame) still widely shared",
+    "url": "https://provost.nd.edu/news/walking-through-doorways-causes-forgetting-new-research-shows"
+   }
+  ]
+ },
+ "qa_words_ok": [
+  "Radvansky",
+  "Krawietz",
+  "Tamplin",
+  "McFadyen",
+  "doorwayeffect",
+  "everydayxray",
+  "Dana",
+  "Notre"
+ ],
+ "thumbnail": {
+  "time": 4.0,
+  "zoom": 1.1,
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "protect": [
+   250,
+   520,
+   900,
+   1150
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "tilt": -3,
+  "text_y": 1180,
+  "glow": "#86E8DB",
+  "lines": [
+   {
+    "text": "WHY AM I"
+   },
+   {
+    "text": "HERE?",
+    "color": "#86E8DB"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "time": 12.75,
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "protect": [
+     380,
+     560,
+     760,
+     1250
+    ],
+    "text_y": 130,
+    "lines": [
+     {
+      "text": "BLAME"
+     },
+     {
+      "text": "DOORS",
+      "color": "#86E8DB"
+     }
+    ]
+   },
+   {
+    "time": 1.0,
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "protect": [
+     300,
+     560,
+     660,
+     1250
+    ],
+    "text_y": 130,
+    "lines": [
+     {
+      "text": "WAIT,"
+     },
+     {
+      "text": "WHAT?",
+      "color": "#D7A968"
+     }
+    ]
+   }
+  ],
+  "pick": 1,
+  "saturation": 1.08,
+  "contrast": 1.05,
+  "design_note": "HUMAN.md §2: (b)/(d) no circle/rays/badge/box; Dana frozen inside the glowing mint doorway (brand X-ray look), 2 words at the TOP, cool graphite-olive frame (xr034: warm roll pile, xr035 hyperframes)."
+ },
+ "status": "hold",
+ "hold_reason": "visual review round 3 pending (reviewer cut off by usage limit); qa.py 0 errors, audit_human clean"
+}
