@@ -39,15 +39,21 @@ La pregunta de control en cada decisión: **¿lo publicaría así uno de los 10 
 ## 5. Suscripción ("cada tanto")
 - **1 de cada 3 videos**, nunca 2 seguidos, y **solo después de entregar la revelación** (último 15 % del video). Máx. 2 s.
 - Siempre con un motivo concreto, nunca "like and subscribe": "Follow for the next X-ray: why you can't tickle yourself." (el tema siguiente real de la cola).
-- Hecho con X-01, rotando: (a) X-01 toca un botón pill blanco que dice "Subscribe" con una campanita ámbar (genérico, nunca el logo de YouTube); (b) X-01 sostiene un cartel "+1 X-ray"; (c) X-01 señala hacia abajo, al botón real de suscripción; (d) solo la frase de la voz con X-01 saludando.
+- Rotando formas: (a) botón pill blanco que dice "Subscribe" con una campanita ámbar (genérico, nunca el logo de YouTube) que aparece con un pop; (b) cartel "+1 X-ray" en Space Grotesk; (c) una flecha menta fina que señala hacia abajo, al botón real; (d) solo la frase de la voz. X-01 participa solo si ya estaba en ese video; no se lo trae solo para pedir la suscripción.
 - `meta.json` → `experiment.cta` = "a" / "b" / "c" / "d" / false, para medir cuál suma más suscriptores por 1.000 vistas.
 
 ## 6. X-01: actuación de nivel estudio (`engine/x01/README.md`)
 - Los 12 principios de la animación, aplicados: **anticipación** (0,1–0,15 s en sentido contrario antes de cada movimiento grande, `backIn`), **rebote** al llegar (`backOut`), **estirar y aplastar** en saltos y aterrizajes (máx. ±0,25), **inercia** (la antena es automática), **arcos** en los gestos y **timing** variado: nunca todos los movimientos de igual duración.
 - **Mirada:** X-01 siempre mira lo que importa (a la persona, al dato, a cámara en la revelación). El espectador mira hacia donde mira X-01.
 - **Reaccionar, no explicar:** X-01 no habla. Reacciona 0,2 s después del dato con la expresión justa (surprised → amazed en la revelación; empathetic en momentos tristes; embarrassed cuando se reconoce en el error humano). Una reacción por beat, no cambios cada medio segundo.
-- **Presencia:** entre el 15 y el 40 % del video. Nunca en los primeros 3 s. Cada video con al menos 1 gesto propio que no esté en los 3 anteriores.
-- **Modo X-Ray:** `expr: "xray"` + `scan` 0→1 + `antenna: 1` es el momento firma de la marca: usarlo en la revelación de la mayoría de los videos, a veces sin él para que no se gaste.
+- **Presencia: por defecto, NO aparece (dueño, 4/12/2026: "no tiene que estar siempre, la gente lo saca; que no moleste").** La historia es la protagonista, no X-01. Entra solo si pasa este test, y hay que poder decir en una frase para qué está (`meta.json` → `brand.x01_why`):
+    1. **Hace visible lo invisible:** el escaneo X-Ray muestra el mecanismo mejor que cualquier gráfico.
+    2. **Su reacción es el remate:** la cara de X-01 hace más gracioso o más emotivo el momento clave.
+    3. **Continuidad:** el cierre de una serie, o un video que conecta con otro.
+  Si duda, no va. **No va** cuando la escena ya tiene personas cargando la emoción, en temas tristes o serios, en videos cortos (15–22 s), con la pantalla cargada, ni si apareció de forma visible en los 2 videos anteriores.
+- **Frecuencia y dosis:** como máximo en 1 de cada 2 videos (a lo sumo 1 de los 2 del día), y en general menos. Cuando aparece: 1 o 2 entradas cortas, en total ≤ 20 % del video (típico: 1,5–4 s). Nunca en los primeros 3 s, nunca encima del dato ni de una cara, nunca mientras se dice la palabra clave (entra después, a reaccionar). En los videos sin X-01, la marca se nota igual por la capa X-Ray menta y la firma sonora.
+- **Medir si molesta:** anotar `brand.x01_in` (segundos en que entra). El análisis compara la retención con y sin X-01 y si la curva cae cuando entra. Si cae, se usa menos o se cambia cómo entra. Los datos mandan.
+- Cada vez que aparece, con al menos 1 gesto propio que no esté en sus 3 apariciones anteriores.
 - Encuadre: X-01 nunca tapa caras ni el dato; tamaño entre el 20 y el 45 % del alto en primeros planos y del 10 al 20 % cuando acompaña.
 
 ## 7. Dirección visual
@@ -78,7 +84,7 @@ Puntaje de 1 a 10 en cada punto, mirando cuadros a tamaño real y la hoja de con
 | 4 | Escritura | Suena a una persona brillante hablando, no a un texto leído |
 | 5 | Dirección visual | Cada plano tiene composición, profundidad y movimiento con sentido |
 | 6 | Tipografía | Space Grotesk/subtítulos impecables, en zona segura, sin tapar nada |
-| 7 | X-01 | Actuación con anticipación, rebote, mirada y reacción justa; simpático |
+| 7 | X-01 | Si aparece: estaba justificado (test §6), es breve y su actuación suma. Si no aparece: 10 si el video no lo necesitaba. Aparecer sin motivo = máximo 5 |
 | 8 | Sonido | Voz clara, firma en la revelación, música que acompaña |
 | 9 | Final y loop | Frase citable y empalme con el inicio |
 | 10 | Compartible | Da ganas de mandarlo o comentarlo |
