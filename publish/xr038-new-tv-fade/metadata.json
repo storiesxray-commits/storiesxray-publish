@@ -1,0 +1,225 @@
+{
+  "render_style": "cartoon",
+  "language": "en-US",
+  "category": "Education",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
+  ],
+  "series": "X-Ray Everyday",
+  "title": "Why your new stuff stops feeling new",
+  "description": "Why your new stuff stops feeling new: day one, the new TV feels like a window to heaven. Day thirty, it's just a TV. Nothing about the TV changed. Your brain did: psychologists call it hedonic adaptation. Whatever stays the same, your brain stops celebrating.\n\nThe classic study: in 1978, Philip Brickman and colleagues interviewed 22 major Illinois lottery winners and compared them with 22 people who hadn't won. The winners weren't happier overall, and they took less pleasure from ordinary things like talking with a friend or eating breakfast. Later work (Sheldon & Lyubomirsky, 2012) found that variety and actually appreciating a good change help it last longer.\n\nSources:\n- Brickman, Coates & Janoff-Bulman (1978), Lottery winners and accident victims: is happiness relative? https://pubmed.ncbi.nlm.nih.gov/690806/\n- Sheldon & Lyubomirsky (2012), The challenge of staying happier: testing the Hedonic Adaptation Prevention model: https://escholarship.org/content/qt1nr1250m/qt1nr1250m.pdf\n\n#hedonicadaptation #psychology #happiness",
+  "tags": [
+    "new stuff stops feeling new",
+    "why new things stop making you happy",
+    "hedonic adaptation",
+    "hedonic treadmill",
+    "lottery winners happiness study",
+    "Brickman 1978 lottery study",
+    "why does excitement fade after buying something",
+    "new purchase excitement fades",
+    "psychology of happiness",
+    "everyday psychology",
+    "X-Ray Everyday",
+    "brain explained",
+    "animated psychology short"
+  ],
+  "pinned_comment": "What's the thing you were SO excited to buy that you barely notice now? Tell us the situation and we'll put it under the X-ray.",
+  "caption_instagram": "Day 1: heaven. Day 30: it's a TV. #hedonicadaptation #psychology",
+  "human_angle": "Instead of the usual 'money can't buy happiness' line, it shows the mechanism on one ordinary purchase (the joy meter draining over 30 days while the TV never changes), uses the real 1978 lottery data honestly (not happier, and less pleasure from everyday things) and ends with what research says actually slows the fade: variety and noticing it.",
+  "promise_check": "0:00 Rick hugging the giant new TV, DAY 1, joy meter full; 0:03 'a WINDOW to HEAVEN'; 0:05-0:09 day counter 1 -> 30, joy meter drains, he is on his phone; 0:10 'It's... a TV'; 0:12 the TV didn't change, his brain did; 0:15 HEDONIC ADAPTATION; 0:18 joy curve spikes and goes flat; 0:22 1978, 22 lottery winners; 0:27 not happier; 0:30 everyday joy bars (winners lower); 0:35 switch it up and notice it, joy climbs.",
+  "sources": [
+    {
+      "title": "Lottery winners and accident victims: is happiness relative? (Brickman, Coates & Janoff-Bulman, JPSP 1978)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/690806/"
+    },
+    {
+      "title": "The Challenge of Staying Happier: Testing the Hedonic Adaptation Prevention Model (Sheldon & Lyubomirsky, PSPB 2012)",
+      "url": "https://escholarship.org/content/qt1nr1250m/qt1nr1250m.pdf"
+    }
+  ],
+  "everyday": {
+    "concept": "You bought it, you loved it, then the excitement disappeared.",
+    "emotion": "slight disappointment, recognition",
+    "question": "Why does the thrill of a new purchase fade so fast?",
+    "phenomenon": "Hedonic adaptation (hedonic treadmill)",
+    "evidence": [
+      "https://pubmed.ncbi.nlm.nih.gov/690806/",
+      "https://escholarship.org/content/qt1nr1250m/qt1nr1250m.pdf"
+    ],
+    "closing_line": "The TV didn't change. His brain did.",
+    "human_angle": "The thrill fades because the brain stops reacting to what stays the same; variety and noticing slow it."
+  },
+  "experiment": {
+    "engine": "cartoon",
+    "universe": "X-Ray Everyday",
+    "format": "brand_bible",
+    "topic_type": "everyday",
+    "duration_bucket": "long",
+    "duration_s": 43.7,
+    "x01": "none",
+    "hook_type": "situation",
+    "technique": "Time Compression",
+    "loop": true,
+    "cta": true,
+    "voice": "xr2",
+    "tone": "comedy",
+    "opening": "day_counter",
+    "ending": "cta_follow_joke",
+    "voices": [
+      "xr2",
+      "xr8"
+    ],
+    "multi_voice": true
+  },
+  "brand": {
+    "score": 86,
+    "score_detail": {
+      "identification": 5,
+      "surprise": 4,
+      "evidence": 4,
+      "visual": 5,
+      "share": 4,
+      "differentiation": 4
+    },
+    "x01": "none",
+    "narrator": "xr2",
+    "technique": "Time Compression",
+    "palette": "teal living room at night with a sunrise TV glow; 1978 sepia wood office; X-ray in Graphite/Mint",
+    "voices": {
+      "narrator": "xr2",
+      "rick": "xr8"
+    }
+  },
+  "seo": {
+    "keyword": "new stuff stops feeling new",
+    "playlist": "X-Ray Everyday: why your brain does that",
+    "title_alts": [
+      "The new TV effect: why excitement fades",
+      "Why the thrill of buying something disappears"
+    ],
+    "questions": [
+      {
+        "q": "Why does the excitement of buying something new fade?",
+        "a": "Hedonic adaptation: the brain reacts strongly to changes and less and less to things that stay the same, so a new purchase stops feeling special after a while."
+      },
+      {
+        "q": "Were lottery winners happier in the 1978 study?",
+        "a": "No. Brickman and colleagues found 22 major lottery winners were not significantly happier than 22 controls, and they took less pleasure from everyday activities."
+      },
+      {
+        "q": "How can you slow hedonic adaptation?",
+        "a": "Research by Sheldon and Lyubomirsky (2012) suggests variety in how you experience a positive change and continuing to appreciate it help the boost last longer."
+      }
+    ],
+    "demand": [
+      {
+        "query": "hedonic treadmill",
+        "evidence": "Wikipedia page and many explainer articles/videos; Brickman lottery study widely shared (SBS, scienceblog, APA Monitor)",
+        "url": "https://en.wikipedia.org/wiki/Hedonic_treadmill"
+      },
+      {
+        "query": "lottery winners not happier study",
+        "evidence": "Recurring articles on the 1978 Brickman study",
+        "url": "https://www.sbs.com.au/news/a-classic-psychology-study-on-why-winning-the-lottery-won-t-make-you-happier"
+      }
+    ]
+  },
+  "thumbnail": {
+    "time": 0.6,
+    "zoom": 1.35,
+    "focus": [
+      0.42,
+      0.62
+    ],
+    "protect": [
+      150,
+      220,
+      930,
+      1020
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "tilt": 2,
+    "text_y": 1080,
+    "glow": "#ffe27a",
+    "lines": [
+      {
+        "text": "DAY 30:"
+      },
+      {
+        "text": "MEH.",
+        "color": "#ffe27a"
+      }
+    ],
+    "variants": [
+      {},
+      {
+        "time": 10.3,
+        "zoom": 1.3,
+        "focus": [
+          0.5,
+          0.6
+        ],
+        "protect": [
+          220,
+          220,
+          860,
+          1020
+        ],
+        "text_y": 1080,
+        "lines": [
+          {
+            "text": "JUST"
+          },
+          {
+            "text": "A TV.",
+            "color": "#86E8DB"
+          }
+        ]
+      },
+      {
+        "time": 3.6,
+        "zoom": 1.3,
+        "focus": [
+          0.5,
+          0.6
+        ],
+        "protect": [
+          220,
+          220,
+          860,
+          1020
+        ],
+        "text_y": 1080,
+        "lines": [
+          {
+            "text": "DAY 1:"
+          },
+          {
+            "text": "HEAVEN",
+            "color": "#ffe27a"
+          }
+        ]
+      }
+    ],
+    "pick": 1,
+    "saturation": 1.08,
+    "contrast": 1.05,
+    "design_note": "HUMAN.md §2: text at the BOTTOM (audit 4/12: text on top 12 of 13), no circle/rays/badge; Rick bored on the couch with his phone, the X-ray-dimmed room, 'JUST A TV.' in mint."
+  },
+  "qa_words_ok": [
+    "brickman",
+    "bulman",
+    "janoff",
+    "lyubomirsky",
+    "coates"
+  ],
+  "id": "xr038-new-tv-fade",
+  "duration_s": 43.72,
+  "status": "hold",
+  "hold_reason": "independent visual review: 5 rounds, still FAIL on round 5 (rule: hold after 5; last avg 8.0). Fixed across rounds: titles no longer covered, real hug in frame 0, Rick seated on the couch with the TV visible in the day-30 shots, 1978 framing, s11 in front of the TV. Still open: 1) 17.8-21.5 s joy-curve panel touches Rick's beard; 2) 22.5-27 s winner seated behind the chair back; 3) 9.5-13.5 s caption 'a tv' over the coffee-table edge; 4) 36-40 s TV not in frame on 'notice it', friend's pointing arm not visible. qa.py 0 errors (-13.9 LUFS, voice margin 9.5 dB), audit_human 0 ROJO. Owner: watch the mp4 and decide; to release, remove status/hold_reason and run handoff.py."
+}

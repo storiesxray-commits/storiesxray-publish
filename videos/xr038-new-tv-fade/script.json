@@ -1,0 +1,22 @@
+{
+ "lang": "en-us",
+ "tone": "comedy",
+ "voice": "xr2",
+ "seed": 3801,
+ "sentences": [
+  ["Day one. He hugged his new TV.", 0.1],
+  ["[shouting] It's like a WINDOW to HEAVEN!", 0.35, "rick"],
+  ["Day thirty. He doesn't even look at it.", 0.2],
+  ["[sighs] It's... a TV.", 0.35, "rick"],
+  ["[gasps] The TV didn't change. His brain did.", 0.2],
+  ["Psychologists call it hedonic adaptation.", 0.15],
+  ["Whatever stays the same, your brain stops celebrating.", 0.3],
+  ["In 1978, researchers interviewed twenty-two lottery winners.", 0.1],
+  ["They weren't happier than regular people.", 0.15],
+  ["And they enjoyed everyday stuff less.", 0.3],
+  ["[laughs] So what, I buy a BIGGER one?", 0.3, "rick"],
+  ["Nope. Switch it up, and actually notice it.", 0.3],
+  ["Follow, so your brain never gets used to us. [pause]", 0.2]
+ ],
+ "cast": {"rick": "xr8"}
+}
