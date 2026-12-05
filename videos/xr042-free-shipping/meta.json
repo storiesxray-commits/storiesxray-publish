@@ -1,1 +1,219 @@
-{"render_style": "hyperframes", "title": "You saved $10, then spent $40 more for free shipping (Brand Bible season 1 #10)", "status_note": "in production (manual batch 5/12/2026)"}
+{
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "render_style": "hyperframes",
+ "title": "Spending $22 to save $6 on shipping",
+ "description": "Free shipping over $50, shipping is $6 otherwise, and suddenly your cart has socks, a candle and gummies you never wanted. You just spent $22 to avoid paying $6.\n\nWhy? \"Free\" isn't processed like a normal low price. In a classic experiment, Shampanier, Mazar and Ariely (2007) found people overreact to a zero price, as if free meant extra value, not just no cost. And it's everywhere: in a survey of 2,000 U.S. adults by FinanceBuzz with Bank of America, 81% said they add extra items to hit a free-shipping threshold.\n\nSources:\n- Shampanier, Mazar & Ariely (2007), Zero as a Special Price: The True Value of Free Products, Marketing Science: https://people.duke.edu/~dandan/webfiles/PapersPI/Zero%20as%20a%20Special%20Price.pdf\n- Chain Store Age on the FinanceBuzz / Bank of America survey: https://chainstoreage.com/study-deciding-factors-online-shopping-least-likely-items-be-purchased\n\nWhat's the most useless thing you've added just to get free shipping?\n\n#freeshipping #psychology #shopping",
+ "tags": [
+  "free shipping",
+  "free shipping threshold psychology",
+  "adding items for free shipping",
+  "zero price effect",
+  "why free feels so good",
+  "Shampanier Mazar Ariely free",
+  "online shopping psychology",
+  "free shipping trick",
+  "consumer psychology",
+  "everyday psychology",
+  "X-Ray Everyday",
+  "animated psychology short",
+  "money habits"
+ ],
+ "pinned_comment": "Be honest: what did you throw in the cart just to hit free shipping? We'll X-ray the next everyday glitch.",
+ "caption_instagram": "Spent $22 to save $6. #freeshipping #psychology",
+ "human_angle": "Instead of a 'retail trick' rant, it does the actual math on one cart ($22 added to dodge $6), shows why the brain treats FREE as a prize rather than a price (zero-price effect, Shampanier, Mazar & Ariely 2007) and backs how common it is with a 2,000-person U.S. survey, ending on the very human excuse.",
+ "promise_check": "0:00 checkout: shipping $6, free over $50; 0:04 Dev: 'NOT paying for shipping!'; 0:06-0:09 five items drop in, total $44 -> $66, free shipping unlocked; 0:10 the scale: +$22 vs $6; 0:12 X-ray: FREE lights the brain like a prize, the $6 tag stays grey; 0:15 81% of 100 figures light up (survey of 2,000 U.S. adults); 0:19 'I needed the socks.'",
+ "sources": [
+  {
+   "title": "Zero as a Special Price: The True Value of Free Products (Shampanier, Mazar & Ariely, Marketing Science 2007)",
+   "url": "https://people.duke.edu/~dandan/webfiles/PapersPI/Zero%20as%20a%20Special%20Price.pdf"
+  },
+  {
+   "title": "Study: Deciding factors in online shopping (Chain Store Age, FinanceBuzz / Bank of America survey of 2,000 U.S. adults)",
+   "url": "https://chainstoreage.com/study-deciding-factors-online-shopping-least-likely-items-be-purchased"
+  }
+ ],
+ "notes": "Brand Bible season 1 topic #10 (purchase thresholds). 81% from FinanceBuzz with Bank of America (2,000 U.S. adults, reported by Chain Store Age); FedEx 2024 merchant report also reports 81% always/sometimes add to meet a threshold. Zero-price effect: Shampanier, Mazar & Ariely 2007 (overreaction to free products, affect as the likely cause) -> 'Free hits your brain like a prize, not a price' is a paraphrase of that finding, not a neuroscience claim. $44/$66/$6 cart is dramatization. Not financial advice. No brands (generic store UI). Voices (owner 4/12): narrator xr7 + Dev xr8 (dialogue). No Exi.",
+ "sensitive_review": "Money topic: told as a funny everyday habit with the actual research; no advice on what to buy or how to budget.",
+ "everyday": {
+  "concept": "You add stuff you don't need to hit free shipping.",
+  "emotion": "guilty amusement",
+  "question": "Why would anyone spend $22 to save $6?",
+  "phenomenon": "Zero-price effect / free-shipping threshold",
+  "evidence": [
+   "https://people.duke.edu/~dandan/webfiles/PapersPI/Zero%20as%20a%20Special%20Price.pdf",
+   "https://chainstoreage.com/study-deciding-factors-online-shopping-least-likely-items-be-purchased"
+  ],
+  "closing_line": "I needed the socks. Sure you did.",
+  "human_angle": "Free is processed like a prize, so $22 of extras feels better than a $6 fee."
+ },
+ "experiment": {
+  "engine": "hyperframes",
+  "universe": "X-Ray Everyday",
+  "format": "brand_bible",
+  "topic_type": "everyday",
+  "duration_bucket": "short",
+  "duration_s": 21.8,
+  "x01": "none",
+  "hook_type": "number",
+  "technique": "Cause Chain",
+  "loop": true,
+  "cta": false,
+  "voice": "xr7",
+  "tone": "comedy",
+  "opening": "price_on_screen",
+  "ending": "character_excuse",
+  "voices": [
+   "xr7",
+   "xr8"
+  ],
+  "multi_voice": true
+ },
+ "brand": {
+  "score": 88,
+  "score_detail": {
+   "identification": 5,
+   "surprise": 4,
+   "evidence": 4,
+   "visual": 5,
+   "share": 5,
+   "differentiation": 4
+  },
+  "x01": "none",
+  "narrator": "xr7",
+  "technique": "Cause Chain",
+  "palette": "plum evening living room, warm cream cart scene, X-ray graphite/mint brain, gold and coral accents",
+  "voices": {
+   "narrator": "xr7",
+   "dev": "xr8"
+  }
+ },
+ "seo": {
+  "keyword": "free shipping",
+  "playlist": "X-Ray Everyday: why your brain does that",
+  "title_alts": [
+   "Why free shipping makes you spend more",
+   "The free shipping trap, explained"
+  ],
+  "questions": [
+   {
+    "q": "Why do people add items to get free shipping?",
+    "a": "A zero price feels special: research on the zero-price effect (Shampanier, Mazar & Ariely, 2007) shows people overreact to 'free', so avoiding a small fee feels better than it logically should."
+   },
+   {
+    "q": "How many shoppers add items to reach free shipping?",
+    "a": "In a survey of 2,000 U.S. adults by FinanceBuzz with Bank of America, 81% said they add extra items to hit a free-shipping threshold."
+   },
+   {
+    "q": "What is the zero-price effect?",
+    "a": "The finding that people value a free option disproportionately, choosing it far more often than a cheap option even when the cheap one is a better deal."
+   }
+  ],
+  "demand": [
+   {
+    "query": "free shipping threshold",
+    "evidence": "Large volume of retail and consumer articles plus surveys (FedEx 2024, UPS, FinanceBuzz)",
+    "url": "https://chainstoreage.com/study-deciding-factors-online-shopping-least-likely-items-be-purchased"
+   },
+   {
+    "query": "zero price effect",
+    "evidence": "Classic behavioral economics study widely cited (168+ citations on RePEc), explainers on Wikibooks",
+    "url": "https://en.wikibooks.org/wiki/Bestiary_of_Behavioral_Economics/Zero_Price"
+   }
+  ]
+ },
+ "thumbnail": {
+  "time": 4.3,
+  "zoom": 1.0,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "protect": [
+   150,
+   560,
+   930,
+   1500
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "tilt": 3,
+  "text_y": 130,
+  "glow": "#ffd23f",
+  "lines": [
+   {
+    "text": "$22 TO"
+   },
+   {
+    "text": "SAVE $6",
+    "color": "#ffd23f"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "time": 8.9,
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "protect": [
+     120,
+     560,
+     960,
+     1460
+    ],
+    "text_y": 130,
+    "lines": [
+     {
+      "text": "FREE"
+     },
+     {
+      "text": "SHIPPING?",
+      "color": "#ffd23f"
+     }
+    ]
+   },
+   {
+    "time": 10.6,
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "protect": [
+     80,
+     700,
+     1000,
+     1250
+    ],
+    "text_y": 130,
+    "lines": [
+     {
+      "text": "WORTH IT?"
+     }
+    ]
+   }
+  ],
+  "pick": 1,
+  "saturation": 1.08,
+  "contrast": 1.05,
+  "design_note": "HUMAN.md §2: text at the TOP in gold this time (xr038/xr040 were bottom), no circle/rays/badge; the overflowing cart with $66.00 on cream (xr038 teal night, xr040 storm)."
+ },
+ "qa_words_ok": [
+  "ariely",
+  "financebuzz",
+  "gummies",
+  "mazar",
+  "shampanier"
+ ]
+}

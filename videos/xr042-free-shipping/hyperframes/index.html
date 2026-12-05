@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/lib.js"></script>
+    <style>
+      @font-face { font-family: "SG"; src: url("assets/fonts/SpaceGrotesk-700.ttf"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #2a1840; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .scene svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .cap { position: absolute; left: 0; width: 1080px; text-align: center; z-index: 20; }
+      .ln { display: inline-block; font-family: "SG"; font-weight: 700; font-size: 150px; line-height: 1.0; color: #F3F5F2; text-transform: uppercase;
+            -webkit-text-stroke: 14px #101820; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(16,24,32,.45); letter-spacing: 1px; }
+      .ln .k { color: #ff6b5a; } .ln .m { color: #86E8DB; } .ln .a { color: #ffd23f; } .ln.sm { font-size: 112px; }
+      #grain { position: absolute; inset: 0; z-index: 30; opacity: .05; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(20,8,30,.45) 100%); }
+      #flash { position: absolute; inset: 0; z-index: 31; background: #dffcf7; opacity: 0; }
+      #scan { position: absolute; left: 0; top: 0; width: 1080px; height: 14px; z-index: 31; background: #86E8DB; box-shadow: 0 0 40px 14px rgba(134,232,219,.7); opacity: 0; }
+      html.clean .cap, html.clean #subs, html.clean .ttl { opacity: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <svg id="gdefs" width="0" height="0" style="position:absolute"><g id="defsHost"></g>
+      <defs>
+        <linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2160"/><stop offset=".7" stop-color="#6b3a7a"/><stop offset="1" stop-color="#8a4a72"/></linearGradient>
+        <linearGradient id="couch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fa59a"/><stop offset="1" stop-color="#1d7a72"/></linearGradient>
+        <linearGradient id="screenG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef1f6"/></linearGradient>
+        <linearGradient id="graph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c131a"/><stop offset="1" stop-color="#16222c"/></linearGradient>
+        <linearGradient id="cartG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#f2a81d"/></linearGradient>
+        <linearGradient id="giftG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7aa8"/><stop offset="1" stop-color="#e2457a"/></linearGradient>
+        <radialGradient id="glowP" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+        <radialGradient id="mintG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#86E8DB" stop-opacity=".5"/><stop offset="1" stop-color="#86E8DB" stop-opacity="0"/></radialGradient>
+        <radialGradient id="phoneL" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#bfe8ff" stop-opacity=".55"/><stop offset="1" stop-color="#bfe8ff" stop-opacity="0"/></radialGradient>
+        <filter id="ds" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="12" flood-color="#14081e" flood-opacity=".45"/></filter>
+        <filter id="mglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="bgBlur"><feGaussianBlur stdDeviation="6"/></filter>
+      </defs>
+    </svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.83" data-width="1080" data-height="1920">
+
+      <!-- S1 the checkout screen: $44 in the cart, shipping $6, "free over $50" bar almost full -->
+      <div id="s1" class="clip scene" data-start="0" data-duration="3.53" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s1cam"><g id="bg1"></g><g id="ph1p"><g id="ph1"></g></g></g></svg>
+      </div>
+      <!-- S2 Dev on the couch, phone glow, shouting -->
+      <div id="s2" class="clip scene" data-start="3.53" data-duration="2.02" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s2cam"><g id="bg2"></g><g transform="translate(540 980)"><g id="dev2p"></g></g><g id="mini2"></g></g></svg>
+      </div>
+      <!-- S3 the cart fills with things he doesn't need; total climbs 44 -> 66 -->
+      <div id="s3" class="clip scene" data-start="5.55" data-duration="3.99" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s3cam"><g id="bg3"></g><g id="items3"></g><g id="cart3p"><g id="cart3"></g></g><g id="tot3"></g></g></svg>
+      </div>
+      <!-- S4 the math: +$22 to save $6, the scale slams down -->
+      <div id="s4" class="clip scene" data-start="9.54" data-duration="2.38" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s4cam"><g id="bg4"></g><g id="scale4"></g></g></svg>
+      </div>
+      <!-- S5 X-ray: the brain lights up for FREE like a prize, the $6 tag stays grey -->
+      <div id="s5" class="clip scene" data-start="11.92" data-duration="3.25" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s5cam"><g id="bg5"></g><g id="brain5"></g><g id="gift5p"><g id="gift5"></g></g><g id="tag5p"><g id="tag5"></g></g></g></svg>
+      </div>
+      <!-- S6 81 of 100 shoppers light up -->
+      <div id="s6" class="clip scene" data-start="15.17" data-duration="3.4" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s6cam"><g id="bg6"></g><g id="crowd6"></g><g id="note6" class="ttl"></g></g></svg>
+      </div>
+      <!-- S7 Dev whispers, holding up the socks -->
+      <div id="s7" class="clip scene" data-start="18.57" data-duration="1.34" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s7cam"><g id="bg7"></g><g transform="translate(540 1020)"><g id="dev7p"></g></g><g id="sock7p"><g id="sock7"></g></g></g></svg>
+      </div>
+      <!-- S8 back to the checkout screen (loop) -->
+      <div id="s8" class="clip scene" data-start="19.91" data-duration="1.92" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s8cam"><g id="bg8"></g><g id="ph8p"><g id="ph8"></g></g></g></svg>
+      </div>
+
+      <div id="c1" class="clip cap" data-start="0" data-duration="3.53" data-track-index="1" style="top:250px"><span class="ln sm">SHIPPING:</span><br><span class="ln"><span class="k">$6</span></span></div>
+      <div id="c2" class="clip cap" data-start="3.6" data-duration="1.95" data-track-index="1" style="top:270px"><span id="c2a" class="ln" style="font-size:132px">NOT <span class="k">PAYING!</span></span></div>
+      <div id="c3" class="clip cap" data-start="7.0" data-duration="2.55" data-track-index="1" style="top:250px"><span id="c3a" class="ln" style="font-size:132px"><span class="a">+$22</span> OF STUFF</span></div>
+      <div id="c4" class="clip cap" data-start="9.6" data-duration="2.3" data-track-index="1" style="top:250px"><span id="c4a" class="ln sm">TO SAVE</span><br><span id="c4b" class="ln"><span class="m">$6</span></span></div>
+      <div id="c5" class="clip cap" data-start="12.9" data-duration="2.25" data-track-index="1" style="top:250px"><span id="c5a" class="ln sm"><span class="a">PRIZE</span>, NOT</span><br><span id="c5b" class="ln sm">PRICE</span></div>
+      <div id="c6" class="clip cap" data-start="15.2" data-duration="3.35" data-track-index="1" style="top:250px"><span id="c6a" class="ln" style="font-size:190px"><span class="m">81%</span></span></div>
+      <div id="c8" class="clip cap" data-start="19.95" data-duration="1.88" data-track-index="1" style="top:250px"><span id="c8a" class="ln" style="font-size:130px">SURE YOU <span class="a">DID</span></span></div>
+
+      <audio id="mix" class="clip" data-start="0" data-duration="21.83" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="subs"></div>
+      <div id="vig"></div>
+      <div id="grain"></div>
+      <div id="scan"></div>
+      <div id="flash"></div>
+    </div>
+
+    <script>
+      const X = window.XR, T = X.tf;
+      document.getElementById("defsHost").outerHTML = X.defs();
+      { const st = document.createElement("style"); st.textContent = X.CAP_CSS + `#subs{font-family:"SG";font-weight:700;font-size:80px;-webkit-text-stroke:11px #101820;text-shadow:0 7px 0 rgba(16,24,32,.6);}`; document.head.appendChild(st); }
+      const w = (s, i) => window.TIMING[s][i];
+      const S1 = window.TIMING_FULL.sentences;
+      const C = [0, 3.53, 5.55, 9.54, 11.92, 15.17, 18.57, 19.91, 21.83];
+      const D = 21.83;
+      X.captions({ colors: { narrator: "#F3F5F2", dev: "#ffd23f" },
+        capY: (t) => (t < C[1] ? 1500 : t < C[2] ? 1560 : t < C[3] ? 1560 : t < C[4] ? 1500 : t < C[5] ? 1560 : t < C[6] ? 1560 : t < C[7] ? 1580 : 1500) });
+      const OL = "#101820", MINT = "#86E8DB", SW = "#F3F5F2", CORAL = "#ff6b5a", GOLD = "#ffd23f", PLUM = "#3b2160";
+      const R = X.rand(4207);
+
+      // ---------- shared pieces ----------
+      // cozy evening living room behind the phone: lamp glow, couch, window with stars
+      const room = (blur = false) => `<rect x="-80" y="-80" width="1240" height="2080" fill="url(#room)"/>
+        <g ${blur ? 'filter="url(#bgBlur)"' : ""}>
+        <rect x="90" y="300" width="380" height="460" rx="20" fill="#1c1240" stroke="${OL}" stroke-width="10"/>
+        ${[...Array(14)].map(() => `<circle cx="${(110 + R() * 340).toFixed(0)}" cy="${(320 + R() * 420).toFixed(0)}" r="${(2 + R() * 3).toFixed(1)}" fill="#fff6dc" opacity="${(0.4 + R() * 0.5).toFixed(2)}"/>`).join("")}
+        <path d="M280 300 V760 M90 530 H470" stroke="${OL}" stroke-width="10"/>
+        <g transform="translate(850 360)"><circle r="260" fill="url(#glowP)"/><path d="M-80 -60 H80 L120 60 H-120Z" fill="#ffd9a0" stroke="${OL}" stroke-width="9"/><rect x="-8" y="60" width="16" height="560" fill="#2a1830"/></g>
+        <rect x="-60" y="1200" width="1200" height="420" rx="70" fill="url(#couch)" stroke="${OL}" stroke-width="12"/>
+        <rect x="-60" y="1080" width="1200" height="200" rx="60" fill="#2fb3a7" stroke="${OL}" stroke-width="12"/>
+        <rect x="-80" y="1600" width="1240" height="420" fill="#4a2a4a"/></g>`;
+      // the phone with the checkout screen; total/ship/bar ids per copy
+      const phone = (p, total, ship, prog, free) => `<g filter="url(#ds)">
+        <rect x="-300" y="-560" width="600" height="1120" rx="80" fill="#15161c" stroke="${OL}" stroke-width="12"/>
+        <rect x="-268" y="-520" width="536" height="1040" rx="56" fill="url(#screenG)"/>
+        <rect x="-70" y="-540" width="140" height="28" rx="14" fill="#15161c"/>
+        <text x="-220" y="-420" font-family="SG" font-weight="700" font-size="54" fill="${OL}">Your cart</text>
+        <g transform="translate(-220 -340)">
+          <rect width="120" height="120" rx="20" fill="#e9eef4" stroke="${OL}" stroke-width="5"/>
+          <path d="M30 95 V40 Q60 10 90 40 V95Z" fill="${CORAL}" stroke="${OL}" stroke-width="6"/><rect x="40" y="58" width="40" height="10" rx="5" fill="${SW}"/>
+          <text x="150" y="50" font-family="SG" font-weight="700" font-size="40" fill="${OL}">Fryer liners</text>
+          <text x="150" y="100" font-family="SG" font-weight="700" font-size="40" fill="#6a7280">qty 2</text></g>
+        <path d="M-220 -170 H220" stroke="#d6dbe4" stroke-width="4"/>
+        <text x="-220" y="-90" font-family="SG" font-weight="700" font-size="44" fill="#6a7280">Subtotal</text>
+        <text id="${p}tot" x="220" y="-90" text-anchor="end" font-family="SG" font-weight="700" font-size="48" fill="${OL}">${total}</text>
+        <text x="-220" y="-10" font-family="SG" font-weight="700" font-size="44" fill="#6a7280">Shipping</text>
+        <g id="${p}ship"><text x="220" y="-10" text-anchor="end" font-family="SG" font-weight="700" font-size="52" fill="${free ? "#1f9a6a" : CORAL}">${ship}</text></g>
+        <rect x="-230" y="60" width="460" height="230" rx="30" fill="${free ? "#e2f7ee" : "#fff4d6"}" stroke="${free ? "#1f9a6a" : "#f2a81d"}" stroke-width="6"/>
+        <text x="0" y="130" text-anchor="middle" font-family="SG" font-weight="700" font-size="40" fill="${OL}">${free ? "You got FREE shipping!" : "FREE shipping over $50"}</text>
+        <rect x="-190" y="170" width="380" height="44" rx="22" fill="#e6e1d2"/>
+        <rect id="${p}bar" x="-190" y="170" width="${(380 * prog).toFixed(0)}" height="44" rx="22" fill="${free ? "#1f9a6a" : "url(#cartG)"}"/>
+        <text x="0" y="262" text-anchor="middle" font-family="SG" font-weight="700" font-size="36" fill="#6a7280">${free ? "✓ unlocked" : "Add $6.00 more"}</text>
+        
+        
+        <rect x="-268" y="-520" width="536" height="1040" rx="56" fill="url(#phoneL)" opacity=".35"/></g>`;
+      const hand = `<g>
+        ${[0, 1, 2, 3].map((i) => `<rect x="${292}" y="${-180 + i * 110}" width="110" height="80" rx="40" fill="#d99a6e" stroke="${OL}" stroke-width="9"/>`).join("")}
+        <path d="M-300 120 C-360 160 -380 260 -330 330" fill="none" stroke="${OL}" stroke-width="10"/><ellipse cx="-318" cy="190" rx="58" ry="110" fill="#d99a6e" stroke="${OL}" stroke-width="9"/></g>`;
+
+      // ---------- S1 / S8 ----------
+      X.put("bg1", room(true)); X.put("ph1", phone("a", "$44.00", "$6.00", 0.88, false) + hand);
+      X.put("bg8", room(true)); X.put("ph8", phone("h", "$44.00", "$6.00", 0.88, false) + hand);
+
+      // ---------- Dev (S2, S7) ----------
+      const DEV = { skin: "#c98a5e", skinD: "#a86a42", hair: "#2a1a10", hairStyle: "curly", shirt: "#6a4fd6", beard: true, veins: true };
+      X.put("bg2", room(true) + `<circle cx="540" cy="1180" r="520" fill="url(#phoneL)"/>`);
+      X.put("dev2p", X.person("dev2", 1.55, DEV));
+      X.put("mini2", `<g transform="translate(860 1240) rotate(-12)"><rect x="-40" y="120" width="90" height="260" rx="34" fill="#6a4fd6" stroke="${OL}" stroke-width="8"/><rect x="-90" y="-160" width="180" height="320" rx="30" fill="#15161c" stroke="${OL}" stroke-width="8"/><rect x="-74" y="-144" width="148" height="288" rx="20" fill="url(#screenG)"/>
+          <text y="-40" text-anchor="middle" font-family="SG" font-weight="700" font-size="34" fill="${OL}">Shipping</text><text y="30" text-anchor="middle" font-family="SG" font-weight="700" font-size="64" fill="${CORAL}">$6</text><ellipse cx="96" cy="60" rx="40" ry="60" fill="#c98a5e" stroke="${OL}" stroke-width="7"/>${[0, 1, 2].map((i) => `<rect x="-112" y="${-40 + i * 56}" width="44" height="40" rx="20" fill="#d99a6e" stroke="${OL}" stroke-width="6"/>`).join("")}</g>
+        ${[...Array(6)].map((_, i) => `<path id="sh2_${i}" d="M0 0 L46 0" stroke="${GOLD}" stroke-width="12" stroke-linecap="round"/>`).join("")}`);
+      X.put("bg7", room(true));
+      X.put("dev7p", X.person("dev7", 1.45, { ...DEV, veins: false }));
+      X.put("sock7", `<g filter="url(#ds)"><path d="M-40 -170 H50 V40 Q50 70 80 90 L150 130 Q190 160 160 200 Q130 240 80 220 L-20 170 Q-40 160 -40 120Z" fill="#ff7aa8" stroke="${OL}" stroke-width="9" stroke-linejoin="round"/>
+          <rect x="-46" y="-196" width="102" height="54" rx="12" fill="${SW}" stroke="${OL}" stroke-width="8"/><g transform="translate(0 -170)"><ellipse rx="70" ry="52" fill="#c98a5e" stroke="${OL}" stroke-width="8"/>${[-36, -12, 12, 36].map((x) => `<rect x="${x - 12}" y="-58" width="24" height="44" rx="12" fill="#d99a6e" stroke="${OL}" stroke-width="6"/>`).join("")}<rect x="-40" y="40" width="80" height="140" rx="30" fill="#6a4fd6" stroke="${OL}" stroke-width="8"/></g>${[0, 1, 2].map((i) => `<path d="M-40 ${-100 + i * 70} H50" stroke="#e2457a" stroke-width="16"/>`).join("")}
+          <rect x="44" y="-150" width="120" height="60" rx="10" fill="${SW}" stroke="${OL}" stroke-width="6" transform="rotate(14 44 -150)"/><text x="104" y="-108" text-anchor="middle" font-family="SG" font-weight="700" font-size="32" fill="${OL}" transform="rotate(14 44 -150)">$7.99</text></g>`);
+
+      // ---------- S3 the cart ----------
+      X.put("bg3", `<rect x="-80" y="-80" width="1240" height="2080" fill="#ffefd6"/>` + [...Array(10)].map((_, i) => `<circle cx="${(R() * 1080).toFixed(0)}" cy="${(500 + R() * 1200).toFixed(0)}" r="${(40 + R() * 90).toFixed(0)}" fill="#ffd9a8" opacity=".5"/>`).join(""));
+      X.put("cart3", `<g filter="url(#ds)"><path d="M-380 -220 H-300 L-220 220 H300 L360 -120 H-260" fill="none" stroke="${OL}" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M-250 -110 H340 L290 180 H-200Z" fill="url(#cartG)" stroke="${OL}" stroke-width="12" stroke-linejoin="round" opacity=".92"/>
+          ${[0, 1, 2, 3].map((i) => `<path d="M${-150 + i * 120} -110 L${-130 + i * 110} 180" stroke="${OL}" stroke-width="6" opacity=".5"/>`).join("")}
+          <circle cx="-150" cy="300" r="52" fill="#2a2a34" stroke="${OL}" stroke-width="10"/><circle cx="230" cy="300" r="52" fill="#2a2a34" stroke="${OL}" stroke-width="10"/></g>`);
+      const ITEM = [
+        { lab: "socks", svg: `<path d="M-40 -90 H30 V20 Q30 40 60 50 L100 70 Q120 90 100 110 Q80 130 40 115 L-20 85 Q-40 75 -40 50Z" fill="#ff7aa8" stroke="${OL}" stroke-width="8"/>` },
+        { lab: "candle", svg: `<rect x="-55" y="-60" width="110" height="140" rx="16" fill="#f3f0e6" stroke="${OL}" stroke-width="8"/><path d="M0 -60 V-88" stroke="${OL}" stroke-width="6"/><path d="M0 -130 Q22 -100 0 -86 Q-22 -100 0 -130Z" fill="#ffb02e" stroke="${OL}" stroke-width="5"/><rect x="-55" y="-10" width="110" height="40" fill="#b78ad6"/>` },
+        { lab: "phone case", svg: `<rect x="-55" y="-100" width="110" height="200" rx="24" fill="#4fd0b0" stroke="${OL}" stroke-width="8"/><circle cx="-20" cy="-66" r="16" fill="${OL}"/>` },
+        { lab: "gummies", svg: `<rect x="-60" y="-80" width="120" height="170" rx="26" fill="#ffffffcc" stroke="${OL}" stroke-width="8"/><rect x="-66" y="-104" width="132" height="34" rx="10" fill="${CORAL}" stroke="${OL}" stroke-width="7"/>${[[-25, -20, "#ff4f6d"], [20, 0, "#ffd23f"], [-15, 40, "#4fd0b0"], [25, 50, "#b78ad6"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="20" fill="${c}" stroke="${OL}" stroke-width="5"/>`).join("")}` },
+        { lab: "cable", svg: `<path d="M-60 40 C-60 -60 60 -60 60 0 C60 60 -20 60 -20 0" fill="none" stroke="${SW}" stroke-width="18" stroke-linecap="round"/><path d="M-60 40 C-60 -60 60 -60 60 0 C60 60 -20 60 -20 0" fill="none" stroke="${OL}" stroke-width="4"/><rect x="-80" y="36" width="40" height="56" rx="8" fill="${SW}" stroke="${OL}" stroke-width="7"/>` },
+      ];
+      X.put("items3", ITEM.map((it, i) => `<g id="it3_${i}"><g transform="scale(1.3)">${it.svg}</g></g>`).join(""));
+      X.put("tot3", `<g transform="translate(540 1330)"><rect x="-330" y="-110" width="660" height="220" rx="40" fill="${SW}" stroke="${OL}" stroke-width="10" filter="url(#ds)"/>
+          <text id="tt3" y="20" text-anchor="middle" font-family="SG" font-weight="700" font-size="120" fill="${OL}">$44.00</text>
+          <rect x="-260" y="60" width="520" height="26" rx="13" fill="#e6e1d2"/><rect id="tb3" x="-260" y="60" width="458" height="26" rx="13" fill="url(#cartG)"/></g>`);
+
+      // ---------- S4 the scale ----------
+      X.put("bg4", `<rect x="-80" y="-80" width="1240" height="2080" fill="#2a1840"/>` + [...Array(12)].map((_, i) => `<path d="M${i * 96 + 30} 0 V1920" stroke="#ffffff" stroke-width="1.5" opacity=".05"/>`).join(""));
+      X.put("scale4", `<g transform="translate(505 1370) scale(.82)"><path d="M-120 140 H120 L60 0 H-60Z" fill="#8a6a9a" stroke="${OL}" stroke-width="10"/><rect x="-14" y="-560" width="28" height="560" fill="#b89ac8" stroke="${OL}" stroke-width="8"/>
+          <g id="beam4" transform="translate(0 -560)"><rect x="-420" y="-16" width="840" height="32" rx="16" fill="#e8d8f2" stroke="${OL}" stroke-width="9"/>
+            <g id="panL"><path d="M-420 0 L-500 260 M-420 0 L-340 260" stroke="${OL}" stroke-width="7"/><path d="M-540 260 H-300 Q-320 320 -420 320 Q-520 320 -540 260Z" fill="#c9b0d8" stroke="${OL}" stroke-width="9"/>
+              <g transform="translate(-420 180)"><rect x="-130" y="-70" width="260" height="120" rx="24" fill="${CORAL}" stroke="${OL}" stroke-width="9"/><text y="20" text-anchor="middle" font-family="SG" font-weight="700" font-size="76" fill="${SW}">+$22</text></g></g>
+            <g id="panR"><path d="M420 0 L340 260 M420 0 L500 260" stroke="${OL}" stroke-width="7"/><path d="M300 260 H540 Q520 320 420 320 Q320 320 300 260Z" fill="#c9b0d8" stroke="${OL}" stroke-width="9"/>
+              <g transform="translate(420 200)"><rect x="-90" y="-50" width="180" height="90" rx="20" fill="#1f9a6a" stroke="${OL}" stroke-width="8"/><text y="18" text-anchor="middle" font-family="SG" font-weight="700" font-size="58" fill="${SW}">$6</text></g></g></g>
+          <circle cx="0" cy="-560" r="26" fill="${GOLD}" stroke="${OL}" stroke-width="8"/></g>`);
+
+      // ---------- S5 X-ray brain ----------
+      X.put("bg5", `<rect x="-80" y="-80" width="1240" height="2080" fill="url(#graph)"/>` + [...Array(12)].map((_, i) => `<path d="M${i * 96 + 30} 0 V1920" stroke="${MINT}" stroke-width="1.5" opacity=".1"/>`).join("") + [...Array(20)].map((_, i) => `<path d="M0 ${i * 96 + 20} H1080" stroke="${MINT}" stroke-width="1.5" opacity=".1"/>`).join(""));
+      X.put("brain5", `<g transform="translate(540 900)"><g id="bz5"><circle id="rw5" r="300" fill="url(#mintG)" opacity="0"/>
+          <path id="bf5" d="M-300 30 C-320 -150 -170 -290 10 -285 C210 -280 335 -150 315 10 C305 120 225 175 140 172 C110 205 60 215 30 205 L10 290 L-40 285 L-30 200 C-160 215 -292 160 -300 30Z" fill="rgba(134,232,219,.10)" stroke="${MINT}" stroke-width="11" filter="url(#mglow)"/>
+          <path d="M-250 -40 C-200 -110 -150 -40 -100 -110 C-50 -180 0 -90 40 -170 C90 -240 140 -150 190 -200 M-260 60 C-200 0 -140 80 -80 10 C-20 -60 30 30 90 -40 C150 -110 210 -20 270 -60 M-200 140 C-140 90 -80 150 -20 100 C40 50 100 120 160 80 M-40 -280 C-20 -200 -60 -140 -20 -60" fill="none" stroke="${MINT}" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+          <ellipse cx="150" cy="150" rx="95" ry="48" fill="rgba(134,232,219,.12)" stroke="${MINT}" stroke-width="8"/><path d="M80 140 H220 M90 165 H210" stroke="${MINT}" stroke-width="5" opacity=".6"/>
+          <circle id="core5" cx="-40" cy="40" r="56" fill="${GOLD}" opacity=".15" filter="url(#mglow)"/></g>
+          ${[...Array(7)].map((_, i) => `<circle id="pz5_${i}" r="16" fill="${GOLD}" filter="url(#mglow)" opacity="0"/>`).join("")}</g>`);
+      X.put("gift5", `<g filter="url(#ds)"><rect x="-110" y="-70" width="220" height="170" rx="18" fill="url(#giftG)" stroke="${OL}" stroke-width="9"/><rect x="-128" y="-110" width="256" height="60" rx="14" fill="#ff9fc2" stroke="${OL}" stroke-width="9"/>
+          <rect x="-18" y="-110" width="36" height="210" fill="${GOLD}" stroke="${OL}" stroke-width="6"/><path d="M0 -110 C-60 -180 -110 -130 -60 -110 M0 -110 C60 -180 110 -130 60 -110" fill="none" stroke="${GOLD}" stroke-width="16" stroke-linecap="round"/>
+          <text y="56" text-anchor="middle" font-family="SG" font-weight="700" font-size="56" fill="${SW}" stroke="${OL}" stroke-width="6" paint-order="stroke">FREE</text></g>`);
+      X.put("tag5", `<g><path d="M-120 -60 H70 L130 0 L70 60 H-120Z" fill="#7a8088" stroke="${OL}" stroke-width="9" stroke-linejoin="round"/><circle cx="70" cy="0" r="12" fill="#2a2a34"/>
+          <text x="-30" y="24" text-anchor="middle" font-family="SG" font-weight="700" font-size="66" fill="#c9ccd2">$6</text></g>`);
+
+      // ---------- S6 81 of 100 ----------
+      X.put("bg6", `<rect x="-80" y="-80" width="1240" height="2080" fill="#2a1840"/>`);
+      { let s = ""; for (let i = 0; i < 100; i++) { const r = Math.floor(i / 10), c = i % 10, x = 150 + c * 86, y = 640 + r * 100;
+          s += `<g id="pp6_${i}" transform="translate(${x} ${y})"><circle cy="-22" r="16" fill="#5a4a7a"/><path d="M-24 28 C-22 -4 22 -4 24 28Z" fill="#5a4a7a"/></g>`; }
+        X.put("crowd6", s); }
+      X.put("note6", `<text x="540" y="1700" text-anchor="middle" font-family="SG" font-weight="700" font-size="44" fill="#c9b8dc">add items to get free shipping</text>
+          <text x="540" y="1754" text-anchor="middle" font-family="SG" font-weight="700" font-size="38" fill="#b8a8cc">survey: 2,000 U.S. adults (FinanceBuzz)</text>`);
+
+      // ---------- life ----------
+      const W = (t, a, b) => t >= a - 0.05 && t < b + 0.05;
+      const talk = (t, a, b) => (t > a && t < b ? 0.3 + 0.55 * Math.abs(Math.sin(t * 16)) : 0);
+      const say = (t, i) => talk(t, S1[i - 1].start - 0.03, S1[i - 1].end + 0.03);
+      const money = (v) => "$" + v.toFixed(2);
+      X.life((t) => {
+        if (W(t, C[0], C[1])) {
+          T("ph1p", `translate(${(560 + Math.sin(t * 1.3) * 6).toFixed(1)} ${(1110 + Math.sin(t * 2.1) * 5).toFixed(1)}) rotate(${(-3 + Math.sin(t * 0.9)).toFixed(2)})`);
+          const p = X.sm(w(1, 0) + 0.1, w(1, 1) + 0.2, t);
+          T("aship", `translate(150 -28) scale(${(1 + 0.18 * p + 0.05 * Math.sin(t * 12) * p).toFixed(3)}) translate(-150 28)`);
+          X.attr("abar", "width", (380 * (0.88 + 0.01 * Math.sin(t * 6))).toFixed(0));
+        }
+        if (t >= C[7] - 0.05) {
+          T("ph8p", `translate(${(560 + Math.sin(t * 1.3) * 6).toFixed(1)} ${(1110 + Math.sin(t * 2.1) * 5).toFixed(1)}) rotate(${(-3 + Math.sin(t * 0.9)).toFixed(2)})`);
+          const sb = document.getElementById("subs"); if (sb && t >= D - 0.4) sb.style.opacity = 0;
+        }
+        if (W(t, C[1], C[2])) {
+          const yell = t > w(2, 1) - 0.1;
+          X.personLife("dev2", t, { open: say(t, 2) ? 0.75 + 0.25 * Math.abs(Math.sin(t * 14)) : 0.45, smile: -0.9, mw: 66, brow: -1, lid: 0.1, pupil: 0.7, gaze: [0, -2], tilt: yell ? Math.sin(t * 30) * 3 : 0 });
+          T("dev2p", `translate(${yell ? (Math.sin(t * 60) * 5).toFixed(1) : 0} 0)`);
+          for (let i = 0; i < 6; i++) { const a = [-0.45, 0, 0.45, Math.PI - 0.45, Math.PI, Math.PI + 0.45][i], r = 380 + ((t * 600 + i * 60) % 120); X.attr(`sh2_${i}`, "opacity", yell ? 0.9 : 0); T(`sh2_${i}`, `translate(${(540 + Math.cos(a) * r).toFixed(1)} ${(780 + Math.sin(a) * r).toFixed(1)}) rotate(${(a * 57.3).toFixed(1)})`); }
+        }
+        if (W(t, C[2], C[3])) {
+          T("cart3p", `translate(${(540 + Math.sin(t * 9) * 3).toFixed(1)} 800)`);
+          const P = [[250, 650], [420, 630], [590, 650], [740, 640], [480, 580]];
+          let added = 0;
+          ITEM.forEach((it, i) => { const t0 = C[2] + 0.35 + i * 0.62, q = X.sm(t0, t0 + 0.45, t), drop = 1 - (1 - q) ** 2;
+            const x = P[i][0] + (1 - q) * (i % 2 ? 120 : -120), y = 440 + drop * (P[i][1] - 440);
+            X.attr(`it3_${i}`, "opacity", Math.min(1, q * 4).toFixed(2)); T(`it3_${i}`, `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((1 - q) * (i % 2 ? 160 : -160) + Math.sin(t * 4 + i) * 4).toFixed(1)})`);
+            if (q >= 1) added++; });
+          const v = 44 + [0, 4.5, 9, 13.5, 18, 22][added];
+          X.attr("tt3", "textContent", money(v)); document.getElementById("tt3").textContent = money(v);
+          X.attr("tb3", "width", (520 * Math.min(1, v / 50)).toFixed(0)); X.attr("tb3", "fill", v >= 50 ? "#1f9a6a" : "url(#cartG)");
+        }
+        if (W(t, C[3], C[4])) {
+          const slam = X.sm(C[3] + 0.15, C[3] + 0.5, t), wob = Math.sin((t - C[3]) * 14) * 3 * (1 - X.sm(C[3] + 0.5, C[3] + 1.4, t));
+          const ang = -16 * (1 - (1 - slam) ** 3) + wob * slam;
+          T("beam4", `translate(0 -560) rotate(${ang.toFixed(2)})`);
+          T("panL", `rotate(${(-ang).toFixed(2)} -420 0)`); T("panR", `rotate(${(-ang).toFixed(2)} 420 0)`);
+        }
+        if (W(t, C[4], C[5])) {
+          const tp = w(5, 6), lit = X.sm(tp, tp + 0.35, t), pulse = 0.5 + 0.5 * Math.abs(Math.sin(t * 7));
+          for (let i = 0; i < 7; i++) { const k = ((t - tp + 0.6) * 1.6 + i / 7) % 1, on = t > tp - 0.6 && t < C[5];
+            X.attr(`pz5_${i}`, "opacity", on ? (0.95 * Math.sin(Math.PI * k)).toFixed(2) : 0); T(`pz5_${i}`, `translate(${(-210 + 170 * k).toFixed(1)} ${(470 - 430 * k).toFixed(1)})`); }
+          X.attr("rw5", "opacity", (lit * (0.6 + 0.4 * pulse)).toFixed(2)); X.attr("core5", "opacity", (0.15 + 0.85 * lit * pulse).toFixed(2));
+          X.attr("bf5", "fill", lit > 0.05 ? `rgba(255,210,63,${(0.12 + 0.3 * lit * pulse).toFixed(2)})` : "rgba(134,232,219,.10)");
+          T("bz5", `scale(${(1 + 0.06 * lit * pulse).toFixed(3)})`);
+          T("gift5p", `translate(${(330 + Math.sin(t * 2) * 6).toFixed(1)} ${(1380 - 20 * lit + Math.sin(t * 3) * 8).toFixed(1)}) scale(${(1 + 0.12 * lit * pulse).toFixed(3)}) rotate(${(Math.sin(t * 2.4) * 4).toFixed(1)})`);
+          const tg = X.sm(w(5, 9) - 0.2, w(5, 9) + 0.2, t), thud = tg > 0 ? 1 + 0.06 * Math.sin((t - w(5, 9)) * 8) * Math.exp(-(t - w(5, 9)) * 2) : 1;
+          T("tag5p", `translate(760 ${(1400 + Math.sin(t * 1.2) * 3).toFixed(1)}) scale(${(0.9 * thud + 0.1 * tg).toFixed(3)})`); X.attr("tag5p", "opacity", (0.35 + 0.45 * tg).toFixed(2));
+        }
+        if (W(t, C[5], C[6])) {
+          const k = X.sm(C[5] + 0.2, w(6, 1) + 0.3, t), n = Math.round(81 * k);
+          for (let i = 0; i < 100; i++) { const on = i < n; const el = document.getElementById(`pp6_${i}`); if (el) el.querySelectorAll("*").forEach((e) => e.setAttribute("fill", on ? "#86E8DB" : "#5a4a7a")); }
+        }
+        if (W(t, C[6], C[7])) {
+          X.personLife("dev7", t, { open: say(t, 7) ? 0.12 : 0, smile: 0.1, mw: 36, brow: 0.6, lid: 0.35, pupil: 0.8, gaze: [-14, 4], tilt: 7 });
+          T("sock7p", `translate(${(820 + Math.sin(t * 3) * 6).toFixed(1)} ${(1260 + Math.sin(t * 4) * 6).toFixed(1)}) rotate(${(-8 + Math.sin(t * 5) * 4).toFixed(1)})`);
+        }
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
+      const pop = (sel, at, from = 0.85) => tl.fromTo(sel, { scale: from, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)" }, at);
+      const cam = (id, s0, s1, org, a, b, ease = "sine.inOut") => tl.fromTo(id, { scale: s0, svgOrigin: org }, { scale: s1, svgOrigin: org, duration: b - a, ease }, a);
+      cam("#s1cam", 1.0, 1.1, "560 1000", C[0], C[1]);
+      cam("#s2cam", 1.0, 1.08, "540 900", C[1], C[2]); pop("#c2a", 3.62, 0.6);
+      cam("#s3cam", 1.05, 1.0, "540 1000", C[2], C[3], "sine.out"); pop("#c3a", 7.02);
+      cam("#s4cam", 1.0, 1.06, "540 1100", C[3], C[4]); pop("#c4a", 9.62, 0.95); pop("#c4b", 9.95, 0.6);
+      cam("#s5cam", 1.04, 1.0, "540 1000", C[4], C[5], "sine.out"); pop("#c5a", 12.92); pop("#c5b", 13.5);
+      cam("#s6cam", 1.0, 1.05, "540 1000", C[5], C[6]); pop("#c6a", 15.22, 0.5);
+      cam("#s7cam", 1.0, 1.06, "540 900", C[6], C[7]);
+      cam("#s8cam", 1.1, 1.0, "560 1000", C[7], C[8], "sine.out"); pop("#c8a", 19.97);
+      tl.fromTo("#flash", { opacity: 0.5 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, C[4]);
+      tl.fromTo("#scan", { y: -20, opacity: 1 }, { y: 1940, opacity: 1, duration: 0.45, ease: "power1.in", immediateRender: false }, C[4]);
+      tl.set("#scan", { opacity: 0 }, C[4] + 0.46);
+      const gr = { k: 0 };
+      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); document.getElementById("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
+      window.__timelines["main"] = tl;
+      X.tick(0);
+      tl.seek(0);
+    </script>
+  </body>
+</html>

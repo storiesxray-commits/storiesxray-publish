@@ -1,0 +1,17 @@
+{
+ "lang": "en-us",
+ "tone": "comedy",
+ "voice": "xr7",
+ "seed": 4201,
+ "sentences": [
+  ["Shipping: six bucks. Free over fifty.", 0.1],
+  ["[shouting] I am NOT paying for shipping!", 0.3, "dev"],
+  ["So he added twenty-two dollars of stuff he didn't need.", 0.1],
+  ["[laughs] To save SIX.", 0.3],
+  ["Free hits your brain like a prize, not a price.", 0.25],
+  ["Eighty-one percent of shoppers admit they do this.", 0.3],
+  ["[whispers] ...I needed the socks.", 0.25, "dev"],
+  ["Sure you did. [pause]", 0.2]
+ ],
+ "cast": {"dev": "xr8"}
+}

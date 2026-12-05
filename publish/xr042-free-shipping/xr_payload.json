@@ -1,0 +1,50 @@
+{
+  "content_id": "xr-042",
+  "repo_id": "xr042-free-shipping",
+  "sha256": "c08c95783d1f6b135767ffaa05b9e6bbe7ea7970f583bd1f7f05c2b5cd1f2f91",
+  "file_size_bytes": 11678931,
+  "duration_seconds": 21.855,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 29.971,
+  "video_bit_rate": 4138146,
+  "faststart": true,
+  "title_youtube": "Spending $22 to save $6 on shipping",
+  "description_youtube": "Free shipping over $50, shipping is $6 otherwise, and suddenly your cart has socks, a candle and gummies you never wanted. You just spent $22 to avoid paying $6.\n\nWhy? \"Free\" isn't processed like a normal low price. In a classic experiment, Shampanier, Mazar and Ariely (2007) found people overreact to a zero price, as if free meant extra value, not just no cost. And it's everywhere: in a survey of 2,000 U.S. adults by FinanceBuzz with Bank of America, 81% said they add extra items to hit a free-shipping threshold.\n\nSources:\n- Shampanier, Mazar & Ariely (2007), Zero as a Special Price: The True Value of Free Products, Marketing Science: https://people.duke.edu/~dandan/webfiles/PapersPI/Zero%20as%20a%20Special%20Price.pdf\n- Chain Store Age on the FinanceBuzz / Bank of America survey: https://chainstoreage.com/study-deciding-factors-online-shopping-least-likely-items-be-purchased\n\nWhat's the most useless thing you've added just to get free shipping?\n\n#freeshipping #psychology #shopping",
+  "caption_instagram": "Spent $22 to save $6. #freeshipping #psychology",
+  "tags": [
+    "free shipping",
+    "free shipping threshold psychology",
+    "adding items for free shipping",
+    "zero price effect",
+    "why free feels so good",
+    "Shampanier Mazar Ariely free",
+    "online shopping psychology",
+    "free shipping trick",
+    "consumer psychology",
+    "everyday psychology",
+    "X-Ray Everyday",
+    "animated psychology short",
+    "money habits"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Zero as a Special Price: The True Value of Free Products (Shampanier, Mazar & Ariely, Marketing Science 2007)",
+      "url": "https://people.duke.edu/~dandan/webfiles/PapersPI/Zero%20as%20a%20Special%20Price.pdf"
+    },
+    {
+      "title": "Study: Deciding factors in online shopping (Chain Store Age, FinanceBuzz / Bank of America survey of 2,000 U.S. adults)",
+      "url": "https://chainstoreage.com/study-deciding-factors-online-shopping-least-likely-items-be-purchased"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "21:44",
+  "checks_failed": []
+}
