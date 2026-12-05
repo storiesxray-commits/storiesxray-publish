@@ -91,7 +91,7 @@ def items(limit, only=None):
             "thumb": os.path.join(d, "thumb.jpg") if os.path.exists(os.path.join(d, "thumb.jpg")) else None,
             "first": sents[0] if sents else "", "last": sents[-1] if sents else "",
             "sents": sents, "style": vm.get("render_style", "toon"),
-            "thumbcfg": vm.get("thumbnail") or {},
+            "thumbcfg": vm.get("thumbnail") or m.get("thumbnail") or {},
             "angle": m.get("human_angle") or vm.get("human_angle") or "",
             "sources": [x for x in m.get("sources", []) if str(x.get("url", "")).startswith("https://")], "mirror_fiction": m.get("series") == "THE MIRROR" and m.get("fiction") is True,
             "promise": m.get("promise_check") or "",
@@ -147,6 +147,16 @@ def audit(vs, focus=None):
             flag("ROJO", "texto de miniatura en la misma zona 3 seguidos",
                  f"texto {run[-1][1]} en {len(run)} seguidas (HUMAN.md §2: máx. 2)", [x[0] for x in run])
 
+    # tipografía (HUMAN.md §2, 5/12/2026): desde xr038, al menos 1 de cada 3 miniaturas con Space Grotesk.
+    # Auditoría 5/12: Anton en xr036, xr037, xr040 y xr042 (la única Space Grotesk, xr039, quedó en hold).
+    ft = [v for v in vs if v["thumb"] and v["id"] >= "xr038"]
+    for i in range(len(ft) - 2):
+        win = ft[i:i + 3]
+        if not any(str(x["thumbcfg"].get("font", "")).lower() == "space-grotesk" for x in win):
+            flag("ROJO", "tipografía de miniatura repetida",
+                 "3 seguidas sin Space Grotesk (HUMAN.md §2: 1 de cada 3): poner \"font\": \"space-grotesk\" en thumbnail",
+                 [x["id"] for x in win])
+
     # 2. Fórmulas repetidas en textos
     def repeated(field, label, n=2, k=3, level="AMARILLO"):
         c = Counter(opener(v[field], n) for v in vs if v[field])
@@ -191,6 +201,11 @@ def audit(vs, focus=None):
         p = (v["pinned"] or "").lower()
         if re.search(r"\b(has|have) asked (us|me)\b|would like (you )?to know|wants you to know|would like to remind", p):
             return "personaje que 'pide' algo (has asked us / would like to know)"
+        # auditoría 5/12/2026: pedido de temas "tell us / we'll X-ray the next…" en xr036, xr038, xr040, xr042
+        if re.search(r"x-?ray (it|the next|this)|under the x-?ray|tell us the situation|we'?ll x-?ray", p):
+            return "pedido de temas para 'ponerlo bajo el X-ray'"
+        if re.search(r"^(be honest|honest(ly)?( question)?|real talk)\b", p.strip()):
+            return "arranque 'Be honest' (prohibido desde 19/11)"
         if re.search(r"\b(did not|didn't)\.?\s*$", p.strip()) or re.search(r"\byou didn't\b|\byour friend did not\b", p):
             return "'X did. You didn't.'"
         return ""
