@@ -2,7 +2,7 @@
  "lang": "en-us",
  "sentences": [
   [
-   "Using your blinker won't save you.",
+   "Meet the safest driver alive.",
    0.2
   ],
   [
@@ -30,14 +30,11 @@
    0.4
   ],
   [
-   "[whispers] It used... its blinker. [pause]",
+   "It signaled first.",
    0.0
   ]
  ],
  "tone": "comedy",
  "voice": "xr9",
- "seed": 4417,
- "gain_db": {
-  "8": 9
- }
+ "seed": 4417
 }

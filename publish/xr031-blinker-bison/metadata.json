@@ -8,7 +8,7 @@
   "platforms": [
     "youtube"
   ],
-  "title": "The Bison Used Its Blinker. You Didn't",
+  "title": "a bison that signals before it charges",
   "description": "A charging bison has no opinion on your turn signal. Two thousand pounds of it.\n\nThe useless facts:\n- Male bison can weigh up to 2,000 pounds, according to the National Park Service.\n- Bison can run up to 35 miles per hour.\n- Use your blinker anyway. The bison does.\n\nUseless Facts is our series of true facts nobody needed. Be honest: do you signal every lane change?\n\nSources:\n- National Park Service, Yellowstone: Bison (males up to 2,000 lb; can run up to 35 mph): https://www.nps.gov/yell/learn/nature/bison.htm\n- National Park Service, Bison bison (biology, weight and speed): https://www.nps.gov/subjects/bison/index.htm\n\n#bison #blinker #uselessfacts #shorts",
   "tags": [
     "charging bison",
@@ -25,7 +25,7 @@
     "dumb facts",
     "use your blinker"
   ],
-  "pinned_comment": "The bison would like to know why you didn't signal.",
+  "pinned_comment": "Fact-checked the scary part: the National Park Service says bison can run about 35 mph. The blinker is the only fiction here.",
   "series": "Useless Facts",
   "caption_instagram": "Your blinker won't save you. #bison #uselessfacts",
   "sources": [
@@ -39,7 +39,7 @@
     }
   ],
   "human_angle": "Uses the universal American road grievance (people who never use their blinker) as the setup for the real size and speed of a bison, ending with the bison being the only polite driver.",
-  "promise_check": "0:00 'Using your blinker won't save you'; 0:06-0:12 a bison charges the car, 2,000 lb and 35 mph on screen; 0:17 same bison for the no-blinker guy; 0:20 the bison signals.",
+  "promise_check": "0:00 'Meet the safest driver alive.'; 0:06-0:12 a bison charges the car, 2,000 lb and 35 mph on screen; 0:17 same bison for the no-blinker guy; 0:20 the bison signals ('It signaled first.').",
   "experiment": {
     "engine": "hyperframes",
     "format": "useless_facts",
@@ -109,22 +109,20 @@
     ],
     "circle": false,
     "rays": false,
-    "badge": "2,000 LB",
+    "badge": false,
     "tilt": -4,
-    "text_y": 150,
+    "text_y": 1150,
     "lines": [
       {
-        "text": "BLINKER",
+        "text": "IT SIGNALED",
         "color": "#FFB020"
-      },
-      {
-        "text": "VS BISON",
-        "box": "#FF3B30"
       }
     ],
     "glow": "#FFB020",
     "variants": [
-      {},
+      {
+        "text_y": 1150
+      },
       {
         "lines": [
           {
@@ -138,13 +136,13 @@
           1300,
           900,
           1650
-        ]
+        ],
+        "text_y": 1150
       },
       {
         "lines": [
           {
-            "text": "SAME BISON",
-            "box": "#FF3B30"
+            "text": "SAME BISON"
           }
         ],
         "time": 13.4,
@@ -153,16 +151,17 @@
           1100,
           1040,
           1550
-        ]
+        ],
+        "text_y": 1150
       }
     ],
     "pick": 0,
     "saturation": 1.1,
     "contrast": 1.1,
-    "design_note": "HUMAN.md §2: sunset desert palette, amber text, new layout."
+    "design_note": "Auditoría 4/12: sin sello ni caja, texto abajo, una sola línea."
   },
   "id": "xr031-blinker-bison",
-  "duration_s": 23.04,
+  "duration_s": 22.42,
   "status": "ready",
-  "publish_time_local": "17:21"
+  "publish_time_local": "16:28"
 }

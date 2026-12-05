@@ -1,17 +1,17 @@
 {
   "content_id": "xr-031",
   "repo_id": "xr031-blinker-bison",
-  "sha256": "a08f0749899edb70da8f550f878411c6277f061e6c44d474ee9537f800cec463",
-  "file_size_bytes": 12210575,
-  "duration_seconds": 23.035,
+  "sha256": "81a43be55fa5324f7fc4869c40375f09d1fcab40a0de94d92096091127b753a8",
+  "file_size_bytes": 11873327,
+  "duration_seconds": 22.421,
   "width": 1080,
   "height": 1920,
   "video_codec": "h264",
   "audio_codec": "aac",
-  "fps": 29.972,
-  "video_bit_rate": 4105924,
+  "fps": 29.971,
+  "video_bit_rate": 4099261,
   "faststart": true,
-  "title_youtube": "The Bison Used Its Blinker. You Didn't",
+  "title_youtube": "a bison that signals before it charges",
   "description_youtube": "A charging bison has no opinion on your turn signal. Two thousand pounds of it.\n\nThe useless facts:\n- Male bison can weigh up to 2,000 pounds, according to the National Park Service.\n- Bison can run up to 35 miles per hour.\n- Use your blinker anyway. The bison does.\n\nUseless Facts is our series of true facts nobody needed. Be honest: do you signal every lane change?\n\nSources:\n- National Park Service, Yellowstone: Bison (males up to 2,000 lb; can run up to 35 mph): https://www.nps.gov/yell/learn/nature/bison.htm\n- National Park Service, Bison bison (biology, weight and speed): https://www.nps.gov/subjects/bison/index.htm\n\n#bison #blinker #uselessfacts #shorts",
   "caption_instagram": "Your blinker won't save you. #bison #uselessfacts",
   "tags": [
@@ -45,6 +45,6 @@
   "publishing_targets": [
     "youtube"
   ],
-  "publish_time_local": "17:21",
+  "publish_time_local": "16:28",
   "checks_failed": []
 }
