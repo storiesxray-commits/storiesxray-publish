@@ -16,6 +16,7 @@ Reads videos/<id>/meta.json -> "thumbnail" (base settings) + "variants" (>= 3 ov
     "text_y": 210,                       # preferred top of the text block (moved automatically off "protect")
     "arrow": [[860, 820], [640, 1040]],  # optional
     "variants": [{}, {"text_y": 1100}, {"lines": [...], "glow": "#FF3B30"}],   # >= 3, each overrides the base
+    "font": "space-grotesk",             # optional: "anton" (default) or "space-grotesk" (HUMAN.md §2: 1 of every 3)
     "pick": 0                            # the variant that reads best in out/<id>/thumb_variants.jpg (feed size)
   }
 Writes out/<id>/thumb.jpg (the picked variant), thumb_preview.jpg (full + feed size), thumb_variants.jpg
@@ -31,6 +32,8 @@ VID = sys.argv[1]
 OUT = f"{ROOT}/out/{VID}"
 W, H = 1080, 1920
 FONT = f"{ROOT}/assets/fonts/Anton-Regular.ttf"
+# HUMAN.md §2 (4/12/2026): rotate the thumbnail typeface. "font": "anton" (default) | "space-grotesk" (brand, 700)
+FONTS = {"anton": FONT, "space-grotesk": f"{ROOT}/assets/fonts/SpaceGrotesk-700.ttf"}
 RED = (255, 59, 48)
 SL, ST, SR, SB = 80, 120, 1000, 1490          # safe zone
 MIN_LINE_PX = 120                              # >= ~24 px tall in the 216x384 feed tile
@@ -88,13 +91,14 @@ def render(th):
     # ---- text block: fit inside the safe zone and OFF the subject
     colors = th.get("colors") or ["#FFFFFF"] * len(specs); tilt = float(th.get("tilt", -4))
     probe = ImageDraw.Draw(Image.new("L", (8, 8)))
+    TFONT = FONTS.get(str(th.get("font", "anton")).lower()) or sys.exit(f"unknown thumbnail font {th.get('font')!r}: use one of {list(FONTS)}")
     def make_text(scale, top):
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(layer); y = top; hs = []
         for i, sp in enumerate(specs):
             line = str(sp["text"]).upper(); col = sp.get("color", colors[i % len(colors)])
             size = int((360 if len(specs) == 1 else 290) * scale)
             while True:
-                f = ImageFont.truetype(FONT, size); bb = probe.textbbox((0, 0), line, font=f, stroke_width=18)
+                f = ImageFont.truetype(TFONT, size); bb = probe.textbbox((0, 0), line, font=f, stroke_width=18)
                 if bb[2] - bb[0] <= (SR - SL - 120 if sp.get("box") else SR - SL - 40) * scale or size <= 80: break
                 size -= 4
             wpx, hpx = bb[2] - bb[0], bb[3] - bb[1]; hs.append(hpx); x = (W - wpx) // 2 - bb[0]
