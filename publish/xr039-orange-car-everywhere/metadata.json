@@ -1,0 +1,239 @@
+{
+ "render_style": "cartoon",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "title": "why your new car is suddenly everywhere",
+ "description": "Marco bought an orange hatchback on Monday, and by Wednesday he saw one on every single block. That's the frequency illusion. Nobody copied him.\n\nThose cars were already parked there. Once something matters to you, your attention starts flagging every match, and every match feels like proof, while the hundred gray cars you drove past never get counted. Stanford linguist Arnold Zwicky gave it that name in 2005 (the Oxford English Dictionary added the term in 2019); you may also know it as the Baader-Meinhof phenomenon. Lab work on attention points the same way: in Most and colleagues' 2001 study, people were far more likely to notice an unexpected object when it looked like the things they were already watching for.\n\nWhat did you start seeing everywhere the moment you noticed it once?\n\nSources:\nhttps://languagelog.ldc.upenn.edu/nll/?p=42180\nhttps://lighthouse.mq.edu.au/article/july-2020/What-is-the-Baader-Meinhof-Phenomenon\nhttps://www.psychologicalscience.org/journals/psychological-science/1467-9280.00303/\n\n#frequencyillusion #baadermeinhof #psychology #everydayxray",
+ "tags": [
+  "frequency illusion",
+  "why do i see my car everywhere",
+  "baader meinhof phenomenon",
+  "bought a new car now i see it everywhere",
+  "selective attention",
+  "why do i keep seeing the same thing",
+  "Arnold Zwicky",
+  "attention psychology",
+  "cognitive bias explained",
+  "new car syndrome",
+  "brain tricks",
+  "X-Ray Everyday",
+  "animated psychology",
+  "car color psychology"
+ ],
+ "pinned_comment": "Which one got you after you noticed it once: a word, a car, a song, a number?",
+ "caption_instagram": "He bought an orange hatchback. Then the whole city did. Or did it? #frequencyillusion #psychology",
+ "human_angle": "It turns the 'Baader-Meinhof' trivia into a visible street: the same orange cars are parked in the same spots before and after, so the viewer sees that only the filter in the buyer's head changed, and that the real trick is the hundred gray cars nobody counts, which is why every 'sign' feels like proof.",
+ "promise_check": "0:00 Marco points at an orange hatchback like his rolling past: 'SAME CAR AS MINE?!'; 0:03 Monday, the bow on his new orange car; 0:06 one on every block; 0:09 time freezes and the orange cars light up mint: same spots, here last week too; 0:13 they drain into background; 0:16 the filter switch flips ON in his head; 0:18 every orange car gets flagged; 0:21 100 gray cars, ignored; 0:24-0:28 FREQUENCY ILLUSION, named in 2005 (the title's 'suddenly everywhere' answered); 0:33 the next orange car arrives: 'Now I'll see that everywhere.'",
+ "sources": [
+  {
+   "title": "\"Frequency illusion\" in the OED (Language Log, University of Pennsylvania): Arnold Zwicky coined the term in 2005",
+   "url": "https://languagelog.ldc.upenn.edu/nll/?p=42180"
+  },
+  {
+   "title": "What is the Baader-Meinhof Phenomenon (Macquarie University Lighthouse, Prof. Anina Rich): selective attention + confirmation bias",
+   "url": "https://lighthouse.mq.edu.au/article/july-2020/What-is-the-Baader-Meinhof-Phenomenon"
+  },
+  {
+   "title": "How not to be seen: the contribution of similarity and selective ignoring to sustained inattentional blindness (Most et al., Psychological Science 2001)",
+   "url": "https://www.psychologicalscience.org/journals/psychological-science/1467-9280.00303/"
+  }
+ ],
+ "qa_words_ok": [
+  "Zwicky",
+  "Meinhof",
+  "Baader",
+  "baadermeinhof",
+  "frequencyillusion",
+  "everydayxray",
+  "Marco",
+  "Macquarie",
+  "Anina",
+  "trendsetter"
+ ],
+ "everyday": {
+  "concept": "You bought a car and now it's on every block.",
+  "emotion": "disbelief, a little pride, then 'wait, is it me?'",
+  "question": "Why does the thing you just got suddenly show up everywhere?",
+  "phenomenon": "Frequency illusion (Baader-Meinhof phenomenon): selective attention + confirmation bias",
+  "evidence": [
+   "https://languagelog.ldc.upenn.edu/nll/?p=42180",
+   "https://lighthouse.mq.edu.au/article/july-2020/What-is-the-Baader-Meinhof-Phenomenon",
+   "https://www.psychologicalscience.org/journals/psychological-science/1467-9280.00303/"
+  ],
+  "closing_line": "Great. Now I'll see that everywhere.",
+  "human_angle": "The cars never multiplied; the filter in his head did, and the misses never get counted."
+ },
+ "experiment": {
+  "engine": "cartoon",
+  "universe": "X-Ray Everyday",
+  "format": "brand_bible",
+  "topic_type": "everyday",
+  "duration_bucket": "long",
+  "duration_s": 36.2,
+  "x01": "none",
+  "hook_type": "question",
+  "technique": "Invisible Layers",
+  "loop": true,
+  "cta": false,
+  "voice": "xr2",
+  "tone": "comedy",
+  "opening": "question_dialogue",
+  "ending": "callback_joke",
+  "voices": [
+   "xr2",
+   "xr4"
+  ],
+  "multi_voice": true
+ },
+ "brand": {
+  "score": 90,
+  "score_detail": {
+   "identification": 5,
+   "surprise": 4,
+   "evidence": 4,
+   "visual": 5,
+   "share": 5,
+   "differentiation": 4
+  },
+  "x01": "none",
+  "narrator": "xr2",
+  "technique": "Invisible Layers",
+  "palette": "sunny Main Street (teal sky, pastel storefronts, asphalt gray) with orange hatchbacks as the accent; X-ray street in Graphite with Mint cars; flagged cars orange with Warm Signal brackets",
+  "voices": {
+   "narrator": "xr2",
+   "marco": "xr4"
+  }
+ },
+ "seo": {
+  "keyword": "frequency illusion",
+  "playlist": "X-Ray Everyday: why your brain does that",
+  "title_alts": [
+   "Bought a new car? Here's why you see it everywhere",
+   "The frequency illusion: why new things show up everywhere"
+  ],
+  "questions": [
+   {
+    "q": "Why do I see my car everywhere after buying it?",
+    "a": "The cars were already there. Once something becomes relevant to you, selective attention picks out every match and confirmation bias makes each sighting feel like proof, while the misses are never counted. Linguist Arnold Zwicky called this the frequency illusion (2005)."
+   },
+   {
+    "q": "What is the Baader-Meinhof phenomenon?",
+    "a": "Another name for the frequency illusion: after you notice something for the first time, it seems to show up everywhere. The nickname comes from a 1994 letter to a Minnesota newspaper; the term 'frequency illusion' was added to the Oxford English Dictionary in 2019."
+   },
+   {
+    "q": "Is the frequency illusion real?",
+    "a": "It is a well-described quirk of attention rather than a change in the world. Lab studies on attention, such as Most et al. (2001), show that people notice unexpected objects much more when they resemble what they are already looking for."
+   }
+  ],
+  "demand": [
+   {
+    "query": "bought a new car now i see it everywhere",
+    "evidence": "Recurring explainers on 'why you see your car everywhere' (WebMD, HowStuffWorks, Donders Institute blog 'Blue cars everywhere')",
+    "url": "https://www.webmd.com/mental-health/what-is-frequency-illusion"
+   },
+   {
+    "query": "baader meinhof phenomenon",
+    "evidence": "University explainers (Macquarie Lighthouse, Colby CogBlog) and Psychology Today's frequency illusion page",
+    "url": "https://blog.donders.ru.nl/blue-cars-everywhere-the-baader-meinhof-phenomenon/?lang=en"
+   }
+  ]
+ },
+ "thumbnail": {
+  "font": "space-grotesk",
+  "time": 7.4,
+  "zoom": 1.08,
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "protect": [
+   60,
+   980,
+   440,
+   1320
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "tilt": -3,
+  "text_y": 230,
+  "glow": "#86E8DB",
+  "lines": [
+   {
+    "text": "WHY IS IT"
+   },
+   {
+    "text": "EVERYWHERE?",
+    "color": "#86E8DB"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "time": 11.2,
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "protect": [
+     200,
+     760,
+     900,
+     1500
+    ],
+    "text_y": 150,
+    "lines": [
+     {
+      "text": "ALWAYS"
+     },
+     {
+      "text": "THERE",
+      "color": "#86E8DB"
+     }
+    ]
+   },
+   {
+    "time": 1.1,
+    "zoom": 1.05,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "protect": [
+     560,
+     940,
+     900,
+     1290
+    ],
+    "text_y": 200,
+    "glow": "#FF7A1F",
+    "lines": [
+     {
+      "text": "SAME"
+     },
+     {
+      "text": "CAR?!",
+      "color": "#FF7A1F"
+     }
+    ]
+   }
+  ],
+  "pick": 2,
+  "saturation": 1.12,
+  "contrast": 1.06,
+  "design_note": "HUMAN.md §2: (b) no circle/rays/badge/box, Space Grotesk 700 (brand), text TOP over the sky (xr036 top, xr037 middle), sunny teal/orange street (xr036 plum interior, xr037 night bus): Marco on the sidewalk pointing at identical orange hatchbacks, 'SAME CAR?!' in orange."
+ },
+ "id": "xr039-orange-car-everywhere",
+ "duration_s": 36.25,
+ "status": "hold",
+ "hold_reason": "visual review: 5 independent rounds, all FAIL (CRAFT avg 8.0 / 8.0 / 8.4 / 8.2 / 8.25, need 8.5). Fixed along the way: stray brackets, 3-colour frames, title=caption duplicates, safe zone, poles/trees on Marco's head, crops, dark X-ray, '100 gray' shot. Still open (round 5): orange cars touching bumper-to-bumper behind Marco at 0:00 and 0:33-0:36 (loop frames); car rear on a crosswalk at 0:06-0:08 and bumper on a crosswalk + crosswalk geometry glitch at 0:13-0:15 and 0:18-0:21; lamppost through the foreground car and empty set edge (green strip) at 0:21-0:24; half bracket cut by the left edge at 0:20; green ground above the roofs at 0:09-0:12. All fixable with re-renders of single shots; qa.py 0 errors, audit_human 0 ROJO, visual sign-off NOT given.",
+ "publish_time_local": "13:06"
+}

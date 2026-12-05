@@ -1,0 +1,21 @@
+{
+ "lang": "en-us",
+ "tone": "comedy",
+ "voice": "xr2",
+ "seed": 3902,
+ "sentences": [
+  ["Why is EVERYONE driving my car?!", 0.15, "marco"],
+  ["Marco bought an orange hatchback on Monday.", 0.1],
+  ["[shouting] Now there's one on every single block!", 0.25, "marco"],
+  ["[gasps] Freeze. Those orange cars were here last week too.", 0.2],
+  ["His brain just filed them as background.", 0.15],
+  ["Buying one flipped a filter in his head.", 0.1],
+  ["Now every orange car gets flagged.", 0.1],
+  ["And the hundred gray ones? Never counted.", 0.3],
+  ["A Stanford linguist named it the frequency illusion.", 0.25],
+  ["[laughs] So I'm not a trendsetter?", 0.1, "marco"],
+  ["Nope. You're finally paying attention.", 0.2],
+  ["Great. Now I'll see that everywhere. [pause]", 0.2, "marco"]
+ ],
+ "cast": {"marco": "xr4"}
+}
