@@ -1,0 +1,16 @@
+{
+  "lang": "en-us",
+  "tone": "comedy",
+  "voice": "xr8",
+  "seed": 3709,
+  "cast": {"rider": "xr9"},
+  "sentences": [
+    ["Missed the bus by two seconds?!", 0.1, "rider"],
+    ["[shouting] I touched the door!", 0.3, "rider"],
+    ["Your brain is replaying the version where you made it.", 0.15],
+    ["The closer you were, the louder it gets.", 0.3],
+    ["[gasps] And if I'd missed it by twenty minutes?", 0.25, "rider"],
+    ["[laughs] You'd shrug. Nothing to replay.", 0.3],
+    ["Same reason bronze medalists look happier than silver. [pause]", 0.0]
+  ]
+}

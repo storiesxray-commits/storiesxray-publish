@@ -1,0 +1,55 @@
+{
+  "content_id": "xr-037",
+  "repo_id": "xr037-two-second-bus",
+  "sha256": "3881eb5e74487f76f9011120e2a3fd61a537e20e98c743f8b4b2a07df1dba5e3",
+  "file_size_bytes": 10862910,
+  "duration_seconds": 21.208,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 29.97,
+  "video_bit_rate": 3964486,
+  "faststart": true,
+  "title_youtube": "Two seconds late hurts more than twenty minutes late",
+  "description_youtube": "She missed the bus by two seconds: sprinted for the night bus, touched the door, and watched it pull away. Anyone who's done that knows the feeling lasts way longer than the wait for the next one.\n\nPsychologists call it counterfactual thinking: after a near miss, your mind keeps running the version where you made it, and the closer you came, the easier that version is to picture. In Kahneman and Tversky's classic airport scenario, people judged a traveler who missed his flight by 5 minutes as more upset than one who missed it by 30. Medvec, Madey and Gilovich saw the same thing at the 1992 Olympics: bronze medalists looked happier than silver medalists, because silver is so close to gold and bronze is so close to no medal at all.\n\nSources:\nhttps://pubmed.ncbi.nlm.nih.gov/7473022/\nhttps://www.scientificamerican.com/article/why-bronze-medalists-are-happier-than-silver-winners/\nhttps://en.wikipedia.org/wiki/Simulation_heuristic\n\n#nearmiss #psychology #everydayxray #missedthebus",
+  "caption_instagram": "Two seconds late hurts more than twenty minutes late. #nearmiss #psychology",
+  "tags": [
+    "missed the bus by two seconds",
+    "why does a near miss hurt more",
+    "counterfactual thinking",
+    "near miss psychology",
+    "bronze medalists happier than silver",
+    "silver vs bronze medal happiness",
+    "Medvec Madey Gilovich 1995",
+    "simulation heuristic",
+    "Kahneman Tversky missed flight",
+    "almost made it",
+    "everyday psychology",
+    "X-Ray Everyday",
+    "regret psychology",
+    "animated psychology short"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Medvec, Madey & Gilovich (1995). When less is more: counterfactual thinking and satisfaction among Olympic medalists. J Pers Soc Psychol 69(4):603-610",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7473022/"
+    },
+    {
+      "title": "Scientific American: Why bronze medalists are happier than silver winners",
+      "url": "https://www.scientificamerican.com/article/why-bronze-medalists-are-happier-than-silver-winners/"
+    },
+    {
+      "title": "Simulation heuristic (Kahneman & Tversky): the missed-flight scenario, 5 minutes vs 30 minutes",
+      "url": "https://en.wikipedia.org/wiki/Simulation_heuristic"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "20:04",
+  "checks_failed": []
+}

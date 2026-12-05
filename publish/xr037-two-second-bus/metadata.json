@@ -1,0 +1,228 @@
+{
+  "render_style": "hyperframes",
+  "language": "en-US",
+  "category": "Education",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
+  ],
+  "series": "X-Ray Everyday",
+  "title": "Two seconds late hurts more than twenty minutes late",
+  "description": "She missed the bus by two seconds: sprinted for the night bus, touched the door, and watched it pull away. Anyone who's done that knows the feeling lasts way longer than the wait for the next one.\n\nPsychologists call it counterfactual thinking: after a near miss, your mind keeps running the version where you made it, and the closer you came, the easier that version is to picture. In Kahneman and Tversky's classic airport scenario, people judged a traveler who missed his flight by 5 minutes as more upset than one who missed it by 30. Medvec, Madey and Gilovich saw the same thing at the 1992 Olympics: bronze medalists looked happier than silver medalists, because silver is so close to gold and bronze is so close to no medal at all.\n\nSources:\nhttps://pubmed.ncbi.nlm.nih.gov/7473022/\nhttps://www.scientificamerican.com/article/why-bronze-medalists-are-happier-than-silver-winners/\nhttps://en.wikipedia.org/wiki/Simulation_heuristic\n\n#nearmiss #psychology #everydayxray #missedthebus",
+  "tags": [
+    "missed the bus by two seconds",
+    "why does a near miss hurt more",
+    "counterfactual thinking",
+    "near miss psychology",
+    "bronze medalists happier than silver",
+    "silver vs bronze medal happiness",
+    "Medvec Madey Gilovich 1995",
+    "simulation heuristic",
+    "Kahneman Tversky missed flight",
+    "almost made it",
+    "everyday psychology",
+    "X-Ray Everyday",
+    "regret psychology",
+    "animated psychology short"
+  ],
+  "pinned_comment": "The silver medal faces are what sold me on this one: almost winning can sting more than not even coming close.",
+  "caption_instagram": "Two seconds late hurts more than twenty minutes late. #nearmiss #psychology",
+  "human_angle": "Ties the most universal commuter moment (the bus pulling away while your hand is on the door) to one mechanism, counterfactual thinking, and shows its practical flip side: a twenty-minute miss barely registers because there is no 'almost' to replay, which is the same reason bronze medalists look happier than silver ones. Two voices: the rider who missed it and the X-ray voice that explains it.",
+  "promise_check": "0:00 night street, the 12 NIGHT bus pulling away and the rider sprinting after it, title MISSED BY 2 SECONDS while she says 'Missed the bus by two seconds?!'; 0:03 close-up, frustrated shout 'I touched the door!', her handprint on the bus door glass; 0:05 time freezes into the split: REAL (she is alone at the stop) vs REPLAY (her, smiling and waving from a window of a mint ghost bus); 0:08 CLOSER = LOUDER meter, the 2 SEC bar is the tallest; 0:11 '+20 MIN', the clock spins; 0:14 she shrugs, NO REPLAY; 0:16 podium BRONZE > SILVER; 0:17-0:20 silver sulks under a rain cloud, bronze fist-pumps ('Same reason bronze medalists look happier than silver'); 0:20 back on the street, the last frame matches the first (loop).",
+  "sources": [
+    {
+      "title": "Medvec, Madey & Gilovich (1995). When less is more: counterfactual thinking and satisfaction among Olympic medalists. J Pers Soc Psychol 69(4):603-610",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7473022/"
+    },
+    {
+      "title": "Scientific American: Why bronze medalists are happier than silver winners",
+      "url": "https://www.scientificamerican.com/article/why-bronze-medalists-are-happier-than-silver-winners/"
+    },
+    {
+      "title": "Simulation heuristic (Kahneman & Tversky): the missed-flight scenario, 5 minutes vs 30 minutes",
+      "url": "https://en.wikipedia.org/wiki/Simulation_heuristic"
+    }
+  ],
+  "everyday": {
+    "concept": "The bus pulls away while your hand is on the door.",
+    "emotion": "frustration, disbelief",
+    "question": "Why does missing it by two seconds hurt more than missing it by twenty minutes?",
+    "phenomenon": "Counterfactual thinking / near-miss effect (simulation heuristic)",
+    "evidence": [
+      "https://pubmed.ncbi.nlm.nih.gov/7473022/",
+      "https://en.wikipedia.org/wiki/Simulation_heuristic"
+    ],
+    "closing_line": "Same reason bronze medalists look happier than silver.",
+    "human_angle": "A near miss hurts because your brain keeps playing the 'almost'; a far miss has nothing to replay."
+  },
+  "experiment": {
+    "engine": "hyperframes",
+    "universe": "X-Ray Everyday",
+    "format": "brand_bible",
+    "topic_type": "everyday",
+    "duration_bucket": "short",
+    "duration_s": 21.2,
+    "x01": "none",
+    "hook_type": "question",
+    "technique": "Future Split",
+    "loop": true,
+    "cta": false,
+    "voice": "xr8",
+    "tone": "comedy",
+    "opening": "question_rider",
+    "ending": "dry_answer_next_question",
+    "voices": [
+      "xr8",
+      "xr9"
+    ],
+    "multi_voice": true,
+    "cast": {
+      "narrator": "xr8",
+      "rider": "xr9"
+    }
+  },
+  "brand": {
+    "score": 90,
+    "score_detail": {
+      "identification": 5,
+      "surprise": 4,
+      "evidence": 4,
+      "visual": 5,
+      "share": 5,
+      "differentiation": 4
+    },
+    "x01": "none",
+    "x01_why": "Owner 4/12/2026: no character in any video.",
+    "narrator": "xr8",
+    "technique": "Future Split",
+    "palette": "night indigo street with a hot coral bus and beanie as the accent; X-ray split and meter in Graphite/Mint; amber only on the 2 SEC bar and the bronze glow",
+    "voices": {
+      "narrator": "xr8",
+      "rider": "xr9"
+    },
+    "craft_score": 8.6,
+    "review": "independent visual review: 4 rounds (FAIL 7.2, FAIL 8.2, FAIL 8.5 with 1 edge-cut, PASS 8.6)"
+  },
+  "seo": {
+    "keyword": "missed the bus by two seconds",
+    "playlist": "X-Ray Everyday: why your brain does that",
+    "title_alts": [
+      "Why missing the bus by 2 seconds hurts more",
+      "why bronze medalists look happier than silver"
+    ],
+    "questions": [
+      {
+        "q": "Why does missing something by a little hurt more than missing it by a lot?",
+        "a": "After a near miss your mind easily imagines the version where you made it (counterfactual thinking). The closer you came, the easier that alternative is to picture, so the loss feels bigger."
+      },
+      {
+        "q": "Are bronze medalists really happier than silver medalists?",
+        "a": "In Medvec, Madey and Gilovich's 1995 study of 1992 Olympic footage, observers rated bronze medalists as happier than silver medalists, at the finish and on the podium."
+      },
+      {
+        "q": "What is counterfactual thinking?",
+        "a": "Thinking about what might have been: imagining alternatives to something that already happened, like 'if I had left two seconds earlier.'"
+      }
+    ],
+    "demand": [
+      {
+        "query": "why are bronze medalists happier than silver",
+        "evidence": "Recurring explainers every Olympics (Scientific American, Psychology Today, Kellogg/Northwestern research page)",
+        "url": "https://www.scientificamerican.com/article/why-bronze-medalists-are-happier-than-silver-winners/"
+      },
+      {
+        "query": "near miss feels worse psychology",
+        "evidence": "Psychology Today and academic explainers on near-miss counterfactuals and regret",
+        "url": "https://www.psychologytoday.com/us/blog/goal-posts/201002/silver-or-bronze-medalists-who-is-happier"
+      }
+    ]
+  },
+  "qa_words_ok": [
+    "Medvec",
+    "Madey",
+    "Gilovich",
+    "Kahneman",
+    "Tversky",
+    "nearmiss",
+    "everydayxray",
+    "missedthebus",
+    "NYC"
+  ],
+  "thumbnail": {
+    "time": 0.3,
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "protect": [
+      60,
+      1060,
+      1060,
+      1800
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "tilt": -3,
+    "text_y": 800,
+    "glow": "#FF4F6D",
+    "lines": [
+      {
+        "text": "2 SECONDS",
+        "color": "#FF4F6D"
+      }
+    ],
+    "variants": [
+      {},
+      {
+        "text_y": 760,
+        "protect": [
+          60,
+          1150,
+          1060,
+          1800
+        ],
+        "lines": [
+          {
+            "text": "MISSED BY",
+            "color": "#FF4F6D"
+          },
+          {
+            "text": "2 SEC"
+          }
+        ]
+      },
+      {
+        "time": 19.4,
+        "protect": [
+          100,
+          560,
+          1000,
+          1240
+        ],
+        "text_y": 1290,
+        "lines": [
+          {
+            "text": "ALMOST"
+          },
+          {
+            "text": "HURTS MORE",
+            "color": "#D7A968"
+          }
+        ],
+        "glow": "#D7A968"
+      }
+    ],
+    "pick": 1,
+    "saturation": 1.08,
+    "contrast": 1.05,
+    "design_note": "HUMAN.md §2: (b) no circle/rays/badge/box; night-street frame with the coral bus and the rider sprinting, 2 words in the MIDDLE over the sky (xr034/xr036 had text at the top); cold indigo palette (xr032/034/036 warm interiors, xr035 flat blue)."
+  },
+  "id": "xr037-two-second-bus",
+  "duration_s": 21.21,
+  "publish_time_local": "20:04",
+  "status": "ready"
+}

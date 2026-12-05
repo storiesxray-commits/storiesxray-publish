@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/lib.js"></script>
+    <style>
+      @font-face { font-family: "SG"; src: url("assets/fonts/SpaceGrotesk-700.ttf"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0d1230; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .scene svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .cap { position: absolute; left: 0; width: 1080px; text-align: center; z-index: 20; }
+      .ln { display: inline-block; font-family: "SG"; font-weight: 700; font-size: 150px; line-height: 1.0; color: #F3F5F2; text-transform: uppercase;
+            -webkit-text-stroke: 14px #101820; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(16,24,32,.45); letter-spacing: 1px; }
+      .ln .k { color: #FF7A90; } .ln .m { color: #86E8DB; } .ln .a { color: #D7A968; } .ln.plate { background: rgba(16,24,32,.6); padding: 4px 30px 14px; border-radius: 26px; } .ln.sm { font-size: 120px; }
+      #grain { position: absolute; inset: 0; z-index: 30; opacity: .05; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(5,8,25,.5) 100%); }
+      #flash { position: absolute; inset: 0; z-index: 31; background: #dffcf7; opacity: 0; }
+      #scan { position: absolute; left: 0; top: 0; width: 1080px; height: 14px; z-index: 31; background: #86E8DB; box-shadow: 0 0 40px 14px rgba(134,232,219,.7); opacity: 0; }
+      html.clean .cap, html.clean #subs, html.clean .ttl { opacity: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <svg id="gdefs" width="0" height="0" style="position:absolute"><g id="defsHost"></g>
+      <defs>
+        <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f2a"/><stop offset=".6" stop-color="#1c2656"/><stop offset="1" stop-color="#2a3570"/></linearGradient>
+        <linearGradient id="graph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c131a"/><stop offset="1" stop-color="#16222c"/></linearGradient>
+        <linearGradient id="walk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4270"/><stop offset="1" stop-color="#262c52"/></linearGradient>
+        <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1f3e"/><stop offset="1" stop-color="#2c3260"/></linearGradient>
+        <linearGradient id="busG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7088"/><stop offset=".6" stop-color="#ff4f6d"/><stop offset="1" stop-color="#d63454"/></linearGradient>
+        <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3a78"/><stop offset="1" stop-color="#141a3c"/></linearGradient>
+        <linearGradient id="inLit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c9"/><stop offset="1" stop-color="#f3c77a"/></linearGradient>
+        <radialGradient id="lampC" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#d8e8ff" stop-opacity=".55"/><stop offset="1" stop-color="#d8e8ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="redG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff3b4a" stop-opacity=".9"/><stop offset="1" stop-color="#ff3b4a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="spotG" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#fff6dc" stop-opacity=".5"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient>
+        <radialGradient id="mintG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#86E8DB" stop-opacity=".45"/><stop offset="1" stop-color="#86E8DB" stop-opacity="0"/></radialGradient>
+        <radialGradient id="ambG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#D7A968" stop-opacity=".7"/><stop offset="1" stop-color="#D7A968" stop-opacity="0"/></radialGradient>
+        <linearGradient id="goldM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset="1" stop-color="#d9a21e"/></linearGradient>
+        <linearGradient id="silvM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset="1" stop-color="#9aa3b5"/></linearGradient>
+        <linearGradient id="bronM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0b97a"/><stop offset="1" stop-color="#a8622a"/></linearGradient>
+        <filter id="ds" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="12" flood-color="#05081a" flood-opacity=".45"/></filter>
+        <filter id="bgBlur"><feGaussianBlur stdDeviation="5"/></filter>
+        <filter id="mglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+    </svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.19" data-width="1080" data-height="1920">
+
+      <!-- S1 night street, side view: the bus pulls away to the right, she sprints after it, hand out -->
+      <div id="s1" class="clip scene" data-start="0" data-duration="1.62" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s1cam">
+          <g id="city1"></g>
+          <g id="stop1"></g>
+          <g id="ex1"></g>
+          <g id="bus1p"><g id="bus1"></g></g>
+          <g id="rd1p"><g id="rd1"></g></g>
+          <g id="spd1"></g>
+        </g></svg>
+      </div>
+
+      <!-- S2 rear view: the bus shrinks down the avenue, her reaching hand in the foreground -->
+      <div id="s2" class="clip scene" data-start="1.62" data-duration="1.5" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s2cam">
+          <g id="ave2"></g>
+          <g id="br2p"><g id="br2"></g></g>
+          <g id="hand2p"><g id="hand2"></g></g>
+        </g></svg>
+      </div>
+
+      <!-- S3 close-up: "I touched the door!" — her handprint still on the glass sliding away behind her -->
+      <div id="s3" class="clip scene" data-start="3.12" data-duration="2.28" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s3cam">
+          <rect x="-80" y="-80" width="1240" height="2080" fill="url(#night)"/>
+          <g id="door3p"><g id="door3"></g></g>
+          <g id="lines3"></g>
+          <g transform="translate(450 1190)"><g id="rd3p"></g></g>
+        </g></svg>
+      </div>
+
+      <!-- S4 X-ray / Future Split: top = what happened (empty stop), bottom = the version her brain replays (on the bus) -->
+      <div id="s4" class="clip scene" data-start="5.4" data-duration="2.5" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s4cam">
+          <g id="top4"></g>
+          <g id="bot4"></g>
+          <rect x="-20" y="954" width="1120" height="12" fill="#86E8DB" filter="url(#mglow)"/>
+          <g id="lab4" class="ttl"></g>
+        </g></svg>
+      </div>
+
+      <!-- S5 X-ray meter: the closer the miss, the louder the replay -->
+      <div id="s5" class="clip scene" data-start="7.9" data-duration="2.9" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s5cam">
+          <rect x="-80" y="-80" width="1240" height="2080" fill="url(#graph)"/>
+          <g id="grid5"></g>
+          <g id="bars5"></g>
+          <g id="axis5"></g>
+          <g id="spk5p"><g id="spk5"></g></g>
+        </g></svg>
+      </div>
+
+      <!-- S6 "And if I'd missed it by twenty minutes?" — same stop, clock spins +20 min, road empty -->
+      <div id="s6" class="clip scene" data-start="10.8" data-duration="3.15" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s6cam">
+          <g id="city6"></g>
+          <g id="clock6p"><g id="clock6"></g></g>
+          <g id="bench6"></g>
+          <g transform="translate(560 1697)"><g id="rd6p"></g></g>
+        </g></svg>
+      </div>
+
+      <!-- S7 "You'd shrug. Nothing to replay." — the shrug, and her X-ray replay screen is just a flat line -->
+      <div id="s7" class="clip scene" data-start="13.95" data-duration="2.38" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s7cam">
+          <g id="city7" filter="url(#bgBlur)"></g>
+          <g id="tv7p"><g id="tv7"></g></g>
+          <g transform="translate(540 1420)"><g id="rd7p"></g></g>
+        </g></svg>
+      </div>
+
+      <!-- S8 the podium: bronze grins, silver sulks -->
+      <div id="s8" class="clip scene" data-start="16.33" data-duration="1.07" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s8cam">
+          <rect x="-80" y="-80" width="1240" height="2080" fill="url(#night)"/>
+          <g id="crowd8"></g>
+          <g id="spot8"></g>
+          <g id="pod8"></g>
+        </g></svg>
+      </div>
+
+      <!-- S9 two-shot silver vs bronze; the night bus rushes across the frame (loops to the first shot) -->
+      <div id="s9" class="clip scene" data-start="17.4" data-duration="3.05" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s9cam">
+          <rect x="-80" y="-80" width="1240" height="2080" fill="url(#night)"/>
+          <g id="crowd9" filter="url(#bgBlur)"></g>
+          <rect x="-80" y="1320" width="1240" height="700" fill="#1a2148"/><path d="M-80 1420 H1160 M-80 1560 H1160 M-80 1740 H1160" stroke="#F3F5F2" stroke-width="6" opacity=".18"/>
+          <g id="two9"></g>
+        </g></svg>
+      </div>
+
+      <!-- S10 back on the night street: the moment just before frame 0 (bus pulling in to where the video starts) = seamless loop -->
+      <div id="s10" class="clip scene" data-start="20.45" data-duration="0.74" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s10cam">
+          <g id="city10"></g>
+          <g id="stop10"></g>
+          <g id="ex10"></g>
+          <g id="bus10p"><g id="bus10"></g></g>
+          <g id="rd10p"><g id="rd10"></g></g>
+          <g id="spd10"></g>
+        </g></svg>
+      </div>
+
+      <div id="c1" class="clip cap" data-start="0" data-duration="1.62" data-track-index="1" style="top:290px"><span class="ln sm">MISSED BY</span><br><span class="ln" style="font-size:140px"><span class="a">2</span> SECONDS</span></div>
+      <div id="c10" class="clip cap" data-start="20.45" data-duration="0.74" data-track-index="1" style="top:290px"><span class="ln sm">MISSED BY</span><br><span class="ln" style="font-size:140px"><span class="a">2</span> SECONDS</span></div>
+      <div id="c3" class="clip cap" data-start="3.2" data-duration="2.2" data-track-index="1" style="top:300px"><span id="c3a" class="ln plate">SO <span class="m">CLOSE</span></span></div>
+      <div id="c5" class="clip cap" data-start="7.9" data-duration="2.9" data-track-index="1" style="top:300px"><span id="c5a" class="ln sm">CLOSER =</span><br><span id="c5b" class="ln"><span class="m">LOUDER</span></span></div>
+      <div id="c6" class="clip cap" data-start="12.05" data-duration="1.9" data-track-index="1" style="top:300px"><span id="c6a" class="ln"><span class="a">+20</span> MIN</span></div>
+      <div id="c8" class="clip cap" data-start="16.33" data-duration="1.07" data-track-index="1" style="top:300px"><span id="c8a" class="ln sm" style="font-size:86px">BRONZE <span class="m">&gt;</span> SILVER</span></div>
+
+      <audio id="mix" class="clip" data-start="0" data-duration="21.19" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="subs"></div>
+      <div id="vig"></div>
+      <div id="grain"></div>
+      <div id="scan"></div>
+      <div id="flash"></div>
+    </div>
+
+    <script>
+      const X = window.XR, T = X.tf;
+      document.getElementById("defsHost").outerHTML = X.defs();
+      { const st = document.createElement("style"); st.textContent = X.CAP_CSS + `#subs{font-family:"SG";font-weight:700;font-size:80px;-webkit-text-stroke:11px #101820;text-shadow:0 7px 0 rgba(16,24,32,.6);}`; document.head.appendChild(st); }
+      const w = (s, i) => window.TIMING[s][i];
+      const S1 = window.TIMING_FULL.sentences;
+      const C = [0, 1.62, 3.12, 5.4, 7.9, 10.8, 13.95, 16.33, 17.4, 20.45, 21.19];
+      const D = 21.19;
+      // one caption colour per voice: the rider (her) hot coral, the narrator X-ray mint
+      X.captions({ colors: { narrator: "#86E8DB", rider: "#F3F5F2" },
+        capY: (t) => (t < C[1] ? 760 : t < C[2] ? 760 : t < C[3] ? 480 : t < C[4] ? 596 : t < C[5] ? 1400 : t < C[6] ? 905 : t < C[7] ? 820 : t < C[8] ? 560 : 330) });
+      const OL = "#101820", CORAL = "#ff4f6d", MINT = "#86E8DB", AMB = "#D7A968", SW = "#F3F5F2";
+      const R = X.rand(3709);
+
+      // ---------- cast ----------
+      // the rider: cream puffer jacket, coral beanie, dark curly hair, backpack strap
+      const RIDER = { skin: "#9a6440", skinD: "#7a4a2c", hair: "#1c120c", hairStyle: "long", shirt: "#ece5d6", pants: "#2b3550", shoes: "#f3f5f2", hat: "beanie", hatC: CORAL, h: 1.0, torso: 1.0, headS: 1.08 };
+      const rider = (id, s) => X.fig(id, s, RIDER);
+      // she reads as a woman at a glance: long hair, hoop earring, lashes, lipstick
+      const womanFig = (id) => { const H = 62 * RIDER.headS, h = document.getElementById(`${id}-head`);
+        h.insertAdjacentHTML("beforeend", `<circle cx="${-H * 0.72}" cy="${H * 0.42}" r="${H * 0.17}" fill="none" stroke="#f2c14e" stroke-width="6"/>
+          <path d="M${H * 0.34} ${-H * 0.32} l9 -9 M${H * 0.78} ${-H * 0.32} l9 -8" stroke="#1d120b" stroke-width="5" stroke-linecap="round"/>`);
+        document.getElementById(`${id}-mouth`).setAttribute("fill", "#c8324a"); };
+      const womanFace = (id) => { const h = document.getElementById(`${id}-head`);
+        h.insertAdjacentHTML("beforeend", `<circle cx="-160" cy="95" r="30" fill="none" stroke="#f2c14e" stroke-width="9"/><circle cx="160" cy="95" r="30" fill="none" stroke="#f2c14e" stroke-width="9"/>
+          <path d="M-98 -40 l-16 -12 M-90 -48 l-10 -16 M98 -40 l16 -12 M90 -48 l10 -16" stroke="#1d120b" stroke-width="7" stroke-linecap="round"/>`);
+        document.getElementById(`${id}-mouth`).setAttribute("fill", "#c8324a"); };
+      const ghostify = (id) => { const g = document.getElementById(id); g.querySelectorAll("*").forEach((e) => { if (e.getAttribute("fill") && e.getAttribute("fill") !== "none") e.setAttribute("fill", "rgba(134,232,219,.16)"); if (e.getAttribute("stroke")) e.setAttribute("stroke", MINT); }); };
+
+      // ---------- props ----------
+      const spokes = (id) => `<g id="${id}"><path d="M-40 0 H40 M0 -40 V40 M-28 -28 L28 28 M28 -28 L-28 28" stroke="#cfd6e4" stroke-width="7" stroke-linecap="round"/></g>`;
+      const busSide = (id, lit = true) => {
+        const win = [...Array(5)].map((_, i) => { const x = -410 + i * 118; return `<rect x="${x}" y="-392" width="100" height="150" rx="16" fill="${lit ? "url(#inLit)" : "url(#glassG)"}" stroke="${OL}" stroke-width="7"/>
+          ${i % 2 === 0 ? `<g transform="translate(${x + 50} -250)"><circle cy="-62" r="26" fill="#3a3550"/><path d="M-40 0 C-36 -36 36 -36 40 0Z" fill="#3a3550"/></g>` : ""}
+          <path d="M${x + 14} -380 L${x + 40} -380 L${x + 14} -330Z" fill="#fff" opacity=".35"/>`; }).join("");
+        return `<g id="${id}" filter="url(#ds)">
+          <rect x="-450" y="-440" width="900" height="390" rx="48" fill="url(#busG)" stroke="${OL}" stroke-width="10"/>
+          <rect x="-446" y="-200" width="892" height="30" fill="${SW}" opacity=".92"/>
+          ${win}
+          <rect x="80" y="-392" width="104" height="330" rx="10" fill="${lit ? "url(#inLit)" : "url(#glassG)"}" stroke="${OL}" stroke-width="7"/><path d="M132 -392 V-62" stroke="${OL}" stroke-width="6"/>
+          <path d="M210 -392 H392 Q440 -392 444 -330 V-230 H210Z" fill="url(#glassG)" stroke="${OL}" stroke-width="7"/>
+          <path d="M226 -380 L290 -380 L230 -300Z" fill="#fff" opacity=".3"/>
+          <rect x="216" y="-432" width="200" height="36" rx="8" fill="#0d0f18" stroke="${OL}" stroke-width="5"/>
+          <text x="316" y="-404" text-anchor="middle" font-family="SG" font-weight="700" font-size="28" fill="#ffb547" letter-spacing="2">12 NIGHT</text>
+          <ellipse cx="438" cy="-120" rx="14" ry="24" fill="#fff6c8"/>
+          <rect x="-452" y="-170" width="18" height="60" rx="6" fill="#ff2a3a"/><circle cx="-450" cy="-140" r="50" fill="url(#redG)"/>
+          <path d="M-370 -50 A92 92 0 0 1 -190 -50 M180 -50 A92 92 0 0 1 360 -50" fill="#10142a" stroke="${OL}" stroke-width="8"/>
+          <g transform="translate(-280 -40)"><circle r="64" fill="#15151c" stroke="${OL}" stroke-width="8"/><circle r="34" fill="#9aa3b5" stroke="${OL}" stroke-width="5"/>${spokes(id + "w0")}</g>
+          <g transform="translate(270 -40)"><circle r="64" fill="#15151c" stroke="${OL}" stroke-width="8"/><circle r="34" fill="#9aa3b5" stroke="${OL}" stroke-width="5"/>${spokes(id + "w1")}</g>
+        </g>`; };
+      const busRear = `<g filter="url(#ds)">
+          <rect x="-230" y="-470" width="460" height="430" rx="40" fill="url(#busG)" stroke="${OL}" stroke-width="10"/>
+          <rect x="-190" y="-430" width="380" height="180" rx="18" fill="url(#inLit)" stroke="${OL}" stroke-width="7"/>
+          <g fill="#3a3550"><circle cx="-90" cy="-330" r="24"/><path d="M-130 -250 C-126 -290 -54 -290 -50 -250Z"/><circle cx="70" cy="-320" r="22"/><path d="M34 -250 C38 -286 102 -286 106 -250Z"/></g>
+          <rect x="-110" y="-500" width="220" height="40" rx="8" fill="#0d0f18" stroke="${OL}" stroke-width="5"/>
+          <text y="-470" text-anchor="middle" font-family="SG" font-weight="700" font-size="30" fill="#ffb547" letter-spacing="2">12 NIGHT</text>
+          <rect x="-226" y="-200" width="452" height="28" fill="${SW}" opacity=".92"/>
+          <g id="tl2"><rect x="-210" y="-150" width="60" height="70" rx="12" fill="#ff2a3a" stroke="${OL}" stroke-width="6"/><rect x="150" y="-150" width="60" height="70" rx="12" fill="#ff2a3a" stroke="${OL}" stroke-width="6"/>
+            <circle cx="-180" cy="-115" r="95" fill="url(#redG)"/><circle cx="180" cy="-115" r="95" fill="url(#redG)"/></g>
+          <rect x="-80" y="-140" width="160" height="50" rx="8" fill="${SW}" stroke="${OL}" stroke-width="5"/><text y="-104" text-anchor="middle" font-family="SG" font-weight="700" font-size="30" fill="${OL}">NYC 412</text>
+          <rect x="-240" y="-60" width="480" height="40" rx="12" fill="#2b2f45" stroke="${OL}" stroke-width="7"/>
+          <rect x="-220" y="-30" width="80" height="50" rx="14" fill="#15151c"/><rect x="140" y="-30" width="80" height="50" rx="14" fill="#15151c"/></g>`;
+      // city skyline + lamp + sidewalk (night, cool), shared by S1/S4/S6/S7
+      const city = (withLamp = true) => `<rect x="-80" y="-80" width="1240" height="2080" fill="url(#night)"/>
+        ${[...Array(40)].map(() => `<circle cx="${(R() * 1080).toFixed(0)}" cy="${(R() * 700).toFixed(0)}" r="${(1.5 + R() * 2.5).toFixed(1)}" fill="#dfe6ff" opacity="${(0.3 + R() * 0.6).toFixed(2)}"/>`).join("")}
+        <circle cx="905" cy="180" r="58" fill="#e9eefc" opacity=".9"/>
+        ${[[-40, 760, 230], [170, 640, 200], [350, 820, 180], [520, 560, 230], [740, 700, 190], [920, 600, 220]].map(([x, y, wd], i) => `<rect x="${x}" y="${y}" width="${wd}" height="${1400 - y}" fill="${i % 2 ? "#161d42" : "#121838"}"/>
+          ${[...Array(Math.floor((1300 - y) / 70))].map((_, r) => [...Array(Math.floor(wd / 60))].map((__, c) => R() < 0.32 ? `<rect x="${x + 18 + c * 60}" y="${y + 30 + r * 70}" width="28" height="36" fill="${R() < 0.75 ? "#ffd98a" : "#9fd0ff"}" opacity="${(0.55 + R() * 0.4).toFixed(2)}"/>` : "").join("")).join("")}`).join("")}
+        <rect x="-80" y="1340" width="1240" height="260" fill="url(#road)"/>
+        ${[...Array(7)].map((_, i) => `<rect x="${i * 190 - 40}" y="1462" width="110" height="14" fill="#c9cff0" opacity=".45"/>`).join("")}
+        <rect x="-80" y="1590" width="1240" height="26" fill="#5a628f"/>
+        <rect x="-80" y="1616" width="1240" height="400" fill="url(#walk)"/>
+        ${[...Array(8)].map((_, i) => `<path d="M${i * 160 - 40} 1616 L${i * 160 - 120} 2000" stroke="#1f2548" stroke-width="5"/>`).join("")}
+        ${withLamp ? `<g transform="translate(120 1610)"><rect x="-10" y="-900" width="20" height="900" fill="#3a4170" stroke="${OL}" stroke-width="5"/><path d="M0 -900 Q0 -960 90 -960 H130" fill="none" stroke="#3a4170" stroke-width="18"/>
+          <path d="M100 -975 H180 L165 -940 H115Z" fill="#3a4170" stroke="${OL}" stroke-width="5"/><path d="M118 -940 L-160 0 H440Z" fill="url(#lampC)"/><ellipse cx="140" cy="-938" rx="30" ry="9" fill="#e6f0ff"/></g>` : ""}`;
+      const stopSign = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-9" y="-560" width="18" height="560" fill="#8d96b8" stroke="${OL}" stroke-width="5"/>
+        <rect x="-95" y="-640" width="190" height="130" rx="20" fill="${SW}" stroke="${OL}" stroke-width="7"/>
+        <rect x="-82" y="-628" width="164" height="54" rx="10" fill="#2b4fd6"/>
+        <path d="M-58 -616 h60 a8 8 0 0 1 8 8 v22 h-76 v-22 a8 8 0 0 1 8 -8Z M-56 -584 a8 8 0 1 0 0.1 0Z" fill="${SW}"/><circle cx="-50" cy="-584" r="7" fill="${SW}"/><circle cx="-2" cy="-584" r="7" fill="${SW}"/>
+        <text x="46" y="-589" text-anchor="middle" font-family="SG" font-weight="700" font-size="28" fill="${SW}">BUS</text>
+        <text y="-530" text-anchor="middle" font-family="SG" font-weight="700" font-size="40" fill="${OL}">STOP</text></g>`;
+
+      // ---------- S1 ----------
+      X.put("city1", city(true));
+      X.put("bus1", busSide("b1"));
+      const exhaust = (pre) => [...Array(6)].map((_, i) => `<circle id="${pre}_${i}" r="${26 + (i % 3) * 10}" fill="#8a92b8" opacity="0"/>`).join("");
+      const speedL = (pre) => [...Array(4)].map((_, i) => `<path id="${pre}_${i}" d="M0 0 H${90 + (i % 2) * 50}" stroke="${SW}" stroke-width="7" stroke-linecap="round" opacity=".5"/>`).join("");
+      X.put("stop1", stopSign(250, 1612, 1)); X.put("ex1", exhaust("ex1"));
+      X.put("rd1", rider("rd1", 1.3)); womanFig("rd1");
+      X.put("spd1", speedL("sl1"));
+      X.put("city10", city(true)); X.put("stop10", stopSign(250, 1612, 1)); X.put("ex10", exhaust("ex10"));
+      X.put("bus10", busSide("b10")); X.put("rd10", rider("rd10", 1.3)); womanFig("rd10"); X.put("spd10", speedL("sl10"));
+
+      // ---------- S2 ----------
+      {
+        let s = `<rect x="-80" y="-80" width="1240" height="2080" fill="url(#night)"/>
+          ${[...Array(30)].map(() => `<circle cx="${(R() * 1080).toFixed(0)}" cy="${(R() * 600).toFixed(0)}" r="${(1.5 + R() * 2.5).toFixed(1)}" fill="#dfe6ff" opacity="${(0.3 + R() * 0.6).toFixed(2)}"/>`).join("")}`;
+        // buildings in perspective, both sides
+        for (let k = 0; k < 7; k++) { const d = k / 7, xl = 470 - 520 * (1 - d) ** 1.6, top = 860 - 760 * (1 - d) ** 1.4, wd2 = 40 + 260 * (1 - d) ** 1.8;
+          s += `<rect x="${(xl - wd2).toFixed(0)}" y="${top.toFixed(0)}" width="${wd2.toFixed(0)}" height="${(1920 - top).toFixed(0)}" fill="${k % 2 ? "#151c40" : "#11173a"}"/>`;
+          s += `<rect x="${(1080 - xl).toFixed(0)}" y="${(top + 30).toFixed(0)}" width="${wd2.toFixed(0)}" height="${(1920 - top).toFixed(0)}" fill="${k % 2 ? "#11173a" : "#151c40"}"/>`;
+          for (let r = 0; r < 6; r++) for (const side of [0, 1]) if (R() < 0.5) { const bx = side ? 1080 - xl + wd2 * 0.2 : xl - wd2 * 0.8, by = top + 40 + r * (60 * (1 - d) + 18); if (by < 1250) s += `<rect x="${bx.toFixed(0)}" y="${by.toFixed(0)}" width="${(wd2 * 0.25).toFixed(0)}" height="${(28 * (1 - d) + 8).toFixed(0)}" fill="#ffd98a" opacity=".7"/>`; } }
+        s += `<path d="M500 900 L580 900 L1300 1920 L-220 1920Z" fill="url(#road)"/>
+          <path d="M490 900 L380 900 L-400 1920 L-220 1920Z M590 900 L700 900 L1480 1920 L1300 1920Z" fill="#3a4270"/>`;
+        for (let k = 0; k < 9; k++) { const z = (k + 0.5) / 9, y = 900 + 1020 * z * z, hw = 4 + 22 * z * z, hh = 10 + 80 * z * z; s += `<rect x="${(540 - hw).toFixed(1)}" y="${y.toFixed(0)}" width="${(hw * 2).toFixed(1)}" height="${hh.toFixed(0)}" fill="#c9cff0" opacity=".5"/>`; }
+        for (let k = 0; k < 5; k++) { const z = (k + 0.3) / 5, y = 900 + 1020 * z * z, x = 540 - (90 + 900 * z * z), h = 60 + 900 * z * z;
+          s += `<rect x="${(x - 4 - 6 * z).toFixed(0)}" y="${(y - h).toFixed(0)}" width="${(8 + 12 * z).toFixed(0)}" height="${h.toFixed(0)}" fill="#3a4170"/><circle cx="${x.toFixed(0)}" cy="${(y - h).toFixed(0)}" r="${(8 + 30 * z).toFixed(0)}" fill="#e6f0ff" opacity=".85"/><circle cx="${x.toFixed(0)}" cy="${(y - h).toFixed(0)}" r="${(30 + 110 * z).toFixed(0)}" fill="url(#lampC)"/>`; }
+        X.put("ave2", s);
+        X.put("br2", busRear);
+        // her reaching arm: cream puffer sleeve from the bottom-left corner, open hand
+        X.put("hand2", `<path d="M-260 520 C-160 300 -40 120 60 30" fill="none" stroke="${OL}" stroke-width="196" stroke-linecap="round"/>
+          <path d="M-260 520 C-160 300 -40 120 60 30" fill="none" stroke="#ece5d6" stroke-width="180" stroke-linecap="round"/>
+          <path d="M-190 380 C-150 330 -110 290 -70 250 M-110 250 C-70 200 -40 170 0 140" stroke="#c9c0ae" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <ellipse cx="74" cy="20" rx="88" ry="30" transform="rotate(-42 74 20)" fill="#d9d0bd" stroke="${OL}" stroke-width="8"/>
+          <g id="palm2" transform="translate(120 -40) rotate(-40)">
+            ${[[-44, -70, 96, -6], [-14, -92, 112, -2], [18, -90, 108, 4], [46, -72, 92, 10]].map(([x, y, l, r]) => `<g transform="translate(${x} ${y + 30}) rotate(${r})"><rect x="-15" y="${-l + 20}" width="30" height="${l}" rx="15" fill="${RIDER.skin}" stroke="${OL}" stroke-width="7"/></g>`).join("")}
+            <path d="M-66 30 C-110 10 -120 -20 -96 -34 C-80 -40 -66 -20 -50 -6" fill="${RIDER.skin}" stroke="${OL}" stroke-width="7" stroke-linejoin="round"/>
+            <rect x="-68" y="-30" width="132" height="110" rx="44" fill="${RIDER.skin}" stroke="${OL}" stroke-width="7"/>
+            <rect x="-62" y="-26" width="120" height="40" fill="${RIDER.skin}"/></g>`);
+      }
+
+      // ---------- S3 close-up ----------
+      X.put("door3", `<g transform="translate(640 260)">
+          <rect x="0" y="300" width="760" height="1580" rx="24" fill="url(#busG)" stroke="${OL}" stroke-width="12"/>
+          <rect x="40" y="320" width="420" height="70" rx="10" fill="#0d0f18" stroke="${OL}" stroke-width="6"/><text x="250" y="372" text-anchor="middle" font-family="SG" font-weight="700" font-size="46" fill="#ffb547" letter-spacing="3">12 NIGHT</text>
+          <rect x="44" y="444" width="662" height="1192" rx="26" fill="#14141c"/>
+          <rect x="60" y="460" width="300" height="1160" rx="18" fill="url(#inLit)" stroke="${OL}" stroke-width="9"/>
+          <rect x="390" y="460" width="300" height="1160" rx="18" fill="url(#inLit)" stroke="${OL}" stroke-width="9"/>
+          <path d="M375 440 V1660" stroke="#14141c" stroke-width="22"/>
+          <rect x="60" y="1300" width="300" height="320" rx="10" fill="#d63454" opacity=".9"/><rect x="390" y="1300" width="300" height="320" rx="10" fill="#d63454" opacity=".9"/>
+          <text x="210" y="1490" text-anchor="middle" font-family="SG" font-weight="700" font-size="96" fill="${SW}">BUS</text>
+          <g fill="#3a3550" opacity=".85"><circle cx="520" cy="760" r="62"/><path d="M420 960 C430 860 610 860 620 960 V1100 H420Z"/></g>
+          <rect x="80" y="980" width="260" height="22" rx="10" fill="#c9a24a" stroke="${OL}" stroke-width="5"/>
+          <path d="M90 480 L170 480 L90 600Z" fill="#fff" opacity=".35"/>
+          <g transform="translate(200 1160) rotate(10)" fill="#fff" opacity=".5"><ellipse rx="70" ry="84"/>
+            ${[[-58, -96, -18], [-22, -128, -6], [16, -130, 6], [52, -110, 16]].map(([x, y, r]) => `<rect x="${x - 15}" y="${y - 40}" width="30" height="84" rx="15" transform="rotate(${r} ${x} ${y})"/>`).join("")}
+            <ellipse cx="-86" cy="10" rx="20" ry="44" transform="rotate(-40 -86 10)"/></g>
+          <rect x="-10" y="1680" width="780" height="60" fill="#2b2f45" stroke="${OL}" stroke-width="8"/></g>`);
+      X.put("lines3", [...Array(8)].map((_, i) => `<path id="ml3_${i}" d="M0 0 H${140 + (i % 3) * 70}" stroke="${SW}" stroke-width="9" stroke-linecap="round" opacity=".6"/>`).join(""));
+      X.put("rd3p", X.person("rd3", 1.5, { skin: RIDER.skin, skinD: RIDER.skinD, hair: RIDER.hair, hairStyle: "long", shirt: "#ece5d6" })); womanFace("rd3");
+      document.getElementById("rd3-head").insertAdjacentHTML("beforeend", `<path d="M-14 -66 L-4 -40 M14 -66 L4 -40" stroke="#5a3420" stroke-width="7" stroke-linecap="round"/>`);
+      { const h = document.getElementById("rd3-head");
+        h.insertAdjacentHTML("beforeend", `<path d="M-168 -112 C-176 -312 176 -312 168 -112Z" fill="${CORAL}" stroke="#1d120b" stroke-width="7"/>
+          <rect x="-176" y="-154" width="352" height="56" rx="26" fill="#d63454" stroke="#1d120b" stroke-width="7"/>
+          ${[...Array(7)].map((_, i) => `<path d="M${-120 + i * 40} -154 V-100" stroke="#b02848" stroke-width="6"/>`).join("")}
+          <circle cy="-300" r="40" fill="${SW}" stroke="#1d120b" stroke-width="7"/>`);
+        document.getElementById("rd3-body").insertAdjacentHTML("afterbegin", `<path d="M-250 540 C-240 320 -130 250 0 250 C130 250 240 320 250 540Z" fill="#ece5d6" stroke="#1d120b" stroke-width="7"/>
+          <path d="M-210 400 C-120 380 120 380 210 400 M-232 470 C-120 450 120 450 232 470" stroke="#c9c0ae" stroke-width="9" fill="none"/>
+          <path d="M-150 300 L-110 540" stroke="#2b3550" stroke-width="30" stroke-linecap="round"/>`); }
+
+      // ---------- S4 Future Split ----------
+      X.put("top4", `<svg x="0" y="0" width="1080" height="960" viewBox="0 720 1080 960"><g opacity=".9">${city(true)}</g>${stopSign(640, 1612, 1)}
+          <g transform="translate(830 1632)"><g id="rd4p"></g></g></svg>
+          <rect width="1080" height="960" fill="#101820" opacity=".25"/>`);
+      X.put("bot4", `<rect y="960" width="1080" height="960" fill="url(#graph)"/>
+          ${[...Array(12)].map((_, i) => `<path d="M${i * 96} 960 V1920" stroke="${MINT}" stroke-width="1.5" opacity=".12"/>`).join("")}${[...Array(10)].map((_, i) => `<path d="M0 ${960 + i * 96} H1080" stroke="${MINT}" stroke-width="1.5" opacity=".12"/>`).join("")}
+          <circle cx="540" cy="1360" r="420" fill="url(#mintG)"/>
+          <g id="gbus4p"><g id="gbus4"></g></g>
+          <g id="play4" transform="translate(540 1740)"><rect x="-300" y="-8" width="600" height="16" rx="8" fill="${MINT}" opacity=".25"/><rect id="prog4" x="-300" y="-8" width="10" height="16" rx="8" fill="${MINT}"/>
+            <g transform="translate(-370 0)"><path d="M-20 -26 L18 0 L-20 26Z" fill="${MINT}"/></g>
+            <g transform="translate(370 0)" fill="none" stroke="${MINT}" stroke-width="7" stroke-linecap="round"><path d="M-18 -10 A22 22 0 1 1 -12 16"/><path d="M-30 -24 L-18 -10 L-2 -18"/></g></g>`);
+      X.put("gbus4", busSide("gb4", false));
+      ghostify("gbus4");
+      document.getElementById("gb4").insertAdjacentHTML("beforeend", `<clipPath id="gwin4"><rect x="-174" y="-392" width="100" height="150" rx="16"/></clipPath>
+        <g clip-path="url(#gwin4)" filter="url(#mglow)"><rect x="-174" y="-392" width="100" height="150" fill="#1d2a3a"/><g transform="translate(-130 -332) scale(.25)"><g id="gw4p"></g></g></g>
+        <g id="gwh4" transform="translate(-86 -352)"><g id="gwh4r"><path d="M0 26 V6" stroke="#ece5d6" stroke-width="16" stroke-linecap="round"/><circle r="11" fill="${RIDER.skin}" stroke="${OL}" stroke-width="3"/>
+          ${[-8, -3, 2, 7].map((x) => `<rect x="${x - 2}" y="-22" width="5" height="14" rx="2.5" fill="${RIDER.skin}" stroke="${OL}" stroke-width="1.5"/>`).join("")}</g></g>
+        <rect x="-174" y="-392" width="100" height="150" rx="16" fill="none" stroke="${MINT}" stroke-width="5"/>`);
+      X.put("gw4p", X.person("gw4", 1, { skin: RIDER.skin, skinD: RIDER.skinD, hair: RIDER.hair, hairStyle: "long", shirt: "#ece5d6" })); womanFace("gw4");
+      document.getElementById("gw4-head").insertAdjacentHTML("beforeend", `<path d="M-168 -112 C-176 -312 176 -312 168 -112Z" fill="${CORAL}" stroke="#1d120b" stroke-width="7"/><rect x="-176" y="-154" width="352" height="56" rx="26" fill="#d63454" stroke="#1d120b" stroke-width="7"/><circle cy="-300" r="40" fill="${SW}" stroke="#1d120b" stroke-width="7"/>`);
+      X.put("rd4p", rider("rd4", 1.3)); womanFig("rd4");
+      X.put("lab4", `<g transform="translate(110 360)"><rect x="0" y="-62" width="290" height="90" rx="18" fill="#101820" opacity=".8" stroke="${SW}" stroke-width="5"/><text x="145" y="6" text-anchor="middle" font-family="SG" font-weight="700" font-size="58" fill="${SW}">REAL</text></g>
+          <g transform="translate(110 1030)"><rect x="0" y="-58" width="360" height="84" rx="18" fill="#101820" stroke="${MINT}" stroke-width="5"/><text x="180" y="4" text-anchor="middle" font-family="SG" font-weight="700" font-size="54" fill="${MINT}">REPLAY ▶</text></g>`);
+
+      // ---------- S5 meter ----------
+      X.put("grid5", [...Array(12)].map((_, i) => `<path d="M${i * 96 + 30} 0 V1920" stroke="${MINT}" stroke-width="1.5" opacity=".1"/>`).join("") + [...Array(20)].map((_, i) => `<path d="M0 ${i * 96 + 20} H1080" stroke="${MINT}" stroke-width="1.5" opacity=".1"/>`).join(""));
+      const BX = [170, 340, 510, 680, 850], BH = [90, 170, 300, 470, 700], BL = ["20 MIN", "5 MIN", "1 MIN", "10 SEC", "2 SEC"];
+      X.put("bars5", BX.map((x, i) => `<g id="bar5_${i}"><rect x="${x - 62}" y="-${BH[i]}" width="124" height="${BH[i]}" rx="14" fill="${i === 4 ? "rgba(215,169,104,.28)" : "rgba(134,232,219,.18)"}" stroke="${i === 4 ? AMB : MINT}" stroke-width="5"/>
+          ${[...Array(Math.floor(BH[i] / 46))].map((_, k) => `<rect x="${x - 46}" y="${-24 - k * 46}" width="92" height="28" rx="6" fill="${i === 4 ? AMB : MINT}" opacity="${(0.35 + 0.65 * k / 15).toFixed(2)}"/>`).join("")}</g>`).join(""));
+      X.put("axis5", `<path d="M90 1300 H990" stroke="${MINT}" stroke-width="5"/><path d="M970 1284 L996 1300 L970 1316" fill="none" stroke="${MINT}" stroke-width="5"/>
+          ${BX.map((x, i) => `<path d="M${x} 1290 V1310" stroke="${MINT}" stroke-width="5"/><text x="${x}" y="1362" text-anchor="middle" font-family="SG" font-weight="700" font-size="40" fill="${MINT}">${BL[i]}</text>`).join("")}`);
+      X.put("spk5", `<g filter="url(#mglow)"><path d="M-40 -28 H-12 L24 -60 V60 L-12 28 H-40Z" fill="none" stroke="${AMB}" stroke-width="9" stroke-linejoin="round"/>
+          ${[0, 1, 2].map((i) => `<path id="sw5_${i}" d="M${44 + i * 28} -${36 + i * 22} Q${70 + i * 34} 0 ${44 + i * 28} ${36 + i * 22}" fill="none" stroke="${AMB}" stroke-width="9" stroke-linecap="round"/>`).join("")}</g>`);
+
+      // ---------- S6 +20 min ----------
+      X.put("city6", city(true) + stopSign(840, 1660, 1.05));
+      X.put("clock6", `<circle r="150" fill="${SW}" stroke="${OL}" stroke-width="12"/><circle r="128" fill="none" stroke="#c9cfe0" stroke-width="4"/>
+          ${[...Array(12)].map((_, i) => `<path d="M0 -120 V${i % 3 ? -104 : -92}" stroke="${OL}" stroke-width="${i % 3 ? 5 : 9}" transform="rotate(${i * 30})"/>`).join("")}
+          <path id="cS6" d="M-8 12 L0 -112 L8 12Z" fill="${CORAL}" transform="rotate(0)"/>
+          <path id="hS6" d="M-9 10 L0 -70 L9 10Z" fill="${OL}"/><circle r="12" fill="${OL}"/>
+          <path d="M0 150 V220" stroke="#8d96b8" stroke-width="16"/><path id="arc6" d="M0 -150 A150 150 0 0 1 0 -150" fill="none" stroke="${CORAL}" stroke-width="16" opacity=".55"/>`);
+      X.put("bench6", `<g transform="translate(560 1650)"><rect x="-270" y="-290" width="540" height="40" rx="14" fill="#8a6a4a" stroke="${OL}" stroke-width="7"/><rect x="-250" y="-250" width="20" height="110" fill="#3a4170"/><rect x="230" y="-250" width="20" height="110" fill="#3a4170"/><rect x="-280" y="-150" width="560" height="40" rx="14" fill="#a07a52" stroke="${OL}" stroke-width="7"/>
+          <rect x="-230" y="-110" width="24" height="110" fill="#3a4170" stroke="${OL}" stroke-width="5"/><rect x="206" y="-110" width="24" height="110" fill="#3a4170" stroke="${OL}" stroke-width="5"/></g>`);
+      X.put("rd6p", rider("rd6", 1.35)); womanFig("rd6");
+
+      // ---------- S7 shrug ----------
+      X.put("city7", city(false));
+      X.put("tv7", `<rect x="-300" y="-170" width="600" height="340" rx="34" fill="#101820" stroke="${MINT}" stroke-width="8" filter="url(#mglow)"/>
+          ${[...Array(9)].map((_, i) => `<path d="M${-270 + i * 68} -150 V150" stroke="${MINT}" stroke-width="1.5" opacity=".15"/>`).join("")}
+          <path id="flat7" d="M-260 138 H260" stroke="${MINT}" stroke-width="8" stroke-linecap="round"/>
+          <text y="-60" text-anchor="middle" font-family="SG" font-weight="700" font-size="64" fill="${MINT}">NO REPLAY</text>
+          <g transform="translate(0 70)" fill="none" stroke="${MINT}" stroke-width="9" stroke-linecap="round" opacity=".55"><path d="M-30 -18 A40 40 0 1 1 -24 26"/><path d="M-50 -40 L-30 -18 L-6 -30"/></g>
+          <path d="M-62 120 L62 10" stroke="${AMB}" stroke-width="12" stroke-linecap="round"/>
+          <path d="M-40 170 L0 230 L40 170Z" fill="#101820" stroke="${MINT}" stroke-width="8" stroke-linejoin="round"/><rect x="-36" y="160" width="72" height="18" fill="#101820"/>`);
+      X.put("rd7p", X.person("rd7", 1.3, { skin: RIDER.skin, skinD: RIDER.skinD, hair: RIDER.hair, hairStyle: "long", shirt: "#ece5d6" })); womanFace("rd7");
+      { const h = document.getElementById("rd7-head");
+        h.insertAdjacentHTML("beforeend", `<path d="M-168 -112 C-176 -312 176 -312 168 -112Z" fill="${CORAL}" stroke="#1d120b" stroke-width="7"/>
+          <rect x="-176" y="-154" width="352" height="56" rx="26" fill="#d63454" stroke="#1d120b" stroke-width="7"/>
+          ${[...Array(7)].map((_, i) => `<path d="M${-120 + i * 40} -154 V-100" stroke="#b02848" stroke-width="6"/>`).join("")}
+          <circle cy="-300" r="40" fill="${SW}" stroke="#1d120b" stroke-width="7"/>`);
+        // shrug: elbows tucked in, forearms out, open palms facing up
+        const arm = (k) => `<g transform="scale(${k} 1)"><path d="M196 300 L226 470 L262 404" fill="none" stroke="#1d120b" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M196 300 L226 470 L262 404" fill="none" stroke="#ece5d6" stroke-width="70" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(270 384) rotate(-12)">
+          ${[0, 1, 2, 3].map((i) => `<rect x="20" y="${-26 + i * 15}" width="${62 - Math.abs(i - 1.3) * 8}" height="18" rx="9" fill="${RIDER.skin}" stroke="#1d120b" stroke-width="5"/>`).join("")}
+          <ellipse cx="0" cy="0" rx="46" ry="30" fill="${RIDER.skin}" stroke="#1d120b" stroke-width="7"/>
+          <path d="M-6 -24 C-2 -60 18 -66 26 -50" fill="${RIDER.skin}" stroke="#1d120b" stroke-width="6" stroke-linecap="round"/>
+          <path d="M-22 -4 Q6 10 30 -2" fill="none" stroke="${RIDER.skinD}" stroke-width="5" stroke-linecap="round"/></g></g>`;
+        document.getElementById("rd7-body").insertAdjacentHTML("beforeend", `<g id="rd7arms">${arm(1)}${arm(-1)}</g>`); }
+
+      // ---------- S8/S9 podium ----------
+      const crowd = () => `<rect x="-80" y="1050" width="1240" height="300" fill="#141a3c"/>` + [...Array(46)].map((_, i) => { const x = (i % 23) * 50 - 20 + (i > 22 ? 25 : 0), y = i > 22 ? 1150 : 1090; return `<g transform="translate(${x} ${y})"><circle cy="-30" r="22" fill="${i % 3 ? "#262f66" : "#2e3874"}"/><path d="M-30 30 C-28 -6 28 -6 30 30Z" fill="${i % 3 ? "#262f66" : "#2e3874"}"/></g>`; }).join("") +
+        [...Array(18)].map(() => `<circle cx="${(R() * 1080).toFixed(0)}" cy="${(1060 + R() * 150).toFixed(0)}" r="${(3 + R() * 4).toFixed(1)}" fill="#fff6dc" opacity="${(0.4 + R() * 0.5).toFixed(2)}"/>`).join("");
+      X.put("crowd8", crowd()); X.put("crowd9", crowd());
+      X.put("spot8", [[540, 0], [220, 60], [860, 60]].map(([x, d]) => `<path d="M${x - 40} -40 L${x + 40} -40 L${x + 260} ${1500 + d} H${x - 260}Z" fill="url(#spotG)"/>`).join(""));
+      const ATH = {
+        g: { skin: "#f0c8a0", skinD: "#d39e76", hair: "#6a3a1a", hairStyle: "short", shirt: "#3b6fd6" },
+        s: { skin: "#e8b48a", skinD: "#c98a5e", hair: "#2a1a10", hairStyle: "bun", shirt: "#2f9a8a" },
+        b: { skin: "#7a4a30", skinD: "#5e3420", hair: "#120a06", hairStyle: "short", shirt: "#e8823a" } };
+      // full standing body under the person rig (legs, hips, arms) so nobody is a floating bust
+      const standBody = (id, o) => { const b = document.getElementById(`${id}-body`);
+        b.insertAdjacentHTML("afterbegin", `<rect x="-130" y="470" width="260" height="110" rx="30" fill="${o.pants}" stroke="${OL}" stroke-width="7"/>
+          <rect x="-120" y="540" width="100" height="350" rx="34" fill="${o.pants}" stroke="${OL}" stroke-width="7"/><rect x="20" y="540" width="100" height="350" rx="34" fill="${o.pants}" stroke="${OL}" stroke-width="7"/>
+          <path d="M-150 920 Q-150 870 -70 870 H-20 V920Z M150 920 Q150 870 70 870 H20 V920Z" fill="${o.shoes}" stroke="${OL}" stroke-width="7" stroke-linejoin="round"/>`);
+        const shirtIdx = b.children[3];
+        b.insertAdjacentHTML("beforeend", `${[-1, 1].map((k) => `<g transform="scale(${k} 1)"><g id="${id}-arm${k > 0 ? "R" : "L"}"><circle cx="227" cy="350" r="36" fill="${o.shirt}" stroke="${OL}" stroke-width="7"/><rect x="196" y="330" width="62" height="360" rx="30" fill="${o.skin}" stroke="${OL}" stroke-width="7"/><rect x="196" y="330" width="62" height="150" rx="30" fill="${o.shirt}" stroke="${OL}" stroke-width="7"/><circle cx="227" cy="700" r="36" fill="${o.skin}" stroke="${OL}" stroke-width="7"/></g></g>`).join("")}`); };
+      const block = (x, top, n) => `<rect x="${x - 130}" y="${top}" width="260" height="${1820 - top}" fill="${n === 1 ? "#323c6a" : n === 2 ? "#2a3358" : "#242c4e"}" stroke="${OL}" stroke-width="9"/><rect x="${x - 130}" y="${top}" width="260" height="22" fill="${SW}" opacity=".18"/>
+          <text x="${x}" y="${top + 130}" text-anchor="middle" font-family="SG" font-weight="700" font-size="110" fill="${SW}">${n}</text>`;
+      const onTop = (x, top, id, k) => `<g transform="translate(${x} ${top}) scale(${k}) translate(0 -920)"><g id="${id}"></g></g>`;
+      X.put("pod8", `<g id="glowB8" transform="translate(800 1200)"><circle r="300" fill="url(#ambG)"/></g>
+          ${block(540, 1250, 1)}${block(280, 1360, 2)}${block(800, 1440, 3)}
+          ${onTop(540, 1250, "a8g", 0.42)}${onTop(280, 1360, "a8s", 0.42)}${onTop(800, 1440, "a8b", 0.42)}`);
+      ATH.g.pants = "#2a2f45"; ATH.s.pants = "#26303a"; ATH.b.pants = "#3a2a22"; ATH.g.shoes = ATH.s.shoes = ATH.b.shoes = SW;
+      X.put("a8g", X.person("pg", 1, ATH.g)); X.put("a8s", X.person("ps", 1, ATH.s)); X.put("a8b", X.person("pb", 1, ATH.b));
+      standBody("pg", ATH.g); standBody("ps", ATH.s); standBody("pb", ATH.b);
+      const medal = (grad) => `<g transform="translate(0 380)"><path d="M-70 -120 L-14 10 M70 -120 L14 10" stroke="#d63454" stroke-width="26"/><circle cy="40" r="52" fill="url(#${grad})" stroke="${OL}" stroke-width="7"/><circle cy="40" r="30" fill="none" stroke="${OL}" stroke-width="4" opacity=".35"/></g>`;
+      document.getElementById("pg-body").insertAdjacentHTML("beforeend", medal("goldM"));
+      document.getElementById("ps-body").insertAdjacentHTML("beforeend", medal("silvM"));
+      document.getElementById("pb-body").insertAdjacentHTML("beforeend", medal("bronM"));
+      // S9 two-shot, full bodies on the stadium floor: silver (left, sulking under her own rain cloud) and bronze (right, grinning, sparkles)
+      X.put("two9", `<g transform="translate(730 1010)"><circle r="380" fill="url(#ambG)"/></g>
+          <ellipse cx="290" cy="1702" rx="170" ry="22" fill="#000" opacity=".25"/><ellipse cx="730" cy="1702" rx="170" ry="22" fill="#000" opacity=".25"/>
+          ${onTop(290, 1700, "a9s", 0.75)}${onTop(730, 1700, "a9b", 0.76)}
+          <g id="cloud9" transform="translate(290 630)"><ellipse rx="150" ry="60" fill="#5a628f" stroke="${OL}" stroke-width="7"/><ellipse cx="-70" cy="-30" rx="80" ry="58" fill="#5a628f" stroke="${OL}" stroke-width="7"/><ellipse cx="60" cy="-40" rx="90" ry="66" fill="#5a628f" stroke="${OL}" stroke-width="7"/><ellipse rx="146" ry="56" fill="#5a628f"/>
+            ${[...Array(6)].map((_, i) => `<path id="rn9_${i}" d="M0 0 L-6 34" stroke="#9fd0ff" stroke-width="8" stroke-linecap="round"/>`).join("")}</g>
+          ${[...Array(5)].map((_, i) => `<path id="sp9_${i}" d="M0 -30 L8 -8 L30 0 L8 8 L0 30 L-8 8 L-30 0 L-8 -8Z" fill="#ffe8a8" stroke="${OL}" stroke-width="4"/>`).join("")}`);
+      X.put("a9s", X.person("ps9", 1, ATH.s)); X.put("a9b", X.person("pb9", 1, ATH.b));
+      standBody("ps9", ATH.s); standBody("pb9", ATH.b);
+      document.getElementById("ps9-body").insertAdjacentHTML("beforeend", medal("silvM"));
+      document.getElementById("pb9-body").insertAdjacentHTML("beforeend", medal("bronM"));
+
+      // ---------- life ----------
+      const W = (t, a, b) => t >= a - 0.05 && t < b + 0.05;
+      const talk = (t, a, b) => (t > a && t < b ? 0.3 + 0.55 * Math.abs(Math.sin(t * 16)) : 0);
+      const say = (t, i) => talk(t, S1[i - 1].start - 0.03, S1[i - 1].end + 0.03);
+      X.life((t) => {
+        // night street (S1 and S10 share one clock: tt = seconds from frame 0, negative in S10 = just before the loop point)
+        const street = (pre, bus, rd, tt, t) => {
+          const bx = 990 + tt * 200, rx = 235 + tt * 60, fr = (x) => ((x % 1) + 1) % 1;   // the bus pulls away faster than she runs
+          T(`${bus}p`, `translate(${bx.toFixed(1)} ${(1505 + Math.sin(t * 13) * 2).toFixed(1)})`);
+          [`${bus.replace("bus", "b")}w0`, `${bus.replace("bus", "b")}w1`].forEach((id) => T(id, `rotate(${(tt * 520).toFixed(1)})`));
+          for (let i = 0; i < 6; i++) { const k = fr(tt * 1.6 + i / 6); X.attr(`ex${pre}_${i}`, "opacity", (0.5 * (1 - k)).toFixed(2)); T(`ex${pre}_${i}`, `translate(${(bx - 470 - k * 170).toFixed(1)} ${(1440 - k * 70).toFixed(1)}) scale(${(0.6 + k).toFixed(2)})`); }
+          T(`${rd}p`, `translate(${rx.toFixed(1)} 1760)`);
+          const st = Math.sin(t * 16);
+          X.figLife(rd, t, { mode: "stand", lean: 12, mouth: pre === "1" ? (say(t, 1) || 0.35) : 0.45, smile: -0.4, eyes: 1.2, brow: 0.8, look: [6, -2],
+            arms: { A: [-96 + Math.sin(t * 9) * 4, -6], B: [40 + 10 * st, -70] }, legs: { A: [-32 + 8 * st, 16], B: [30 - 8 * st, 34] } });
+          for (let i = 0; i < 4; i++) T(`sl${pre}_${i}`, `translate(${(rx - 150 - fr(tt * 3 + i * 0.27) * 120).toFixed(1)} ${1430 + i * 70})`);
+        };
+        if (W(t, C[0], C[1])) street("1", "bus1", "rd1", t, t);
+        if (t >= C[9] - 0.05) { street("10", "bus10", "rd10", t - D, t); const sb = document.getElementById("subs"); if (sb && t >= C[9] - 0.02) sb.style.opacity = 0; }
+        if (W(t, C[1], C[2])) {
+          const q = X.sm(C[1], C[2] + 0.2, t);
+          T("br2p", `translate(${(540 + Math.sin(t * 10) * 1.5).toFixed(1)} ${(1330 - q * 330).toFixed(1)}) scale(${(0.9 - q * 0.62).toFixed(3)})`);
+          const drop = X.sm(C[2] - 0.6, C[2], t);
+          T("hand2p", `translate(${(60 + Math.sin(t * 23) * 4).toFixed(1)} ${(1500 + drop * 140).toFixed(1)}) rotate(${(-drop * 8).toFixed(2)})`);
+        }
+        if (W(t, C[2], C[3])) {
+          const d = t - C[2];
+          T("door3p", `translate(${(d * 70).toFixed(1)} 0)`);         // the door (and her handprint) slide away
+          for (let i = 0; i < 8; i++) T(`ml3_${i}`, `translate(${((i * 211 + d * 1300) % 1200 - 160).toFixed(1)} ${780 + i * 140})`);
+          const sh = say(t, 2), hit = t > w(2, 3) - 0.05 && t < w(2, 3) + 0.35;
+          X.personLife("rd3", t, { open: 0.5, smile: -0.8, mw: 56, brow: -1.0, lid: 0.22, pupil: 0.7, gaze: [16, 4], tilt: hit ? -7 : -3, noBlink: true });
+          X.attr("rd3-mouthG", "transform", `translate(0 128) scale(${sh ? 1.0 + 0.12 * Math.abs(Math.sin(t * 15)) : 0.8})`);
+          X.attr("rd3-mouth", "d", "M-62 18 Q0 -14 62 18 Q66 96 0 104 Q-66 96 -62 18Z"); X.attr("rd3-teeth", "opacity", 0); X.attr("rd3-mouth", "fill", "#5a1520"); X.attr("rd3-mouth", "stroke", "#c8324a"); X.attr("rd3-mouth", "stroke-width", "10");
+          T("rd3p", hit ? `translate(${(Math.sin(t * 70) * 6).toFixed(1)} 0)` : "");
+        }
+        if (W(t, C[3], C[4])) {
+          const d = t - C[3];
+          X.figLife("rd4", t, { mode: "stand", smile: -0.6, mouth: 0, eyes: 1, lid: 0.35, brow: -0.2, look: [6, 3], arms: { A: [8, -6], B: [-8, -6] }, legs: { A: [-5, 4], B: [5, 4] } });
+          T("gbus4p", `translate(${(470 + Math.sin(t * 1.4) * 8).toFixed(1)} ${(1630 + Math.sin(t * 9) * 2).toFixed(1)}) scale(1.2)`);
+          ["gb4w0", "gb4w1"].forEach((id) => T(id, `rotate(${(d * 300).toFixed(1)})`));
+          X.personLife("gw4", t, { smile: 1, open: 0.35, mw: 60, brow: 0.6, gaze: [6, -2], tilt: -4 });
+          T("gwh4r", `rotate(${(Math.sin(t * 10) * 25).toFixed(1)} 0 26)`);
+          X.attr("prog4", "width", (10 + ((d * 0.9) % 1) * 590).toFixed(1));   // the replay loops
+        }
+        if (W(t, C[4], C[5])) {
+          const d = t - C[4];
+          for (let i = 0; i < 5; i++) { const g = X.sm(C[4] - 0.05 + i * 0.32, C[4] + 0.25 + i * 0.32, t), pul = i === 4 ? 1 + 0.03 * Math.sin(t * 14) * g : 1;
+            T(`bar5_${i}`, `translate(0 1290) scale(1 ${(Math.max(0.001, g) * pul).toFixed(3)})`); }
+          const sp = X.sm(C[4] + 1.5, C[4] + 1.8, t);
+          X.attr("spk5p", "opacity", sp.toFixed(2)); T("spk5p", `translate(540 ${(690 - 8 * Math.abs(Math.sin(t * 12))).toFixed(1)}) scale(${(0.6 + 0.6 * sp).toFixed(3)})`);
+          for (let i = 0; i < 3; i++) X.attr(`sw5_${i}`, "opacity", (0.35 + 0.65 * Math.abs(Math.sin(t * 9 - i))).toFixed(2));
+        }
+        if (W(t, C[5], C[6])) {
+          const k = X.sm(w(5, 6) - 0.2, w(5, 7) + 0.4, t);              // "twenty minutes": the minute hand spins round
+          T("cS6", `rotate(${(k * 120 + Math.sin(t * 2) * 1).toFixed(1)})`); T("hS6", `rotate(${(300 + k * 10).toFixed(1)})`);
+          const a = (k * 120 - 0.01) * Math.PI / 180;
+          X.attr("arc6", "d", `M0 -150 A150 150 0 0 1 ${(150 * Math.sin(a)).toFixed(1)} ${(-150 * Math.cos(a)).toFixed(1)}`);
+          T("clock6p", `translate(780 ${(640 + Math.sin(t * 1.6) * 6).toFixed(1)})`);
+          const gs = t > S1[4].start - 0.1 && t < S1[4].start + 0.5;
+          X.figLife("rd6", t, { mode: "stand", flip: false, mouth: say(t, 5), smile: 0.1, eyes: gs ? 1.4 : 1.1, brow: gs ? 1 : 0.5, look: [8, -8], arms: { A: [-35, -110], B: [-10, -20] }, legs: { A: [-80, 85], B: [-75, 90] } });
+        }
+        if (W(t, C[6], C[7])) {
+          const sh = X.sm(w(6, 0) - 0.05, w(6, 1) + 0.05, t) * (1 - X.sm(w(6, 1) + 0.9, w(6, 1) + 1.4, t));   // shrug on "shrug."
+          X.personLife("rd7", t, { open: say(t, 6) ? 0.15 : 0, smile: 0.35, mw: 46, brow: 0.2 + 0.8 * sh, lid: 0.15, pupil: 0.9, gaze: [-8, -6], tilt: 9 * sh });
+          T("rd7-body", `translate(0 ${(-34 * sh + Math.sin(t * 2) * 3).toFixed(1)})`);
+          T("rd7arms", `translate(0 ${(260 * (1 - sh)).toFixed(1)})`);
+          const tv = X.sm(w(6, 2) - 0.25, w(6, 2) + 0.05, t);
+          X.attr("tv7p", "opacity", tv.toFixed(2)); T("tv7p", `translate(560 ${(560 - 20 * (1 - tv)).toFixed(1)}) scale(${(0.8 + 0.2 * tv).toFixed(3)})`);
+          X.attr("flat7", "d", `M-260 138 H${(-260 + 520 * X.sm(w(6, 2), w(6, 4), t)).toFixed(1)}`);
+        }
+        if (W(t, C[7], C[8])) {
+          X.personLife("pg", t, { smile: 0.5, open: 0.05, brow: 0.2, phase: 0.4 });
+          X.personLife("ps", t, { smile: -0.7, open: 0, brow: -0.5, gaze: [-10, 10], tilt: 6, phase: 1.1 });
+          const b = X.sm(w(7, 2) - 0.1, w(7, 2) + 0.2, t);
+          X.personLife("pb", t, { smile: 0.4 + 0.6 * b, open: 0.2 + 0.4 * b, brow: 0.6 * b, gaze: [0, -4], tilt: -4 * b, phase: 2.2 });
+        }
+        if (W(t, C[8], C[9])) {
+          const d = t - C[8];
+          X.personLife("ps9", t, { smile: -1, open: 0.12, mw: 40, brow: -0.8, gaze: [10, 16], tilt: 9, phase: 0.7 });
+          ["ps9-armL", "ps9-armR"].forEach((id) => T(id, `rotate(${(40 + Math.sin(t * 1.5) * 2).toFixed(1)} 227 340)`));   // arms folded, sulking
+          T("ps9-body", `translate(0 ${(26 + Math.sin(t * 1.2) * 4).toFixed(1)})`);
+          const pump = Math.abs(Math.sin((t - C[8]) * 5));
+          ["pb9-armL", "pb9-armR"].forEach((id, k) => T(id, `rotate(${(-166 - 10 * pump + k * 4).toFixed(1)} 227 340)`));   // fist pump
+          X.personLife("pb9", t, { smile: 1, mw: 72, open: 0.75 + 0.05 * Math.sin(t * 5), brow: 0.8, gaze: [-6, -2], tilt: -5 + Math.sin(t * 3) * 2, phase: 1.9 });
+          for (let i = 0; i < 6; i++) T(`rn9_${i}`, `translate(${-110 + i * 44} ${(60 + ((d * 300 + i * 37) % 120)).toFixed(1)})`);
+          const SP = [[600, 760], [890, 720], [960, 980], [610, 1180], [930, 1260]];
+          for (let i = 0; i < 5; i++) T(`sp9_${i}`, `translate(${(SP[i][0] + Math.sin(t * 2 + i) * 10).toFixed(1)} ${(SP[i][1] + Math.cos(t * 1.7 + i) * 10).toFixed(1)}) scale(${(0.7 + 0.5 * Math.abs(Math.sin(t * 5 + i))).toFixed(2)})`);
+        }
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
+      const pop = (sel, at, from = 0.85) => tl.fromTo(sel, { scale: from, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)" }, at);
+      const cam = (id, s0, s1, org, a, b, ease = "sine.inOut") => tl.fromTo(id, { scale: s0, svgOrigin: org }, { scale: s1, svgOrigin: org, duration: b - a, ease }, a);
+      cam("#s1cam", 1.1, 1.16, "420 1450", C[0], C[1]);
+      cam("#s2cam", 1.05, 1.0, "540 1100", C[1], C[2], "sine.out");
+      cam("#s3cam", 1.0, 1.08, "450 900", C[2], C[3]);
+      pop("#c3a", 3.22);
+      cam("#s4cam", 1.03, 1.0, "540 960", C[3], C[4], "sine.out");
+      cam("#s5cam", 1.0, 1.05, "720 1000", C[4], C[5]);
+      pop("#c5a", 7.9, 0.95); pop("#c5b", 8.3, 0.7);
+      cam("#s6cam", 1.0, 1.06, "640 1200", C[5], C[6]);
+      pop("#c6a", 12.07);
+      cam("#s7cam", 1.04, 1.0, "560 1100", C[6], C[7], "sine.out");
+      cam("#s8cam", 1.15, 1.22, "540 1380", C[7], C[8]);
+      pop("#c8a", 16.35);
+      cam("#s9cam", 1.0, 1.05, "520 1100", C[8], C[9]);
+      cam("#s10cam", 1.07, 1.1, "420 1450", C[9], C[10], "sine.out");
+      // freeze + X-ray scan into the Future Split (brand signature)
+      tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, C[3]);
+      tl.fromTo("#scan", { y: -20, opacity: 1 }, { y: 1940, opacity: 1, duration: 0.45, ease: "power1.in", immediateRender: false }, C[3]);
+      tl.set("#scan", { opacity: 0 }, C[3] + 0.46);
+      tl.fromTo("#scan", { y: -20, opacity: 1 }, { y: 1940, opacity: 1, duration: 0.4, ease: "power1.in", immediateRender: false }, C[4]);
+      tl.set("#scan", { opacity: 0 }, C[4] + 0.41);
+      tl.fromTo("#flash", { opacity: 0.35 }, { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, w(6, 2) - 0.25);
+      const gr = { k: 0 };
+      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); document.getElementById("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
+      window.__timelines["main"] = tl;
+      X.tick(0);
+      tl.seek(0);
+    </script>
+  </body>
+</html>
