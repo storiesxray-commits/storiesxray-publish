@@ -1,0 +1,58 @@
+{
+ "lang": "en-us",
+ "tone": "shock",
+ "voice": "xr4",
+ "seed": 4001,
+ "sentences": [
+  [
+   "Her dream vacation looked like THIS.",
+   0.1
+  ],
+  [
+   "[squeals] Paradise, baby!",
+   0.3,
+   "brenda"
+  ],
+  [
+   "Then she actually got there.",
+   0.2
+  ],
+  [
+   "[shouting] Why is it raining SIDEWAYS?!",
+   0.35,
+   "brenda"
+  ],
+  [
+   "[gasps] Psychologists call this the rosy view.",
+   0.15
+  ],
+  [
+   "Before a trip, your brain plays only the highlight reel.",
+   0.3
+  ],
+  [
+   "Researchers tracked cyclists on a three-week California tour.",
+   0.1
+  ],
+  [
+   "During it: rain, exhaustion, annoying teammates.",
+   0.25
+  ],
+  [
+   "A month later? They remembered it as great.",
+   0.3
+  ],
+  [
+   "[laughs] Best. Trip. EVER!",
+   0.3,
+   "brenda"
+  ],
+  [
+   "Your brain cuts the bad parts. Before AND after. [pause]",
+   0.2
+  ]
+ ],
+ "cast": {
+  "brenda": "xr9"
+ }
+}

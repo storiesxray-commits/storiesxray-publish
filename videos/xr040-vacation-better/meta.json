@@ -1,1 +1,218 @@
-{"render_style": "cartoon", "title": "Your vacation looked better in your imagination (Brand Bible season 1 #8)", "status_note": "in production (manual batch 5/12/2026)"}
+{
+ "render_style": "cartoon",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "title": "Why your vacation looked better in your head",
+ "description": "Your vacation looked better in your head, and there's a name for it. In your head: golden sun. In real life: rain blowing sideways. Psychologists call it the rosy view: before a trip your brain plays only the highlight reel, and afterwards it trims the bad parts again.\n\nIn a 1997 study, Terence Mitchell, Leigh Thompson and colleagues followed people before, during and after a Europe trip, a Thanksgiving break and a three-week bicycle tour of California. During the bike trip the riders wrote about rain, exhaustion and annoying companions. Weeks later, they remembered the tour as far better than they had rated it while they were on it.\n\nSources:\n- Mitchell, Thompson, Peterson & Cronk (1997), Temporal adjustments in the evaluation of events: the \"rosy view\", Journal of Experimental Social Psychology: https://www.kellogg.northwestern.edu/academics-research/research/detail/1997/temporal-adjustments-in-the-evaluation-of-events-the-rosy\n- APS Observer, Your vacation is not what you remember: https://www.psychologicalscience.org/observer/vacation-not-what-you-remember\n\nWhat's the trip that was secretly a disaster but you'd swear was amazing?\n\n#rosyview #travel #psychology",
+ "tags": [
+  "vacation looked better in your head",
+  "why vacations are better in your head",
+  "rosy view",
+  "rosy retrospection",
+  "rosy prospection",
+  "vacation expectations vs reality",
+  "why do we remember trips as better",
+  "Mitchell 1997 rosy view study",
+  "travel psychology",
+  "memory bias",
+  "everyday psychology",
+  "X-Ray Everyday",
+  "animated psychology short"
+ ],
+ "pinned_comment": "Drop the trip that was secretly a disaster but you'd swear was amazing. We'll X-ray the next everyday glitch.",
+ "caption_instagram": "The dream vs the actual trip. #rosyview #travel #psychology",
+ "human_angle": "Instead of the generic 'expectations vs reality' meme, it shows the two-sided edit the brain makes (highlight reel before, bad parts cut after) and backs it with the actual 1997 study, including the cyclists' real complaints during the tour (rain, exhaustion, annoying companions) and their rosier memory a month later.",
+ "promise_check": "0:00 the dream beach (golden sun, palms, Brenda in shades); 0:05 the real beach in sideways rain; 0:12 freeze: THE ROSY VIEW; 0:15 highlight reel film strip, the rain frame gets cut; 0:19 3-week California bike tour; 0:23 during: rain, exhaustion, annoying teammates (bars BEFORE high, DURING low); 0:27 a month later: AFTER bar high; 0:30 Brenda at home: 'Best. Trip. EVER!'; 0:33 'cuts the bad parts. Before AND after' and back to the dream beach.",
+ "sources": [
+  {
+   "title": "Temporal adjustments in the evaluation of events: the \"rosy view\" (Mitchell, Thompson, Peterson & Cronk, J. Exp. Soc. Psychol. 1997)",
+   "url": "https://www.kellogg.northwestern.edu/academics-research/research/detail/1997/temporal-adjustments-in-the-evaluation-of-events-the-rosy"
+  },
+  {
+   "title": "Your vacation is not what you remember (APS Observer)",
+   "url": "https://www.psychologicalscience.org/observer/vacation-not-what-you-remember"
+  }
+ ],
+ "notes": "Brand Bible season 1 topic #8 (expectations / rosy view). Mitchell et al. 1997: three studies (12-day Europe tour, Thanksgiving vacation, 3-week California bicycle trip); anticipation and recollection more positive than ratings during the event; cyclists' on-trip accounts: rain, unamusing companions, physical exhaustion; a month later they recalled it as more enjoyable. 'Annoying teammates' = 'unamusing companions'. Bar heights illustrative. Beach, rain and Brenda are dramatization. Cartoon, no real people, no brands. Voices (owner 4/12): narrator xr4 + Brenda xr9 (dialogue). No Exi.",
+ "everyday": {
+  "concept": "The trip in your head was perfect; the real one wasn't, and later you remember it as perfect again.",
+  "emotion": "disappointment, then fond nostalgia",
+  "question": "Why do vacations feel better before and after than during?",
+  "phenomenon": "Rosy view (rosy prospection and rosy retrospection)",
+  "evidence": [
+   "https://www.kellogg.northwestern.edu/academics-research/research/detail/1997/temporal-adjustments-in-the-evaluation-of-events-the-rosy",
+   "https://www.psychologicalscience.org/observer/vacation-not-what-you-remember"
+  ],
+  "closing_line": "Your brain cuts the bad parts. Before AND after.",
+  "human_angle": "The brain edits trips twice: highlight reel before, bad parts trimmed after."
+ },
+ "experiment": {
+  "engine": "cartoon",
+  "universe": "X-Ray Everyday",
+  "format": "brand_bible",
+  "topic_type": "everyday",
+  "duration_bucket": "long",
+  "duration_s": 38.3,
+  "x01": "none",
+  "hook_type": "contradiction",
+  "technique": "Expectation Collapse",
+  "loop": true,
+  "cta": false,
+  "voice": "xr4",
+  "tone": "shock",
+  "opening": "dream_vs_real",
+  "ending": "reveal_loop",
+  "voices": [
+   "xr4",
+   "xr9"
+  ],
+  "multi_voice": true
+ },
+ "brand": {
+  "score": 88,
+  "score_detail": {
+   "identification": 5,
+   "surprise": 4,
+   "evidence": 4,
+   "visual": 5,
+   "share": 5,
+   "differentiation": 4
+  },
+  "x01": "none",
+  "narrator": "xr4",
+  "technique": "Expectation Collapse",
+  "palette": "golden-hour dream beach vs slate-grey storm; coastal road in blue then gold; peach living room; X-ray in Graphite/Mint",
+  "voices": {
+   "narrator": "xr4",
+   "brenda": "xr9"
+  }
+ },
+ "seo": {
+  "keyword": "vacation looked better in your head",
+  "playlist": "X-Ray Everyday: why your brain does that",
+  "title_alts": [
+   "The rosy view: why trips are better before and after",
+   "Your dream vacation vs the real one (psychology)"
+  ],
+  "questions": [
+   {
+    "q": "Why do vacations feel better before and after than during?",
+    "a": "The 'rosy view' (Mitchell et al., 1997): people anticipate and remember trips more positively than they rate them while they are on them, because small hassles fade from memory."
+   },
+   {
+    "q": "What did the California bike trip study find?",
+    "a": "Cyclists on a three-week California tour complained about rain, exhaustion and companions during the trip, but recalled it as more enjoyable a month later."
+   },
+   {
+    "q": "Is rosy retrospection bad?",
+    "a": "Not necessarily: researchers suggest it may protect well-being, though it can also make people repeat the same disappointing plans."
+   }
+  ],
+  "demand": [
+   {
+    "query": "rosy retrospection",
+    "evidence": "Wikipedia page plus recurring explainers (BPS Psychologist, APS Observer, Psychology in Action)",
+    "url": "https://en.wikipedia.org/wiki/Rosy_retrospection"
+   },
+   {
+    "query": "vacation expectations vs reality",
+    "evidence": "Long-running viral meme format and articles on the rosy view",
+    "url": "https://bps.org.uk/psychologist/wish-you-were-here"
+   }
+  ]
+ },
+ "thumbnail": {
+  "time": 9.6,
+  "zoom": 1.3,
+  "focus": [
+   0.5,
+   0.68
+  ],
+  "protect": [
+   200,
+   250,
+   880,
+   1040
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "tilt": -2,
+  "text_y": 1080,
+  "glow": "#ff9fc2",
+  "lines": [
+   {
+    "text": "THE DREAM"
+   },
+   {
+    "text": "VS REALITY",
+    "color": "#ff9fc2"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "time": 1.5,
+    "zoom": 1.35,
+    "focus": [
+     0.42,
+     0.66
+    ],
+    "protect": [
+     160,
+     250,
+     900,
+     1040
+    ],
+    "text_y": 1080,
+    "lines": [
+     {
+      "text": "PARADISE?"
+     },
+     {
+      "text": "NOT QUITE",
+      "color": "#D7A968"
+     }
+    ]
+   },
+   {
+    "time": 3.9,
+    "zoom": 1.25,
+    "focus": [
+     0.5,
+     0.68
+    ],
+    "protect": [
+     200,
+     250,
+     880,
+     1040
+    ],
+    "text_y": 1080,
+    "lines": [
+     {
+      "text": "EXPECTATION"
+     },
+     {
+      "text": "VS REALITY",
+      "color": "#ff9fc2"
+     }
+    ]
+   }
+  ],
+  "pick": 0,
+  "saturation": 1.08,
+  "contrast": 1.05,
+  "design_note": "HUMAN.md §2: text at the BOTTOM in pink (xr038: mint bottom; xr036/xr037: top), no circle/rays/badge; Brenda shouting in the sideways storm."
+ },
+ "qa_words_ok": [
+  "cronk"
+ ]
+}

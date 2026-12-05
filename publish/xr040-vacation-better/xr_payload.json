@@ -1,0 +1,50 @@
+{
+  "content_id": "xr-040",
+  "repo_id": "xr040-vacation-better",
+  "sha256": "55f7d633b03c904e10d2465dc3da96da7ee5874dcfb7b0f1daa8e05e5fb9463f",
+  "file_size_bytes": 24177966,
+  "duration_seconds": 38.455,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 29.983,
+  "video_bit_rate": 4893637,
+  "faststart": true,
+  "title_youtube": "Why your vacation looked better in your head",
+  "description_youtube": "Your vacation looked better in your head, and there's a name for it. In your head: golden sun. In real life: rain blowing sideways. Psychologists call it the rosy view: before a trip your brain plays only the highlight reel, and afterwards it trims the bad parts again.\n\nIn a 1997 study, Terence Mitchell, Leigh Thompson and colleagues followed people before, during and after a Europe trip, a Thanksgiving break and a three-week bicycle tour of California. During the bike trip the riders wrote about rain, exhaustion and annoying companions. Weeks later, they remembered the tour as far better than they had rated it while they were on it.\n\nSources:\n- Mitchell, Thompson, Peterson & Cronk (1997), Temporal adjustments in the evaluation of events: the \"rosy view\", Journal of Experimental Social Psychology: https://www.kellogg.northwestern.edu/academics-research/research/detail/1997/temporal-adjustments-in-the-evaluation-of-events-the-rosy\n- APS Observer, Your vacation is not what you remember: https://www.psychologicalscience.org/observer/vacation-not-what-you-remember\n\nWhat's the trip that was secretly a disaster but you'd swear was amazing?\n\n#rosyview #travel #psychology",
+  "caption_instagram": "The dream vs the actual trip. #rosyview #travel #psychology",
+  "tags": [
+    "vacation looked better in your head",
+    "why vacations are better in your head",
+    "rosy view",
+    "rosy retrospection",
+    "rosy prospection",
+    "vacation expectations vs reality",
+    "why do we remember trips as better",
+    "Mitchell 1997 rosy view study",
+    "travel psychology",
+    "memory bias",
+    "everyday psychology",
+    "X-Ray Everyday",
+    "animated psychology short"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Temporal adjustments in the evaluation of events: the \"rosy view\" (Mitchell, Thompson, Peterson & Cronk, J. Exp. Soc. Psychol. 1997)",
+      "url": "https://www.kellogg.northwestern.edu/academics-research/research/detail/1997/temporal-adjustments-in-the-evaluation-of-events-the-rosy"
+    },
+    {
+      "title": "Your vacation is not what you remember (APS Observer)",
+      "url": "https://www.psychologicalscience.org/observer/vacation-not-what-you-remember"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "16:13",
+  "checks_failed": []
+}
