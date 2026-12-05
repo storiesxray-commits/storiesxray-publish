@@ -44,6 +44,21 @@ def colorsig(path):
     im = Image.open(path).convert("RGB").resize((8, 14))
     b = im.tobytes(); return [tuple(b[i:i+3]) for i in range(0, len(b), 3)]
 
+def thumb_text_zone(path):
+    """Zona del texto grande de la miniatura ('arriba'/'medio'/'abajo', o None si no se distingue).
+    Busca píxeles claros pegados a borde negro grueso (letra de thumbnail.py con stroke 18 px)."""
+    from PIL import Image, ImageChops, ImageFilter
+    im = Image.open(path).convert("L").resize((270, 480))
+    thick = im.point(lambda v: 255 if v < 30 else 0).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(5))
+    txt = ImageChops.multiply(thick, im.point(lambda v: 255 if v > 200 else 0))
+    def band(a, b):
+        c = txt.crop((0, int(480 * a), 270, int(480 * b)))
+        return c.histogram()[255] / (c.size[0] * c.size[1])
+    vals = [band(0.05, 0.38), band(0.38, 0.6), band(0.6, 0.78)]
+    if max(vals) < 0.002:
+        return None
+    return ("arriba", "medio", "abajo")[vals.index(max(vals))]
+
 def ham(a, b):
     return sum(x != y for x, y in zip(a, b)) / len(a)
 
@@ -116,6 +131,21 @@ def audit(vs, focus=None):
     pos = Counter((v["thumbcfg"].get("text_y", 0) // 300, v["thumbcfg"].get("badge_x", 0) // 300) for v in vs if v["thumbcfg"])
     if pos and len(vs) >= 5 and pos.most_common(1)[0][1] >= 0.6 * len(vs):
         flag("AMARILLO", "texto y sello siempre en el mismo lugar", str(pos.most_common(1)[0]), [v["id"] for v in vs])
+    # posición REAL del texto, medida en la imagen (auditoría 4/12/2026: `text_y` no sirve, thumbnail.py lo
+    # mueve por `protect`; texto ARRIBA en 12 de 13 miniaturas xr024–xr036, cuarta auditoría seguida).
+    # 3 seguidos con el texto en la misma zona = ROJO (HUMAN.md §2: variar lado del texto).
+    zoned = [(v["id"], thumb_text_zone(v["thumb"])) for v in vs if v["thumb"]]
+    runs, run = [], []
+    for vid, z in zoned:
+        if run and z and run[-1][1] == z:
+            run.append((vid, z))
+        else:
+            runs.append(run); run = [(vid, z)] if z else []
+    runs.append(run)
+    for run in runs:
+        if len(run) >= 3:
+            flag("ROJO", "texto de miniatura en la misma zona 3 seguidos",
+                 f"texto {run[-1][1]} en {len(run)} seguidas (HUMAN.md §2: máx. 2)", [x[0] for x in run])
 
     # 2. Fórmulas repetidas en textos
     def repeated(field, label, n=2, k=3, level="AMARILLO"):
