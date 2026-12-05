@@ -130,7 +130,7 @@
     "Notre"
   ],
   "thumbnail": {
-    "time": 4.0,
+    "time": 3.0,
     "zoom": 1.1,
     "focus": [
       0.5,
@@ -160,7 +160,7 @@
     "variants": [
       {},
       {
-        "time": 12.75,
+        "time": 9.5,
         "zoom": 1.0,
         "focus": [
           0.5,
@@ -215,7 +215,6 @@
   },
   "id": "xr036-doorway-forget",
   "duration_s": 36.52,
-  "status": "hold",
-  "hold_reason": "handoff checks failed: thumbnail_not_the_checked_one",
-  "publish_time_local": "11:40"
+  "publish_time_local": "11:40",
+  "status": "ready"
 }

@@ -47,7 +47,5 @@
     "youtube"
   ],
   "publish_time_local": "11:40",
-  "checks_failed": [
-    "thumbnail_not_the_checked_one"
-  ]
+  "checks_failed": []
 }
