@@ -214,7 +214,8 @@
     "design_note": "HUMAN.md §2: (b)/(d) no circle/rays/badge/box; Dana frozen inside the glowing mint doorway (brand X-ray look), 2 words at the TOP, cool graphite-olive frame (xr034: warm roll pile, xr035 hyperframes)."
   },
   "id": "xr036-doorway-forget",
-  "duration_s": 49.39,
-  "status": "ready",
-  "publish_time_local": "12:58"
+  "duration_s": 36.52,
+  "status": "hold",
+  "hold_reason": "handoff checks failed: thumbnail_not_the_checked_one",
+  "publish_time_local": "11:40"
 }

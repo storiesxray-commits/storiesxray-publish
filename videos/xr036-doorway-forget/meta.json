@@ -30,7 +30,7 @@
  "pinned_comment": "What's the tiny everyday glitch that happens to you all the time? Tell us the situation and we'll put it under the X-ray.",
  "caption_instagram": "You walked in for something. The doorway took it. #doorwayeffect #memory",
  "human_angle": "Instead of the usual 'blame the doorway' trivia, it shows the honest version: the brain closes the old room like a finished scene, the lab compared a doorway against the same walk in one room, and a 2021 replication says it mostly bites when your head is already busy, so forgetting is your brain turning the page, not failing.",
- "promise_check": "0:00 Dana frozen just inside the kitchen, 'YOU CAME IN FOR... WHAT?'; 0:05 ten seconds earlier she knew (scissors); 0:11 she steps through the doorway and time stops; 0:13 EVENT BOUNDARY with the doorway glowing (thumbnail frame); 0:17 the living room is closed like a finished scene (clapperboard); 0:22 her scissors plan is filed back there; 0:25-0:34 lab: the doorway walker forgets, the one-room walker keeps it; 0:34 busy head forgets more; 0:39-0:44 'Your memory didn't fail. It just turned the page.'",
+ "promise_check": "0:00 Dana frozen in the kitchen, 'YOU CAME IN FOR... WHAT?'; 0:02 she shouts 'And now it's gone'; 0:04 ten seconds earlier she knew (scissors); 0:08 she steps through the doorway and time stops; 0:10 EVENT BOUNDARY; 0:13 the living room closes like a finished scene; 0:16 her plan is filed back there; 0:19-0:26 lab: the doorway walker forgets, the one-room walker keeps it; 0:26 busy head forgets more; 0:29-0:33 'Your memory didn't fail' / Dana laughs 'It just turned the page.'",
  "sources": [
   {
    "title": "Walking through doorways causes forgetting, new research shows (University of Notre Dame, Radvansky)",
@@ -41,7 +41,7 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7938580"
   }
  ],
- "notes": "Brand Bible season 1 topic #1 (doorway effect). Radvansky, Krawietz & Tamplin 2011 (Quarterly Journal of Experimental Psychology; Notre Dame release): more forgetting after a doorway than after the same distance in one room, virtual and real; going back to the first room did not restore memory, so the script does NOT say 'walk back and you'll remember'. McFadyen et al. 2021 (BMC Psychology, 4 experiments): no overall effect; it only showed up (as false alarms) under heavy working-memory load -> the script says 'can', 'in lab tests' and 'hits hardest when your head is already busy'. 'Ten seconds' and the scissors are dramatization. Cartoon, no real people, no brands. Audio: script.json gain_db lowers sentences 1, 8 and 13 by 2-3 dB (spiky onsets in the take made the AAC encode overshoot to +0.6 dBTP); the take itself is untouched.",
+ "notes": "Brand Bible season 1 topic #1 (doorway effect). Radvansky, Krawietz & Tamplin 2011 (Quarterly Journal of Experimental Psychology; Notre Dame release): more forgetting after a doorway than after the same distance in one room, virtual and real; going back to the first room did not restore memory, so the script does NOT say 'walk back and you'll remember'. McFadyen et al. 2021 (BMC Psychology, 4 experiments): no overall effect; it only showed up (as false alarms) under heavy working-memory load -> the script says 'can', 'in lab tests' and 'hits hardest when your head is already busy'. 'Ten seconds' and the scissors are dramatization. Cartoon, no real people, no brands. Voices (owner 4/12): narrator xr4 + Dana xr7 (dialogue).",
  "everyday": {
   "concept": "You walk into the kitchen and the reason is gone.",
   "emotion": "frustration, a little embarrassment",
@@ -60,16 +60,21 @@
   "format": "brand_bible",
   "topic_type": "everyday",
   "duration_bucket": "long",
-  "duration_s": 49.4,
+  "duration_s": 36.5,
   "x01": "none",
   "hook_type": "situation",
   "technique": "Reality Freeze",
   "loop": true,
   "cta": false,
-  "voice": "xr11",
-  "tone": "mystery",
+  "voice": "xr4",
+  "tone": "shock",
   "opening": "situation_you",
-  "ending": "question_next"
+  "ending": "question_next",
+  "voices": [
+   "xr4",
+   "xr7"
+  ],
+  "multi_voice": true
  },
  "brand": {
   "score": 87,
@@ -82,9 +87,13 @@
    "differentiation": 4
   },
   "x01": "none",
-  "narrator": "xr11",
+  "narrator": "xr4",
   "technique": "Reality Freeze",
-  "palette": "plum living room + butter-yellow kitchen at dusk; X-ray in Graphite/Mint; lab in cool white"
+  "palette": "plum living room + butter-yellow kitchen at dusk; X-ray in Graphite/Mint; lab in cool white",
+  "voices": {
+   "narrator": "xr4",
+   "dana": "xr7"
+  }
  },
  "seo": {
   "keyword": "walked into a room and forgot why",
@@ -131,7 +140,7 @@
   "Notre"
  ],
  "thumbnail": {
-  "time": 4.0,
+  "time": 3.0,
   "zoom": 1.1,
   "focus": [
    0.5,
@@ -161,7 +170,7 @@
   "variants": [
    {},
    {
-    "time": 12.75,
+    "time": 9.5,
     "zoom": 1.0,
     "focus": [
      0.5,
