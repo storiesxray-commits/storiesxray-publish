@@ -1,4 +1,4 @@
-// xr030-diner-moose (USELESS FACTS, owner 27/11/2026): "Splitting the check won't save you." A bull moose (up to ~1,600 lb,
+// xr030-diner-moose (USELESS FACTS, owner 27/11/2026; opening/closing re-done 5/12 by the human-channel audit): "One booth. One check." A bull moose (up to ~1,600 lb,
 // up to 35 mph, Alaska Department of Fish and Game) crashes through the diner window onto the friend who splits the check
 // to the cent; then, in the other version, onto the friend who "forgot his wallet". It even leaves a tip.
 // One place: a roadside diner (booth under a big window, counter with stools on the right, neon signs).

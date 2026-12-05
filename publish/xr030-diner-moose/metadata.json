@@ -25,7 +25,7 @@
     "dumb facts",
     "diner"
   ],
-  "pinned_comment": "The moose tipped 20%. Your friend did not.",
+  "pinned_comment": "Checked this one twice: Alaska Fish and Game lists big bulls at 1,200 to 1,600 lb. The tip is the only part we made up.",
   "series": "Useless Facts",
   "caption_instagram": "Splitting the check won't save you. #moose #uselessfacts",
   "sources": [
@@ -39,7 +39,7 @@
     }
   ],
   "human_angle": "Uses the universal group-dinner tension (the friend who splits it to the cent vs the one who 'forgot his wallet') as the setup for the real size and speed of a bull moose, and ends with the moose being the only one who tips.",
-  "promise_check": "0:00 'Splitting the check won't save you'; 0:05 a moose crashes through the diner window; 0:08-0:12 1,600 LB and 35 MPH on screen; 0:17 same moose for the no-wallet friend; 0:19 the moose leaves a tip.",
+  "promise_check": "0:00 'One booth. One check.'; 0:05 a moose crashes through the diner window; 0:08-0:12 1,600 LB and 35 MPH on screen; 0:17 same moose for the no-wallet friend; 0:19 the moose leaves a tip ('This one left a tip.').",
   "experiment": {
     "engine": "cartoon",
     "format": "useless_facts",
@@ -94,27 +94,27 @@
     "ADF"
   ],
   "thumbnail": {
-    "time": 13.3,
-    "zoom": 1.0,
+    "time": 6.4,
+    "zoom": 1.25,
     "focus": [
       0.5,
-      0.55
+      0.6
     ],
     "protect": [
-      120,
-      600,
-      960,
-      1290
+      180,
+      150,
+      900,
+      1260
     ],
     "circle": false,
     "rays": false,
-    "badge": "1,600 LB",
-    "tilt": -4,
-    "text_y": 150,
+    "badge": false,
+    "tilt": -3,
+    "text_y": 1280,
     "lines": [
       {
-        "text": "SAME MOOSE",
-        "box": "#FF3B30"
+        "text": "1,600 LB",
+        "color": "#FFD60A"
       }
     ],
     "glow": "#FF4FA0",
@@ -123,43 +123,27 @@
       {
         "lines": [
           {
-            "text": "IT TIPPED",
-            "color": "#8AF05A"
+            "text": "MOOSE: IN",
+            "color": "#FFFFFF"
           }
-        ],
-        "time": 20.4,
-        "protect": [
-          200,
-          900,
-          900,
-          1400
         ]
       },
       {
         "lines": [
           {
-            "text": "SPLIT CHECK?",
-            "box": "#FF3B30"
+            "text": "SPLIT IT?",
+            "color": "#8AF05A"
           }
-        ],
-        "time": 1.5,
-        "protect": [
-          150,
-          800,
-          930,
-          1350
         ]
       }
     ],
     "pick": 0,
     "saturation": 1.1,
     "contrast": 1.1,
-    "design_note": "HUMAN.md §2: diner red and teal, neon pink glow, new layout.",
-    "badge_x": 560,
-    "badge_y": 1305
+    "design_note": "Auditoría 4-5/12: diseño (d) número gigante, texto ABAJO (xr028/xr029 arriba), sin sello/caja/círculo/rayos, cuadro del choque."
   },
   "id": "xr030-diner-moose",
-  "duration_s": 21.65,
+  "duration_s": 20.62,
   "status": "ready",
-  "publish_time_local": "22:23"
+  "publish_time_local": "16:37"
 }

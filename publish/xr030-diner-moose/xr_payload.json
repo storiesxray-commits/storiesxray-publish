@@ -1,15 +1,15 @@
 {
   "content_id": "xr-030",
   "repo_id": "xr030-diner-moose",
-  "sha256": "92b75d3267f7ee96103a1b2de775530aa78f52ee584c74c8a14bc7a9838ee2af",
-  "file_size_bytes": 13802760,
-  "duration_seconds": 21.655,
+  "sha256": "5759604625e2c65a8fe72f8a6af0dafebddc37bdfba0ff3abe5756588a4c28c0",
+  "file_size_bytes": 13181231,
+  "duration_seconds": 20.621,
   "width": 1080,
   "height": 1920,
   "video_codec": "h264",
   "audio_codec": "aac",
-  "fps": 29.97,
-  "video_bit_rate": 4961845,
+  "fps": 29.969,
+  "video_bit_rate": 4977412,
   "faststart": true,
   "title_youtube": "why the moose left a tip",
   "description_youtube": "A bull moose, a diner window, and the friend who splits the check to the cent.\n\nThe useless facts:\n- A bull moose can weigh up to about 1,600 pounds, according to the Alaska Department of Fish and Game.\n- Moose can run up to 35 miles per hour.\n- Splitting it to the cent is still the right thing to do. The moose agrees: it tipped.\n\nUseless Facts is our series of true facts nobody needed. Which friend are you: the calculator or the one who forgot his wallet?\n\nSources:\n- Alaska Department of Fish and Game, Moose species profile (adult males 1,200 to 1,600 lb): https://www.adfg.alaska.gov/index.cfm?adfg=moose.main\n- Alaska Department of Fish and Game, Moose (can run up to 35 mph): https://www.adfg.alaska.gov/index.cfm?adfg=moose.printerfriendly\n\n#moose #uselessfacts #diner #shorts",
@@ -45,6 +45,6 @@
   "publishing_targets": [
     "youtube"
   ],
-  "publish_time_local": "22:23",
+  "publish_time_local": "16:37",
   "checks_failed": []
 }
