@@ -16,6 +16,27 @@ Si falta algo que no se puede instalar, no producir: dejar el motivo en el resum
 - **Duraciones:** se prueban "short" 15–22 s, "core" 23–32 s y "long" 33–50 s (reemplaza el 28–40 s de §3 y §3c para este modo); nunca la misma franja que el video anterior.
 - Useless Facts queda en pausa (los ya programados en YouTube salen igual). Su análisis del 4/12 queda como dato, no cambia este modo salvo que la dueña lo decida.
 
+## 0c. EL MODELO ES xr040 (dueño, 5/12/2026 — formato único; gana sobre todo lo demás salvo honestidad y calidad)
+"Este es el nuevo formato que quiero; todo lo que se haga ya son estos videos; la calidad tiene que ser suprema, pero ya empezamos a tener una identidad propia."
+
+**El video siempre sale, y sale perfecto, sin bajar el nivel** ("La idea es que siempre salga, sin esperar mi ok. No puede haber ningún error. No quiero que bajemos el nivel de producción: no menos escenas, no dejar ideas muy buenas y muy viralizables porque pensás que no se pueden hacer."):
+- Ambición completa: todas las escenas que la historia necesita, con el nivel de producción de xr040 o más (escenarios, personajes, movimiento, gráficos, efectos, sonido). Prohibido recortar escenas, simplificar planos o evitar ideas para "pasar la revisión".
+- Perfección cuadro por cuadro: revisar cada escena cuadro por cuadro antes del render completo (cuadros densos con ffmpeg, varios por segundo en cada transición y cada texto) y otra vez sobre el mp4 final. Corregir todo: texto cortado o tapado, bordes, superposiciones, personajes rotos, saltos, glitches, desincronización de voz y subtítulos, audio cortado o saturado, errores de dato u ortografía.
+- Si el revisor marca fallas: corregir todo y volver a revisar con un revisor nuevo, todas las rondas que hagan falta. Si una escena se resiste, rehacerla desde cero con la misma ambición (otra forma de construirla), nunca peor ni más pobre. Cambiar de tema solo si un dato no se puede verificar.
+- Nunca dejar un video en hold "para que decida el dueño". Solo si de verdad no da el tiempo de la corrida: hold con `hold_reason` detallado, y la próxima corrida empieza por terminarlo y publicarlo (excepción absoluta, no una salida).
+- El revisor marca FAIL por cualquier defecto que el espectador vería u oiría y exige el nivel de producción de xr040 o superior. Vara: CLAUDE.md y CRAFT §10 (promedio ≥ 8,0, ningún punto < 7), cero defectos visibles.
+
+**Formato único:**
+- El modelo es xr040 (`videos/xr040-vacation-better/`: cartoon, rosy view, diálogo narrador xr4 + Brenda xr9, revisión 8,6). Mirar su script.json, meta.json y cartoon.js antes de escribir: copiar la idea y el nivel, nunca las escenas.
+- Cada tema: algo MUY cotidiano en EE. UU. explicado por la ciencia, con un estudio real citable y 2 fuentes serias. Prueba: "eso me pasa a mí" en el primer segundo y "ahh, por eso" al final.
+- Dos voces en juego, siempre: una vive la situación, pregunta o se queja; la otra explica. Réplicas cortas, reacciones, que se pisen un poco, actuado (etiquetas de eleven_v3 donde suman). Nunca un narrador solo. `script.json` → `"cast"` y 3.er elemento por frase (NEW_VIDEO.md paso 4); subtítulo de otro color por voz (`SPEAKERS`).
+- Ir probando voces: la PAREJA no se repite en los últimos 4 videos (`experiment.voices`). Rotar hombre/mujer, edades y tonadas de `tools/voices.json` según el tema.
+- Juego de movimientos: personajes y cámara siempre en movimiento (corte sueño → realidad, freeze con el nombre del fenómeno, un gráfico que se arma, vuelta al inicio). Nada quieto más de ~1,5 s.
+- Motor: el CONTRARIO al del último video producido (§1d); `experiment.engine`.
+- Humano, no plantilla: escenas, paleta, personajes, estructura de remate, largo (short 15–22 s, core 23–32 s, long 33–50 s; nunca la misma franja que el anterior), miniatura, título, apertura y cierre distintos de los últimos 5 (HUMAN.md). Títulos no todos en Title Case.
+- Sin pedido de suscripción: ni flecha/botón ni frase de follow/subscribe (dueño 5/12: "va a molestar"). `experiment.cta = "none"`. El cierre es la revelación y el loop. El comentario fijado puede invitar a contar situaciones propias. (Gana sobre CRAFT §5 y BRAND_BIBLE "Motor de enganche" punto 4.)
+- Sin Exi (`brand.x01 = "none"`). Overlays mínimos. Títulos y palabras clave en negrita gruesa, grandes y legibles en el celular; subtítulos siempre. Paleta de marca como firma, con colores propios de cada escena.
+
 ## 1. Elegir el tema
 - **`topics/queue_v3.json`** (desde el 16/11/2026): las **100 mejores ideas** calificadas por viralidad extrema. Tomar el ítem `todo` del **nivel de puntaje más alto** (95–100, después 90–94, 85–89, 80–84) y, dentro del nivel, el primero en el orden de la lista. La lista ya viene ordenada así, así que en la práctica es el primer `todo`. `queue.json` y `queue_v2.json` quedaron solo como historial.
 - **Puntaje (regla de la dueña):** `score = 5 × viral + 5 × hook_power` (cada uno de 1 a 10). `viral` = curiosidad universal para EE. UU., ganas de compartir/comentar, que hable del espectador; `hook_power` = cuánto frena el scroll la frase de los primeros 1–2 s. Desde el 18/11/2026 la cola fue purgada: solo quedan temas ultra virales (ver `rule`); el orden de la lista es el orden de producción.
