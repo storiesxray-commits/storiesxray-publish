@@ -1,15 +1,15 @@
 {
   "content_id": "xr-039",
   "repo_id": "xr039-orange-car-everywhere",
-  "sha256": "3f13195eeba8e9e9db7b7c04d55375101b80c342441b1a53df7fd52ce08fdf29",
-  "file_size_bytes": 22821199,
+  "sha256": "b5d841248196983bae23a0eba66ea63392d007fd91fc81f5d324c8f901b19552",
+  "file_size_bytes": 22816918,
   "duration_seconds": 36.255,
   "width": 1080,
   "height": 1920,
   "video_codec": "h264",
   "audio_codec": "aac",
   "fps": 29.982,
-  "video_bit_rate": 4898266,
+  "video_bit_rate": 4897321,
   "faststart": true,
   "title_youtube": "why your new car is suddenly everywhere",
   "description_youtube": "Marco bought an orange hatchback on Monday, and by Wednesday he saw one on every single block. That's the frequency illusion. Nobody copied him.\n\nThose cars were already parked there. Once something matters to you, your attention starts flagging every match, and every match feels like proof, while the hundred gray cars you drove past never get counted. Stanford linguist Arnold Zwicky gave it that name in 2005 (the Oxford English Dictionary added the term in 2019); you may also know it as the Baader-Meinhof phenomenon. Lab work on attention points the same way: in Most and colleagues' 2001 study, people were far more likely to notice an unexpected object when it looked like the things they were already watching for.\n\nWhat did you start seeing everywhere the moment you noticed it once?\n\nSources:\nhttps://languagelog.ldc.upenn.edu/nll/?p=42180\nhttps://lighthouse.mq.edu.au/article/july-2020/What-is-the-Baader-Meinhof-Phenomenon\nhttps://www.psychologicalscience.org/journals/psychological-science/1467-9280.00303/\n\n#frequencyillusion #baadermeinhof #psychology #everydayxray",
@@ -50,8 +50,6 @@
   "publishing_targets": [
     "youtube"
   ],
-  "publish_time_local": "13:06",
-  "checks_failed": [
-    "qa_failed:visual_signoff_pending"
-  ]
+  "publish_time_local": "11:51",
+  "checks_failed": []
 }

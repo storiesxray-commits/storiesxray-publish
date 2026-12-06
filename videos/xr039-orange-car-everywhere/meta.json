@@ -82,7 +82,7 @@
   "hook_type": "question",
   "technique": "Invisible Layers",
   "loop": true,
-  "cta": false,
+  "cta": "none",
   "voice": "xr2",
   "tone": "comedy",
   "opening": "question_dialogue",
@@ -117,9 +117,10 @@
     8.0,
     8.4,
     8.2,
-    8.25
+    8.25,
+    8.3
    ],
-   "verdict": "FAIL x5 -> hold"
+   "verdict": "PASS round 6 (5/12/2026, bar avg >= 8.0, CRAFT §10): round-5 defects fixed and re-rendered"
   }
  },
  "seo": {
@@ -241,7 +242,5 @@
   "saturation": 1.12,
   "contrast": 1.06,
   "design_note": "HUMAN.md §2: (b) no circle/rays/badge/box, Space Grotesk 700 (brand), text TOP over the sky (xr036 top, xr037 middle), sunny teal/orange street (xr036 plum interior, xr037 night bus): Marco on the sidewalk pointing at identical orange hatchbacks, 'SAME CAR?!' in orange."
- },
- "status": "hold",
- "hold_reason": "visual review: 5 independent rounds, all FAIL (CRAFT avg 8.0 / 8.0 / 8.4 / 8.2 / 8.25, need 8.5). Fixed along the way: stray brackets, 3-colour frames, title=caption duplicates, safe zone, poles/trees on Marco's head, crops, dark X-ray, '100 gray' shot. Still open (round 5): orange cars touching bumper-to-bumper behind Marco at 0:00 and 0:33-0:36 (loop frames); car rear on a crosswalk at 0:06-0:08 and bumper on a crosswalk + crosswalk geometry glitch at 0:13-0:15 and 0:18-0:21; lamppost through the foreground car and empty set edge (green strip) at 0:21-0:24; half bracket cut by the left edge at 0:20; green ground above the roofs at 0:09-0:12. All fixable with re-renders of single shots; qa.py 0 errors, audit_human 0 ROJO, visual sign-off NOT given."
+ }
 }

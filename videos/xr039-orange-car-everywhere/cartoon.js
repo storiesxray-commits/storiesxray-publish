@@ -35,19 +35,21 @@ export default function story(E, tm) {
   const ROAD = 3.3;
   const asph = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#4a4f55'; g.fillRect(0, 0, w, h); const r = P.rng(391);
     for (let i = 0; i < 3000; i++) { const v = 50 + r() * 60; g.fillStyle = `rgba(${v},${v + 4},${v + 8},${0.12 + r() * 0.12})`; g.fillRect(r() * w, r() * h, 2 + r() * 3, 2 + r() * 3); } });
-  add(tbox(120, 0.1, ROAD * 2, 1), mat({ map: asph, rep: [24, 2] }), 0, -0.05, 0, E.scene, { cast: false });
+  add(tbox(240, 0.1, ROAD * 2, 1), mat({ map: asph, rep: [48, 2] }), 0, -0.05, 0, E.scene, { cast: false });
   // dashed centre line (double yellow) and parking lines
-  for (const dz of [-0.07, 0.07]) { const ln = add(new THREE.PlaneGeometry(120, 0.08), '#f2c230', 0, 0.004, dz, E.scene, { cast: false, noink: true }); ln.rotation.x = -Math.PI / 2; }
-  for (let x = -58; x < 60; x += 6.4) for (const sz of [-1, 1]) { const ln = add(new THREE.PlaneGeometry(0.1, 1.9), '#e9e6dc', x, 0.004, sz * 2.35, E.scene, { cast: false, noink: true }); ln.rotation.x = -Math.PI / 2; }
+  for (const dz of [-0.07, 0.07]) { const ln = add(new THREE.PlaneGeometry(240, 0.08), '#f2c230', 0, 0.004, dz, E.scene, { cast: false, noink: true }); ln.rotation.x = -Math.PI / 2; }
+  const XW = [-13.7, 15.3], nearXW = (x, m) => XW.some((c) => Math.abs(x - c) < m);
+  for (let x = -96; x < 98; x += 6.4) if (!nearXW(x, 1.6)) for (const sz of [-1, 1]) { const ln = add(new THREE.PlaneGeometry(0.1, 1.9), '#e9e6dc', x, 0.004, sz * 2.35, E.scene, { cast: false, noink: true }); ln.rotation.x = -Math.PI / 2; }
   // crosswalks every block (x = -16, +16): "every single block"
-  for (const cx of [-13.7, 15.3]) for (let z = -2.9; z < 3.0; z += 0.72) { const s = add(new THREE.PlaneGeometry(1.4, 0.42), '#eeeae0', cx, 0.005, z, E.scene, { cast: false, noink: true }); s.rotation.x = -Math.PI / 2; }
+  for (const cx of XW) for (let z = -2.85; z <= 2.9; z += 0.71) { const s = add(new THREE.PlaneGeometry(1.4, 0.42), '#eeeae0', cx, 0.005, z, E.scene, { cast: false, noink: true }); s.rotation.x = -Math.PI / 2; }
   // sidewalks + curbs
   const walk = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#d6cfc1'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(90,80,70,.35)'; g.lineWidth = 3; g.strokeRect(1.5, 1.5, w - 3, h - 3);
     const r = P.rng(392); for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(120,110,95,${0.05 + r() * 0.08})`; g.fillRect(r() * w, r() * h, 2, 2); } });
   for (const sz of [-1, 1]) {
-    add(tbox(120, 0.15, 4.2, 1), mat({ map: walk, rep: [60, 2] }), 0, 0.075, sz * (ROAD + 2.1), E.scene, { cast: false });
-    add(tbox(120, 0.16, 0.14, 1), '#bdb5a6', 0, 0.08, sz * (ROAD + 0.07), E.scene, { cast: false });
+    add(tbox(240, 0.15, 4.2, 1), mat({ map: walk, rep: [120, 2] }), 0, 0.075, sz * (ROAD + 2.1), E.scene, { cast: false });
+    add(tbox(240, 0.16, 0.14, 1), '#bdb5a6', 0, 0.08, sz * (ROAD + 0.07), E.scene, { cast: false });
   }
+  add(tbox(240, 0.14, 8.6, 1), mat({ map: walk, rep: [120, 4] }), 0, 0.07, ROAD + 8.4, E.scene, { cast: false });   // paved plaza up to the near shop row
   add(tbox(160, 0.1, 160, 2), mat({ map: P.grass(393), rep: [40, 40] }), 0, -0.08, 0, E.scene, { cast: false });
 
   // storefront row (generic shop words only, no brands)
@@ -55,8 +57,8 @@ export default function story(E, tm) {
   const FAC = ['#8fb59a', '#efe2c4', '#7d9cc0', '#c46a4a', '#e8c9a0', '#9a8fb8', '#d9a27a', '#6f9a9a'];
   const awn = (c1, c2) => canvasTex(256, 64, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? c1 : c2; g.fillRect(i * 32, 0, 32, h); } });
   const SIGNS = [];
-  const shopRow = (zFront, face, seed) => { const r = P.rng(seed); let x = -60, i = 0;
-    while (x < 60) { const w = 5 + Math.floor(r() * 3), h = 4.2 + r() * 2.6, col = FAC[(i + seed) % FAC.length], cx = x + w / 2, zc = zFront - face * 1.5;
+  const shopRow = (zFront, face, seed) => { const r = P.rng(seed); let x = -100, i = 0;
+    while (x < 100) { const w = 5 + Math.floor(r() * 3), h = 4.2 + r() * 2.6, col = FAC[(i + seed) % FAC.length], cx = x + w / 2, zc = zFront - face * 1.5;
       const g = group(cx, 0, zc, E.scene); if (face < 0) g.rotation.y = Math.PI;
       add(tbox(w - 0.08, h, 3, 1), col, 0, h / 2, 0, g);
       add(tbox(w + 0.1, 0.3, 3.2, 1), '#f3eee2', 0, h + 0.15, 0, g);                       // cornice
@@ -69,13 +71,19 @@ export default function story(E, tm) {
       x += w; i++; } };
   shopRow(-(ROAD + 4.2), 1, 3901);
   shopRow(ROAD + 12.5, -1, 3902);
+  { const r = P.rng(3990), ROOF = ['#b9b2a6', '#a59c90', '#c8c0b2', '#9aa3a8', '#b7a596', '#8f9a97'], WALL = ['#d8c9ae', '#b9c6c9', '#c9a98e', '#a9b8a6', '#d2b8a6', '#9fb0c4'];
+    for (const side of [-1, 1]) for (let row = 0; row < 4; row++) { let x = -100 + r() * 4; const z0 = side < 0 ? -(ROAD + 7.6 + row * 8.5) : ROAD + 15.9 + row * 8.5;
+      while (x < 100) { const w = 5 + r() * 5, d = 5 + r() * 2.5, h = 6 + row * 2.2 + r() * 7, i = Math.floor(r() * 6), g = group(x + w / 2, 0, z0 + side * d / 2, E.scene);
+        add(tbox(w - 0.3, h, d, 1), WALL[i], 0, h / 2, 0, g); add(tbox(w - 0.1, 0.25, d + 0.2, 1), ROOF[i], 0, h + 0.12, 0, g, { cast: false });
+        for (let k = 0; k < Math.floor(h / 1.6) - 1; k++) add(box(w - 1.4, 0.55, 0.04), '#cfdde4', 0, 1.6 + k * 1.6, -side * (d / 2 + 0.02), g, { cast: false, noink: true });
+        x += w + 0.2 + r() * 0.8; } } }
   // trees + street lamps on the far sidewalk; a few on the near side, away from the hero spot
   const tree = (x, z, s = 1) => { const g = group(x, 0.15, z, E.scene); g.scale.setScalar(s); add(cyl(0.09, 0.13, 1.9, 8), '#6a4a2e', 0, 0.95, 0, g);
     const c = add(new THREE.SphereGeometry(0.95, 14, 10), '#5f9a4a', 0, 2.55, 0, g); c.scale.set(1, 0.92, 1); add(new THREE.SphereGeometry(0.6, 12, 8), '#6fae58', 0.45, 2.95, 0.2, g); };
   const slamp = (x, z) => { const g = group(x, 0.15, z, E.scene); add(cyl(0.05, 0.07, 3.6, 8), '#2f3a3a', 0, 1.8, 0, g); add(box(0.5, 0.12, 0.22), '#2f3a3a', 0.2, 3.6, 0, g); add(box(0.3, 0.05, 0.16), glow('#fff4d0', 1.1), 0.3, 3.53, 0, g, { noink: true, cast: false }); };
   for (let x = -55; x < 56; x += 8.5) { if (Math.abs(x) > 6) tree(x, -(ROAD + 1.3), 0.95 + ((x * 7) % 3) * 0.06); if (Math.abs(x + 4.2 - 1) > 4.5) slamp(x + 4.2, -(ROAD + 0.6)); }
-  for (const x of [-26, 9.5, 22]) tree(x, ROAD + 1.4, 1.0);
-  for (const x of [-20, 6.6, 30]) slamp(x, ROAD + 0.55);
+  for (const x of [-26, 9.5]) tree(x, ROAD + 1.4, 1.0);
+  for (const x of [-20]) slamp(x, ROAD + 0.55);   // near-side lamps kept out of the high s08 view
 
   // ================= THE CAR (generic hatchback, front toward local +x) =================
   const CARS = [], BODY = {}, xGlow = glow(MINT, 1.0), xDim = mat('#26323c'), xGray = mat('#a0a8b0'), xAmber = glow(ORANGE, 1.05), xGrayLit = glow('#a3abb3', 0.78);
@@ -106,8 +114,9 @@ export default function story(E, tm) {
     for (const p of car.paint) p.material = M; };
   // parked cars: near curb (z = +2.4, facing +x) and far curb (z = -2.4, facing -x). orange = same model as Marco's
   const GR = ['#8a9097', '#c3c8cc', '#eef0ee', '#2f343b', '#2f4566', '#cdbb98', '#5d636b', '#a7adb3'];
-  const NEAR = [[-3.3, 'O'], [-10.0, 'O'], [5.6, 2], [-16.6, 'O'], [-23.0, 1], [12.0, 3], [-29.6, 4], [18.6, 5], [25.2, 'O'], [-36.0, 6], [31.6, 7], [38.2, 0], [44.8, 1], [51.4, 6], [-42.6, 0], [-49.2, 7]];
-  const FAR = [[2.4, 'O'], [-4.2, 1], [8.8, 5], [-10.8, 'O'], [-17.4, 3], [-24.0, 'O'], [21.8, 6], [-30.6, 2], [28.2, 'O'], [-37.0, 7], [34.6, 1], [41.0, 0], [47.4, 7], [53.8, 2], [-43.4, 1], [-49.8, 0]];
+  // no car within 3.4 m of a crosswalk (nothing parked on the stripes); the far-curb spots behind the hero framing stay gray
+  const NEAR = [[-3.3, 'O'], [-10.0, 'O'], [5.0, 2], [-18.2, 'O'], [-24.6, 1], [11.4, 3], [-31.0, 4], [19.4, 5], [25.8, 'O'], [-37.4, 6], [32.2, 7], [38.6, 0], [45.0, 1], [51.4, 6], [-43.8, 0], [-50.2, 7], [57.8, 2], [64.2, 'O'], [70.6, 4], [-56.6, 3], [-63.0, 'O'], [-69.4, 5]];
+  const FAR = [[2.4, 4], [-3.8, 1], [8.8, 5], [-9.8, 'O'], [-17.4, 3], [-24.0, 'O'], [21.8, 6], [-30.6, 2], [28.2, 'O'], [-37.0, 7], [34.6, 1], [41.0, 'O'], [47.4, 7], [53.8, 2], [-43.4, 1], [-49.8, 0], [60.2, 3], [66.6, 0], [-56.2, 'O'], [-62.6, 6]];
   const parked = [];
   NEAR.forEach(([x, c], i) => parked.push(buildCar({ id: 'n' + i, x, z: 2.5, dir: 1, color: c === 'O' ? ORANGE : GR[c], orange: c === 'O' })));
   FAR.forEach(([x, c], i) => parked.push(buildCar({ id: 'f' + i, x, z: -2.5, dir: -1, color: c === 'O' ? ORANGE : GR[c], orange: c === 'O' })));
@@ -209,7 +218,7 @@ export default function story(E, tm) {
   const OV = {};
   const ovShow = (key, cv, p, wM, o = {}) => { let el = OV[key]; if (!el) { el = document.createElement('img'); el.src = cv.toDataURL(); el.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;z-index:1;filter:drop-shadow(0 6px 6px rgba(16,24,32,.35))'; stage.insertBefore(el, document.getElementById('title')); OV[key] = el; }
     camR.setFromMatrixColumn(E.camera.matrixWorld, 0); const [px, py, pz] = projPx(p), [qx, qy] = projPx([p[0] + camR.x * wM, p[1] + camR.y * wM, p[2] + camR.z * wM]); const W = Math.hypot(qx - px, qy - py) * (o.s ?? 1);
-    if (pz > 1) return; el.style.width = W + 'px'; el.style.transform = `translate(${px - W / 2}px, ${py - W * (cv.height / cv.width) / 2}px)`; el.style.opacity = o.alpha ?? 1; el.dataset.on = '1'; };
+    if (pz > 1) return; if (o.inside && (px - W / 2 < 24 || px + W / 2 > 1056 || py < 200 || py > 1700)) return; el.style.width = W + 'px'; el.style.transform = `translate(${px - W / 2}px, ${py - W * (cv.height / cv.width) / 2}px)`; el.style.opacity = o.alpha ?? 1; el.dataset.on = '1'; };
   // amber corner brackets (flagged)
   const BRK = canvasTex(400, 220, (g, w, h) => { g.strokeStyle = INK; g.lineWidth = 26; g.lineCap = 'round'; const L = 70, m = 18;
     const corners = () => { g.beginPath(); g.moveTo(m, m + L); g.lineTo(m, m); g.lineTo(m + L, m); g.moveTo(w - m - L, m); g.lineTo(w - m, m); g.lineTo(w - m, m + L);
@@ -227,7 +236,7 @@ export default function story(E, tm) {
   const SW0 = SW(false), SW1 = SW(true);
   const drawOv = (t) => { for (const el of Object.values(OV)) el.dataset.on = ''; const s = shotAt(t);
     if (!CLEAN && s === 's07') { const OR = CARS.filter((c) => c.orange && c.g.visible); const order = OR.map((c) => c).sort((a, b) => b.g.position.x - a.g.position.x);
-      order.forEach((c, i) => { const a = wd(7, 1) - 0.1 + i * 0.16, pop = EASE.back(ramp(t, a, a + 0.25)); if (pop > 0) ovShow('b' + c.id, BRK, [c.g.position.x, 0.8, c.g.position.z], 4.6, { s: pop }); }); }
+      order.forEach((c, i) => { const a = wd(7, 1) - 0.1 + i * 0.16, pop = EASE.back(ramp(t, a, a + 0.25)); if (pop > 0) ovShow('b' + c.id, BRK, [c.g.position.x, 0.8, c.g.position.z], 4.6, { s: pop, inside: true }); }); }
     if (!CLEAN && s === 's06') { const on = t > wd(6, 2) + 0.05, pop = EASE.back(ramp(t, T.s06 + 0.1, T.s06 + 0.4)); if (pop > 0) ovShow(on ? 'sw1' : 'sw0', on ? SW1 : SW0, [M0.x - 0.12, 2.5, M0.z], 0.92, { s: pop * (on ? 1 + 0.08 * Math.max(0, 1 - (t - wd(6, 2)) / 0.25) : 1) }); }
     for (const el of Object.values(OV)) if (!el.dataset.on) el.style.opacity = 0; };
 
