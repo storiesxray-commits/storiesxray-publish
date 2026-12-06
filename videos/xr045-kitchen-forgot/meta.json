@@ -1,0 +1,203 @@
+{
+ "render_style": "cartoon",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "title": "Walked into the kitchen and forgot why? Blame the door",
+ "description": "Gus had one job: get the ketchup for his fries. He walked into the kitchen and forgot why, ten seconds and one doorway later.\n\nIn experiments at the University of Notre Dame (Gabriel Radvansky and colleagues), people forgot more after walking through a doorway than after walking the same distance inside one room. The idea: your brain treats a doorway like the end of a scene, and the plan you made in the last room gets filed with that scene. A 2021 replication found the effect is smaller than first reported and shows up mostly when your head is already busy with something else, which is exactly when you're carrying a plan between rooms.\n\nSources:\nhttps://provost.nd.edu/news/walking-through-doorways-causes-forgetting-new-research-shows\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC7938580\n\n#doorwayeffect #memory #psychology",
+ "tags": [
+  "walked into the kitchen and forgot why",
+  "why do i forget why i walked into a room",
+  "doorway effect",
+  "event boundary memory",
+  "why did i come in here",
+  "Radvansky doorway study",
+  "forgetting when you enter a room",
+  "memory psychology",
+  "everyday brain glitch",
+  "X-Ray Everyday",
+  "cartoon psychology"
+ ],
+ "pinned_comment": "Small trick from the same research: say the thing out loud before you leave the room (\"ketchup, ketchup\") so the plan stays in your head and not in the last scene.",
+ "caption_instagram": "He went to the kitchen for one thing. The door had other plans. #doorwayeffect #memory",
+ "human_angle": "Instead of a vague 'your brain forgets', it shows ONE concrete plan (the ketchup) physically staying behind in the living room as a thought bubble while Gus stands in the kitchen with an empty one, so the event-boundary idea is visible in a single picture, then backs it with the Notre Dame doorway tests and an honest note on the replication.",
+ "promise_check": "0:00 Gus in the kitchen with an empty '?' bubble (title's 'forgot why'); 0:06 rewind: he wanted ketchup for his fries; 0:09 he walks through the door; 0:12 doorway = end of a scene (Scene 1 living room / Scene 2 kitchen); 0:15 the ketchup bubble stays behind in the living room; 0:17 Notre Dame tests: through a door = forgot more ('blame the door'); 0:27 he opens the fridge, sees the ketchup and remembers.",
+ "sources": [
+  {
+   "title": "Walking through doorways causes forgetting, new research shows (University of Notre Dame, Radvansky)",
+   "url": "https://provost.nd.edu/news/walking-through-doorways-causes-forgetting-new-research-shows"
+  },
+  {
+   "title": "McFadyen et al. (2021), Walking through doorways causes forgetting: recent findings (replication: effect mainly under extra memory load)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7938580"
+  }
+ ],
+ "notes": "Clear remake of xr036 (owner 6/12/2026: 'no se entiende bien y tiene errores'). xr036's YouTube copy (8bfAPHHTCVs) was set back to private with no publish date by XR-16, not deleted; owner approved remaking it as a new upload as an exception. Facts: Radvansky, Krawietz & Tamplin 2011 (QJEP), Radvansky & Copeland 2006; McFadyen et al. 2021 replication -> effect under load. Script says 'Notre Dame tests ... made people forget more', which matches the original findings; nuance in the description.",
+ "qa_words_ok": [
+  "radvansky",
+  "mcfadyen",
+  "notre"
+ ],
+ "thumb_time": 28.4,
+ "experiment": {
+  "engine": "cartoon",
+  "universe": "X-Ray Everyday",
+  "format": "brand_bible",
+  "topic_type": "everyday",
+  "duration_bucket": "core",
+  "duration_s": 30.7,
+  "x01": "none",
+  "hook_type": "this_happened_to_you",
+  "technique": "Reality Freeze",
+  "loop": false,
+  "cta": "none",
+  "voice": "xr2",
+  "tone": "comedy",
+  "opening": "narrator_situation",
+  "ending": "object_payoff",
+  "voices": [
+   "xr2",
+   "xr4"
+  ],
+  "multi_voice": true,
+  "remake_of": "xr036-doorway-forget"
+ },
+ "brand": {
+  "score": 88,
+  "score_detail": {
+   "identification": 5,
+   "surprise": 4,
+   "evidence": 4,
+   "visual": 5,
+   "share": 5,
+   "differentiation": 3
+  },
+  "x01": "none",
+  "narrator": "xr2",
+  "technique": "Reality Freeze",
+  "palette": "navy living room with a terracotta couch vs a peach kitchen with white cabinets; red ketchup as the one key object; graphite/mint X-ray; gray lab",
+  "voices": {
+   "narrator": "xr2",
+   "gus": "xr4"
+  },
+  "craft_score": {
+   "rounds": [
+    7.7,
+    8.2
+   ],
+   "verdict": "PASS round 2 (6/12/2026, CRAFT §10, clarity 9). Round 1 fixes: labeled ketchup bottle in hand + fridge reveal, scene cards readable and in safe zone, Gus seated properly, stable bubble, kitchen-readable first shot; thumbnail regenerated from the final render"
+  }
+ },
+ "everyday": {
+  "concept": "You walk into a room with a plan and the plan is gone.",
+  "emotion": "'why am I here?' then 'ahh, the door'",
+  "question": "Why do I forget why I walked into a room?",
+  "phenomenon": "Doorway effect (event boundaries)",
+  "evidence": [
+   "https://provost.nd.edu/news/walking-through-doorways-causes-forgetting-new-research-shows",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7938580"
+  ],
+  "closing_line": "KETCHUP! It was ketchup!",
+  "human_angle": "The plan stays in the last room, as a picture."
+ },
+ "seo": {
+  "keyword": "walked into the kitchen and forgot why",
+  "playlist": "X-Ray Everyday: why your brain does that",
+  "title_alts": [
+   "Why you forget why you walked into a room",
+   "The doorway effect, explained with ketchup"
+  ],
+  "questions": [
+   {
+    "q": "Why do I forget what I came into a room for?",
+    "a": "Walking through a doorway can act as an 'event boundary': the brain closes the previous scene and the plan you made there becomes harder to retrieve (Radvansky, Notre Dame)."
+   },
+   {
+    "q": "Is the doorway effect real?",
+    "a": "The original Notre Dame experiments found more forgetting after doorways; a 2021 replication found the effect is smaller and appears mainly when people are already mentally busy."
+   },
+   {
+    "q": "How do I stop forgetting why I entered a room?",
+    "a": "Keep the goal active: say it out loud or hold a reminder while you walk; going back to where you made the plan can also help you retrieve it."
+   }
+  ],
+  "demand": [
+   {
+    "query": "why do i forget why i walked into a room",
+    "evidence": "Perennial query; Scientific American, BBC and Notre Dame coverage of the doorway effect",
+    "url": "https://provost.nd.edu/news/walking-through-doorways-causes-forgetting-new-research-shows"
+   },
+   {
+    "query": "doorway effect",
+    "evidence": "PMC review and replication literature",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7938580"
+   }
+  ]
+ },
+ "thumbnail": {
+  "time": 28.4,
+  "zoom": 1.3,
+  "focus": [
+   0.46,
+   0.55
+  ],
+  "protect": [
+   200,
+   480,
+   900,
+   1060
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "space-grotesk",
+  "tilt": 0,
+  "text_y": 1070,
+  "band": 70,
+  "lines": [
+   {
+    "text": "WHY AM"
+   },
+   {
+    "text": "I HERE?",
+    "color": "#86E8DB"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "BLAME"
+     },
+     {
+      "text": "THE DOOR",
+      "color": "#ff5a4a"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "text": "IT WAS"
+     },
+     {
+      "text": "KETCHUP",
+      "color": "#ff5a4a"
+     }
+    ]
+   }
+  ],
+  "pick": 1,
+  "saturation": 1.1,
+  "contrast": 1.06,
+  "design_note": "HUMAN.md §2: text at the BOTTOM (xr044 top, xr043 middle), Space Grotesk, no circle/rays/badge/glow; Gus remembering, holding the labeled ketchup bottle by the open fridge (frame from the video)."
+ }
+}

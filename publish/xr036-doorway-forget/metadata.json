@@ -216,5 +216,6 @@
   "id": "xr036-doorway-forget",
   "duration_s": 36.52,
   "publish_time_local": "11:40",
-  "status": "ready"
+  "status": "hold",
+  "hold_reason": "owner 6/12/2026: \"no se entiende bien y tiene errores\". YouTube copy 8bfAPHHTCVs set back to private with no publish date by XR-16 (not deleted, not re-uploaded). Remade from scratch as a new, clearer video (xr045); this package must not be queued again."
 }

@@ -1,0 +1,48 @@
+{
+  "content_id": "xr-045",
+  "repo_id": "xr045-kitchen-forgot",
+  "sha256": "1954315898c48b62f8c836e4deb5ee2daae05860c795d469a1d1d59354fee68d",
+  "file_size_bytes": 19466583,
+  "duration_seconds": 30.785,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 29.979,
+  "video_bit_rate": 4926138,
+  "faststart": true,
+  "title_youtube": "Walked into the kitchen and forgot why? Blame the door",
+  "description_youtube": "Gus had one job: get the ketchup for his fries. He walked into the kitchen and forgot why, ten seconds and one doorway later.\n\nIn experiments at the University of Notre Dame (Gabriel Radvansky and colleagues), people forgot more after walking through a doorway than after walking the same distance inside one room. The idea: your brain treats a doorway like the end of a scene, and the plan you made in the last room gets filed with that scene. A 2021 replication found the effect is smaller than first reported and shows up mostly when your head is already busy with something else, which is exactly when you're carrying a plan between rooms.\n\nSources:\nhttps://provost.nd.edu/news/walking-through-doorways-causes-forgetting-new-research-shows\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC7938580\n\n#doorwayeffect #memory #psychology",
+  "caption_instagram": "He went to the kitchen for one thing. The door had other plans. #doorwayeffect #memory",
+  "tags": [
+    "walked into the kitchen and forgot why",
+    "why do i forget why i walked into a room",
+    "doorway effect",
+    "event boundary memory",
+    "why did i come in here",
+    "Radvansky doorway study",
+    "forgetting when you enter a room",
+    "memory psychology",
+    "everyday brain glitch",
+    "X-Ray Everyday",
+    "cartoon psychology"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Walking through doorways causes forgetting, new research shows (University of Notre Dame, Radvansky)",
+      "url": "https://provost.nd.edu/news/walking-through-doorways-causes-forgetting-new-research-shows"
+    },
+    {
+      "title": "McFadyen et al. (2021), Walking through doorways causes forgetting: recent findings (replication: effect mainly under extra memory load)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7938580"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "19:43",
+  "checks_failed": []
+}

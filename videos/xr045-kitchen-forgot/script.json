@@ -1,0 +1,54 @@
+{
+ "lang": "en-us",
+ "tone": "comedy",
+ "voice": "xr2",
+ "seed": 4501,
+ "sentences": [
+  [
+   "You walk into the kitchen... and forget why.",
+   0.15
+  ],
+  [
+   "I came in here for... something?!",
+   0.2,
+   "gus"
+  ],
+  [
+   "Rewind ten seconds. He wanted ketchup.",
+   0.15
+  ],
+  [
+   "Then he walked through this door.",
+   0.1
+  ],
+  [
+   "Your brain treats a doorway like the end of a scene.",
+   0.15
+  ],
+  [
+   "So the ketchup plan stayed in the living room.",
+   0.25
+  ],
+  [
+   "In Notre Dame tests, walking through a doorway made people forget more.",
+   0.3
+  ],
+  [
+   "[gasps] So the door stole my ketchup?",
+   0.15,
+   "gus"
+  ],
+  [
+   "Pretty much. Your memory's fine.",
+   0.2
+  ],
+  [
+   "KETCHUP! It was ketchup! [pause]",
+   0.2,
+   "gus"
+  ]
+ ],
+ "cast": {
+  "gus": "xr4"
+ }
+}
