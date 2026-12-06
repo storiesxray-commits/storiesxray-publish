@@ -1,0 +1,21 @@
+{
+ "lang": "en-us",
+ "tone": "comedy",
+ "voice": "xr8",
+ "seed": 4401,
+ "sentences": [
+  ["Daydreaming about your dream house? Stop.", 0.15],
+  ["[gasps] Excuse me? Porch, pool, two-car garage!", 0.2, "kayla"],
+  ["Picturing it feels like progress. Your body buys it.", 0.1],
+  ["In NYU experiments, rosy daydreams actually drained people's energy.", 0.2],
+  ["Students who fantasized most about a dream job got fewer offers two years later.", 0.3],
+  ["[whispers] So my vision board is sabotaging me?", 0.2, "kayla"],
+  ["Not if you do the math.", 0.1],
+  ["A typical U.S. home: about four hundred seventeen thousand dollars.", 0.1],
+  ["Ten percent down? Forty-two grand.", 0.1],
+  ["Save seven hundred a month, that's five years.", 0.3],
+  ["Five years? [excited] I can do five years!", 0.2, "kayla"],
+  ["Picture the house. Then picture what's in the way. That combo works. [pause]", 0.2]
+ ],
+ "cast": {"kayla": "xr9"}
+}

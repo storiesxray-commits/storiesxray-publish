@@ -1,0 +1,62 @@
+{
+  "content_id": "xr-044",
+  "repo_id": "xr044-dream-house",
+  "sha256": "e677eb64b63fc19e84bf2ec189e62fc371dee0bcabf05394cb314b7a4888471a",
+  "file_size_bytes": 25790747,
+  "duration_seconds": 44.308,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 29.986,
+  "video_bit_rate": 4522728,
+  "faststart": true,
+  "title_youtube": "stop daydreaming about your dream house",
+  "description_youtube": "Wraparound porch, a pool, a two-car garage: Kayla can see every detail of her dream house with her eyes closed. That's the problem.\n\nIn experiments by Heather Kappes and Gabriele Oettingen at NYU (Journal of Experimental Social Psychology, 2011), rosy daydreams about a goal lowered people's energy, measured by a drop in blood pressure, and they got less done. In an earlier study (Oettingen & Mayer, 2002), students who fantasized most about landing a great job sent fewer applications and had fewer offers two years later. What helps instead, in Oettingen's research, is 'mental contrasting': picture the dream, then picture what stands in the way.\n\nThe math in the video is illustrative, not advice: the median existing-home price in the U.S. was $416,700 in October 2026 (NAR); 10% of that is about $42,000; saving $700 a month gets there in about five years, before interest, closing costs or price changes.\n\nSources:\nhttps://bps.org.uk/research-digest/why-positive-fantasies-make-your-dreams-less-likely-come-true\nhttps://www.stern.nyu.edu/experience-stern/news/new-yorker-positive-thinking\nhttps://www.nar.realtor/newsroom/existing-home-sales-decreased-5-5-percent-october-nar-report\nhttps://www.psy.uni-hamburg.de/arbeitsbereiche/paedagogische-psychologie-und-motivation/personen/oettingen-gabriele/dokumente/kappes-oettingen-2011.pdf\nhttps://www.psy.uni-hamburg.de/arbeitsbereiche/paedagogische-psychologie-und-motivation/personen/oettingen-gabriele/dokumente/oettingen-reininger-2016.pdf\n\n#dreamhouse #psychology #motivation #firsthome",
+  "caption_instagram": "Daydreaming about the dream house might be the thing keeping you from it. #psychology #dreamhouse",
+  "tags": [
+    "daydreaming about your dream house",
+    "dream house",
+    "daydreaming about the future",
+    "positive fantasies psychology",
+    "Gabriele Oettingen",
+    "mental contrasting",
+    "WOOP method",
+    "how long to save for a house",
+    "down payment math",
+    "first time home buyer savings",
+    "vision board does it work",
+    "X-Ray Life",
+    "animated psychology"
+  ],
+  "series": "X-Ray Life",
+  "sources": [
+    {
+      "title": "Why positive fantasies make your dreams less likely to come true (BPS Research Digest) on Kappes & Oettingen 2011, J. Exp. Soc. Psychol. 47(4):719-729",
+      "url": "https://bps.org.uk/research-digest/why-positive-fantasies-make-your-dreams-less-likely-come-true"
+    },
+    {
+      "title": "Kappes & Oettingen (2011), Positive fantasies about idealized futures sap energy (PDF)",
+      "url": "https://www.psy.uni-hamburg.de/arbeitsbereiche/paedagogische-psychologie-und-motivation/personen/oettingen-gabriele/dokumente/kappes-oettingen-2011.pdf"
+    },
+    {
+      "title": "NYU Stern on Oettingen & Mayer (2002): students with more positive fantasies about work got fewer job offers and lower salaries two years later",
+      "url": "https://www.stern.nyu.edu/experience-stern/news/new-yorker-positive-thinking"
+    },
+    {
+      "title": "NAR: median existing-home price $416,700, October 2026",
+      "url": "https://www.nar.realtor/newsroom/existing-home-sales-decreased-5-5-percent-october-nar-report"
+    },
+    {
+      "title": "Oettingen & Reininger (2016), The power of prospection: mental contrasting and behavior change (PDF)",
+      "url": "https://www.psy.uni-hamburg.de/arbeitsbereiche/paedagogische-psychologie-und-motivation/personen/oettingen-gabriele/dokumente/oettingen-reininger-2016.pdf"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "13:02",
+  "checks_failed": []
+}

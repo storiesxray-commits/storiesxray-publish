@@ -1,0 +1,221 @@
+{
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Life",
+ "title": "stop daydreaming about your dream house",
+ "description": "Wraparound porch, a pool, a two-car garage: Kayla can see every detail of her dream house with her eyes closed. That's the problem.\n\nIn experiments by Heather Kappes and Gabriele Oettingen at NYU (Journal of Experimental Social Psychology, 2011), rosy daydreams about a goal lowered people's energy, measured by a drop in blood pressure, and they got less done. In an earlier study (Oettingen & Mayer, 2002), students who fantasized most about landing a great job sent fewer applications and had fewer offers two years later. What helps instead, in Oettingen's research, is 'mental contrasting': picture the dream, then picture what stands in the way.\n\nThe math in the video is illustrative, not advice: the median existing-home price in the U.S. was $416,700 in October 2026 (NAR); 10% of that is about $42,000; saving $700 a month gets there in about five years, before interest, closing costs or price changes.\n\nSources:\nhttps://bps.org.uk/research-digest/why-positive-fantasies-make-your-dreams-less-likely-come-true\nhttps://www.stern.nyu.edu/experience-stern/news/new-yorker-positive-thinking\nhttps://www.nar.realtor/newsroom/existing-home-sales-decreased-5-5-percent-october-nar-report\nhttps://www.psy.uni-hamburg.de/arbeitsbereiche/paedagogische-psychologie-und-motivation/personen/oettingen-gabriele/dokumente/kappes-oettingen-2011.pdf\nhttps://www.psy.uni-hamburg.de/arbeitsbereiche/paedagogische-psychologie-und-motivation/personen/oettingen-gabriele/dokumente/oettingen-reininger-2016.pdf\n\n#dreamhouse #psychology #motivation #firsthome",
+ "tags": [
+  "daydreaming about your dream house",
+  "dream house",
+  "daydreaming about the future",
+  "positive fantasies psychology",
+  "Gabriele Oettingen",
+  "mental contrasting",
+  "WOOP method",
+  "how long to save for a house",
+  "down payment math",
+  "first time home buyer savings",
+  "vision board does it work",
+  "X-Ray Life",
+  "animated psychology"
+ ],
+ "pinned_comment": "Oettingen later turned this into a four-step routine she calls WOOP: Wish, Outcome, Obstacle, Plan.",
+ "caption_instagram": "Daydreaming about the dream house might be the thing keeping you from it. #psychology #dreamhouse",
+ "human_angle": "Instead of 'manifest it' or 'just save more', it shows that the daydream itself can drain motivation (NYU blood-pressure experiments, fewer job offers for big fantasizers) and turns the dream house into an honest, concrete number: 10% of the real U.S. median price, $700 a month, about five years, then the dream-plus-obstacle method that actually helps.",
+ "promise_check": "0:00 Kayla daydreams her dream house in a thought cloud; 0:01 'Stop.' (the title's 'stop daydreaming'); 0:07 the dream bar hits 90% while savings stay $0.00; 0:11 X-ray: rosy daydream, energy battery drains, blood pressure drops (NYU experiments); 0:15 fantasizing grads get fewer offers two years later; 0:25 the real number: $416,700 median; 0:29 10% down = $42K; 0:31 $700 a month = 5 years; 0:39 dream + obstacle: the $42K boulder and a staircase of savings jars up to the house.",
+ "sources": [
+  {
+   "title": "Why positive fantasies make your dreams less likely to come true (BPS Research Digest) on Kappes & Oettingen 2011, J. Exp. Soc. Psychol. 47(4):719-729",
+   "url": "https://bps.org.uk/research-digest/why-positive-fantasies-make-your-dreams-less-likely-come-true"
+  },
+  {
+   "title": "Kappes & Oettingen (2011), Positive fantasies about idealized futures sap energy (PDF)",
+   "url": "https://www.psy.uni-hamburg.de/arbeitsbereiche/paedagogische-psychologie-und-motivation/personen/oettingen-gabriele/dokumente/kappes-oettingen-2011.pdf"
+  },
+  {
+   "title": "NYU Stern on Oettingen & Mayer (2002): students with more positive fantasies about work got fewer job offers and lower salaries two years later",
+   "url": "https://www.stern.nyu.edu/experience-stern/news/new-yorker-positive-thinking"
+  },
+  {
+   "title": "NAR: median existing-home price $416,700, October 2026",
+   "url": "https://www.nar.realtor/newsroom/existing-home-sales-decreased-5-5-percent-october-nar-report"
+  },
+  {
+   "title": "Oettingen & Reininger (2016), The power of prospection: mental contrasting and behavior change (PDF)",
+   "url": "https://www.psy.uni-hamburg.de/arbeitsbereiche/paedagogische-psychologie-und-motivation/personen/oettingen-gabriele/dokumente/oettingen-reininger-2016.pdf"
+  }
+ ],
+ "sensitive_review": "Money topic: the video gives no financial advice. The numbers are an illustrative, sourced calculation (NAR median price, 10% down, $700 a month, before interest and closing costs), labeled as such in the description; the behavioral claims cite peer-reviewed studies (Kappes & Oettingen 2011; Oettingen & Mayer 2002; mental contrasting research).",
+ "notes": "Brand Bible season 1 topic #9 (dream -> measurable goal, honest illustrative math). Kappes & Oettingen 2011 (JESP 47:719): positive fantasies lowered energy (systolic blood pressure) and goal attainment vs controls. Oettingen & Mayer 2002 (JPSP): 83 German students; more positive fantasies about the transition to work -> fewer applications, fewer offers, lower salaries 2 years later. Math: 0.10 x 416,700 = 41,670 (~$42K); 41,670 / 700 = 59.5 months (~5 years).",
+ "qa_words_ok": [
+  "kappes",
+  "oettingen",
+  "nyu",
+  "kayla",
+  "woop",
+  "gabriele"
+ ],
+ "thumb_time": 0.8,
+ "experiment": {
+  "engine": "hyperframes",
+  "universe": "X-Ray Life",
+  "format": "brand_bible",
+  "topic_type": "everyday",
+  "duration_bucket": "long",
+  "duration_s": 44.3,
+  "x01": "none",
+  "hook_type": "contradiction",
+  "technique": "Expectation Collapse",
+  "loop": true,
+  "cta": "none",
+  "voice": "xr8",
+  "tone": "comedy",
+  "opening": "narrator_command",
+  "ending": "method_payoff_zoom_loop",
+  "voices": [
+   "xr8",
+   "xr9"
+  ],
+  "multi_voice": true
+ },
+ "brand": {
+  "score": 87,
+  "score_detail": {
+   "identification": 5,
+   "surprise": 4,
+   "evidence": 4,
+   "visual": 5,
+   "share": 4,
+   "differentiation": 4
+  },
+  "x01": "none",
+  "narrator": "xr8",
+  "technique": "Expectation Collapse",
+  "palette": "sage-green studio apartment with morning window light; pastel pink/cream dream cloud; graphite/mint X-ray; blueprint blue for the math; peach dusk hill for the payoff",
+  "voices": {
+   "narrator": "xr8",
+   "kayla": "xr9"
+  },
+  "craft_score": {
+   "rounds": [
+    7.9,
+    8.1,
+    8.3
+   ],
+   "verdict": "PASS round 3 (6/12/2026, CRAFT §10). Fixed: price-tag text overflow, empty blueprint pill, floating busts (desk in s5, Kayla to frame bottom in s12), garage label in safe zone, calculator/phone clear of captions, closed eyes, props inside safe zone"
+  }
+ },
+ "everyday": {
+  "concept": "You can picture your dream house perfectly, but the picture itself can drain the drive to get it.",
+  "emotion": "cozy daydream, then 'wait, really?', then a plan",
+  "question": "Does daydreaming about goals make you less likely to reach them?",
+  "phenomenon": "Positive fantasies sap energy; mental contrasting",
+  "evidence": [
+   "https://bps.org.uk/research-digest/why-positive-fantasies-make-your-dreams-less-likely-come-true",
+   "https://www.stern.nyu.edu/experience-stern/news/new-yorker-positive-thinking"
+  ],
+  "closing_line": "Picture the house. Then picture what's in the way. That combo works.",
+  "human_angle": "The dream feels like progress; the number and the obstacle make it a plan."
+ },
+ "seo": {
+  "keyword": "daydreaming about your dream house",
+  "playlist": "X-Ray Life: dreams, money and decisions",
+  "title_alts": [
+   "Your dream house daydream might be the problem",
+   "How long to save for a house? The honest math"
+  ],
+  "questions": [
+   {
+    "q": "Does daydreaming about your goals help you reach them?",
+    "a": "Not by itself: in NYU experiments (Kappes & Oettingen, 2011), rosy fantasies lowered energy and goal attainment; pairing the dream with its obstacles (mental contrasting) works better."
+   },
+   {
+    "q": "How much is a 10% down payment on a typical U.S. home?",
+    "a": "With the October 2026 median existing-home price of $416,700 (NAR), 10% is about $41,670, roughly $42,000."
+   },
+   {
+    "q": "How long does it take to save $42,000 at $700 a month?",
+    "a": "About 60 months, roughly five years, before interest, closing costs or price changes."
+   }
+  ],
+  "demand": [
+   {
+    "query": "do vision boards work",
+    "evidence": "Recurring articles and debates on vision boards and positive fantasies (BPS Research Digest, NPR, New Yorker coverage of Oettingen)",
+    "url": "https://bps.org.uk/research-digest/why-positive-fantasies-make-your-dreams-less-likely-come-true"
+   },
+   {
+    "query": "how long to save for a house down payment",
+    "evidence": "High-volume personal finance query; NAR monthly median price releases widely covered",
+    "url": "https://www.nar.realtor/newsroom/existing-home-sales-decreased-5-5-percent-october-nar-report"
+   }
+  ]
+ },
+ "thumbnail": {
+  "time": 0.8,
+  "zoom": 1.0,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "protect": [
+   140,
+   545,
+   940,
+   1120
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "anton",
+  "tilt": 0,
+  "text_y": 120,
+  "band": 60,
+  "lines": [
+   {
+    "text": "STOP",
+    "color": "#ff6b5a"
+   },
+   {
+    "text": "DREAMING?"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "DREAM HOUSE?"
+     },
+     {
+      "text": "MATH FIRST",
+      "color": "#86E8DB"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "text": "IT'S"
+     },
+     {
+      "text": "$42K",
+      "color": "#D7A968"
+     }
+    ]
+   }
+  ],
+  "pick": 0,
+  "saturation": 1.1,
+  "contrast": 1.06,
+  "design_note": "HUMAN.md §2: text at the TOP (xr043 middle, xr042 top two back), Anton (xr043 was Space Grotesk), no circle/rays/badge/glow; the dream house cloud as the subject."
+ }
+}
