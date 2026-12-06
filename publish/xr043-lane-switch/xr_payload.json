@@ -1,0 +1,54 @@
+{
+  "content_id": "xr-043",
+  "repo_id": "xr043-lane-switch",
+  "sha256": "293c465574d335b71b19537a409e3fd2e32640dc3747693e86e74aed493d4960",
+  "file_size_bytes": 19113628,
+  "duration_seconds": 30.178,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 29.979,
+  "video_bit_rate": 4933795,
+  "faststart": true,
+  "title_youtube": "You switched lanes and yours stopped",
+  "description_youtube": "Exit 14, late afternoon, and Dale just switched lanes for the third time in his blue convertible. His new lane stops dead. The old one takes off, the minivan with a mattress on the roof included.\n\nIt isn't (only) bad luck. When you pass cars, they slide behind you in a second and vanish from view. When cars pass you, it drags on, right in front of your eyes. Same number of cars, more time spent losing. In a University of Toronto study (Redelmeier and Tibshirani, published in Nature in 1999), driving students watched a highway video filmed from a car: the next lane was actually slightly slower, and 70% still said it was moving faster.\n\nSources:\nhttps://www.sciencedaily.com/releases/1999/08/990830184718.htm\nhttps://magazine.utoronto.ca/leading-edge/perceptions-of-speed-study/\nhttps://people.brandeis.edu/~moshep/Projects/DoTheyReallyMoveFaster/133.redelmeier.pdf\n\n#traffic #psychology #driving #everydayxray",
+  "caption_instagram": "Third lane switch. Third time it stopped. Here's why. #traffic #psychology",
+  "tags": [
+    "switched lanes",
+    "why does the other lane always move faster",
+    "next lane faster illusion",
+    "switching lanes in traffic",
+    "lane changing psychology",
+    "Redelmeier Tibshirani",
+    "traffic illusion",
+    "does changing lanes help",
+    "freeway traffic",
+    "driving psychology",
+    "stuck in traffic",
+    "X-Ray Everyday",
+    "cartoon explainer"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Perceptions of highway speed (ScienceDaily, Sunnybrook / University of Toronto, on Redelmeier & Tibshirani, Nature, 2 Sep 1999)",
+      "url": "https://www.sciencedaily.com/releases/1999/08/990830184718.htm"
+    },
+    {
+      "title": "Stay the course: perceptions of speed study (U of T Magazine): next lane actually slightly slower, 70% of driving students judged it faster",
+      "url": "https://magazine.utoronto.ca/leading-edge/perceptions-of-speed-study/"
+    },
+    {
+      "title": "Are those other drivers really going faster? (Redelmeier & Tibshirani, CHANCE 13(3), 2000): simulation, more seconds overtaken than overtaking with equal passes; 70% of 120 students",
+      "url": "https://people.brandeis.edu/~moshep/Projects/DoTheyReallyMoveFaster/133.redelmeier.pdf"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "18:43",
+  "checks_failed": []
+}

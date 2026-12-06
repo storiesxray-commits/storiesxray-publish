@@ -1,0 +1,59 @@
+{
+ "lang": "en-us",
+ "tone": "comedy",
+ "voice": "xr7",
+ "seed": 4301,
+ "sentences": [
+  [
+   "Third lane switch. Third time it stopped.",
+   0.15,
+   "dale"
+  ],
+  [
+   "His old lane? Flying.",
+   0.2
+  ],
+  [
+   "[shouting] Oh, come ON!",
+   0.3,
+   "dale"
+  ],
+  [
+   "You pass cars? Gone in a blink.",
+   0.1
+  ],
+  [
+   "They pass you? Takes forever.",
+   0.15
+  ],
+  [
+   "Same number of cars?",
+   0.1,
+   "dale"
+  ],
+  [
+   "Same number. Losing just lasts longer.",
+   0.3
+  ],
+  [
+   "In a Toronto study, the next lane was slower.",
+   0.1
+  ],
+  [
+   "Seventy percent still said it was faster.",
+   0.3
+  ],
+  [
+   "[sighs] So I switched for nothing.",
+   0.15,
+   "dale"
+  ],
+  [
+   "Worse. That minivan you passed? Back in front. [pause]",
+   0.2
+  ]
+ ],
+ "cast": {
+  "dale": "xr4"
+ }
+}

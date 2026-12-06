@@ -73,6 +73,15 @@ def render(th):
     cw, ch = W / z, H / z
     x0 = min(max(fx * W - cw / 2, 0), W - cw); y0 = min(max(fy * H - ch / 2, 0), H - ch)
     img = img.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.LANCZOS)
+    # HUMAN.md §2 layout (c) before/after split (5/12/2026): "split": {"time": T2, "focus": [fx, fy], "zoom": z, "at": 960}
+    # -> top half from "time", bottom half from split.time, with an ink + mint seam at y = "at"
+    if th.get("split"):
+        S2 = th["split"]; at = int(S2.get("at", H // 2)); im2 = Image.open(frame_for(float(S2["time"]))).convert("RGB")
+        z2 = max(1.0, min(1.5, float(S2.get("zoom", z)))); f2x, f2y = S2.get("focus", [0.5, 0.5]); cw2, ch2 = W / z2, H / z2
+        x2 = min(max(f2x * W - cw2 / 2, 0), W - cw2); y2 = min(max(f2y * H - ch2 / 2, 0), H - ch2)
+        im2 = im2.crop((int(x2), int(y2), int(x2 + cw2), int(y2 + ch2))).resize((W, H), Image.LANCZOS)
+        sh = int(S2.get("shift", 0)); img.paste(im2.crop((0, at - sh, W, H - sh)) if sh >= 0 else im2.crop((0, at, W, H)), (0, at))
+        dd = ImageDraw.Draw(img); dd.rectangle([0, at - 14, W, at + 14], fill=(16, 24, 32)); dd.rectangle([0, at - 5, W, at + 5], fill=tuple(int(str(S2.get("seam", "#86E8DB")).lstrip("#")[k:k + 2], 16) for k in (0, 2, 4)))
     img = ImageEnhance.Contrast(img).enhance(float(th.get("contrast", 1.28)))
     img = ImageEnhance.Color(img).enhance(float(th.get("saturation", 1.5)))
     img = ImageEnhance.Brightness(img).enhance(1.04)
@@ -158,7 +167,7 @@ def render(th):
         draw.line([(ax, ay), (sx, sy)], fill=(10, 10, 12), width=46); draw.polygon(tip, fill=(10, 10, 12)); draw.line([(ax, ay), (sx, sy)], fill=RED, width=28)
         draw.polygon([(bx - 14 * math.cos(ang), by - 14 * math.sin(ang))] + [(x + 0.18 * (bx - x), y + 0.18 * (by - y)) for x, y in tip[1:]], fill=RED)
     glowmask = layer.split()[3].filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.55))
-    img.paste(tuple(int(th.get("glow", "#FFD60A").lstrip("#")[k:k + 2], 16) for k in (0, 2, 4)), (0, 0), glowmask)
+    if th.get("glow") is not False: img.paste(tuple(int(th.get("glow", "#FFD60A").lstrip("#")[k:k + 2], 16) for k in (0, 2, 4)), (0, 0), glowmask)   # "glow": false = no halo (5/12/2026)
     img.paste(layer, (0, 0), layer); draw = ImageDraw.Draw(img)
     boxes.append(("text", box))
 

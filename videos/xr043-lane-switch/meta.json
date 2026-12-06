@@ -1,0 +1,219 @@
+{
+ "render_style": "cartoon",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "title": "You switched lanes and yours stopped",
+ "description": "Exit 14, late afternoon, and Dale just switched lanes for the third time in his blue convertible. His new lane stops dead. The old one takes off, the minivan with a mattress on the roof included.\n\nIt isn't (only) bad luck. When you pass cars, they slide behind you in a second and vanish from view. When cars pass you, it drags on, right in front of your eyes. Same number of cars, more time spent losing. In a University of Toronto study (Redelmeier and Tibshirani, published in Nature in 1999), driving students watched a highway video filmed from a car: the next lane was actually slightly slower, and 70% still said it was moving faster.\n\nSources:\nhttps://www.sciencedaily.com/releases/1999/08/990830184718.htm\nhttps://magazine.utoronto.ca/leading-edge/perceptions-of-speed-study/\nhttps://people.brandeis.edu/~moshep/Projects/DoTheyReallyMoveFaster/133.redelmeier.pdf\n\n#traffic #psychology #driving #everydayxray",
+ "tags": [
+  "switched lanes",
+  "why does the other lane always move faster",
+  "next lane faster illusion",
+  "switching lanes in traffic",
+  "lane changing psychology",
+  "Redelmeier Tibshirani",
+  "traffic illusion",
+  "does changing lanes help",
+  "freeway traffic",
+  "driving psychology",
+  "stuck in traffic",
+  "X-Ray Everyday",
+  "cartoon explainer"
+ ],
+ "pinned_comment": "The same researchers found the effect gets even stronger in heavy, stop-and-go traffic and when drivers tailgate.",
+ "caption_instagram": "Third lane switch. Third time it stopped. Here's why. #traffic #psychology",
+ "human_angle": "Instead of the usual 'just bad luck' or 'stay in your lane' advice, it shows the actual mechanism on screen: three cars you pass vanish in a blink while one car passing you crawls by in your face, so with the same number of passes you spend more time losing, and the Toronto video where the next lane was really slower still fooled 70% of viewers.",
+ "promise_check": "0:00 Dale's convertible swings into the new lane ('LANE SWITCH #3') and stops (title's 'yours stopped'); 0:03 his old lane takes off ('FLYING.'); 0:07 X-ray: he passes three cars in a blink (1-2-3); 0:10 one car passes him and takes forever; 0:14 chart: same 3 cars, longer time losing; 0:17 Toronto 1999 study: the next lane was slower; 0:20 70% still said faster; 0:25 the minivan he passed is back in front of him.",
+ "sources": [
+  {
+   "title": "Perceptions of highway speed (ScienceDaily, Sunnybrook / University of Toronto, on Redelmeier & Tibshirani, Nature, 2 Sep 1999)",
+   "url": "https://www.sciencedaily.com/releases/1999/08/990830184718.htm"
+  },
+  {
+   "title": "Stay the course: perceptions of speed study (U of T Magazine): next lane actually slightly slower, 70% of driving students judged it faster",
+   "url": "https://magazine.utoronto.ca/leading-edge/perceptions-of-speed-study/"
+  },
+  {
+   "title": "Are those other drivers really going faster? (Redelmeier & Tibshirani, CHANCE 13(3), 2000): simulation, more seconds overtaken than overtaking with equal passes; 70% of 120 students",
+   "url": "https://people.brandeis.edu/~moshep/Projects/DoTheyReallyMoveFaster/133.redelmeier.pdf"
+  }
+ ],
+ "notes": "Brand Bible season 1 topic #6 (lane switching: attention and selective memory). Redelmeier & Tibshirani, Nature 401:35 (1999); CHANCE 13(3):8-14 (2000). Video from a moving car: next lane slightly slower; 70% of 120 driving students said the next lane was faster, 65% would have switched. Simulation with identical lanes: equal numbers of passes but more one-second epochs being overtaken (43 vs 33), because vehicles bunch up when slow and spread out when fast; drivers look ahead, so passed cars leave view while overtaking cars stay visible. Honest caveat (Bostrom 2001, Plus): an average driver also spends more time in slow stretches, so sometimes the other lane really is faster on average; the script says the next lane was slower in that study and that losing 'just lasts longer', not that switching never helps.",
+ "qa_words_ok": [
+  "redelmeier",
+  "tibshirani",
+  "draaag",
+  "minivan"
+ ],
+ "thumb_time": 6.3,
+ "experiment": {
+  "engine": "cartoon",
+  "universe": "X-Ray Everyday",
+  "format": "brand_bible",
+  "topic_type": "everyday",
+  "duration_bucket": "core",
+  "duration_s": 30.18,
+  "x01": "none",
+  "hook_type": "this_happened_to_you",
+  "technique": "Time Compression",
+  "loop": true,
+  "cta": "none",
+  "voice": "xr7",
+  "tone": "comedy",
+  "opening": "character_line_with_number",
+  "ending": "callback_reveal_loop",
+  "voices": [
+   "xr7",
+   "xr4"
+  ],
+  "multi_voice": true
+ },
+ "brand": {
+  "score": 90,
+  "score_detail": {
+   "identification": 5,
+   "surprise": 4,
+   "evidence": 4,
+   "visual": 5,
+   "share": 5,
+   "differentiation": 4
+  },
+  "x01": "none",
+  "narrator": "xr7",
+  "technique": "Time Compression",
+  "palette": "late-afternoon freeway under a blue-green sky with low warm sun; cobalt convertible + yellow minivan; X-ray in Graphite/Mint with amber for 'losing'; sepia 1999 classroom",
+  "voices": {
+   "narrator": "xr7",
+   "dale": "xr4"
+  },
+  "craft_score": {
+   "rounds": [
+    7.9,
+    8.2
+   ],
+   "verdict": "PASS round 2 (6/12/2026, CRAFT §10, bar avg >= 8.0). Round 1 fixes: doubled face fx in s10 removed + stray scan line, minivan shown in front in the payoff shot, Dale in his car in the x-ray shots (chase/side cameras), captions lowered, Dale captions one colour, chart TIME labels removed"
+  }
+ },
+ "everyday": {
+  "concept": "You switch to the faster lane and it immediately stops while your old lane takes off.",
+  "emotion": "road rage, then 'ahh, that's why'",
+  "question": "Why does the other lane always seem to move faster?",
+  "phenomenon": "Next-lane illusion (overtaken longer than overtaking; attention points ahead)",
+  "evidence": [
+   "https://www.sciencedaily.com/releases/1999/08/990830184718.htm",
+   "https://magazine.utoronto.ca/leading-edge/perceptions-of-speed-study/"
+  ],
+  "closing_line": "Worse. That minivan you passed? Back in front.",
+  "human_angle": "Same number of passes, more seconds losing, and losing happens in front of your eyes."
+ },
+ "seo": {
+  "keyword": "switched lanes",
+  "playlist": "X-Ray Everyday: why your brain does that",
+  "title_alts": [
+   "The other lane isn't faster. It just feels that way",
+   "why the next lane always looks faster"
+  ],
+  "questions": [
+   {
+    "q": "Why does the other lane always seem faster?",
+    "a": "When you pass cars they quickly drop behind you and out of view, but when cars pass you it takes longer and happens in front of you, so you spend more time noticing losses (Redelmeier & Tibshirani, 1999)."
+   },
+   {
+    "q": "Is the other lane actually faster?",
+    "a": "Sometimes, but in the Toronto study's highway video the next lane was actually slightly slower and 70% of driving students still judged it faster."
+   },
+   {
+    "q": "Does changing lanes get you there faster?",
+    "a": "The researchers found that frequent lane changes rarely save much time and add risk; the feeling that the other lane is faster is largely an illusion."
+   }
+  ],
+  "demand": [
+   {
+    "query": "why does the other lane always move faster",
+    "evidence": "Recurring explainers and threads (Science News 'Highway Relativity', Discover 'The physics of changing lanes', Straight Dope thread 'the lane you just moved into is always the one that stops', HowStuffWorks)",
+    "url": "https://boards.straightdope.com/t/why-is-it-the-traffic-lane-you-just-moved-into-is-always-the-one-that-stops/327758"
+   },
+   {
+    "query": "cars in the next lane really do go faster",
+    "evidence": "Plus Magazine (Cambridge) article and Stanford Magazine 'A case of lane envy'",
+    "url": "https://plus.maths.org/content/cars-next-lane-really-do-go-faster"
+   }
+  ]
+ },
+ "thumbnail": {
+  "time": 6.3,
+  "zoom": 1.45,
+  "focus": [
+   0.47,
+   0.83
+  ],
+  "protect": [
+   230,
+   170,
+   850,
+   720
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "space-grotesk",
+  "tilt": -3,
+  "text_y": 760,
+  "split": {
+   "time": 4.6,
+   "focus": [
+    0.576,
+    0.5
+   ],
+   "zoom": 1.22,
+   "at": 1060,
+   "shift": 420
+  },
+  "band": 40,
+  "lines": [
+   {
+    "text": "MY LANE"
+   },
+   {
+    "text": "STOPPED",
+    "color": "#86E8DB"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "SWITCHED."
+     },
+     {
+      "text": "STOPPED.",
+      "color": "#D7A968"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "text": "OTHER LANE"
+     },
+     {
+      "text": "FLYING",
+      "color": "#86E8DB"
+     }
+    ]
+   }
+  ],
+  "pick": 0,
+  "saturation": 1.12,
+  "contrast": 1.06,
+  "design_note": "HUMAN.md §2 layout (c): before/after split (top: Dale stopped and furious; bottom: his old lane flying), text in the MIDDLE on the seam, Space Grotesk, no box/badge/circle/rays/glow; cobalt car (not red/orange)."
+ }
+}
