@@ -1,6 +1,6 @@
 # Piloto automático: un video nuevo por corrida
 
-La tarea programada de Claude corre esto **todos los días**. Make (XR-00 → XR-01 → XR-02) toma lo que quede en `publish/` y lo programa en YouTube (privado con fecha, **1 video por día desde el 5/12/2026** (pedido del dueño; carriles A = ids impares y B = ids pares, cada uno cada 2 días e intercalados: `cadence_days: 2` en el data store 202381), a la hora que elige `tools/handoff.py` (XR-02 le suma 4–79 min al azar)). A esa misma hora XR-03 lo publica como Reel en Facebook (página Stories Xray) e Instagram (@storiesxray) usando `publish/<id>/video_social.mp4` (la portada propia es el primer cuadro).
+La tarea programada de Claude corre esto **todos los días**. Make (XR-00 → XR-01 → XR-02) toma lo que quede en `publish/` y lo programa en YouTube (privado con fecha, **1 video por día desde el 5/12/2026** (pedido del dueño; `cadence_days: 1` en el data store 202381: en la práctica XR-01 manda todos los ids al carril B, así que nunca subir la cadencia a 2), a la hora que elige `tools/handoff.py` (XR-02 le suma 4–79 min al azar)). A esa misma hora XR-03 lo publica como Reel en Facebook (página Stories Xray) e Instagram (@storiesxray) usando `publish/<id>/video_social.mp4` (la portada propia es el primer cuadro).
 
 ## 0. Preparar el entorno (cada corrida arranca de cero)
 ```bash
