@@ -25,7 +25,7 @@ Gana sobre MEZCLA y el bloque del optimizador donde choca (HUMAN.md manda). Sigu
 - **Título:** nada de "Why your ___" (xr038, xr039, xr040) ni "$X to save $Y". Oración normal o minúsculas, ≤ 50 caracteres.
 - **Duración:** **core 23–32 s** (xr042 fue short; nunca la misma franja que el anterior).
 - **Paleta y escenario:** exterior de DÍA (autopista con sol bajo, cielo celeste-verdoso), nada de interior de casa (xr034, xr036, xr040) ni noche violeta (xr037, xr042). Subtítulo de color por voz y a otra altura que el blanco de abajo de los cartoon.
-- **Horario:** 1 Short por día (dueño 5/12): si el día que toca ya tiene otro video programado, NO subir dos. Minuto que no sea :00/:15/:30/:45 ni :09/:11/:22/:23/:29/:32/:35/:51 (ya usados en la cola), nunca después de 22:40 ET.
+- **Horario:** 1 Short por día (dueño 5/12): Make ya lo manda al 13/12 (carril A); no cargarlo a mano en otra fecha. Minuto que no sea :00/:15/:30/:45 ni :09/:11/:22/:23/:29/:32/:35/:51 (ya usados en la cola), nunca después de 22:40 ET.
 
 ## Voz — rotación de narradores (corre siempre, en paralelo al experimento activo)
 - **Voz por tema (dueña, 21/11/2026: "no siempre histriónico exagerado; la voz que haga viral ese tema"):** cada guion lleva `"tone"` y `"voice"` según `tools/voices.json` → `casting` (awe → xr10, mystery → xr11, insider → xr12, comedy → xr8/xr7/xr9/xr2, shock → xr4/xr2, news según el tema, story → xr1). La rotación queda solo como respaldo. Kokoro (`af_heart`/`am_michael`) queda solo como respaldo si Make no genera.
