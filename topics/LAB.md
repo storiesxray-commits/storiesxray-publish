@@ -20,3 +20,12 @@ Number Glitch · Half-Light · Bird's-Eye Pull · Ghost Prediction · Network Bl
 - Items con nota **"Try it now"**: incluir el momento en que el espectador lo prueba.
 - Items con nota **"PAR"**: el primero termina con la pregunta que responde el segundo; publicarlos en días consecutivos y el comentario fijado del segundo nombra al primero.
 - Items **"TEMPORADA"**: respetar la ventana; si ya pasó, mover al final de la cola.
+
+## 5. Solo HyperFrames, ultra cinematográfico (dueño, 11/12/2026)
+"A nivel ultra cinematográfico, muy espectacular… más HyperFrames… no hagamos más cartoon… identidad espectacular."
+- **Motor único: HyperFrames** (`tools/hf_build.py`). Se termina la alternancia con cartoon hasta nuevo aviso.
+- **Cine, no diapositiva:** cada plano con movimiento de cámara con intención (push-in lento al detalle clave, dolly lateral, caída vertical al Bird's-Eye, rack focus entre capas), profundidad en 3+ planos (primer plano, sujeto, fondo) con parallax y desenfoque, y luz motivada (contraluz, haces, viñeta suave, grano fino).
+- **Transiciones con sentido narrativo:** match cut (la forma de un plano se vuelve la del siguiente), Reality Freeze → capa X-Ray, whip pan solo para cambio de lugar. Nada de fundidos genéricos.
+- **Sonido de cine:** golpe en el cuadro 0, ambiente de cada lugar, risers hacia la revelación, un silencio de 0,3–0,6 s antes del número clave.
+- **Identidad espectacular y reconocible:** paleta de marca (Graphite, Soft White, X-Ray Mint, Warm Signal) como firma; la capa X-Ray siempre en X-Ray Mint con líneas finas y brillo suave; números del estudio en tipografía gruesa grande. La firma es el lenguaje (Echo Frame, la capa Mint), no repetir la misma animación: cada video con escenas, paleta de apoyo y planos distintos (HUMAN.md).
+- Vara: si un plano podría estar en una presentación de PowerPoint, no pasa. Revisión cuadro por cuadro igual que siempre.
