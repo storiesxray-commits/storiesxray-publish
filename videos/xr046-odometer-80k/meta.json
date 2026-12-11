@@ -164,7 +164,7 @@
   ],
   "circle": false,
   "rays": false,
-  "badge": false,
+  "badge": "80,000 MI",
   "glow": false,
   "font": "anton",
   "tilt": 0,
@@ -182,17 +182,7 @@
   "variants": [
    {},
    {
-    "lines": [
-     {
-      "text": "79,999"
-     },
-     {
-      "text": "WORTH MORE",
-      "color": "#86E8DB"
-     }
-    ]
-   },
-   {
+    "badge": "+1 MILE",
     "lines": [
      {
       "text": "80,000 MILES"
@@ -202,11 +192,38 @@
       "color": "#ff5a4e"
      }
     ]
+   },
+   {
+    "circle": [
+     300,
+     1150,
+     150
+    ],
+    "badge": "-$200",
+    "lines": [
+     {
+      "text": "ONE MILE"
+     },
+     {
+      "text": "COSTS $200",
+      "color": "#ff5a4e"
+     }
+    ]
    }
   ],
-  "pick": 0,
+  "pick": 1,
   "saturation": 1.08,
   "contrast": 1.06,
-  "design_note": "HUMAN.md §2: text at the TOP (xr045 middle, xr043 middle), Anton (xr045 was Space Grotesk), no circle/rays/badge; the rolled odometer 80,000 as the subject."
+  "design_note": "HUMAN.md §2 rotation (owner 11/12/2026: strong identity, no template risk): breaks the 11-in-a-row 'no hooks' recipe with arrow + red sticker on the rolled 80,000; text top, Anton.",
+  "arrow": [
+   [
+    300,
+    760
+   ],
+   [
+    300,
+    1060
+   ]
+  ]
  }
 }
