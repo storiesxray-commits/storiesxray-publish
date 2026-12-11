@@ -34,9 +34,8 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "TEMPORADA: publicar antes del 20/12",
-   "status": "claimed",
-   "claimed_by": "xr047",
-   "claimed_at": "2026-12-11T18:20Z"
+   "status": "dropped",
+   "drop_reason": "11/12/2026: el estudio central (Gino & Flynn 2011) tiene como coautora a Francesca Gino, con papers retirados por datos dudosos y su obra bajo revisión (Many Co-Authors); no hay réplica independiente sólida. Riesgo de honestidad: no se produce."
   },
   {
    "rank": 3,
@@ -53,7 +52,9 @@
     "https://www.brown.edu/index%2Ephp/news/2016-04-21/sleep"
    ],
    "note": "TEMPORADA: viajes de fiestas",
-   "status": "todo"
+   "status": "claimed",
+   "claimed_by": "xr047",
+   "claimed_at": "2026-12-11T18:35Z"
   },
   {
    "rank": 4,
