@@ -34,7 +34,9 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "TEMPORADA: publicar antes del 20/12",
-   "status": "todo"
+   "status": "claimed",
+   "claimed_by": "xr047",
+   "claimed_at": "2026-12-11T18:20Z"
   },
   {
    "rank": 3,
