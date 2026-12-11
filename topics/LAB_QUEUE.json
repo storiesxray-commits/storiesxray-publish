@@ -87,6 +87,23 @@
    "status": "todo"
   },
   {
+   "rank": 5.5,
+   "lab_id": "R38",
+   "title_es": "La tele nueva que deja de emocionar (rehacer xr038 en HyperFrames)",
+   "hook": "Day one, he hugged his new TV. Day thirty?",
+   "first_frame": "Hombre abrazando una tele nueva todavía con el plástico, con un contador 'DAY 1' que salta a 'DAY 30' y él mirando el celular",
+   "mechanism": "Adaptación hedónica: Brickman, Coates y Janoff-Bulman (1978): ganadores de lotería no eran más felices que los controles meses después; la emoción por lo nuevo vuelve a la línea de base",
+   "visual": "Freeze & Measure",
+   "score": 86,
+   "verification": "confirmada",
+   "sources_checked": [
+    "https://pubmed.ncbi.nlm.nih.gov/690806/",
+    "https://escholarship.org/content/qt1nr1250m/qt1nr1250m.pdf"
+   ],
+   "note": "REHACER (dueño 11/12/2026): el xr038 cartoon quedó en hold y no se publica nunca; hacerlo desde cero en HyperFrames con escenas, título y miniatura nuevos (no reusar el paquete viejo). Precisión: no decir que la plata no da felicidad; decir que la emoción por lo nuevo se apaga.",
+   "status": "todo"
+  },
+  {
    "rank": 6,
    "lab_id": "X05",
    "title_es": "Regalo caro",

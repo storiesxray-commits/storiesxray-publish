@@ -1,191 +1,192 @@
 {
-  "render_style": "hyperframes",
-  "language": "en-US",
-  "category": "Comedy",
-  "made_for_kids": false,
-  "altered_or_synthetic_realistic": false,
-  "publish_timezone": "America/New_York",
-  "platforms": [
-    "youtube"
-  ],
-  "title": "Flattening pizza dough with a 50,000-ton press",
-  "description": "Nobody should flatten pizza dough with it, but Cleveland, Ohio, really does have a 50,000-ton forging press. It went to work in May 1955, it stands about 12 stories tall (roughly 36 feet of it below the floor), and it normally squeezes aircraft parts, not dinner.\n\nThe correct pizza tool is still a rolling pin. The press is shown here in cartoon form only: no real kitchen, counter or basement was harmed.\n\nSources:\n- ASME, Landmark #71: ALCOA 50,000-ton Hydraulic Forging Press, Cleveland, Ohio: https://www.asme.org/about-asme/engineering-history/landmarks/71-ALCOA-50000-ton-Hydraulic-Forging-Press\n- New Equipment Digest, History in the Making (the 12-story press returns after its $100 million rebuild, 2012): https://www.newequipment.com/metal-forming/article/21922750/history-in-the-making\n- Aviation Week, Alcoa Touts Precision, Savings Of Rebuilt Mega-Press (2012): https://aviationweek.com/alcoa-touts-precision-savings-rebuilt-mega-press\n- Wikipedia, Alcoa 50,000-ton forging press (87 ft tall, 36 ft below ground, in operation since May 5, 1955): https://en.wikipedia.org/wiki/Alcoa_50,000-ton_forging_press\n\n#pizzadough #uselessfacts #cleveland",
-  "tags": [
-    "pizza dough",
-    "how to flatten pizza dough",
-    "rolling pin for pizza dough",
-    "50,000 ton press",
-    "Alcoa 50,000 ton forging press",
-    "Cleveland forging press",
-    "biggest hydraulic press in America",
-    "heavy press program",
-    "useless facts",
-    "deadpan comedy",
-    "kitchen safety manual",
-    "cartoon short"
-  ],
-  "pinned_comment": "The press cracked in 2008. Fixing it took until early 2012 and about $100 million. Rolling pins remain widely available.",
-  "series": "Useless Facts",
-  "caption_instagram": "Wooden. Gentle. Center out. #pizzadough #uselessfacts",
-  "sources": [
-    {
-      "title": "ASME, Landmark #71: ALCOA 50,000-ton Hydraulic Forging Press (Cleveland, Ohio)",
-      "url": "https://www.asme.org/about-asme/engineering-history/landmarks/71-ALCOA-50000-ton-Hydraulic-Forging-Press"
-    },
-    {
-      "title": "New Equipment Digest, History in the Making: 50,000 tons of force, 12-story machine, $100 million rebuild (2012)",
-      "url": "https://www.newequipment.com/metal-forming/article/21922750/history-in-the-making"
-    },
-    {
-      "title": "Aviation Week, Alcoa Touts Precision, Savings Of Rebuilt Mega-Press: 50,000-ton, 12-story machine (2012)",
-      "url": "https://aviationweek.com/alcoa-touts-precision-savings-rebuilt-mega-press"
-    },
-    {
-      "title": "Wikipedia, Alcoa 50,000-ton forging press: 87 ft tall, 36 ft below ground, began operation May 5, 1955",
-      "url": "https://en.wikipedia.org/wiki/Alcoa_50,000-ton_forging_press"
-    }
-  ],
-  "human_angle": "Reads a pizza night like an industrial safety manual: the humble rolling pin against one real machine, the 50,000-ton press that has worked in Cleveland since 1955 and stands twelve stories tall, and then follows the damage down through one ordinary house, counter, floor and basement, until it comes back to the rolling pin.",
-  "promise_check": "0:00 pizza dough and rolling pin on the counter, the cook leaning on the counter with her hand on the rolling pin, title PIZZA DOUGH?; 0:02-0:05 the right way from above (WOOD, GENTLE gauge, CENTER OUT arrows); 0:05 DO NOT stamp on a blueprint of the press; 0:07 counter climbs to 50,000 TONS; 0:09 CLEVELAND OHIO sign next to the press; 0:10 ruler counts to 12 STORIES next to a normal house; 0:12 the ram flattens the dough, PERFECT; 0:14-0:16 COUNTER, FLOOR, BASEMENT crushed in a cross-section; 0:17 the cook was leaning on the counter, the shadow comes down; 0:18 she is paper-thin and alive; 0:19-0:20 mailed in an envelope; 0:21 back in the first kitchen framing: ROLLING PIN.",
-  "experiment": {
-    "engine": "hyperframes",
-    "format": "useless_facts",
-    "variant": "B_overkill",
-    "ending": "bizarre_survive",
-    "cta": false,
-    "opening": "manual_instruction",
-    "voice": "xr12",
-    "tone": "deadpan",
-    "duration": "mid",
-    "duration_s": 23.1,
-    "hook_type": "question",
-    "topic_type": "evergreen",
-    "loop": "framing"
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Comedy",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "title": "Flattening pizza dough with a 50,000-ton press",
+ "description": "Nobody should flatten pizza dough with it, but Cleveland, Ohio, really does have a 50,000-ton forging press. It went to work in May 1955, it stands about 12 stories tall (roughly 36 feet of it below the floor), and it normally squeezes aircraft parts, not dinner.\n\nThe correct pizza tool is still a rolling pin. The press is shown here in cartoon form only: no real kitchen, counter or basement was harmed.\n\nSources:\n- ASME, Landmark #71: ALCOA 50,000-ton Hydraulic Forging Press, Cleveland, Ohio: https://www.asme.org/about-asme/engineering-history/landmarks/71-ALCOA-50000-ton-Hydraulic-Forging-Press\n- New Equipment Digest, History in the Making (the 12-story press returns after its $100 million rebuild, 2012): https://www.newequipment.com/metal-forming/article/21922750/history-in-the-making\n- Aviation Week, Alcoa Touts Precision, Savings Of Rebuilt Mega-Press (2012): https://aviationweek.com/alcoa-touts-precision-savings-rebuilt-mega-press\n- Wikipedia, Alcoa 50,000-ton forging press (87 ft tall, 36 ft below ground, in operation since May 5, 1955): https://en.wikipedia.org/wiki/Alcoa_50,000-ton_forging_press\n\n#pizzadough #uselessfacts #cleveland",
+ "tags": [
+  "pizza dough",
+  "how to flatten pizza dough",
+  "rolling pin for pizza dough",
+  "50,000 ton press",
+  "Alcoa 50,000 ton forging press",
+  "Cleveland forging press",
+  "biggest hydraulic press in America",
+  "heavy press program",
+  "useless facts",
+  "deadpan comedy",
+  "kitchen safety manual",
+  "cartoon short"
+ ],
+ "pinned_comment": "The press cracked in 2008. Fixing it took until early 2012 and about $100 million. Rolling pins remain widely available.",
+ "series": "Useless Facts",
+ "caption_instagram": "Wooden. Gentle. Center out. #pizzadough #uselessfacts",
+ "sources": [
+  {
+   "title": "ASME, Landmark #71: ALCOA 50,000-ton Hydraulic Forging Press (Cleveland, Ohio)",
+   "url": "https://www.asme.org/about-asme/engineering-history/landmarks/71-ALCOA-50000-ton-Hydraulic-Forging-Press"
   },
-  "seo": {
-    "keyword": "pizza dough",
-    "playlist": "Useless Facts",
-    "title_alts": [
-      "The wrong way to flatten pizza dough (50,000 tons)",
-      "Cleveland's 12-story press vs. your pizza night"
-    ],
-    "questions": [
-      {
-        "q": "What is the best way to flatten pizza dough?",
-        "a": "Stretch it by hand or use a rolling pin, working gently from the center outward so the edges stay even."
-      },
-      {
-        "q": "How big is the 50,000-ton press in Cleveland?",
-        "a": "The Alcoa (now Howmet) forging press stands about 87 feet, roughly 12 stories, with about 36 feet below the factory floor."
-      },
-      {
-        "q": "How long has the Cleveland 50,000-ton press been running?",
-        "a": "Since May 1955. It cracked in 2008 and was rebuilt for about $100 million, returning to work in 2012."
-      }
-    ],
-    "demand": [
-      {
-        "query": "how to roll out pizza dough",
-        "evidence": "Evergreen how-to with many recent guides (King Arthur Baking, Daily Meal, MasterClass)",
-        "url": "https://www.thedailymeal.com/1194682/a-top-tip-if-youre-a-pizza-making-newbie-dont-be-afraid-to-use-a-rolling-pin"
-      },
-      {
-        "query": "50,000 ton press",
-        "evidence": "ASME landmark page, 2012 rebuild coverage and popular write-ups (MetaFilter 'The Fifty', Boing Boing)",
-        "url": "https://www.asme.org/about-asme/engineering-history/landmarks/71-ALCOA-50000-ton-Hydraulic-Forging-Press"
-      }
-    ]
+  {
+   "title": "New Equipment Digest, History in the Making: 50,000 tons of force, 12-story machine, $100 million rebuild (2012)",
+   "url": "https://www.newequipment.com/metal-forming/article/21922750/history-in-the-making"
   },
-  "qa_words_ok": [
-    "ASME",
-    "ALCOA",
-    "Alcoa",
-    "Howmet",
-    "pizzadough",
-    "uselessfacts",
-    "ft",
-    "MN"
+  {
+   "title": "Aviation Week, Alcoa Touts Precision, Savings Of Rebuilt Mega-Press: 50,000-ton, 12-story machine (2012)",
+   "url": "https://aviationweek.com/alcoa-touts-precision-savings-rebuilt-mega-press"
+  },
+  {
+   "title": "Wikipedia, Alcoa 50,000-ton forging press: 87 ft tall, 36 ft below ground, began operation May 5, 1955",
+   "url": "https://en.wikipedia.org/wiki/Alcoa_50,000-ton_forging_press"
+  }
+ ],
+ "human_angle": "Reads a pizza night like an industrial safety manual: the humble rolling pin against one real machine, the 50,000-ton press that has worked in Cleveland since 1955 and stands twelve stories tall, and then follows the damage down through one ordinary house, counter, floor and basement, until it comes back to the rolling pin.",
+ "promise_check": "0:00 pizza dough and rolling pin on the counter, the cook leaning on the counter with her hand on the rolling pin, title PIZZA DOUGH?; 0:02-0:05 the right way from above (WOOD, GENTLE gauge, CENTER OUT arrows); 0:05 DO NOT stamp on a blueprint of the press; 0:07 counter climbs to 50,000 TONS; 0:09 CLEVELAND OHIO sign next to the press; 0:10 ruler counts to 12 STORIES next to a normal house; 0:12 the ram flattens the dough, PERFECT; 0:14-0:16 COUNTER, FLOOR, BASEMENT crushed in a cross-section; 0:17 the cook was leaning on the counter, the shadow comes down; 0:18 she is paper-thin and alive; 0:19-0:20 mailed in an envelope; 0:21 back in the first kitchen framing: ROLLING PIN.",
+ "experiment": {
+  "engine": "hyperframes",
+  "format": "useless_facts",
+  "variant": "B_overkill",
+  "ending": "bizarre_survive",
+  "cta": false,
+  "opening": "manual_instruction",
+  "voice": "xr12",
+  "tone": "deadpan",
+  "duration": "mid",
+  "duration_s": 23.1,
+  "hook_type": "question",
+  "topic_type": "evergreen",
+  "loop": "framing"
+ },
+ "seo": {
+  "keyword": "pizza dough",
+  "playlist": "Useless Facts",
+  "title_alts": [
+   "The wrong way to flatten pizza dough (50,000 tons)",
+   "Cleveland's 12-story press vs. your pizza night"
   ],
-  "thumbnail": {
-    "time": 12.35,
-    "zoom": 1.3,
+  "questions": [
+   {
+    "q": "What is the best way to flatten pizza dough?",
+    "a": "Stretch it by hand or use a rolling pin, working gently from the center outward so the edges stay even."
+   },
+   {
+    "q": "How big is the 50,000-ton press in Cleveland?",
+    "a": "The Alcoa (now Howmet) forging press stands about 87 feet, roughly 12 stories, with about 36 feet below the factory floor."
+   },
+   {
+    "q": "How long has the Cleveland 50,000-ton press been running?",
+    "a": "Since May 1955. It cracked in 2008 and was rebuilt for about $100 million, returning to work in 2012."
+   }
+  ],
+  "demand": [
+   {
+    "query": "how to roll out pizza dough",
+    "evidence": "Evergreen how-to with many recent guides (King Arthur Baking, Daily Meal, MasterClass)",
+    "url": "https://www.thedailymeal.com/1194682/a-top-tip-if-youre-a-pizza-making-newbie-dont-be-afraid-to-use-a-rolling-pin"
+   },
+   {
+    "query": "50,000 ton press",
+    "evidence": "ASME landmark page, 2012 rebuild coverage and popular write-ups (MetaFilter 'The Fifty', Boing Boing)",
+    "url": "https://www.asme.org/about-asme/engineering-history/landmarks/71-ALCOA-50000-ton-Hydraulic-Forging-Press"
+   }
+  ]
+ },
+ "qa_words_ok": [
+  "ASME",
+  "ALCOA",
+  "Alcoa",
+  "Howmet",
+  "pizzadough",
+  "uselessfacts",
+  "ft",
+  "MN"
+ ],
+ "thumbnail": {
+  "time": 12.35,
+  "zoom": 1.3,
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "protect": [
+   260,
+   960,
+   820,
+   1250
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "tilt": -4,
+  "text_y": 300,
+  "lines": [
+   {
+    "text": "50,000 TONS",
+    "color": "#FFD23A"
+   },
+   {
+    "text": "FOR PIZZA",
+    "box": "#2F7A4A"
+   }
+  ],
+  "glow": "#FFD23A",
+  "variants": [
+   {},
+   {
+    "time": 16.4,
+    "zoom": 1.1,
     "focus": [
-      0.5,
-      0.55
+     0.5,
+     0.5
     ],
     "protect": [
-      260,
-      960,
-      820,
-      1250
+     340,
+     330,
+     880,
+     1150
     ],
-    "circle": false,
-    "rays": false,
-    "badge": false,
-    "tilt": -4,
-    "text_y": 300,
+    "text_y": 1200,
     "lines": [
-      {
-        "text": "50,000 TONS",
-        "color": "#FFD23A"
-      },
-      {
-        "text": "FOR PIZZA",
-        "box": "#2F7A4A"
-      }
+     {
+      "text": "PIZZA NIGHT",
+      "color": "#FFD23A"
+     }
+    ]
+   },
+   {
+    "time": 11.0,
+    "zoom": 1.05,
+    "focus": [
+     0.4,
+     0.55
     ],
-    "glow": "#FFD23A",
-    "variants": [
-      {},
-      {
-        "time": 16.4,
-        "zoom": 1.1,
-        "focus": [
-          0.5,
-          0.5
-        ],
-        "protect": [
-          340,
-          330,
-          880,
-          1150
-        ],
-        "text_y": 1200,
-        "lines": [
-          {
-            "text": "PIZZA NIGHT",
-            "color": "#FFD23A"
-          }
-        ]
-      },
-      {
-        "time": 11.0,
-        "zoom": 1.05,
-        "focus": [
-          0.4,
-          0.55
-        ],
-        "protect": [
-          150,
-          470,
-          720,
-          1480
-        ],
-        "text_y": 160,
-        "lines": [
-          {
-            "text": "12 STORIES"
-          }
-        ]
-      }
+    "protect": [
+     150,
+     470,
+     720,
+     1480
     ],
-    "pick": 0,
-    "saturation": 1.05,
-    "contrast": 1.1
-  },
-  "status": "hold",
-  "hold_reason": "independent visual review: 5 rounds, still FAIL on round 5 (rule: hold after 5). Fixed after round 5: cook no longer pops out under the press in s6 (cartoon squash), stray clock removed in s6, waving arm no longer crosses her face in s8. Still open: 1) s1/s9 (0:00-0:02 and 0:21-0:23) the rolling pin is half covered by her forearms and her hand is not clearly gripping a handle; 2) s6 cutaway kitchen (0:14-0:17) is drawn simpler than s1/s7 (no backsplash, cabinet without handles). qa.py 0 errors (-13.9 LUFS, voice margin 17.6 dB), audit_human 0 ROJO. Owner: watch the mp4 and decide; to release, remove status/hold_reason and run handoff.py.",
-  "id": "xr035-pizza-press",
-  "duration_s": 23.14,
-  "publish_time_local": "17:37"
+    "text_y": 160,
+    "lines": [
+     {
+      "text": "12 STORIES"
+     }
+    ]
+   }
+  ],
+  "pick": 0,
+  "saturation": 1.05,
+  "contrast": 1.1
+ },
+ "status": "hold",
+ "hold_reason": "RETIRADO: dado de baja por el dueño (11/12/2026): formato Useless Facts en pausa y motor cartoon fuera de uso; no se rehace y no se publica nunca. (antes: independent visual review: 5 rounds, still FAIL on round 5 (rule: hold after 5). Fixed after round 5: cook no longer pops out under the press in s6 (cartoon squash), stray clock removed in s6, waving )",
+ "id": "xr035-pizza-press",
+ "duration_s": 23.14,
+ "publish_time_local": "17:37",
+ "retired": true
 }
