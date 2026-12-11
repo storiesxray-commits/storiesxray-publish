@@ -1,0 +1,53 @@
+{
+  "content_id": "xr-046",
+  "repo_id": "xr046-odometer-80k",
+  "sha256": "d32c9bc4e8f20fd6c7f1663c4c99f5b73e4472c5ef5f702b4bc94f55c225cca7",
+  "file_size_bytes": 17536936,
+  "duration_seconds": 33.47,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 29.981,
+  "video_bit_rate": 4057573,
+  "faststart": true,
+  "title_youtube": "Your car loses $200 at exactly 80,000 miles",
+  "description_youtube": "Dana's odometer rolls from 79,999 to 80,000 on the way to sell her car. Same car, one more mile, and the price drops anyway.\n\nEconomists Nicola Lacetera, Devin Pope and Justin Sydnor looked at more than 22 million wholesale used-car sales (American Economic Review, 2012). Prices fall sharply every time the odometer crosses a 10,000-mile mark, consistently on the order of $150 to $200, with smaller drops at every 1,000 miles. A car with 79,900-79,999 miles sold for about $210 more than one with 80,000-80,100. The authors call it left-digit bias: people mostly read the first digit, and the evidence points to final buyers, which dealers price in at the auction.\n\nThe trade-in screen in the video is an illustration, not a real offer.\n\nSources:\nhttps://www.nber.org/papers/w17030\nhttps://econpapers.repec.org/RePEc:aea:aecrev:v:102:y:2012:i:5:p:2206-36\nhttps://www.ftc.gov/sites/default/files/documents/public_events/3rd-annual-microeconomics-conference/nlacetera.pdf\n\n#usedcars #odometer #behavioraleconomics #carbuying",
+  "caption_instagram": "One mile on the odometer, about $200 off the price. #usedcars #behavioraleconomics",
+  "tags": [
+    "car loses value at 80,000 miles",
+    "odometer 79,999 vs 80,000",
+    "left-digit bias",
+    "used car price mileage thresholds",
+    "when to sell your car mileage",
+    "Lacetera Pope Sydnor",
+    "heuristic thinking car market",
+    "used car auction prices",
+    "trade-in value mileage",
+    "behavioral economics cars",
+    "X-Ray Everyday",
+    "animated science explainer"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Lacetera, Pope & Sydnor, Heuristic Thinking and Limited Attention in the Car Market, NBER Working Paper 17030",
+      "url": "https://www.nber.org/papers/w17030"
+    },
+    {
+      "title": "American Economic Review 102(5): 2206-36 (2012), abstract: 22 million wholesale used-car transactions, drops at 10,000-mile thresholds",
+      "url": "https://econpapers.repec.org/RePEc:aea:aecrev:v:102:y:2012:i:5:p:2206-36"
+    },
+    {
+      "title": "Full paper (FTC microeconomics conference): discontinuities of $150-$200 at each 10,000-mile threshold; 79,900-79,999 vs 80,000-80,100 about $210; data Jan 2002-Sep 2008",
+      "url": "https://www.ftc.gov/sites/default/files/documents/public_events/3rd-annual-microeconomics-conference/nlacetera.pdf"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "16:31",
+  "checks_failed": []
+}

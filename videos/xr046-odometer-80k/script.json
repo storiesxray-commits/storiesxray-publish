@@ -1,0 +1,62 @@
+{
+ "lang": "en-us",
+ "tone": "comedy",
+ "voice": "xr8",
+ "seed": 4611,
+ "sentences": [
+  [
+   "Add one mile. Watch two hundred dollars disappear.",
+   0.15
+  ],
+  [
+   "[gasps] Wait. It's the same car!",
+   0.2,
+   "dana"
+  ],
+  [
+   "Economists checked twenty-two million used-car sales.",
+   0.1
+  ],
+  [
+   "At eighty thousand miles, the price drops about two hundred.",
+   0.25
+  ],
+  [
+   "[shouting] For ONE mile?!",
+   0.15,
+   "dana"
+  ],
+  [
+   "And again at ninety thousand. And at a hundred thousand.",
+   0.15
+  ],
+  [
+   "Who even falls for that?",
+   0.15,
+   "dana"
+  ],
+  [
+   "You do. Dealers pay less at auction, because they know shoppers will.",
+   0.3
+  ],
+  [
+   "Shoppers read the left digit. Seventy-nine feels newer than eighty.",
+   0.2
+  ],
+  [
+   "[sighs] I should've sold it yesterday.",
+   0.15,
+   "dana"
+  ],
+  [
+   "Next time, sell at seventy-nine thousand. [pause]",
+   0.2
+  ]
+ ],
+ "cast": {
+  "dana": "xr2"
+ },
+ "gain_db": {
+  "10": 12
+ }
+}

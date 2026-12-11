@@ -1,0 +1,207 @@
+{
+  "render_style": "hyperframes",
+  "language": "en-US",
+  "category": "Education",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
+  ],
+  "series": "X-Ray Everyday",
+  "title": "Your car loses $200 at exactly 80,000 miles",
+  "description": "Dana's odometer rolls from 79,999 to 80,000 on the way to sell her car. Same car, one more mile, and the price drops anyway.\n\nEconomists Nicola Lacetera, Devin Pope and Justin Sydnor looked at more than 22 million wholesale used-car sales (American Economic Review, 2012). Prices fall sharply every time the odometer crosses a 10,000-mile mark, consistently on the order of $150 to $200, with smaller drops at every 1,000 miles. A car with 79,900-79,999 miles sold for about $210 more than one with 80,000-80,100. The authors call it left-digit bias: people mostly read the first digit, and the evidence points to final buyers, which dealers price in at the auction.\n\nThe trade-in screen in the video is an illustration, not a real offer.\n\nSources:\nhttps://www.nber.org/papers/w17030\nhttps://econpapers.repec.org/RePEc:aea:aecrev:v:102:y:2012:i:5:p:2206-36\nhttps://www.ftc.gov/sites/default/files/documents/public_events/3rd-annual-microeconomics-conference/nlacetera.pdf\n\n#usedcars #odometer #behavioraleconomics #carbuying",
+  "tags": [
+    "car loses value at 80,000 miles",
+    "odometer 79,999 vs 80,000",
+    "left-digit bias",
+    "used car price mileage thresholds",
+    "when to sell your car mileage",
+    "Lacetera Pope Sydnor",
+    "heuristic thinking car market",
+    "used car auction prices",
+    "trade-in value mileage",
+    "behavioral economics cars",
+    "X-Ray Everyday",
+    "animated science explainer"
+  ],
+  "pinned_comment": "Would you pay $200 more for a car that reads 79,999 instead of 80,000? In 22 million sales, buyers basically did.",
+  "caption_instagram": "One mile on the odometer, about $200 off the price. #usedcars #behavioraleconomics",
+  "human_angle": "Turns a dry economics paper into the moment everyone recognizes on a dashboard: the odometer rolling to 80,000. It shows the price cliff at each 10,000-mile mark, why dealers pay less at auction (they price in how shoppers read the left digit), and gives a practical takeaway: sell before the big number rolls over.",
+  "promise_check": "0:00 odometer at 79,999 next to the offer; 0:02 it rolls to 80,000 and the offer drops $200 (the title's '$200 at exactly 80,000 miles'); 0:06 22 million used-car sales; 0:11 the price graph falls off a cliff at 80,000 miles, average drop about $200; 0:14 the same drop at 90,000 and 100,000; 0:19 dealers bid less at auction; 0:23 left-digit bias: 79 feels newer than 80; 0:30 sell at 79K.",
+  "sources": [
+    {
+      "title": "Lacetera, Pope & Sydnor, Heuristic Thinking and Limited Attention in the Car Market, NBER Working Paper 17030",
+      "url": "https://www.nber.org/papers/w17030"
+    },
+    {
+      "title": "American Economic Review 102(5): 2206-36 (2012), abstract: 22 million wholesale used-car transactions, drops at 10,000-mile thresholds",
+      "url": "https://econpapers.repec.org/RePEc:aea:aecrev:v:102:y:2012:i:5:p:2206-36"
+    },
+    {
+      "title": "Full paper (FTC microeconomics conference): discontinuities of $150-$200 at each 10,000-mile threshold; 79,900-79,999 vs 80,000-80,100 about $210; data Jan 2002-Sep 2008",
+      "url": "https://www.ftc.gov/sites/default/files/documents/public_events/3rd-annual-microeconomics-conference/nlacetera.pdf"
+    }
+  ],
+  "sensitive_review": "Money/consumer topic: no financial advice. The video reports a peer-reviewed finding (AER 2012) with its measured size (about $200 per 10,000-mile threshold in wholesale auctions) and says 'about'; the trade-in screen is labeled as an illustration in the description. 'Sell at seventy-nine thousand' is a light takeaway that follows directly from the measured threshold effect, not a personal recommendation.",
+  "qa_words_ok": [
+    "dana",
+    "lacetera",
+    "sydnor",
+    "nber",
+    "repec",
+    "ftc"
+  ],
+  "experiment": {
+    "engine": "hyperframes",
+    "universe": "X-Ray Everyday",
+    "format": "lab",
+    "lab_id": "D01",
+    "topic_type": "everyday",
+    "duration_bucket": "long",
+    "duration_s": 33.4,
+    "x01": "none",
+    "hook_type": "number_glitch",
+    "technique": "Reality Freeze",
+    "loop": true,
+    "cta": "none",
+    "voice": "xr8",
+    "tone": "comedy",
+    "opening": "narrator_imperative_number",
+    "ending": "echo_frame_tip",
+    "voices": [
+      "xr8",
+      "xr2"
+    ],
+    "multi_voice": true
+  },
+  "brand": {
+    "score": 90,
+    "score_detail": {
+      "identification": 5,
+      "surprise": 5,
+      "evidence": 5,
+      "visual": 5,
+      "share": 4,
+      "differentiation": 3
+    },
+    "x01": "none",
+    "narrator": "xr8",
+    "technique": "Reality Freeze",
+    "palette": "night drive: midnight indigo and sodium amber, ice-white dash lights; graphite/mint X-ray; green highway signs; spotlit auction lane",
+    "voices": {
+      "narrator": "xr8",
+      "dana": "xr2"
+    }
+  },
+  "everyday": {
+    "concept": "One extra mile on the odometer knocks about $200 off a used car because buyers read the left digit.",
+    "emotion": "dread at the rollover, outrage, then 'ahh, that's why'",
+    "question": "Does a car lose value at 80,000 miles?",
+    "phenomenon": "Left-digit bias in used-car prices",
+    "evidence": [
+      "https://www.nber.org/papers/w17030",
+      "https://econpapers.repec.org/RePEc:aea:aecrev:v:102:y:2012:i:5:p:2206-36"
+    ],
+    "closing_line": "Next time, sell at seventy-nine thousand.",
+    "human_angle": "The number on the dash is worth more than the mile it measures."
+  },
+  "seo": {
+    "keyword": "car loses value at 80,000 miles",
+    "playlist": "X-Ray Everyday: money and the numbers that fool you",
+    "title_alts": [
+      "79,999 vs 80,000 miles: the $200 odometer trick",
+      "One mile on your odometer can cost you $200"
+    ],
+    "questions": [
+      {
+        "q": "Do used cars lose value at 80,000 miles?",
+        "a": "In more than 22 million wholesale sales (Lacetera, Pope & Sydnor, AER 2012), prices dropped about $150-$200 every time the odometer crossed a 10,000-mile mark, including 80,000."
+      },
+      {
+        "q": "What is left-digit bias?",
+        "a": "The habit of judging a number mostly by its first digit, so 79,999 feels much smaller than 80,000 even though it's one mile less."
+      },
+      {
+        "q": "When is the best mileage to sell a car?",
+        "a": "The study suggests selling just before a 10,000-mile mark (for example at 79,000 rather than 80,000) avoids the threshold drop."
+      }
+    ],
+    "demand": [
+      {
+        "query": "does a car lose value at 100,000 miles",
+        "evidence": "Common car-buying question; recurring articles on mileage milestones and resale value",
+        "url": "https://www.nber.org/papers/w17030"
+      },
+      {
+        "query": "left digit bias",
+        "evidence": "Classic behavioral-economics example taught with the 79,999 vs 80,000 odometer study (NBER Digest, AER)",
+        "url": "https://econpapers.repec.org/RePEc:aea:aecrev:v:102:y:2012:i:5:p:2206-36"
+      }
+    ]
+  },
+  "thumbnail": {
+    "time": 3.0,
+    "zoom": 1.08,
+    "focus": [
+      0.5,
+      0.58
+    ],
+    "protect": [
+      150,
+      1000,
+      930,
+      1300
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "glow": false,
+    "font": "anton",
+    "tilt": 0,
+    "text_y": 130,
+    "band": 60,
+    "lines": [
+      {
+        "text": "ONE MILE"
+      },
+      {
+        "text": "-$200",
+        "color": "#ff5a4e"
+      }
+    ],
+    "variants": [
+      {},
+      {
+        "lines": [
+          {
+            "text": "79,999"
+          },
+          {
+            "text": "WORTH MORE",
+            "color": "#86E8DB"
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "text": "80,000 MILES"
+          },
+          {
+            "text": "-$200",
+            "color": "#ff5a4e"
+          }
+        ]
+      }
+    ],
+    "pick": 0,
+    "saturation": 1.08,
+    "contrast": 1.06,
+    "design_note": "HUMAN.md §2: text at the TOP (xr045 middle, xr043 middle), Anton (xr045 was Space Grotesk), no circle/rays/badge; the rolled odometer 80,000 as the subject."
+  },
+  "id": "xr046-odometer-80k",
+  "duration_s": 33.47,
+  "status": "ready",
+  "publish_time_local": "16:31"
+}

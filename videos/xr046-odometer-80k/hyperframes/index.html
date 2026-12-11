@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/lib.js"></script>
+    <style>
+      @font-face { font-family: "SG"; src: url("assets/fonts/SpaceGrotesk-700.ttf"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0a0e18; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .scene svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .cap { position: absolute; left: 0; width: 1080px; text-align: center; z-index: 20; }
+      .ln { display: inline-block; font-family: "SG"; font-weight: 700; font-size: 150px; line-height: 1.0; color: #F3F5F2; text-transform: uppercase;
+            -webkit-text-stroke: 14px #101820; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(16,24,32,.5); letter-spacing: 1px; }
+      .ln .k { color: #ff5a4e; } .ln .m { color: #86E8DB; } .ln .a { color: #D7A968; } .ln.sm { font-size: 112px; }
+      #grain { position: absolute; inset: 0; z-index: 30; opacity: .07; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 52%, rgba(4,6,12,.55) 100%); }
+      #flash { position: absolute; inset: 0; z-index: 31; background: #dffcf7; opacity: 0; }
+      #rflash { position: absolute; inset: 0; z-index: 31; background: #ff3b2f; opacity: 0; mix-blend-mode: screen; }
+      #scan { position: absolute; left: 0; top: 0; width: 1080px; height: 14px; z-index: 31; background: #86E8DB; box-shadow: 0 0 40px 14px rgba(134,232,219,.7); opacity: 0; }
+      #bars { position: absolute; inset: 0; z-index: 28; pointer-events: none; }
+      html.clean .cap, html.clean #subs, html.clean .ttl { opacity: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <svg id="gdefs" width="0" height="0" style="position:absolute"><g id="defsHost"></g>
+      <defs>
+        <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070a14"/><stop offset=".6" stop-color="#121a33"/><stop offset="1" stop-color="#2a2340"/></linearGradient>
+        <linearGradient id="dash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1f29"/><stop offset="1" stop-color="#0b0d13"/></linearGradient>
+        <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232838"/><stop offset="1" stop-color="#0c0e15"/></linearGradient>
+        <linearGradient id="sodium" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a3c" stop-opacity="0"/><stop offset=".5" stop-color="#ffb35a" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></linearGradient>
+        <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff2d6" stop-opacity="0"/></linearGradient>
+        <linearGradient id="beamUp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff4dc" stop-opacity=".5"/><stop offset="1" stop-color="#fff4dc" stop-opacity="0"/></linearGradient>
+        <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1d27"/><stop offset="1" stop-color="#2b2f3b"/></linearGradient>
+        <linearGradient id="graph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1016"/><stop offset="1" stop-color="#121c25"/></linearGradient>
+        <linearGradient id="lotG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20242e"/><stop offset="1" stop-color="#2a2e38"/></linearGradient>
+        <linearGradient id="cityGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0e1c"/><stop offset=".7" stop-color="#2b2a4a"/><stop offset="1" stop-color="#6b3f4a"/></linearGradient>
+        <linearGradient id="carRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2553b"/><stop offset="1" stop-color="#9c2f22"/></linearGradient>
+        <linearGradient id="screenG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16202c"/><stop offset="1" stop-color="#0d131b"/></linearGradient>
+        <radialGradient id="bok" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="pool" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffc77a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc77a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="redGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".7"/><stop offset="1" stop-color="#ff3b2f" stop-opacity="0"/></radialGradient>
+        <radialGradient id="mintG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#86E8DB" stop-opacity=".6"/><stop offset="1" stop-color="#86E8DB" stop-opacity="0"/></radialGradient>
+        <radialGradient id="dashGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#bfe9ff" stop-opacity=".45"/><stop offset="1" stop-color="#bfe9ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="spot" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff1c9" stop-opacity=".55"/><stop offset="1" stop-color="#fff1c9" stop-opacity="0"/></radialGradient>
+        <filter id="ds" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".5"/></filter>
+        <filter id="mglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="wglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="b2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.5"/></filter>
+        <filter id="b6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+        <filter id="b14" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+        <filter id="b24" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+      </defs>
+    </svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="33.45" data-width="1080" data-height="1920">
+
+      <!-- S1 driver's view: odometer 79,999.6 next to the trade-in offer; it rolls to 80,000 and the offer drops $200 -->
+      <div id="s1" class="clip scene" data-start="0" data-duration="3.55" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s1far"></g><g id="s1cam"><g id="s1dash"></g><g id="s1clu"></g><g id="s1ph"></g><g id="s1sweep"></g></g><g id="s1wheel"></g></svg>
+      </div>
+      <!-- S2 Dana at the wheel: "Wait. It's the same car!" -->
+      <div id="s2" class="clip scene" data-start="3.55" data-duration="2.45" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s2bg"></g><g id="s2cam"><g id="s2seat"></g><g transform="translate(540 1000)"><g id="d2p"></g></g><g id="s2wheel"></g><g id="s2light"></g></g><g id="s2fg"></g></svg>
+      </div>
+      <!-- S3 bird's-eye pull: her car becomes one of 22 million sales -->
+      <div id="s3" class="clip scene" data-start="6.0" data-duration="3.33" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><rect x="0" y="0" width="1080" height="1920" fill="#14171f"/><g id="s3cam"><g id="s3lot"></g><g id="s3car"></g></g><g id="s3poles"></g><g id="s3hud" class="ttl"></g></svg>
+      </div>
+      <!-- S4 Reality Freeze -> X-ray: price vs. miles, the cliff at 80,000 -->
+      <div id="s4" class="clip scene" data-start="9.33" data-duration="3.39" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s4bg"></g><g id="s4cam"><g id="s4ghost"></g><g id="s4graph"></g><g id="s4car"></g><g id="s4drop"></g></g><g id="s4dust"></g></svg>
+      </div>
+      <!-- S5 extreme close-up: "For ONE mile?!" -->
+      <div id="s5" class="clip scene" data-start="12.72" data-duration="1.43" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s5bg"></g><g id="s5cam"><g transform="translate(540 960)"><g id="d5p"></g></g><g id="s5light"></g></g></svg>
+      </div>
+      <!-- S6 the highway of mile markers: 90,000, 100,000, each one -$200 -->
+      <div id="s6" class="clip scene" data-start="14.15" data-duration="3.12" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s6cam"><g id="s6sky"></g><g id="s6road"></g><g id="s6dash"></g><g id="s6signs"></g><g id="s6chips"></g></g><g id="s6hood"></g></svg>
+      </div>
+      <!-- S7 the dealer lot: "Who even falls for that?" -->
+      <div id="s7" class="clip scene" data-start="17.27" data-duration="2.11" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s7bg"></g><g id="s7mid"></g><g id="s7cam"><g transform="translate(430 1000)"><g id="d7p"></g></g></g><g id="s7fg"></g></svg>
+      </div>
+      <!-- S8 the auction lane: "You do. Dealers pay less at auction, because they know shoppers will." -->
+      <div id="s8" class="clip scene" data-start="19.38" data-duration="3.94" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s8bg"></g><g id="s8cam"><g id="s8spots"></g><g id="s8board"></g><g id="s8carp"><g id="s8car"></g></g><g id="s8bub"></g></g><g id="s8fg"></g></svg>
+      </div>
+      <!-- S9 X-ray of a shopper's head: only the left digit gets read -->
+      <div id="s9" class="clip scene" data-start="23.32" data-duration="4.48" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s9bg"></g><g id="s9cam"><g id="s9head"></g><g id="s9beam"></g><g id="s9r1"></g><g id="s9r2"></g><g id="s9lab"></g></g></svg>
+      </div>
+      <!-- S10 rain on the windshield: "I should've sold it yesterday." -->
+      <div id="s10" class="clip scene" data-start="27.8" data-duration="2.12" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s10bg"></g><g id="s10cam"><g transform="translate(540 1010)"><g id="d10p"></g></g><g id="s10wheel"></g></g><g id="s10rain"></g><g id="s10wiper"></g></svg>
+      </div>
+      <!-- S11 Echo Frame: back to 79,999 with the X-ray layer on -->
+      <div id="s11" class="clip scene" data-start="29.92" data-duration="3.53" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s11far"></g><g id="s11cam"><g id="s11dash"></g><g id="s11clu"></g><g id="s11ph"></g><g id="s11xr"></g><g id="s11sweep"></g></g><g id="s11wheel"></g></svg>
+      </div>
+
+      <div id="c1" class="clip cap" data-start="0" data-duration="2.42" data-track-index="1" style="top:300px"><span id="c1a" class="ln">+1 <span class="m">MILE</span></span></div>
+      <div id="c1b" class="clip cap" data-start="2.42" data-duration="1.13" data-track-index="1" style="top:296px"><span id="c1ba" class="ln" style="font-size:170px"><span class="k">&minus;$200</span></span></div>
+      <div id="c5" class="clip cap" data-start="12.95" data-duration="1.2" data-track-index="1" style="top:300px"><span id="c5a" class="ln sm">ONE <span class="k">MILE?!</span></span></div>
+      <div id="c8" class="clip cap" data-start="19.45" data-duration="0.85" data-track-index="1" style="top:300px"><span id="c8a" class="ln" style="font-size:170px">YOU <span class="a">DO.</span></span></div>
+      <div id="c11" class="clip cap" data-start="30.68" data-duration="2.35" data-track-index="1" style="top:300px"><span id="c11a" class="ln sm">SELL AT <span class="m">79K</span></span></div>
+
+      <audio id="mix" class="clip" data-start="0" data-duration="33.45" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="subs"></div>
+      <div id="vig"></div>
+      <div id="grain"></div>
+      <div id="scan"></div>
+      <div id="flash"></div>
+      <div id="rflash"></div>
+    </div>
+
+    <script>
+      const X = window.XR, T = X.tf, A = X.attr;
+      document.getElementById("defsHost").outerHTML = X.defs();
+      { const st = document.createElement("style"); st.textContent = X.CAP_CSS + `#subs{font-family:"SG";font-weight:700;font-size:78px;-webkit-text-stroke:11px #101820;text-shadow:0 7px 0 rgba(0,0,0,.6);}`; document.head.appendChild(st); }
+      const w = (s, i) => window.TIMING[s][i];
+      const C = [0, 3.55, 6.0, 9.33, 12.72, 14.15, 17.27, 19.38, 23.32, 27.8, 29.92, 33.45];
+      const D = 33.45;
+      const capAt = [1400, 1300, 1400, 1400, 1400, 1400, 1300, 1290, 1400, 1330, 1410];
+      X.captions({ colors: { narrator: "#F3F5F2", dana: "#ffcf5a" }, capY: (t) => { let i = 0; while (i < 10 && t >= C[i + 1]) i++; return capAt[i]; } });
+      const OL = "#101820", MINT = "#86E8DB", SW = "#F3F5F2", CORAL = "#ff5a4e", WARM = "#D7A968", AMB = "#ffb35a", ICE = "#e8f4ff";
+      const R = X.rand(4613);
+      const DANA = { skin: "#a8693f", skinD: "#84502c", hair: "#1d120b", hairStyle: "curly", shirt: "#e0a93a", iris: "#3b2416" };
+      const sm = X.sm, cl = X.clamp;
+      const bust = (id, s, o) => X.person(id, s, o).replace("M-230 520 C-220 330 -120 270 0 270 C120 270 220 330 230 520Z", "M-236 1400 L-230 520 C-220 330 -120 270 0 270 C120 270 220 330 230 520 L236 1400Z");
+      const E3 = (x) => 1 - Math.pow(1 - cl(x, 0, 1), 3);
+      const camT = (id, s, ox, oy, tx = 0, ty = 0, rot = 0) => T(id, `translate(${(ox + tx).toFixed(1)} ${(oy + ty).toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${s.toFixed(4)}) translate(${-ox} ${-oy})`);
+      const setText = (id, s) => { const e = document.getElementById(id); if (e && e.textContent !== s) e.textContent = s; };
+      // big round "shock" mouth (the rig's mouth tops out too small for a scream): k 0..1
+      const mouthO = (id, k, wob = 0) => { const wv = 30 + 8 * k, h1 = 14 + 10 * k, h2 = 40 + 62 * k + wob;
+        A(`${id}-mouth`, "d", `M${-wv} -6 C${-wv} ${-h1 - 6} ${wv} ${-h1 - 6} ${wv} -6 C${wv * 1.05} ${h2} ${-wv * 1.05} ${h2} ${-wv} -6Z`);
+        A(`${id}-teeth`, "opacity", 0); A(`${id}-tongue`, "opacity", k > 0.25 ? 1 : 0); T(`${id}-tongue`, `translate(0 ${(h2 * 0.55 - 12).toFixed(1)}) scale(${(0.9 + 0.3 * k).toFixed(2)} 1)`); };
+      const W = (t, a, b) => t >= a - 0.05 && t < b + 0.05;
+      const talk = (t, si, k = 1) => { const S = window.TIMING_FULL.sentences[si - 1]; return t > S.start - 0.02 && t < S.end + 0.02 ? k * (0.3 + 0.6 * Math.abs(Math.sin(t * 15.5) * Math.sin(t * 6.1 + 1))) : 0; };
+
+      // ---------- shared pieces ----------
+      // mechanical odometer: 5 white drums + a tenths drum (black on white). centre 0,0. width ~ 690
+      const DH = 132, DW = 100;
+      const odo = (id) => {
+        const xs = [-300, -196, -60, 44, 148, 270];   // 10k,1k | , | 100,10,1 | tenths
+        let s = `<rect x="-370" y="-108" width="740" height="216" rx="26" fill="#05070b" stroke="#3a4150" stroke-width="6"/>`;
+        xs.forEach((x, k) => {
+          const tenth = k === 5;
+          s += `<clipPath id="${id}cp${k}"><rect x="${x - DW / 2 + 4}" y="-78" width="${DW - 8}" height="156" rx="10"/></clipPath>
+            <rect x="${x - DW / 2 + 4}" y="-78" width="${DW - 8}" height="156" rx="10" fill="${tenth ? "#e9ecef" : "#11141b"}"/>
+            <g clip-path="url(#${id}cp${k})"><g id="${id}d${k}">${[...Array(11)].map((_, i) => `<text x="${x}" y="${i * DH + 40}" text-anchor="middle" font-family="SG" font-weight="700" font-size="112" fill="${tenth ? "#1a1d24" : ICE}">${i % 10}</text>`).join("")}</g>
+            <rect x="${x - DW / 2 + 4}" y="-78" width="${DW - 8}" height="42" fill="url(#odoShadeT)"/><rect x="${x - DW / 2 + 4}" y="36" width="${DW - 8}" height="42" fill="url(#odoShadeB)"/></g>
+            <rect id="${id}g${k}" x="${x - DW / 2 + 4}" y="-78" width="${DW - 8}" height="156" rx="10" fill="none" stroke="${MINT}" stroke-width="6" opacity="0"/>`;
+        });
+        s += `<text x="-128" y="62" text-anchor="middle" font-family="SG" font-weight="700" font-size="96" fill="${ICE}">,</text>`;
+        return `<linearGradient id="odoShadeT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".85"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+          <linearGradient id="odoShadeB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".85"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>` + s;
+      };
+      const setOdo = (id, m) => {
+        const set = (k, v) => T(`${id}d${k}`, `translate(0 ${(-v * DH).toFixed(1)})`);
+        set(5, (m * 10) % 10);
+        [4, 3, 2, 1, 0].forEach((p, k) => {   // drum k shows 10^p
+          const P = Math.pow(10, p), base = Math.floor(m / P + 1e-9) % 10, lower = m - Math.floor(m / P + 1e-9) * P, th = P - 0.1;
+          set(k, base + (lower > th ? (lower - th) / 0.1 : 0));
+        });
+      };
+      // instrument cluster: speedometer arc + needle, odometer under it. centre 540,1080
+      const cluster = (id) => `<g transform="translate(540 1080)">
+          <circle r="440" fill="url(#dashGlow)" opacity=".5"/>
+          <path d="M-420 60 A420 420 0 0 1 420 60" fill="none" stroke="#0d1017" stroke-width="70" stroke-linecap="round"/>
+          <path d="M-400 40 A400 400 0 0 1 400 40" fill="none" stroke="#1b2130" stroke-width="12"/>
+          ${[...Array(15)].map((_, i) => { const a = Math.PI * (1.1 - i * 0.0857), c = Math.cos(a), s = Math.sin(a); const big = i % 2 === 0; return `<path d="M${(c * 380).toFixed(1)} ${(-s * 380).toFixed(1)} L${(c * (big ? 330 : 350)).toFixed(1)} ${(-s * (big ? 330 : 350)).toFixed(1)}" stroke="${ICE}" stroke-width="${big ? 9 : 5}" stroke-linecap="round" filter="url(#wglow)"/>` + (big && i !== 10 ? `<text x="${(c * 285).toFixed(1)}" y="${(-s * 285 + 16).toFixed(1)}" text-anchor="middle" font-family="SG" font-weight="700" font-size="40" fill="${ICE}" opacity=".85">${i * 10}</text>` : ""); }).join("")}
+          <g id="${id}nd"><path d="M-10 0 L0 -350 L10 0Z" fill="#ff3b2f" filter="url(#wglow)"/></g><circle r="34" fill="#1b2130" stroke="#3a4150" stroke-width="6"/>
+          <text y="-150" text-anchor="middle" font-family="SG" font-weight="700" font-size="34" fill="#8a97ad" letter-spacing="4">MPH</text>
+          <g transform="translate(0 70)">${odo(id + "o")}</g>
+          <text y="236" text-anchor="middle" font-family="SG" font-weight="700" font-size="30" fill="#8a97ad" letter-spacing="6">MILES</text></g>`;
+      const dashboard = () => `<path d="M-100 560 C200 500 880 500 1180 560 L1180 2000 L-100 2000Z" fill="url(#dash)"/>
+          <path d="M-100 560 C200 500 880 500 1180 560" fill="none" stroke="#2d3446" stroke-width="10"/>
+          <path d="M60 640 C260 600 820 600 1020 640 L1060 1500 L20 1500Z" fill="url(#hood)" stroke="#05070b" stroke-width="10"/>`;
+      const farNight = (id) => `<rect x="-100" y="-100" width="1280" height="2120" fill="url(#nightSky)"/>
+          <g filter="url(#b14)">${[...Array(16)].map((_, i) => `<circle id="${id}b${i}" r="${(18 + R() * 30).toFixed(0)}" fill="url(#bok)" opacity="${(0.4 + R() * 0.5).toFixed(2)}" style="mix-blend-mode:screen"/>`).join("")}</g>`;
+      const BOKC = ["#ffb35a", "#ff5a4e", "#fff2d6", "#9fd0ff"];
+      const bokehLife = (id, t, speed = 1) => { for (let i = 0; i < 16; i++) { const lane = i % 4, ph = (i * 0.37 + t * 0.22 * speed * (1 + lane * 0.3)) % 1, x = 540 + (lane < 2 ? -1 : 1) * (60 + ph * ph * 700) + (lane % 2) * 40, y = 420 + ph * ph * 160 - lane * 30; T(`${id}b${i}`, `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(0.4 + ph * 1.4).toFixed(2)})`); } };
+      const phone = (id) => `<g filter="url(#ds)"><path d="M-30 210 L-20 300 L20 300 L30 210Z" fill="#1b1f29" stroke="#05070b" stroke-width="6"/>
+          <rect x="-112" y="-170" width="224" height="390" rx="34" fill="#0b0d12" stroke="#3a4150" stroke-width="6"/><rect x="-98" y="-154" width="196" height="356" rx="22" fill="url(#screenG)"/>
+          <text y="-96" text-anchor="middle" font-family="SG" font-weight="700" font-size="26" fill="#8a97ad" letter-spacing="2">TRADE-IN</text>
+          <text y="-62" text-anchor="middle" font-family="SG" font-weight="700" font-size="26" fill="#8a97ad" letter-spacing="2">OFFER</text>
+          <g id="${id}pr"><text id="${id}t" y="20" text-anchor="middle" font-family="SG" font-weight="700" font-size="56" fill="${SW}">$12,400</text>
+            <text id="${id}tr" y="20" text-anchor="middle" font-family="SG" font-weight="700" font-size="56" fill="#ff3b2f" opacity="0" style="mix-blend-mode:screen">$12,400</text>
+            <text id="${id}tc" y="20" text-anchor="middle" font-family="SG" font-weight="700" font-size="56" fill="#3bd6ff" opacity="0" style="mix-blend-mode:screen">$12,400</text></g>
+          <rect x="-70" y="70" width="140" height="10" rx="5" fill="#2a3446"/><rect x="-70" y="100" width="100" height="10" rx="5" fill="#2a3446"/>
+          <g id="${id}chip" opacity="0"><rect x="-80" y="128" width="160" height="56" rx="28" fill="${CORAL}"/><text y="168" text-anchor="middle" font-family="SG" font-weight="700" font-size="36" fill="${SW}">&minus;$200</text></g></g>`;
+      const wheelFG = () => `<g filter="url(#b14)"><circle cx="540" cy="2260" r="820" fill="none" stroke="#07080c" stroke-width="150"/><path d="M-60 1700 C200 1520 880 1520 1140 1700" fill="none" stroke="#3a4150" stroke-width="10" opacity=".55"/></g>`;
+      const sweep = (id) => `<g style="mix-blend-mode:screen"><rect id="${id}" x="-400" y="-300" width="700" height="2600" fill="url(#sodium)" transform="rotate(18)"/></g>`;
+
+      // ---------- S1 ----------
+      X.put("s1far", farNight("s1f")); X.put("s1dash", dashboard()); X.put("s1clu", cluster("c1")); X.put("s1ph", `<g id="s1php">${phone("p1")}</g>`); X.put("s1sweep", sweep("sw1")); X.put("s1wheel", wheelFG());
+      // ---------- S11 (echo) ----------
+      X.put("s11far", farNight("s11f")); X.put("s11dash", dashboard()); X.put("s11clu", cluster("c11")); X.put("s11ph", `<g id="s11php">${phone("p11")}</g>`); X.put("s11sweep", sweep("sw11")); X.put("s11wheel", wheelFG());
+      X.put("s11xr", `<g id="xr11" opacity="0">
+          <rect x="160" y="1036" width="760" height="248" rx="30" fill="none" stroke="${MINT}" stroke-width="5" filter="url(#mglow)"/>
+          <path d="M180 1080 L160 1080 L160 1060 M920 1060 L920 1036 L900 1036" stroke="${MINT}" stroke-width="5"/>
+          <g transform="translate(240 1340)"><path d="M0 -40 L0 -10" stroke="${MINT}" stroke-width="5"/><rect x="-118" y="-10" width="236" height="64" rx="32" fill="#0a1016" stroke="${MINT}" stroke-width="5"/><text y="34" text-anchor="middle" font-family="SG" font-weight="700" font-size="36" fill="${MINT}">SELL HERE</text></g>
+          </g>`);
+
+      // ---------- S2 Dana at the wheel ----------
+      const interiorBG = (id, rain = false) => `<rect x="-100" y="-100" width="1280" height="2120" fill="#0c0f18"/>
+          <g transform="translate(0 0)"><path d="M120 330 L960 330 L1010 900 L70 900Z" fill="#141c30" stroke="#05070b" stroke-width="14"/>
+          <g filter="url(#b14)">${[...Array(12)].map((_, i) => `<circle id="${id}b${i}" r="${(16 + R() * 26).toFixed(0)}" fill="url(#bok)" opacity="${(0.45 + R() * 0.5).toFixed(2)}" style="mix-blend-mode:screen"/>`).join("")}</g>
+          <path d="M120 330 L960 330 L1010 900 L70 900Z" fill="none" stroke="#05070b" stroke-width="40"/></g>
+          <rect x="-100" y="900" width="1280" height="1100" fill="#10131c"/>`;
+      const seat = () => `<path d="M260 760 C250 560 380 470 540 470 C700 470 830 560 820 760 L860 1700 L220 1700Z" fill="#232634" stroke="#05070b" stroke-width="10"/><path d="M380 560 C450 520 630 520 700 560" fill="none" stroke="#3a3f52" stroke-width="10"/>`;
+      X.put("s2bg", interiorBG("s2i")); X.put("s2seat", seat()); X.put("d2p", bust("d2", 1.12, DANA));
+      const wheelMid = (blur) => `<g ${blur ? 'filter="url(#b2)"' : ""}><ellipse cx="540" cy="1520" rx="400" ry="150" fill="none" stroke="#090b10" stroke-width="64"/><ellipse cx="540" cy="1520" rx="400" ry="150" fill="none" stroke="#2c3242" stroke-width="10" transform="translate(0 -26)"/>
+          <path d="M240 1600 L540 1560 L840 1600" fill="none" stroke="#090b10" stroke-width="56"/><ellipse cx="540" cy="1590" rx="110" ry="60" fill="#14171f" stroke="#05070b" stroke-width="8"/></g>`;
+      X.put("s2wheel", wheelMid(false));
+      X.put("s2light", `<g style="mix-blend-mode:screen"><rect id="s2sw" x="-500" y="-400" width="560" height="2800" fill="url(#sodium)" transform="rotate(-20)"/><ellipse cx="540" cy="1500" rx="420" ry="260" fill="url(#dashGlow)" opacity=".55"/></g>`);
+      X.put("s2fg", `<g filter="url(#b14)"><path d="M1000 -100 L1160 -100 L1160 2020 L1060 2020 C1030 1300 990 600 1000 -100Z" fill="#05070b"/><rect x="380" y="-60" width="320" height="110" rx="40" fill="#05070b"/></g>`);
+
+      // ---------- S3 bird's-eye ----------
+      const carTop = (col, s = 1) => `<g transform="scale(${s})"><rect x="-30" y="-56" width="60" height="112" rx="16" fill="${col}" stroke="#05070b" stroke-width="4"/><rect x="-24" y="-30" width="48" height="22" rx="6" fill="#1b2433"/><rect x="-24" y="22" width="48" height="16" rx="5" fill="#1b2433"/><rect x="-20" y="-6" width="40" height="26" rx="4" fill="#000" opacity=".12"/></g>`;
+      { const cols = ["#d8dde6", "#2b2f3a", "#8a93a3", "#3b5f9a", "#b8bcc4", "#1e2a44", "#7a2a2a", "#e8e6df", "#4a5a4a", "#c9a24a"]; let s = `<rect x="-1400" y="-2600" width="3900" height="6000" fill="url(#lotG)"/>`;
+        for (let r = -26; r < 34; r++) { const y = r * 150; s += `<path d="M-1400 ${y - 75} H2500" stroke="#f3f5f2" stroke-width="3" opacity=".18"/>`; for (let c = -16; c < 30; c++) { if (c === 6) continue; if (R() < 0.08) continue; const x = c * 90 + (r % 2) * 10; s += `<g transform="translate(${x} ${y})">${carTop(cols[Math.floor(R() * cols.length)], 0.95)}</g>`; } }
+        for (let i = 0; i < 40; i++) s += `<circle cx="${(-1200 + (i % 8) * 500).toFixed(0)}" cy="${(-2400 + Math.floor(i / 8) * 1200).toFixed(0)}" r="380" fill="url(#pool)" style="mix-blend-mode:screen"/>`;
+        X.put("s3lot", s); }
+      X.put("s3car", `<g id="s3c" transform="translate(540 900)"><path d="M-26 -50 L-140 -420 L140 -420 L26 -50Z" fill="url(#beamUp)" opacity=".7"/>${carTop("url(#carRed)", 1)}<rect x="-26" y="52" width="14" height="6" fill="#ff3b2f" filter="url(#wglow)"/><rect x="12" y="52" width="14" height="6" fill="#ff3b2f" filter="url(#wglow)"/></g>`);
+      X.put("s3poles", [...Array(6)].map((_, i) => `<g id="s3pl${i}" filter="url(#b6)"><circle r="30" fill="#fff4dc"/><circle r="110" fill="url(#pool)"/></g>`).join(""));
+      X.put("s3hud", `<g id="s3hudi" opacity="0"><rect x="100" y="300" width="880" height="250" rx="34" fill="#0a0e18" opacity=".82" stroke="${WARM}" stroke-width="4"/>
+          <text id="s3n" x="540" y="430" text-anchor="middle" font-family="SG" font-weight="700" font-size="124" fill="${WARM}">0</text>
+          <text x="540" y="508" text-anchor="middle" font-family="SG" font-weight="700" font-size="48" fill="${SW}" letter-spacing="3">USED-CAR SALES</text></g>`);
+
+      // ---------- S4 X-ray graph ----------
+      const grid = (op = 0.1) => `<rect x="-100" y="-100" width="1280" height="2120" fill="url(#graph)"/>` + [...Array(13)].map((_, i) => `<path d="M${i * 90} -100 V2020" stroke="${MINT}" stroke-width="1.5" opacity="${op}"/>`).join("") + [...Array(23)].map((_, i) => `<path d="M-100 ${i * 90} H1180" stroke="${MINT}" stroke-width="1.5" opacity="${op}"/>`).join("");
+      X.put("s4bg", grid());
+      X.put("s4ghost", `<g filter="url(#b6)" opacity=".24">${[...Array(60)].map((_, i) => `<rect x="${(i % 12) * 92 - 10}" y="${1380 + Math.floor(i / 12) * 120}" width="60" height="100" rx="12" fill="none" stroke="${MINT}" stroke-width="4"/>`).join("")}</g>`);
+      // graph: x 140..940 (70K..90K), cliff at x 540
+      const GX0 = 140, GX1 = 940, CX = 540, gy = (x) => (x < CX ? 760 + (x - GX0) * 0.2 : 960 + (x - CX) * 0.2);
+      X.put("s4graph", `<g>
+          <path d="M${GX0} 600 V1260 H${GX1}" fill="none" stroke="${MINT}" stroke-width="5" opacity=".9"/>
+          ${[[GX0, "70K"], [CX, "80K"], [GX1 - 10, "90K"]].map(([x, l]) => `<path d="M${x} 1260 V1280" stroke="${MINT}" stroke-width="5"/><text x="${x}" y="1330" text-anchor="middle" font-family="SG" font-weight="700" font-size="44" fill="${MINT}">${l}</text>`).join("")}
+          <text x="${GX0 + 10}" y="582" font-family="SG" font-weight="700" font-size="38" fill="${MINT}" opacity=".85">PRICE</text>
+          <text x="${GX1}" y="1384" text-anchor="end" font-family="SG" font-weight="700" font-size="34" fill="${MINT}" opacity=".7">MILES</text>
+          <g id="s4mark" opacity="0"><path d="M${CX} 610 V1260" stroke="${MINT}" stroke-width="4" stroke-dasharray="14 12"/>
+            <rect x="${CX - 150}" y="${560 - 30}" width="300" height="64" rx="32" fill="#0a1016" stroke="${MINT}" stroke-width="5"/><text x="${CX}" y="${560 + 14}" text-anchor="middle" font-family="SG" font-weight="700" font-size="38" fill="${MINT}">80,000 MILES</text></g>
+          <path id="s4line" d="M${GX0} ${gy(GX0)} L${CX - 2} ${gy(CX - 2)} L${CX} ${gy(CX)} L${GX1} ${gy(GX1)}" fill="none" stroke="${MINT}" stroke-width="9" stroke-linejoin="round" filter="url(#mglow)" stroke-dasharray="2000" stroke-dashoffset="2000"/>
+          <path id="s4cliff" d="M${CX} ${gy(CX - 2)} V${gy(CX)}" stroke="${CORAL}" stroke-width="10" opacity="0" filter="url(#mglow)"/></g>`);
+      const carSide = (col, stroke, fillOp = 1) => `<g><path d="M-170 0 L-170 -46 C-160 -66 -120 -70 -96 -72 L-56 -114 C-40 -128 60 -128 84 -112 L128 -72 C160 -68 176 -56 178 -36 L178 0Z" fill="${col}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M-46 -104 L-78 -72 L12 -72 L12 -108Z M26 -108 L26 -72 L108 -72 L78 -104Z" fill="${stroke === MINT ? "none" : "#1b2433"}" stroke="${stroke}" stroke-width="5"/>
+          <circle cx="-104" cy="2" r="34" fill="${stroke === MINT ? "#0a1016" : "#14161c"}" stroke="${stroke}" stroke-width="7"/><circle cx="112" cy="2" r="34" fill="${stroke === MINT ? "#0a1016" : "#14161c"}" stroke="${stroke}" stroke-width="7"/>
+          <circle cx="-104" cy="2" r="12" fill="${stroke}"/><circle cx="112" cy="2" r="12" fill="${stroke}"/></g>`;
+      X.put("s4car", `<g id="s4c"><g transform="scale(.48)" filter="url(#mglow)">${carSide("#86E8DB", MINT, 0.12)}</g></g>`);
+      X.put("s4drop", `<g id="s4d" opacity="0"><text x="750" y="1212" text-anchor="middle" font-family="SG" font-weight="700" font-size="36" fill="${WARM}" letter-spacing="3">AVERAGE DROP</text>
+          <text id="s4dt" x="750" y="1160" text-anchor="middle" font-family="SG" font-weight="700" font-size="124" fill="${WARM}" stroke="${OL}" stroke-width="10" paint-order="stroke">&minus;$200</text></g>`);
+      X.put("s4dust", [...Array(18)].map((_, i) => `<circle id="s4p${i}" r="${(3 + R() * 7).toFixed(1)}" fill="${MINT}" opacity="${(0.15 + R() * 0.35).toFixed(2)}" filter="url(#b2)"/>`).join(""));
+
+      // ---------- S5 ----------
+      X.put("s5bg", interiorBG("s5i") + `<circle cx="860" cy="560" r="360" fill="url(#redGlow)" opacity=".7" style="mix-blend-mode:screen"/>`);
+      X.put("d5p", bust("d5", 1.62, DANA));
+      X.put("s5light", `<g style="mix-blend-mode:screen"><rect id="s5sw" x="-500" y="-400" width="520" height="2800" fill="url(#sodium)" transform="rotate(-24)"/></g>`);
+
+      // ---------- S6 highway ----------
+      X.put("s6sky", `<rect x="-200" y="-200" width="1480" height="904" fill="url(#cityGlow)"/>
+          <g filter="url(#b6)" opacity=".85">${[...Array(22)].map((_, i) => { const x = -120 + i * 60, h = 40 + R() * 170; return `<rect x="${x}" y="${700 - h}" width="54" height="${h + 4}" fill="#0b0d18"/>` + [...Array(4)].map(() => `<rect x="${(x + 8 + R() * 36).toFixed(0)}" y="${(700 - h + 10 + R() * (h - 20)).toFixed(0)}" width="6" height="8" fill="#ffcf7a" opacity=".7"/>`).join(""); }).join("")}</g>`);
+      X.put("s6road", `<rect x="-200" y="700" width="1480" height="1300" fill="#0b0d14"/><path d="M540 700 L-500 1920 L1580 1920Z" fill="url(#road)"/><path d="M540 700 L-500 1920 L1580 1920Z" fill="none" stroke="#f3f5f2" stroke-width="5" opacity=".5"/>
+          <rect x="-200" y="696" width="1480" height="8" fill="#0b0d18"/>`);
+      X.put("s6dash", [...Array(10)].map((_, i) => `<path id="s6d${i}" d="M0 0" fill="#f3f5f2" opacity=".85"/>`).join("") + [...Array(10)].map((_, i) => `<circle id="s6r${i}" r="6" fill="${AMB}" filter="url(#wglow)"/>`).join(""));
+      const signG = (id, txt) => `<g id="${id}" opacity="0"><g id="${id}i">
+          <rect x="-1400" y="-118" width="2800" height="26" fill="#3a4050" stroke="#05070b" stroke-width="5"/><path d="M-150 -92 L-150 -80 M150 -92 L150 -80" stroke="#5a6070" stroke-width="10"/>
+          <rect x="-230" y="-80" width="460" height="160" rx="16" fill="#1f6b3a" stroke="#f3f5f2" stroke-width="8"/>
+          <text y="-22" text-anchor="middle" font-family="SG" font-weight="700" font-size="34" fill="#f3f5f2" letter-spacing="6">MILE</text>
+          <text y="52" text-anchor="middle" font-family="SG" font-weight="700" font-size="76" fill="#f3f5f2">${txt}</text></g></g>`;
+      X.put("s6signs", signG("sg80", "80,000") + signG("sg90", "90,000") + signG("sg100", "100,000"));
+      const chip = (id) => `<g id="${id}" opacity="0"><rect x="-150" y="-60" width="300" height="120" rx="60" fill="${CORAL}" stroke="${OL}" stroke-width="8" filter="url(#ds)"/><text y="28" text-anchor="middle" font-family="SG" font-weight="700" font-size="76" fill="${SW}">&minus;$200</text></g>`;
+      X.put("s6chips", chip("ch90") + chip("ch100"));
+      X.put("s6hood", `<path d="M540 1620 L-120 1700 L-120 1940 L1200 1940 L1200 1700Z" fill="none"/>
+          <g style="mix-blend-mode:screen"><path d="M300 1700 L420 900 L660 900 L780 1700Z" fill="url(#beamUp)" opacity=".35"/></g>
+          <path d="M-100 1780 C200 1660 880 1660 1180 1780 L1180 2020 L-100 2020Z" fill="#9c2f22" stroke="#05070b" stroke-width="10"/>
+          <path d="M-100 1780 C200 1660 880 1660 1180 1780" fill="none" stroke="#ff9d80" stroke-width="8" opacity=".55"/>`);
+
+      // ---------- S7 dealer lot ----------
+      X.put("s7bg", `<rect x="-100" y="-100" width="1280" height="2120" fill="url(#nightSky)"/>
+          <g filter="url(#b6)"><rect x="-60" y="420" width="1200" height="560" fill="#1a1c2a"/><rect x="40" y="470" width="1000" height="140" rx="14" fill="#0b0d18" stroke="${AMB}" stroke-width="6"/>
+          <text x="540" y="572" text-anchor="middle" font-family="SG" font-weight="700" font-size="92" fill="${AMB}" letter-spacing="4">WE BUY CARS</text>
+          ${[...Array(5)].map((_, i) => `<rect x="${70 + i * 200}" y="680" width="150" height="230" fill="#2a3150" opacity=".8"/>`).join("")}</g>
+          <circle cx="880" cy="300" r="40" fill="#fff4dc" filter="url(#b6)"/><g style="mix-blend-mode:screen"><path d="M850 300 L560 1700 L1240 1700 L910 300Z" fill="url(#beam)" opacity=".5"/></g>
+          <rect x="-100" y="980" width="1280" height="1100" fill="#24262f"/>`);
+      X.put("s7mid", `<g id="s7m" filter="url(#b6)">${[0, 1, 2].map((i) => `<g transform="translate(${150 + i * 400} 1180) scale(.95)">${carSide(["#d8dde6", "#3b5f9a", "#2b2f3a"][i], "#05070b")}<rect x="-30" y="-108" width="70" height="40" rx="4" fill="#fff" opacity=".9"/></g>`).join("")}</g>
+          <g id="s7car" transform="translate(800 1330) scale(1.2)">${carSide("url(#carRed)", "#05070b")}</g>`);
+      X.put("d7p", bust("d7", 1.0, DANA));
+      { let s = ""; for (let k = 0; k < 2; k++) { const y0 = k ? 300 : 230; s += `<g id="s7pen${k}" filter="url(#b${k ? 6 : 2})"><path d="M-200 ${y0} Q540 ${y0 + 140} 1280 ${y0}" fill="none" stroke="#c8ccd6" stroke-width="4"/>${[...Array(22)].map((_, i) => { const x = -200 + i * 70, y = y0 + 140 * 4 * ((x + 200) / 1480) * (1 - (x + 200) / 1480) * 0.5; return `<path d="M${x} ${y.toFixed(0)} L${x + 50} ${y.toFixed(0)} L${x + 25} ${(y + 60).toFixed(0)}Z" fill="${[CORAL, AMB, "#3b8be0", SW][i % 4]}"/>`; }).join("")}</g>`; } X.put("s7fg", s); }
+
+      // ---------- S8 auction ----------
+      X.put("s8bg", `<rect x="-100" y="-100" width="1280" height="2120" fill="#07080d"/>
+          <g filter="url(#b6)" opacity=".7">${[...Array(4)].map((_, r) => [...Array(14)].map((_, c) => `<circle cx="${c * 84 + (r % 2) * 40}" cy="${720 + r * 60}" r="22" fill="#151826"/>`).join("")).join("")}</g>
+          <rect x="-100" y="1120" width="1280" height="900" fill="#14161e"/><path d="M-100 1124 H1180" stroke="#3a4150" stroke-width="6"/>
+          ${[...Array(9)].map((_, i) => `<path d="M${-100 + i * 160} 1124 L${-300 + i * 200} 2000" stroke="#1d2030" stroke-width="6"/>`).join("")}`);
+      X.put("s8spots", `<g id="s8sp" opacity="0" style="mix-blend-mode:screen"><path d="M380 -50 L180 1220 L700 1220 L460 -50Z" fill="url(#beam)" opacity=".75"/><path d="M640 -50 L420 1220 L940 1220 L720 -50Z" fill="url(#beam)" opacity=".6"/>
+          <ellipse cx="540" cy="1150" rx="420" ry="70" fill="url(#spot)"/></g>`);
+      X.put("s8board", `<g transform="translate(330 650)"><rect x="-220" y="-120" width="440" height="240" rx="18" fill="#05060a" stroke="#3a4150" stroke-width="8"/>
+          <text x="-190" y="-58" font-family="SG" font-weight="700" font-size="32" fill="#8a97ad" letter-spacing="3">MILES</text><text id="s8mi" x="190" y="-50" text-anchor="end" font-family="SG" font-weight="700" font-size="60" fill="${AMB}" filter="url(#wglow)">80,012</text>
+          <path d="M-190 -10 H190" stroke="#2a3040" stroke-width="4"/>
+          <text x="-190" y="46" font-family="SG" font-weight="700" font-size="32" fill="#8a97ad" letter-spacing="3">BID</text><text id="s8bid" x="190" y="60" text-anchor="end" font-family="SG" font-weight="700" font-size="76" fill="${AMB}" filter="url(#wglow)">$12,400</text></g>`);
+      X.put("s8car", `<g transform="scale(1.35)">${carSide("url(#carRed)", "#05070b")}</g><g transform="translate(-14 -112)"><rect x="-6" y="-20" width="96" height="44" rx="6" fill="#fff"/><text x="42" y="12" text-anchor="middle" font-family="SG" font-weight="700" font-size="24" fill="${OL}">LOT 88</text></g>`);
+      const dealer = (id, x, paddle, flip) => `<g id="${id}" transform="translate(${x} 1650)"><g filter="url(#b6)">
+          <path d="M-190 400 C-190 220 -110 150 0 150 C110 150 190 220 190 400Z" fill="#0b0c11"/><ellipse cx="0" cy="40" rx="105" ry="120" fill="#0b0c11"/>
+          <path d="M-100 0 C-110 -60 -60 -90 0 -90 C60 -90 110 -60 100 0" fill="none" stroke="${AMB}" stroke-width="5" opacity=".5"/></g>
+          <g id="${id}pd" transform="translate(${flip ? -150 : 150} 120)"><path d="M0 0 L0 -150" stroke="#2a2d38" stroke-width="16" stroke-linecap="round"/><rect x="-62" y="-262" width="124" height="120" rx="14" fill="${SW}" stroke="#05070b" stroke-width="6"/><text y="-180" text-anchor="middle" font-family="SG" font-weight="700" font-size="62" fill="${OL}">${paddle}</text></g></g>`;
+      X.put("s8fg", dealer("dl1", 230, "41", false) + dealer("dl2", 850, "17", true));
+      X.put("s8bub", `<g id="s8b" opacity="0"><g transform="translate(760 700)"><g id="s8bi">
+          <path d="M-150 -40 C-190 -130 -60 -190 0 -140 C60 -200 190 -140 160 -50 C220 0 170 110 90 100 C40 160 -80 150 -100 90 C-200 100 -210 -10 -150 -40Z" fill="${SW}" stroke="${OL}" stroke-width="8"/>
+          <g transform="translate(-40 -10)">${X.person("sh8", 0.32, { skin: "#f0c7a0", skinD: "#d3a07a", hair: "#7a4a2a", hairStyle: "short", shirt: "#3b8be0", iris: "#2a4a6a" })}</g>
+          <g transform="translate(78 -20)"><rect x="-58" y="-30" width="116" height="60" rx="14" fill="${OL}"/><text y="16" text-anchor="middle" font-family="SG" font-weight="700" font-size="40" fill="${CORAL}">80K?</text></g></g></g>
+          <circle cx="800" cy="900" r="18" fill="${SW}" stroke="${OL}" stroke-width="5"/><circle cx="822" cy="960" r="11" fill="${SW}" stroke="${OL}" stroke-width="4"/></g>`);
+
+      // ---------- S9 X-ray head ----------
+      X.put("s9bg", grid(0.08));
+      X.put("s9head", `<g id="s9h" transform="translate(284 740)"><g filter="url(#mglow)">
+          <path d="M-60 -230 C70 -250 175 -170 175 -40 C175 -5 196 20 214 52 C220 64 210 72 196 74 L182 76 C188 100 184 116 174 124 C180 140 176 160 160 168 C150 210 110 226 60 222 L40 300 L-160 300 L-150 170 C-210 110 -230 20 -220 -60 C-208 -170 -150 -220 -60 -230Z" fill="rgba(134,232,219,.06)" stroke="${MINT}" stroke-width="7"/>
+          <path d="M-120 -110 C-80 -170 40 -180 90 -110 C120 -60 100 10 40 30 C-30 50 -110 20 -130 -40 C-136 -66 -132 -90 -120 -110Z" fill="none" stroke="${MINT}" stroke-width="4" opacity=".6"/>
+          <path d="M-90 -80 C-50 -110 0 -100 30 -70 M-100 -30 C-60 -60 0 -50 50 -30 M-60 10 C-20 -10 30 0 70 -10" fill="none" stroke="${MINT}" stroke-width="3" opacity=".45"/></g>
+          <circle id="s9br" cx="-10" cy="-60" r="150" fill="url(#mintG)" opacity=".3"/>
+          <g transform="translate(128 -20)"><ellipse rx="26" ry="20" fill="#0a1016" stroke="${MINT}" stroke-width="5"/><circle id="s9eye" r="9" fill="${MINT}"/></g></g>`);
+      X.put("s9beam", `<g id="s9bm" style="mix-blend-mode:screen" opacity="0"><path id="s9bmp" d="M380 720 L560 640 L560 820Z" fill="url(#mintG)"/></g>`);
+      const RX = [0, 66, 104, 146, 212, 278];
+      const row = (id, digits, hiCol) => `<g id="${id}">${digits.split("").map((ch, i) => `<text id="${id}c${i}" x="${RX[i]}" y="0" text-anchor="middle" font-family="SG" font-weight="700" font-size="${ch === "," ? 110 : 120}" fill="${i === 0 ? hiCol : SW}">${ch}</text>`).join("")}</g>`;
+      X.put("s9r1", `<g transform="translate(580 800)">${row("r1", "79,999", MINT)}</g>`);
+      X.put("s9r2", `<g id="s9r2i" opacity="0" transform="translate(580 1200)">${row("r2", "80,000", CORAL)}</g>`);
+      X.put("s9lab", `<g id="s9chip" opacity="0"><rect x="-230" y="-42" width="460" height="84" rx="42" fill="#0a1016" stroke="${MINT}" stroke-width="6"/><text y="16" text-anchor="middle" font-family="SG" font-weight="700" font-size="46" fill="${MINT}">LEFT-DIGIT BIAS</text></g>
+          <g id="s9n1" opacity="0"><text x="720" y="890" text-anchor="middle" font-family="SG" font-weight="700" font-size="50" fill="${MINT}" letter-spacing="3">FEELS NEWER</text></g>
+          <g id="s9n2" opacity="0"><text x="720" y="1290" text-anchor="middle" font-family="SG" font-weight="700" font-size="50" fill="${CORAL}" letter-spacing="3">FEELS OLDER</text></g>
+          <g id="s9mile" opacity="0"><path d="M560 840 C500 940 500 1060 560 1150" fill="none" stroke="${WARM}" stroke-width="6" stroke-dasharray="12 10"/><path d="M540 1132 L560 1156 L574 1128" fill="none" stroke="${WARM}" stroke-width="6"/></g>
+          <g id="s9mt" opacity="0"><rect x="600" y="965" width="230" height="70" rx="35" fill="${WARM}"/><text x="715" y="1013" text-anchor="middle" font-family="SG" font-weight="700" font-size="40" fill="${OL}">+1 MILE</text></g>`);
+
+      // ---------- S10 rain ----------
+      X.put("s10bg", interiorBG("s10i") + `<rect x="-100" y="-100" width="1280" height="2120" fill="#0a1830" opacity=".35"/>`);
+      X.put("d10p", bust("d10", 1.08, DANA));
+      X.put("s10wheel", wheelMid(true) + `<g style="mix-blend-mode:screen"><ellipse cx="540" cy="1560" rx="440" ry="260" fill="url(#dashGlow)" opacity=".45"/></g>`);
+      X.put("s10rain", `<g filter="url(#b2)">${[...Array(46)].map((_, i) => `<g id="rd${i}"><ellipse rx="${(6 + R() * 10).toFixed(1)}" ry="${(9 + R() * 14).toFixed(1)}" fill="#cfe6ff" opacity="${(0.18 + R() * 0.3).toFixed(2)}"/><ellipse cx="-2" cy="-3" rx="2.5" ry="3.5" fill="#fff" opacity=".6"/></g>`).join("")}</g>`);
+      X.put("s10wiper", `<g id="wp" filter="url(#b6)"><path d="M0 0 L0 -1500" stroke="#05070b" stroke-width="34" stroke-linecap="round"/></g>`);
+
+      // ---------- life ----------
+      const flipT = w(1, 7) + 0.02;   // "disappear."
+      const odoM = (t) => t < flipT - 0.9 ? 79999.55 + 0.25 * (t / (flipT - 0.9)) : t < flipT ? 79999.8 + 0.2 * E3((t - flipT + 0.9) / 0.9) : 80000 + 0.08 * (t - flipT);
+      const glitch = (p, t, on) => { const j = on ? 1 : 0; A(`${p}tr`, "opacity", (0.8 * j).toFixed(2)); A(`${p}tc`, "opacity", (0.8 * j).toFixed(2));
+        T(`${p}tr`, `translate(${(j * (8 + 6 * Math.sin(t * 90))).toFixed(1)} ${(j * 3 * Math.sin(t * 70)).toFixed(1)})`); T(`${p}tc`, `translate(${(-j * (8 + 6 * Math.cos(t * 80))).toFixed(1)} 0)`); };
+      const dashLife = (pre, p, t, m, xr) => {
+        bokehLife(pre + "f", t, 1); setOdo(p + "o", m);
+        T(p + "nd", `rotate(${(-38 + 3 * Math.sin(t * 3.1) + 1.5 * Math.sin(t * 7.3)).toFixed(2)})`);
+        const sw = ((t * 0.62 + (xr ? 0.4 : 0)) % 1); T(xr ? "sw11" : "sw1", `rotate(18) translate(${(-900 + sw * 2400).toFixed(0)} 0)`);
+      };
+      X.life((t) => {
+        // S1
+        if (W(t, C[0], C[1])) {
+          const m = odoM(t); dashLife("s1", "c1", t, m, false);
+          const fl = t >= flipT, kick = fl ? Math.exp(-(t - flipT) * 9) : 0;
+          camT("s1cam", 1.0 + 0.1 * sm(0, flipT, t) + 0.03 * kick, 540, 1100, Math.sin(t * 60) * 12 * kick, Math.cos(t * 53) * 8 * kick);
+          T("s1far", `translate(0 ${(-20 * sm(0, 3.5, t)).toFixed(1)})`);
+          setText("p1t", fl ? "$12,200" : "$12,400"); setText("p1tr", fl ? "$12,200" : "$12,400"); setText("p1tc", fl ? "$12,200" : "$12,400");
+          A("p1t", "fill", fl ? CORAL : SW); glitch("p1", t, t > flipT - 0.08 && t < flipT + 0.35);
+          const ck = sm(flipT + 0.15, flipT + 0.35, t); A("p1chip", "opacity", ck.toFixed(2));
+          T("s1php", `translate(${(800 + Math.sin(t * 2.3) * 3).toFixed(1)} ${(700 + Math.sin(t * 3.1) * 3).toFixed(1)}) rotate(${(-4 + Math.sin(t * 1.7)).toFixed(2)}) scale(.88)`);
+          T("s1wheel", `translate(${(Math.sin(t * 1.3) * 10).toFixed(1)} ${(Math.sin(t * 2.1) * 6).toFixed(1)})`);
+        }
+        // S2
+        if (W(t, C[1], C[2])) {
+          const wt = w(2, 0), car = w(2, 4); const gasp = t < wt + 0.45;
+          X.personLife("d2", t, { open: gasp ? 0.85 * sm(wt - 0.15, wt, t) : talk(t, 2, 1.05), mw: gasp ? 30 : 46, smile: gasp ? 0 : (t > car - 0.05 ? 0 : 0.15), brow: 0.95, lid: 0, pupil: 0.62, gaze: [0, -4], tilt: gasp ? -4 : 3 * Math.sin(t * 5), phase: 0.7 });
+          if (gasp) mouthO("d2", 0.75 * sm(wt - 0.15, wt, t)); else mouthO("d2", 0.12 + 0.55 * talk(t, 2, 1));
+          const punch = sm(car - 0.08, car + 0.1, t);
+          camT("s2cam", 1.0 + 0.06 * sm(C[1], C[2], t) + 0.08 * punch, 540, 900, Math.sin(t * 40) * 6 * punch * Math.exp(-(t - car) * 6), 0);
+          bokehLife("s2i", t, 2.2); T("s2sw", `rotate(-20) translate(${(-900 + ((t * 0.7) % 1) * 2600).toFixed(0)} 0)`);
+          T("s2fg", `translate(${(Math.sin(t * 1.4) * 8).toFixed(1)} 0)`);
+          T("d2p", `translate(${(Math.sin(t * 2.2) * 4).toFixed(1)} ${(Math.sin(t * 3.3) * 4 - 20 * sm(wt - 0.1, wt + 0.1, t) + 20 * sm(wt + 0.3, wt + 0.7, t)).toFixed(1)})`);
+        }
+        // S3 bird's-eye pull
+        if (W(t, C[2], C[3])) {
+          const u = (t - C[2]) / (C[3] - C[2]), z = E3(sm(0, 1, u * 1.15));
+          const s = 3.0 * Math.pow(0.42 / 3.0, z);
+          const cy = 900 - (t - C[2]) * 60;
+          T("s3c", `translate(540 ${cy.toFixed(1)})`);
+          camT("s3cam", s, 540, cy, 0, 1000 - cy - 60 * z, 4 * z);
+          for (let i = 0; i < 6; i++) { const k = (i * 0.17 + u * 0.9) % 1, ps = 1.6 * s / 0.42; T(`s3pl${i}`, `translate(${(540 + ((i % 3) - 1) * 520 * (0.6 + z)).toFixed(0)} ${(-200 + k * 2400).toFixed(0)}) scale(${(0.5 + 0.6 * (1 - z)).toFixed(2)})`); A(`s3pl${i}`, "opacity", (0.9 * (1 - 0.5 * z)).toFixed(2)); }
+          const hk = sm(w(3, 1) - 0.2, w(3, 1) + 0.1, t); A("s3hudi", "opacity", hk.toFixed(2)); T("s3hudi", `translate(540 425) scale(${(0.9 + 0.1 * hk).toFixed(3)}) translate(-540 -425)`);
+          const n = Math.round(22000000 * E3(sm(w(3, 1), w(3, 4), t)) / 1000) * 1000; setText("s3n", n.toLocaleString("en-US"));
+        }
+        // S4 X-ray graph
+        if (W(t, C[3], C[4])) {
+          const two = w(4, 8), t0 = C[3] + 0.25, tA = two - 0.12;
+          const prog = sm(t0, tA, t), x1 = GX0 + 10 + (CX - 14 - GX0 - 10) * prog;
+          let x = x1, y = gy(x1), rot = -11;
+          if (t > tA) { const f = cl((t - tA) / 0.22, 0, 1); x = CX - 4 + 70 * sm(tA + 0.2, C[4], t); y = f < 1 ? gy(CX - 2) + (gy(CX) - gy(CX - 2)) * f * f : gy(x) - 22 * Math.abs(Math.sin((t - tA - 0.22) * 14)) * Math.exp(-(t - tA - 0.22) * 6); rot = f < 1 ? -11 + 40 * f : -11 + 4 * Math.sin((t - tA) * 20) * Math.exp(-(t - tA) * 5); }
+          T("s4c", `translate(${x.toFixed(1)} ${(y - 4).toFixed(1)}) rotate(${rot.toFixed(2)})`);
+          const lp = t < tA ? (x - GX0) / (GX1 - GX0) : (x - GX0 + 140) / (GX1 - GX0);
+          A("s4line", "stroke-dashoffset", (2000 * (1 - cl(lp * 0.95 + 0.02, 0, 1))).toFixed(0));
+          A("s4mark", "opacity", sm(w(4, 1) - 0.1, w(4, 1) + 0.15, t).toFixed(2));
+          A("s4cliff", "opacity", sm(tA, tA + 0.15, t).toFixed(2));
+          const dk = sm(two + 0.05, two + 0.22, t); A("s4d", "opacity", dk.toFixed(2)); T("s4d", `translate(750 1130) scale(${(0.7 + 0.3 * E3(dk) + 0.06 * Math.exp(-(t - two - 0.2) * 5) * (t > two + 0.2 ? 1 : 0)).toFixed(3)}) translate(-750 -1130)`);
+          const push = sm(t0, tA, t), imp = t > tA + 0.2 ? Math.exp(-(t - tA - 0.2) * 8) : 0;
+          camT("s4cam", 1.0 + 0.06 * push, x * 0.4 + 540 * 0.6, 980, Math.sin(t * 50) * 10 * imp, Math.cos(t * 47) * 10 * imp);
+          for (let i = 0; i < 18; i++) { const k = (i * 0.137 + (t - C[3]) * 0.08) % 1; T(`s4p${i}`, `translate(${((i * 211) % 1080).toFixed(0)} ${(1900 - k * 1900).toFixed(0)})`); }
+        }
+        // S5
+        if (W(t, C[4], C[5])) {
+          const one = w(5, 1), sc = t > one - 0.05 ? Math.exp(-(t - one) * 3) : 0;
+          X.personLife("d5", t, { open: t < w(5, 0) - 0.02 ? 0.25 : Math.max(0.6, talk(t, 5, 1.15)), smile: 0, mw: 34, brow: 1, lid: 0, pupil: 0.55, gaze: [0, -2], tilt: 6 * Math.sin(t * 9) * sc, phase: 1.4 });
+          if (t >= w(5, 0) - 0.02) mouthO("d5", 0.7 + 0.3 * Math.abs(Math.sin(t * 13)), 0); else mouthO("d5", 0.3);
+          camT("s5cam", 1.0 + 0.05 * sm(C[4], C[5], t) + 0.04 * sc, 540, 900, Math.sin(t * 61) * 14 * sc, Math.cos(t * 57) * 10 * sc);
+          bokehLife("s5i", t, 3); T("s5sw", `rotate(-24) translate(${(-700 + ((t * 0.9) % 1) * 2600).toFixed(0)} 0)`);
+        }
+        // S6 highway
+        if (W(t, C[5], C[6])) {
+          const VPX = 540, VPY = 700, F = 340;
+          for (let i = 0; i < 10; i++) { const z = 1.0 + ((i * 1.6 - (t - C[5]) * 9) % 16 + 16) % 16, z2 = z + 0.8; const p = (zz) => [VPX, VPY + 760 / zz * 1.6]; const [, y1] = p(z), [, y2] = p(z2), hw1 = 22 / z, hw2 = 22 / z2;
+            A(`s6d${i}`, "d", `M${(VPX - hw1).toFixed(1)} ${y1.toFixed(1)} L${(VPX + hw1).toFixed(1)} ${y1.toFixed(1)} L${(VPX + hw2).toFixed(1)} ${y2.toFixed(1)} L${(VPX - hw2).toFixed(1)} ${y2.toFixed(1)}Z`);
+            const zr = 1.0 + ((i * 1.6 + 0.8 - (t - C[5]) * 9) % 16 + 16) % 16; T(`s6r${i}`, `translate(${(VPX + (i % 2 ? 1 : -1) * 1040 / zr * 1.6 * 0.5).toFixed(1)} ${(VPY + 760 / zr * 1.6).toFixed(1)}) scale(${cl(3 / zr, 0.2, 3).toFixed(2)})`); }
+          [["sg80", C[5] + 0.18], ["sg90", w(6, 3) + 0.55], ["sg100", w(6, 8) + 0.6]].forEach(([id, Tp]) => {
+            const z = 1 + (Tp - t) * 2.4; if (z < 0.9 || z > 7.5) { A(id, "opacity", 0); return; }
+            const k = 1.5 / z, y = VPY - 1.25 * 240 / z; A(id, "opacity", (cl((7.5 - z) / 1.5, 0, 1) * cl((z - 0.9) / 0.35, 0, 1)).toFixed(2));
+            T(id, `translate(${VPX} ${y.toFixed(1)}) scale(${k.toFixed(3)})`);
+          });
+          [["ch90", w(6, 3) + 0.3], ["ch100", w(6, 8) + 0.35]].forEach(([id, a]) => { const k = sm(a, a + 0.15, t), out = sm(a + 0.75, a + 1.1, t); A(id, "opacity", (k * (1 - out)).toFixed(2)); T(id, `translate(540 ${(1180 + 160 * out).toFixed(0)}) scale(${(0.6 + 0.4 * E3(k)).toFixed(3)}) rotate(${(-4 + 8 * out).toFixed(1)})`); });
+          camT("s6cam", 1.0 + 0.04 * Math.sin(t * 0.8), 540, 700, Math.sin(t * 7) * 2, Math.sin(t * 11) * 2.5);
+          T("s6hood", `translate(0 ${(Math.sin(t * 9) * 3).toFixed(1)})`);
+        }
+        // S7 lot
+        if (W(t, C[6], C[7])) {
+          const u = sm(C[6], C[7], t);
+          X.personLife("d7", t, { open: talk(t, 7, 0.95), smile: 0.25, brow: 0.45, lid: 0.22, pupil: 0.95, gaze: [-10, 3], tilt: -7 + 2 * Math.sin(t * 3), phase: 2.1 });
+          camT("s7cam", 1.02 + 0.04 * u, 540, 1000, -20 + 40 * u, 0);
+          T("s7mid", `translate(${(-30 + 60 * u).toFixed(1)} 0)`); T("s7fg", `translate(${(-90 + 180 * u).toFixed(1)} ${(Math.sin(t * 2) * 6).toFixed(1)})`);
+          T("s7m", `translate(${(-10 * u).toFixed(1)} 0)`); A("d7-tongue", "opacity", 0);
+          T("d7p", `translate(${(Math.sin(t * 1.7) * 4).toFixed(1)} ${(Math.sin(t * 2.6) * 4).toFixed(1)})`);
+        }
+        // S8 auction
+        if (W(t, C[7], C[8])) {
+          const doT = w(8, 1), sp = sm(doT - 0.05, doT + 0.1, t), slam = t > w(8, 0) ? Math.exp(-(t - w(8, 0)) * 7) : 0;
+          A("s8sp", "opacity", (0.15 + 0.85 * sp).toFixed(2));
+          const cx = 980 - 470 * E3(sm(C[7] + 0.1, w(8, 4) + 0.2, t)) - 20 * sm(w(8, 6), C[8], t);
+          T("s8carp", `translate(${cx.toFixed(1)} 1110)`);
+          const bid = t < w(8, 3) ? 12400 : t > w(8, 4) + 0.1 ? 12200 : Math.round((12400 - 200 * sm(w(8, 3), w(8, 4) + 0.1, t)) / 50) * 50;
+          setText("s8bid", "$" + bid.toLocaleString("en-US")); A("s8bid", "fill", bid < 12400 ? CORAL : AMB);
+          const bk = sm(w(8, 7) - 0.1, w(8, 7) + 0.15, t); A("s8b", "opacity", bk.toFixed(2)); T("s8bi", `scale(${(0.7 + 0.3 * E3(bk)).toFixed(3)})`);
+          X.personLife("sh8", t, { open: 0, smile: -0.6, brow: -0.6, lid: 0.25, gaze: [16, 4], phase: 0.3 });
+          camT("s8cam", 1.0 + 0.05 * sm(C[7], C[8], t) + 0.03 * slam, 540, 1000, Math.sin(t * 55) * 10 * slam, Math.cos(t * 49) * 8 * slam);
+          const pd1 = sm(w(8, 3) - 0.3, w(8, 3), t) * (1 - sm(w(8, 5), w(8, 6), t)), pd2 = sm(w(8, 5) - 0.2, w(8, 5) + 0.1, t);
+          T("dl1pd", `translate(150 ${(120 - 90 * pd1).toFixed(1)}) rotate(${(6 * Math.sin(t * 4)).toFixed(1)})`); T("dl2pd", `translate(-150 ${(120 - 90 * pd2).toFixed(1)}) rotate(${(-6 * Math.sin(t * 3.4)).toFixed(1)})`);
+          T("dl1", `translate(${(230 + 10 * Math.sin(t * 1.3)).toFixed(1)} 1650)`); T("dl2", `translate(${(850 - 10 * Math.sin(t * 1.1)).toFixed(1)} 1650)`);
+        }
+        // S9 X-ray head
+        if (W(t, C[8], C[9])) {
+          const lft = w(9, 3), sev = w(9, 5), bm = sm(C[8] + 0.2, w(9, 1), t), foc = sm(lft - 0.1, lft + 0.2, t), b2 = sm(sev - 0.35, sev - 0.05, t);
+          A("s9bm", "opacity", (0.85 * bm * (0.85 + 0.15 * Math.sin(t * 9))).toFixed(2));
+          const by = 740 + 400 * sm(w(9, 8) - 0.1, w(9, 8) + 0.2, t) * 0, spread = 90 - 50 * foc;
+          A("s9bmp", "d", `M412 720 L${(500 + 0 * foc).toFixed(0)} ${(by - spread).toFixed(0)} L${(500).toFixed(0)} ${(by + spread).toFixed(0)}Z`);
+          for (let i = 1; i < 6; i++) { const e = document.getElementById(`r1c${i}`); if (e) { e.setAttribute("opacity", (1 - 0.6 * foc).toFixed(2)); e.setAttribute("filter", foc > 0.3 ? "url(#b6)" : ""); } }
+          for (let i = 1; i < 6; i++) { const e = document.getElementById(`r2c${i}`); if (e) { e.setAttribute("opacity", (1 - 0.6 * foc).toFixed(2)); e.setAttribute("filter", foc > 0.3 ? "url(#b6)" : ""); } }
+          A("r1c0", "filter", foc > 0.2 ? "url(#mglow)" : ""); T("r1c0", `translate(0 0) scale(${(1 + 0.12 * foc).toFixed(3)})`);
+          const chk = sm(lft, lft + 0.2, t), up = b2; A("s9chip", "opacity", chk.toFixed(2)); T("s9chip", `translate(540 ${(1110 - 720 * up).toFixed(1)}) scale(${(0.85 + 0.15 * E3(chk)).toFixed(3)})`);
+          A("s9r2i", "opacity", sm(sev - 0.1, sev + 0.15, t).toFixed(2)); A("r2c0", "filter", "url(#mglow)");
+          A("s9n1", "opacity", sm(w(9, 7) - 0.1, w(9, 7) + 0.12, t).toFixed(2)); A("s9n2", "opacity", sm(w(9, 9) - 0.1, w(9, 9) + 0.12, t).toFixed(2));
+          const mk = sm(w(9, 9) + 0.25, w(9, 9) + 0.5, t); A("s9mile", "opacity", mk.toFixed(2)); A("s9mt", "opacity", mk.toFixed(2));
+          A("s9br", "opacity", (0.2 + 0.3 * (0.5 + 0.5 * Math.sin(t * 5)) + 0.3 * foc).toFixed(2));
+          const ey = Math.sin(t * 2) * 2; T("s9eye", `translate(${(4 * foc).toFixed(1)} ${ey.toFixed(1)})`);
+          camT("s9cam", 1.06 - 0.06 * b2 + 0.03 * sm(sev, C[9], t), 560, 860, 0, 120 * (1 - b2) - 40 * b2 + 0 * t);
+        }
+        // S10
+        if (W(t, C[9], C[10])) {
+          const sg = sm(w(10, 0) - 0.5, w(10, 0) - 0.1, t);
+          X.personLife("d10", t, { open: t < w(10, 0) - 0.05 ? 0.25 * sg * (1 - sm(w(10, 0) - 0.2, w(10, 0) - 0.05, t)) : talk(t, 10, 0.7), smile: -0.45, brow: 0.35, lid: t < w(10, 2) ? 0.85 * sg : 0.5, pupil: 0.9, gaze: [-6, 14], tilt: -8 - 4 * sg, phase: 0.2 });
+          A("d10-tongue", "opacity", 0); T("d10p", `translate(0 ${(26 * sg + Math.sin(t * 1.6) * 3).toFixed(1)})`);
+          camT("s10cam", 1.1 - 0.08 * sm(C[9], C[10], t), 540, 1000, 0, 0);
+          bokehLife("s10i", t, 0.6);
+          for (let i = 0; i < 46; i++) { const sx = (i * 197) % 1080, sy0 = (i * 331) % 1920, sp = 30 + (i % 5) * 18, y = (sy0 + (t - C[9]) * sp) % 1920; T(`rd${i}`, `translate(${sx} ${y.toFixed(1)})`); }
+          const wa = sm(w(10, 2) - 0.1, w(10, 4) + 0.2, t); T("wp", `translate(1180 1940) rotate(${(-82 + 70 * Math.sin(Math.PI * wa)).toFixed(2)})`);
+        }
+        // S11 echo
+        if (t >= C[10] - 0.05) {
+          const m = 79999.42 + 0.1 * sm(C[10], D, t); dashLife("s11", "c11", t, m, true);
+          const xk = sm(C[10] + 0.25, w(11, 2), t) * (1 - sm(D - 0.75, D - 0.2, t));
+          A("xr11", "opacity", xk.toFixed(2)); A("c11og0", "opacity", xk.toFixed(2));
+          
+          camT("s11cam", 1.0 + 0.1 * (1 - sm(C[10], D - 0.05, t)), 540, 1100, 0, 0);
+          T("s11far", `translate(0 ${(-20 + 20 * sm(C[10], D, t)).toFixed(1)})`);
+          T("s11php", `translate(${(800 + Math.sin(t * 2.3) * 3).toFixed(1)} ${(700 + Math.sin(t * 3.1) * 3).toFixed(1)}) rotate(${(-4 + Math.sin(t * 1.7)).toFixed(2)}) scale(.88)`);
+          T("s11wheel", `translate(${(Math.sin(t * 1.3) * 10).toFixed(1)} ${(Math.sin(t * 2.1) * 6).toFixed(1)})`);
+          const sb = document.getElementById("subs"); if (sb && t >= D - 0.3) sb.style.opacity = 0;
+        }
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
+      const pop = (sel, at, from = 0.85) => tl.fromTo(sel, { scale: from, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.2)" }, at);
+      tl.set("#c1a", { scale: 1, opacity: 1 }, 0);
+      pop("#c1ba", flipT, 0.5); pop("#c5a", 12.96, 0.6); pop("#c8a", 19.46, 1.6); pop("#c11a", 30.7);
+      // Reality Freeze -> X-ray (S4) and the X-ray head (S9)
+      for (const at of [C[3], C[8]]) {
+        tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, at);
+        tl.fromTo("#scan", { y: -20, opacity: 1 }, { y: 1940, opacity: 1, duration: 0.42, ease: "power1.in", immediateRender: false }, at);
+        tl.set("#scan", { opacity: 0 }, at + 0.43);
+      }
+      tl.fromTo("#rflash", { opacity: 0.45 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, flipT);
+      tl.fromTo("#rflash", { opacity: 0.3 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, w(5, 1));
+      const gr = { k: 0 };
+      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); document.getElementById("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
+      window.__timelines["main"] = tl;
+      X.tick(0);
+      tl.seek(0);
+    </script>
+  </body>
+</html>
