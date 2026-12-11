@@ -1,0 +1,217 @@
+{
+  "render_style": "hyperframes",
+  "language": "en-US",
+  "category": "Education",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
+  ],
+  "series": "X-Ray Everyday",
+  "title": "Why you sleep terribly your first night in a hotel",
+  "description": "Why can't I sleep in a hotel? June has the perfect bed and is still staring at the ceiling at 3:12 a.m. It isn't the mattress.\n\nIn 2016, Masako Tamaki, Yuka Sasaki and colleagues at Brown University recorded 35 volunteers sleeping in a new place (Current Biology). During deep, slow-wave sleep on the first night, the left half of the brain, in its default-mode network, stayed more alert than the right half. Irregular beeps aimed at that left half made people more likely to wake up and quicker to react once awake. On the second night the difference was gone. The researchers compare it to a night watch, like the half-brain sleep of dolphins and some birds.\n\nSources:\nhttps://www.brown.edu/news/2016-04-21/sleep\nhttps://www.sciencedaily.com/releases/2016/04/160421133630.htm\nhttps://pubmed.ncbi.nlm.nih.gov/27112296/\n\n#sleep #travel #brain #hotel",
+  "tags": [
+    "why can't I sleep in a hotel",
+    "first night effect",
+    "sleeping in a new place",
+    "half your brain stays awake",
+    "Tamaki Sasaki Brown University sleep",
+    "default mode network sleep",
+    "hotel sleep tips",
+    "holiday travel sleep",
+    "brain night watch",
+    "deep sleep left hemisphere",
+    "X-Ray Everyday",
+    "animated sleep science"
+  ],
+  "pinned_comment": "Night two is usually easier: in the study, the alert half had calmed down by the second night.",
+  "caption_instagram": "Bad sleep your first night in a hotel? Half your brain is on guard duty. #sleep #travel",
+  "human_angle": "Turns the universal 'I never sleep well the first night of a trip' into something you can see: half the brain staying on guard in a strange room, with the ice machine as the 'bear', and the reassuring payoff that the watch ends on night two, so the bad night isn't the hotel's fault and doesn't last.",
+  "promise_check": "0:00 June wide awake in a perfect hotel bed at 3:12 (the title's 'sleep terribly your first night in a hotel'); 0:04 X-ray: half her brain is on guard; 0:08 35 first-night sleepers scanned at Brown; 0:12 deep sleep: left half more alert than the right; 0:16 a beep aimed at that half wakes her faster; 0:19 the ice machine as the 'bear'; 0:24 night two; 0:26 both halves sleep.",
+  "sources": [
+    {
+      "title": "Brown University (21 Apr 2016): in a new place, one brain hemisphere keeps watch; Tamaki, Bang, Watanabe, Sasaki, Current Biology",
+      "url": "https://www.brown.edu/news/2016-04-21/sleep"
+    },
+    {
+      "title": "ScienceDaily: Night watch in one brain hemisphere during sleep in a new environment (35 volunteers, two nights)",
+      "url": "https://www.sciencedaily.com/releases/2016/04/160421133630.htm"
+    },
+    {
+      "title": "Tamaki M, Bang JW, Watanabe T, Sasaki Y (2016). Night Watch in One Brain Hemisphere during Sleep Associated with the First-Night Effect in Humans. Curr Biol 26(9):1190-4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27112296/"
+    }
+  ],
+  "qa_words_ok": [
+    "june",
+    "tamaki",
+    "sasaki",
+    "watanabe",
+    "masako",
+    "yuka"
+  ],
+  "experiment": {
+    "engine": "hyperframes",
+    "universe": "X-Ray Everyday",
+    "format": "lab",
+    "lab_id": "T02",
+    "topic_type": "everyday",
+    "duration_bucket": "core",
+    "duration_s": 29.1,
+    "x01": "none",
+    "hook_type": "this_happened_to_you",
+    "technique": "Reality Freeze",
+    "loop": true,
+    "cta": "none",
+    "voice": "xr4",
+    "tone": "shock",
+    "opening": "character_complaint",
+    "ending": "asleep_echo_of_frame0",
+    "voices": [
+      "xr4",
+      "xr9"
+    ],
+    "multi_voice": true
+  },
+  "brand": {
+    "score": 92,
+    "score_detail": {
+      "identification": 5,
+      "surprise": 5,
+      "evidence": 5,
+      "visual": 4,
+      "share": 5,
+      "differentiation": 3
+    },
+    "x01": "none",
+    "narrator": "xr4",
+    "technique": "Reality Freeze",
+    "palette": "hotel night: deep navy and moonlight blue slats, warm amber lamp, cream sheets; graphite/mint X-ray with a cool blue for the sleeping half; plum hallway",
+    "voices": {
+      "narrator": "xr4",
+      "june": "xr9"
+    }
+  },
+  "everyday": {
+    "concept": "The first night somewhere new, half your brain stays more alert, so you sleep badly even in a perfect bed.",
+    "emotion": "frustration, then 'my brain did WHAT', then relief",
+    "question": "Why can't I sleep the first night in a hotel?",
+    "phenomenon": "First-night effect: one-hemisphere night watch",
+    "evidence": [
+      "https://www.brown.edu/news/2016-04-21/sleep",
+      "https://www.sciencedaily.com/releases/2016/04/160421133630.htm"
+    ],
+    "closing_line": "Watch over. Both halves sleep.",
+    "human_angle": "The bad first night isn't the bed; it's a guard shift that ends."
+  },
+  "seo": {
+    "keyword": "why can't I sleep in a hotel",
+    "playlist": "X-Ray Everyday: sleep and the brain",
+    "title_alts": [
+      "Half your brain stays on guard in a hotel room",
+      "The first-night effect, explained in 29 seconds"
+    ],
+    "questions": [
+      {
+        "q": "Why do I sleep badly the first night in a hotel?",
+        "a": "A Brown University study (Tamaki et al., 2016) found that on the first night in a new place, the left half of the brain stays more alert during deep sleep, like a night watch."
+      },
+      {
+        "q": "What is the first-night effect?",
+        "a": "Poorer sleep on the first night in an unfamiliar place; one brain hemisphere is more responsive to unusual sounds and wakes you faster."
+      },
+      {
+        "q": "Does it go away?",
+        "a": "In the study, the difference between the two halves of the brain disappeared on the second night."
+      }
+    ],
+    "demand": [
+      {
+        "query": "why can't i sleep in hotels",
+        "evidence": "Recurring travel and sleep coverage of the first-night effect (NPR, ScienceDaily, Brown) especially around holiday travel",
+        "url": "https://www.sciencedaily.com/releases/2016/04/160421133630.htm"
+      },
+      {
+        "query": "first night effect",
+        "evidence": "Widely covered 2016 Current Biology study, still cited in sleep-tips articles",
+        "url": "https://www.brown.edu/news/2016-04-21/sleep"
+      }
+    ]
+  },
+  "thumbnail": {
+    "time": 2.0,
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "protect": [
+      300,
+      560,
+      800,
+      1480
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "glow": false,
+    "font": "space-grotesk",
+    "tilt": 0,
+    "text_y": 130,
+    "band": 60,
+    "lines": [
+      {
+        "text": "HALF BRAIN"
+      },
+      {
+        "text": "ON GUARD",
+        "color": "#ffc46b"
+      }
+    ],
+    "variants": [
+      {},
+      {
+        "lines": [
+          {
+            "text": "NIGHT 1"
+          },
+          {
+            "text": "VS 2",
+            "color": "#ffc46b"
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "text": "HOTEL BED"
+          },
+          {
+            "text": "ZERO SLEEP",
+            "color": "#ffc46b"
+          }
+        ]
+      }
+    ],
+    "pick": 0,
+    "saturation": 1.06,
+    "contrast": 1.06,
+    "design_note": "Owner 11/12/2026 'identity, not automated': same family (real frames, thick white text + one brand accent); element chosen for this topic: before/after split (night 1 wide awake on top, night 2 asleep below, amber seam); text TOP (xr046 top too, but different element/font/accent; xr045 middle), Space Grotesk (xr046 Anton), amber accent (xr046 coral).",
+    "split": {
+      "time": 28.6,
+      "zoom": 1.0,
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "at": 1010,
+      "shift": 390,
+      "seam": "#ffc46b"
+    }
+  },
+  "id": "xr047-hotel-first-night",
+  "duration_s": 29.15,
+  "publish_time_local": "21:20",
+  "status": "ready"
+}

@@ -1,0 +1,53 @@
+{
+  "content_id": "xr-047",
+  "repo_id": "xr047-hotel-first-night",
+  "sha256": "cbe4a465316426f57a8adc1127ab342dc35c4170200f8928480527720f7ab49a",
+  "file_size_bytes": 16466124,
+  "duration_seconds": 29.15,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 29.978,
+  "video_bit_rate": 4386690,
+  "faststart": true,
+  "title_youtube": "Why you sleep terribly your first night in a hotel",
+  "description_youtube": "Why can't I sleep in a hotel? June has the perfect bed and is still staring at the ceiling at 3:12 a.m. It isn't the mattress.\n\nIn 2016, Masako Tamaki, Yuka Sasaki and colleagues at Brown University recorded 35 volunteers sleeping in a new place (Current Biology). During deep, slow-wave sleep on the first night, the left half of the brain, in its default-mode network, stayed more alert than the right half. Irregular beeps aimed at that left half made people more likely to wake up and quicker to react once awake. On the second night the difference was gone. The researchers compare it to a night watch, like the half-brain sleep of dolphins and some birds.\n\nSources:\nhttps://www.brown.edu/news/2016-04-21/sleep\nhttps://www.sciencedaily.com/releases/2016/04/160421133630.htm\nhttps://pubmed.ncbi.nlm.nih.gov/27112296/\n\n#sleep #travel #brain #hotel",
+  "caption_instagram": "Bad sleep your first night in a hotel? Half your brain is on guard duty. #sleep #travel",
+  "tags": [
+    "why can't I sleep in a hotel",
+    "first night effect",
+    "sleeping in a new place",
+    "half your brain stays awake",
+    "Tamaki Sasaki Brown University sleep",
+    "default mode network sleep",
+    "hotel sleep tips",
+    "holiday travel sleep",
+    "brain night watch",
+    "deep sleep left hemisphere",
+    "X-Ray Everyday",
+    "animated sleep science"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Brown University (21 Apr 2016): in a new place, one brain hemisphere keeps watch; Tamaki, Bang, Watanabe, Sasaki, Current Biology",
+      "url": "https://www.brown.edu/news/2016-04-21/sleep"
+    },
+    {
+      "title": "ScienceDaily: Night watch in one brain hemisphere during sleep in a new environment (35 volunteers, two nights)",
+      "url": "https://www.sciencedaily.com/releases/2016/04/160421133630.htm"
+    },
+    {
+      "title": "Tamaki M, Bang JW, Watanabe T, Sasaki Y (2016). Night Watch in One Brain Hemisphere during Sleep Associated with the First-Night Effect in Humans. Curr Biol 26(9):1190-4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27112296/"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "21:20",
+  "checks_failed": []
+}

@@ -1,0 +1,19 @@
+{
+ "lang": "en-us",
+ "tone": "shock",
+ "voice": "xr4",
+ "seed": 4724,
+ "sentences": [
+  ["Perfect hotel bed. Worst sleep ever.", 0.15, "june"],
+  ["[whispers] Half your brain is on guard duty.", 0.15],
+  ["Half my WHAT?", 0.15, "june"],
+  ["Brown scientists scanned thirty-five people sleeping somewhere new.", 0.1],
+  ["In deep sleep, the left half stayed more alert than the right.", 0.15],
+  ["Weird beeps aimed at it woke people faster.", 0.15],
+  ["[gasps] So the ice machine is a bear?", 0.15, "june"],
+  ["To that half? Pretty much.", 0.15],
+  ["And night two?", 0.1, "june"],
+  ["Watch over. Both halves sleep. [pause]", 0.2]
+ ],
+ "cast": {"june": "xr9"}
+}
