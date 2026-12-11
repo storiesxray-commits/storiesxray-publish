@@ -1,0 +1,25 @@
+{
+ "lang": "en-us",
+ "tone": "comedy",
+ "voice": "xr8",
+ "seed": 4811,
+ "sentences": [
+  ["[shouting] Twenty minutes, then THREE buses?!", 0.15, "rosa"],
+  ["On busy New York routes, one bus in ten shows up bunched.", 0.15],
+  ["In Queens? Feels like ALL of them!", 0.12, "rosa"],
+  ["[laughs] Queens? Thirteen percent.", 0.15],
+  ["But they leave ten minutes apart!", 0.15, "rosa"],
+  ["Then one runs a little late.", 0.1],
+  ["More people pile up at every stop.", 0.1],
+  ["Boarding takes longer, so it falls even further behind.", 0.15],
+  ["[whispers] The late bus is late because it's late.", 0.2],
+  ["And the bus behind it?", 0.12, "rosa"],
+  ["Empty stops. No waiting. It catches up.", 0.25],
+  ["Portland data: the front bus carried about twenty more riders than the bus behind.", 0.15],
+  ["[gasps] So I wait for the second one?!", 0.12, "rosa"],
+  ["Usually the emptier one. Yep.", 0.15],
+  ["Okay, genius. Why's my gym ALWAYS packed?", 0.12, "rosa"],
+  ["[chuckles] Different math. Tomorrow. [pause]", 0.2]
+ ],
+ "cast": {"rosa": "xr7"}
+}

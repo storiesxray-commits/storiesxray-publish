@@ -72,9 +72,10 @@
     "https://en.wikipedia.org/wiki/Bus_bunching"
    ],
    "note": "PAR con P02: terminar con pregunta que P02 responde",
-   "status": "claimed",
+   "status": "done",
    "claimed_by": "xr048",
-   "claimed_at": "2026-12-11T22:40:00-03:00"
+   "claimed_at": "2026-12-11T22:40:00-03:00",
+   "id": "xr048-bus-bunching"
   },
   {
    "rank": 5,

@@ -1,0 +1,53 @@
+{
+  "content_id": "xr-048",
+  "repo_id": "xr048-bus-bunching",
+  "sha256": "8978d5b37812de3a7eae807b8d0715fb6b7b42579311821371df65933d754b24",
+  "file_size_bytes": 28017435,
+  "duration_seconds": 46.021,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 29.986,
+  "video_bit_rate": 4733671,
+  "faststart": true,
+  "title_youtube": "20 minutes of nothing, then three buses at once",
+  "description_youtube": "Why do buses come in threes? Rosa waited twenty minutes in Queens and then three 73s rolled in nose to tail. It's called bus bunching, and the late bus is late because it's late.\n\nThe NYC Comptroller's 2025 \"Life in the Slow Lane\" report tracked MTA Bus Time data for a year: on frequent routes, a median 10.6% of buses arrived bunched (less than a quarter of the scheduled gap behind the bus ahead), 13.2% in Queens. The mechanism has been known since the 1960s: a bus that falls a little behind finds more people waiting at every stop, boarding takes longer, it falls further behind, while the bus behind finds emptier stops and catches up. In Portland, a Portland State University study of TriMet Route 15 data (Feng & Figliozzi) found the leading bus of a bunched pair carried about 20 more passengers than the bus right behind it. So when two show up together, the second one is usually the emptier one.\n\nSources:\nhttps://comptroller.nyc.gov/reports/life-in-the-slow-lane\nhttps://core.ac.uk/download/84827068.pdf\nhttps://theconversation.com/math-explains-why-your-bus-route-seems-so-unreliable-95485\n\n#bus #nyc #commute #science",
+  "caption_instagram": "Twenty minutes of nothing, then three buses at once? The late bus is late because it's late. #bus #nyc",
+  "tags": [
+    "why do buses come in threes",
+    "bus bunching",
+    "buses arrive together",
+    "why is my bus always late",
+    "NYC bus bunching Queens",
+    "NYC Comptroller Life in the Slow Lane",
+    "Portland State TriMet study",
+    "take the second bus",
+    "commute science",
+    "public transit explained",
+    "X-Ray Everyday",
+    "animated science short"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "NYC Comptroller (Sept 2025), Life in the Slow Lane: median bunching 10.6% citywide on high-frequency routes, Queens 13.2%; MTA Bus Time data June 2024-June 2025",
+      "url": "https://comptroller.nyc.gov/reports/life-in-the-slow-lane"
+    },
+    {
+      "title": "Feng W., Figliozzi M. A., Empirical Analysis of Bus Bunching Characteristics Based on Bus AVL/APC Data (Portland State University, TriMet Route 15; TRB 94th Annual Meeting, 2015)",
+      "url": "https://core.ac.uk/download/84827068.pdf"
+    },
+    {
+      "title": "The Conversation: Math explains why your bus route seems so unreliable (late buses spend more time at each stop, causing them to run even later)",
+      "url": "https://theconversation.com/math-explains-why-your-bus-route-seems-so-unreliable-95485"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "12:01",
+  "checks_failed": []
+}

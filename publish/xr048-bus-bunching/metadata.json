@@ -1,0 +1,213 @@
+{
+  "render_style": "hyperframes",
+  "language": "en-US",
+  "category": "Education",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
+  ],
+  "series": "X-Ray Everyday",
+  "title": "20 minutes of nothing, then three buses at once",
+  "description": "Why do buses come in threes? Rosa waited twenty minutes in Queens and then three 73s rolled in nose to tail. It's called bus bunching, and the late bus is late because it's late.\n\nThe NYC Comptroller's 2025 \"Life in the Slow Lane\" report tracked MTA Bus Time data for a year: on frequent routes, a median 10.6% of buses arrived bunched (less than a quarter of the scheduled gap behind the bus ahead), 13.2% in Queens. The mechanism has been known since the 1960s: a bus that falls a little behind finds more people waiting at every stop, boarding takes longer, it falls further behind, while the bus behind finds emptier stops and catches up. In Portland, a Portland State University study of TriMet Route 15 data (Feng & Figliozzi) found the leading bus of a bunched pair carried about 20 more passengers than the bus right behind it. So when two show up together, the second one is usually the emptier one.\n\nSources:\nhttps://comptroller.nyc.gov/reports/life-in-the-slow-lane\nhttps://core.ac.uk/download/84827068.pdf\nhttps://theconversation.com/math-explains-why-your-bus-route-seems-so-unreliable-95485\n\n#bus #nyc #commute #science",
+  "tags": [
+    "why do buses come in threes",
+    "bus bunching",
+    "buses arrive together",
+    "why is my bus always late",
+    "NYC bus bunching Queens",
+    "NYC Comptroller Life in the Slow Lane",
+    "Portland State TriMet study",
+    "take the second bus",
+    "commute science",
+    "public transit explained",
+    "X-Ray Everyday",
+    "animated science short"
+  ],
+  "pinned_comment": "Tomorrow: why your gym feels packed every single time you go. Different math, same 'it's not just you'.",
+  "caption_instagram": "Twenty minutes of nothing, then three buses at once? The late bus is late because it's late. #bus #nyc",
+  "human_angle": "Turns the universal bus-stop rage ('twenty minutes, then three at once') into a loop you can watch happen from above, with real numbers from New York and Portland, and ends with a practical move riders can actually use: when they arrive bunched, the second bus is usually the emptier one.",
+  "promise_check": "0:00 three buses nose to tail at Rosa's stop after a 20-minute wait (title: 'twenty minutes of nothing, then three buses at once'); 0:03 bird's-eye: 1 in 10 NYC buses arrive bunched; 0:10 Queens 13%; 0:13 they left 10 minutes apart; 0:15-0:22 one runs late, crowds pile up, boarding takes longer; 0:23 late because it's late; 0:27 the bus behind catches up (BUNCHED); 0:30 Portland data: +20 riders in the front bus; 0:35 take the second one.",
+  "sources": [
+    {
+      "title": "NYC Comptroller (Sept 2025), Life in the Slow Lane: median bunching 10.6% citywide on high-frequency routes, Queens 13.2%; MTA Bus Time data June 2024-June 2025",
+      "url": "https://comptroller.nyc.gov/reports/life-in-the-slow-lane"
+    },
+    {
+      "title": "Feng W., Figliozzi M. A., Empirical Analysis of Bus Bunching Characteristics Based on Bus AVL/APC Data (Portland State University, TriMet Route 15; TRB 94th Annual Meeting, 2015)",
+      "url": "https://core.ac.uk/download/84827068.pdf"
+    },
+    {
+      "title": "The Conversation: Math explains why your bus route seems so unreliable (late buses spend more time at each stop, causing them to run even later)",
+      "url": "https://theconversation.com/math-explains-why-your-bus-route-seems-so-unreliable-95485"
+    }
+  ],
+  "qa_words_ok": [
+    "rosa",
+    "trimet",
+    "figliozzi",
+    "comptroller",
+    "queens",
+    "feng"
+  ],
+  "experiment": {
+    "engine": "hyperframes",
+    "universe": "X-Ray Everyday",
+    "format": "lab",
+    "lab_id": "P01",
+    "topic_type": "everyday",
+    "duration_bucket": "long",
+    "duration_s": 46.0,
+    "x01": "none",
+    "hook_type": "contradiction",
+    "technique": "Bird's-Eye Pull",
+    "loop": false,
+    "cta": "none",
+    "voice": "xr8",
+    "tone": "comedy",
+    "opening": "character_outburst_at_evidence",
+    "ending": "pair_tease_question",
+    "voices": [
+      "xr8",
+      "xr7"
+    ],
+    "multi_voice": true
+  },
+  "brand": {
+    "score": 93,
+    "score_detail": {
+      "identification": 5,
+      "surprise": 4,
+      "evidence": 5,
+      "visual": 5,
+      "share": 5,
+      "differentiation": 4
+    },
+    "x01": "none",
+    "narrator": "xr8",
+    "technique": "Bird's-Eye Pull",
+    "palette": "Queens winter dusk: indigo-to-ember sky, sodium-orange streetlights, cream buses with a coral stripe, red bus lane from above; graphite/mint X-ray for the loop and the measure; neon pink for the gym tease",
+    "voices": {
+      "narrator": "xr8",
+      "rosa": "xr7"
+    },
+    "craft_score": {
+      "rounds": [
+        8.1,
+        8.25
+      ],
+      "verdict": "Round 1 (fresh reviewer, CRAFT §10 8.1) FAIL on one blocking label: 'THE BUS BEHIND' chip pointed at the front bus in the top-down catch-up shot; also Rosa's look changed in the gym, thumbnail cut her face, riders/Rosa faded like ghosts at the bus door, loop chips under the orbiting bus, split-flap showing wrong times. All fixed (chips now ride with each bus, FRONT BUS added; Rosa keeps beanie/purple coat; riders step up behind a clipped bus-front occluder; Rosa ends at the door on the match cut; loop chips moved off the ring + push-in; flaps quicker). Round 2 (new fresh reviewer) PASS 8.25, no item < 7; its 4 nits were then fixed too (gym runners clipped to the glass, USUALLY EMPTIER chip points at bus #2's window, flap digits limited to valid times, catch-up subtitle lower) and re-checked on the final mp4."
+    }
+  },
+  "everyday": {
+    "concept": "Buses bunch because a late bus picks up more riders, slows down more, and the emptier bus behind catches it.",
+    "emotion": "bus-stop rage, then 'it's a loop?!', then a usable trick",
+    "question": "Why do buses come in threes?",
+    "phenomenon": "Bus bunching (headway instability)",
+    "evidence": [
+      "https://comptroller.nyc.gov/reports/life-in-the-slow-lane",
+      "https://core.ac.uk/download/84827068.pdf"
+    ],
+    "closing_line": "Different math. Tomorrow.",
+    "human_angle": "It isn't the driver or bad luck; it's a loop, and the second bus is your friend."
+  },
+  "seo": {
+    "keyword": "why do buses come in threes",
+    "playlist": "X-Ray Everyday: commuting and cities",
+    "title_alts": [
+      "The late bus is late because it's late",
+      "Why buses show up in bunches"
+    ],
+    "questions": [
+      {
+        "q": "Why do buses come in threes?",
+        "a": "Bus bunching: a bus that falls behind finds more people at each stop, boarding takes longer and it falls further behind, while the bus behind finds empty stops and catches up."
+      },
+      {
+        "q": "How common is bus bunching in New York?",
+        "a": "The NYC Comptroller (2025) found a median of 10.6% of buses on frequent routes arrived bunched, 13.2% in Queens."
+      },
+      {
+        "q": "Should I take the second bus?",
+        "a": "Often yes: in Portland data, the leading bus of a bunched pair carried about 20 more riders than the one right behind it."
+      }
+    ],
+    "demand": [
+      {
+        "query": "why do buses come in threes",
+        "evidence": "Evergreen commuter question covered by The Conversation and transit explainers",
+        "url": "https://theconversation.com/math-explains-why-your-bus-route-seems-so-unreliable-95485"
+      },
+      {
+        "query": "bus bunching nyc",
+        "evidence": "NYC Comptroller 2025 report and local press on bunching by borough",
+        "url": "https://comptroller.nyc.gov/reports/life-in-the-slow-lane"
+      }
+    ]
+  },
+  "thumbnail": {
+    "time": 0.9,
+    "zoom": 1.22,
+    "focus": [
+      0.45,
+      1.0
+    ],
+    "protect": [
+      160,
+      300,
+      1000,
+      1080
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "glow": false,
+    "font": "anton",
+    "tilt": -3,
+    "text_y": 1110,
+    "band": 120,
+    "lines": [
+      {
+        "text": "ALL 3"
+      },
+      {
+        "text": "AT ONCE?!",
+        "color": "#86E8DB"
+      }
+    ],
+    "variants": [
+      {},
+      {
+        "lines": [
+          {
+            "text": "20 MIN"
+          },
+          {
+            "text": "THEN 3",
+            "color": "#86E8DB"
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "text": "LATE BUS"
+          },
+          {
+            "text": "LOOP",
+            "color": "#86E8DB"
+          }
+        ]
+      }
+    ],
+    "pick": 0,
+    "saturation": 1.1,
+    "contrast": 1.08,
+    "design_note": "Owner 11/12/2026 'identity, not automated': same family (real frame, thick white text + one brand accent); element chosen for this topic: no ring/arrow/badge, the evidence itself is the hook (three 73s nose to tail with their mint 'LEFT 7:40 / 7:50 / 8:00' tags stacked above them, Rosa yelling in the foreground); text at the BOTTOM (xr046 and xr047 were top; a top sticker was tried and removed because it read as a 3rd top-zone thumbnail), Anton (xr047 Space Grotesk), mint accent (xr047 amber, xr046 coral)."
+  },
+  "id": "xr048-bus-bunching",
+  "duration_s": 46.02,
+  "status": "ready",
+  "publish_time_local": "12:01"
+}
