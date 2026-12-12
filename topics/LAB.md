@@ -29,3 +29,10 @@ Number Glitch · Half-Light · Bird's-Eye Pull · Ghost Prediction · Network Bl
 - **Sonido de cine:** golpe en el cuadro 0, ambiente de cada lugar, risers hacia la revelación, un silencio de 0,3–0,6 s antes del número clave.
 - **Identidad espectacular y reconocible:** paleta de marca (Graphite, Soft White, X-Ray Mint, Warm Signal) como firma; la capa X-Ray siempre en X-Ray Mint con líneas finas y brillo suave; números del estudio en tipografía gruesa grande. La firma es el lenguaje (Echo Frame, la capa Mint), no repetir la misma animación: cada video con escenas, paleta de apoyo y planos distintos (HUMAN.md).
 - Vara: si un plano podría estar en una presentación de PowerPoint, no pasa. Revisión cuadro por cuadro igual que siempre.
+
+## 6. Temas universales y retención total (dueño, 11/12/2026, después de xr048)
+"Es algo súper puntual de Estados Unidos… diversos temas ultra comunes de la vida cotidiana… súper creativo… desde el segundo 1 la persona no puede salir del video… atraparlo muy fuerte."
+- **Filtro de universalidad antes de reclamar un item:** ¿lo entiende sin explicación alguien de cualquier país? Si depende de una ciudad, un sistema de transporte, una ley, una marca o una costumbre local, se reencuadra a lo universal o se salta (nota en el item). Estudios de EE. UU. sí; escenarios atados a un lugar, no (nada de "Queens", rutas, barrios o cadenas reales como núcleo).
+- **Diversidad:** el rubro (tránsito, autos, compras, sueño, cuerpo, comida, casa, relaciones, celular, plata) no se repite en 2 videos seguidos.
+- **Retención del segundo 1 al final:** cuadro 0 con la contradicción; un estímulo nuevo cada 2–3 s; ninguna escena "de transición" sin información; una pregunta abierta que se paga al final; cierre que empalma o deja una pregunta fuerte. Educativo y claro siempre, con la identidad del canal.
+
