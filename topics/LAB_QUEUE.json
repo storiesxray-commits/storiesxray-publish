@@ -1,6 +1,6 @@
 {
  "source": "WHAT?! Creative Lab 11/12/2026 (doc Claude Docs 'Stories X-Ray — WHAT?! Creative Lab')",
- "rule": "Tomar el primer item con status 'todo' en este orden (el orden ya incluye temporada y pares). Antes de producir, reclamarlo: status 'claimed' + claimed_by xrNNN + commit/push inmediato. Al publicar: status 'done' + id. Si un dato 'conocida' no se puede verificar con 2 fuentes serias: status 'dropped' + drop_reason y pasar al siguiente. Items 'TEMPORADA' cuyo período ya pasó: mover al final (no descartar).",
+ "rule": "Tomar el primer item con status 'todo' en este orden (el orden ya incluye temporada y pares). Antes de producir, reclamarlo: status 'claimed' + claimed_by xrNNN + commit/push inmediato. Al publicar: status 'done' + id. Si un dato 'conocida' no se puede verificar con 2 fuentes serias: status 'dropped' + drop_reason y pasar al siguiente. Items 'TEMPORADA' cuyo período ya pasó: mover al final (no descartar). Dueño 12/12/2026: además, filtro NOVEDAD (topics/LAB.md §7): solo temas que la persona promedio no sabe ni puede deducir sola (novelty 4-5); los de novelty 3 solo con un dato o mecanismo que casi nadie conoce; los obvios quedan 'dropped'.",
  "items": [
   {
    "rank": 1,
@@ -97,7 +97,7 @@
    "id": "xr049-gym-always-packed"
   },
   {
-   "rank": 5.5,
+   "rank": 8.2,
    "lab_id": "R38",
    "title_es": "La tele nueva que deja de emocionar (rehacer xr038 en HyperFrames)",
    "hook": "Day one, he hugged his new TV. Day thirty?",
@@ -110,8 +110,9 @@
     "https://pubmed.ncbi.nlm.nih.gov/690806/",
     "https://escholarship.org/content/qt1nr1250m/qt1nr1250m.pdf"
    ],
-   "note": "REHACER (dueño 11/12/2026): el xr038 cartoon quedó en hold y no se publica nunca; hacerlo desde cero en HyperFrames con escenas, título y miniatura nuevos (no reusar el paquete viejo). Precisión: no decir que la plata no da felicidad; decir que la emoción por lo nuevo se apaga.",
-   "status": "todo"
+   "note": "REHACER (dueño 11/12/2026): el xr038 cartoon quedó en hold y no se publica nunca; hacerlo desde cero en HyperFrames con escenas, título y miniatura nuevos (no reusar el paquete viejo). Precisión: no decir que la plata no da felicidad; decir que la emoción por lo nuevo se apaga. | Dueño 12/12: la adaptación hedónica es bastante conocida; solo con un ángulo realmente nuevo (dato medido que sorprenda). Último de la cola.",
+   "status": "todo",
+   "novelty": 2
   },
   {
    "rank": 6,
@@ -125,10 +126,12 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "TEMPORADA",
-   "status": "todo"
+   "status": "dropped",
+   "novelty": 2,
+   "drop_reason": "12/12/2026, dueño: los temas tienen que ser algo que la gente NO sepa ni pueda deducir sola; este es demasiado obvio (el que regala caro y no suma: la gente ya lo intuye)."
   },
   {
-   "rank": 7,
+   "rank": 6.0,
    "lab_id": "T01",
    "title_es": "Antes de la alarma",
    "hook": "Alarm at 6:00. You woke up at 5:58. Again.",
@@ -142,10 +145,11 @@
     "https://www.npr.org/sections/health-shots/2022/12/26/1139781557/i-usually-wake-up-just-ahead-of-my-alarm-whats-up-with-that"
    ],
    "note": "",
-   "status": "todo"
+   "status": "todo",
+   "novelty": 4
   },
   {
-   "rank": 8,
+   "rank": 6.9,
    "lab_id": "S05",
    "title_es": "Paradoja de la amistad",
    "hook": "You're not the unpopular one. You're counting wrong.",
@@ -158,11 +162,12 @@
     "https://www.cs.umd.edu/~gasarch/Feld-FriendsFriends-1991.pdf",
     "https://en.wikipedia.org/wiki/Friendship_paradox"
    ],
-   "note": "",
-   "status": "todo"
+   "note": "Misma familia matemática que xr049 (gimnasio): no hacerlo hasta que pasen al menos 5 videos.",
+   "status": "todo",
+   "novelty": 4
   },
   {
-   "rank": 9,
+   "rank": 7.0,
    "lab_id": "B15",
    "title_es": "Estómago de postre",
    "hook": "You were FULL. Then dessert arrived.",
@@ -172,8 +177,9 @@
    "score": 92,
    "verification": "conocida",
    "sources_checked": [],
-   "note": "TEMPORADA: cenas de fiestas",
-   "status": "todo"
+   "note": "TEMPORADA: cenas de fiestas | Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
+   "status": "todo",
+   "novelty": 3
   },
   {
    "rank": 10,
@@ -187,10 +193,12 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "TEMPORADA: 24–27/12",
-   "status": "todo"
+   "status": "dropped",
+   "novelty": 2,
+   "drop_reason": "12/12/2026, dueño: los temas tienen que ser algo que la gente NO sepa ni pueda deducir sola; este es demasiado obvio (re-regalar: conclusión esperable)."
   },
   {
-   "rank": 11,
+   "rank": 8.1,
    "lab_id": "T04",
    "title_es": "¿Ya es diciembre?",
    "hook": "Remember last January? How is it December AGAIN?",
@@ -200,11 +208,12 @@
    "score": 90,
    "verification": "conocida",
    "sources_checked": [],
-   "note": "TEMPORADA: 26–31/12",
-   "status": "todo"
+   "note": "TEMPORADA: 26–31/12 | Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
+   "status": "todo",
+   "novelty": 3
   },
   {
-   "rank": 12,
+   "rank": 5.6,
    "lab_id": "P03",
    "title_es": "La moneda",
    "hook": "A coin toss isn't 50/50. It favors the side facing up.",
@@ -218,7 +227,8 @@
     "https://www.uva.nl/en/news/2023/heads-or-tails-pure-chance"
    ],
    "note": "Try it now",
-   "status": "todo"
+   "status": "todo",
+   "novelty": 5
   },
   {
    "rank": 13,
@@ -232,7 +242,9 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "TEMPORADA: 29/12–3/1. PAR con D07 | Dueño 11/12: PAR sin efecto, video único y completo.",
-   "status": "todo"
+   "status": "dropped",
+   "novelty": 1,
+   "drop_reason": "12/12/2026, dueño: los temas tienen que ser algo que la gente NO sepa ni pueda deducir sola; este es demasiado obvio (dietas que arrancan el lunes: todos lo saben)."
   },
   {
    "rank": 14,
@@ -246,7 +258,9 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "TEMPORADA: enero. PAR de T09 | Dueño 11/12: PAR sin efecto, video único y completo.",
-   "status": "todo"
+   "status": "dropped",
+   "novelty": 2,
+   "drop_reason": "12/12/2026, dueño: los temas tienen que ser algo que la gente NO sepa ni pueda deducir sola; este es demasiado obvio (pagar el gimnasio y no ir: obvio)."
   },
   {
    "rank": 15,
@@ -260,10 +274,12 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "",
-   "status": "todo"
+   "status": "dropped",
+   "novelty": 2,
+   "drop_reason": "12/12/2026, dueño: los temas tienen que ser algo que la gente NO sepa ni pueda deducir sola; este es demasiado obvio (pantalla de propina: obvio y muy de EE. UU.)."
   },
   {
-   "rank": 16,
+   "rank": 7.1,
    "lab_id": "D02",
    "title_es": "Balde mediano",
    "hook": "Small $6. Large $9. The medium exists to sell you the large.",
@@ -273,8 +289,9 @@
    "score": 93,
    "verification": "conocida",
    "sources_checked": [],
-   "note": "PAR con D11 | Dueño 11/12: PAR sin efecto, video único y completo.",
-   "status": "todo"
+   "note": "PAR con D11 | Dueño 11/12: PAR sin efecto, video único y completo. | Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
+   "status": "todo",
+   "novelty": 3
   },
   {
    "rank": 17,
@@ -288,10 +305,12 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "PAR de D02 | Dueño 11/12: PAR sin efecto, video único y completo.",
-   "status": "todo"
+   "status": "dropped",
+   "novelty": 2,
+   "drop_reason": "12/12/2026, dueño: los temas tienen que ser algo que la gente NO sepa ni pueda deducir sola; este es demasiado obvio (elegir la opción del medio: obvio)."
   },
   {
-   "rank": 18,
+   "rank": 7.2,
    "lab_id": "S01",
    "title_es": "Brecha de agrado",
    "hook": "You left thinking they didn't like you. They did.",
@@ -301,11 +320,12 @@
    "score": 92,
    "verification": "conocida",
    "sources_checked": [],
-   "note": "",
-   "status": "todo"
+   "note": "Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
+   "status": "todo",
+   "novelty": 3
   },
   {
-   "rank": 19,
+   "rank": 5.7,
    "lab_id": "K03",
    "title_es": "Fideo en dos",
    "hook": "Try to snap spaghetti in two. You can't.",
@@ -316,10 +336,11 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Try it now",
-   "status": "todo"
+   "status": "todo",
+   "novelty": 5
   },
   {
-   "rank": 20,
+   "rank": 6.1,
    "lab_id": "K01",
    "title_es": "Microondas",
    "hook": "Lava on the edges. Ice in the middle. Your microwave isn't broken.",
@@ -330,7 +351,8 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Fiestas: sobras",
-   "status": "todo"
+   "status": "todo",
+   "novelty": 4
   },
   {
    "rank": 21,
@@ -344,10 +366,12 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Enero",
-   "status": "todo"
+   "status": "dropped",
+   "novelty": 1,
+   "drop_reason": "12/12/2026, dueño: los temas tienen que ser algo que la gente NO sepa ni pueda deducir sola; este es demasiado obvio (preferir el chocolate hoy: obvio)."
   },
   {
-   "rank": 22,
+   "rank": 5.8,
    "lab_id": "T05",
    "title_es": "Reloj congelado",
    "hook": "You looked at the clock. The second hand froze.",
@@ -358,10 +382,11 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Try it now",
-   "status": "todo"
+   "status": "todo",
+   "novelty": 5
   },
   {
-   "rank": 23,
+   "rank": 6.2,
    "lab_id": "S06",
    "title_es": "Cara de culpa del perro",
    "hook": "That guilty face? It's not guilt.",
@@ -372,10 +397,11 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "",
-   "status": "todo"
+   "status": "todo",
+   "novelty": 4
   },
   {
-   "rank": 24,
+   "rank": 7.3,
    "lab_id": "D03",
    "title_es": "Tarjeta vs efectivo",
    "hook": "Same tickets. Card payers offered about twice as much.",
@@ -385,11 +411,12 @@
    "score": 92,
    "verification": "conocida",
    "sources_checked": [],
-   "note": "",
-   "status": "todo"
+   "note": "Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
+   "status": "todo",
+   "novelty": 3
   },
   {
-   "rank": 25,
+   "rank": 7.4,
    "lab_id": "K12",
    "title_es": "Auto que se mueve",
    "hook": "You slammed the brake. YOU weren't moving.",
@@ -399,8 +426,9 @@
    "score": 91,
    "verification": "conocida",
    "sources_checked": [],
-   "note": "",
-   "status": "todo"
+   "note": "Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
+   "status": "todo",
+   "novelty": 3
   },
   {
    "rank": 26,
@@ -414,10 +442,12 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Fiestas",
-   "status": "todo"
+   "status": "dropped",
+   "novelty": 2,
+   "drop_reason": "12/12/2026, dueño: los temas tienen que ser algo que la gente NO sepa ni pueda deducir sola; este es demasiado obvio (al amigo le gusta que le escribas: esperable)."
   },
   {
-   "rank": 27,
+   "rank": 7.5,
    "lab_id": "B10",
    "title_es": "Nariz en la selfie",
    "hook": "Your nose isn't that big. Your phone is too close.",
@@ -427,11 +457,12 @@
    "score": 91,
    "verification": "conocida",
    "sources_checked": [],
-   "note": "",
-   "status": "todo"
+   "note": "Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
+   "status": "todo",
+   "novelty": 3
   },
   {
-   "rank": 28,
+   "rank": 6.3,
    "lab_id": "B01",
    "title_es": "Escalera mecánica parada",
    "hook": "It's not moving. So why did your legs just glitch?",
@@ -442,10 +473,11 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "",
-   "status": "todo"
+   "status": "todo",
+   "novelty": 4
   },
   {
-   "rank": 29,
+   "rank": 6.4,
    "lab_id": "M01",
    "title_es": "Panadero vs Baker",
    "hook": "You remember he's a baker. Not that his name is Baker.",
@@ -456,7 +488,8 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "",
-   "status": "todo"
+   "status": "todo",
+   "novelty": 4
   },
   {
    "rank": 30,
@@ -470,10 +503,12 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "",
-   "status": "todo"
+   "status": "dropped",
+   "novelty": 2,
+   "drop_reason": "12/12/2026, dueño: los temas tienen que ser algo que la gente NO sepa ni pueda deducir sola; este es demasiado obvio (no vender lo propio barato: obvio)."
   },
   {
-   "rank": 31,
+   "rank": 6.5,
    "lab_id": "K02",
    "title_es": "La tostada",
    "hook": "Butter side down isn't bad luck. It's table height.",
@@ -484,10 +519,11 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "",
-   "status": "todo"
+   "status": "todo",
+   "novelty": 4
   },
   {
-   "rank": 32,
+   "rank": 7.6,
    "lab_id": "B02",
    "title_es": "Cosquillas",
    "hook": "Same finger. Same spot. Why does it only tickle when THEY do it?",
@@ -497,11 +533,12 @@
    "score": 88,
    "verification": "conocida",
    "sources_checked": [],
-   "note": "",
-   "status": "todo"
+   "note": "Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
+   "status": "todo",
+   "novelty": 3
   },
   {
-   "rank": 33,
+   "rank": 6.6,
    "lab_id": "M02",
    "title_es": "Canción pegada",
    "hook": "A song is stuck in your head. Gum might kill it.",
@@ -512,10 +549,11 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Try it now",
-   "status": "todo"
+   "status": "todo",
+   "novelty": 4
   },
   {
-   "rank": 34,
+   "rank": 5.9,
    "lab_id": "M04",
    "title_es": "Pico y final",
    "hook": "They chose 30 MORE seconds of pain. Here's why.",
@@ -526,10 +564,11 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "",
-   "status": "todo"
+   "status": "todo",
+   "novelty": 5
   },
   {
-   "rank": 35,
+   "rank": 7.7,
    "lab_id": "D14",
    "title_es": "+50% y -50%",
    "hook": "Your stock went up 50%. Then down 50%. You LOST money.",
@@ -539,8 +578,9 @@
    "score": 88,
    "verification": "confirmada (aritmética)",
    "sources_checked": [],
-   "note": "",
-   "status": "todo"
+   "note": "Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
+   "status": "todo",
+   "novelty": 3
   },
   {
    "rank": 36,
@@ -554,7 +594,9 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "",
-   "status": "todo"
+   "status": "dropped",
+   "novelty": 2,
+   "drop_reason": "12/12/2026, dueño: los temas tienen que ser algo que la gente NO sepa ni pueda deducir sola; este es demasiado obvio (valorar lo que armaste: obvio)."
   },
   {
    "rank": 37,
@@ -568,7 +610,9 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Dueño 11/12: demasiado local (California); reencuadrar a algo universal (ej. \"la vida en otro lugar parece mejor\") o saltar.",
-   "status": "todo"
+   "status": "dropped",
+   "novelty": 2,
+   "drop_reason": "12/12/2026, dueño: los temas tienen que ser algo que la gente NO sepa ni pueda deducir sola; este es demasiado obvio (local (California) y esperable)."
   },
   {
    "rank": 38,
@@ -582,10 +626,12 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "",
-   "status": "todo"
+   "status": "dropped",
+   "novelty": 2,
+   "drop_reason": "12/12/2026, dueño: los temas tienen que ser algo que la gente NO sepa ni pueda deducir sola; este es demasiado obvio (a la gente le gustan los cumplidos: obvio)."
   },
   {
-   "rank": 39,
+   "rank": 6.7,
    "lab_id": "S07",
    "title_es": "Parejas parecidas",
    "hook": "Couples don't start to look alike. Someone checked.",
@@ -596,7 +642,8 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "",
-   "status": "todo"
+   "status": "todo",
+   "novelty": 4
   },
   {
    "rank": 40,
@@ -610,10 +657,12 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "",
-   "status": "todo"
+   "status": "dropped",
+   "novelty": 2,
+   "drop_reason": "12/12/2026, dueño: los temas tienen que ser algo que la gente NO sepa ni pueda deducir sola; este es demasiado obvio (la batería del iPhone: noticia conocida y de marca)."
   },
   {
-   "rank": 41,
+   "rank": 7.8,
    "lab_id": "C07",
    "title_es": "Captcha",
    "hook": "Every traffic light you clicked trained a computer.",
@@ -623,11 +672,12 @@
    "score": 89,
    "verification": "conocida",
    "sources_checked": [],
-   "note": "",
-   "status": "todo"
+   "note": "Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
+   "status": "todo",
+   "novelty": 3
   },
   {
-   "rank": 42,
+   "rank": 7.9,
    "lab_id": "K05",
    "title_es": "Ketchup",
    "hook": "Nothing. Nothing. Then the whole bottle.",
@@ -637,11 +687,12 @@
    "score": 89,
    "verification": "conocida",
    "sources_checked": [],
-   "note": "",
-   "status": "todo"
+   "note": "Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
+   "status": "todo",
+   "novelty": 3
   },
   {
-   "rank": 43,
+   "rank": 6.8,
    "lab_id": "P04",
    "title_es": "23 personas",
    "hook": "23 people in a room. Even odds two share a birthday.",
@@ -652,10 +703,11 @@
    "verification": "confirmada (matemática)",
    "sources_checked": [],
    "note": "",
-   "status": "todo"
+   "status": "todo",
+   "novelty": 4
   },
   {
-   "rank": 44,
+   "rank": 8.0,
    "lab_id": "P08",
    "title_es": "Negro 26 veces",
    "hook": "Black came up 26 times in a row. People lost fortunes betting on red.",
@@ -665,8 +717,9 @@
    "score": 88,
    "verification": "conocida",
    "sources_checked": [],
-   "note": "",
-   "status": "todo"
+   "note": "Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
+   "status": "todo",
+   "novelty": 3
   }
  ]
 }

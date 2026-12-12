@@ -38,3 +38,11 @@ Number Glitch · Half-Light · Bird's-Eye Pull · Ghost Prediction · Network Bl
 - **Cada video es único (dueño, 11/12/2026):** toda la información se da en ese video; nada queda para otro.
 - **Intriga creciente hasta el final (dueño, 11/12/2026):** desde el primer cuadro frena el scroll; cada ~2 s suma intriga (una pista, un dato que no cierra, una reacción, una pregunta más fuerte) y la explicación completa y clara llega recién al final. Primero se tensa, al último se resuelve.
 - **Voces:** 2 o 3, siempre una que explica; las otras viven la situación, preguntan, dudan o reaccionan.
+
+## 7. Filtro NOVEDAD: "esto no lo sabía" (dueño, 12/12/2026, después de xr049)
+"El del gimnasio no está malo. El tema es que no tiene que ser algo que la gente ya lo tome como obvio y que ya lo sepa. Tiene que ser algo realmente que no sepa y que le genere mucha intriga… cosas que no sean fáciles de darse cuenta y que realmente aprendas algo totalmente nuevo."
+- **Prueba antes de reclamar:** leer el hook y preguntarse "¿una persona común adivinaría la explicación sola, o ya la escuchó?". Si la respuesta es sí o quizás, el tema no va. xr049 (el gimnasio lleno porque todos van a la misma hora) es el ejemplo de lo que ya NO alcanza: se entiende solo.
+- **Lo que sí va:** un mecanismo contraintuitivo o un dato medido que casi nadie conoce y que no se deduce (la moneda cae 50,8 % del lado de arriba; el fideo nunca se parte en dos; el cuerpo sube hormonas una hora antes de la alarma). Al terminar, el espectador tiene que haber aprendido algo totalmente nuevo, no confirmado una sospecha.
+- **Puntaje `novelty` (1–5) en cada item de `topics/LAB_QUEUE.json` y en `meta.json` → `brand.score_detail.novelty`:** 5 = nadie lo adivina; 4 = la explicación sorprende a casi todos; 3 = el fenómeno es conocido pero el mecanismo no (solo si el guion encuentra el dato que casi nadie sabe); ≤ 2 = obvio → `dropped`. Se producen primero los 5 y 4.
+- **La intriga sale de lo que no se sabe:** el gancho plantea algo que parece imposible o equivocado, cada bloque suma una pista que no cierra, y la explicación (nueva de verdad) llega al final. Si a mitad de video el espectador ya adivinó el final, el tema era obvio.
+- Lo mismo vale para el banco EVERYDAY si la cola LAB se termina.
