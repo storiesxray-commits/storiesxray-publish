@@ -18,7 +18,7 @@ Number Glitch · Half-Light · Bird's-Eye Pull · Ghost Prediction · Network Bl
 
 ## 4. Compartir y volver (sin pedir suscripción)
 - Items con nota **"Try it now"**: incluir el momento en que el espectador lo prueba.
-- Items con nota **"PAR"**: el primero termina con la pregunta que responde el segundo; publicarlos en días consecutivos y el comentario fijado del segundo nombra al primero.
+- ~~Items con nota "PAR"~~ **Sin efecto (dueño, 11/12/2026): cada video es único y completo**; ninguno termina con una pregunta que responde otro video ni anuncia "tomorrow"/"parte 2". Los items que eran par se hacen como videos independientes.
 - Items **"TEMPORADA"**: respetar la ventana; si ya pasó, mover al final de la cola.
 
 ## 5. Solo HyperFrames, ultra cinematográfico (dueño, 11/12/2026)
@@ -35,4 +35,6 @@ Number Glitch · Half-Light · Bird's-Eye Pull · Ghost Prediction · Network Bl
 - **Filtro de universalidad antes de reclamar un item:** ¿lo entiende sin explicación alguien de cualquier país? Si depende de una ciudad, un sistema de transporte, una ley, una marca o una costumbre local, se reencuadra a lo universal o se salta (nota en el item). Estudios de EE. UU. sí; escenarios atados a un lugar, no (nada de "Queens", rutas, barrios o cadenas reales como núcleo).
 - **Diversidad:** el rubro (tránsito, autos, compras, sueño, cuerpo, comida, casa, relaciones, celular, plata) no se repite en 2 videos seguidos.
 - **Retención del segundo 1 al final:** cuadro 0 con la contradicción; un estímulo nuevo cada 2–3 s; ninguna escena "de transición" sin información; una pregunta abierta que se paga al final; cierre que empalma o deja una pregunta fuerte. Educativo y claro siempre, con la identidad del canal.
-
+- **Cada video es único (dueño, 11/12/2026):** toda la información se da en ese video; nada queda para otro.
+- **Intriga creciente hasta el final (dueño, 11/12/2026):** desde el primer cuadro frena el scroll; cada ~2 s suma intriga (una pista, un dato que no cierra, una reacción, una pregunta más fuerte) y la explicación completa y clara llega recién al final. Primero se tensa, al último se resuelve.
+- **Voces:** 2 o 3, siempre una que explica; las otras viven la situación, preguntan, dudan o reaccionan.
