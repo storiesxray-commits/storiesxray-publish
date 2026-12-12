@@ -1,0 +1,64 @@
+{
+ "lang": "en-us",
+ "tone": "comedy",
+ "voice": "xr7",
+ "seed": 4917,
+ "sentences": [
+  [
+   "Sign says twelve people. I count FORTY!",
+   0.05,
+   "mike"
+  ],
+  [
+   "[laughs] You're both right.",
+   0.05
+  ],
+  [
+   "Twelve averages every hour. Even three a.m.",
+   0.05
+  ],
+  [
+   "Who lifts at three a.m.?!",
+   0.05,
+   "mike"
+  ],
+  [
+   "One guy. At six, forty people see it packed.",
+   0.05
+  ],
+  [
+   "One college: average class, forty.",
+   0.05
+  ],
+  [
+   "And for the students?",
+   0.25,
+   "mike"
+  ],
+  [
+   "Their average? [whispers] A hundred forty-seven.",
+   0.05
+  ],
+  [
+   "[gasps] Same classes?!",
+   0.05,
+   "mike"
+  ],
+  [
+   "Big ones hold most students.",
+   0.05
+  ],
+  [
+   "So I'M the crowd.",
+   0.05,
+   "mike"
+  ],
+  [
+   "Want it empty? Try two p.m. [pause]",
+   0.05
+  ]
+ ],
+ "cast": {
+  "mike": "xr4"
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "title": "The gym sign says 12 people. I count 40.",
+ "description": "Why is the gym always crowded when you go? The sign says an average of 12 people, you count 40, and you're both right.\n\nThe average is taken over every hour, 3 a.m. included. But nobody experiences every hour equally: most visits happen at the busy hours, so most people see the place busy, and the guy at 3 a.m. is the only one who ever sees it empty. Sociologists Scott Feld and Bernard Grofman measured the same effect in college classes and called it the class size paradox: at Stony Brook in spring 1974, the average class had about 40 students, but the average student sat in classes that averaged 147, roughly 3.7 times bigger, because the few huge lecture halls hold most of the students. Allen Downey found the same gap in Purdue's class data (about 35 vs about 90).\n\nThe gym in the video (12 on average, 40 at 6 p.m., 1 at 3 a.m., 8 at 2 p.m.) is an illustrative example, and quiet hours vary from gym to gym. The 40 vs 147 numbers are from Feld & Grofman (1977).\n\nSources:\nhttps://sites.socsci.uci.edu/~bgrofman/R5%20%20Feld%20and%20Grofman.%201977.%20Variation%20in%20class%20size....pdf\nhttps://allendowney.github.io/ProbablyOverthinkingIt/inspection.html\n\n#gym #fitness #math #psychology",
+ "tags": [
+  "why is the gym always crowded",
+  "gym always packed",
+  "class size paradox",
+  "inspection paradox",
+  "friendship paradox math",
+  "Feld and Grofman 1977",
+  "average class size vs experienced",
+  "best time to go to the gym",
+  "gym crowd peak hours",
+  "statistics in everyday life",
+  "X-Ray Everyday",
+  "animated science short"
+ ],
+ "pinned_comment": "The trick works anywhere you are part of the crowd: your favorite coffee shop, the beach, the highway at 5 p.m. Where does this happen to you?",
+ "caption_instagram": "The sign says 12. You count 40. You're both right. #gym #math",
+ "human_angle": "Turns the universal 'my gym is ALWAYS packed' complaint into a visible counting trick: the gym averages every hour, but people only ever see the hours they are in, and the same math is measured in real college classes (average class 40, average student's class 147), so the viewer realizes they are the crowd and gets a practical move: go off-peak.",
+ "promise_check": "0:00 the sign reads AVERAGE CROWD 12 PEOPLE while Mike's mint headcount runs to 40 (title: 'the gym sign says 12 people. I count 40'); 0:04 both numbers get a check (both right); 0:05-0:09 the 12 is the average of 24 hourly bars, 3 a.m. = 1 person; 0:11-0:15 time-lapse 3 a.m. to 6 p.m.: 1 person sees empty, 40 people see packed; 0:15 one university: average class 40; 0:21 the average student's class: 147; 0:25 big classes hold most students; 0:27 Mike is one of the 40; 0:29 2 p.m.: 8 people.",
+ "sources": [
+  {
+   "title": "Feld S. L., Grofman B. (1977), Variation in class size, the class size paradox, and some consequences for students, Research in Higher Education 6: Stony Brook spring 1974, 737 classes, mean 40.5 students; mean class size experienced by students 147 (about 3.7x)",
+   "url": "https://sites.socsci.uci.edu/~bgrofman/R5%20%20Feld%20and%20Grofman.%201977.%20Variation%20in%20class%20size....pdf"
+  },
+  {
+   "title": "Allen B. Downey, Probably Overthinking It, ch. 'Relay Races and Revolving Doors' (the inspection paradox): Purdue 2013-14 class sizes, about 35 average vs about 90 as experienced by students",
+   "url": "https://allendowney.github.io/ProbablyOverthinkingIt/inspection.html"
+  }
+ ],
+ "notes": "LAB P02 (gym always packed), made as a standalone video (owner 11/12: no pairs). The gym is illustrative: hourly occupancy in the chart [3,2,1,1,2,6,16,20,14,11,10,12,14,10,8,10,16,30,40,32,18,8,3,1] averages exactly 12 per hour, with 1 at 3 a.m., 40 at 6 p.m. and 8 at 2 p.m. (the 2 p.m. echo shows those 8: Mike plus 7 others). The college cutaway is built so its numbers are consistent with the study: 8 classes of 15, one of 46 and one hall of 234 = 400 students in 10 classes, mean 40; the class size the average student sits in = sum(n^2)/sum(n) = 146.7, about 147. Real data: Feld & Grofman 1977 (SUNY Stony Brook, spring 1974 Teacher Evaluation Survey: 737 classes, mean 40.5, SD 65.8, student-experienced mean 147). The script says 'one college' and 'their average', not that the gym data are measured. Characters (Mike, the 3 a.m. guy, gym-goers, students) are generic cartoons.",
+ "qa_words_ok": [
+  "feld",
+  "grofman",
+  "downey",
+  "purdue",
+  "stony"
+ ],
+ "thumb_time": 2.7,
+ "experiment": {
+  "engine": "hyperframes",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
+  "lab_id": "P02",
+  "topic_type": "everyday",
+  "duration_bucket": "core",
+  "duration_s": 32.5,
+  "x01": "none",
+  "hook_type": "number_contradiction",
+  "technique": "Reality Freeze + Night Clock Ribbon",
+  "loop": true,
+  "cta": "none",
+  "voice": "xr7",
+  "tone": "comedy",
+  "opening": "sign_vs_headcount",
+  "ending": "practical_tip_echo_frame",
+  "voices": [
+   "xr7",
+   "xr4"
+  ],
+  "multi_voice": true
+ },
+ "brand": {
+  "score": 93,
+  "score_detail": {
+   "identification": 5,
+   "surprise": 5,
+   "evidence": 4,
+   "visual": 5,
+   "share": 5,
+   "differentiation": 4
+  },
+  "x01": "none",
+  "narrator": "xr7",
+  "technique": "Reality Freeze + Night Clock Ribbon",
+  "palette": "Gym at night: steel-blue walls, cool fluorescent beams, a city-window band, Mike's orange tank and coral headband; amber LED sign as the 'claim'; graphite/mint X-ray for the headcount, the 24-hour ribbon and the migration; dusk-brick campus and warm wood lecture hall; daylight gym for the 2 p.m. echo",
+  "voices": {
+   "narrator": "xr7",
+   "mike": "xr4"
+  },
+  "craft_score": {
+   "rounds": [
+    8.0,
+    8.1,
+    8.2,
+    8.3,
+    8.3
+   ],
+   "final": 8.3,
+   "verdict": "Five fresh reviewers. R1 FAIL 8.0: Mike's face at the right edge/under the YouTube buttons and crossed by his arm, '40' badge on his forehead, gym not unmistakable at frame 0 -> Mike moved to the left foreground pointing with a clear face, 'GYM · AVERAGE CROWD' on the sign + dumbbell rack foreground, badge moved, 2 PM made consistent with the chart (8 people), EMPTY chip fades at the time-lapse, thicker average line, varied s7 angle, source tag marks rooms as illustrated. R2 FAIL 8.1 (typography 6): subtitles below the 1500 px safe line, an extra's head stacked on Mike's at 2 PM -> all subtitles raised (chart/x-ray ones at the top, lectern foreground in the hall), close-ups re-framed, extra moved. R3 FAIL 8.2: s10 axis labels and the s6 source tag in the covered band, '40' badge over a bystander's face -> chart raised, source line inside the AVERAGE CLASS card, badge on Mike's chest with a leader to THE CROWD. R4 FAIL 8.3: 'Twelve' subtitle over the big amber 12 for 0.4 s -> 12 starts lower; x-ray panel pulled inside x 930. R5 PASS 8.3, no item below 7, no blocking defects; nits left: 2-3 frame dissolve at the 6 PM time-lapse, pills over a row of extras' heads in the hall, Mike's close-up framing repeated, 'one' of 'twelve' on the LED reads slightly like '12."
+  }
+ },
+ "everyday": {
+  "concept": "Places feel more crowded than their average because the average counts empty hours, but most visitors are there in the busy hours.",
+  "emotion": "'the sign is lying!', then 'wait, I'm the crowd?', then a usable trick",
+  "question": "Why is my gym always packed?",
+  "phenomenon": "Class size paradox / inspection paradox",
+  "evidence": [
+   "https://sites.socsci.uci.edu/~bgrofman/R5%20%20Feld%20and%20Grofman.%201977.%20Variation%20in%20class%20size....pdf",
+   "https://allendowney.github.io/ProbablyOverthinkingIt/inspection.html"
+  ],
+  "closing_line": "Want it empty? Try two p.m.",
+  "human_angle": "You aren't unlucky: you are the crowd you are complaining about."
+ },
+ "seo": {
+  "keyword": "why is the gym always crowded",
+  "playlist": "X-Ray Everyday: everyday math",
+  "title_alts": [
+   "Why your gym is always packed when you go",
+   "You're both right: the gym crowd paradox"
+  ],
+  "questions": [
+   {
+    "q": "Why is the gym always crowded when I go?",
+    "a": "Because most people go at the same busy hours, most visits happen when it is busy; an average over every hour (3 a.m. included) is much lower than what a typical visitor sees."
+   },
+   {
+    "q": "What is the class size paradox?",
+    "a": "Feld and Grofman (1977) showed that students experience much bigger classes than the school's average: at one university the average class was about 40, but the average student's classes averaged 147."
+   },
+   {
+    "q": "When is the gym least crowded?",
+    "a": "Usually outside the before-work and after-work peaks, such as mid-afternoon or late at night, but it varies by gym; most gyms and map apps show a busy-times chart."
+   }
+  ],
+  "demand": [
+   {
+    "query": "why is the gym always crowded",
+    "evidence": "Evergreen fitness question; gyms and map apps publish busy-times charts because people search for the best time to go",
+    "url": "https://allendowney.github.io/ProbablyOverthinkingIt/inspection.html"
+   },
+   {
+    "query": "class size paradox",
+    "evidence": "Classic sociology result (Feld & Grofman 1977) cited in statistics courses and popular math books",
+    "url": "https://sites.socsci.uci.edu/~bgrofman/R5%20%20Feld%20and%20Grofman.%201977.%20Variation%20in%20class%20size....pdf"
+   }
+  ]
+ },
+ "thumbnail": {
+  "time": 2.7,
+  "zoom": 1.08,
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "protect": [
+   200,
+   440,
+   880,
+   760
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "space-grotesk",
+  "tilt": -3,
+  "text_y": 860,
+  "band": 120,
+  "lines": [
+   {
+    "text": "12?"
+   },
+   {
+    "text": "I SEE 40",
+    "color": "#ffb84d"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "SAYS 12."
+     },
+     {
+      "text": "SEE 40?",
+      "color": "#ffb84d"
+     }
+    ]
+   },
+   {
+    "text_y": 1150,
+    "lines": [
+     {
+      "text": "BOTH"
+     },
+     {
+      "text": "RIGHT?",
+      "color": "#ffb84d"
+     }
+    ]
+   }
+  ],
+  "pick": 0,
+  "saturation": 1.1,
+  "contrast": 1.08,
+  "design_note": "Owner 11/12/2026 'identity, not automated': same family (real frame from the video, thick white text + one brand accent); element chosen for this topic: a red arrow pointing at the '12' on the amber LED sign (10 of the last 11 thumbnails had no hook element), the evidence is the hook (the amber LED sign '12 PEOPLE' kept clear on top, the packed gym with Mike's mint headcount tags under it); text in the MIDDLE (xr048 bottom, xr047 top), Space Grotesk (xr048 Anton), amber accent matching the LED sign (xr048 mint).",
+  "arrow": [
+   [
+    150,
+    960
+   ],
+   [
+    255,
+    750
+   ]
+  ]
+ }
+}

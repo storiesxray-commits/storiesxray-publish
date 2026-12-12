@@ -1,0 +1,49 @@
+{
+  "content_id": "xr-049",
+  "repo_id": "xr049-gym-always-packed",
+  "sha256": "b18a85718d8ab3d8b10e4c3b73657ea2d3944c43c28d23a8c2fd1f0d868595a5",
+  "file_size_bytes": 19795430,
+  "duration_seconds": 32.543,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 29.98,
+  "video_bit_rate": 4732692,
+  "faststart": true,
+  "title_youtube": "The gym sign says 12 people. I count 40.",
+  "description_youtube": "Why is the gym always crowded when you go? The sign says an average of 12 people, you count 40, and you're both right.\n\nThe average is taken over every hour, 3 a.m. included. But nobody experiences every hour equally: most visits happen at the busy hours, so most people see the place busy, and the guy at 3 a.m. is the only one who ever sees it empty. Sociologists Scott Feld and Bernard Grofman measured the same effect in college classes and called it the class size paradox: at Stony Brook in spring 1974, the average class had about 40 students, but the average student sat in classes that averaged 147, roughly 3.7 times bigger, because the few huge lecture halls hold most of the students. Allen Downey found the same gap in Purdue's class data (about 35 vs about 90).\n\nThe gym in the video (12 on average, 40 at 6 p.m., 1 at 3 a.m., 8 at 2 p.m.) is an illustrative example, and quiet hours vary from gym to gym. The 40 vs 147 numbers are from Feld & Grofman (1977).\n\nSources:\nhttps://sites.socsci.uci.edu/~bgrofman/R5%20%20Feld%20and%20Grofman.%201977.%20Variation%20in%20class%20size....pdf\nhttps://allendowney.github.io/ProbablyOverthinkingIt/inspection.html\n\n#gym #fitness #math #psychology",
+  "caption_instagram": "The sign says 12. You count 40. You're both right. #gym #math",
+  "tags": [
+    "why is the gym always crowded",
+    "gym always packed",
+    "class size paradox",
+    "inspection paradox",
+    "friendship paradox math",
+    "Feld and Grofman 1977",
+    "average class size vs experienced",
+    "best time to go to the gym",
+    "gym crowd peak hours",
+    "statistics in everyday life",
+    "X-Ray Everyday",
+    "animated science short"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Feld S. L., Grofman B. (1977), Variation in class size, the class size paradox, and some consequences for students, Research in Higher Education 6: Stony Brook spring 1974, 737 classes, mean 40.5 students; mean class size experienced by students 147 (about 3.7x)",
+      "url": "https://sites.socsci.uci.edu/~bgrofman/R5%20%20Feld%20and%20Grofman.%201977.%20Variation%20in%20class%20size....pdf"
+    },
+    {
+      "title": "Allen B. Downey, Probably Overthinking It, ch. 'Relay Races and Revolving Doors' (the inspection paradox): Purdue 2013-14 class sizes, about 35 average vs about 90 as experienced by students",
+      "url": "https://allendowney.github.io/ProbablyOverthinkingIt/inspection.html"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "22:24",
+  "checks_failed": []
+}
