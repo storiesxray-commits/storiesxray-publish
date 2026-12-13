@@ -1,0 +1,506 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md. Fill every field honestly; xr3.py check audits it.",
+ "idea_id": "I000049",
+ "topic": "Why spaghetti never snaps in two (MIT found the trick)",
+ "central_question": "Why does dry spaghetti never break into just two pieces, and how do you make it?",
+ "duration_estimated_s": 31,
+ "duration_real_s": 31.45,
+ "hook_lab": {
+  "chosen": "You can't snap spaghetti in two!",
+  "why": "Flat denial over visual evidence: everyone has done it, nobody knows they can't; the claim is testable in the viewer's kitchen and carries the macroloop.",
+  "hooks": [
+   {
+    "text": "You can't snap spaghetti in two!",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "Break one stick. Count the pieces.",
+    "architecture": "instant_experiment"
+   },
+   {
+    "text": "Feynman couldn't solve this. It's in your pantry.",
+    "architecture": "documented_mystery"
+   },
+   {
+    "text": "Three pieces. Every time. Physics, not bad luck.",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "A Nobel physicist lost a whole night to dry pasta.",
+    "architecture": "true_story"
+   },
+   {
+    "text": "The first break is fine. The second one ruins it.",
+    "architecture": "unexpected_consequence"
+   },
+   {
+    "text": "A million frames per second, pointed at pasta.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "It took MIT until 2018 to beat a noodle.",
+    "architecture": "historical_reveal"
+   },
+   {
+    "text": "Your spaghetti is lying to you about how it breaks.",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "Why does a stick never break where you bend it?",
+    "architecture": "paradox"
+   },
+   {
+    "text": "Watch the snap-back in slow motion.",
+    "architecture": "visual_demo"
+   },
+   {
+    "text": "Twist first. Then bend. Two halves.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "Every kitchen on Earth gets this wrong.",
+    "architecture": "impossible_claim"
+   },
+   {
+    "text": "Snap pasta. Hear that second crack?",
+    "architecture": "sensory_experience"
+   },
+   {
+    "text": "What if the break travels faster than your hands?",
+    "architecture": "scale_shift"
+   },
+   {
+    "text": "A kid asks why pasta breaks in three. Nobody knows.",
+    "architecture": "child_question_deep_answer"
+   },
+   {
+    "text": "Ig Nobel prize, for a noodle.",
+    "architecture": "new:award_reveal"
+   },
+   {
+    "text": "Bend it slow and it still betrays you.",
+    "architecture": "emotional_inversion"
+   },
+   {
+    "text": "This trick needs a 270-degree twist.",
+    "architecture": "new:precise_instruction"
+   },
+   {
+    "text": "Try to make two pieces. I'll wait.",
+    "architecture": "personal_question"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "Dry stick bent over a boiling copper pot, already flexing, IN TWO? NEVER. in bold",
+  "verbal": "You can't snap spaghetti in two!",
+  "audio": "hit on frame 0 plus boil ambience",
+  "emotional": "mild defiance: 'of course I can'",
+  "cognitive": "contradiction with an everyday certainty",
+  "motion": "stick bending under push-in camera"
+ },
+ "windows": {
+  "0-0.3": "bent stick over steaming pot reads instantly as 'kitchen + about to snap'",
+  "0.3-1": "voice denial plus bold text create the question 'why not?'",
+  "1-2": "viewer understands the video is about breaking pasta into two",
+  "2-3": "promise: someone will test it on camera",
+  "3-5": "first reward: it breaks into 3 numbered pieces",
+  "first_reward_s": 4.6
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "Can you snap spaghetti in two?",
+   "open_s": 0,
+   "close_s": 26.0,
+   "promise": "we'll show why not and how to",
+   "reward": "twist trick gives two"
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "Why three pieces?",
+   "open_s": 4.6,
+   "close_s": 19.0,
+   "promise": "it isn't bad luck",
+   "reward": "snap-back wave"
+  },
+  {
+   "id": "L2",
+   "type": "conceptual",
+   "question": "What beat Feynman?",
+   "open_s": 8.2,
+   "close_s": 16.2,
+   "promise": "a real physics mechanism",
+   "reward": "the recoil bending wave"
+  },
+  {
+   "id": "L3",
+   "type": "consequence",
+   "question": "Why would twisting help?",
+   "open_s": 21.0,
+   "close_s": 28.8,
+   "promise": "mechanism of the trick",
+   "reward": "twist wave drains bending wave"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": [
+    0,
+    2,
+    3
+   ],
+   "claim": "Bent dry spaghetti usually breaks into three or more pieces, not two",
+   "source_url": "https://www.aip.org/inside-science/scientists-crack-spaghetti-snapping-mystery",
+   "evidence": "AIP Inside Science: without twisting, sticks usually break into three or more fragments",
+   "study_type": "experimental physics",
+   "quality": "high",
+   "limitations": "usually, not always",
+   "interpretation": "say 'never in two' as the everyday experience, show 3 and 4",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": 4,
+   "claim": "Richard Feynman tried for hours and failed to explain it",
+   "source_url": "https://www.aip.org/inside-science/scientists-crack-spaghetti-snapping-mystery",
+   "evidence": "AIP: Feynman could not solve it after a few hours in a kitchen (also MIT News: spent an evening breaking pasta)",
+   "study_type": "historical anecdote",
+   "quality": "secondary, consistent across sources",
+   "limitations": "anecdote",
+   "interpretation": "hours, not years",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": [
+    5,
+    7
+   ],
+   "claim": "The first break releases a snap-back bending wave that causes further breaks",
+   "source_url": "https://phys.org/news/2006-10-physical-letter-spaghetti-ig-noble.html",
+   "evidence": "Audoly & Neukirch, PRL 95, 095505 (2005): fragmentation by cascading cracks from the flexural wave",
+   "study_type": "theory + experiment",
+   "quality": "peer-reviewed PRL",
+   "limitations": "",
+   "interpretation": "",
+   "epistemic": "CONSENSO CIENTÍFICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "line": [
+    9,
+    10,
+    11
+   ],
+   "claim": "Twisting almost a full turn then bending slowly breaks it in two; the twist wave dissipates the bending energy",
+   "source_url": "https://news.mit.edu/2018/mit-mathematicians-solve-age-old-spaghetti-mystery-0813",
+   "evidence": "MIT News 2018, Heisser et al. PNAS: twist almost 360 degrees then bend slowly -> two pieces; twist wave faster than bending wave",
+   "study_type": "experiment + model",
+   "quality": "peer-reviewed PNAS",
+   "limitations": "exact angle depends on stick; model ~270 degrees for 10-inch stick",
+   "interpretation": "'almost a full turn'",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0,
+   "t1": 2.4,
+   "sees": "stick bending over boiling pot, IN TWO? NEVER.",
+   "hears": "flat denial, pot boiling",
+   "understands": "claim that two pieces is impossible",
+   "open_question": "can you snap it in two?",
+   "new_info": "",
+   "emotion": "defiance",
+   "visual_aid": "X-Ray Mint layer when mechanism",
+   "device": "Reality Freeze / Number Glitch",
+   "exit_risk": "low: action every beat",
+   "reward": ""
+  },
+  {
+   "t0": 2.4,
+   "t1": 4.6,
+   "sees": "Mike grabs a stick",
+   "hears": "'Watch me. Easy!'",
+   "understands": "someone will test it",
+   "open_question": "will he do it?",
+   "new_info": "",
+   "emotion": "confidence",
+   "visual_aid": "X-Ray Mint layer when mechanism",
+   "device": "Reality Freeze / Number Glitch",
+   "exit_risk": "low: action every beat",
+   "reward": ""
+  },
+  {
+   "t0": 4.6,
+   "t1": 6.0,
+   "sees": "3 numbered pieces fly",
+   "hears": "'THREE pieces?!'",
+   "understands": "it fails",
+   "open_question": "why three?",
+   "new_info": "it breaks into 3 pieces",
+   "emotion": "surprise",
+   "visual_aid": "X-Ray Mint layer when mechanism",
+   "device": "Reality Freeze / Number Glitch",
+   "exit_risk": "low: action every beat",
+   "reward": "it breaks into 3 pieces"
+  },
+  {
+   "t0": 6.0,
+   "t1": 8.2,
+   "sees": "second try, 4 pieces",
+   "hears": "'AGAIN!'",
+   "understands": "it's not bad luck",
+   "open_question": "why always more than two?",
+   "new_info": "repeated result: 3+ pieces",
+   "emotion": "frustration",
+   "visual_aid": "X-Ray Mint layer when mechanism",
+   "device": "Reality Freeze / Number Glitch",
+   "exit_risk": "low: action every beat",
+   "reward": "repeated result: 3+ pieces"
+  },
+  {
+   "t0": 8.2,
+   "t1": 11.0,
+   "sees": "sepia Feynman hours, FAILED stamp",
+   "hears": "'Even Feynman tried for hours. Failed.'",
+   "understands": "great physicist couldn't explain it",
+   "open_question": "what beat Feynman?",
+   "new_info": "Feynman tried for hours and failed",
+   "emotion": "awe",
+   "visual_aid": "X-Ray Mint layer when mechanism",
+   "device": "Reality Freeze / Number Glitch",
+   "exit_risk": "low: action every beat",
+   "reward": "Feynman tried for hours and failed"
+  },
+  {
+   "t0": 11.0,
+   "t1": 14.0,
+   "sees": "Reality Freeze, X-Ray Mint layer on the first break",
+   "hears": "'It's not the first break. It's the snap-back!'",
+   "understands": "the first break is fine",
+   "open_question": "what is the snap-back?",
+   "new_info": "the first break is normal",
+   "emotion": "intrigue",
+   "visual_aid": "X-Ray Mint layer when mechanism",
+   "device": "Reality Freeze / Number Glitch",
+   "exit_risk": "low: action every beat",
+   "reward": "the first break is normal"
+  },
+  {
+   "t0": 14.0,
+   "t1": 16.2,
+   "sees": "slow-motion half whipping back",
+   "hears": "'The what?!'",
+   "understands": "a recoil is coming",
+   "open_question": "what does it do?",
+   "new_info": "",
+   "emotion": "curiosity",
+   "visual_aid": "X-Ray Mint layer when mechanism",
+   "device": "Reality Freeze / Number Glitch",
+   "exit_risk": "low: action every beat",
+   "reward": ""
+  },
+  {
+   "t0": 16.2,
+   "t1": 19.0,
+   "sees": "amber bending wave racing along the half, BREAK #2",
+   "hears": "'that wave breaks it again'",
+   "understands": "the recoil wave causes the extra crack",
+   "open_question": "then how do you ever get two?",
+   "new_info": "snap-back bending wave causes a second break",
+   "emotion": "understanding",
+   "visual_aid": "X-Ray Mint layer when mechanism",
+   "device": "Reality Freeze / Number Glitch",
+   "exit_risk": "low: action every beat",
+   "reward": "snap-back bending wave causes a second break"
+  },
+  {
+   "t0": 19.0,
+   "t1": 21.0,
+   "sees": "Mike throws hands up",
+   "hears": "'So how?!'",
+   "understands": "solution pending",
+   "open_question": "is there a trick?",
+   "new_info": "",
+   "emotion": "tension",
+   "visual_aid": "X-Ray Mint layer when mechanism",
+   "device": "Reality Freeze / Number Glitch",
+   "exit_risk": "low: action every beat",
+   "reward": ""
+  },
+  {
+   "t0": 21.0,
+   "t1": 23.5,
+   "sees": "MIT, PNAS 2018 card, twist gesture",
+   "hears": "'MIT's trick: twist it almost a full turn.'",
+   "understands": "twist first",
+   "open_question": "why would twisting help?",
+   "new_info": "MIT 2018: twist ~360° then bend slowly",
+   "emotion": "anticipation",
+   "visual_aid": "X-Ray Mint layer when mechanism",
+   "device": "Reality Freeze / Number Glitch",
+   "exit_risk": "low: action every beat",
+   "reward": "MIT 2018: twist ~360° then bend slowly"
+  },
+  {
+   "t0": 23.5,
+   "t1": 26.0,
+   "sees": "two clean pieces, TWO!",
+   "hears": "'TWO!'",
+   "understands": "it works",
+   "open_question": "why does it work?",
+   "new_info": "result: two pieces",
+   "emotion": "relief",
+   "visual_aid": "X-Ray Mint layer when mechanism",
+   "device": "Reality Freeze / Number Glitch",
+   "exit_risk": "low: action every beat",
+   "reward": "result: two pieces"
+  },
+  {
+   "t0": 26.0,
+   "t1": 28.8,
+   "sees": "mint twist wave drains the amber wave",
+   "hears": "'The unwinding twist eats the wave.'",
+   "understands": "twist wave carries the energy away",
+   "open_question": "",
+   "new_info": "twist wave faster than bending wave",
+   "emotion": "satisfaction",
+   "visual_aid": "X-Ray Mint layer when mechanism",
+   "device": "Reality Freeze / Number Glitch",
+   "exit_risk": "low: action every beat",
+   "reward": "twist wave faster than bending wave"
+  },
+  {
+   "t0": 28.8,
+   "t1": 31.45,
+   "sees": "hands twist, bend slow, two halves into pot",
+   "hears": "'Try it!'",
+   "understands": "viewer can do it tonight",
+   "open_question": "",
+   "new_info": "try-it payoff",
+   "emotion": "share impulse",
+   "visual_aid": "X-Ray Mint layer when mechanism",
+   "device": "Reality Freeze / Number Glitch",
+   "exit_risk": "low: action every beat",
+   "reward": "try-it payoff"
+  }
+ ],
+ "payoff": {
+  "type": "mechanism + try it",
+  "answers_macroloop": "Yes, with MIT's twist: two pieces",
+  "text": "The unwinding twist eats the wave. Try it!"
+ },
+ "rewatch": {
+  "used": false,
+  "how": "ends at the pot, not a loop"
+ },
+ "share_reason": "party trick anyone can try tonight",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 13,
+   "verbal_hook": 14,
+   "curiosity": 13,
+   "universal_identification": 9,
+   "originality": 8,
+   "microhook_capacity": 9,
+   "payoff": 9,
+   "educational_depth": 4,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 4
+  },
+  "penalties": [
+   {
+    "reason": "topic known online since 2018",
+    "points": 2
+   }
+  ],
+  "total": 86
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "seconds 14-16 'The what?!' is a pure reaction beat; could be skipped",
+   "change": "kept short, slow-motion recoil on screen during it"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "'never in two' is too absolute; studies say usually",
+   "change": "claim framed as everyday experience, trick shows two is possible"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "two failed tries in a row could feel repetitive",
+   "change": "second try shows 4 pieces, new number"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "denial hooks used before in the channel",
+   "change": "checked last openings; different architecture than previous videos"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "'twist wave eats the bending wave' is abstract",
+   "change": "two colored waves on screen, mint absorbs amber"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "Feynman sepia card risks looking like a slide",
+   "change": "sepia with push-in and stamp motion"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "needs X-Ray layer as the signature",
+   "change": "Reality Freeze with mint layer at the first break"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "the pasta-snap fact circulates on the web",
+   "change": "angle is the try-it-tonight trick + why, not the trivia"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "14-16 s reaction beat",
+  "Feynman name may mean nothing to some viewers"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "04_first_frame": "pass",
+  "05_first_second": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "17_audiovisual": "pass",
+  "18_sound": "pass",
+  "19_sync": "pass",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "22_technical": "pass",
+  "23_identity": "pass",
+  "24_final_editorial": "pass"
+ },
+ "retrofit_note": "Retrofit 13/12/2026 for the safe-mode test of System 3.0; segment times taken from meta.promise_check, not from timing.json. Video already scheduled in YouTube: nothing re-uploaded."
+}

@@ -1,0 +1,80 @@
+# STORIESXRAY — Extreme Viral Intelligence, Anti-Swipe & Hyperretention System 3.0 (dueño, 13/12/2026)
+
+Prompt maestro del dueño del 13/12/2026, convertido en reglas operativas y código. **Complementa** el sistema: no reemplaza HyperFrames, ElevenLabs, Make, la programación 1,5/día, QUALITY, CRAFT, HUMAN, LAB ni BLINDAJE_YPP. Donde algo ya existía, este documento dice qué archivo lo hace y qué se le sumó.
+
+Lema: **UNPREDICTABLE TOPICS · EXCEPTIONAL EXPLANATIONS · EXTREME RETENTION · VERIFIABLE KNOWLEDGE.** La sensación final del espectador: *"I never understood it this way."*
+
+## 0. Qué es código y qué es criterio
+| Pieza del prompt | Dónde vive | Estado |
+|---|---|---|
+| Infinite Idea Engine + Originality Memory (§4, §37) | `tools/ideas.py`, `topics/ideas/bank.jsonl` | **Activo.** Dedup textual + de recompensa, incremental (escala a 100k). Conteo real con `python tools/ideas.py stats` |
+| Embudo y costos progresivos (§30, §38) | etapas de `ideas.py` (raw → filtered → hooked → finalist → researched → ready → produced / rejected) | **Activo.** No se puede saltar etapas: `advance` exige 20 hooks para `hooked`, puntaje para `finalist`, 2 fuentes para `researched` |
+| Hook Lab, First Frame, ventanas anti-swipe, loops multinivel, close→open, microhooks, auditoría segundo a segundo, matriz de afirmaciones, clasificación epistemológica, payoff, rewatch, Viral Score 3.0, red team, 24 quality gates, formato de entrega (§7–§34) | `videos/<id>/xr3.json` + `tools/xr3.py check` | **Obligatorio desde xr052**: `qa.py` lo corre y cualquier error = hold (`handoff.py`). Referencia completa: `videos/xr051-spaghetti-snap/xr3.json` |
+| Anti-Boredom, Explanation, Creepy, Emotional, Visual/Audio retention (§6, §17, §21–§25) | criterio, aplicado en el guion y registrado en `xr3.json` (red team, segundos) | Reglas abajo |
+| Aprendizaje real y autopsia de retención (§35, §36) | optimizador / `topics/PLAYBOOK.md` + XR-06 | Se suma la biblioteca de errores reales (§10) |
+
+Honestidad (§42 del prompt): **las 100.000 ideas no existen todavía.** Al 13/12/2026 el banco tiene 592 ideas distintas: 493 importadas de lo que el canal ya tenía (publicadas, colas, descartadas) y **99 originales del motor**. El objetivo se cuenta solo con `ideas.py stats`, nunca a ojo.
+
+## 1. Identidad y temas (choque resuelto con la regla del 11/12)
+- **El tema puede ser cualquiera** (las 70+ categorías del prompt: universo, conciencia, creepy neurológico, dinero, marcas, historia, escenarios imposibles, infancia, nostalgia…). Lo que se repite es la calidad de la explicación, no el rubro.
+- Siguen vigentes, porque no chocan: **entrada universal** (CLAUDE.md, 11/12: cualquiera en cualquier país entiende el segundo 1), **filtro de novedad** (LAB §7: novelty 4–5), **rubro distinto del video anterior**, **cada video completo** (sin partes 2), inglés para EE. UU., 2–3 voces con una que explica, solo HyperFrames, sin Exi, sin CTA de suscripción.
+- La regla "algo MUY cotidiano" del prompt de las tareas queda ampliada por esta: lo cotidiano es una de las categorías, no la única. Cola: se sigue `LAB_QUEUE.json` en orden; las ideas del motor que llegan a `researched` se promueven a la cola (`ideas.py promote`) y se intercalan por puntaje.
+- **YPP (BLINDAJE_YPP.md manda):** marcas y empresas sí, como historia documentada, **sin logos, envases reconocibles ni personajes con copyright**. Personas famosas: hechos documentados, sin imitar su cara ni su voz. Condiciones médicas o psicológicas: sin estigmatizar, sin consejos de tratamiento, nada que la política médica de YouTube marque como desinformación. Nada sobrenatural presentado como real.
+
+## 2. Motor de ideas (§4, §5, §6, §30, §37, §38)
+- Unidad = **concepto + recompensa intelectual**. Los hooks alternativos van dentro de la idea (`hooks[]`) y nunca suman al conteo.
+- `python tools/ideas.py add lote.jsonl idea_engine`: rechaza duplicados (texto ≥ 0,62, misma recompensa ≥ 0,70 o ≥ 75 % de palabras clave) y marca `near` las parecidas; una idea con `near` no avanza a `filtered` sin `near_ok=true` (juicio semántico del productor: ¿enseña lo mismo?).
+- Filtro anti-aburrimiento antes de `filtered` (rechazar con `advance ID rejected reason=...`): parece título de clase, respuesta evidente, curiosidad ya conocida, mucho contexto previo, sin pregunta inmediata, sin explicación sorprendente, sin emoción, buen hook pero desarrollo débil, depende de exagerar, repetido, sin potencial visual, solo para especialistas. **Antes de descartar una idea educativa, probar reencuadrarla** (entropía → "¿por qué nunca viste un vaso roto armarse solo?").
+- Diversidad: un lote no puede tener más del 20 % en una sola categoría ni más del 30 % entre psicología + hipotéticos + extraterrestres (§5 del prompt).
+- Costos: generar y filtrar es barato; los 20+ hooks solo para `filtered` con potencial; la investigación con fuentes solo para `finalist`. Cuotas orientativas, nunca forzadas: si solo 20 son extraordinarias, se seleccionan 20.
+
+## 3. Hook Lab y primer segundo (§7–§10)
+- Por video: **≥ 20 hooks sustancialmente distintos** (hasta 50 en ideas excepcionales), de **≥ 8 arquitecturas** de la biblioteca (`xr3.py ARCH`, 40) o nuevas (`"new:nombre"`). Compiten entre sí; se elige por impacto, comprensión, curiosidad, originalidad, evidencia y capacidad narrativa, y se escribe el porqué.
+- El hook elegido **es la primera frase dicha** y cumple el mismo estándar de evidencia que el resto (si tiene un dato, es una afirmación de la matriz).
+- La arquitectura de apertura no se repite en los 2 videos anteriores (lo controla `xr3.py`).
+- **Primer cuadro = 6 componentes que dicen una sola idea:** visual, verbal, auditivo, emocional, cognitivo y de movimiento. Tiene que funcionar **sin sonido**. Prohibido: logo, saludo, pantalla negra, intro de marca, "in today's video", imagen genérica.
+- Ventanas (referencias a calibrar con métricas, no a forzar): 0–0,3 s destaca y se reconoce; 0,3–1 s crea la pregunta; 1–2 s se entiende de qué trata; 2–3 s la promesa es clara; **3–5 s primera recompensa concreta** (el gate exige ≤ 5 s).
+
+## 4. Hiperretención (§11–§16)
+- **Loops:** exactamente 1 macroloop (se cierra en el último 35 %), ≥ 2 loops más (micro, conceptual, visual, emocional, de consecuencia, de perspectiva), cada uno con pregunta, promesa y recompensa, abiertos y cerrados en orden, **nunca más de 3 abiertos a la vez**. Nada de incógnitas vacías ni suspenso falso.
+- **Close → Open:** cada respuesta, si da para más, abre la pregunta siguiente desde lo que el espectador acaba de entender (vida extraterrestre → ¿por qué no la encontramos? → coincidir en el tiempo). Cadena de revelaciones, no de promesas.
+- **Microhooks con información real**, no con frases de suspenso. Prohibidas (las detecta `xr3.py`): "but that's not all", "wait for it", "you won't believe", "what comes next", "keep watching", "it gets crazier", "science has the answer", "and here's why", "in today's video", saludos y pedidos de like/suscripción.
+- **Auditoría segundo a segundo:** segmentos de ≤ 3,5 s que cubren todo el video sin huecos; en cada uno: qué ve, qué oye, qué entiende, qué pregunta sigue abierta, qué info nueva, qué emoción, qué ayuda visual, qué recurso, **qué riesgo de abandono** y qué recompensa. Un segmento sin info, emoción ni curiosidad se reescribe o se borra.
+- **Duración la decide la explicación:** si se explica perfecto en 23 s, no se estira a 40; si el rigor pide más, no se mutila (franjas de HUMAN/AUTOPILOT siguen vigentes).
+- **Densidad de curiosidad > saturación visual:** más revelaciones por segundo, no más cortes.
+- **Anti-fatiga:** frases, estructuras, música, movimientos, transiciones, emociones y cierres no se repiten como fórmula (HUMAN.md + `audit_human.py` + el control de arquitectura de `xr3.py`).
+
+## 5. Rigor (§17–§20)
+- Explicación: situación reconocible → contradicción → mecanismo invisible → demostración → consecuencia → revelación → comprensión. Primero intuición, después fundamento, sin perder precisión.
+- **Matriz de afirmaciones** en `xr3.json → claims`: cada frase del guion con un número, estudio o hecho tiene una afirmación con fuente (URL que también está en `meta.json → sources`), evidencia concreta, tipo de estudio, calidad, limitaciones, interpretación correcta, **clase epistemológica** (HECHO DEMOSTRADO, CONSENSO CIENTÍFICO, TEORÍA CIENTÍFICA, HIPÓTESIS, CORRELACIÓN, CAUSALIDAD, PREDICCIÓN, EXPERIMENTO MENTAL, ESCENARIO HIPOTÉTICO, ESPECULACIÓN, PREGUNTA FILOSÓFICA, INCÓGNITA ABIERTA), confianza y estado `verified`. Cada número dicho tiene que aparecer en su afirmación (lo cruza `xr3.py`).
+- Fuentes: primarias primero (PubMed, Nature, Science, PNAS, Crossref, OpenAlex, Semantic Scholar, Cochrane, NASA, ESA, NBER, Banco Mundial, FMI, IEEE, ACM, universidades, archivos). **Un estudio no existe porque una IA lo nombró:** se abre y se comprueba autor, revista, fecha, DOI/URL y que diga lo que se afirma. Médico, psicológico o polémico: ≥ 2 fuentes independientes.
+- Nunca inventar estudios, cifras ni porcentajes para fortalecer un hook. La incertidumbre se explica, no se tapa: "no sabemos, y esto es lo que sí".
+
+## 6. Líneas creepy y emocional (§21, §22)
+- Creepy: parálisis del sueño, sensación de presencia, Capgras, Cotard, falsos recuerdos, valle inquietante, espacios liminales, percepción del tiempo… con atmósfera cuando suma, **siempre resuelto con el mecanismo**: "esto parece imposible, pero ahora entiendo qué podría explicarlo". Sin terror convencional, sin paranormal, sin estigma.
+- Emocional (infancia, nostalgia, arrepentimiento, identidad, muerte): cada emoción lleva a un mecanismo, estudio o perspectiva. Nada de motivación vacía; la emoción es puente, no manipulación.
+
+## 7. Imagen y sonido (§23–§25)
+LAB §5 manda (HyperFrames, cine). Se suma: cada elemento visual tiene función (comprender, anticipar, demostrar, comparar, descubrir); hiperretención no es hiperactividad; una imagen extraordinaria vale más que diez genéricas; subtítulos que nunca tapen lo importante. Voz: ElevenLabs según el tema (no siempre gritada), música que cambia con el descubrimiento, efectos que refuerzan revelaciones, silencio como contraste, sincronía voz-imagen-texto comprobada.
+
+## 8. Cierre, repetición y compartir (§26–§28)
+Payoff que responde la pregunta del hook dentro de la evidencia (o explica por qué todavía no hay respuesta). Nunca frase motivacional ni final abrupto. Rewatch solo si es natural (Echo Frame, alternado). Motivo real para compartir anotado en `share_reason`; sin CTA que interrumpa.
+
+## 9. Viral Score 3.0 y gates (§29, §31–§33, §41)
+- Puntaje (solo para ideas que pasaron filtros): primer segundo visual 15 · hook verbal 15 · curiosidad 15 · identificación universal 10 · originalidad 10 · capacidad de microhooks 10 · payoff 10 · profundidad educativa 5 · potencial audiovisual 5 · emocional/compartible 5 = 100, **menos penalizaciones escritas** (repetición, superficial, conocimiento previo, exageración, hook engañoso, predecible, difícil de filmar, redundante, poca identificación, sin recompensa). Mínimo para producir: **80**. La evidencia no suma puntos: sin verificación no hay video. Un 98 no es "98 % de viralizarse". `xr3.py` avisa si casi todo está en el máximo.
+- **Red team de 8 roles** (antiviral, investigador, antiaburrimiento, hooks, claridad, director audiovisual, identidad, originalidad): cada uno escribe una objeción real y qué se cambió. Aprobar sin objeción no vale.
+- Simulación de audiencia: herramienta editorial, nunca se presenta como dato real.
+- **24 gates** en `xr3.json → gates`; críticos (originalidad, primer cuadro, primer segundo, verificación, hook = evidencia, macroloop, segundo a segundo, payoff, sincronía, derechos, técnica, identidad) tienen que estar en `pass`. Renderizado no es aprobado.
+- Preguntas finales del §41 del prompt: si alguna crítica da "no", se vuelve a trabajar.
+
+## 10. Aprendizaje real (§35, §36)
+- El optimizador sigue midiendo con XR-06 (YouTube Analytics: views, engagedViews, averageViewPercentage, averageViewDuration, likes, shares, comments, subscribersGained). "Viewed vs swiped away" y la curva de retención por segundo **no salen por esa API**: se piden al dueño desde YouTube Studio cuando hagan falta; nunca se inventan.
+- **Autopsia por video publicado** (cuando haya ≥ 300 vistas y 48 h): cruzar los puntos de caída disponibles con `xr3.json → seconds` (frase, imagen, transición, concepto nuevo) y anotar en `topics/PLAYBOOK.md` → "Biblioteca de errores reales" el patrón, no la anécdota. No cambiar el sistema por un solo video; correlación ≠ causa.
+- Cruces que se van llenando: rendimiento por arquitectura de hook, por tipo de primer cuadro, por categoría y por estructura narrativa (todos salen de `xr3.json` + XR-06).
+
+## 11. Flujo de una corrida de producción (se suma a NEW_VIDEO.md)
+1. Tema de `LAB_QUEUE.json` (o idea promovida). `python tools/ideas.py check "<pregunta>" "<recompensa>"`: si es duplicado de algo publicado, no va.
+2. `python tools/xr3.py template <id>` apenas existe `script.json` + `meta.json`. Hook Lab (20+) **antes** de escribir el resto del guion: el primer segundo se diseña como pieza propia.
+3. Matriz de afirmaciones con fuentes abiertas de verdad. Loops, segundos, red team y gates con los tiempos reales de `out/<id>/timing.json` después de la voz.
+4. `python tools/xr3.py check <id>` en PASS (si un cambio de guion corre las frases, se actualizan los índices `line`). `qa.py` lo vuelve a correr y bloquea si falla.
+5. Al publicar: `python tools/ideas.py advance <idea> produced video_id=<id>` (si la idea venía del banco).

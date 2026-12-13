@@ -80,3 +80,7 @@ La dueña quiere que se pruebe MUCHO a la vez y que el optimizador analice como 
 | 17/11/2026 | Alta xr4 Absolute Lunatic (XR-08, estabilidad 0.0) | Pedido de la dueña: probar una voz todavía más histriónica |
 | 16/11/2026 | Voz: kokoro → 3 narradores ElevenLabs en rotación (E1 nuevo) | Pedido de la dueña: voz única, histriónica, que no suene a IA y retenga |
 | 16/11/2026 | Apertura v2 adoptada | Línea base 58–62 % stayed to watch, corte en ~1.200 vistas |
+
+## Biblioteca de errores reales (System 3.0 §10, desde 13/12/2026)
+Una línea por patrón observado en métricas reales (XR-06 o YouTube Studio), nunca por un solo video ni por simulación. Formato: fecha · videos · métrica · segundo/segmento de `xr3.json` donde cae · patrón · cambio de regla (si hay ≥ 3 casos).
+- (vacía: se llena con las autopsias de los videos desde xr052)

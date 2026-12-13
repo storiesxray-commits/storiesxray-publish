@@ -31,6 +31,10 @@ if "--visual-ok" in sys.argv:
     json.dump(rep, open(f"{OUT}/qa_report.json", "w"), indent=1, ensure_ascii=False)
     print("visual sign-off saved;", "PASS" if rep["pass"] else "still FAILING: " + ", ".join(rep["errors"])); sys.exit(0 if rep["pass"] else 2)
 
+# ---- SYSTEM 3.0 (owner 13/12/2026): hook lab, loops, claim-level fact-check, second-by-second audit (tools/xr3.py) ----
+sys.path.insert(0, f"{ROOT}/tools"); import xr3
+if xr3.num(VID) >= xr3.XR3_FROM:
+    _e, _w = xr3.check(VID, quiet=True); errs += [f"xr3:{e}" for e in _e]; notes += [f"xr3:{w}" for w in _w]
 # ---- STYLE ----
 STYLE = meta.get("render_style")
 if STYLE not in ("cartoon", "hyperframes"): errs.append("style_not_cartoon_or_hyperframes")
