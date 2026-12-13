@@ -1,0 +1,215 @@
+{
+  "render_style": "hyperframes",
+  "language": "en-US",
+  "category": "Education",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
+  ],
+  "series": "X-Ray Everyday",
+  "title": "Why spaghetti never snaps in two (MIT found the trick)",
+  "description": "Why does spaghetti never snap in two? Bend a dry stick of spaghetti from both ends and it almost always breaks into three or more pieces, never two halves.\n\nIn 2005, French physicists Audoly and Neukirch explained why (and won the 2006 Ig Nobel Prize in Physics for it): the first break is fine, but each half then snaps back, and that recoil sends a bending wave down the stick that bends it even harder than before, so it cracks again. Richard Feynman famously spent hours breaking spaghetti in his kitchen without solving it.\n\nIn 2018, MIT mathematicians (Heisser, Patil, Stoop, Villermaux and Dunkel, PNAS) found how to get exactly two pieces: twist the stick almost a full turn (close to 360 degrees), then bend it slowly. When it breaks, the twist unwinds as a twist wave that travels faster than the bending wave and soaks up its energy, so there is no second break. They tested hundreds of sticks on a machine they built and filmed them at up to a million frames per second.\n\nTry it tonight before the pasta goes in. It is much easier with a machine than by hand, so it may take a few tries.\n\nThe kitchen, Mike, the clock and the wave drawings are illustrations; the study results (three or more pieces without a twist, twist close to 360 degrees then bend for two pieces) are from the sources below.\n\nSources:\nhttps://news.mit.edu/2018/mit-mathematicians-solve-age-old-spaghetti-mystery-0813\nhttps://www.aip.org/inside-science/scientists-crack-spaghetti-snapping-mystery\nhttps://phys.org/news/2006-10-physical-letter-spaghetti-ig-noble.html\n\n#spaghetti #physics #science",
+  "tags": [
+    "why spaghetti never snaps in two",
+    "spaghetti breaks into three pieces",
+    "how to break spaghetti in half",
+    "spaghetti twist trick",
+    "MIT spaghetti study",
+    "Feynman spaghetti problem",
+    "snap-back effect",
+    "Audoly Neukirch spaghetti",
+    "kitchen physics",
+    "physics in everyday life",
+    "X-Ray Everyday",
+    "animated science short"
+  ],
+  "pinned_comment": "Without a twist it's almost always 3 or more pieces. Twist almost a full turn first, then bend slowly. Did you get two?",
+  "caption_instagram": "Spaghetti never snaps in two... unless you twist it first. #spaghetti #physics",
+  "human_angle": "Takes the tiny moment everyone has at the stove, snapping spaghetti to fit the pot, and shows why it always shatters into 3+ pieces (the snap-back wave Feynman never cracked) and the twist trick MIT measured that finally gives two halves, something the viewer can try at the next pasta night.",
+  "promise_check": "0:00 the stick bending over the pot with IN TWO? NEVER. (title: spaghetti never snaps in two); 0:05 it breaks into 3 numbered pieces; 0:06 a second try gives 4; 0:11-0:14 the first break is fine, the snap-back is the problem; 0:15-0:19 the bending wave cracks it again; 0:21-0:25 MIT, PNAS 2018: twist almost 360 degrees, then bend slowly (title: MIT found the trick); 0:25 two pieces; 0:26-0:29 the twist wave drains the bending wave; 0:29-0:31 try it: twist, bend slow, two halves into the pot.",
+  "sources": [
+    {
+      "title": "MIT News (13 Aug 2018), 'MIT mathematicians solve age-old spaghetti mystery': Heisser, Patil, Stoop, Villermaux & Dunkel, PNAS; twist almost 360 degrees then bend slowly -> two pieces; model: 10-inch stick twisted ~270 degrees; twist wave faster than bending wave; Feynman spent an evening breaking pasta",
+      "url": "https://news.mit.edu/2018/mit-mathematicians-solve-age-old-spaghetti-mystery-0813"
+    },
+    {
+      "title": "AIP Inside Science, 'Scientists crack spaghetti-snapping mystery': without twisting, usually three or more fragments; Feynman could not solve it after a few hours in a kitchen; hundreds of sticks, camera up to a million frames per second",
+      "url": "https://www.aip.org/inside-science/scientists-crack-spaghetti-snapping-mystery"
+    },
+    {
+      "title": "Phys.org (2006): Audoly & Neukirch, 'Fragmentation of rods by cascading cracks: why spaghetti does not break in half', Physical Review Letters 95, 095505 (2005), 2006 Ig Nobel Prize in Physics",
+      "url": "https://phys.org/news/2006-10-physical-letter-spaghetti-ig-noble.html"
+    }
+  ],
+  "qa_words_ok": [
+    "feynman",
+    "audoly",
+    "neukirch",
+    "heisser",
+    "patil",
+    "stoop",
+    "villermaux",
+    "dunkel",
+    "pnas",
+    "basile",
+    "sébastien",
+    "sebastien",
+    "mit's",
+    "ig"
+  ],
+  "experiment": {
+    "engine": "hyperframes",
+    "universe": "X-Ray Everyday",
+    "format": "lab",
+    "lab_id": "K03",
+    "topic_type": "everyday",
+    "duration_bucket": "core",
+    "duration_s": 31.45,
+    "x01": "none",
+    "hook_type": "flat_denial_over_evidence",
+    "technique": "Reality Freeze + Freeze & Measure + Number Glitch",
+    "loop": false,
+    "cta": "none",
+    "voice": "xr9",
+    "tone": "comedy",
+    "opening": "evidence_bend_over_pot",
+    "ending": "try_it_twist_drop_in_pot",
+    "voices": [
+      "xr9",
+      "xr8"
+    ],
+    "multi_voice": true
+  },
+  "brand": {
+    "score": 92,
+    "score_detail": {
+      "identification": 5,
+      "surprise": 5,
+      "novelty": 5,
+      "evidence": 5,
+      "visual": 5,
+      "share": 5,
+      "differentiation": 4
+    },
+    "x01": "none",
+    "narrator": "xr9",
+    "technique": "Reality Freeze + Freeze & Measure + Number Glitch",
+    "palette": "Night kitchen: olive subway tiles, walnut counter, a copper pot boiling under a warm pendant, a jar of dry spaghetti, Mike's red cap, navy henley and white apron; sepia for the Feynman hours; graphite + X-Ray Mint for the freeze, the snap-back, the slow-motion bending wave and the twist wave; Warm Signal amber for the bending wave and the counts; signal red for FAILED and BREAK #2",
+    "voices": {
+      "narrator": "xr9",
+      "mike": "xr8"
+    }
+  },
+  "everyday": {
+    "concept": "Dry spaghetti bent from the ends breaks into 3+ pieces because the snap-back after the first break sends a bending wave that cracks it again; twisting it ~a full turn first gives exactly two.",
+    "emotion": "'easy', then 'three?!', then 'even Feynman?', then 'twist it?!', then a trick to try",
+    "question": "Why does spaghetti never break in two?",
+    "phenomenon": "Fragmentation cascade of brittle rods (snap-back flexural waves) and its control by twist",
+    "evidence": [
+      "https://news.mit.edu/2018/mit-mathematicians-solve-age-old-spaghetti-mystery-0813",
+      "https://www.aip.org/inside-science/scientists-crack-spaghetti-snapping-mystery"
+    ],
+    "closing_line": "The unwinding twist eats the wave. Try it!",
+    "human_angle": "The snap you make every pasta night hides a problem that stumped Feynman."
+  },
+  "seo": {
+    "keyword": "why spaghetti never snaps in two",
+    "playlist": "X-Ray Everyday: kitchen physics",
+    "title_alts": [
+      "Spaghetti always breaks into 3 pieces. Here's why",
+      "The MIT trick to snap spaghetti in half"
+    ],
+    "questions": [
+      {
+        "q": "Why does spaghetti break into three pieces?",
+        "a": "After the first break, each half snaps back and a bending wave runs along it, bending it past its limit again, so it cracks a second time (Audoly & Neukirch, 2005)."
+      },
+      {
+        "q": "How do you break spaghetti in half?",
+        "a": "Twist the stick almost a full turn first, then bend it slowly; MIT researchers (PNAS, 2018) got two pieces this way because the unwinding twist soaks up the bending wave."
+      },
+      {
+        "q": "Did Richard Feynman try to break spaghetti in two?",
+        "a": "Yes, he spent hours breaking spaghetti in his kitchen without finding why it shatters; the explanation came in 2005 and the two-piece trick in 2018."
+      }
+    ],
+    "demand": [
+      {
+        "query": "why does spaghetti break into 3 pieces",
+        "evidence": "Evergreen kitchen-physics question; MIT's 2018 study was covered worldwide",
+        "url": "https://news.mit.edu/2018/mit-mathematicians-solve-age-old-spaghetti-mystery-0813"
+      },
+      {
+        "query": "how to break spaghetti in half",
+        "evidence": "Covered by AIP Inside Science with the twist method",
+        "url": "https://www.aip.org/inside-science/scientists-crack-spaghetti-snapping-mystery"
+      }
+    ]
+  },
+  "thumbnail": {
+    "time": 5.4,
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "protect": [
+      230,
+      610,
+      850,
+      1420
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "glow": false,
+    "font": "space-grotesk",
+    "tilt": -2,
+    "text_y": 120,
+    "band": 130,
+    "lines": [
+      {
+        "text": "IN TWO?"
+      },
+      {
+        "text": "NEVER.",
+        "color": "#86E8DB"
+      }
+    ],
+    "variants": [
+      {},
+      {
+        "lines": [
+          {
+            "text": "ALWAYS"
+          },
+          {
+            "text": "3 PIECES",
+            "color": "#86E8DB"
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "text": "TWIST"
+          },
+          {
+            "text": "FIRST",
+            "color": "#86E8DB"
+          }
+        ]
+      }
+    ],
+    "pick": 0,
+    "saturation": 1.1,
+    "contrast": 1.08,
+    "design_note": "Owner 11/12/2026 'identity, not automated': same family (real frame from the video, thick white text + one brand accent); element chosen for this topic: the Reality Freeze itself, three frozen pieces tagged 1-2-3 in mint over the grey kitchen (xr050 red ring, xr049 arrow, none of the last 5 used an in-video count); Space Grotesk tilted -2 with a mint second line (xr050 Anton amber, xr049 SG middle, xr048 Anton bottom mint, xr047 SG top)."
+  },
+  "id": "xr051-spaghetti-snap",
+  "duration_s": 31.49,
+  "status": "ready",
+  "publish_time_local": "13:33"
+}

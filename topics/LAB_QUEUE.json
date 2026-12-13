@@ -337,13 +337,18 @@
    "mechanism": "Feynman no pudo; en el MIT (2018, PNAS) lo partieron en dos torciéndolo ~270° antes de doblar",
    "visual": "Freeze & Measure",
    "score": 92,
-   "verification": "conocida",
-   "sources_checked": [],
+   "verification": "confirmada",
+   "sources_checked": [
+    "https://news.mit.edu/2018/mit-mathematicians-solve-age-old-spaghetti-mystery-0813",
+    "https://www.aip.org/inside-science/scientists-crack-spaghetti-snapping-mystery"
+   ],
    "note": "Try it now",
-   "status": "claimed",
+   "status": "done",
    "novelty": 5,
    "claimed_by": "xr051",
-   "claimed_at": "2026-12-13T10:45-03:00"
+   "claimed_at": "2026-12-13T10:45-03:00",
+   "id": "xr051-spaghetti-snap",
+   "done_at": "2026-12-13"
   },
   {
    "rank": 6.1,

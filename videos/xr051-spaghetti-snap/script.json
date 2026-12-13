@@ -1,0 +1,65 @@
+{
+ "lang": "en-us",
+ "tone": "comedy",
+ "voice": "xr9",
+ "seed": 5121,
+ "sentences": [
+  [
+   "You can't snap spaghetti in two!",
+   0.05
+  ],
+  [
+   "Watch me. Easy!",
+   0.4,
+   "mike"
+  ],
+  [
+   "THREE pieces?!",
+   0.05,
+   "mike"
+  ],
+  [
+   "[shouting] AGAIN!",
+   0.3,
+   "mike"
+  ],
+  [
+   "Even Feynman tried for hours. Failed.",
+   0.05
+  ],
+  [
+   "It's not the first break. It's the snap-back!",
+   0.05
+  ],
+  [
+   "The what?!",
+   0.05,
+   "mike"
+  ],
+  [
+   "Each half whips back, and that wave breaks it again.",
+   0.05
+  ],
+  [
+   "So how?!",
+   0.05,
+   "mike"
+  ],
+  [
+   "MIT's trick: [whispers] twist it almost a full turn.",
+   0.05
+  ],
+  [
+   "[shouting] TWO!",
+   0.05,
+   "mike"
+  ],
+  [
+   "The unwinding twist eats the wave. Try it! [pause]",
+   0.05
+  ]
+ ],
+ "cast": {
+  "mike": "xr8"
+ }
+}

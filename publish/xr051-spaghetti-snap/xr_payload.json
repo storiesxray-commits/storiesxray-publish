@@ -1,0 +1,53 @@
+{
+  "content_id": "xr-051",
+  "repo_id": "xr051-spaghetti-snap",
+  "sha256": "5481ba2e8e0cb417b50baf0853989deb5f42d62bddaa427792e5614c73077540",
+  "file_size_bytes": 15383639,
+  "duration_seconds": 31.488,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 29.98,
+  "video_bit_rate": 3771997,
+  "faststart": true,
+  "title_youtube": "Why spaghetti never snaps in two (MIT found the trick)",
+  "description_youtube": "Why does spaghetti never snap in two? Bend a dry stick of spaghetti from both ends and it almost always breaks into three or more pieces, never two halves.\n\nIn 2005, French physicists Audoly and Neukirch explained why (and won the 2006 Ig Nobel Prize in Physics for it): the first break is fine, but each half then snaps back, and that recoil sends a bending wave down the stick that bends it even harder than before, so it cracks again. Richard Feynman famously spent hours breaking spaghetti in his kitchen without solving it.\n\nIn 2018, MIT mathematicians (Heisser, Patil, Stoop, Villermaux and Dunkel, PNAS) found how to get exactly two pieces: twist the stick almost a full turn (close to 360 degrees), then bend it slowly. When it breaks, the twist unwinds as a twist wave that travels faster than the bending wave and soaks up its energy, so there is no second break. They tested hundreds of sticks on a machine they built and filmed them at up to a million frames per second.\n\nTry it tonight before the pasta goes in. It is much easier with a machine than by hand, so it may take a few tries.\n\nThe kitchen, Mike, the clock and the wave drawings are illustrations; the study results (three or more pieces without a twist, twist close to 360 degrees then bend for two pieces) are from the sources below.\n\nSources:\nhttps://news.mit.edu/2018/mit-mathematicians-solve-age-old-spaghetti-mystery-0813\nhttps://www.aip.org/inside-science/scientists-crack-spaghetti-snapping-mystery\nhttps://phys.org/news/2006-10-physical-letter-spaghetti-ig-noble.html\n\n#spaghetti #physics #science",
+  "caption_instagram": "Spaghetti never snaps in two... unless you twist it first. #spaghetti #physics",
+  "tags": [
+    "why spaghetti never snaps in two",
+    "spaghetti breaks into three pieces",
+    "how to break spaghetti in half",
+    "spaghetti twist trick",
+    "MIT spaghetti study",
+    "Feynman spaghetti problem",
+    "snap-back effect",
+    "Audoly Neukirch spaghetti",
+    "kitchen physics",
+    "physics in everyday life",
+    "X-Ray Everyday",
+    "animated science short"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "MIT News (13 Aug 2018), 'MIT mathematicians solve age-old spaghetti mystery': Heisser, Patil, Stoop, Villermaux & Dunkel, PNAS; twist almost 360 degrees then bend slowly -> two pieces; model: 10-inch stick twisted ~270 degrees; twist wave faster than bending wave; Feynman spent an evening breaking pasta",
+      "url": "https://news.mit.edu/2018/mit-mathematicians-solve-age-old-spaghetti-mystery-0813"
+    },
+    {
+      "title": "AIP Inside Science, 'Scientists crack spaghetti-snapping mystery': without twisting, usually three or more fragments; Feynman could not solve it after a few hours in a kitchen; hundreds of sticks, camera up to a million frames per second",
+      "url": "https://www.aip.org/inside-science/scientists-crack-spaghetti-snapping-mystery"
+    },
+    {
+      "title": "Phys.org (2006): Audoly & Neukirch, 'Fragmentation of rods by cascading cracks: why spaghetti does not break in half', Physical Review Letters 95, 095505 (2005), 2006 Ig Nobel Prize in Physics",
+      "url": "https://phys.org/news/2006-10-physical-letter-spaghetti-ig-noble.html"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "13:33",
+  "checks_failed": []
+}

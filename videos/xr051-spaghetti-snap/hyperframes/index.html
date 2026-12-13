@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/lib.js"></script>
+    <style>
+      @font-face { font-family: "SG"; src: url("assets/fonts/SpaceGrotesk-700.ttf"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #101820; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .scene svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .cap { position: absolute; left: 0; width: 1080px; text-align: center; z-index: 20; }
+      .ln { display: inline-block; font-family: "SG"; font-weight: 700; font-size: 132px; line-height: 1.0; color: #F3F5F2; text-transform: uppercase;
+            -webkit-text-stroke: 15px #101820; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(16,24,32,.55); letter-spacing: 1px; }
+      .ln .m { color: #86E8DB; } .ln .a { color: #ffb84d; } .ln.sm { font-size: 112px; }
+      #grain { position: absolute; inset: 0; z-index: 30; opacity: .075; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 50%, rgba(4,6,10,.64) 100%); }
+      #flash { position: absolute; inset: 0; z-index: 31; background: #e6fffa; opacity: 0; }
+      #scan { position: absolute; left: 0; top: 0; width: 1080px; height: 14px; z-index: 31; background: #86E8DB; box-shadow: 0 0 40px 14px rgba(134,232,219,.7); opacity: 0; }
+      html.clean .cap, html.clean #subs, html.clean .ttl { opacity: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <svg id="gdefs" width="0" height="0" style="position:absolute"><g id="defsHost"></g>
+      <defs>
+        <linearGradient id="tileW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a22"/><stop offset=".5" stop-color="#34453a"/><stop offset="1" stop-color="#26322a"/></linearGradient>
+        <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a86b3c"/><stop offset=".25" stop-color="#7d4c28"/><stop offset="1" stop-color="#4a2c17"/></linearGradient>
+        <linearGradient id="cab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a201c"/><stop offset="1" stop-color="#120d0b"/></linearGradient>
+        <linearGradient id="copper" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e3417"/><stop offset=".3" stop-color="#d88548"/><stop offset=".55" stop-color="#f3b07a"/><stop offset=".8" stop-color="#b3602c"/><stop offset="1" stop-color="#5a2a12"/></linearGradient>
+        <linearGradient id="winN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1630"/><stop offset="1" stop-color="#223c66"/></linearGradient>
+        <linearGradient id="pasta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe39a"/><stop offset=".5" stop-color="#f0c45a"/><stop offset="1" stop-color="#c8922e"/></linearGradient>
+        <linearGradient id="graph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1016"/><stop offset="1" stop-color="#121d26"/></linearGradient>
+        <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d1da"/><stop offset=".45" stop-color="#7f8b97"/><stop offset="1" stop-color="#3b444e"/></linearGradient>
+        <linearGradient id="bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2530"/><stop offset="1" stop-color="#0b1117"/></linearGradient>
+        <radialGradient id="lampW" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd08a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="mintG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#86E8DB" stop-opacity=".7"/><stop offset="1" stop-color="#86E8DB" stop-opacity="0"/></radialGradient>
+        <radialGradient id="ambG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb84d" stop-opacity=".85"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hotG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff6b5a" stop-opacity=".95"/><stop offset="1" stop-color="#ff6b5a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="steamG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="boilG" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#e9f1f0"/><stop offset="1" stop-color="#8fa6a4"/></radialGradient>
+        <filter id="ds" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".5"/></filter>
+        <filter id="mglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="aglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="b4" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4"/></filter>
+        <filter id="b8" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+        <filter id="b16" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+        <filter id="b30" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="30"/></filter>
+        <filter id="rfM" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="rfMb" stdDeviation="0"/></filter>
+        <filter id="mono"><feColorMatrix type="saturate" values="0.12"/></filter>
+        <filter id="sepia"><feColorMatrix type="matrix" values="0.393 0.769 0.189 0 0  0.349 0.686 0.168 0 0  0.272 0.534 0.131 0 0  0 0 0 1 0"/></filter>
+      </defs>
+    </svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31.45" data-width="1080" data-height="1920">
+
+      <!-- S1 cold open: two hands bend a dry spaghetti over a steaming pot; the X-ray mark asks for 2 pieces -->
+      <div id="s1" class="clip scene" data-start="0" data-duration="2.5" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s1cam"><g id="s1bg" filter="url(#b16)"></g><g id="s1steam"></g><g id="s1stick"></g><g id="s1hands"></g><g id="s1x"></g></g><g id="s1hud" class="ttl"></g></svg>
+      </div>
+      <!-- S2 Mike, rack focus from the pot to him: "Watch me. Easy!" he bends one -->
+      <div id="s2" class="clip scene" data-start="2.5" data-duration="2.05" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s2cam"><g id="s2bg" filter="url(#b8)"></g><g id="s2m" filter="url(#rfM)"><g transform="translate(540 820)"><g id="m2p"></g></g></g><g id="s2stick"></g><g id="s2hands"></g><g id="s2fg" filter="url(#b30)"></g></g></svg>
+      </div>
+      <!-- S3 Reality Freeze: the snap hangs in the air, three pieces numbered -->
+      <div id="s3" class="clip scene" data-start="4.55" data-duration="1.5" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s3cam"><g filter="url(#mono)"><g id="s3bg" filter="url(#b16)"></g></g><g id="s3grid"></g><g id="s3crumbs"></g><g id="s3stick"></g><g id="s3hands"></g><g id="s3x"></g></g><g id="s3hud" class="ttl"></g></svg>
+      </div>
+      <!-- S4 AGAIN: second stick, shaky low angle, four pieces -->
+      <div id="s4" class="clip scene" data-start="6.05" data-duration="1.0" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s4cam"><g id="s4bg" filter="url(#b16)"></g><g id="s4lines"></g><g id="s4stick"></g><g id="s4hands"></g></g><g id="s4hud" class="ttl"></g></svg>
+      </div>
+      <!-- S5 sepia: a physicist at a kitchen counter for hours, a growing pile of broken pasta -->
+      <div id="s5" class="clip scene" data-start="7.05" data-duration="4.13" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g filter="url(#sepia)"><g id="s5cam"><g id="s5bg"></g><g id="s5clock"></g><g id="s5pile"></g><g id="s5fly"></g><g id="s5man"></g></g></g><g id="s5hud" class="ttl"></g></svg>
+      </div>
+      <!-- S6 X-ray: the first break is fine; the halves SNAP BACK -->
+      <div id="s6" class="clip scene" data-start="11.18" data-duration="3.15" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="url(#graph)"/><g id="s6grid"></g><g id="s6cam"><g id="s6arcs"></g><g id="s6stick"></g><g id="s6crack"></g><g id="s6hands"></g></g><g id="s6hud" class="ttl"></g></svg>
+      </div>
+      <!-- S7 Mike crash zoom: "The what?!" -->
+      <div id="s7" class="clip scene" data-start="14.33" data-duration="0.89" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s7bg" filter="url(#b8)"></g><g id="s7cam"><g transform="translate(540 900)"><g id="m7p"></g></g></g><g id="s7fx"></g></svg>
+      </div>
+      <!-- S8 X-ray slow motion: one half whips back, a bending wave runs down it and cracks it again -->
+      <div id="s8" class="clip scene" data-start="15.22" data-duration="4.26" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="url(#graph)"/><g id="s8grid"></g><g id="s8cam"><g id="s8ghost"></g><g id="s8stick"></g><g id="s8wave"></g><g id="s8hand"></g><g id="s8crack"></g></g><g id="s8hud" class="ttl"></g></svg>
+      </div>
+      <!-- S9 Mike with a fistful of bits: "So how?!" -->
+      <div id="s9" class="clip scene" data-start="19.48" data-duration="0.97" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s9bg" filter="url(#b8)"></g><g id="s9cam"><g transform="translate(520 860)"><g id="m9p"></g></g><g id="s9bits"></g></g></svg>
+      </div>
+      <!-- S10 the MIT rig: clamp twists the stick almost a full turn, then bends it slowly -->
+      <div id="s10" class="clip scene" data-start="20.45" data-duration="4.75" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s10cam"><g id="s10bg"></g><g id="s10rig"></g><g id="s10stick"></g><g id="s10clamps"></g><g id="s10dial"></g></g><g id="s10hud" class="ttl"></g></svg>
+      </div>
+      <!-- S11 Mike: TWO! -->
+      <div id="s11" class="clip scene" data-start="25.2" data-duration="1.0" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s11bg" filter="url(#b8)"></g><g id="s11rays"></g><g id="s11num"></g><g id="s11cam"><g transform="translate(540 1130)"><g id="m11p"></g></g><g id="s11arms"></g></g></svg>
+      </div>
+      <!-- S12 X-ray: the unwinding twist wave outruns and swallows the bending wave -->
+      <div id="s12" class="clip scene" data-start="26.2" data-duration="3.2" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="url(#graph)"/><g id="s12grid"></g><g id="s12cam"><g id="s12stick"></g><g id="s12waves"></g></g><g id="s12hud" class="ttl"></g></svg>
+      </div>
+      <!-- S13 try it: back over the pot, twist, bend slow, two clean halves drop into the water -->
+      <div id="s13" class="clip scene" data-start="29.4" data-duration="2.05" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s13cam"><g id="s13bg" filter="url(#b16)"></g><g id="s13steam"></g><g id="s13stick" clip-path="url(#c13clip)"><clipPath id="c13clip"><rect x="-400" y="-600" width="1880" height="1700"/></clipPath></g><g id="s13hands"></g><g id="s13x"></g></g><g id="s13hud" class="ttl"></g></svg>
+      </div>
+
+      <div id="c1" class="clip cap" data-start="0" data-duration="2.5" data-track-index="1" style="top:330px"><span id="c1a" class="ln">IN TWO?<br><span class="a">NEVER.</span></span></div>
+      <div id="c6" class="clip cap" data-start="13.43" data-duration="0.9" data-track-index="1" style="top:330px"><span id="c6a" class="ln">SNAP-<span class="m">BACK</span></span></div>
+      <div id="c13" class="clip cap" data-start="29.5" data-duration="1.95" data-track-index="1" style="top:320px"><span id="c13a" class="ln sm">TWIST,<br><span class="m">BEND SLOW.</span></span></div>
+
+      <audio id="mix" class="clip" data-start="0" data-duration="31.45" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="subs"></div>
+      <div id="vig"></div>
+      <div id="grain"></div>
+      <div id="scan"></div>
+      <div id="flash"></div>
+    </div>
+
+    <script>
+      const X = window.XR, T = X.tf, A = X.attr;
+      document.getElementById("defsHost").outerHTML = X.defs();
+      { const st = document.createElement("style"); st.textContent = X.CAP_CSS + `#subs{font-family:"SG";font-weight:700;font-size:78px;-webkit-text-stroke:11px #101820;text-shadow:0 7px 0 rgba(0,0,0,.6);}`; document.head.appendChild(st); }
+      const w = (s, i) => window.TIMING[s][i];
+      const C = [0, 2.5, 4.55, 6.05, 7.05, 11.18, 14.33, 15.22, 19.48, 20.45, 25.2, 26.2, 29.4, 31.45];
+      const D = 31.45;
+      const capAt = [1460, 1480, 1500, 1500, 1470, 1500, 1460, 1500, 1470, 1520, 1500, 1520, 1520];
+      X.captions({ colors: { narrator: "#F3F5F2", mike: "#ffc46b" }, capY: (t) => { let i = 0; while (i < 12 && t >= C[i + 1]) i++; return capAt[i]; } });
+      const OL = "#101820", INK = "#1d120b", MINT = "#86E8DB", SW = "#F3F5F2", AMB = "#ffb84d", HOT = "#ff6b5a", GRAY = "#7c8794";
+      const SK = "#efc09b", SKD = "#c98f68", SLV = "#24426f", SLVD = "#183058", CAPC = "#b8322a";
+      const sm = X.sm, cl = X.clamp, E3 = (x) => 1 - Math.pow(1 - cl(x, 0, 1), 3), EIO = (x) => { x = cl(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+      const BK = (x) => { x = cl(x, 0, 1); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+      const R = X.rand(5121);
+      const W = (t, a, b) => t >= a - 0.05 && t < b + 0.05;
+      const cam = (id, s, px, py, qx = 540, qy = 960, rot = 0) => T(id, `translate(${qx.toFixed(1)} ${qy.toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${s.toFixed(4)}) translate(${(-px).toFixed(1)} ${(-py).toFixed(1)})`);
+      const shake = (t, a) => [Math.sin(t * 61) * a + Math.sin(t * 37) * a * 0.6, Math.cos(t * 53) * a + Math.sin(t * 29) * a * 0.5];
+      const talkK = (t, si) => { const S = window.TIMING_FULL.sentences[si - 1]; return t > S.start - 0.02 && t < S.end + 0.02 ? 0.3 + 0.6 * Math.abs(Math.sin(t * 15.5) * Math.sin(t * 6.1 + 1)) : 0; };
+      const chip = (id, x, y, wd, txt, col = MINT, fs = 40, op = 0) => `<g id="${id}" opacity="${op}"><rect x="${x - wd / 2}" y="${y - fs * 1.05}" width="${wd}" height="${fs * 1.75}" rx="${fs * 0.87}" fill="#0a1016" stroke="${col}" stroke-width="4" opacity=".94"/><text x="${x}" y="${y}" text-anchor="middle" font-family="SG" font-weight="700" font-size="${fs}" fill="${col}" letter-spacing="2">${txt}</text></g>`;
+      const mintGrid = (op = 0.07) => [...Array(14)].map((_, i) => `<path d="M${i * 90 - 60} 0 V1920" stroke="${MINT}" stroke-width="1.5" opacity="${op}"/>`).join("") + [...Array(23)].map((_, i) => `<path d="M0 ${i * 90 - 20} H1080" stroke="${MINT}" stroke-width="1.5" opacity="${op}"/>`).join("");
+      const P = (pts) => pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+
+      // ---------- the spaghetti stick ----------
+      // three stacked strokes (outline, body, highlight) sharing one path; xray = mint glowing tube
+      const stickSVG = (id, wd = 16, xray = false) => xray
+        ? `<g id="${id}"><path id="${id}-o" fill="none" stroke="${MINT}" stroke-width="${wd + 22}" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/><path id="${id}-b" fill="none" stroke="#0e1a20" stroke-width="${wd}" stroke-linecap="round" stroke-linejoin="round"/><path id="${id}-h" fill="none" stroke="${MINT}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#mglow)"/></g>`
+        : `<g id="${id}"><path id="${id}-o" fill="none" stroke="#6b4a12" stroke-width="${wd + 8}" stroke-linecap="round" stroke-linejoin="round"/><path id="${id}-b" fill="none" stroke="url(#pasta)" stroke-width="${wd}" stroke-linecap="round" stroke-linejoin="round"/><path id="${id}-h" fill="none" stroke="#fff6cf" stroke-width="${Math.max(2, wd * 0.28)}" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/></g>`;
+      const setStick = (id, pts, hy = -3) => { const d = P(pts); A(`${id}-o`, "d", d); A(`${id}-b`, "d", d); A(`${id}-h`, "d", d); T(`${id}-h`, `translate(0 ${hy})`); };
+      // bowed stick between two ends; h > 0 bows the middle up
+      const bowPts = (x0, y0, x1, y1, h, a = 0, b = 1, n = 28) => { const out = []; for (let i = 0; i <= n; i++) { const s = a + (b - a) * i / n; out.push([x0 + (x1 - x0) * s, y0 + (y1 - y0) * s - 4 * h * s * (1 - s)]); } return out; };
+      const bowAng = (x0, x1, h) => Math.atan2(4 * h, x1 - x0) * 180 / Math.PI;   // tangent angle at the left end (deg, up = +)
+      // a straight piece centred at (x, y), length L, angle deg
+      const piecePts = (x, y, L, ang) => { const a = ang * Math.PI / 180, dx = Math.cos(a) * L / 2, dy = Math.sin(a) * L / 2; return [[x - dx, y - dy], [x + dx, y + dy]]; };
+      // a stub held in a fist: from the fist outward at angle
+      const stubPts = (x, y, L, ang) => { const a = ang * Math.PI / 180; return [[x, y], [x + Math.cos(a) * L, y + Math.sin(a) * L]]; };
+
+      // ---------- hands: a fist gripping the stick, stick runs along +x through y = 0 ----------
+      const fistSVG = (id, sleeve = true, sc = SLV) => `<g id="${id}"><g id="${id}-a">
+        ${sleeve ? `<path d="M-60 40 C-90 220 -150 420 -210 700 L40 720 C60 460 70 240 70 40Z" fill="${SK}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M-150 360 C-190 560 -230 760 -270 1000 L60 1030 C60 800 70 560 70 380Z" fill="${sc}" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/><path d="M-150 372 Q-40 396 70 388" stroke="${SLVD}" stroke-width="20" stroke-linecap="round" fill="none"/>` : ""}</g><g id="${id}-f">
+        <path d="M-82 -30 C-86 -70 -56 -80 -10 -78 L48 -76 C82 -74 96 -50 94 -18 L92 52 C90 88 62 104 20 102 L-50 98 C-84 96 -98 70 -96 30Z" fill="${SK}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M84 -40 Q96 -38 98 -20 M84 2 Q98 6 98 22 M82 44 Q96 50 94 66" fill="none" stroke="${SKD}" stroke-width="6" stroke-linecap="round"/>
+        <path d="M-60 -64 C-70 -104 -16 -118 34 -100 C62 -90 70 -66 50 -54 C30 -44 -10 -50 -36 -46 C-56 -44 -62 -52 -60 -64Z" fill="${SK}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+        <ellipse cx="38" cy="-82" rx="16" ry="10" fill="#f6d3b8" stroke="${SKD}" stroke-width="3.5"/>
+        <path d="M-70 -20 Q-20 -30 40 -24" fill="none" stroke="#f7d6bd" stroke-width="6" stroke-linecap="round" opacity=".7"/></g></g>`;
+      const fistSVGx = (id) => `<g id="${id}"><path d="M-60 40 C-90 220 -150 420 -210 700 M70 40 C70 240 60 460 40 720" fill="none" stroke="${MINT}" stroke-width="3" opacity=".6"/><g id="${id}-f"><path d="M-82 -30 C-86 -70 -56 -80 -10 -78 L48 -76 C82 -74 96 -50 94 -18 L92 52 C90 88 62 104 20 102 L-50 98 C-84 96 -98 70 -96 30Z" fill="rgba(10,16,22,.5)" stroke="${MINT}" stroke-width="4"/><path d="M-60 -64 C-70 -104 -16 -118 34 -100 C62 -90 70 -66 50 -54 C30 -44 -10 -50 -36 -46 C-56 -44 -62 -52 -60 -64Z" fill="rgba(10,16,22,.5)" stroke="${MINT}" stroke-width="4"/></g></g>`;
+      // hand pair helpers: left fist at (x,y) holding stick going right, right fist mirrored; ang = stick tangent at the end (deg, up +)
+      const placeL = (id, x, y, s, ang) => { T(id, `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})`); T(id + "-f", `rotate(${(-ang).toFixed(2)})`); };
+      const placeR = (id, x, y, s, ang) => { T(id, `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${-s} ${s})`); T(id + "-f", `rotate(${(-ang).toFixed(2)})`); };
+
+      // ---------- Mike: Boston, red cap, navy henley, white apron ----------
+      const MB = { skin: SK, skinD: SKD, hair: "#4a2f1c", hairStyle: "short", shirt: SLV, iris: "#3b5a7a" };
+      const mikeBust = (id, s) => X.person(id, s, MB).replace(`<path d="M-230 520 C-220 330 -120 270 0 270 C120 270 220 330 230 520Z" fill="${SLV}" stroke="#1d120b" stroke-width="6"/>`,
+        `<path d="M-340 1500 L-310 560 C-290 350 -140 274 0 274 C140 274 290 350 310 560 L340 1500Z" fill="${SLV}" stroke="#1d120b" stroke-width="6"/>
+         <path d="M-60 278 L-40 420 L40 420 L60 278" fill="none" stroke="${SLVD}" stroke-width="10"/><circle cx="0" cy="360" r="8" fill="#e7e2d6"/><circle cx="0" cy="398" r="8" fill="#e7e2d6"/>
+         <path d="M-170 470 L-150 1500 L150 1500 L170 470 Q0 500 -170 470Z" fill="#efeae0" stroke="#1d120b" stroke-width="6"/>
+         <path d="M-160 474 L-96 300 M160 474 L96 300" fill="none" stroke="#efeae0" stroke-width="18" stroke-linecap="round"/>
+         <path d="M-158 640 Q0 660 158 640" stroke="${CAPC}" stroke-width="16" fill="none" opacity=".85"/>
+         <path d="M-120 760 L120 760 L116 900 L-116 900Z" fill="none" stroke="#cfc8b8" stroke-width="6"/>`)
+        .replace(`<path id="${id}-brow0"`, `<g id="${id}-cap"><path d="M-162 -104 C-170 -214 -70 -246 0 -244 C90 -242 168 -204 160 -104 Q0 -136 -162 -104Z" fill="${CAPC}" stroke="#1d120b" stroke-width="6" stroke-linejoin="round"/>
+           <path d="M-120 -200 Q-40 -230 40 -228" fill="none" stroke="#e0574d" stroke-width="10" stroke-linecap="round" opacity=".6"/><circle cx="0" cy="-243" r="11" fill="#8e231d" stroke="#1d120b" stroke-width="4"/>
+           <path d="M-150 -108 Q0 -142 150 -108 Q118 -150 0 -158 Q-118 -150 -150 -108Z" fill="#8e231d" opacity=".55"/>
+           <path d="M-120 -112 Q0 -146 120 -112 Q138 -86 104 -80 Q0 -100 -104 -80 Q-138 -86 -120 -112Z" fill="#9b2620" stroke="#1d120b" stroke-width="6" stroke-linejoin="round"/></g><path id="${id}-brow0"`);
+      const mikeLife = (id, t, o) => X.personLife(id, t, o);
+
+      // ---------- the kitchen at night (front elevation) ----------
+      const kitchen = (o = {}) => { const cy = o.counterY ?? 1240, potX = o.potX ?? 540, lampX = o.lampX ?? 300, winX = o.winX ?? 820, shelfX = o.shelfX ?? 250;
+        let tiles = ""; for (let r = 0; r < 26; r++) { const y = -400 + r * 64; tiles += `<path d="M-400 ${y} H1480" stroke="#18211b" stroke-width="5" opacity=".7"/>`; for (let c = 0; c < 17; c++) { const x = -400 + c * 120 + (r % 2) * 60; tiles += `<path d="M${x} ${y} V${y + 64}" stroke="#18211b" stroke-width="5" opacity=".7"/>`; } }
+        return `<rect x="-400" y="-500" width="1880" height="${cy + 500}" fill="url(#tileW)"/>${tiles}
+        <g transform="translate(${winX} 420)"><rect x="-190" y="-230" width="380" height="430" rx="8" fill="url(#winN)" stroke="#0c0f0c" stroke-width="16"/><circle cx="70" cy="-120" r="38" fill="#e9eedf" opacity=".85"/><path d="M0 -230 V200 M-190 -15 H190" stroke="#0c0f0c" stroke-width="12"/>
+          ${[...Array(6)].map((_, i) => `<circle cx="${-150 + i * 60}" cy="${120 - (i % 3) * 40}" r="4" fill="#ffe2a0" opacity=".8"/>`).join("")}</g>
+        <g transform="translate(${shelfX} 560)"><rect x="-200" y="0" width="400" height="22" fill="#5e3a20" stroke="#2a1a0e" stroke-width="5"/>
+          <g transform="translate(-110 0)"><rect x="-44" y="-170" width="88" height="170" rx="14" fill="#cfe3e0" opacity=".35" stroke="#e7f2ef" stroke-width="4"/>${[...Array(9)].map((_, i) => `<path d="M${-30 + i * 7.5} -16 L${-34 + i * 8.5} -210" stroke="#f0c45a" stroke-width="5" stroke-linecap="round"/>`).join("")}</g>
+          <g transform="translate(20 0)"><rect x="-36" y="-110" width="72" height="110" rx="10" fill="#c2652e" stroke="#2a1a0e" stroke-width="4"/><rect x="-40" y="-124" width="80" height="20" rx="6" fill="#efeae0"/></g>
+          <g transform="translate(120 0)"><rect x="-34" y="-90" width="68" height="90" rx="10" fill="#6c8a3a" stroke="#2a1a0e" stroke-width="4"/><path d="M-20 -90 Q0 -140 20 -90" fill="#6c8a3a" stroke="#2a1a0e" stroke-width="4"/></g></g>
+        <g transform="translate(${lampX} 0)"><path d="M0 -600 V140" stroke="#0c0f0c" stroke-width="6"/><circle cx="0" cy="300" r="520" fill="url(#lampW)" style="mix-blend-mode:screen"/><path d="M-110 250 Q0 120 110 250Z" fill="#2c3b30" stroke="#0c0f0c" stroke-width="8"/><ellipse cx="0" cy="252" rx="70" ry="16" fill="#fff1c8"/></g>
+        <rect x="-400" y="${cy}" width="1880" height="70" fill="url(#wood)"/><path d="M-400 ${cy} H1480" stroke="#c98a55" stroke-width="5"/>
+        <rect x="-400" y="${cy + 70}" width="1880" height="1400" fill="url(#cab)"/>${[...Array(8)].map((_, i) => `<rect x="${-380 + i * 240}" y="${cy + 110}" width="210" height="520" rx="10" fill="none" stroke="#3a2c25" stroke-width="6"/><rect x="${-300 + i * 240}" y="${cy + 140}" width="50" height="10" rx="5" fill="#8a7d70"/>`).join("")}
+        <g transform="translate(${potX} ${cy})"><ellipse cx="0" cy="8" rx="300" ry="34" fill="#000" opacity=".45"/>
+          <path d="M-250 -230 L-240 -10 Q0 26 240 -10 L250 -230Z" fill="url(#copper)" stroke="#2a1408" stroke-width="8"/>
+          <ellipse cx="0" cy="-230" rx="250" ry="46" fill="#3a1d0e" stroke="#2a1408" stroke-width="8"/><ellipse cx="0" cy="-222" rx="226" ry="36" fill="url(#boilG)" opacity=".85"/>
+          <path d="M-250 -190 C-320 -200 -330 -150 -252 -150 M250 -190 C320 -200 330 -150 252 -150" fill="none" stroke="#2a1408" stroke-width="12" stroke-linecap="round"/>
+          <path d="M-200 -170 Q-190 -60 -170 -30" stroke="#ffd6b0" stroke-width="10" opacity=".45" fill="none" stroke-linecap="round"/></g>`; };
+      const steamSVG = (pre, n = 6) => [...Array(n)].map((_, i) => `<g id="${pre}${i}" opacity="0"><path d="M0 0 C-40 -70 40 -140 0 -210 C-40 -280 40 -350 0 -420" fill="none" stroke="#fff" stroke-width="${44 + (i % 3) * 16}" stroke-linecap="round" opacity=".14" filter="url(#b16)"/></g>`).join("");
+      const steamLife = (pre, t, x0, y0, n = 6, span = 520) => { for (let i = 0; i < n; i++) { const ph = (t * 0.32 + i / n) % 1; A(`${pre}${i}`, "opacity", (Math.sin(ph * Math.PI) * 0.9).toFixed(2)); T(`${pre}${i}`, `translate(${(x0 + (i - n / 2) * 70 + Math.sin(t * 0.8 + i) * 30).toFixed(1)} ${(y0 - ph * 360).toFixed(1)}) scale(${(0.7 + ph * 0.8).toFixed(2)})`); } };
+
+      // ======================= S1 cold open =======================
+      X.put("s1bg", kitchen({ potX: 540, lampX: 260, winX: 860, shelfX: 180, counterY: 1330 }));
+      X.put("s1steam", steamSVG("s1st"));
+      X.put("s1stick", stickSVG("k1", 18));
+      X.put("s1hands", fistSVG("f1L") + fistSVG("f1R"));
+      X.put("s1x", `<g id="s1mk" opacity="0"><path id="s1dash" d="M540 760 V1020" stroke="${MINT}" stroke-width="5" stroke-dasharray="14 12" filter="url(#mglow)"/><circle id="s1dot" cx="540" cy="900" r="18" fill="none" stroke="${MINT}" stroke-width="5" filter="url(#mglow)"/></g>`);
+      X.put("s1hud", `<g id="s1chip" opacity="0">${chip("s1c", 540, 720, 360, "2 PIECES?", MINT, 46, 1)}</g>`);
+
+      // ======================= S2 Mike =======================
+      X.put("s2bg", kitchen({ potX: 140, lampX: 820, winX: 300, shelfX: 760, counterY: 1380 }));
+      X.put("m2p", mikeBust("m2", 1.0));
+      X.put("s2stick", stickSVG("k2", 15));
+      X.put("s2hands", [0, 1].map((k) => `<path id="a2_${k}o" fill="none" stroke="${INK}" stroke-width="126" stroke-linecap="round" stroke-linejoin="round"/><path id="a2_${k}" fill="none" stroke="${SLV}" stroke-width="110" stroke-linecap="round" stroke-linejoin="round"/>`).join("") + fistSVG("f2L", false) + fistSVG("f2R", false));
+      X.put("s2fg", `<g id="s2pot"><g transform="translate(150 2050)"><path d="M-330 -330 L-320 0 L320 0 L330 -330Z" fill="url(#copper)"/><ellipse cx="0" cy="-330" rx="330" ry="60" fill="#3a1d0e"/></g></g>`);
+
+      // ======================= S3 Reality Freeze, three pieces =======================
+      X.put("s3bg", kitchen({ potX: 140, lampX: 820, winX: 300, shelfX: 760, counterY: 1380 }));
+      X.put("s3grid", `<g id="s3g" opacity="0">${mintGrid(0.09)}</g>`);
+      X.put("s3crumbs", [...Array(14)].map((_, i) => `<rect id="cr3_${i}" x="-5" y="-3" width="${8 + (i % 3) * 4}" height="6" rx="3" fill="#f0c45a" stroke="#6b4a12" stroke-width="2"/>`).join(""));
+      X.put("s3stick", stickSVG("k3a", 16) + stickSVG("k3b", 16) + stickSVG("k3c", 16));
+      X.put("s3hands", fistSVG("f3L") + fistSVG("f3R"));
+      X.put("s3x", [0, 1, 2].map((k) => `<g id="n3_${k}" opacity="0"><circle r="54" fill="#0a1016" stroke="${MINT}" stroke-width="6" filter="url(#mglow)"/><text y="22" text-anchor="middle" font-family="SG" font-weight="700" font-size="64" fill="${MINT}">${k + 1}</text></g>`).join(""));
+      X.put("s3hud", chip("s3c", 540, 400, 420, "PIECES: 3", AMB, 50, 0));
+
+      // ======================= S4 AGAIN =======================
+      X.put("s4bg", kitchen({ potX: 900, lampX: 160, winX: 560, shelfX: 900, counterY: 1460 }));
+      X.put("s4lines", `<g id="s4sl" opacity="0" style="mix-blend-mode:screen">${[...Array(28)].map((_, i) => { const a = i / 28 * Math.PI * 2 + 0.07; return `<path d="M${(540 + Math.cos(a) * 420).toFixed(0)} ${(960 + Math.sin(a) * 520).toFixed(0)} L${(540 + Math.cos(a) * 1400).toFixed(0)} ${(960 + Math.sin(a) * 1700).toFixed(0)}" stroke="#ffe7c2" stroke-width="${4 + (i % 3) * 4}" opacity=".3"/>`; }).join("")}</g>`);
+      X.put("s4stick", [0, 1, 2, 3].map((k) => stickSVG("k4_" + k, 20)).join(""));
+      X.put("s4hands", fistSVG("f4L") + fistSVG("f4R"));
+      X.put("s4hud", `<g id="s4tally" opacity="0">${chip("s4t1", 540, 400, 440, "TRY 1: 3 PIECES", GRAY, 44, 1)}</g>${chip("s4t2", 540, 520, 460, "TRY 2: 4 PIECES", AMB, 48, 0)}`);
+
+      // ======================= S5 Feynman, hours at the counter =======================
+      X.put("s5bg", kitchen({ potX: 1500, lampX: 540, winX: 880, shelfX: 160, counterY: 1250 }) + `<rect x="-400" y="-500" width="1880" height="2900" fill="#000" opacity=".25"/>`);
+      X.put("s5clock", `<g transform="translate(800 740)"><circle r="120" fill="#efe6d2" stroke="#2a1a0e" stroke-width="14"/>${[...Array(12)].map((_, i) => { const a = i / 12 * Math.PI * 2; return `<path d="M${(Math.sin(a) * 92).toFixed(1)} ${(-Math.cos(a) * 92).toFixed(1)} L${(Math.sin(a) * 106).toFixed(1)} ${(-Math.cos(a) * 106).toFixed(1)}" stroke="#2a1a0e" stroke-width="${i % 3 ? 5 : 10}"/>`; }).join("")}
+        <path id="s5hh" d="M0 10 V-58" stroke="#2a1a0e" stroke-width="12" stroke-linecap="round"/><path id="s5mh" d="M0 14 V-90" stroke="#2a1a0e" stroke-width="7" stroke-linecap="round"/><circle r="10" fill="#2a1a0e"/></g>`);
+      { let s = ""; const r5 = X.rand(77); for (let i = 0; i < 70; i++) { const x = 300 + r5() * 480, y = 1236 - Math.pow(r5(), 1.6) * 90 * (1 - Math.abs(x - 540) / 300), L = 30 + r5() * 110, a = -25 + r5() * 50; s += `<g id="pl5_${i}" opacity="0"><path d="${P(piecePts(x, y, L, a))}" stroke="#6b4a12" stroke-width="16" stroke-linecap="round"/><path d="${P(piecePts(x, y, L, a))}" stroke="#f0c45a" stroke-width="10" stroke-linecap="round"/></g>`; } X.put("s5pile", s); }
+      X.put("s5fly", [0, 1, 2].map((k) => stickSVG("k5_" + k, 12)).join(""));
+      X.put("s5man", `<g id="s5mn" transform="translate(540 1560)"><path d="M-330 420 C-320 120 -220 -20 -120 -60 L120 -60 C220 -20 320 120 330 420Z" fill="#0d0a08"/><ellipse cx="0" cy="-200" rx="120" ry="140" fill="#0d0a08"/>
+        <path d="M-118 -230 C-110 -330 -40 -350 10 -348 C90 -344 126 -290 120 -220 C100 -270 30 -300 -40 -290 C-80 -280 -110 -260 -118 -230Z" fill="#1c1712"/>
+        <g id="s5armL"><path d="M-250 40 C-320 -100 -250 -260 -110 -300" fill="none" stroke="#0d0a08" stroke-width="90" stroke-linecap="round"/></g><g id="s5armR"><path d="M250 40 C320 -100 250 -260 110 -300" fill="none" stroke="#0d0a08" stroke-width="90" stroke-linecap="round"/></g>
+        <path d="M-130 -170 Q0 -120 130 -170" stroke="#e8c48a" stroke-width="6" opacity=".18" fill="none"/>
+        <path d="M-112 -262 A120 140 0 0 1 112 -262 M-330 300 C-310 80 -220 -10 -120 -56 M330 300 C310 80 220 -10 120 -56" fill="none" stroke="#f0d29a" stroke-width="7" stroke-linecap="round" opacity=".45"/></g>`);
+      X.put("s5hud", `<g id="s5name" opacity="0"><rect x="150" y="372" width="780" height="150" rx="26" fill="#0a1016" stroke="${AMB}" stroke-width="5" opacity=".94"/>
+          <text x="540" y="448" text-anchor="middle" font-family="SG" font-weight="700" font-size="62" fill="${AMB}" letter-spacing="3">RICHARD FEYNMAN</text>
+          <text x="540" y="500" text-anchor="middle" font-family="SG" font-weight="700" font-size="34" fill="${SW}" letter-spacing="3" opacity=".9">NOBEL PRIZE IN PHYSICS, 1965</text></g>
+        <g id="s5hrs" opacity="0">${chip("s5hc", 330, 640, 300, "HOURS", SW, 46, 1)}</g>
+        <g id="s5fail" opacity="0"><g id="s5fi" transform="translate(540 960) rotate(-8)"><rect x="-300" y="-110" width="600" height="190" rx="22" fill="none" stroke="${HOT}" stroke-width="14"/><text x="0" y="40" text-anchor="middle" font-family="SG" font-weight="700" font-size="150" fill="${HOT}" letter-spacing="10">FAILED</text></g></g>`);
+
+      // ======================= S6 X-ray: first break, snap-back =======================
+      X.put("s6grid", mintGrid(0.08));
+      X.put("s6arcs", `<g id="s6ar" opacity="0">${[0, 1].map((k) => `<path id="s6a${k}" d="${k ? "M760 760 C880 740 940 820 960 900" : "M320 760 C200 740 140 820 120 900"}" fill="none" stroke="${MINT}" stroke-width="6" stroke-linecap="round" stroke-dasharray="4 18" filter="url(#mglow)"/>`).join("")}</g>`);
+      X.put("s6stick", stickSVG("k6a", 20, true) + stickSVG("k6b", 20, true));
+      X.put("s6crack", `<g id="s6ck" opacity="0"><path d="M520 0 L548 -16 L530 -34 L560 -56" fill="none" stroke="${SW}" stroke-width="6" stroke-linejoin="round" filter="url(#mglow)"/></g>`);
+      X.put("s6hands", fistSVGx("f6L") + fistSVGx("f6R"));
+      X.put("s6hud", `<g id="s6b1" opacity="0"><g id="s6b1i">${chip("s6c1", 540, 600, 400, "BREAK #1", SW, 46, 1)}</g></g>
+        <g id="s6ok" opacity="0"><text x="540" y="700" text-anchor="middle" font-family="SG" font-weight="700" font-size="44" fill="${SW}" letter-spacing="3">NOT THE PROBLEM</text></g>`);
+
+      // ======================= S7 Mike: the what =======================
+      X.put("s7bg", kitchen({ potX: 860, lampX: 200, winX: 640, shelfX: 380, counterY: 1420 }));
+      X.put("m7p", mikeBust("m7", 1.42));
+      X.put("s7fx", `<g id="s7sl" opacity="0" style="mix-blend-mode:screen">${[...Array(24)].map((_, i) => { const a = i / 24 * Math.PI * 2 + 0.13; return `<path d="M${(540 + Math.cos(a) * 520).toFixed(0)} ${(880 + Math.sin(a) * 700).toFixed(0)} L${(540 + Math.cos(a) * 1300).toFixed(0)} ${(880 + Math.sin(a) * 1800).toFixed(0)}" stroke="#fff" stroke-width="${5 + (i % 3) * 3}" opacity=".25"/>`; }).join("")}</g>`);
+
+      // ======================= S8 X-ray slow motion wave =======================
+      X.put("s8grid", mintGrid(0.08));
+      X.put("s8ghost", [0, 1, 2].map((k) => `<path id="g8_${k}" fill="none" stroke="${MINT}" stroke-width="4" stroke-linecap="round" opacity="0"/>`).join(""));
+      X.put("s8stick", stickSVG("k8", 26, true) + stickSVG("k8b", 26, true));
+      X.put("s8wave", `<g id="s8hot" opacity="0"><circle r="70" fill="url(#hotG)"/></g><g id="s8wl" opacity="0">${chip("s8wc", 0, 0, 400, "BENDING WAVE", AMB, 40, 1)}<path id="s8wp" d="M0 30 V120" stroke="${AMB}" stroke-width="5"/></g>`);
+      X.put("s8hand", fistSVGx("f8"));
+      X.put("s8crack", `<g id="s8ck" opacity="0"><path d="M-12 -30 L14 -6 L-8 8 L16 34" fill="none" stroke="${SW}" stroke-width="7" stroke-linejoin="round" filter="url(#mglow)"/></g>`);
+      X.put("s8hud", `<g id="s8slow" opacity="0"><text x="150" y="380" font-family="SG" font-weight="700" font-size="44" fill="${MINT}" letter-spacing="6">● SLOW MOTION</text></g>
+        <g id="s8b2" opacity="0"><g id="s8b2i">${chip("s8c2", 0, 0, 400, "BREAK #2", HOT, 50, 1)}</g></g>
+        <g id="s8src" opacity="0"><text x="540" y="1340" text-anchor="middle" font-family="SG" font-weight="700" font-size="38" fill="${SW}" letter-spacing="2">Audoly &amp; Neukirch, 2005</text></g>`);
+
+      // ======================= S9 Mike: so how =======================
+      X.put("s9bg", kitchen({ potX: 200, lampX: 900, winX: 420, shelfX: 760, counterY: 1440 }));
+      X.put("m9p", mikeBust("m9", 1.12));
+      X.put("s9bits", `<path id="s9arm" fill="none" stroke="${INK}" stroke-width="136" stroke-linecap="round"/><path id="s9arm2" fill="none" stroke="${SLV}" stroke-width="120" stroke-linecap="round"/>` + fistSVG("f9", false) + [...Array(7)].map((_, i) => `<g id="b9_${i}"><path d="${P(piecePts(0, 0, 40 + (i * 23) % 70, 0))}" stroke="#6b4a12" stroke-width="18" stroke-linecap="round"/><path d="${P(piecePts(0, 0, 40 + (i * 23) % 70, 0))}" stroke="#f0c45a" stroke-width="11" stroke-linecap="round"/></g>`).join(""));
+
+      // ======================= S10 MIT rig =======================
+      X.put("s10bg", `<rect x="-400" y="-400" width="1880" height="2720" fill="url(#graph)"/>${mintGrid(0.05)}
+        <ellipse cx="540" cy="1000" rx="700" ry="520" fill="url(#mintG)" opacity=".18"/>
+        <rect x="-400" y="1240" width="1880" height="900" fill="url(#bench)"/><path d="M-400 1240 H1480" stroke="${MINT}" stroke-width="3" opacity=".5"/>`);
+      X.put("s10rig", `<rect x="80" y="1160" width="920" height="40" rx="12" fill="#1c2a36" stroke="${MINT}" stroke-width="3"/>${[...Array(10)].map((_, i) => `<path d="M${130 + i * 92} 1168 V1192" stroke="${MINT}" stroke-width="3" opacity=".6"/>`).join("")}`);
+      X.put("s10stick", `<g id="k10w">${stickSVG("k10", 22)}</g><g id="s10sc" opacity="0"><rect x="-6" y="-80" width="12" height="160" rx="6" fill="${MINT}" filter="url(#mglow)"/><circle r="26" fill="url(#mintG)"/></g><g id="k10s"></g><g id="k10b">${stickSVG("k10p", 22)}${stickSVG("k10q", 22)}</g>`);
+      X.put("s10clamps", [0, 1].map((k) => `<g id="cl10_${k}"><rect x="-70" y="-26" width="140" height="${k ? 230 : 230}" rx="14" fill="url(#steel)" stroke="${OL}" stroke-width="6" transform="translate(0 0)"/><rect x="-92" y="-70" width="184" height="96" rx="18" fill="url(#steel)" stroke="${OL}" stroke-width="6"/>
+          <g id="cl10_${k}r"><circle r="54" fill="#2a3440" stroke="${MINT}" stroke-width="5"/><path d="M-40 0 H40 M0 -40 V40" stroke="${MINT}" stroke-width="6" stroke-linecap="round"/><circle r="12" fill="${MINT}"/></g></g>`).join(""));
+      X.put("s10dial", `<g id="s10dl" opacity="0"><circle id="s10ring" cx="0" cy="0" r="112" fill="none" stroke="#1c2a36" stroke-width="22"/><path id="s10arc" fill="none" stroke="${MINT}" stroke-width="22" stroke-linecap="round" filter="url(#mglow)"/>
+          <path id="s10tip" d="M0 0" fill="${MINT}"/></g>`);
+      X.put("s10hud", `<g id="s10lab" opacity="0">${chip("s10c", 540, 380, 470, "MIT · PNAS 2018", MINT, 44, 1)}<text x="540" y="470" text-anchor="middle" font-family="SG" font-weight="700" font-size="36" fill="${SW}" letter-spacing="1">hundreds of sticks, filmed in slow motion</text></g>
+        <g id="s10num" opacity="0"><g id="s10ni" transform="translate(540 700)"><text id="s10nr" x="-6" y="0" text-anchor="middle" font-family="SG" font-weight="700" font-size="210" fill="#ff5a6e" opacity="0">360°</text><text id="s10nb" x="6" y="0" text-anchor="middle" font-family="SG" font-weight="700" font-size="210" fill="#5fb4ff" opacity="0">360°</text>
+          <text id="s10nt" x="0" y="0" text-anchor="middle" font-family="SG" font-weight="700" font-size="210" fill="${MINT}" stroke="${OL}" stroke-width="14" paint-order="stroke fill" filter="url(#mglow)">0°</text>
+          <text x="0" y="-200" text-anchor="middle" font-family="SG" font-weight="700" font-size="50" fill="${SW}" letter-spacing="6" id="s10hd">TWIST</text></g></g>
+        <g id="s10bend" opacity="0">${chip("s10bc", 540, 1420, 440, "THEN BEND SLOWLY", AMB, 40, 1)}</g>`);
+
+      // ======================= S11 TWO =======================
+      X.put("s11bg", kitchen({ potX: 820, lampX: 300, winX: 860, shelfX: 200, counterY: 1500 }));
+      X.put("s11rays", `<g id="s11r" opacity="0" style="mix-blend-mode:screen">${[...Array(18)].map((_, i) => { const a = i / 18 * Math.PI * 2; return `<path d="M540 760 L${(540 + Math.cos(a) * 1500).toFixed(0)} ${(760 + Math.sin(a) * 1500).toFixed(0)} L${(540 + Math.cos(a + 0.12) * 1500).toFixed(0)} ${(760 + Math.sin(a + 0.12) * 1500).toFixed(0)}Z" fill="${MINT}" opacity=".12"/>`; }).join("")}</g>`);
+      X.put("s11num", `<g id="s11n" opacity="0"><g id="s11ni" transform="translate(540 560)"><text x="0" y="150" text-anchor="middle" font-family="SG" font-weight="700" font-size="520" fill="${MINT}" stroke="${OL}" stroke-width="20" paint-order="stroke fill" filter="url(#mglow)">2</text></g></g>`);
+      X.put("m11p", mikeBust("m11", 0.95));
+      X.put("s11arms", `<g id="a11L"><path d="M300 1700 C230 1450 200 1220 230 1010" fill="none" stroke="${INK}" stroke-width="136" stroke-linecap="round"/><path d="M300 1700 C230 1450 200 1220 230 1010" fill="none" stroke="${SLV}" stroke-width="120" stroke-linecap="round"/></g>
+        <g id="a11R"><path d="M780 1700 C850 1450 880 1220 850 1010" fill="none" stroke="${INK}" stroke-width="136" stroke-linecap="round"/><path d="M780 1700 C850 1450 880 1220 850 1010" fill="none" stroke="${SLV}" stroke-width="120" stroke-linecap="round"/></g>
+        ${stickSVG("k11a", 18)}${stickSVG("k11b", 18)}<g id="f11Lw">${fistSVG("f11L", false)}</g><g id="f11Rw">${fistSVG("f11R", false)}</g>`);
+
+      // ======================= S12 X-ray twist wave =======================
+      X.put("s12grid", mintGrid(0.08));
+      X.put("s12stick", stickSVG("k12a", 26, true) + stickSVG("k12b", 26, true) + `<g id="s12hel"></g>`);
+      X.put("s12waves", `<g id="s12bw" opacity="0"><circle r="80" fill="url(#ambG)"/></g>
+        <g id="s12tl" opacity="0">${chip("s12tc", 0, 0, 380, "TWIST WAVE", MINT, 42, 1)}</g><g id="s12bl" opacity="0">${chip("s12bc", 0, 0, 420, "BENDING WAVE", AMB, 40, 1)}</g>`);
+      X.put("s12hud", `<g id="s12fast" opacity="0"><text x="540" y="420" text-anchor="middle" font-family="SG" font-weight="700" font-size="44" fill="${MINT}" letter-spacing="4">THE TWIST UNWINDS FASTER</text></g>
+        <g id="s12eat" opacity="0"><text x="540" y="500" text-anchor="middle" font-family="SG" font-weight="700" font-size="44" fill="${SW}" letter-spacing="4">AND DRAINS THE BEND</text></g>
+        <g id="s12two" opacity="0">${chip("s12c2", 540, 1360, 420, "2 PIECES ✓", MINT, 50, 1)}</g>`);
+      { let h = ""; for (let i = 0; i < 26; i++) h += `<path id="h12_${i}" d="M0 -12 L0 12" stroke="${MINT}" stroke-width="4" stroke-linecap="round" opacity="0"/>`; X.put("s12hel", h); }
+
+      // ======================= S13 try it =======================
+      X.put("s13bg", kitchen({ potX: 540, lampX: 260, winX: 860, shelfX: 180, counterY: 1330 }));
+      X.put("s13steam", steamSVG("s13st"));
+      X.put("s13stick", stickSVG("k13a", 18) + stickSVG("k13b", 18) + `<g id="s13hx">${[...Array(12)].map((_, i) => `<path id="x13_${i}" d="M0 -11 L0 11" stroke="${MINT}" stroke-width="4" stroke-linecap="round" opacity="0" filter="url(#mglow)"/>`).join("")}</g>`);
+      X.put("s13hands", fistSVG("f13L") + fistSVG("f13R") + `<g id="s13spl" opacity="0">${[0, 1].map((k) => `<ellipse id="sp13_${k}" cx="${k ? 680 : 400}" cy="1112" rx="40" ry="10" fill="none" stroke="#f3f5f2" stroke-width="6"/>`).join("")}</g>`);
+      X.put("s13x", `<g id="s13rot" opacity="0">${[0, 1].map((k) => `<g id="r13_${k}"><path d="M-60 -40 A72 72 0 1 1 -60 40" fill="none" stroke="${MINT}" stroke-width="7" stroke-linecap="round" filter="url(#mglow)"/><path d="M-78 30 L-60 44 L-46 24" fill="none" stroke="${MINT}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`).join("")}</g>`);
+      X.put("s13hud", `<g id="s13try" opacity="0">${chip("s13c", 540, 1300, 320, "TRY IT", AMB, 52, 1)}</g><g id="s13ok" opacity="0"><g id="s13oki">${chip("s13o", 0, 0, 400, "IN TWO ✓", MINT, 52, 1)}</g></g>`);
+
+      X.life((t) => {
+        // S1 cold open: slow push-in on the bow, a dashed mint mark where it "should" split in two
+        if (W(t, C[0], C[1])) {
+          const u = EIO(sm(0, C[1], t)), h = 70 + 70 * sm(0.2, 2.4, t) + 3 * Math.sin(t * 9);
+          const xL = 250 + 30 * sm(0.2, 2.4, t), xR = 830 - 30 * sm(0.2, 2.4, t), y = 960;
+          cam("s1cam", 1.0 + 0.14 * u, 540, 930 - 20 * u, 540, 960, Math.sin(t * 1.4) * 0.6);
+          setStick("k1", bowPts(xL, y, xR, y, h)); const an = bowAng(xL, xR, h);
+          placeL("f1L", xL, y, 1.05, an); placeR("f1R", xR, y, 1.05, an);
+          const shk = Math.sin(t * 31) * 1.5 * sm(1.2, 2.4, t); T("s1hands", `translate(${shk.toFixed(1)} 0)`); T("s1stick", `translate(${shk.toFixed(1)} 0)`);
+          A("s1mk", "opacity", "1"); T("s1dot", `translate(0 ${(-h + 60).toFixed(1)})`); A("s1dash", "d", `M540 ${(y - h - 150).toFixed(1)} V${(y - h + 120).toFixed(1)}`); A("s1dot", "cy", (y - h - 60).toFixed(1));
+          A("s1dot", "r", (18 + 4 * Math.sin(t * 6)).toFixed(1));
+          A("s1chip", "opacity", "1"); T("s1chip", `translate(0 ${(-h + 120).toFixed(1)})`);
+          steamLife("s1st", t, 540, 1150);
+        }
+        // S2 Mike: rack focus from pot to Mike, then he bends one
+        if (W(t, C[1], C[2])) {
+          const u = sm(C[1], C[2], t), rf = 1 - sm(C[1], C[1] + 0.45, t);
+          A("rfMb", "stdDeviation", (10 * rf).toFixed(2)); A("s2fg", "opacity", (0.35 + 0.65 * rf).toFixed(2));
+          const bend = EIO(sm(w(2, 2) - 0.1, C[2] - 0.05, t));
+          mikeLife("m2", t, { gaze: [0, 10 + 14 * bend], open: talkK(t, 2) * 1.0, smile: 0.85 - 0.5 * bend, brow: 0.4 - 0.9 * bend, tilt: -2 + Math.sin(t * 8) * 2 * talkK(t, 2) });
+          cam("s2cam", 1.02 + 0.08 * u, 540, 1000, 540, 960, 0);
+          const xL = 300 + 40 * bend, xR = 780 - 40 * bend, y = 1290 - 10 * bend, h = 6 + 110 * bend + 4 * Math.sin(t * 14) * bend;
+          setStick("k2", bowPts(xL, y, xR, y, h)); const an = bowAng(xL, xR, h);
+          placeL("f2L", xL, y, 0.74, an); placeR("f2R", xR, y, 0.74, an);
+          for (const [k, x0, ex, fx] of [[0, 300, 170, xL - 10], [1, 780, 910, xR + 10]]) { const d = `M${x0} 1440 Q${ex} 1560 ${ex + (k ? -30 : 30)} 1640 Q${(fx + (k ? 40 : -40)).toFixed(0)} 1540 ${fx.toFixed(0)} ${(y + 70).toFixed(0)}`; A(`a2_${k}o`, "d", d); A(`a2_${k}`, "d", d); }
+          const tr = Math.sin(t * 40) * 2 * bend; T("s2hands", `translate(${tr.toFixed(1)} 0)`); T("s2stick", `translate(${tr.toFixed(1)} 0)`);
+        }
+        // S3 Reality Freeze: three pieces, slow drift, numbered
+        if (W(t, C[2], C[3])) {
+          const u = EIO(sm(C[2], C[3], t)), p = E3(sm(C[2], C[2] + 0.18, t)), s = (t - C[2]);
+          cam("s3cam", 1.06 + 0.1 * u, 540, 1020, 540, 960, -1.2 + 2.4 * u);
+          A("s3g", "opacity", (0.9 * sm(C[2] + 0.05, C[2] + 0.3, t)).toFixed(2));
+          // stubs in the hands (snapped straight back), flying middle bit
+          const xL = 340, xR = 740, y = 1280;
+          placeL("f3L", xL - 40 * p, y + 10 * p, 0.85, 10 - 14 * p); placeR("f3R", xR + 40 * p, y + 10 * p, 0.85, 10 - 14 * p);
+          setStick("k3a", stubPts(xL - 40 * p, y + 10 * p, 150, -(10 - 14 * p) - 6));
+          setStick("k3c", stubPts(xR + 40 * p, y + 10 * p, 150, 180 + (10 - 14 * p) + 6));
+          const fx = 520 + 40 * p + 10 * s, fy = 1180 - 330 * p - 18 * s, fa = -30 + 55 * p + 6 * s;
+          setStick("k3b", piecePts(fx, fy, 170, fa));
+          for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + 0.3, r = (60 + (i * 37) % 120) * p + 8 * s; T(`cr3_${i}`, `translate(${(fx + Math.cos(a) * r).toFixed(1)} ${(fy + 40 + Math.sin(a) * r * 0.8).toFixed(1)}) rotate(${(i * 47 + s * 40).toFixed(0)})`); }
+          const tk = [w(3, 0), w(3, 0) + 0.15, w(3, 0) + 0.3];
+          const pos = [[xL - 40 * p + 80, y - 110], [fx, fy - 110], [xR + 40 * p - 80, y - 110]];
+          for (let k = 0; k < 3; k++) { const a = sm(tk[k] - 0.05, tk[k] + 0.08, t); A(`n3_${k}`, "opacity", a.toFixed(2)); T(`n3_${k}`, `translate(${pos[k][0].toFixed(1)} ${pos[k][1].toFixed(1)}) scale(${(1.4 - 0.4 * BK(sm(tk[k] - 0.05, tk[k] + 0.25, t))).toFixed(3)})`); }
+          A("s3c", "opacity", sm(w(3, 1) - 0.1, w(3, 1) + 0.05, t).toFixed(2));
+        }
+        // S4 AGAIN: crash in, the second stick explodes into 4
+        if (W(t, C[3], C[4])) {
+          const s = t - C[3], snapT = 0.34, p = E3(sm(snapT, snapT + 0.22, s)), pre = sm(0, snapT, s);
+          const [sx, sy] = shake(t, 9 * (1 - sm(snapT + 0.2, 0.9, s)) + 3);
+          cam("s4cam", 1.16 - 0.08 * E3(sm(0, 0.3, s)) + 0.04 * p, 540 + sx, 1000 + sy, 540, 960, -3 + 2 * p);
+          const xL = 230 + 40 * pre, xR = 850 - 40 * pre, y = 1060;
+          if (s < snapT) { const h = 20 + 160 * pre; setStick("k4_0", bowPts(xL, y, xR, y, h)); const an = bowAng(xL, xR, h); placeL("f4L", xL, y, 1.15, an); placeR("f4R", xR, y, 1.15, an); ["k4_1", "k4_2", "k4_3"].forEach((k) => A(k, "opacity", 0)); }
+          else { ["k4_1", "k4_2", "k4_3"].forEach((k) => A(k, "opacity", 1));
+            placeL("f4L", xL - 60 * p, y + 20 * p, 1.15, 0); placeR("f4R", xR + 60 * p, y + 20 * p, 1.15, 0);
+            setStick("k4_0", stubPts(xL - 60 * p, y + 20 * p, 170, -4)); setStick("k4_3", stubPts(xR + 60 * p, y + 20 * p, 170, 184));
+            const q = s - snapT; setStick("k4_1", piecePts(470 - 220 * p - 40 * q, 900 - 380 * p + 120 * q * q, 150, -40 - 260 * q)); setStick("k4_2", piecePts(620 + 230 * p + 40 * q, 920 - 420 * p + 120 * q * q, 130, 30 + 300 * q)); }
+          A("s4sl", "opacity", (0.9 * sm(snapT - 0.02, snapT + 0.05, s) * (1 - sm(snapT + 0.25, snapT + 0.5, s))).toFixed(2));
+          A("s4tally", "opacity", sm(0.05, 0.15, s).toFixed(2));
+          const tk = sm(snapT + 0.08, snapT + 0.2, s); A("s4t2", "opacity", tk.toFixed(2)); T("s4t2", `translate(540 520) scale(${(1.3 - 0.3 * BK(sm(snapT + 0.08, snapT + 0.35, s))).toFixed(3)}) translate(-540 -520)`);
+        }
+        // S5 Feynman: sepia, hours on the clock, the pile grows, FAILED
+        if (W(t, C[4], C[5])) {
+          const s = t - C[4], u = EIO(sm(C[4], C[5], t));
+          cam("s5cam", 0.92 + 0.2 * u, 540, 1100 - 60 * u, 540, 1000, 0);
+          const hrs = 4.2 * EIO(sm(w(5, 2) - 0.3, w(5, 5), t)) + 0.05 * s;
+          T("s5hh", `rotate(${(hrs * 30 + 240).toFixed(1)})`); T("s5mh", `rotate(${(hrs * 360).toFixed(1)})`);
+          const shown = Math.floor(6 + 64 * sm(C[4], w(5, 5) - 0.1, t)); for (let i = 0; i < 70; i++) A(`pl5_${i}`, "opacity", i < shown ? 1 : 0);
+          // a stick snapped every ~0.55 s: bits fly up from his hands
+          for (let k = 0; k < 3; k++) { const ph = ((s + k * 0.33) % 1.0) / 1.0, live = t < w(5, 5) - 0.1; A(`k5_${k}`, "opacity", live ? (1 - ph) : 0); setStick(`k5_${k}`, piecePts(540 + (k - 1) * 160 + (k - 1) * 120 * ph, 1180 - 380 * ph + 420 * ph * ph, 60 + k * 20, k * 70 + 400 * ph)); }
+          const jig = Math.sin(s * 11) * 10 * (t < w(5, 5) ? 1 : 0); T("s5armL", `rotate(${(jig).toFixed(1)} -250 40)`); T("s5armR", `rotate(${(-jig).toFixed(1)} 250 40)`);
+          const slump = sm(w(5, 5), w(5, 5) + 0.4, t); T("s5mn", `translate(540 ${(1560 + 40 * slump).toFixed(1)}) rotate(${(-3 * slump).toFixed(1)})`);
+          A("s5name", "opacity", sm(w(5, 1) - 0.1, w(5, 1) + 0.1, t).toFixed(2));
+          A("s5hrs", "opacity", (sm(w(5, 4) - 0.15, w(5, 4), t) * (1 - sm(w(5, 5) - 0.1, w(5, 5), t))).toFixed(2));
+          const fk = sm(w(5, 5) - 0.05, w(5, 5) + 0.05, t); A("s5fail", "opacity", fk.toFixed(2)); T("s5fi", `translate(540 960) rotate(-8) scale(${(1.8 - 0.8 * E3(sm(w(5, 5) - 0.05, w(5, 5) + 0.15, t))).toFixed(3)})`);
+        }
+        // S6 X-ray: bent tube, crack in the middle (BREAK #1, not the problem), then both halves SNAP BACK
+        if (W(t, C[5], C[6])) {
+          const u = EIO(sm(C[5], C[6], t)), brk = w(6, 4), snp = w(6, 5), xL = 300, xR = 780, y = 1060, h = 150;
+          cam("s6cam", 1.0 + 0.12 * sm(C[5], C[6], t) + 0.04 * (t - C[5]) / 3.15, 540, 960 + 30 * (t - C[5]) / 3.15, 540, 960, 0.8 * Math.sin(t * 1.3));
+          const an = bowAng(xL, xR, h);
+          if (t < brk) { const hh = h * (0.7 + 0.3 * sm(C[5], brk, t)); setStick("k6a", bowPts(xL, y, xR, y, hh, 0, 0.5)); setStick("k6b", bowPts(xL, y, xR, y, hh, 0.5, 1)); placeL("f6L", xL, y, 0.9, bowAng(xL, xR, hh)); placeR("f6R", xR, y, 0.9, bowAng(xL, xR, hh)); }
+          else { // each half rotates back toward straight around its fist, with an overshoot ring
+            const q = t - brk, back = q < snp - brk ? 0.08 * sm(0, 0.15, q) : 1 - 1.25 * Math.exp(-(t - snp) * 5) * Math.cos((t - snp) * 22);
+            const rot = an * (1 - back) - an * (q < snp - brk ? 0 : 0);
+            const half = (x0, dir) => { const pts = []; const L = 205; for (let i = 0; i <= 18; i++) { const s = i / 18, a = (rot * (1 - 0.6 * s)) * Math.PI / 180 * dir; pts.push([x0 + dir * Math.cos(a) * L * s, y - Math.abs(Math.sin(a)) * L * s - (1 - back) * 40 * s * s]); } return pts; };
+            setStick("k6a", half(xL, 1)); setStick("k6b", half(xR, -1)); placeL("f6L", xL, y, 0.9, rot); placeR("f6R", xR, y, 0.9, rot); }
+          A("s6ck", "opacity", (sm(brk - 0.04, brk + 0.02, t) * (1 - sm(brk + 0.3, brk + 0.5, t))).toFixed(2)); T("s6ck", `translate(0 ${(y - h - 10).toFixed(1)})`);
+          A("s6b1", "opacity", (sm(brk - 0.05, brk + 0.1, t) * (1 - 0.6 * sm(snp - 0.2, snp, t))).toFixed(2));
+          A("s6ok", "opacity", (sm(w(6, 1), w(6, 1) + 0.15, t) * sm(brk, brk + 0.15, t) * (1 - sm(snp - 0.2, snp, t))).toFixed(2));
+          A("s6ar", "opacity", (sm(snp - 0.05, snp + 0.1, t)).toFixed(2));
+          for (let k = 0; k < 2; k++) A(`s6a${k}`, "stroke-dashoffset", (-(t - snp) * 120).toFixed(1));
+          A("s6ar", "opacity", (sm(snp - 0.05, snp + 0.1, t) * (0.7 + 0.3 * Math.sin(t * 9))).toFixed(2));
+        }
+        // S7 Mike: The what?! (crash zoom)
+        if (W(t, C[6], C[7])) {
+          const s = t - C[6], z = E3(sm(0, 0.18, s));
+          mikeLife("m7", t, { gaze: [0, -4], open: Math.max(talkK(t, 7) * 1.1, 0.25), smile: -0.2, brow: 1, pupil: 0.8, tilt: -5 });
+          cam("s7cam", 1.3 - 0.3 * z + 0.03 * s, 540, 900, 540, 900, 4 - 4 * z);
+          A("s7sl", "opacity", (0.9 * (1 - sm(0.15, 0.5, s))).toFixed(2));
+        }
+        // S8 slow-motion X-ray: one half whips back, the bending wave runs toward the fist, curvature peaks, BREAK #2
+        if (W(t, C[7], C[8])) {
+          const s = t - C[7], u = EIO(sm(C[7], C[8], t)), fx = 180, fy = 1040, L = 760;
+          const brk2 = w(8, 7) - 0.02;
+          // wave position along the stick (0 = free end, 1 = fist) and amplitude
+          const wp = cl((t - (w(8, 0) + 0.1)) / (brk2 - w(8, 0) - 0.1), 0, 1), xw = 1 - 0.62 * EIO(wp);
+          const amp = 46 * sm(w(8, 0), w(8, 0) + 0.5, t) * (t < brk2 ? 1 : Math.exp(-(t - brk2) * 4));
+          const whip = Math.sin(s * 3.2) * 22 * Math.exp(-s * 0.3);
+          const shape = (a, b) => { const pts = []; for (let i = 0; i <= 40; i++) { const k = a + (b - a) * i / 40, d = (k - xw) / 0.11; pts.push([fx + 60 + k * L, fy - whip * k * k - amp * Math.exp(-d * d) * Math.sin(d * 2.2 + 1.2)]); } return pts; };
+          cam("s8cam", 1.12 + 0.06 * u, 600 - 160 * EIO(wp), 1000, 540, 980, 0);
+          if (t < brk2) { setStick("k8", shape(0, 1)); A("k8b", "opacity", 0); }
+          else { const q = t - brk2, cut = 0.38; setStick("k8", shape(cut, 1).map((p) => [p[0] + 30 * q, p[1] - 260 * q + 300 * q * q]));
+            A("k8b", "opacity", 1); setStick("k8b", shape(0, cut)); T("k8", `rotate(${(-20 * q).toFixed(1)} ${fx + 60 + cut * L} ${fy})`); }
+          if (t < brk2) T("k8", "");
+          for (let k = 0; k < 3; k++) { A(`g8_${k}`, "opacity", (0.25 - k * 0.07).toFixed(2)); const pts = []; for (let i = 0; i <= 30; i++) { const kk = i / 30; pts.push([fx + 60 + kk * L, fy - (whip + 14 * (k + 1)) * kk * kk]); } A(`g8_${k}`, "d", P(pts)); }
+          T("f8", `translate(${fx} ${fy}) scale(0.95)`);
+          const hx = fx + 60 + xw * L, hy = fy - amp * 0.6; T("s8hot", `translate(${hx.toFixed(1)} ${hy.toFixed(1)}) scale(${(0.6 + 0.9 * sm(w(8, 4), brk2, t)).toFixed(2)})`);
+          A("s8hot", "opacity", (sm(w(8, 0) + 0.2, w(8, 0) + 0.5, t) * (t < brk2 + 0.25 ? 1 : 1 - sm(brk2 + 0.25, brk2 + 0.5, t))).toFixed(2));
+          A("s8wl", "opacity", (sm(w(8, 5), w(8, 6), t) * (1 - sm(brk2 - 0.1, brk2, t))).toFixed(2)); T("s8wl", `translate(${cl(hx, 290, 790).toFixed(1)} ${(hy - 260).toFixed(1)})`);
+          A("s8ck", "opacity", (sm(brk2 - 0.03, brk2 + 0.02, t)).toFixed(2)); T("s8ck", `translate(${(fx + 60 + 0.38 * L).toFixed(1)} ${fy})`);
+          A("s8b2", "opacity", sm(brk2, brk2 + 0.1, t).toFixed(2)); T("s8b2", `translate(${(fx + 60 + 0.38 * L).toFixed(1)} ${fy - 280})`); T("s8b2i", `scale(${(1.3 - 0.3 * BK(sm(brk2, brk2 + 0.3, t))).toFixed(3)})`);
+          A("s8slow", "opacity", (0.6 + 0.4 * Math.sin(s * 6)).toFixed(2));
+          A("s8src", "opacity", (0.9 * sm(C[7] + 0.4, C[7] + 0.8, t)).toFixed(2));
+        }
+        // S9 Mike: So how?! bits fall from his fist
+        if (W(t, C[8], C[9])) {
+          const s = t - C[8];
+          mikeLife("m9", t, { gaze: [-12, 6], open: Math.max(talkK(t, 9), 0.1), smile: -0.6, brow: -0.8, tilt: 6 });
+          cam("s9cam", 1.02 + 0.06 * E3(sm(0, 0.9, s)), 540, 980, 540, 960, 0);
+          const fy9 = 1190 - 40 * E3(sm(0, 0.3, s)), fx9 = 720; T("f9", `translate(${fx9} ${fy9.toFixed(1)}) rotate(-70) scale(0.78)`);
+          const ad = `M840 1470 Q930 1600 900 1720 Q${fx9 + 90} 1500 ${fx9 + 20} ${(fy9 + 60).toFixed(0)}`; A("s9arm", "d", ad); A("s9arm2", "d", ad);
+          for (let i = 0; i < 7; i++) { const q = Math.max(0, s - 0.1 - i * 0.07), sp = (i - 3) * 34 + Math.sin(i * 2.3) * 20; T(`b9_${i}`, `translate(${(700 + sp + 260 * q * (i - 3) / 3).toFixed(1)} ${(1120 + 1100 * q * q + 80 * q - (i % 3) * 14).toFixed(1)}) rotate(${(i * 51 + q * 300 * (i % 2 ? 1 : -1)).toFixed(0)})`); }
+        }
+        // S10 the MIT rig: dial counts the twist up to almost 360, then the clamps close and bend it
+        if (W(t, C[9], C[10])) {
+          const s = t - C[9], u = EIO(sm(C[9], C[10], t)), tw0 = w(10, 2) - 0.05, tw1 = w(10, 6) + 0.2, bd0 = w(10, 7) - 0.1, brk = C[10] - 0.12;
+          const tw = EIO(sm(tw0, tw1, t)), bd = EIO(sm(bd0, brk, t));
+          cam("s10cam", 0.9 + 0.1 * u, 600, 1080 - 40 * u, 540, 1000, Math.sin(t * 0.9) * 0.6);
+          const xL = 230 + 70 * bd, xR = 850 - 70 * bd, y = 1040, h = 150 * bd;
+          T("cl10_0", `translate(${xL} ${y})`); T("cl10_1", `translate(${xR} ${y})`);
+          T("cl10_1r", `rotate(${(tw * 348).toFixed(1)})`); T("cl10_0r", `rotate(${(-25 * sm(C[9], C[9] + 0.6, t)).toFixed(1)})`);
+          const scp = ((t - C[9]) / 1.1) % 1; A("s10sc", "opacity", (Math.sin(scp * Math.PI) * (1 - sm(tw0 - 0.4, tw0 - 0.1, t))).toFixed(2)); T("s10sc", `translate(${(xL + 60 + (xR - xL - 120) * scp).toFixed(1)} ${y})`);
+          if (t < brk) { A("k10w", "opacity", 1); A("k10b", "opacity", 0); setStick("k10", bowPts(xL, y, xR, y, h)); }
+          else { A("k10w", "opacity", 0); A("k10b", "opacity", 1); const q = t - brk, p = E3(sm(0, 0.1, q)), an = bowAng(xL, xR, h) * (1 - p);
+            setStick("k10p", stubPts(xL, y, (xR - xL) / 2 - 26, -an - 2 * Math.sin(q * 30) * Math.exp(-q * 8))); setStick("k10q", stubPts(xR, y, (xR - xL) / 2 - 26, 180 + an + 2 * Math.sin(q * 30) * Math.exp(-q * 8))); }
+          // helical stripes riding the twist
+          let hs = ""; const nS = Math.floor(14 * tw);
+          if (t < brk) { const pts = bowPts(xL, y, xR, y, h, 0, 1, 40); for (let i = 1; i <= nS; i++) { const k = i / (nS + 1), p0 = pts[Math.round(k * 40)]; hs += `<path d="M${(p0[0] - 9).toFixed(1)} ${(p0[1] - 10).toFixed(1)} L${(p0[0] + 9).toFixed(1)} ${(p0[1] + 10).toFixed(1)}" stroke="${MINT}" stroke-width="5" stroke-linecap="round"/>`; } }
+          document.getElementById("k10s").innerHTML = hs;
+          A("s10lab", "opacity", (sm(w(10, 0) - 0.1, w(10, 0) + 0.1, t) * (1 - sm(tw0 - 0.4, tw0 - 0.18, t))).toFixed(2));
+          // number: silent beat, then count to 360 with a glitch at the top
+          const nk = sm(tw0 - 0.1, tw0 + 0.05, t); A("s10num", "opacity", (nk * (1 - 0.0 * bd)).toFixed(2));
+          const deg = Math.round(360 * EIO(sm(tw0, tw1, t))); const lab = deg >= 360 ? "≈360°" : deg + "°";
+          const e = document.getElementById("s10nt"); if (e.textContent !== lab) e.textContent = lab;
+          const hdT = deg >= 360 ? "ALMOST A FULL TURN" : "TWIST"; const hd = document.getElementById("s10hd"); if (hd.textContent !== hdT) hd.textContent = hdT;
+          const gl = t > tw1 - 0.05 && t < tw1 + 0.25 ? 1 : 0; A("s10nr", "opacity", gl * 0.8); A("s10nb", "opacity", gl * 0.8);
+          T("s10ni", `translate(540 700) scale(${(1 + 0.08 * Math.exp(-Math.max(0, t - tw1) * 6) * (t > tw1 ? 1 : 0)).toFixed(3)})`);
+          A("s10dl", "opacity", nk.toFixed(2)); T("s10dl", `translate(${xR} ${y})`);
+          const ang = Math.max(0.01, tw * 348) * Math.PI / 180, r = 112; A("s10arc", "d", `M0 ${-r} A${r} ${r} 0 ${ang > Math.PI ? 1 : 0} 1 ${(Math.sin(ang) * r).toFixed(1)} ${(-Math.cos(ang) * r).toFixed(1)}`);
+          A("s10bend", "opacity", (sm(w(10, 6) - 0.05, w(10, 6) + 0.12, t)).toFixed(2));
+        }
+        // S11 TWO!: arms up, one clean half in each fist, giant 2
+        if (W(t, C[10], C[11])) {
+          const s = t - C[10], up = BK(sm(0, 0.3, s));
+          mikeLife("m11", t, { gaze: [0, -8], open: Math.max(talkK(t, 11) * 1.2, 0.35), smile: 0.95, brow: 1, tilt: Math.sin(t * 10) * 3 });
+          cam("s11cam", 1.0 + 0.04 * s, 540, 1000, 540, 1000, 0);
+          const yy = 1010 + 120 * (1 - up);
+          T("a11L", `translate(0 ${(120 * (1 - up)).toFixed(1)})`); T("a11R", `translate(0 ${(120 * (1 - up)).toFixed(1)})`);
+          T("f11Lw", `translate(230 ${(yy - 60).toFixed(1)}) rotate(-90) scale(0.85)`); T("f11Rw", `translate(850 ${(yy - 60).toFixed(1)}) rotate(-90) scale(0.85)`);
+          setStick("k11a", stubPts(222, yy - 70, 260, -104)); setStick("k11b", stubPts(858, yy - 70, 260, -76));
+          A("s11r", "opacity", (0.9 * sm(0, 0.15, s)).toFixed(2)); T("s11r", `rotate(${(s * 20).toFixed(1)} 540 760)`);
+          A("s11n", "opacity", sm(w(11, 0) - 0.08, w(11, 0) + 0.02, t).toFixed(2)); T("s11ni", `translate(540 560) scale(${(1.4 - 0.4 * BK(sm(w(11, 0) - 0.08, w(11, 0) + 0.25, t)) + 0.06 * s + 0.02 * Math.sin(t * 12)).toFixed(3)})`);
+        }
+        // S12 X-ray: twisted stick breaks clean; a fast mint twist wave and a slow amber bend; the twist drains it
+        if (W(t, C[11], C[12])) {
+          const s = t - C[11], u = EIO(sm(C[11], C[12], t)), y = 1000, xL = 175, xR = 905, mid = 540;
+          cam("s12cam", 1.0 + 0.06 * u, 540, 980, 540, 980, 0);
+          const sep = E3(sm(0, 0.3, s)) * 30, eat = sm(w(12, 3) - 0.3, w(12, 5), t);
+          const tw = cl((t - C[11] - 0.1) / 1.0, 0, 1), bw = cl((t - C[11] - 0.1) / 2.8, 0, 1);
+          const bAmp = 70 * (1 - eat) * sm(0, 0.2, s);
+          const half = (dir) => { const pts = []; for (let i = 0; i <= 40; i++) { const k = i / 40, x = mid + dir * (sep + k * (mid - xL - sep)), d = (k - bw * 0.9) / 0.1; pts.push([x, y - bAmp * Math.exp(-d * d) * Math.sin(d * 2)]); } return pts; };
+          setStick("k12a", half(-1)); setStick("k12b", half(1));
+          for (let i = 0; i < 26; i++) { const dir = i < 13 ? -1 : 1, j = i % 13, k = j / 13; const lead = tw; const vis = k < lead ? 1 : 0; const x = mid + dir * (sep + k * (mid - xL - sep)); const spin = Math.sin((k * 6 - t * 9)) ;
+            A(`h12_${i}`, "opacity", (vis * (0.4 + 0.6 * Math.abs(spin)) * (1 - 0.6 * sm(C[12] - 0.6, C[12], t))).toFixed(2)); A(`h12_${i}`, "d", `M${(x - 10 * spin).toFixed(1)} ${y - 14} L${(x + 10 * spin).toFixed(1)} ${y + 14}`); }
+          const bx = mid - (sep + bw * 0.9 * (mid - xL - sep)); A("s12bw", "opacity", ((1 - eat) * sm(0, 0.2, s)).toFixed(2)); T("s12bw", `translate(${bx.toFixed(1)} ${(y - 30).toFixed(1)}) scale(${(1 - 0.7 * eat).toFixed(2)})`);
+          const tx = mid + (sep + tw * (mid - xL - sep)); A("s12tl", "opacity", sm(w(12, 1), w(12, 2), t).toFixed(2)); T("s12tl", `translate(${cl(tx, 300, 690).toFixed(1)} ${y - 200})`);
+          A("s12bl", "opacity", (sm(w(12, 1) + 0.2, w(12, 2) + 0.2, t) * (1 - sm(w(12, 5) - 0.2, w(12, 5) + 0.1, t))).toFixed(2)); T("s12bl", `translate(${cl(bx, 340, 690).toFixed(1)} ${y + 200})`);
+          A("s12fast", "opacity", sm(w(12, 2) - 0.1, w(12, 2) + 0.1, t).toFixed(2));
+          A("s12eat", "opacity", sm(w(12, 3) - 0.1, w(12, 3) + 0.1, t).toFixed(2));
+          A("s12two", "opacity", sm(w(12, 5), w(12, 5) + 0.15, t).toFixed(2));
+        }
+        // S13 try it: same pot as frame 0 from a lower, closer angle; twist (mint arrows), bend slow, two halves drop
+        if (t >= C[12] - 0.05) {
+          const s = t - C[12], u = EIO(sm(C[12], D, t)), tw = EIO(sm(0.05, 0.75, s)), bd = EIO(sm(0.62, 1.15, s)), brk = C[12] + 1.18;
+          cam("s13cam", 1.12 - 0.08 * u, 540, 960 + 40 * u, 540, 960, Math.sin(t * 1.2) * 0.5);
+          steamLife("s13st", t, 540, 1150);
+          const xL = 250 + 40 * bd, xR = 830 - 40 * bd, y = 940, h = 120 * bd;
+          if (t < brk) { A("k13b", "opacity", 0); setStick("k13a", bowPts(xL, y, xR, y, h)); const an = bowAng(xL, xR, h);
+            placeL("f13L", xL, y, 1.05, an); placeR("f13R", xR, y, 1.05, an + 10 * Math.sin(tw * Math.PI * 3));
+            const pts = bowPts(xL, y, xR, y, h, 0, 1, 24); for (let i = 0; i < 12; i++) { const k = (i + 1) / 13, p0 = pts[Math.round(k * 24)], sh = Math.sin(k * 8 - tw * 14); A(`x13_${i}`, "opacity", (tw * (1 - bd * 0.5) * (0.5 + 0.5 * Math.abs(sh))).toFixed(2)); A(`x13_${i}`, "d", `M${(p0[0] - 8 * sh).toFixed(1)} ${(p0[1] - 13).toFixed(1)} L${(p0[0] + 8 * sh).toFixed(1)} ${(p0[1] + 13).toFixed(1)}`); } }
+          else { const q = t - brk, fall = q * q * 900 + q * 60; A("k13b", "opacity", 1);
+            for (let i = 0; i < 12; i++) A(`x13_${i}`, "opacity", 0);
+            placeL("f13L", xL - 30, y + 10, 1.05, 0); placeR("f13R", xR + 30, y + 10, 1.05, 0);
+            const g = E3(sm(0, 0.12, q)) * 40; setStick("k13a", piecePts(400 - g - 30 * q, y - 40 + fall, 260, 20 + 60 * Math.min(1, q * 2))); setStick("k13b", piecePts(680 + g + 30 * q, y - 40 + fall, 260, -20 - 60 * Math.min(1, q * 2))); }
+          A("s13rot", "opacity", (sm(0.05, 0.2, s) * (1 - sm(0.8, 1.0, s))).toFixed(2)); T("r13_0", `translate(${xR} ${y - 120}) rotate(${(tw * 360).toFixed(1)}) scale(0.9)`); T("r13_1", `translate(${xR} ${y + 0}) scale(0)`);
+          { const sq = sm(brk + 0.42, brk + 0.5, t) * (1 - sm(brk + 0.7, D, t)), sr = 1 + 2.2 * sm(brk + 0.42, D, t); A("s13spl", "opacity", sq.toFixed(2)); for (let k = 0; k < 2; k++) { A(`sp13_${k}`, "rx", (40 * sr).toFixed(1)); A(`sp13_${k}`, "ry", (10 * sr).toFixed(1)); } }
+          const okT = brk + 0.4, ok = sm(okT, okT + 0.1, t);
+          A("s13try", "opacity", (sm(w(12, 6) - 0.1, w(12, 6) + 0.05, t) * (1 - ok)).toFixed(2));
+          A("s13ok", "opacity", ok.toFixed(2)); T("s13oki", `translate(540 1300) scale(${(1.3 - 0.3 * BK(sm(okT, okT + 0.3, t))).toFixed(3)})`);
+          const sb = document.getElementById("subs"); if (sb && t >= D - 0.25) sb.style.opacity = 0;
+        }
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
+      tl.set("#c1a", { scale: 1, opacity: 1 }, 0);
+      tl.fromTo("#c6a", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(2)" }, 13.43);
+      tl.fromTo("#c13a", { scale: 1.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 29.5);
+      for (const at of [C[2], C[5], C[7], C[11]]) {
+        tl.fromTo("#flash", { opacity: at === C[2] ? 0.55 : 0.3 }, { opacity: 0, duration: 0.24, ease: "power2.out", immediateRender: false }, at);
+        if (at !== C[2]) { tl.fromTo("#scan", { y: -20, opacity: 1 }, { y: 1940, opacity: 1, duration: 0.42, ease: "power1.in", immediateRender: false }, at); tl.set("#scan", { opacity: 0 }, at + 0.43); }
+      }
+      const gr = { k: 0 };
+      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); document.getElementById("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
+      window.__timelines["main"] = tl;
+      X.tick(0);
+      tl.seek(0);
+    </script>
+  </body>
+</html>
