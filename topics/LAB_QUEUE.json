@@ -340,8 +340,10 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Try it now",
-   "status": "todo",
-   "novelty": 5
+   "status": "claimed",
+   "novelty": 5,
+   "claimed_by": "xr051",
+   "claimed_at": "2026-12-13T10:45-03:00"
   },
   {
    "rank": 6.1,
