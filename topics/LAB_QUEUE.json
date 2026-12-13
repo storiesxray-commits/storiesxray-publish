@@ -111,8 +111,9 @@
     "https://escholarship.org/content/qt1nr1250m/qt1nr1250m.pdf"
    ],
    "note": "REHACER (dueño 11/12/2026): el xr038 cartoon quedó en hold y no se publica nunca; hacerlo desde cero en HyperFrames con escenas, título y miniatura nuevos (no reusar el paquete viejo). Precisión: no decir que la plata no da felicidad; decir que la emoción por lo nuevo se apaga. | Dueño 12/12: la adaptación hedónica es bastante conocida; solo con un ángulo realmente nuevo (dato medido que sorprenda). Último de la cola.",
-   "status": "todo",
-   "novelty": 2
+   "status": "dropped",
+   "novelty": 2,
+   "drop_reason": "Revisión System 3.0 (dueño 13/12/2026): novedad 2: la adaptación hedónica es obvia para cualquiera"
   },
   {
    "rank": 6,
@@ -146,7 +147,8 @@
    ],
    "note": "",
    "status": "todo",
-   "novelty": 4
+   "novelty": 4,
+   "system3": "pasa revisión 13/12/2026"
   },
   {
    "rank": 6.9,
@@ -164,7 +166,8 @@
    ],
    "note": "Misma familia matemática que xr049 (gimnasio): no hacerlo hasta que pasen al menos 5 videos.",
    "status": "todo",
-   "novelty": 4
+   "novelty": 4,
+   "system3": "pasa revisión 13/12/2026"
   },
   {
    "rank": 7.0,
@@ -178,8 +181,9 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "TEMPORADA: cenas de fiestas | Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
-   "status": "todo",
-   "novelty": 3
+   "status": "dropped",
+   "novelty": 3,
+   "drop_reason": "Revisión System 3.0 (dueño 13/12/2026): \"estómago para el postre\" ya conocido; sin dato que casi nadie sepa"
   },
   {
    "rank": 10,
@@ -209,8 +213,9 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "TEMPORADA: 26–31/12 | Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
-   "status": "todo",
-   "novelty": 3
+   "status": "dropped",
+   "novelty": 3,
+   "drop_reason": "Revisión System 3.0 (dueño 13/12/2026): \"el año pasa volando\" ya muy difundido"
   },
   {
    "rank": 5.6,
@@ -294,8 +299,9 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "PAR con D11 | Dueño 11/12: PAR sin efecto, video único y completo. | Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
-   "status": "todo",
-   "novelty": 3
+   "status": "dropped",
+   "novelty": 3,
+   "drop_reason": "Revisión System 3.0 (dueño 13/12/2026): efecto señuelo de precios ya muy difundido en redes"
   },
   {
    "rank": 17,
@@ -326,7 +332,8 @@
    "sources_checked": [],
    "note": "Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
    "status": "todo",
-   "novelty": 3
+   "novelty": 3,
+   "system3": "pasa revisión 13/12/2026"
   },
   {
    "rank": 5.7,
@@ -363,7 +370,8 @@
    "sources_checked": [],
    "note": "Fiestas: sobras",
    "status": "todo",
-   "novelty": 4
+   "novelty": 4,
+   "system3": "pasa revisión 13/12/2026"
   },
   {
    "rank": 21,
@@ -394,7 +402,8 @@
    "sources_checked": [],
    "note": "Try it now",
    "status": "todo",
-   "novelty": 5
+   "novelty": 5,
+   "system3": "pasa revisión 13/12/2026"
   },
   {
    "rank": 6.2,
@@ -409,7 +418,8 @@
    "sources_checked": [],
    "note": "",
    "status": "todo",
-   "novelty": 4
+   "novelty": 4,
+   "system3": "pasa revisión 13/12/2026"
   },
   {
    "rank": 7.3,
@@ -424,7 +434,8 @@
    "sources_checked": [],
    "note": "Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
    "status": "todo",
-   "novelty": 3
+   "novelty": 3,
+   "system3": "pasa revisión 13/12/2026"
   },
   {
    "rank": 7.4,
@@ -439,7 +450,8 @@
    "sources_checked": [],
    "note": "Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
    "status": "todo",
-   "novelty": 3
+   "novelty": 3,
+   "system3": "pasa revisión 13/12/2026"
   },
   {
    "rank": 26,
@@ -469,8 +481,9 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
-   "status": "todo",
-   "novelty": 3
+   "status": "dropped",
+   "novelty": 3,
+   "drop_reason": "Revisión System 3.0 (dueño 13/12/2026): nariz de la selfie ya viral; poca recompensa nueva"
   },
   {
    "rank": 6.3,
@@ -485,7 +498,8 @@
    "sources_checked": [],
    "note": "",
    "status": "todo",
-   "novelty": 4
+   "novelty": 4,
+   "system3": "pasa revisión 13/12/2026"
   },
   {
    "rank": 6.4,
@@ -500,7 +514,8 @@
    "sources_checked": [],
    "note": "",
    "status": "todo",
-   "novelty": 4
+   "novelty": 4,
+   "system3": "pasa revisión 13/12/2026"
   },
   {
    "rank": 30,
@@ -531,7 +546,8 @@
    "sources_checked": [],
    "note": "",
    "status": "todo",
-   "novelty": 4
+   "novelty": 4,
+   "system3": "pasa revisión 13/12/2026"
   },
   {
    "rank": 7.6,
@@ -545,8 +561,9 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
-   "status": "todo",
-   "novelty": 3
+   "status": "dropped",
+   "novelty": 3,
+   "drop_reason": "Revisión System 3.0 (dueño 13/12/2026): \"no podés hacerte cosquillas\" ya conocido"
   },
   {
    "rank": 6.6,
@@ -561,7 +578,8 @@
    "sources_checked": [],
    "note": "Try it now",
    "status": "todo",
-   "novelty": 4
+   "novelty": 4,
+   "system3": "pasa revisión 13/12/2026"
   },
   {
    "rank": 5.9,
@@ -576,7 +594,8 @@
    "sources_checked": [],
    "note": "",
    "status": "todo",
-   "novelty": 5
+   "novelty": 5,
+   "system3": "pasa revisión 13/12/2026"
   },
   {
    "rank": 7.7,
@@ -590,8 +609,9 @@
    "verification": "confirmada (aritmética)",
    "sources_checked": [],
    "note": "Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
-   "status": "todo",
-   "novelty": 3
+   "status": "dropped",
+   "novelty": 3,
+   "drop_reason": "Revisión System 3.0 (dueño 13/12/2026): aritmética conocida y roza consejo de inversión"
   },
   {
    "rank": 36,
@@ -654,7 +674,8 @@
    "sources_checked": [],
    "note": "",
    "status": "todo",
-   "novelty": 4
+   "novelty": 4,
+   "system3": "pasa revisión 13/12/2026"
   },
   {
    "rank": 40,
@@ -684,8 +705,9 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
-   "status": "todo",
-   "novelty": 3
+   "status": "dropped",
+   "novelty": 3,
+   "drop_reason": "Revisión System 3.0 (dueño 13/12/2026): reCAPTCHA entrenando IA ya muy conocido"
   },
   {
    "rank": 7.9,
@@ -699,8 +721,9 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
-   "status": "todo",
-   "novelty": 3
+   "status": "dropped",
+   "novelty": 3,
+   "drop_reason": "Revisión System 3.0 (dueño 13/12/2026): ketchup / fluido no newtoniano ya conocido"
   },
   {
    "rank": 6.8,
@@ -715,7 +738,8 @@
    "sources_checked": [],
    "note": "",
    "status": "todo",
-   "novelty": 4
+   "novelty": 4,
+   "system3": "pasa revisión 13/12/2026"
   },
   {
    "rank": 8.0,
@@ -729,8 +753,9 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Novedad 3 (dueño 12/12): solo si el guion encuentra un dato o mecanismo que casi nadie conoce; si no, saltar.",
-   "status": "todo",
-   "novelty": 3
+   "status": "dropped",
+   "novelty": 3,
+   "drop_reason": "Revisión System 3.0 (dueño 13/12/2026): tema de apuestas (riesgo de anunciantes) y falacia del jugador conocida"
   }
  ]
 }
