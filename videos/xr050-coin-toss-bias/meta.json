@@ -1,0 +1,223 @@
+{
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "title": "A coin toss isn't 50/50. Peek before you call it.",
+ "description": "Is a coin toss 50/50? Not quite. A real coin flipped by hand lands on the side that started face up about 50.8% of the time.\n\nIn a study published in the Journal of the American Statistical Association (2025), Frantisek Bartos and 47 other researchers flipped coins 350,757 times, recording which side was up before each toss. Heads and tails came out dead even (50.0%), but the coin landed on its starting side 50.8% of the time, and one flipper hit 60.1%. The reason was predicted in 2007 by Persi Diaconis, Susan Holmes and Richard Montgomery: a flipped coin doesn't just spin, it wobbles (precession), so it spends slightly more of its flight with the starting face up.\n\nSo if someone else is about to flip and you can see the coin: call the side facing up. The edge is small, roughly 1 extra win per 125 calls compared with pure chance, and it only shows over many flips.\n\nThe living room, Jake and the timing bar in the video are illustrations (the bar exaggerates the gap so you can see it). The 350,757 flips, 48 people, 50.8% and 60.1% are from the study.\n\nSources:\nhttps://www.mpi.nl/publications/item3674839/fair-coins-tend-land-same-side-they-started-evidence-350757-flips\nhttps://www.uva.nl/en/news/2023/heads-or-tails-pure-chance\nhttps://arxiv.org/abs/2310.04153\n\n#cointoss #probability #science",
+ "tags": [
+  "is a coin toss 50/50",
+  "coin flip not 50 50",
+  "coin toss bias",
+  "same side coin flip study",
+  "350757 coin flips",
+  "Bartos coin flip study",
+  "Diaconis coin precession",
+  "how to win a coin toss",
+  "heads or tails trick",
+  "probability in everyday life",
+  "X-Ray Everyday",
+  "animated science short"
+ ],
+ "pinned_comment": "Heads and tails are still a perfect tie. The edge only goes to whoever knows which side STARTED up. Are you peeking at the next coin toss?",
+ "caption_instagram": "A coin toss isn't 50/50: it lands the way it started 50.8% of the time. #cointoss #science",
+ "human_angle": "Takes the toss everyone treats as perfectly fair (who picks the movie, who does the dishes) and shows a measured, almost unknown bias from a 350,757-flip study: not heads vs tails, but the starting side, with the wobble that explains it and a move the viewer can use at the very next toss.",
+ "promise_check": "0:00 the coin on the thumb with FACE UP: HEADS and NOT 50/50 (title: a coin toss isn't 50/50); 0:05 the favored side is the one that starts up; 0:10 heads vs tails is a tie, the starting side has the edge; 0:16-0:20 48 people, 350,757 flips; 0:23 50.8% land the way they started; 0:28 one flipper 60.1%; 0:32-0:36 the coin wobbles (precession); 0:37 starting face up a bit longer in the air; 0:40-0:43 peek, call the side facing up, catch: HEADS (title: peek before you call it).",
+ "sources": [
+  {
+   "title": "Bartoš F. et al. (2025), Fair coins tend to land on the same side they started: Evidence from 350,757 flips, Journal of the American Statistical Association 120(552): 2118-2127, doi 10.1080/01621459.2025.2516210 (record at the Max Planck Institute for Psycholinguistics)",
+   "url": "https://www.mpi.nl/publications/item3674839/fair-coins-tend-land-same-side-they-started-evidence-350757-flips"
+  },
+  {
+   "title": "University of Amsterdam news, 'Heads or tails: pure chance?': 350,757 tosses, 50.8% same side, no lucky side, the Diaconis-Holmes-Montgomery wobble explanation",
+   "url": "https://www.uva.nl/en/news/2023/heads-or-tails-pure-chance"
+  },
+  {
+   "title": "arXiv preprint 2310.04153 (v4, 2025): same-side 0.5077 [0.5060, 0.5094]; heads 0.5001; per-person range 0.487 to 0.601 (Table 1)",
+   "url": "https://arxiv.org/abs/2310.04153"
+  }
+ ],
+ "notes": "LAB P03 (la moneda), novelty 5. Study: 350,757 flips by 48 people (the authors), coins of 44-46 currencies (UvA says 46, the paper's methods say 44 currencies; the video shows neither). Same-side 0.5077, 95% CI [0.5060, 0.5094] (said as 'fifty point eight percent'); heads 0.5001 [0.4985, 0.5018] -> 'heads and tails tie'. Highest flipper TianqiP 0.601 (2,800 flips) -> 'one flipper hit sixty percent' / chip 60.1%; lowest 0.487. The 48 bars in s11 use the per-person point estimates read from Table 1 of the arXiv v4 HTML, sorted. Mechanism: Diaconis, Holmes & Montgomery (2007, SIAM Review, 'Dynamical bias in the coin toss') precession model predicted ~51% same side. Edge sentence: 50.8% vs 50% = 0.8 points, i.e. about 1 extra win per 125 calls vs pure chance. Illustrative, not data: the living room, Jake, the 'TIME IN THE AIR' bar (55/45, labelled 'illustration, gap exaggerated'), the balance beam (no numbers on it), the axis/orbit drawing of the wobble (schematic). Voices (owner 4/12 + 11/12): explainer xr2 (Unhinged Podcaster, woman) + Jake xr1 (Campfire Maniac, man), new pair vs the last 4 videos.",
+ "qa_words_ok": [
+  "bartoš",
+  "bartos",
+  "františek",
+  "diaconis",
+  "holmes",
+  "montgomery",
+  "precession",
+  "jasa",
+  "tianqip",
+  "cointoss",
+  "persi",
+  "frantisek"
+ ],
+ "thumb_time": 1.6,
+ "experiment": {
+  "engine": "hyperframes",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
+  "lab_id": "P03",
+  "topic_type": "everyday",
+  "duration_bucket": "long",
+  "duration_s": 44.2,
+  "x01": "none",
+  "hook_type": "command_contradiction",
+  "technique": "Reality Freeze + Number Glitch + Two Ledgers",
+  "loop": false,
+  "cta": "none",
+  "voice": "xr2",
+  "tone": "shock",
+  "opening": "evidence_closeup_stop",
+  "ending": "try_it_catch_payoff",
+  "voices": [
+   "xr2",
+   "xr1"
+  ],
+  "multi_voice": true
+ },
+ "brand": {
+  "score": 93,
+  "score_detail": {
+   "identification": 5,
+   "surprise": 5,
+   "novelty": 5,
+   "evidence": 5,
+   "visual": 5,
+   "share": 5,
+   "differentiation": 4
+  },
+  "x01": "none",
+  "narrator": "xr2",
+  "technique": "Reality Freeze + Number Glitch + Two Ledgers",
+  "palette": "Movie night: plum-indigo living room, warm floor lamp, a TV glowing blue with two movie tiles (the toss decides the movie), Jake's brick-red hoodie and a striped popcorn bowl; silver coin; graphite + X-Ray Mint for the freeze, the balance, the 48-flipper grid, the wobble axis and the timing bar; Warm Signal amber for the 60.1% flipper and the call; a spotlit walnut table for the 50.8% silence",
+  "voices": {
+   "narrator": "xr2",
+   "jake": "xr1"
+  },
+  "craft_score": {
+   "rounds": [
+    8.2,
+    8.7
+   ],
+   "final": 8.7,
+   "verdict": "Two fresh reviewers. R1 FAIL 8.2 (scores passed): the 48-people grid opened over-zoomed so tiles looked jumbled for ~0.5 s, and 'IT WOBBLES' ran past x 930 -> grid opens at 1.25x on a clean 6x8 layout and pulls out, title set at 118 px; also fixed nits: thumbnail ring centred on the coin, the flight arc fades when 50.8% lands, the per-person bars start rising on the cut, softer second X-ray flash, camera pushes in on the rising coin. R2 PASS 8.7 (hook 9, clarity 9, reveal 9, writing 8, direction 8, type 8, Exi 10, sound 8 unheard, ending 9, share 9); nits left: 'Forty-eight' subtitle over the bottom row while the grid is still zoomed, RGB ghost '8' during the count-up, 'But WHY?' subtitle over the fist, 'PEEK. CALL IT.' right edge at x 927."
+  }
+ },
+ "everyday": {
+  "concept": "A hand-flipped coin is not perfectly fair: it lands on the side that started up 50.8% of the time, because it wobbles in the air.",
+  "emotion": "'no way, it's a coin', then 'for science?!', then 'wait, it wobbles?', then a trick to use",
+  "question": "Is a coin toss really 50/50?",
+  "phenomenon": "Same-side bias of coin flips (precession / dynamical bias)",
+  "evidence": [
+   "https://www.mpi.nl/publications/item3674839/fair-coins-tend-land-same-side-they-started-evidence-350757-flips",
+   "https://www.uva.nl/en/news/2023/heads-or-tails-pure-chance"
+  ],
+  "closing_line": "Peek, and call the side facing up.",
+  "human_angle": "Heads isn't lucky. Whoever sees the starting side is."
+ },
+ "seo": {
+  "keyword": "is a coin toss 50/50",
+  "playlist": "X-Ray Everyday: everyday math",
+  "title_alts": [
+   "Coin flips aren't fair (350,757 flips prove it)",
+   "Why a coin lands the way it started"
+  ],
+  "questions": [
+   {
+    "q": "Is a coin toss really 50/50?",
+    "a": "Heads vs tails is 50/50, but a hand-flipped coin lands on the side that started face up about 50.8% of the time (Bartoš et al., 350,757 flips, JASA 2025)."
+   },
+   {
+    "q": "Why does a coin land on the same side it started?",
+    "a": "A flipped coin wobbles (precesses) in the air, so it spends slightly more of the flight with its starting face up, as Diaconis, Holmes and Montgomery predicted in 2007."
+   },
+   {
+    "q": "How do you win a coin toss?",
+    "a": "If you can see which side is up before the flip, call that side: it wins about 50.8% of the time on average. The edge is small and only shows over many flips."
+   }
+  ],
+  "demand": [
+   {
+    "query": "is a coin toss 50/50",
+    "evidence": "Evergreen question; the 350,757-flip study was covered worldwide when the preprint appeared (2023) and published in JASA (2025)",
+    "url": "https://www.uva.nl/en/news/2023/heads-or-tails-pure-chance"
+   },
+   {
+    "query": "coin flip same side study",
+    "evidence": "Peer-reviewed study record (JASA 2025)",
+    "url": "https://www.mpi.nl/publications/item3674839/fair-coins-tend-land-same-side-they-started-evidence-350757-flips"
+   }
+  ]
+ },
+ "thumbnail": {
+  "time": 1.6,
+  "zoom": 1.06,
+  "focus": [
+   0.5,
+   0.52
+  ],
+  "protect": [
+   270,
+   750,
+   740,
+   1220
+  ],
+  "circle": [
+   505,
+   985,
+   230
+  ],
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "anton",
+  "tilt": 2,
+  "text_y": 140,
+  "band": 120,
+  "lines": [
+   {
+    "text": "NOT"
+   },
+   {
+    "text": "50/50?",
+    "color": "#ffb84d"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "PEEK"
+     },
+     {
+      "text": "FIRST",
+      "color": "#ffb84d"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "text": "RIGGED"
+     },
+     {
+      "text": "COIN?",
+      "color": "#ffb84d"
+     }
+    ]
+   }
+  ],
+  "pick": 0,
+  "saturation": 1.1,
+  "contrast": 1.08,
+  "design_note": "Owner 11/12/2026 'identity, not automated': same family (real frame from the video, thick white text + one brand accent); element chosen for this topic: a red ring around the coin sitting heads-up on the thumb (xr049 used an arrow, the rest of the last 5 none), the evidence IS the hook; text on top (a bottom layout left no room under the fist), Anton tilted +2 with an amber '50/50?' (xr049 SG middle, xr048 Anton bottom mint, xr047 SG top, xr046 Anton top without any hook element)."
+ }
+}

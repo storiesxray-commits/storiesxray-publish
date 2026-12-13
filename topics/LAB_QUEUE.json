@@ -227,10 +227,12 @@
     "https://www.uva.nl/en/news/2023/heads-or-tails-pure-chance"
    ],
    "note": "Try it now",
-   "status": "claimed",
+   "status": "done",
    "novelty": 5,
    "claimed_by": "xr050",
-   "claimed_at": "2026-12-12T22:40-03:00"
+   "claimed_at": "2026-12-12T22:40-03:00",
+   "id": "xr050-coin-toss-bias",
+   "done_at": "2026-12-13"
   },
   {
    "rank": 13,

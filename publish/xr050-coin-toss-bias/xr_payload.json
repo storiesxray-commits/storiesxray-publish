@@ -1,0 +1,53 @@
+{
+  "content_id": "xr-050",
+  "repo_id": "xr050-coin-toss-bias",
+  "sha256": "7baf58b50c19f58fe595897ae9bf11730aa8da41914184f168bbb64a3694f533",
+  "file_size_bytes": 21785810,
+  "duration_seconds": 44.209,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 29.986,
+  "video_bit_rate": 3806424,
+  "faststart": true,
+  "title_youtube": "A coin toss isn't 50/50. Peek before you call it.",
+  "description_youtube": "Is a coin toss 50/50? Not quite. A real coin flipped by hand lands on the side that started face up about 50.8% of the time.\n\nIn a study published in the Journal of the American Statistical Association (2025), Frantisek Bartos and 47 other researchers flipped coins 350,757 times, recording which side was up before each toss. Heads and tails came out dead even (50.0%), but the coin landed on its starting side 50.8% of the time, and one flipper hit 60.1%. The reason was predicted in 2007 by Persi Diaconis, Susan Holmes and Richard Montgomery: a flipped coin doesn't just spin, it wobbles (precession), so it spends slightly more of its flight with the starting face up.\n\nSo if someone else is about to flip and you can see the coin: call the side facing up. The edge is small, roughly 1 extra win per 125 calls compared with pure chance, and it only shows over many flips.\n\nThe living room, Jake and the timing bar in the video are illustrations (the bar exaggerates the gap so you can see it). The 350,757 flips, 48 people, 50.8% and 60.1% are from the study.\n\nSources:\nhttps://www.mpi.nl/publications/item3674839/fair-coins-tend-land-same-side-they-started-evidence-350757-flips\nhttps://www.uva.nl/en/news/2023/heads-or-tails-pure-chance\nhttps://arxiv.org/abs/2310.04153\n\n#cointoss #probability #science",
+  "caption_instagram": "A coin toss isn't 50/50: it lands the way it started 50.8% of the time. #cointoss #science",
+  "tags": [
+    "is a coin toss 50/50",
+    "coin flip not 50 50",
+    "coin toss bias",
+    "same side coin flip study",
+    "350757 coin flips",
+    "Bartos coin flip study",
+    "Diaconis coin precession",
+    "how to win a coin toss",
+    "heads or tails trick",
+    "probability in everyday life",
+    "X-Ray Everyday",
+    "animated science short"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Bartoš F. et al. (2025), Fair coins tend to land on the same side they started: Evidence from 350,757 flips, Journal of the American Statistical Association 120(552): 2118-2127, doi 10.1080/01621459.2025.2516210 (record at the Max Planck Institute for Psycholinguistics)",
+      "url": "https://www.mpi.nl/publications/item3674839/fair-coins-tend-land-same-side-they-started-evidence-350757-flips"
+    },
+    {
+      "title": "University of Amsterdam news, 'Heads or tails: pure chance?': 350,757 tosses, 50.8% same side, no lucky side, the Diaconis-Holmes-Montgomery wobble explanation",
+      "url": "https://www.uva.nl/en/news/2023/heads-or-tails-pure-chance"
+    },
+    {
+      "title": "arXiv preprint 2310.04153 (v4, 2025): same-side 0.5077 [0.5060, 0.5094]; heads 0.5001; per-person range 0.487 to 0.601 (Table 1)",
+      "url": "https://arxiv.org/abs/2310.04153"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "18:50",
+  "checks_failed": []
+}

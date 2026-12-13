@@ -1,0 +1,87 @@
+{
+ "lang": "en-us",
+ "tone": "shock",
+ "voice": "xr2",
+ "seed": 5021,
+ "sentences": [
+  [
+   "Stop! That flip is NOT fifty-fifty!",
+   0.05
+  ],
+  [
+   "It's a coin! Heads or tails!",
+   0.05,
+   "jake"
+  ],
+  [
+   "It favors whatever side starts face up.",
+   0.05
+  ],
+  [
+   "So heads is luckier?",
+   0.05,
+   "jake"
+  ],
+  [
+   "Nope, they tie. The STARTING side has the edge.",
+   0.05
+  ],
+  [
+   "[laughs] Says who?",
+   0.05,
+   "jake"
+  ],
+  [
+   "Forty-eight people. Three hundred fifty thousand flips.",
+   0.05
+  ],
+  [
+   "[gasps] For SCIENCE?!",
+   0.05,
+   "jake"
+  ],
+  [
+   "Same side up... [whispers] fifty point eight percent.",
+   0.05
+  ],
+  [
+   "That's barely anything!",
+   0.05,
+   "jake"
+  ],
+  [
+   "One flipper hit sixty percent!",
+   0.05
+  ],
+  [
+   "But WHY? It just spins!",
+   0.05,
+   "jake"
+  ],
+  [
+   "It doesn't just spin. [excited] It WOBBLES.",
+   0.05
+  ],
+  [
+   "Wobbles?!",
+   0.05,
+   "jake"
+  ],
+  [
+   "So the top face stays up longer.",
+   0.05
+  ],
+  [
+   "So I just...",
+   0.05,
+   "jake"
+  ],
+  [
+   "Peek, and call the side facing up. [pause]",
+   0.05
+  ]
+ ],
+ "cast": {
+  "jake": "xr1"
+ }
+}
