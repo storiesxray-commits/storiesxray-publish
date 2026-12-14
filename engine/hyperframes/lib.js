@@ -143,8 +143,48 @@
     const top = -smile * 10 + open * -4, low = 10 + open * 70 + smile * 14;
     return `M-${w} ${-smile * 6} Q0 ${top + smile * 18} ${w} ${-smile * 6} Q0 ${low} -${w} ${-smile * 6}Z`;
   };
+  // ---------- DYNAMICS 2.0 (owner 14/12/2026: "videos más dinámicos en todo sentido") ----------
+  // All pure functions of t. Word times come from window.TIMING (tools/hf_build.py): TIMING[sentence] = [word start s, ...].
+  L.words = (si) => ((window.TIMING || {})[si] || []);
+  L.wordsOf = (list) => [].concat(...[].concat(list).map((i) => L.words(i)));
+  // decaying pulse after each event time: 1 at the event, ~0 after 4*decay. Use it to hit things on the beat of speech.
+  L.pulse = (t, times, decay = 0.16) => { let m = 0, k = -1; times.forEach((x, i) => { if (t >= x) { const v = Math.exp(-(t - x) / decay); if (v > m) { m = v; k = i; } } }); return [m, k]; };
+  // impact shake: decaying, seeded, deterministic. Returns [dx, dy, rotDeg].
+  L.shake = (t, t0, dur = 0.35, amp = 14, seed = 7) => {
+    if (t < t0 || t > t0 + dur) return [0, 0, 0];
+    const u = (t - t0) / dur, e = (1 - u) * (1 - u), w = 2 * Math.PI * 11;
+    return [amp * e * Math.sin(w * (t - t0) + seed), amp * 0.7 * e * Math.sin(w * 1.31 * (t - t0) + seed * 2.1), amp * 0.08 * e * Math.sin(w * 0.9 * (t - t0) + seed)];
+  };
+  // PUNCH-INS: hard reframes inside a scene on the stressed word ("hard cuts belong inside a scene").
+  // Apply to an OUTER wrapper (never the GSAP-animated camera): <g id="sNpunch"><g id="sNcam">...</g></g>
+  // keys: [[t, scale, cx, cy], ...] step changes; each lands 4% large and settles in 0.18 s (spring, no fade).
+  L.punch = (id, t, keys, opt = {}) => {
+    let cur = [1, 540, 960], t0 = -9;
+    for (const k of keys) if (t >= k[0]) { cur = [k[1], k[2] ?? 540, k[3] ?? 960]; t0 = k[0]; }
+    const u = t - t0, settle = u < 0.18 ? 1 + 0.04 * Math.exp(-u / 0.06) * Math.cos(u * 40) : 1;
+    const sc = cur[0] * settle, [dx, dy, r] = opt.shake ? L.shake(t, t0, 0.25, opt.shake) : [0, 0, 0];
+    L.tf(id, `translate(${(540 - cur[1] * sc + dx).toFixed(2)} ${(960 - cur[2] * sc + dy).toFixed(2)}) rotate(${r.toFixed(3)} 540 960) scale(${sc.toFixed(4)})`);
+  };
+  // camera that never sits dead: slow travel between framings + a faint handheld drift (off for "locked" shots).
+  // keys: [[t, scale, cx, cy], ...] interpolated with power2.inOut; drift px (default 6). Apply to an outer wrapper too.
+  L.travel = (id, t, keys, drift = 6, seed = 3) => {
+    let a = keys[0], b = keys[keys.length - 1];
+    for (let i = 0; i < keys.length - 1; i++) if (t >= keys[i][0] && t <= keys[i + 1][0]) { a = keys[i]; b = keys[i + 1]; }
+    const x = L.clamp((t - a[0]) / Math.max(1e-3, b[0] - a[0]), 0, 1), e = x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    const sc = a[1] + (b[1] - a[1]) * e, cx = a[2] + (b[2] - a[2]) * e, cy = a[3] + (b[3] - a[3]) * e;
+    const dx = drift * (Math.sin(t * 0.83 + seed) + 0.5 * Math.sin(t * 2.1 + seed * 3)), dy = drift * 0.8 * (Math.cos(t * 0.71 + seed * 2) + 0.4 * Math.sin(t * 1.7 + seed));
+    L.tf(id, `translate(${(540 - cx * sc + dx).toFixed(2)} ${(960 - cy * sc + dy).toFixed(2)}) scale(${sc.toFixed(4)})`);
+  };
+
   L.personLife = (id, t, o = {}) => {
     const ph = o.phase || 0;
+    // ACTING (Dynamics 2.0): o.speak = sentence index(es) this person says -> a nod / head accent on every word,
+    // alternating sides, plus a bigger beat on stressed words (o.stress = [times]). o.act scales it (default 1).
+    let actY = 0, actR = 0, actS = 1;
+    if (o.speak != null) {
+      const A = o.act ?? 1, [pw, k] = L.pulse(t, L.wordsOf(o.speak), 0.14), [ps] = L.pulse(t, o.stress || [], 0.22);
+      actY = (pw * 7 + ps * 16) * A; actR = (pw * (k % 2 ? 3 : -3.5) + ps * 5) * A; actS = 1 + ps * 0.035 * A;
+    }
     const bt = (t + ph) % 3.1, bl = !o.noBlink && bt < 0.16 ? Math.sin((bt / 0.16) * Math.PI) : 0;
     const lid = Math.max(bl, o.lid || 0);
     const ly = -42 + lid * 84;
@@ -165,9 +205,9 @@
     const br = o.brow || 0; // -1 angry, +1 raised
     L.attr(`${id}-brow0`, "transform", `translate(0 ${-br * 22}) rotate(${-br * 6} -64 -80)`);
     L.attr(`${id}-brow1`, "transform", `translate(0 ${-br * 22}) rotate(${br * 6} 64 -80)`);
-    const breathe = Math.sin(t * 2 + ph) * 3;
-    const tilt = (o.tilt || 0) + Math.sin(t * 0.9 + ph) * 1.5;
-    L.tf(`${id}-head`, `translate(0 ${breathe.toFixed(2)}) rotate(${tilt.toFixed(2)} 0 200)`);
+    const breathe = Math.sin(t * 2 + ph) * 3 + actY;
+    const tilt = (o.tilt || 0) + Math.sin(t * 0.9 + ph) * 1.5 + actR;
+    L.tf(`${id}-head`, `translate(0 ${breathe.toFixed(2)}) rotate(${tilt.toFixed(2)} 0 200) scale(${actS.toFixed(4)})`);
   };
 
   // ---------- FULL-BODY FIGURE (USELESS FACTS, 27/11/2026) ----------

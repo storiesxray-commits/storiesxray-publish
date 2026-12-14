@@ -5,7 +5,7 @@ Automatic checks (python tools/qa.py <id>):
   STYLE   render_style "cartoon" or "hyperframes" (owner 22/11/2026: half the videos in each engine)
   VOICE   ElevenLabs take (no kokoro fallback), word timings complete and in order, narration not cut off
   AUDIO   -14 LUFS +-1, true peak <= -0.9 dBTP, voice over music/SFX >= 6 dB in every shot, audio as long as the picture
-  VIDEO   1080x1920, 30 fps, H.264 + AAC 48 kHz, < 59 s, picture length = narration, no frozen spans >= 0.6 s, no black frames
+  VIDEO   1080x1920, 30 fps (60 fps + bitrate 7-13.5 Mbps + dynamism gate from xr053, QUALITY 2.0), H.264 + AAC 48 kHz, < 59 s, picture length = narration, no frozen spans >= 0.6 s, no black frames
   TEXT    captions = the script words exactly (tags removed), max 3 words / 12 letters per caption, spelling of script, title,
           description, Instagram caption and pinned comment (unknown words must be listed in meta.json "qa_words_ok")
 Then it writes out/<id>/qa_sheet.jpg (one frame every 0.5 s) and out/<id>/qa_mid.jpg (middle of every shot, full size).
@@ -63,11 +63,19 @@ pr = json.loads(run("ffprobe", "-v", "error", "-print_format", "json", "-show_fo
 v = next(s for s in pr["streams"] if s["codec_type"] == "video"); a = next((s for s in pr["streams"] if s["codec_type"] == "audio"), None)
 dur = float(pr["format"]["duration"])
 if (int(v["width"]), int(v["height"])) != (1080, 1920): errs.append("not_1080x1920")
-if v["r_frame_rate"] != "30/1" or abs(int(v.get("nb_frames", 0)) / float(v["duration"]) - 30) > 0.2: errs.append("not_30fps")
+Q2 = xr3.num(VID) >= 53   # QUALITY 2.0 (owner 14/12/2026): 60 fps, high bitrate, dynamism gate (tools/dynamics.py)
+FPS = 60 if Q2 else 30
+if v["r_frame_rate"] != f"{FPS}/1" or abs(int(v.get("nb_frames", 0)) / float(v["duration"]) - FPS) > 0.3: errs.append(f"not_{FPS}fps")
 if v["codec_name"] != "h264": errs.append("not_h264")
 if not a or a["codec_name"] != "aac" or int(a["sample_rate"]) != 48000: errs.append("audio_not_aac_48k")
 if dur >= 59: errs.append("over_59s")
-if int(v.get("bit_rate") or 0) > 5_000_000: errs.append("video_bitrate_over_5mbps")
+if not Q2 and int(v.get("bit_rate") or 0) > 5_000_000: errs.append("video_bitrate_over_5mbps")
+if Q2:
+    if int(v.get("bit_rate") or 0) > 13_500_000: errs.append("video_bitrate_over_13.5mbps")
+    if os.path.getsize(final) > 90e6: errs.append("file_over_90MB(Make limit 100MB)")
+    import dynamics
+    _dy = dynamics.measure(final); notes.append({"dynamics": {k: _dy[k] for k in ("motion_mean", "calm_share", "calm_max_s", "events_per_10s", "event_gap_max_s", "kbps")}})
+    errs += [f"dynamics:{f}" for f in _dy["fails"]]
 if dur < tm["total"] - 0.05: errs.append("picture_shorter_than_narration")
 if a and abs(float(a.get("duration", dur)) - float(v.get("duration", dur))) > 0.15: errs.append("audio_video_length_mismatch")
 lo = run("ffmpeg", "-hide_banner", "-i", final, "-af", "ebur128=peak=true", "-f", "null", "-").stderr

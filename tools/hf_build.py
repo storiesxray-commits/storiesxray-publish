@@ -3,7 +3,7 @@ videos/<id>/ holds script.json, meta.json ("render_style": "hyperframes"), sound
   hyperframes/index.html  the composition (HTML + SVG + GSAP; see engine/hyperframes/README.md)
   hyperframes/shots.json  [{"id": "s1", "start": 0.0}, ...]  scene cuts in seconds (for mix.py, captions and qa.py)
 Steps: 1 narration (voice.py)  2 shots  3 sound mix (mix.py)  4 assemble out/<id>/hf/  5 render (npx hyperframes render)
-       6 encode like build.py (<= 4.8 Mbps, AAC 48 kHz, faststart; a -3 dB limiter so AAC overshoot never breaks the -0.9 dBTP gate)  7 thumbnail  8 review sheet  9 publish package
+       6 encode for YouTube (QUALITY 2.0, 14/12/2026: 60 fps, x264 slow CRF 16, peak 12 Mbps, file < 85 MB for Make's 100 MB limit, no B-frames (A/V start aligned without edit list), closed GOP of half a second, BT.709, AAC 48 kHz, faststart; a -3 dB limiter so AAC overshoot never breaks the -0.9 dBTP gate)  7 thumbnail  8 review sheet  9 publish package
 Usage: python tools/hf_build.py <id> [--no-publish] [--skip-voice] [--reuse-render] [--stills 0.2,3.5,...]  (stills: only snapshots, no render)
        python tools/hf_build.py <id> clean <T>   -> out/<id>/frames/c_<T>.jpg (no subtitles/titles, for tools/thumbnail.py)
 Render time: ~6-7 s of wall clock per second of video (software GL), a 30 s Short ~3.5 min."""
@@ -11,6 +11,7 @@ import argparse, json, os, shutil, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ap = argparse.ArgumentParser(); ap.add_argument("vid"); ap.add_argument("mode", nargs="?", default="build"); ap.add_argument("t", nargs="?")
 ap.add_argument("--no-publish", action="store_true"); ap.add_argument("--skip-voice", action="store_true"); ap.add_argument("--stills", default=""); ap.add_argument("--reuse-render", action="store_true")
+ap.add_argument("--fps", type=int, default=60); ap.add_argument("--no-blur", action="store_true")
 a = ap.parse_args()
 VID, OUT, PY = a.vid, f"{ROOT}/out/{a.vid}", sys.executable
 V = f"{ROOT}/videos/{VID}"; HF = f"{OUT}/hf"; ENG = f"{ROOT}/engine/hyperframes"
@@ -21,7 +22,12 @@ def run(*cmd, **kw): print("$", " ".join(cmd)); subprocess.run(cmd, check=True, 
 def assemble(dst, clean=False):
     if os.path.exists(dst): shutil.rmtree(dst)
     os.makedirs(f"{dst}/assets/fonts")
-    shutil.copy(f"{V}/hyperframes/index.html", f"{dst}/index.html")
+    html = open(f"{V}/hyperframes/index.html", encoding="utf-8").read()
+    # QUALITY 2.0 (owner 14/12/2026): real motion blur on fast movers, 180-degree shutter (film look). A composition
+    # can opt out per subtree with data-motion-blur="off" or set its own attributes on #root.
+    if not a.no_blur and 'id="root"' in html and "data-motion-blur=" not in html.split('id="root"', 1)[1].split(">", 1)[0]:
+        html = html.replace('id="root"', 'id="root" data-motion-blur="on" data-motion-blur-shutter="180" data-motion-blur-events="on"', 1)
+    open(f"{dst}/index.html", "w", encoding="utf-8").write(html)
     for extra in os.listdir(f"{V}/hyperframes"):
         if extra not in ("index.html", "shots.json"):
             s = f"{V}/hyperframes/{extra}"
@@ -70,10 +76,20 @@ run(HFBIN, "lint", cwd=HF)
 if a.stills:
     run(HFBIN, "snapshot", "--at", a.stills, "--no-end", "-o", f"{OUT}/stills", cwd=HF); print("stills in", f"{OUT}/stills"); sys.exit(0)
 raw = f"{OUT}/hf_raw.mp4"
-if not (a.reuse_render and os.path.exists(raw)): run(HFBIN, "render", "-o", raw, cwd=HF)
+# QUALITY 2.0 (owner 14/12/2026): 60 fps, near-lossless intermediate (CRF 10) so the only real compression is the final one
+if not (a.reuse_render and os.path.exists(raw)): run(HFBIN, "render", "-o", raw, "--fps", str(a.fps), "--crf", "10", cwd=HF)
 final = f"{OUT}/{VID}.mp4"
-run("ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-i", f"{OUT}/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "4800k", "-bufsize", "9600k", "-bf", "0", "-pix_fmt", "yuv420p", "-r", "30",
+run("ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-i", f"{OUT}/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-crf", "16", "-maxrate", "12M", "-bufsize", "24M", "-bf", "0", "-g", str(a.fps // 2), "-flags", "+cgop",
+    "-x264-params", "aq-mode=3:deblock=-1,-1", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-r", str(a.fps),
     "-af", "alimiter=limit=0.7:attack=1:release=60:level=false", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-shortest", "-movflags", "+faststart", "-use_editlist", "0", final)
+# Make Core plan: 100 MB per file (fslimit). Hard guard at 85 MB: re-encode at the bitrate that fits.
+if os.path.getsize(final) > 85e6:
+    d_ = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", final]).decode())
+    kb = int(80e6 * 8 / d_ / 1000) - 140
+    tmp = final + ".fit.mp4"
+    run("ffmpeg", "-y", "-loglevel", "error", "-i", final, "-map", "0", "-c:a", "copy", "-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-b:v", f"{kb}k",
+        "-maxrate", f"{kb}k", "-bufsize", f"{2 * kb}k", "-bf", "0", "-g", str(a.fps // 2), "-flags", "+cgop", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-use_editlist", "0", tmp)
+    os.replace(tmp, final)
 shutil.rmtree(f"{OUT}/hf_clean", ignore_errors=True)
 meta = json.load(open(f"{V}/meta.json"))
 if meta.get("thumbnail"): run(PY, "tools/thumbnail.py", VID)

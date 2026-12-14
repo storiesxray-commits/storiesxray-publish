@@ -78,3 +78,19 @@ Payoff que responde la pregunta del hook dentro de la evidencia (o explica por q
 3. Matriz de afirmaciones con fuentes abiertas de verdad. Loops, segundos, red team y gates con los tiempos reales de `out/<id>/timing.json` después de la voz.
 4. `python tools/xr3.py check <id>` en PASS (si un cambio de guion corre las frases, se actualizan los índices `line`). `qa.py` lo vuelve a correr y bloquea si falla.
 5. Al publicar: `python tools/ideas.py advance <idea> produced video_id=<id>` (si la idea venía del banco).
+
+## 12. Calidad de imagen y dinamismo 2.0 (dueño, 14/12/2026: "videos más dinámicos en todo sentido, mucho más virales, mucha mejor calidad de imagen")
+Medición de partida (`tools/dynamics.py` sobre xr040–xr052): **entre 46 % y 69 % del tiempo la imagen está casi quieta**, hay tramos de **4 a 6,6 s sin ningún evento visual**, 4,5–5,9 eventos cada 10 s, ~4 Mbps y 30 fps (con bandas de compresión visibles en los fondos oscuros). Desde **xr053** `qa.py` corre el medidor y cualquier falla = hold.
+
+**Calidad de imagen (automática, `tools/hf_build.py`):** render a **60 fps** con intermedio casi sin pérdida (CRF 10), **desenfoque de movimiento real** (`data-motion-blur="on"`, obturador de 180°, se puede apagar por subárbol con `data-motion-blur="off"`), codificación final para YouTube: x264 slow, CRF 16, pico 12 Mbps, GOP cerrado de medio segundo, BT.709. Tope duro de 85 MB por archivo (Make Core acepta 100 MB). Costo medido: ~+40 % de tiempo de render.
+
+**Gates de dinamismo (medidos sobre el mp4 final, más estrictos que todos los videos anteriores):** nunca más de 1,5 s de imagen quieta · como máximo 40 % del video quieto · nunca más de 3 s sin un evento visual (corte, golpe, reencuadre, revelación) · al menos 6,5 eventos cada 10 s · ≥ 6 Mbps · ≥ 50 fps.
+
+**Cómo se consigue (sin caer en hiperactividad, que también delata "generado"):**
+- **Planos de 1,8–3 s con acción adentro.** Un plano de diálogo de más de 3 s se parte con un reencuadre (`XR.punch`) en la palabra fuerte o con un contraplano.
+- **Los personajes actúan cuando hablan:** `personLife(..., { speak: <índice de frase>, stress: [tiempos de palabras clave], act: 1–1.4 })` da cabeceo y acento en cada palabra, más grande en las palabras clave (en xr052 bajó el tramo quieto máximo de 1,33 s a 0,6 s).
+- **Cámara viva, nunca muerta:** `XR.travel(wrapper, t, [[t, escala, cx, cy], ...], deriva)` en un envoltorio exterior (`<g id="sNlive"><g id="sNcam">`), con viaje entre encuadres y una deriva de mano sutil. `XR.punch` para cortes duros dentro de la escena; `XR.shake` en los impactos. Nunca animar con dos sistemas la misma capa.
+- **Movimientos rápidos de 0,3–0,6 s** con su propia curva (llegadas `expo.out`, cámara `power2.inOut`, salidas `power3.in`); cortar en el cuadro más rápido del movimiento; 3–5 tipos de transición por video, cada una causada por algo en pantalla (zoom a través de un objeto, el objeto se vuelve el mundo, whip, inundación de color). Máximo un tercio de las uniones entre bloques son cortes secos.
+- **Títulos que entran distinto en cada video** (palabra por palabra con blur, tragamonedas, detrás del sujeto…) y quedan quietos al aterrizar: el movimiento pasa al siguiente elemento o a la cámara.
+- **Prohibido como relleno:** flotar, respirar o pulsar en bucle, zoom lento eterno, todo entrando con fade y deslizamiento hacia arriba.
+- Referencia del motor: `node_modules/hyperframes/dist/skills/hyperframes/references/motion.md` y `film.md`.

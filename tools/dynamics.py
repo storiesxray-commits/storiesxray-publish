@@ -1,0 +1,69 @@
+"""Dynamism meter (owner 14/12/2026: "videos más dinámicos en todo sentido, mucho mejor calidad de imagen").
+Measures the finished mp4, not intentions:
+  motion      mean absolute luma change between consecutive frames (0-255 scale, on a 180x320 gray proxy)
+  calm spans  stretches where motion stays under CALM for longer than MAX_CALM s (the viewer sees a still picture)
+  cuts        hard changes (frame diff spikes) -> average and longest time between visual events
+  events/s    cuts + motion peaks: how often something new happens on screen
+  quality     bitrate, fps, and blockiness proxy (8x8 edge energy) of the final encode
+  python tools/dynamics.py <mp4 | id> [--json]      exit 2 when a gate fails (see GATES)"""
+import sys, os, json, subprocess, glob
+import numpy as np
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+W, H = 180, 320
+CALM, MAX_CALM = 1.2, 1.5         # below 1.2/255 average change = looks still; never more than 1.5 s like that
+# calibrated 14/12/2026 on xr040-xr052 (still 46-69 %, gaps 4-6.6 s, 4.5-5.9 events/10 s, ~4 Mbps, 30 fps): every gate is stricter than all of them
+GATES = {"calm_max_s": 1.5, "calm_share_max": 0.40, "event_gap_max_s": 3.0, "events_per_10s_min": 6.5, "bitrate_min_kbps": 6000, "fps_min": 50}
+
+def frames(path):
+    p = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-vf", f"scale={W}:{H},format=gray", "-f", "rawvideo", "-"], capture_output=True)
+    return np.frombuffer(p.stdout, np.uint8).reshape(-1, H, W)
+
+def probe(path):
+    o = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,r_frame_rate,bit_rate,width,height", "-show_entries", "format=duration,bit_rate", "-of", "json", path], capture_output=True, text=True).stdout)
+    v = next(s for s in o["streams"] if s["codec_type"] == "video"); n, d = map(int, v["r_frame_rate"].split("/"))
+    return {"fps": n / d, "w": v["width"], "h": v["height"], "dur": float(o["format"]["duration"]), "kbps": int(v.get("bit_rate") or o["format"]["bit_rate"]) // 1000}
+
+def measure(path):
+    pr = probe(path); f = frames(path).astype(np.int16); fps = pr["fps"]
+    d = np.abs(np.diff(f, axis=0)).mean(axis=(1, 2)) * (fps / 30.0)   # normalise motion to "per 1/30 s" (a 60 fps frame moves half as much)
+    t = np.arange(1, len(f)) / fps
+    calm, runs, start = d < CALM, [], None
+    for i, c in enumerate(calm):
+        if c and start is None: start = i
+        if (not c or i == len(calm) - 1) and start is not None:
+            end = i if not c else i + 1; runs.append(((end - start) / fps, t[start]))
+            start = None
+    long_calm = [(round(l, 2), round(s, 2)) for l, s in runs if l > MAX_CALM]
+    cut_thr = max(18.0, np.percentile(d, 99))
+    cuts = t[d > cut_thr]
+    k = max(1, int(fps * 0.5)); sm = np.convolve(d, np.ones(k) / k, "same")
+    peaks = [t[i] for i in range(1, len(sm) - 1) if sm[i] > sm[i - 1] and sm[i] >= sm[i + 1] and sm[i] > np.median(sm) * 1.6]
+    ev = sorted(set([round(x, 1) for x in list(cuts) + peaks]))
+    merged = [e for i, e in enumerate(ev) if i == 0 or e - ev[i - 1] > 0.4]
+    gaps = np.diff([0.0] + merged + [pr["dur"]])
+    # blockiness proxy: energy on 8-px block borders vs inside (higher = more visible compression blocks)
+    full = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-vf", "select='not(mod(n\\,15))',format=gray", "-vsync", "0", "-f", "rawvideo", "-"], capture_output=True).stdout
+    g = np.frombuffer(full, np.uint8).reshape(-1, pr["h"], pr["w"]).astype(np.int16)
+    dx = np.abs(np.diff(g, axis=2)).mean(axis=(0, 1)); block = float(dx[7::8].mean() / max(1e-6, dx.mean()))
+    r = {"file": os.path.relpath(path, ROOT), **pr, "motion_mean": round(float(d.mean()), 2), "calm_share": round(float(calm.mean()), 3),
+         "calm_max_s": round(max([l for l, _ in runs] or [0]), 2), "calm_spans_over_limit": long_calm, "cuts": len(cuts),
+         "events": len(merged), "events_per_10s": round(len(merged) / pr["dur"] * 10, 1), "event_gap_max_s": round(float(gaps.max()), 2),
+         "blockiness": round(block, 3)}
+    fails = []
+    if r["calm_max_s"] > GATES["calm_max_s"]: fails.append(f"still_for_{r['calm_max_s']}s_at_{max(runs)[1]:.1f}s")
+    if r["calm_share"] > GATES["calm_share_max"]: fails.append(f"still_{r['calm_share']*100:.0f}%_of_video")
+    if r["event_gap_max_s"] > GATES["event_gap_max_s"]: fails.append(f"{r['event_gap_max_s']}s_without_a_visual_event")
+    if r["events_per_10s"] < GATES["events_per_10s_min"]: fails.append(f"only_{r['events_per_10s']}_visual_events_per_10s")
+    if pr["kbps"] < GATES["bitrate_min_kbps"]: fails.append(f"bitrate_{pr['kbps']}kbps_below_{GATES['bitrate_min_kbps']}")
+    if pr["fps"] < GATES["fps_min"]: fails.append(f"fps_{pr['fps']:.0f}_below_{GATES['fps_min']}")
+    r["fails"] = fails
+    return r
+
+if __name__ == "__main__":
+    a = sys.argv[1]
+    path = a if a.endswith(".mp4") else (glob.glob(f"{ROOT}/out/{a}*/{a}*.mp4") + glob.glob(f"{ROOT}/publish/{a}*/video.mp4"))[0]
+    r = measure(path)
+    if "--json" in sys.argv: print(json.dumps(r))
+    else:
+        for k, v in r.items(): print(f"{k:22s} {v}")
+    sys.exit(2 if r["fails"] else 0)

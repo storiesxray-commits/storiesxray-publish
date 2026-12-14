@@ -39,3 +39,10 @@ El personaje de la marca va en 3D real con `assets/x01.bundle.js` (lo copia `hf_
 - **Degradados (`url(#id)`) dentro de una escena oculta** no se pintan en las otras: los `defs` compartidos van en el `<svg id="gdefs">` fuera de las escenas.
 - **El margen de la voz** (`qa.py` voice_margin ≥ 6 dB) falla en escenas con susurro: bajar efectos y "whoosh" de corte ahí.
 - Pelo largo: el rig dibuja el flequillo encima de la cabeza; si una cara "parece pelada", revisar el `hairStyle`.
+
+## Dinamismo 2.0 (14/12/2026) — ver topics/SYSTEM_3.md §12
+- `XR.personLife(id, t, { speak: 3, stress: [w(3, 2)], act: 1.2, ... })`: actuación en cada palabra de la frase 3, golpe más grande en las palabras clave.
+- `XR.travel("sNlive", t, [[t0, 1, 540, 960], [t1, 1.06, 560, 930]], 6)`: cámara que viaja entre encuadres con deriva de mano. Va en un envoltorio exterior: `<g id="sNlive"><g id="sNcam">…</g></g>` (el `sNcam` sigue con su GSAP/cam()).
+- `XR.punch("sNlive", t, [[t, 1.25, cx, cy], ...], { shake: 10 })`: reencuadres duros dentro de la escena que caen 4 % grandes y se asientan en 0,18 s.
+- `XR.shake(t, t0, dur, amp)` → `[dx, dy, rot]` para impactos. `XR.pulse(t, tiempos)` para golpear cosas al ritmo de la voz (`XR.words(i)` = inicios de palabra de la frase i).
+- `hf_build.py` pone `data-motion-blur="on"` (180°) en `#root` y renderiza a 60 fps: no escribir animaciones atadas a "cuadros", solo a segundos.
