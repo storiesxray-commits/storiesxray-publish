@@ -1,0 +1,611 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md. Fill every field honestly; xr3.py check audits it.",
+ "idea_id": "I000072",
+ "topic": "Why the second hand freezes when you look at a clock",
+ "central_question": "Why does a clock's second hand seem to freeze the moment you look at it?",
+ "duration_estimated_s": 42,
+ "duration_real_s": 45.75,
+ "hook_lab": {
+  "chosen": "I looked. The clock FROZE!",
+  "why": "Witness exclamation over the evidence itself: frame 0 already shows the red hand stuck on 12, everyone has lived it, the line is 5 words and carries the macroloop (why?); it has no number, so it cannot overclaim. Numbers (3 a second, +120 ms) are saved as rewards inside the video.",
+  "hooks": [
+   {
+    "text": "I looked. The clock FROZE!",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "The second hand stops when you look. It's not the clock.",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "Your brain just rewrote the last tenth of a second.",
+    "architecture": "unsettling_reveal"
+   },
+   {
+    "text": "You're blind three times a second. You never noticed.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "Look at a clock right now. Watch the first tick.",
+    "architecture": "instant_experiment"
+   },
+   {
+    "text": "Every glance, your brain pastes time backwards.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "Why does the first second last longer than the rest?",
+    "architecture": "paradox"
+   },
+   {
+    "text": "A Nature study caught your brain faking time.",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "That frozen second hand is your eyes covering a blackout.",
+    "architecture": "creepy_phenomenon"
+   },
+   {
+    "text": "Your eyes don't glide. They jump, and go dark.",
+    "architecture": "sensory_experience"
+   },
+   {
+    "text": "The clock isn't broken. Your sense of now is.",
+    "architecture": "perspective_shift"
+   },
+   {
+    "text": "You've seen this a thousand times and nobody told you why.",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "Stare, look away, look back: time stalls.",
+    "architecture": "visual_demo"
+   },
+   {
+    "text": "What if every second you see is edited?",
+    "architecture": "existential_question"
+   },
+   {
+    "text": "Kids think the clock is magic. They're half right.",
+    "architecture": "childhood_identification"
+   },
+   {
+    "text": "Your brain adds 120 ms you never lived.",
+    "architecture": "new:invented_time"
+   },
+   {
+    "text": "Psychologists timed the lie your eyes tell every jump.",
+    "architecture": "true_story"
+   },
+   {
+    "text": "The tick that lasts too long is a cover-up.",
+    "architecture": "documented_mystery"
+   },
+   {
+    "text": "Three blind spots a second, and you call it seeing.",
+    "architecture": "contextual_warning"
+   },
+   {
+    "text": "Your phone's stopwatch does it too. Glance at it.",
+    "architecture": "tech_reveal"
+   },
+   {
+    "text": "The stuck second hand is the only honest clock in your day.",
+    "architecture": "emotional_inversion"
+   },
+   {
+    "text": "Your brain backdates every look you take.",
+    "architecture": "new:backdating"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "Extreme close-up of a brass wall clock, red second hand stuck on 12 inside a mint X-ray reticle, red glow on the face, IT FROZE?! in thick type",
+  "verbal": "Jess, gasping: I looked. The clock FROZE!",
+  "audio": "sub hit on frame 0, quiet room tone and no ticking (the hand is stuck)",
+  "emotional": "uncanny recognition: that happened to me",
+  "cognitive": "contradiction: a working clock that does not move",
+  "motion": "slow push-in and tilt toward the hand, reticle pulsing"
+ },
+ "windows": {
+  "0-0.3": "stuck red hand + reticle + IT FROZE?! read instantly without sound",
+  "0.3-1": "gasping voice makes it a question: why did it stop?",
+  "1-2": "FROZE hits with a jolt; clear the video is about the clock freezing",
+  "2-3": "the hand finally ticks: promise that there is a hidden reason",
+  "3-5": "first reward: it never stopped, your brain stretched the first second (time ribbon stretches)",
+  "first_reward_s": 4.4
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "Why did the second hand freeze when I looked?",
+   "open_s": 0,
+   "close_s": 38.5,
+   "promise": "the brain does something to time",
+   "reward": "it pastes the landing image backward over the blind jump, measured at about +120 ms"
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "Why would the brain stretch a second?",
+   "open_s": 6.5,
+   "close_s": 12.4,
+   "promise": "a reason exists",
+   "reward": "because a moment before you were nearly blind"
+  },
+  {
+   "id": "L2",
+   "type": "conceptual",
+   "question": "Where does the missing time of the jump go?",
+   "open_s": 18.7,
+   "close_s": 29.4,
+   "promise": "we'll see the gap filled",
+   "reward": "the image is pasted backward over the jump"
+  },
+  {
+   "id": "L3",
+   "type": "consequence",
+   "question": "Does this happen every time?",
+   "open_s": 38.6,
+   "close_s": 44.6,
+   "promise": "an answer about daily life",
+   "reward": "every jump, all day; the clock only shows the seam"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": [
+    1,
+    9
+   ],
+   "claim": "When the eyes jump to a target the brain extends the target's image backwards in time to just before the eye movement began, so the first moment seems longer (chronostasis).",
+   "source_url": "https://www.neuroscience.ox.ac.uk/publications/368895",
+   "evidence": "Yarrow et al. 2001 Nature abstract: the percept of the saccade target is extended backwards in time to just before the onset of the saccade",
+   "study_type": "psychophysics experiment",
+   "quality": "high (Nature, replicated by the same group and others)",
+   "limitations": "lab tasks with counters and LEDs, not wall clocks",
+   "interpretation": "the 'freeze' is the stretched first tick, illustrated with a clock",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": [
+    3,
+    5
+   ],
+   "claim": "The eyes make about three quick jumps (saccades) a second and visual sensitivity drops during each one.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4628122",
+   "evidence": "Frost & Niemeier 2015: saccades about three times per second; sensitivity drops during saccades",
+   "study_type": "introduction of an experimental paper (consensus statement)",
+   "quality": "good",
+   "limitations": "'blind' is reduced sensitivity, so the script says 'nearly blind'; rate varies by task",
+   "interpretation": "about three, nearly blind",
+   "epistemic": "CONSENSO CIENTÍFICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": 11,
+   "claim": "In the 2001 Nature study people overestimated how long they saw the first post-saccade stimulus by about 120 ms.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1266050",
+   "evidence": "Yarrow et al. 2004 (J Cogn Neurosci) on Yarrow et al. 2001 Nature: subjects overestimated the time they had seen the saccadic target by about 120 ms",
+   "study_type": "psychophysics experiment",
+   "quality": "high",
+   "limitations": "average figure; grows with saccade size",
+   "interpretation": "'about 120 milliseconds', on screen 'ABOUT +120 ms'",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "line": 13,
+   "claim": "The effect occurs every time we move the eyes but is only noticed with an external time reference like a clock.",
+   "source_url": "https://www.neuroscience.ox.ac.uk/publications/368895",
+   "evidence": "Yarrow et al. 2001 abstract: this occurs every time we move the eyes but it is only perceived when an external time reference alerts us",
+   "study_type": "authors' interpretation of experimental results",
+   "quality": "high",
+   "limitations": "interpretation of the authors, consistent with later work",
+   "interpretation": "'Every jump, all day. The clock just shows you the seam.'",
+   "epistemic": "TEORÍA CIENTÍFICA",
+   "confidence": "medium-high",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0,
+   "t1": 2.8,
+   "sees": "stuck red hand, reticle, IT FROZE?!",
+   "hears": "Jess gasps 'I looked. The clock FROZE!'",
+   "understands": "the clock seemed to stop",
+   "open_question": "why did it freeze?",
+   "new_info": "",
+   "emotion": "uncanny recognition",
+   "visual_aid": "reticle on the hand",
+   "device": "Freeze & Measure",
+   "exit_risk": "low: evidence on frame 0",
+   "reward": ""
+  },
+  {
+   "t0": 2.8,
+   "t1": 4.3,
+   "sees": "X-ray clock ticking normally, time ribbon 1s-4s",
+   "hears": "'It didn't. Your brain...'",
+   "understands": "it never stopped",
+   "open_question": "what did the brain do?",
+   "new_info": "the clock never stopped",
+   "emotion": "surprise",
+   "visual_aid": "IT NEVER STOPPED chip",
+   "device": "Reality Freeze",
+   "exit_risk": "low: flash + scan cut",
+   "reward": "it didn't stop"
+  },
+  {
+   "t0": 4.3,
+   "t1": 6.42,
+   "sees": "first block stretches in mint, STRETCHED",
+   "hears": "'stretched that first second'",
+   "understands": "the first second felt longer",
+   "open_question": "why stretch it?",
+   "new_info": "the first second is stretched",
+   "emotion": "curiosity",
+   "visual_aid": "time ribbon",
+   "device": "Number Glitch",
+   "exit_risk": "low",
+   "reward": "first reward"
+  },
+  {
+   "t0": 6.42,
+   "t1": 9.3,
+   "sees": "rack focus from the clock to Jess, crash zoom on WHY",
+   "hears": "'Stretched it?! WHY?!'",
+   "understands": "she asks what we ask",
+   "open_question": "why?",
+   "new_info": "",
+   "emotion": "indignation",
+   "visual_aid": "rack focus",
+   "device": "crash zoom",
+   "exit_risk": "medium: reaction beat, kept under 3 s",
+   "reward": ""
+  },
+  {
+   "t0": 9.3,
+   "t1": 12.74,
+   "sees": "giant eye, iris jumps, reflection smears, world goes dark, NEARLY BLIND",
+   "hears": "whisper: 'a moment before, you were nearly blind'",
+   "understands": "during an eye jump vision shuts down",
+   "open_question": "blind?",
+   "new_info": "sensitivity drops during the jump",
+   "emotion": "creepy",
+   "visual_aid": "eye outline in mint",
+   "device": "whisper + darkness",
+   "exit_risk": "low: creepy turn",
+   "reward": "reason found"
+  },
+  {
+   "t0": 12.74,
+   "t1": 13.8,
+   "sees": "Jess shouting BLIND?! hands up, speed lines",
+   "hears": "'BLIND?!'",
+   "understands": "the stakes",
+   "open_question": "how often?",
+   "new_info": "",
+   "emotion": "shock",
+   "visual_aid": "crash zoom",
+   "device": "flash",
+   "exit_risk": "low: 1 s",
+   "reward": ""
+  },
+  {
+   "t0": 13.8,
+   "t1": 16.4,
+   "sees": "mint dots jump around the room 3 a second, 3x JUMPS A SECOND",
+   "hears": "'about three times a second'",
+   "understands": "we jump 3 times a second",
+   "open_question": "what happens to the blur?",
+   "new_info": "about three saccades a second",
+   "emotion": "awe",
+   "visual_aid": "saccade path",
+   "device": "Network Bloom",
+   "exit_risk": "low",
+   "reward": "number"
+  },
+  {
+   "t0": 16.4,
+   "t1": 18.62,
+   "sees": "film strip; blur frames crossed out and dropped",
+   "hears": "'your brain hides every blur'",
+   "understands": "the blur is cut",
+   "open_question": "so there is a gap?",
+   "new_info": "the brain hides the blur",
+   "emotion": "intrigue",
+   "visual_aid": "film strip",
+   "device": "Ghost film",
+   "exit_risk": "low",
+   "reward": "blur hidden"
+  },
+  {
+   "t0": 18.62,
+   "t1": 20.95,
+   "sees": "Jess staring at the black gap with a ?",
+   "hears": "'So where does that time go?!'",
+   "understands": "there is missing time",
+   "open_question": "where does it go?",
+   "new_info": "",
+   "emotion": "curiosity",
+   "visual_aid": "gap in the film",
+   "device": "dolly",
+   "exit_risk": "medium: question beat, short",
+   "reward": ""
+  },
+  {
+   "t0": 20.95,
+   "t1": 24.15,
+   "sees": "POV whip-pan to the window and back; the hand holds",
+   "hears": "'Try it: look away, then snap back'",
+   "understands": "the viewer can test it",
+   "open_question": "does it stall for me?",
+   "new_info": "how to see it yourself",
+   "emotion": "play",
+   "visual_aid": "TRY IT, arrows",
+   "device": "whip-pans",
+   "exit_risk": "low: interactive",
+   "reward": ""
+  },
+  {
+   "t0": 24.15,
+   "t1": 25.45,
+   "sees": "low angle clock, hand stuck then ticks, Jess gasps",
+   "hears": "'It stuck AGAIN!'",
+   "understands": "the test works",
+   "open_question": "why?",
+   "new_info": "",
+   "emotion": "delight",
+   "visual_aid": "mint ring pulse",
+   "device": "eerie no-tick hold",
+   "exit_risk": "low",
+   "reward": "it works"
+  },
+  {
+   "t0": 25.45,
+   "t1": 27.5,
+   "sees": "match cut from the clock into a film frame; copy lifts",
+   "hears": "'Your brain pastes what you landed on'",
+   "understands": "the brain copies the landing image",
+   "open_question": "pastes where?",
+   "new_info": "the image is copied",
+   "emotion": "intrigue",
+   "visual_aid": "film timeline",
+   "device": "match cut + X-ray",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 27.5,
+   "t1": 29.5,
+   "sees": "copy slides backward and fills the JUMP gap, PASTED BACKWARD",
+   "hears": "'backward, over the jump'",
+   "understands": "the gap is filled with the clock",
+   "open_question": "",
+   "new_info": "antedating over the saccade",
+   "emotion": "aha",
+   "visual_aid": "film timeline",
+   "device": "paste animation",
+   "exit_risk": "low",
+   "reward": "mechanism"
+  },
+  {
+   "t0": 29.5,
+   "t1": 31.95,
+   "sees": "VHS rewind on Jess, RGB split",
+   "hears": "'It edits the PAST?!'",
+   "understands": "consequence: perception is edited",
+   "open_question": "how much?",
+   "new_info": "",
+   "emotion": "shock",
+   "visual_aid": "REWIND OSD",
+   "device": "rewind",
+   "exit_risk": "medium: reaction beat with new visual",
+   "reward": ""
+  },
+  {
+   "t0": 31.95,
+   "t1": 34.2,
+   "sees": "lab silhouette, eye jumps from + to a counter, NATURE 2001",
+   "hears": "'In a 2001 Nature study'",
+   "understands": "a real experiment measured it",
+   "open_question": "by how much?",
+   "new_info": "2001 Nature study",
+   "emotion": "credibility",
+   "visual_aid": "eye arc, screens",
+   "device": "schematic lab",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 34.2,
+   "t1": 36.0,
+   "sees": "first number bar fills, the lab dims into silence",
+   "hears": "'that first moment lasted about'",
+   "understands": "they timed the first number",
+   "open_question": "how much?",
+   "new_info": "first number timed",
+   "emotion": "suspense",
+   "visual_aid": "1ST NUMBER bar",
+   "device": "silence before the number",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 36.0,
+   "t1": 38.58,
+   "sees": "+120 ms giant with glitch; REAL vs FELT bars",
+   "hears": "'120 milliseconds too long'",
+   "understands": "the measured amount",
+   "open_question": "does it happen always?",
+   "new_info": "about +120 ms",
+   "emotion": "awe",
+   "visual_aid": "bars",
+   "device": "Number Glitch",
+   "exit_risk": "low",
+   "reward": "the number"
+  },
+  {
+   "t0": 38.58,
+   "t1": 40.5,
+   "sees": "Jess, eyes darting, +1 marks",
+   "hears": "'Every single time?'",
+   "understands": "new question: always?",
+   "open_question": "always?",
+   "new_info": "",
+   "emotion": "unease",
+   "visual_aid": "+1 ticks",
+   "device": "eye darts",
+   "exit_risk": "medium: short question",
+   "reward": ""
+  },
+  {
+   "t0": 40.5,
+   "t1": 42.9,
+   "sees": "jumps bloom across the whole room",
+   "hears": "'Every jump, all day.'",
+   "understands": "it never stops",
+   "open_question": "",
+   "new_info": "happens with every eye jump",
+   "emotion": "awe",
+   "visual_aid": "network of jumps",
+   "device": "Network Bloom",
+   "exit_risk": "low",
+   "reward": "scale"
+  },
+  {
+   "t0": 42.9,
+   "t1": 45.75,
+   "sees": "push into the clock, the hand lands on 12 and holds, mint seam, THE SEAM",
+   "hears": "'The clock just shows you the seam.'",
+   "understands": "the clock only reveals what is always there",
+   "open_question": "",
+   "new_info": "the clock is the only time reference that shows it",
+   "emotion": "aha + rewatch",
+   "visual_aid": "seam line",
+   "device": "echo of frame 0",
+   "exit_risk": "low",
+   "reward": "payoff"
+  }
+ ],
+ "payoff": {
+  "type": "mechanism + measured number + perspective",
+  "answers_macroloop": "The clock never froze: the brain pasted the clock image backward over the blind eye jump, about 120 ms, and it does that with every jump.",
+  "text": "Every jump, all day. The clock just shows you the seam."
+ },
+ "rewatch": {
+  "used": true,
+  "how": "the last shot pushes into the same clock as frame 0 and the hand lands on 12 and holds, so the loop restarts on IT FROZE?!"
+ },
+ "share_reason": "a test anyone can do right now in front of a clock, plus the creepy fact that the brain edits every glance",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 14,
+   "verbal_hook": 13,
+   "curiosity": 14,
+   "universal_identification": 9,
+   "originality": 8,
+   "microhook_capacity": 9,
+   "payoff": 9,
+   "educational_depth": 5,
+   "audiovisual_potential": 4,
+   "emotional_shareable": 4
+  },
+  "penalties": [
+   {
+    "reason": "stopped clock illusion has circulated online for years",
+    "points": 2
+   },
+   {
+    "reason": "long bucket (45 s) asks more patience",
+    "points": 1
+   }
+  ],
+  "total": 86
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "two reaction beats close together (WHY?! then BLIND?!) could feel like padding",
+   "change": "BLIND?! cut to 1.06 s with a crash zoom; the whisper scene between them carries the darkness reveal"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "'you were blind' overstates saccadic suppression",
+   "change": "script says 'nearly blind'; description explains sensitivity drops"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "the study segment is 6.6 s of one setting",
+   "change": "split in three beats: eye jump + chip, number bar + silence, +120 ms glitch + REAL/FELT bars"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "the hook has no number, weaker than a figure",
+   "change": "kept the witness line because frame 0 shows the evidence; numbers placed at 15 s and 36 s as rewards"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "'pastes it backward' is abstract",
+   "change": "film strip timeline with a black JUMP frame filled by a copied clock frame and a TIME arrow"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "first S12 draft had +120 ms overlapping the lab screens and running past x 930",
+   "change": "lab dims to 12 % when the number lands, number set at 188 px inside the safe area, silence before it"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "a night room could look like the xr047 hotel palette",
+   "change": "plum wallpaper, brass and mustard palette never used before; mint only for X-ray layers"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "the try-it beat is also in xr050 and xr051 endings",
+   "change": "here it is a mid-video POV whip-pan test, not the ending; the ending is the seam echo of frame 0"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "6.4-9.3 reaction beat",
+  "18.6-21 question beat",
+  "long bucket 45 s"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "04_first_frame": "pass",
+  "05_first_second": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "17_audiovisual": "pass",
+  "18_sound": "pass",
+  "19_sync": "pass",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "22_technical": "pass",
+  "23_identity": "pass",
+  "24_final_editorial": "pass"
+ }
+}

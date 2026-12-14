@@ -1,0 +1,230 @@
+{
+  "render_style": "hyperframes",
+  "language": "en-US",
+  "category": "Education",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
+  ],
+  "series": "X-Ray Everyday",
+  "title": "Why the second hand freezes when you look at a clock",
+  "description": "Why the second hand freezes when you look at a clock (and why the clock is fine). Glance at a ticking clock and the first second often seems to hang there, longer than the rest. The clock is fine. It's the stopped clock illusion, also called chronostasis.\n\nYour eyes don't glide, they jump: quick movements called saccades, about three a second. During each jump your vision is turned down so you don't see the blur. To hide that gap, your brain takes the image you land on and extends it backwards in time, to just before your eyes started moving. So the first tick you see gets extra time.\n\nIn a 2001 study in Nature, Kielan Yarrow, Patrick Haggard and colleagues measured it: people overestimated how long they had seen the first number after an eye jump by about 120 milliseconds, and the effect was bigger for longer jumps. The authors say it happens every time we move our eyes; a clock is just the one thing that lets us notice.\n\nTry it: look away from a clock with a second hand, then snap your eyes back to it. The first tick seems to stall.\n\nJess, the living room, the film strip and the X-ray drawings are illustrations; the measured effect (about 120 ms, the image extended back to the start of the eye jump, about three eye jumps a second) is from the sources below.\n\nSources:\nhttps://www.neuroscience.ox.ac.uk/publications/368895\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC1266050\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4628122\nhttps://www.popsci.com/science/why-do-clock-hands-seem-to-slow-down\nhttps://ideas.repec.org/a/nat/nature/v414y2001i6861d10.1038_35104551.html\n\n#brain #psychology #science",
+  "tags": [
+    "why the second hand freezes when you look at a clock",
+    "stopped clock illusion",
+    "why does the second hand freeze",
+    "chronostasis",
+    "clock seems to stop when you look at it",
+    "saccades",
+    "saccadic suppression",
+    "brain fills in time",
+    "Yarrow 2001 Nature",
+    "how your brain edits time",
+    "perception science",
+    "X-Ray Everyday",
+    "animated science short"
+  ],
+  "pinned_comment": "Try it right now: look away from a clock with a second hand, then snap your eyes back. Did the first tick stall for you?",
+  "caption_instagram": "The clock didn't freeze. Your brain pasted time backwards. #brain #science",
+  "human_angle": "Turns the tiny moment everyone has had, a second hand that seems stuck when you glance at it, into a look at what the eyes really send (three blind jumps a second) and the measured trick the brain uses to hide them (about 120 ms pasted backwards, Nature 2001), with a test the viewer can do on the spot.",
+  "promise_check": "0:00 the red second hand stuck on 12 with IT FROZE?! (title: the second hand freezes); 0:03-0:06 it never stopped, the first second is stretched; 0:09-0:13 during an eye jump you are nearly blind; 0:14-0:18 three jumps a second, the blur is hidden; 0:21-0:25 try it: look away, snap back, it sticks again; 0:25-0:29 the brain pastes the landing image backwards over the jump (title answered: why); 0:32-0:38 Nature 2001: about +120 ms; 0:40-0:45 it happens with every jump, the clock only shows the seam.",
+  "sources": [
+    {
+      "title": "Yarrow, Haggard, Heal, Brown & Rothwell (2001), 'Illusory perceptions of space and time preserve cross-saccadic perceptual continuity', Nature 414, 302-305 (abstract, Oxford Neuroscience): the brain extends the percept of the saccade target backwards in time to just before the onset of the saccade; this occurs every time we move the eyes but is only perceived when an external time reference (a clock) alerts us",
+      "url": "https://www.neuroscience.ox.ac.uk/publications/368895"
+    },
+    {
+      "title": "Yarrow, Johnson, Haggard & Rothwell (2004), Journal of Cognitive Neuroscience 16(5): 839-847 (PMC): summarizes the 2001 Nature study, 'subjects overestimated the time they had seen the saccadic target by about 120 ms'; the size of the illusion grows with saccade duration",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1266050"
+    },
+    {
+      "title": "Frost & Niemeier (2015), 'Suppression and reversal of motion perception around the time of the saccade', Frontiers in Systems Neuroscience 9:143 (PMC): humans make quick saccadic eye movements about three times per second and visual sensitivity drops during saccades",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4628122"
+    },
+    {
+      "title": "Popular Science (7 Dec 2023), 'Why do clock hands seem to slow down?': the stopped clock illusion, the second hand can seem to stay still for more than a second; Kielan Yarrow (City, University of London) explains it",
+      "url": "https://www.popsci.com/science/why-do-clock-hands-seem-to-slow-down"
+    },
+    {
+      "title": "Nature 414, 302-305 (2001), bibliographic record with DOI 10.1038/35104551 (RePEc/IDEAS)",
+      "url": "https://ideas.repec.org/a/nat/nature/v414y2001i6861d10.1038_35104551.html"
+    }
+  ],
+  "qa_words_ok": [
+    "yarrow",
+    "haggard",
+    "rothwell",
+    "niemeier",
+    "chronostasis",
+    "saccades",
+    "saccade",
+    "saccadic",
+    "jess",
+    "popsci",
+    "kielan"
+  ],
+  "experiment": {
+    "engine": "hyperframes",
+    "universe": "X-Ray Everyday",
+    "format": "lab",
+    "lab_id": "T05",
+    "topic_type": "perception",
+    "duration_bucket": "long",
+    "duration_s": 45.75,
+    "x01": "none",
+    "hook_type": "witness_exclamation_over_evidence",
+    "technique": "Reality Freeze + Freeze & Measure + Ghost film strip + Number Glitch + Network Bloom",
+    "loop": false,
+    "cta": "none",
+    "voice": "xr1",
+    "tone": "mystery",
+    "opening": "frozen_second_hand_ecu_reticle",
+    "ending": "network_bloom_push_into_clock_seam",
+    "voices": [
+      "xr1",
+      "xr9"
+    ],
+    "multi_voice": true
+  },
+  "brand": {
+    "score": 91,
+    "score_detail": {
+      "identification": 5,
+      "surprise": 5,
+      "novelty": 5,
+      "evidence": 5,
+      "visual": 5,
+      "share": 4,
+      "differentiation": 4
+    },
+    "x01": "none",
+    "narrator": "xr1",
+    "technique": "Reality Freeze + Freeze & Measure + Ghost film strip + Number Glitch + Network Bloom",
+    "palette": "Night living room: plum striped wallpaper, plum wainscot with brass rail, a brass wall clock with a cream face and red second hand, a brass floor lamp, a moonlit window with wine curtains, slate-blue sofa; Jess in a mustard sweater with gold hoops; graphite + X-Ray Mint for the X-ray layers (clock, film strip, the eye outline, the jumps); Warm Signal amber for TRY IT and the first number; pink for Jess's captions",
+    "voices": {
+      "narrator": "xr1",
+      "jess": "xr9"
+    },
+    "craft_score": {
+      "rounds": [
+        7.9,
+        8.55,
+        8.3
+      ],
+      "final": 8.3,
+      "verdict": "Three fresh reviewers. R1 FAIL 7.9 (typography 6): s10 film strip and WHAT YOUR EYES SENT past x 930, cropped text during the s10 match-cut zoom, lab layer left at 15% behind +120 ms, micro-labels 18-24 px, blob in frame 0 -> strip resized and labels faded in after the zoom, lab fades to 0, every label >= 34 px, blob removed, thicker subtitle stroke, Jess un-cropped in s9, mint dust parallax on the X-ray shots, +120 ms set inside the safe area. R2 FAIL 8.55 on one defect: open 'tail' outline of the lab silhouette -> closed bust; nits fixed (+1 ticks 62 px, label contrast, 1s label off the dashed edge). R3 PASS 8.3 (hook 8, clarity 8, reveal 9, writing 8, direction 8, type 8, Exi 10, sound 8 unheard, ending 8, share 8); nits left: a few secondary labels small, reticle shrinking onto the 12 before the first cut, +1 meaning implicit, monitor stand tick."
+    }
+  },
+  "everyday": {
+    "concept": "When you glance at a ticking clock the first second seems to last longer because the brain extends the image you land on backwards in time over the eye jump (about 120 ms, Yarrow et al., Nature 2001).",
+    "emotion": "'it froze?!', then 'blind?!', then 'it did it again', then 'it edits the past?!', then 'every jump, all day'",
+    "question": "Why does the second hand freeze when you look at a clock?",
+    "phenomenon": "Saccadic chronostasis (antedating of the post-saccadic percept to cover saccadic suppression)",
+    "evidence": [
+      "https://www.neuroscience.ox.ac.uk/publications/368895",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC1266050"
+    ],
+    "closing_line": "Every jump, all day. The clock just shows you the seam.",
+    "human_angle": "A glance at a clock reveals that the brain edits every second you see."
+  },
+  "seo": {
+    "keyword": "why the second hand freezes when you look at a clock",
+    "playlist": "X-Ray Everyday: your brain's hidden edits",
+    "title_alts": [
+      "The stopped clock illusion, explained",
+      "Your brain pastes time backwards (every time you look)"
+    ],
+    "questions": [
+      {
+        "q": "Why does the second hand seem to stop when I look at a clock?",
+        "a": "It is chronostasis: when your eyes jump to the clock, your brain extends the first image backwards in time to cover the jump, so the first tick seems longer (about 120 ms in Yarrow et al., Nature 2001)."
+      },
+      {
+        "q": "Are we blind during eye movements?",
+        "a": "Not fully, but visual sensitivity drops during saccades (saccadic suppression), and we make about three a second, so the brain hides the blur."
+      },
+      {
+        "q": "Does chronostasis happen all the time?",
+        "a": "According to the 2001 Nature study it happens every time we move our eyes; we only notice it when something like a clock gives us a time reference."
+      }
+    ],
+    "demand": [
+      {
+        "query": "stopped clock illusion",
+        "evidence": "Evergreen perception question covered by Popular Science (2023)",
+        "url": "https://www.popsci.com/science/why-do-clock-hands-seem-to-slow-down"
+      },
+      {
+        "query": "why does the second hand freeze",
+        "evidence": "Classic question answered by the 2001 Nature study",
+        "url": "https://www.neuroscience.ox.ac.uk/publications/368895"
+      }
+    ]
+  },
+  "thumbnail": {
+    "time": 23.75,
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "protect": [
+      260,
+      400,
+      820,
+      1000
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "glow": false,
+    "font": "anton",
+    "tilt": 0,
+    "text_y": 1130,
+    "band": 140,
+    "lines": [
+      {
+        "text": "IT FROZE?"
+      },
+      {
+        "text": "NO. BLIND.",
+        "color": "#86E8DB"
+      }
+    ],
+    "variants": [
+      {},
+      {
+        "lines": [
+          {
+            "text": "+120 ms"
+          },
+          {
+            "text": "PASTED BACK",
+            "color": "#86E8DB"
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "text": "LOOK AWAY."
+          },
+          {
+            "text": "LOOK BACK.",
+            "color": "#86E8DB"
+          }
+        ]
+      }
+    ],
+    "pick": 0,
+    "saturation": 1.1,
+    "contrast": 1.08,
+    "design_note": "Owner 11/12/2026 'identity, not automated': same family (real frame from the video, thick white text + one brand accent); element chosen for this topic: the X-ray reticle locked on the stuck wall clock right after the 'snap back' test (xr051 numbered pieces, xr050 red ring, xr049 arrow; no reticle in the last 5); Anton in the lower third, untilted, because xr050 and xr051 had the text on top (xr051 SG top tilted, xr050 Anton top amber, xr049 SG middle, xr048 Anton bottom mint, xr047 SG top)."
+  },
+  "id": "xr052-clock-freeze",
+  "duration_s": 45.79,
+  "status": "ready",
+  "publish_time_local": "20:02"
+}

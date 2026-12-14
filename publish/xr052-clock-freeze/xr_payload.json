@@ -1,0 +1,62 @@
+{
+  "content_id": "xr-052",
+  "repo_id": "xr052-clock-freeze",
+  "sha256": "2122c0de2cacfbbaede61fcdb91ff56bdac1daa5609c1000e7a223426270c07d",
+  "file_size_bytes": 24771118,
+  "duration_seconds": 45.788,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 29.986,
+  "video_bit_rate": 4190453,
+  "faststart": true,
+  "title_youtube": "Why the second hand freezes when you look at a clock",
+  "description_youtube": "Why the second hand freezes when you look at a clock (and why the clock is fine). Glance at a ticking clock and the first second often seems to hang there, longer than the rest. The clock is fine. It's the stopped clock illusion, also called chronostasis.\n\nYour eyes don't glide, they jump: quick movements called saccades, about three a second. During each jump your vision is turned down so you don't see the blur. To hide that gap, your brain takes the image you land on and extends it backwards in time, to just before your eyes started moving. So the first tick you see gets extra time.\n\nIn a 2001 study in Nature, Kielan Yarrow, Patrick Haggard and colleagues measured it: people overestimated how long they had seen the first number after an eye jump by about 120 milliseconds, and the effect was bigger for longer jumps. The authors say it happens every time we move our eyes; a clock is just the one thing that lets us notice.\n\nTry it: look away from a clock with a second hand, then snap your eyes back to it. The first tick seems to stall.\n\nJess, the living room, the film strip and the X-ray drawings are illustrations; the measured effect (about 120 ms, the image extended back to the start of the eye jump, about three eye jumps a second) is from the sources below.\n\nSources:\nhttps://www.neuroscience.ox.ac.uk/publications/368895\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC1266050\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4628122\nhttps://www.popsci.com/science/why-do-clock-hands-seem-to-slow-down\nhttps://ideas.repec.org/a/nat/nature/v414y2001i6861d10.1038_35104551.html\n\n#brain #psychology #science",
+  "caption_instagram": "The clock didn't freeze. Your brain pasted time backwards. #brain #science",
+  "tags": [
+    "why the second hand freezes when you look at a clock",
+    "stopped clock illusion",
+    "why does the second hand freeze",
+    "chronostasis",
+    "clock seems to stop when you look at it",
+    "saccades",
+    "saccadic suppression",
+    "brain fills in time",
+    "Yarrow 2001 Nature",
+    "how your brain edits time",
+    "perception science",
+    "X-Ray Everyday",
+    "animated science short"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Yarrow, Haggard, Heal, Brown & Rothwell (2001), 'Illusory perceptions of space and time preserve cross-saccadic perceptual continuity', Nature 414, 302-305 (abstract, Oxford Neuroscience): the brain extends the percept of the saccade target backwards in time to just before the onset of the saccade; this occurs every time we move the eyes but is only perceived when an external time reference (a clock) alerts us",
+      "url": "https://www.neuroscience.ox.ac.uk/publications/368895"
+    },
+    {
+      "title": "Yarrow, Johnson, Haggard & Rothwell (2004), Journal of Cognitive Neuroscience 16(5): 839-847 (PMC): summarizes the 2001 Nature study, 'subjects overestimated the time they had seen the saccadic target by about 120 ms'; the size of the illusion grows with saccade duration",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1266050"
+    },
+    {
+      "title": "Frost & Niemeier (2015), 'Suppression and reversal of motion perception around the time of the saccade', Frontiers in Systems Neuroscience 9:143 (PMC): humans make quick saccadic eye movements about three times per second and visual sensitivity drops during saccades",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4628122"
+    },
+    {
+      "title": "Popular Science (7 Dec 2023), 'Why do clock hands seem to slow down?': the stopped clock illusion, the second hand can seem to stay still for more than a second; Kielan Yarrow (City, University of London) explains it",
+      "url": "https://www.popsci.com/science/why-do-clock-hands-seem-to-slow-down"
+    },
+    {
+      "title": "Nature 414, 302-305 (2001), bibliographic record with DOI 10.1038/35104551 (RePEc/IDEAS)",
+      "url": "https://ideas.repec.org/a/nat/nature/v414y2001i6861d10.1038_35104551.html"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "20:02",
+  "checks_failed": []
+}

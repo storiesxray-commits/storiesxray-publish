@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/lib.js"></script>
+    <style>
+      @font-face { font-family: "SG"; src: url("assets/fonts/SpaceGrotesk-700.ttf"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #101820; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .scene svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .cap { position: absolute; left: 0; width: 1080px; text-align: center; z-index: 20; }
+      .ln { display: inline-block; font-family: "SG"; font-weight: 700; font-size: 138px; line-height: 1.0; color: #F3F5F2; text-transform: uppercase;
+            -webkit-text-stroke: 16px #101820; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(16,24,32,.55); letter-spacing: 1px; }
+      .ln .m { color: #86E8DB; } .ln .a { color: #ffb84d; } .ln .p { color: #ff9fb8; } .ln.sm { font-size: 116px; }
+      #grain { position: absolute; inset: 0; z-index: 30; opacity: .08; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 48%, rgba(6,3,8,.68) 100%); }
+      #flash { position: absolute; inset: 0; z-index: 31; background: #e6fffa; opacity: 0; }
+      #scan { position: absolute; left: 0; top: 0; width: 1080px; height: 14px; z-index: 31; background: #86E8DB; box-shadow: 0 0 40px 14px rgba(134,232,219,.7); opacity: 0; }
+      html.clean .cap, html.clean #subs, html.clean .ttl { opacity: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <svg id="gdefs" width="0" height="0" style="position:absolute"><g id="defsHost"></g>
+      <defs>
+        <linearGradient id="wallP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24132a"/><stop offset=".55" stop-color="#3d2140"/><stop offset="1" stop-color="#2b1630"/></linearGradient>
+        <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2416"/><stop offset="1" stop-color="#140b06"/></linearGradient>
+        <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d58a"/><stop offset=".35" stop-color="#c8913a"/><stop offset=".65" stop-color="#8a5a1c"/><stop offset="1" stop-color="#e9b860"/></linearGradient>
+        <radialGradient id="faceG" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#fbf4e4"/><stop offset=".8" stop-color="#ece0c6"/><stop offset="1" stop-color="#cdbb98"/></radialGradient>
+        <linearGradient id="winN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08122a"/><stop offset="1" stop-color="#1f3a63"/></linearGradient>
+        <linearGradient id="graph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1016"/><stop offset="1" stop-color="#121d26"/></linearGradient>
+        <linearGradient id="sofaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f5a6e"/><stop offset="1" stop-color="#1e2c38"/></linearGradient>
+        <radialGradient id="lampW" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffc77a" stop-opacity=".75"/><stop offset="1" stop-color="#ffc77a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="moonG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#dfe9ff" stop-opacity=".5"/><stop offset="1" stop-color="#dfe9ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="mintG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#86E8DB" stop-opacity=".7"/><stop offset="1" stop-color="#86E8DB" stop-opacity="0"/></radialGradient>
+        <radialGradient id="redG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff4a3d" stop-opacity=".75"/><stop offset="1" stop-color="#ff4a3d" stop-opacity="0"/></radialGradient>
+        <radialGradient id="irisG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9bd08a"/><stop offset=".55" stop-color="#4f8a5c"/><stop offset="1" stop-color="#1f3d2a"/></radialGradient>
+        <radialGradient id="skinG" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#f6cfae"/><stop offset="1" stop-color="#c98a64"/></radialGradient>
+        <filter id="ds" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".5"/></filter>
+        <filter id="mglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="b4" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4"/></filter>
+        <filter id="b8" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+        <filter id="b16" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+        <filter id="b30" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="30"/></filter>
+        <filter id="rf3" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="rf3b" stdDeviation="0"/></filter>
+        <filter id="rf3c" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="rf3cb" stdDeviation="0"/></filter>
+        <filter id="mblur" x="-40%" y="-10%" width="180%" height="120%"><feGaussianBlur id="mblurB" stdDeviation="0 0"/></filter>
+        <filter id="smear" x="-40%" y="-10%" width="180%" height="120%"><feGaussianBlur stdDeviation="28 0"/></filter>
+        <filter id="onlyR"><feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+        <filter id="onlyC"><feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+        <filter id="mono"><feColorMatrix type="saturate" values="0.15"/></filter>
+      </defs>
+    </svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="45.75" data-width="1080" data-height="1920">
+
+      <!-- S1 cold open: extreme close-up of a wall clock, the second hand stuck on 12, Jess blurred in the foreground -->
+      <div id="s1" class="clip scene" data-start="0" data-duration="2.8" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s1cam"><g id="s1bg" filter="url(#b16)"></g><g transform="translate(540 1030)"><g id="s1ck"></g></g><g id="s1x"></g></g></svg>
+      </div>
+      <!-- S2 Reality Freeze -> X-ray: the clock in mint lines, the first second on the time ribbon stretches -->
+      <div id="s2" class="clip scene" data-start="2.8" data-duration="3.62" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="url(#graph)"/><g id="s2grid"></g><g id="s2cam"><g transform="translate(540 760)"><g id="s2ck"></g></g><g id="s2rib"></g></g><g id="s2dust"></g><g id="s2hud" class="ttl"></g></svg>
+      </div>
+      <!-- S3 Jess on the sofa, rack focus from the clock to her: "Stretched it?! WHY?!" -->
+      <div id="s3" class="clip scene" data-start="6.42" data-duration="2.88" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s3cam"><g id="s3bgw" filter="url(#rf3c)"><g id="s3bg"></g><g transform="translate(820 470)"><g id="s3ck"></g></g></g><g id="s3j" filter="url(#rf3)"><g transform="translate(500 1000)"><g id="j3p"></g></g></g><g id="s3sofa"></g></g></svg>
+      </div>
+      <!-- S4 extreme close-up of her eye: it jumps, the clock reflection smears, the world goes dark -->
+      <div id="s4" class="clip scene" data-start="9.3" data-duration="3.44" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s4cam"><g id="s4eyeHost"></g></g><rect id="s4dark" width="1080" height="1920" fill="#04060a" opacity="0"/><g id="s4mo"></g><g id="s4hud" class="ttl"></g></svg>
+      </div>
+      <!-- S5 BLIND?! crash zoom -->
+      <div id="s5" class="clip scene" data-start="12.74" data-duration="1.06" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s5bg" filter="url(#b8)"></g><g id="s5lines"></g><g id="s5cam"><g transform="translate(540 1000)"><g id="j5p"></g></g><g id="s5hands"></g></g></svg>
+      </div>
+      <!-- S6 POV of the living room: the eye's jumps as mint dots, 3 per second; then the film of what the eye sends, blur frames cut -->
+      <div id="s6" class="clip scene" data-start="13.8" data-duration="4.82" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s6cam"><g id="s6bg"></g><g transform="translate(640 560)"><g id="s6ck"></g></g><g id="s6sofa"></g><g id="s6path"></g></g><rect id="s6dim" width="1080" height="1920" fill="#06090d" opacity="0"/><g id="s6strip"></g><g id="s6hud" class="ttl"></g></svg>
+      </div>
+      <!-- S7 Jess and the black gap left in the film: "So where does that time go?!" -->
+      <div id="s7" class="clip scene" data-start="18.62" data-duration="2.33" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s7bg" filter="url(#b16)"></g><g id="s7cam"><g transform="translate(330 1060)"><g id="j7p"></g></g><g id="s7gap"></g></g></svg>
+      </div>
+      <!-- S8 try it: POV whip-pan away to the window and back to the clock -->
+      <div id="s8" class="clip scene" data-start="20.95" data-duration="3.2" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s8cam" filter="url(#mblur)"><g id="s8bg"></g><g transform="translate(540 700)"><g id="s8ck"></g></g><g id="s8sofa"></g></g><g id="s8x"></g><g id="s8hud" class="ttl"></g></svg>
+      </div>
+      <!-- S9 It stuck AGAIN: low angle on the clock, Jess gasping in the foreground -->
+      <div id="s9" class="clip scene" data-start="24.15" data-duration="1.3" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s9cam"><g id="s9bg" filter="url(#b8)"></g><g transform="translate(640 700) rotate(-6)"><g id="s9ck"></g></g><g id="s9x"></g><g transform="translate(280 1500)"><g id="j9p"></g></g></g><g id="s9hud" class="ttl"></g></svg>
+      </div>
+      <!-- S10 X-ray film timeline: the clock frame is copied and pasted backward over the blind jump -->
+      <div id="s10" class="clip scene" data-start="25.45" data-duration="4.05" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="url(#graph)"/><g id="s10grid"></g><g id="s10cam"><g id="s10strip"></g><g id="s10copy"></g></g><g id="s10dust"></g><g id="s10hud" class="ttl"></g></svg>
+      </div>
+      <!-- S11 It edits the PAST?!: VHS rewind on Jess -->
+      <div id="s11" class="clip scene" data-start="29.5" data-duration="2.45" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s11bg" filter="url(#b16)"></g><g id="s11cam"><g transform="translate(540 1010)"><g id="s11r" filter="url(#onlyR)" opacity="0" style="mix-blend-mode:screen"><use href="#j11"/></g><g id="s11c" filter="url(#onlyC)" opacity="0" style="mix-blend-mode:screen"><use href="#j11"/></g><g id="j11p"></g></g></g><g id="s11bars"></g><g id="s11hud" class="ttl"></g></svg>
+      </div>
+      <!-- S12 the 2001 Nature experiment: eye jumps to a counter, the first number lasts +120 ms -->
+      <div id="s12" class="clip scene" data-start="31.95" data-duration="6.63" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="url(#graph)"/><g id="s12grid"></g><g id="s12cam"><g id="s12lab"></g><g id="s12eye"></g></g><g id="s12dust"></g><rect id="s12dim" width="1080" height="1920" fill="#04060a" opacity="0"/><g id="s12hud" class="ttl"></g></svg>
+      </div>
+      <!-- S13 Every single time?: Jess, eyes darting, every jump ticked in mint -->
+      <div id="s13" class="clip scene" data-start="38.58" data-duration="1.92" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s13bg" filter="url(#b16)"></g><g id="s13cam"><g transform="translate(540 1000)"><g id="j13p"></g></g><g id="s13ticks"></g></g></svg>
+      </div>
+      <!-- S14 every jump, all day (network bloom over the room), push back into the clock: the seam -->
+      <div id="s14" class="clip scene" data-start="40.5" data-duration="5.25" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s14cam"><g id="s14bg"></g><g transform="translate(540 700)"><g id="s14ckw"><g id="s14ck"></g></g></g><g id="s14net"></g><g id="s14seam"></g></g><g id="s14hud" class="ttl"></g></svg>
+      </div>
+
+      <div id="c1" class="clip cap" data-start="0" data-duration="2.8" data-track-index="1" style="top:330px"><span id="c1a" class="ln">IT <span class="p">FROZE?!</span></span></div>
+      <div id="c2" class="clip cap" data-start="4.3" data-duration="2.12" data-track-index="1" style="top:330px"><span id="c2a" class="ln sm"><span class="m">STRETCHED</span></span></div>
+      <div id="c4" class="clip cap" data-start="11.5" data-duration="1.24" data-track-index="1" style="top:330px"><span id="c4a" class="ln sm">NEARLY <span class="m">BLIND</span></span></div>
+      <div id="c14" class="clip cap" data-start="44.25" data-duration="1.5" data-track-index="1" style="top:320px"><span id="c14a" class="ln">THE <span class="m">SEAM</span></span></div>
+
+      <audio id="mix" class="clip" data-start="0" data-duration="45.75" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="subs"></div>
+      <div id="vig"></div>
+      <div id="grain"></div>
+      <div id="scan"></div>
+      <div id="flash"></div>
+    </div>
+
+    <script>
+      const X = window.XR, T = X.tf, A = X.attr;
+      document.getElementById("defsHost").outerHTML = X.defs();
+      { const st = document.createElement("style"); st.textContent = X.CAP_CSS + `#subs{font-family:"SG";font-weight:700;font-size:80px;-webkit-text-stroke:14px #101820;text-shadow:0 8px 0 rgba(0,0,0,.7),0 0 26px rgba(0,0,0,.55);}`; document.head.appendChild(st); }
+      const w = (s, i) => window.TIMING[s][i];
+      const C = [0, 2.8, 6.42, 9.3, 12.74, 13.8, 18.62, 20.95, 24.15, 25.45, 29.5, 31.95, 38.58, 40.5, 45.75];
+      const D = 45.75;
+      const capAt = [1610, 1540, 1560, 1560, 1600, 1580, 1600, 1560, 1170, 1560, 1640, 1590, 1640, 1560];
+      X.captions({ colors: { narrator: "#F3F5F2", jess: "#ff9fb8" }, capY: (t) => { let i = 0; while (i < 13 && t >= C[i + 1]) i++; return capAt[i]; } });
+      const OL = "#101820", INK = "#1d120b", MINT = "#86E8DB", SW = "#F3F5F2", AMB = "#ffb84d", HOT = "#ff6b5a", PINK = "#ff9fb8", GRAY = "#7c8794";
+      const SWT = "#d39a2c", SWTD = "#a8761a";
+      const sm = X.sm, cl = X.clamp, E3 = (x) => 1 - Math.pow(1 - cl(x, 0, 1), 3), EIO = (x) => { x = cl(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+      const BK = (x) => { x = cl(x, 0, 1); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+      const W = (t, a, b) => t >= a - 0.05 && t < b + 0.05;
+      const cam = (id, s, px, py, qx = 540, qy = 960, rot = 0) => T(id, `translate(${qx.toFixed(1)} ${qy.toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${s.toFixed(4)}) translate(${(-px).toFixed(1)} ${(-py).toFixed(1)})`);
+      const shake = (t, a) => [Math.sin(t * 61) * a + Math.sin(t * 37) * a * 0.6, Math.cos(t * 53) * a + Math.sin(t * 29) * a * 0.5];
+      const talkK = (t, si) => { const S = window.TIMING_FULL.sentences[si - 1]; return t > S.start - 0.02 && t < S.end + 0.02 ? 0.3 + 0.6 * Math.abs(Math.sin(t * 15.5) * Math.sin(t * 6.1 + 1)) : 0; };
+      const chip = (id, x, y, wd, txt, col = MINT, fs = 40, op = 0) => `<g id="${id}" opacity="${op}"><rect x="${x - wd / 2}" y="${y - fs * 1.05}" width="${wd}" height="${fs * 1.75}" rx="${fs * 0.87}" fill="#0a1016" stroke="${col}" stroke-width="4" opacity=".94"/><text x="${x}" y="${y}" text-anchor="middle" font-family="SG" font-weight="700" font-size="${fs}" fill="${col}" letter-spacing="2">${txt}</text></g>`;
+      const mintGrid = (op = 0.07) => [...Array(14)].map((_, i) => `<path d="M${i * 90 - 60} 0 V1920" stroke="${MINT}" stroke-width="1.5" opacity="${op}"/>`).join("") + [...Array(23)].map((_, i) => `<path d="M0 ${i * 90 - 20} H1080" stroke="${MINT}" stroke-width="1.5" opacity="${op}"/>`).join("");
+      const pop = (x) => (1.35 - 0.35 * BK(x));
+
+      // ---------- the wall clock (brass rim, cream face, red second hand); xray = mint line version ----------
+      const clockSVG = (id, R = 300, xr = false) => {
+        const ink = xr ? MINT : "#2a1d12"; let tk = "", nm = "";
+        for (let i = 0; i < 60; i++) { const a = i / 60 * Math.PI * 2, big = i % 5 === 0, r0 = R * (big ? 0.84 : 0.9), r1 = R * 0.95;
+          tk += `<path d="M${(Math.sin(a) * r0).toFixed(1)} ${(-Math.cos(a) * r0).toFixed(1)} L${(Math.sin(a) * r1).toFixed(1)} ${(-Math.cos(a) * r1).toFixed(1)}" stroke="${ink}" stroke-width="${(big ? R * 0.022 + 1 : R * 0.008 + 0.6).toFixed(1)}" stroke-linecap="round"/>`; }
+        for (let i = 1; i <= 12; i++) { const a = i / 12 * Math.PI * 2; nm += `<text x="${(Math.sin(a) * R * 0.69).toFixed(1)}" y="${(-Math.cos(a) * R * 0.69 + R * 0.058).toFixed(1)}" text-anchor="middle" font-family="SG" font-weight="700" font-size="${(R * 0.16).toFixed(0)}" fill="${ink}">${i}</text>`; }
+        const face = xr ? `<circle r="${R + 26}" fill="rgba(10,16,22,.6)" stroke="${MINT}" stroke-width="5" filter="url(#mglow)"/><circle r="${R}" fill="none" stroke="${MINT}" stroke-width="2" opacity=".55"/>`
+          : `<circle cx="12" cy="30" r="${R + 44}" fill="#000" opacity=".5" filter="url(#b16)"/><circle r="${R + 34}" fill="url(#brass)" stroke="${OL}" stroke-width="${(R * 0.025 + 2).toFixed(1)}"/><circle r="${R + 9}" fill="#4a3010"/><circle r="${R}" fill="url(#faceG)"/>`;
+        const hc = xr ? MINT : "#1d140c", sc = xr ? HOT : "#d22f26", f = xr ? "none" : hc, sw = xr ? 4 : 2;
+        return `<g id="${id}">${face}${tk}${nm}
+          <g id="${id}-h"><path d="M${-R * 0.04} ${R * 0.08} L${-R * 0.028} ${-R * 0.44} L0 ${-R * 0.5} L${R * 0.028} ${-R * 0.44} L${R * 0.04} ${R * 0.08}Z" fill="${f}" stroke="${hc}" stroke-width="${sw}"/></g>
+          <g id="${id}-m"><path d="M${-R * 0.028} ${R * 0.1} L${-R * 0.018} ${-R * 0.7} L0 ${-R * 0.77} L${R * 0.018} ${-R * 0.7} L${R * 0.028} ${R * 0.1}Z" fill="${f}" stroke="${hc}" stroke-width="${sw}"/></g>
+          <g id="${id}-s"><path d="M0 ${R * 0.2} L0 ${-R * 0.87}" stroke="${sc}" stroke-width="${(R * 0.014 + 2).toFixed(1)}" stroke-linecap="round"/><circle cy="${R * 0.16}" r="${R * 0.045}" fill="${sc}"/></g>
+          <circle r="${R * 0.045}" fill="${xr ? "#0a1016" : "#1d140c"}" stroke="${xr ? MINT : "none"}" stroke-width="3"/><circle r="${R * 0.02}" fill="${sc}"/>
+          ${xr ? "" : `<path d="M${-R * 0.78} ${-R * 0.32} A${R * 0.84} ${R * 0.84} 0 0 1 ${R * 0.16} ${-R * 0.82}" stroke="#fff" stroke-width="${R * 0.06}" fill="none" opacity=".18" stroke-linecap="round"/>`}</g>`; };
+      const setClock = (id, sec) => { const mn = 10 + sec / 60, hr = 10 + mn / 60; T(id + "-s", `rotate(${(sec * 6).toFixed(2)})`); T(id + "-m", `rotate(${(mn * 6).toFixed(2)})`); T(id + "-h", `rotate(${(hr * 30).toFixed(2)})`); };
+      // ticking second: first tick at t0, then one per second, each a quick snap with a little overshoot
+      const tickSec = (t, t0, s0) => { if (t < t0) return s0; const k = Math.floor(t - t0), f = t - t0 - k; return s0 + k + (f < 0.09 ? BK(f / 0.09) : 1); };
+
+      // ---------- the living room at night: plum wall, wainscot, window with moon, brass floor lamp, picture, shelf ----------
+      const roomSVG = (o = {}) => { const fy = o.floorY ?? 1500, wx = o.winX ?? -620, px = o.picX ?? 1480, lx = o.lampX ?? 1900, bx = o.shelfX ?? 2350;
+        let st = ""; for (let i = 0; i < 40; i++) st += `<path d="M${-1400 + i * 100} -700 V${fy - 330}" stroke="#4a2c4a" stroke-width="16" opacity=".32"/>`;
+        let books = ""; const rb = X.rand(31); for (let s = 0; s < 4; s++) { let x = -150; while (x < 130) { const bw = 22 + rb() * 26, bh = 120 + rb() * 60; books += `<rect x="${x.toFixed(0)}" y="${(-170 - s * 230 - bh + 140).toFixed(0)}" width="${bw.toFixed(0)}" height="${bh.toFixed(0)}" fill="${["#8b2f3c", "#2f5d6e", "#c99a4a", "#4c3a6e", "#6e8a4a"][Math.floor(rb() * 5)]}" stroke="#120a10" stroke-width="3"/>`; x += bw + 4; } }
+        return `<rect x="-1400" y="-700" width="3900" height="${fy + 700}" fill="url(#wallP)"/>${st}
+        <rect x="-1400" y="${fy - 330}" width="3900" height="330" fill="#2a1528"/><path d="M-1400 ${fy - 330} H2500" stroke="#c99a4a" stroke-width="10"/>
+        ${[...Array(18)].map((_, i) => `<rect x="${-1360 + i * 220}" y="${fy - 290}" width="180" height="250" rx="8" fill="none" stroke="#45273f" stroke-width="8"/>`).join("")}
+        <g transform="translate(${wx} 640)"><rect x="-230" y="-340" width="460" height="650" rx="10" fill="url(#winN)" stroke="#170c15" stroke-width="20"/><circle cx="90" cy="-170" r="130" fill="url(#moonG)"/><circle cx="90" cy="-170" r="48" fill="#eef0e0" opacity=".92"/>
+          ${[...Array(9)].map((_, i) => `<circle cx="${-190 + (i * 53) % 380}" cy="${-300 + (i * 97) % 220}" r="3" fill="#fff" opacity=".7"/>`).join("")}
+          <path d="M-230 210 C-170 130 -120 190 -60 120 C0 170 60 100 120 150 C170 110 210 150 230 130 V300 H-230Z" fill="#0b1424"/><path d="M0 -340 V300 M-230 -20 H230" stroke="#170c15" stroke-width="14"/>
+          <path d="M-300 -380 C-250 -100 -270 200 -310 330 L-230 330 L-230 -340Z" fill="#6a2234" stroke="#170c15" stroke-width="5"/><path d="M300 -380 C250 -100 270 200 310 330 L230 330 L230 -340Z" fill="#6a2234" stroke="#170c15" stroke-width="5"/></g>
+        <g transform="translate(${px} 620)"><rect x="-170" y="-130" width="340" height="260" fill="#c99a4a" stroke="#170c15" stroke-width="8"/><rect x="-140" y="-100" width="280" height="200" fill="#2f4a5c"/><path d="M-140 60 L-60 -10 L0 40 L60 -30 L140 50 V100 H-140Z" fill="#7aa08a"/><circle cx="70" cy="-50" r="22" fill="#f2d48a"/></g>
+        <g transform="translate(${bx} ${fy})"><rect x="-180" y="-1010" width="360" height="1010" fill="#3b2418" stroke="#170c15" stroke-width="8"/>${[0, 1, 2, 3].map((s) => `<rect x="-170" y="${-40 - s * 230}" width="340" height="18" fill="#5a3a22"/>`).join("")}<g>${books}</g></g>
+        <g transform="translate(${lx} 0)"><circle cx="0" cy="600" r="640" fill="url(#lampW)" style="mix-blend-mode:screen"/><path d="M0 600 V${fy + 40}" stroke="#2a1d12" stroke-width="14"/><ellipse cx="0" cy="${fy + 40}" rx="90" ry="18" fill="#1a1008"/><path d="M-150 600 L-100 400 L100 400 L150 600Z" fill="#f2c27a" stroke="#170c15" stroke-width="8"/><ellipse cx="0" cy="600" rx="150" ry="22" fill="#ffe6b0"/></g>
+        <rect x="-1400" y="${fy}" width="3900" height="1300" fill="url(#floorG)"/>${[...Array(30)].map((_, i) => `<path d="M${-1400 + i * 140} ${fy} L${-1900 + i * 190} ${fy + 1300}" stroke="#24160c" stroke-width="5" opacity=".7"/>`).join("")}`; };
+      const sofaSVG = (y = 1500, x0 = -200, x1 = 1280) => `<path d="M${x0} ${y + 40} C${x0} ${y - 60} ${x0 + 60} ${y - 90} ${x0 + 160} ${y - 90} L${x1 - 160} ${y - 90} C${x1 - 60} ${y - 90} ${x1} ${y - 60} ${x1} ${y + 40} L${x1} 2100 L${x0} 2100Z" fill="url(#sofaG)" stroke="#0c141c" stroke-width="10"/>
+        <path d="M${x0 + 40} ${y - 50} Q${(x0 + x1) / 2} ${y - 80} ${x1 - 40} ${y - 50}" stroke="#6d8aa0" stroke-width="12" fill="none" opacity=".5" stroke-linecap="round"/>
+        ${[0.28, 0.72].map((k) => `<path d="M${(x0 + (x1 - x0) * k).toFixed(0)} ${y - 60} V2100" stroke="#0c141c" stroke-width="8" opacity=".6"/>`).join("")}`;
+
+      // ---------- Jess: late 20s, auburn hair, mustard sweater, gold hoops ----------
+      const JB = { skin: "#f1c3a0", skinD: "#cf8f68", hair: "#8a3a1c", hairStyle: "long", shirt: SWT, iris: "#3f7a5a" };
+      const jessBust = (id, s) => X.person(id, s, JB).replace(`<path d="M-230 520 C-220 330 -120 270 0 270 C120 270 220 330 230 520Z" fill="${SWT}" stroke="#1d120b" stroke-width="6"/>`,
+        `<path d="M-196 -40 C-262 160 -262 380 -214 540 L214 540 C262 380 262 160 196 -40Z" fill="#8a3a1c" stroke="#1d120b" stroke-width="6"/><path d="M-150 120 C-170 260 -160 380 -140 470 M150 120 C170 260 160 380 140 470" stroke="#a8532c" stroke-width="10" fill="none" opacity=".6"/>
+         <path d="M-340 1500 L-310 560 C-290 350 -140 274 0 274 C140 274 290 350 310 560 L340 1500Z" fill="${SWT}" stroke="#1d120b" stroke-width="6"/>
+         ${[...Array(9)].map((_, i) => `<path d="M${-240 + i * 60} 600 L${-250 + i * 62} 1500" stroke="${SWTD}" stroke-width="8" opacity=".45"/>`).join("")}
+         <path d="M-96 284 Q0 370 96 284" fill="none" stroke="${SWTD}" stroke-width="24" stroke-linecap="round"/>
+         <path d="M-44 336 Q0 410 44 336" fill="none" stroke="#e7c25a" stroke-width="4"/><circle cx="0" cy="404" r="11" fill="#e7c25a" stroke="#1d120b" stroke-width="3"/>`)
+        .replace(`<path id="${id}-brow0"`, `<circle cx="-162" cy="80" r="18" fill="none" stroke="#e7c25a" stroke-width="6"/><circle cx="162" cy="80" r="18" fill="none" stroke="#e7c25a" stroke-width="6"/><path id="${id}-brow0"`);
+      const jLife = (id, t, o) => X.personLife(id, t, Object.assign({ mw: 46 }, o));
+
+      // ======================= S1 cold open =======================
+      X.put("s1bg", `<g transform="translate(540 1030) scale(2.2) translate(-540 -560)">${roomSVG({ winX: -120, picX: 1250, lampX: 1350, shelfX: 2300 })}</g>`);
+      X.put("s1ck", clockSVG("k1", 330));
+      X.put("s1x", `<g id="s1ret" opacity="0">${[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => `<path d="M${540 + sx * 80} ${740 + sy * 80 - sy * 36} V${740 + sy * 80} H${540 + sx * 80 - sx * 36}" fill="none" stroke="${MINT}" stroke-width="7" stroke-linecap="round" filter="url(#mglow)"/>`).join("")}</g>
+        <g id="s1glow" opacity="0"><circle cx="540" cy="900" r="210" fill="url(#redG)"/></g>`);
+      
+      // ======================= S2 X-ray, the stretched first second =======================
+      X.put("s2grid", mintGrid(0.08));
+      X.put("s2ck", clockSVG("k2", 230, true));
+      X.put("s2rib", `<g id="s2ribG">${[0, 1, 2, 3].map((k) => `<g id="rb2_${k}"><rect id="rb2r_${k}" x="0" y="1180" width="150" height="120" rx="14" fill="${k ? "#14222c" : "rgba(134,232,219,.18)"}" stroke="${k ? GRAY : MINT}" stroke-width="5" ${k ? "" : 'filter="url(#mglow)"'}/><text id="rb2t_${k}" x="75" y="1258" text-anchor="middle" font-family="SG" font-weight="700" font-size="44" fill="${k ? SW : MINT}">${k + 1}s</text></g>`).join("")}
+        <rect id="rb2ghost" x="0" y="1180" width="150" height="120" rx="14" fill="none" stroke="${SW}" stroke-width="3" stroke-dasharray="10 8" opacity="0"/>
+        <text id="rb2lab" x="0" y="1360" font-family="SG" font-weight="700" font-size="42" fill="${MINT}" letter-spacing="1" opacity="0">1ST SECOND FELT LONGER</text></g>`);
+      X.put("s2hud", chip("s2c", 540, 1080, 520, "IT NEVER STOPPED", SW, 48, 0));
+
+      // ======================= S3 Jess on the sofa =======================
+      X.put("s3bg", roomSVG({ winX: -140, picX: 260, lampX: 1080, shelfX: 2300 }));
+      X.put("s3ck", clockSVG("k3", 150));
+      X.put("j3p", jessBust("j3", 1.0));
+      X.put("s3sofa", sofaSVG(1700, -300, 1380));
+
+      // ======================= S4 the eye =======================
+      { let lash = ""; for (let i = 0; i < 22; i++) { const k = i / 21, x = -420 + 840 * k, y = -232 * Math.sin(Math.PI * (0.06 + 0.88 * k)) + 8; lash += `<path d="M${x.toFixed(0)} ${y.toFixed(0)} q${(-14 + 28 * k).toFixed(0)} -44 ${(-28 + 56 * k).toFixed(0)} -72" stroke="#1d120b" stroke-width="9" fill="none" stroke-linecap="round"/>`; }
+        X.put("s4eyeHost", `<g id="s4eye" transform="translate(540 940)"><rect x="-1400" y="-1600" width="2800" height="3200" fill="url(#skinG)"/>
+          <path d="M-560 -470 Q-80 -640 520 -430" stroke="#8a3a1c" stroke-width="70" fill="none" stroke-linecap="round"/>
+          <path d="M-480 -240 Q0 -430 480 -240" stroke="#b8785a" stroke-width="12" fill="none" opacity=".7"/>
+          <clipPath id="s4clip"><path d="M-460 0 C-300 -270 300 -270 460 0 C300 250 -300 250 -460 0Z"/></clipPath>
+          <path d="M-460 0 C-300 -270 300 -270 460 0 C300 250 -300 250 -460 0Z" fill="#f4eee6"/>
+          <g clip-path="url(#s4clip)"><g id="s4iris"><circle r="185" fill="url(#irisG)" stroke="#173022" stroke-width="10"/>${[...Array(28)].map((_, i) => { const a = i / 28 * Math.PI * 2; return `<path d="M${(Math.cos(a) * 92).toFixed(0)} ${(Math.sin(a) * 92).toFixed(0)} L${(Math.cos(a) * 176).toFixed(0)} ${(Math.sin(a) * 176).toFixed(0)}" stroke="#2c5a3a" stroke-width="5" opacity=".55"/>`; }).join("")}
+            <circle id="s4pup" r="84" fill="#06080a"/>
+            <g id="s4refl"><circle cx="58" cy="-56" r="44" fill="#fbf4e4" opacity=".85"/><circle cx="58" cy="-56" r="44" fill="none" stroke="#c8913a" stroke-width="8" opacity=".85"/><path id="s4rh" d="M58 -56 L58 -90" stroke="#d22f26" stroke-width="5"/><circle cx="-60" cy="-70" r="18" fill="#fff" opacity=".9"/></g>
+            <g id="s4smear" opacity="0" filter="url(#smear)"><rect x="-300" y="-110" width="600" height="220" fill="#9bd08a" opacity=".7"/><rect x="-260" y="-40" width="520" height="80" fill="#06080a" opacity=".8"/></g></g>
+            <path d="M-460 0 C-300 -270 300 -270 460 0" fill="none" stroke="#b8785a" stroke-width="40" opacity=".35" clip-path="url(#s4clip)"/></g>
+          <path d="M-460 0 C-300 -270 300 -270 460 0 C300 250 -300 250 -460 0Z" fill="none" stroke="#1d120b" stroke-width="12"/>
+          <path id="s4lid" d="M-470 0 C-300 -270 300 -270 470 0 C300 -270 -300 -270 -470 0Z" fill="url(#skinG)" stroke="#1d120b" stroke-width="12"/>
+          <g>${lash}</g></g>`); }
+      X.put("s4mo", `<g id="s4moG" opacity="0" transform="translate(540 940)"><path d="M-460 0 C-300 -270 300 -270 460 0 C300 250 -300 250 -460 0Z" fill="none" stroke="${MINT}" stroke-width="6" filter="url(#mglow)"/><circle id="s4mi" r="185" fill="none" stroke="${MINT}" stroke-width="4" stroke-dasharray="12 10"/>
+          <path id="s4arc" d="M-200 -300 Q0 -420 200 -300" fill="none" stroke="${MINT}" stroke-width="8" stroke-linecap="round" filter="url(#mglow)"/><path id="s4arh" d="M200 -300 l-46 -8 m46 8 l-22 40" stroke="${MINT}" stroke-width="8" stroke-linecap="round" fill="none"/></g>`);
+      X.put("s4hud", chip("s4c", 540, 1430, 540, "DURING THE JUMP", MINT, 50, 0));
+
+      // ======================= S5 BLIND?! =======================
+      X.put("s5bg", roomSVG({ winX: 300, picX: 900, lampX: -100, shelfX: 2300 }));
+      X.put("s5lines", `<g id="s5sl" opacity="0" style="mix-blend-mode:screen">${[...Array(26)].map((_, i) => { const a = i / 26 * Math.PI * 2 + 0.11; return `<path d="M${(540 + Math.cos(a) * 470).toFixed(0)} ${(900 + Math.sin(a) * 600).toFixed(0)} L${(540 + Math.cos(a) * 1400).toFixed(0)} ${(900 + Math.sin(a) * 1800).toFixed(0)}" stroke="#ffd7e2" stroke-width="${5 + (i % 3) * 4}" opacity=".32"/>`; }).join("")}</g>`);
+      X.put("j5p", jessBust("j5", 1.3));
+      X.put("s5hands", [-1, 1].map((d) => `<g transform="translate(${540 + d * 330} 1150) scale(${d} 1)"><path d="M0 0 C-30 -80 -10 -190 40 -250 L90 -260 C110 -230 100 -170 80 -120 L120 -230 C140 -250 170 -240 170 -210 L130 -90 L170 -180 C190 -200 220 -190 216 -160 L170 -40 C160 40 120 90 60 110Z" fill="#f1c3a0" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M60 110 L-60 520 L200 560 L180 90Z" fill="${SWT}" stroke="${INK}" stroke-width="7"/></g>`).join(""));
+
+      // ======================= S6 POV: jumps, then the film with blur cut out =======================
+      X.put("s6bg", roomSVG({ winX: 200, picX: -500, lampX: 960, shelfX: 2300, floorY: 1500 }));
+      X.put("s6ck", clockSVG("k6", 150));
+      X.put("s6sofa", sofaSVG(1560, -120, 1200) + `<g transform="translate(300 1440) rotate(-8)"><rect x="-60" y="-110" width="120" height="220" rx="22" fill="#111" stroke="#2a2a2a" stroke-width="6"/><rect x="-50" y="-96" width="100" height="186" rx="12" fill="#2b5f8a"/><rect x="-34" y="-70" width="68" height="14" rx="7" fill="#9fd0f0" opacity=".7"/></g>
+        <g transform="translate(720 1470)"><path d="M-140 -60 Q0 -110 140 -60 L150 90 Q0 120 -150 90Z" fill="#c0563f" stroke="#0c141c" stroke-width="8"/><path d="M-90 -20 L90 50 M-90 50 L90 -20" stroke="#e8a080" stroke-width="6" opacity=".6"/></g>`);
+      const T6 = [[640, 560], [290, 470], [960, 610], [300, 1440], [720, 1470], [640, 560], [300, 760], [960, 610], [640, 560], [290, 470], [720, 1470], [640, 560], [960, 610], [300, 1440], [640, 560]];
+      X.put("s6path", T6.map((_, i) => `<path id="sp6_${i}" fill="none" stroke="${MINT}" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 14" opacity="0" filter="url(#mglow)"/>`).join("") + T6.map((p, i) => `<g id="sd6_${i}" opacity="0" transform="translate(${p[0]} ${p[1]})"><circle r="40" fill="none" stroke="${MINT}" stroke-width="6" filter="url(#mglow)"/><circle r="10" fill="${MINT}"/></g>`).join(""));
+      { const fw = 150, gp = 14, x0 = 540 - (5 * fw + 4 * gp) / 2; let s = `<g id="s6film" opacity="0"><rect x="${x0 - 30}" y="830" width="${5 * fw + 4 * gp + 60}" height="300" rx="10" fill="#0a0d10" stroke="#2a3340" stroke-width="4"/>${[...Array(22)].map((_, i) => `<rect x="${x0 - 14 + i * 37}" y="846" width="20" height="16" rx="4" fill="#20272f"/><rect x="${x0 - 14 + i * 37}" y="1098" width="20" height="16" rx="4" fill="#20272f"/>`).join("")}`;
+        for (let k = 0; k < 5; k++) { const x = x0 + k * (fw + gp), blur = k % 2 === 1;
+          s += `<rect id="gap6_${k}" x="${x}" y="880" width="${fw}" height="200" rx="8" fill="#000" stroke="${MINT}" stroke-width="4" stroke-dasharray="10 8" opacity="0"/>`;
+          s += `<g id="fr6_${k}"><rect x="${x}" y="880" width="${fw}" height="200" rx="8" fill="#3d2140" stroke="#c99a4a" stroke-width="4"/>` + (blur
+            ? `<g filter="url(#smear)"><rect x="${x + 10}" y="940" width="${fw - 20}" height="80" fill="#e9b860" opacity=".8"/><rect x="${x + 20}" y="900" width="${fw - 40}" height="40" fill="#2f5d8a" opacity=".8"/></g><text x="${x + fw / 2}" y="1068" text-anchor="middle" font-family="SG" font-weight="700" font-size="36" fill="${SW}">BLUR</text>`
+            : `<g transform="translate(${x + fw / 2} 968)"><circle r="52" fill="#fbf4e4" stroke="#c8913a" stroke-width="8"/><path d="M0 0 V-40" stroke="#d22f26" stroke-width="5"/><path d="M0 0 L26 -14" stroke="#1d140c" stroke-width="6"/></g>`) + `</g>`;
+          if (blur) s += `<g id="xx6_${k}" opacity="0"><path d="M${x + 20} 900 L${x + fw - 20} 1060 M${x + fw - 20} 900 L${x + 20} 1060" stroke="${MINT}" stroke-width="10" stroke-linecap="round" filter="url(#mglow)"/></g>`; }
+        X.put("s6strip", s + `</g>`); }
+      X.put("s6hud", `<g id="s6cnt" opacity="0"><g id="s6cnti" transform="translate(540 1180)"><text id="s6nr" x="-6" y="0" text-anchor="middle" font-family="SG" font-weight="700" font-size="150" fill="#ff5a6e" opacity="0">3×</text><text id="s6nb" x="6" y="0" text-anchor="middle" font-family="SG" font-weight="700" font-size="150" fill="#5fb4ff" opacity="0">3×</text>
+          <text x="0" y="0" text-anchor="middle" font-family="SG" font-weight="700" font-size="150" fill="${MINT}" stroke="${OL}" stroke-width="14" paint-order="stroke fill" filter="url(#mglow)">3×</text>
+          <text x="0" y="66" text-anchor="middle" font-family="SG" font-weight="700" font-size="56" fill="${SW}" stroke="${OL}" stroke-width="10" paint-order="stroke fill" letter-spacing="3">JUMPS A SECOND</text></g></g>
+        ${chip("s6c", 540, 1320, 480, "BLUR: HIDDEN", MINT, 52, 0)}`);
+
+      // ======================= S7 Jess and the gap =======================
+      X.put("s7bg", roomSVG({ winX: 900, picX: 140, lampX: -160, shelfX: 2300 }));
+      X.put("j7p", jessBust("j7", 0.95));
+      X.put("s7gap", `<g id="s7g" transform="translate(690 720)"><g id="s7gi">${[-1, 1].map((d) => `<g transform="translate(${d * 172} 0)"><rect x="-78" y="-120" width="170" height="240" rx="10" fill="#3d2140" stroke="#c99a4a" stroke-width="5"/><g><circle r="60" fill="#fbf4e4" stroke="#c8913a" stroke-width="9"/><path d="M0 0 V-46" stroke="#d22f26" stroke-width="6"/></g></g>`).join("")}
+          <rect x="-85" y="-120" width="170" height="240" rx="10" fill="#000" stroke="${MINT}" stroke-width="6" stroke-dasharray="14 10" filter="url(#mglow)"/>
+          <text id="s7q" x="0" y="56" text-anchor="middle" font-family="SG" font-weight="700" font-size="170" fill="${MINT}" filter="url(#mglow)">?</text></g></g>`);
+
+      // ======================= S8 try it: whip away and back =======================
+      X.put("s8bg", roomSVG({ winX: -620, picX: 1300, lampX: 1760, shelfX: 2300 }));
+      X.put("s8ck", clockSVG("k8", 200));
+      X.put("s8sofa", sofaSVG(1640, -900, 1900));
+      X.put("s8x", `<g id="s8ret" opacity="0">${[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => `<path d="M${540 + sx * 250} ${700 + sy * 250 - sy * 60} V${700 + sy * 250} H${540 + sx * 250 - sx * 60}" fill="none" stroke="${MINT}" stroke-width="8" stroke-linecap="round" filter="url(#mglow)"/>`).join("")}</g>`);
+      X.put("s8hud", `${chip("s8try", 540, 400, 300, "TRY IT", AMB, 56, 0)}${chip("s8a", 540, 1150, 400, "← LOOK AWAY", SW, 44, 0)}${chip("s8b", 540, 1150, 420, "SNAP BACK →", MINT, 44, 0)}`);
+
+      // ======================= S9 stuck again =======================
+      X.put("s9bg", roomSVG({ winX: -300, picX: 1150, lampX: 60, shelfX: 2300 }));
+      X.put("s9ck", clockSVG("k9", 300));
+      X.put("s9x", `<g id="s9ring" opacity="0"><circle cx="640" cy="700" r="360" fill="none" stroke="${MINT}" stroke-width="10" filter="url(#mglow)"/></g>`);
+      X.put("j9p", jessBust("j9", 0.9));
+      
+
+      // ======================= S10 film timeline, the paste =======================
+      X.put("s10grid", mintGrid(0.08));
+      { const fw = 110, gp = 10, x0 = 540 - (6 * fw + 5 * gp) / 2, kinds = ["w", "w", "g", "c", "c", "c"]; let s = `<rect x="${x0 - 30}" y="830" width="${6 * fw + 5 * gp + 60}" height="270" rx="10" fill="#0a0d10" stroke="${MINT}" stroke-width="3" opacity=".9"/>${[...Array(24)].map((_, i) => `<rect x="${x0 - 14 + i * 36}" y="844" width="18" height="14" rx="4" fill="#1c2630"/><rect x="${x0 - 14 + i * 36}" y="1072" width="18" height="14" rx="4" fill="#1c2630"/>`).join("")}`;
+        const fr = (k, x) => k === "w" ? `<rect x="${x}" y="870" width="${fw}" height="190" rx="8" fill="url(#winN)" stroke="#8a6a9a" stroke-width="4"/><circle cx="${x + 80}" cy="920" r="20" fill="#eef0e0"/><path d="M${x} 1010 q30 -30 60 -10 q30 -30 65 -5 V1060 H${x}Z" fill="#0b1424"/>`
+          : k === "c" ? `<rect x="${x}" y="870" width="${fw}" height="190" rx="8" fill="#3d2140" stroke="#c99a4a" stroke-width="4"/><g transform="translate(${x + fw / 2} 965)"><circle r="46" fill="#fbf4e4" stroke="#c8913a" stroke-width="7"/><path d="M0 0 V-36" stroke="#d22f26" stroke-width="5"/><path d="M0 0 L22 -12" stroke="#1d140c" stroke-width="5"/></g>`
+          : `<rect id="g10" x="${x}" y="870" width="${fw}" height="190" rx="8" fill="#000" stroke="${MINT}" stroke-width="4" stroke-dasharray="10 8"/><text id="g10t" x="${x + fw / 2}" y="975" text-anchor="middle" font-family="SG" font-weight="700" font-size="30" fill="${MINT}" letter-spacing="0">JUMP</text>`;
+        kinds.forEach((k, i) => { s += fr(k, x0 + i * (fw + gp)); });
+        s += `<g id="s10lbl"><path d="M${x0} 1170 H${x0 + 6 * fw + 5 * gp}" stroke="${SW}" stroke-width="5"/><path d="M${x0 + 6 * fw + 5 * gp - 26} 1152 L${x0 + 6 * fw + 5 * gp} 1170 L${x0 + 6 * fw + 5 * gp - 26} 1188" fill="none" stroke="${SW}" stroke-width="5"/>
+          <text x="${x0}" y="1236" font-family="SG" font-weight="700" font-size="40" fill="${SW}" letter-spacing="4">TIME</text>
+          <text x="${x0 + 6 * fw + 5 * gp}" y="1300" text-anchor="end" font-family="SG" font-weight="700" font-size="36" fill="#B8C2CC" letter-spacing="2">WHAT YOUR EYES SENT</text></g>`;
+        X.put("s10strip", s);
+        const cx = x0 + 3 * (fw + gp), gx = x0 + 2 * (fw + gp);
+        X.put("s10copy", `<g id="cp10" opacity="0"><g id="cp10i"><rect x="${-fw / 2}" y="-95" width="${fw}" height="190" rx="8" fill="#3d2140" stroke="${MINT}" stroke-width="6" filter="url(#mglow)"/><g><circle r="46" fill="#fbf4e4" stroke="#c8913a" stroke-width="7"/><path d="M0 0 V-36" stroke="#d22f26" stroke-width="5"/><path d="M0 0 L22 -12" stroke="#1d140c" stroke-width="5"/></g></g></g>
+          <path id="cp10arc" d="M${cx + fw / 2} 850 C${cx + fw / 2} 640 ${gx + fw / 2} 640 ${gx + fw / 2} 850" fill="none" stroke="${MINT}" stroke-width="6" stroke-dasharray="6 12" opacity="0" filter="url(#mglow)"/>`);
+        window.F10 = { cx: cx + fw / 2, gx: gx + fw / 2 }; }
+      X.put("s10hud", `${chip("s10c", 540, 1400, 520, "PASTED BACKWARD", MINT, 46, 0)}<g id="s10zoom" opacity="0"></g>`);
+
+      // ======================= S11 rewind =======================
+      X.put("s11bg", roomSVG({ winX: 820, picX: 200, lampX: -150, shelfX: 2300 }));
+      X.put("j11p", jessBust("j11", 1.25));
+      X.put("s11bars", `<g id="s11b" opacity="0">${[0, 1, 2].map((k) => `<rect id="vb11_${k}" x="0" y="0" width="1080" height="${40 + k * 26}" fill="#fff" opacity=".13"/>`).join("")}</g>`);
+      X.put("s11hud", `<g id="s11osd" opacity="0"><text x="110" y="400" font-family="SG" font-weight="700" font-size="64" fill="${MINT}" stroke="${OL}" stroke-width="10" paint-order="stroke fill" letter-spacing="4">◀◀ REWIND</text></g>`);
+
+      // ======================= S12 the experiment =======================
+      X.put("s12grid", mintGrid(0.06));
+      X.put("s12lab", `<rect x="-400" y="1180" width="1880" height="900" fill="#0d151c"/><path d="M-400 1180 H1480" stroke="${MINT}" stroke-width="3" opacity=".45"/>
+        <g transform="translate(600 820)"><rect x="-110" y="-80" width="220" height="160" rx="12" fill="#0a0f14" stroke="${GRAY}" stroke-width="5"/><path d="M0 -30 V30 M-30 0 H30" stroke="${SW}" stroke-width="8" stroke-linecap="round"/><path d="M-20 80 V150 M20 80 V150 M-60 150 H60" stroke="${GRAY}" stroke-width="6"/></g>
+        <g transform="translate(820 1020)"><rect x="-130" y="-100" width="260" height="200" rx="14" fill="#0a0f14" stroke="${MINT}" stroke-width="6"/><text id="s12dig" x="0" y="58" text-anchor="middle" font-family="SG" font-weight="700" font-size="160" fill="${AMB}" opacity="0">0</text><path d="M-20 100 V160 M20 100 V160 M-70 160 H70" stroke="${GRAY}" stroke-width="6"/></g>
+        <g transform="translate(300 950)"><path d="M-150 0 C-160 60 -170 110 -200 160 C-300 190 -340 300 -340 1100 L300 1100 L300 330 C300 240 200 200 80 170 L40 90 C80 40 80 -20 70 -60 C110 -80 120 -110 104 -140 C130 -170 140 -200 120 -230 C110 -330 30 -390 -60 -390 C-170 -390 -230 -300 -220 -190 C-214 -110 -180 -40 -150 0Z" fill="#1a2733" stroke="${MINT}" stroke-width="4" opacity=".95"/>
+          <path d="M50 -180 Q75 -196 96 -176" stroke="${MINT}" stroke-width="6" fill="none"/><circle id="s12pupil" cx="80" cy="-176" r="8" fill="${MINT}"/></g>
+        <path d="M720 1200 L720 1250" stroke="${GRAY}" stroke-width="5"/>`);
+      X.put("s12eye", `<path id="s12arc" d="M382 774 Q540 620 690 920" fill="none" stroke="${MINT}" stroke-width="7" stroke-linecap="round" stroke-dasharray="6 14" opacity="0" filter="url(#mglow)"/>
+        <path id="s12look" d="M382 774 L560 820" stroke="${MINT}" stroke-width="3" stroke-dasharray="4 10" opacity="0"/>
+        <g id="s12bar" opacity="0"><rect x="690" y="1290" width="260" height="34" rx="10" fill="#14222c" stroke="${GRAY}" stroke-width="3"/><rect id="s12barF" x="690" y="1290" width="0" height="34" rx="10" fill="${AMB}"/><text x="800" y="1380" text-anchor="middle" font-family="SG" font-weight="700" font-size="40" fill="${SW}" letter-spacing="2">1ST NUMBER</text></g>`);
+      X.put("s12hud", `<g id="s12src" opacity="0">${chip("s12c", 540, 400, 440, "NATURE · 2001", MINT, 46, 1)}<text x="540" y="490" text-anchor="middle" font-family="SG" font-weight="700" font-size="40" fill="${SW}" opacity=".9" letter-spacing="1">Yarrow, Haggard et al.</text></g>
+        <g id="s12big" opacity="0"><g id="s12bigi" transform="translate(540 820)"><text id="s12br" x="-8" y="0" text-anchor="middle" font-family="SG" font-weight="700" font-size="188" fill="#ff5a6e" opacity="0">+120 ms</text><text id="s12bb" x="8" y="0" text-anchor="middle" font-family="SG" font-weight="700" font-size="188" fill="#5fb4ff" opacity="0">+120 ms</text>
+          <text x="0" y="0" text-anchor="middle" font-family="SG" font-weight="700" font-size="188" fill="${MINT}" stroke="${OL}" stroke-width="16" paint-order="stroke fill" filter="url(#mglow)">+120 ms</text>
+          <text x="0" y="-210" text-anchor="middle" font-family="SG" font-weight="700" font-size="54" fill="${SW}" letter-spacing="8" stroke="${OL}" stroke-width="8" paint-order="stroke fill">ABOUT</text></g></g>
+        <g id="s12cmp" opacity="0"><text x="130" y="1110" font-family="SG" font-weight="700" font-size="52" fill="${SW}" letter-spacing="3">REAL</text><rect x="330" y="1066" width="480" height="56" rx="12" fill="${GRAY}"/>
+          <text x="130" y="1220" font-family="SG" font-weight="700" font-size="52" fill="${MINT}" letter-spacing="3">FELT</text><rect id="s12felt" x="330" y="1176" width="480" height="56" rx="12" fill="${MINT}" filter="url(#mglow)"/></g>`);
+
+      // ======================= S13 every single time =======================
+      X.put("s13bg", roomSVG({ winX: 160, picX: 860, lampX: 1100, shelfX: 2300 }) + `<rect x="-1400" y="-700" width="3900" height="3300" fill="#05030a" opacity=".35"/>`);
+      X.put("j13p", jessBust("j13", 1.15));
+      X.put("s13ticks", [...Array(6)].map((_, i) => `<g id="tk13_${i}" opacity="0"><path d="M-60 0 Q0 -40 60 0" fill="none" stroke="${MINT}" stroke-width="7" stroke-linecap="round" filter="url(#mglow)"/><text x="0" y="-52" text-anchor="middle" font-family="SG" font-weight="700" font-size="62" fill="${MINT}" stroke="${OL}" stroke-width="9" paint-order="stroke fill">+1</text></g>`).join(""));
+
+      // ======================= S14 bloom, then the seam =======================
+      X.put("s14bg", roomSVG({ winX: -60, picX: 1060, lampX: 1340, shelfX: -520 }) + sofaSVG(1680, -400, 1500));
+      X.put("s14ck", clockSVG("k14", 170));
+      { const r14 = X.rand(1414), pts = [[540, 700], [-60, 520], [1060, 620], [1340, 600], [300, 1640], [820, 1640], [-300, 1100], [-520, 900], [540, 1500], [1200, 1300], [100, 260], [900, 260]]; let s = "";
+        for (let i = 0; i < 44; i++) { const a = pts[Math.floor(r14() * pts.length)], b = pts[Math.floor(r14() * pts.length)]; const mx = (a[0] + b[0]) / 2 + (r14() - 0.5) * 300, my = Math.min(a[1], b[1]) - 120 - r14() * 220;
+          s += `<path id="nb14_${i}" d="M${a[0]} ${a[1]} Q${mx.toFixed(0)} ${my.toFixed(0)} ${b[0]} ${b[1]}" fill="none" stroke="${MINT}" stroke-width="5" stroke-linecap="round" opacity="0" filter="url(#mglow)"/><circle id="nd14_${i}" cx="${b[0]}" cy="${b[1]}" r="14" fill="${MINT}" opacity="0"/>`; }
+        X.put("s14net", s); }
+      X.put("s14seam", `<g id="s14sm" opacity="0"><path id="s14line" d="M540 470 L560 600 L526 700 L556 820 L540 930" fill="none" stroke="${MINT}" stroke-width="7" stroke-linejoin="round" filter="url(#mglow)"/>
+          <path id="s14arc" fill="none" stroke="${MINT}" stroke-width="16" stroke-linecap="round" filter="url(#mglow)"/></g>`);
+
+      const dustSVG = (pre) => [...Array(34)].map((_, i) => `<circle id="${pre}${i}" r="${i % 3 === 0 ? 9 : 3 + (i % 4)}" fill="${MINT}" opacity="${i % 3 === 0 ? 0.18 : 0.35}" ${i % 3 === 0 ? 'filter="url(#b8)"' : ""}/>`).join("");
+      const dustLife = (pre, t) => { for (let i = 0; i < 34; i++) { const sp = i % 3 === 0 ? 70 : 22 + (i % 5) * 5, x = (i * 173) % 1080 + Math.sin(t * 0.6 + i) * 20, y = ((i * 311) % 1920 - t * sp) % 1920; T(`${pre}${i}`, `translate(${x.toFixed(1)} ${(y < 0 ? y + 1920 : y).toFixed(1)})`); } };
+      X.put("s2dust", dustSVG("d2_")); X.put("s10dust", dustSVG("d10_")); X.put("s12dust", dustSVG("d12_"));
+      // ======================= life =======================
+      X.life((t) => {
+        if (W(t, C[1], C[2])) dustLife("d2_", t); if (W(t, C[9], C[10])) dustLife("d10_", t); if (W(t, C[11], C[12])) dustLife("d12_", t);
+        // S1: push-in on the stuck second hand; reticle locks on; it finally ticks at 2.05
+        if (W(t, C[0], C[1])) {
+          const u = EIO(sm(0, C[1], t));
+          cam("s1cam", 1.0 + 0.16 * u, 540, 900 - 40 * u, 540, 960, -1.5 + 1.5 * u);
+          setClock("k1", tickSec(t, 2.05, 0));
+          A("s1ret", "opacity", (sm(0.0, 0.25, t) * (0.75 + 0.25 * Math.sin(t * 10))).toFixed(2)); T("s1ret", `translate(0 ${(-170 * 0).toFixed(1)})`);
+          A("s1glow", "opacity", (0.35 + 0.45 * sm(w(1, 4) - 0.2, w(1, 4), t) * (1 - sm(2.05, 2.3, t))).toFixed(2));
+          const j = sm(w(1, 4) - 0.05, w(1, 4) + 0.05, t) * (1 - sm(w(1, 4) + 0.05, w(1, 4) + 0.35, t)); const [sx, sy] = shake(t, 10 * j); T("s1ck", `translate(${sx.toFixed(1)} ${sy.toFixed(1)})`);
+        }
+        // S2: X-ray clock ticking normally; the first block of the time ribbon stretches
+        if (W(t, C[1], C[2])) {
+          const s = t - C[1], u = EIO(sm(C[1], C[2], t)), st = EIO(sm(w(2, 4) - 0.15, w(2, 4) + 0.55, t));
+          cam("s2cam", 1.04 + 0.06 * u, 520 + 40 * u, 960, 540, 960, 0);
+          setClock("k2", tickSec(t, C[1] + 0.15, 1));
+          const w0 = 150 + 110 * st, x0 = 210 - 55 * st; let x = x0;
+          for (let k = 0; k < 4; k++) { const ww = k ? 150 : w0; A(`rb2r_${k}`, "x", x.toFixed(1)); A(`rb2r_${k}`, "width", ww.toFixed(1)); A(`rb2t_${k}`, "x", (k ? x + ww / 2 : x + 75 + 120 * st).toFixed(1)); A(`rb2_${k}`, "opacity", sm(C[1] + 0.1 + k * 0.12, C[1] + 0.3 + k * 0.12, t).toFixed(2)); x += ww + 20; }
+          A("rb2ghost", "x", x0.toFixed(1)); A("rb2ghost", "opacity", (0.8 * st).toFixed(2)); A("rb2lab", "x", x0.toFixed(1)); A("rb2lab", "opacity", st.toFixed(2));
+          A("s2c", "opacity", (sm(w(2, 0) - 0.1, w(2, 0) + 0.05, t) * (1 - sm(w(2, 4) - 0.2, w(2, 4), t))).toFixed(2));
+        }
+        // S3: rack focus clock -> Jess; crash in on WHY
+        if (W(t, C[2], C[3])) {
+          const s = t - C[2], rf = sm(C[2] + 0.05, C[2] + 0.5, t), why = E3(sm(w(3, 2) - 0.12, w(3, 2) + 0.1, t));
+          A("rf3b", "stdDeviation", (12 * (1 - rf)).toFixed(2)); A("rf3cb", "stdDeviation", (14 * rf).toFixed(2));
+          cam("s3cam", 1.0 + 0.05 * sm(C[2], C[3], t) + 0.28 * why, 520, 980 - 40 * why, 540, 960, -2 * why);
+          setClock("k3", tickSec(t, C[2] + 0.4, 4));
+          jLife("j3", t, { gaze: [6, -4 + 4 * rf], open: talkK(t, 3) * (1 + 0.4 * why), smile: -0.2 - 0.4 * why, brow: 0.5 + 0.5 * why, tilt: -4 + 6 * why });
+        }
+        // S4: the eye; it jumps at "before", the reflection smears, world goes dark, X-ray outline remains
+        if (W(t, C[3], C[4])) {
+          const u = EIO(sm(C[3], C[4], t)), j0 = w(4, 3) - 0.1, jp = EIO(sm(j0, j0 + 0.5, t)), dk = sm(j0, j0 + 0.35, t) * (1 - 0.55 * sm(w(4, 7) + 0.25, C[4], t));
+          cam("s4cam", 1.0 + 0.1 * u, 540, 940, 540, 960, 0);
+          const ix = -150 + 300 * jp + 6 * Math.sin(t * 3); T("s4iris", `translate(${ix.toFixed(1)} ${(-6 + 10 * Math.sin(jp * Math.PI)).toFixed(1)})`);
+          A("s4pup", "r", (84 + 14 * sm(C[3], C[3] + 1, t) + 8 * dk).toFixed(1));
+          A("s4smear", "opacity", (Math.sin(jp * Math.PI) * 0.95).toFixed(2)); A("s4refl", "opacity", (1 - Math.sin(jp * Math.PI)).toFixed(2));
+          const bl = (t % 3.3) < 0.14 && t < j0 - 0.2 ? Math.sin((t % 3.3) / 0.14 * Math.PI) : 0; T("s4lid", `translate(0 ${(-30 + 230 * bl).toFixed(1)}) scale(1 ${(0.15 + 0.85 * bl).toFixed(3)})`);
+          A("s4dark", "opacity", (0.88 * dk).toFixed(2)); A("s4moG", "opacity", dk.toFixed(2)); T("s4mi", `translate(${ix.toFixed(1)} 0)`);
+          A("s4arc", "stroke-dasharray", `${(600 * jp).toFixed(0)} 900`); A("s4arh", "opacity", (jp > 0.95 ? 1 : 0)); T("s4moG", `translate(540 940) scale(${(1.0 + 0.1 * u).toFixed(3)})`);
+          A("s4c", "opacity", (sm(j0, j0 + 0.15, t) * (1 - sm(w(4, 7) - 0.3, w(4, 7) - 0.1, t))).toFixed(2));
+        }
+        // S5: BLIND?! crash zoom, hands up
+        if (W(t, C[4], C[5])) {
+          const s = t - C[4], p = E3(sm(0, 0.18, s)), [sx, sy] = shake(t, 12 * (1 - sm(0.2, 1.0, s)) + 3);
+          cam("s5cam", 1.18 - 0.14 * p + 0.04 * s, 540 + sx, 1000 + sy, 540, 960, 3 - 3 * p);
+          A("s5sl", "opacity", (0.9 * (1 - sm(0.25, 0.9, s))).toFixed(2));
+          jLife("j5", t, { gaze: [0, -6], open: 0.3 + talkK(t, 5) * 1.2, smile: -0.6, brow: 1.0, pupil: 0.7, tilt: Math.sin(t * 30) * 3 * (1 - sm(0.2, 0.8, s)) });
+          T("s5hands", `translate(0 ${(260 - 260 * E3(sm(0, 0.22, s))).toFixed(1)})`);
+        }
+        // S6: jumps across the room, 3 per second; then the film strip and the cut blur frames
+        if (W(t, C[5], C[6])) {
+          const s = t - C[5], u = EIO(sm(C[5], C[6], t)), fl = sm(w(6, 8) - 0.35, w(6, 8) - 0.05, t);
+          cam("s6cam", 1.0 + 0.08 * u, 560, 1000 - 40 * u, 540, 960, 0);
+          setClock("k6", tickSec(t, C[5] + 0.2, 9));
+          const per = 0.333, n = Math.floor(s / per);
+          for (let i = 0; i < T6.length; i++) {
+            const ti = i * per, on = s >= ti ? 1 : 0, age = s - ti, a = on * Math.max(0, 1 - age / 1.4) * (1 - fl);
+            A(`sd6_${i}`, "opacity", a.toFixed(2)); T(`sd6_${i}`, `translate(${T6[i][0]} ${T6[i][1]}) scale(${(on ? 0.6 + 0.4 * E3(age / 0.12) : 0).toFixed(3)})`);
+            if (i > 0) { const p0 = T6[i - 1], p1 = T6[i], gr = E3(sm(ti - 0.08, ti, s)); const mx = (p0[0] + p1[0]) / 2, my = Math.min(p0[1], p1[1]) - 120; const ex = p0[0] + (p1[0] - p0[0]) * gr, ey = p0[1] + (p1[1] - p0[1]) * gr;
+              A(`sp6_${i}`, "d", `M${p0[0]} ${p0[1]} Q${mx} ${my} ${ex.toFixed(1)} ${ey.toFixed(1)}`); A(`sp6_${i}`, "opacity", (s >= ti - 0.08 ? Math.max(0, 1 - (age) / 1.2) * (1 - fl) : 0).toFixed(2)); } }
+          const c3 = w(6, 4) - 0.05, gl = sm(c3, c3 + 0.06, t) * (1 - sm(c3 + 0.2, c3 + 0.3, t)); A("s6cnt", "opacity", (sm(c3 - 0.05, c3 + 0.05, t) * (1 - fl)).toFixed(2));
+          A("s6nr", "opacity", gl.toFixed(2)); A("s6nb", "opacity", gl.toFixed(2)); T("s6cnti", `translate(540 1180) scale(${pop(sm(c3 - 0.05, c3 + 0.3, t)).toFixed(3)})`);
+          A("s6dim", "opacity", (0.72 * fl).toFixed(2)); A("s6film", "opacity", fl.toFixed(2)); T("s6film", `translate(${(60 * (1 - fl) - 30 * sm(w(6, 8), C[6], t)).toFixed(1)} 0)`);
+          const cut = w(6, 12) - 0.05;
+          for (const k of [1, 3]) { const c = sm(cut + (k - 1) * 0.06, cut + 0.12 + (k - 1) * 0.06, t), dr = E3(sm(cut + 0.18, cut + 0.6, t)); A(`xx6_${k}`, "opacity", (c * (1 - dr)).toFixed(2)); A(`fr6_${k}`, "opacity", (1 - dr).toFixed(2)); T(`fr6_${k}`, `translate(0 ${(380 * dr * dr).toFixed(1)}) rotate(${(12 * dr).toFixed(1)} ${540} 980)`); A(`gap6_${k}`, "opacity", sm(cut + 0.2, cut + 0.4, t).toFixed(2)); }
+          A("s6c", "opacity", sm(cut + 0.3, cut + 0.45, t).toFixed(2));
+        }
+        // S7: Jess looks at the gap in the film; dolly toward the gap
+        if (W(t, C[6], C[7])) {
+          const u = EIO(sm(C[6], C[7], t));
+          cam("s7cam", 1.0 + 0.1 * u, 540 + 70 * u, 960 - 30 * u, 540, 960, 0);
+          jLife("j7", t, { gaze: [16, -12], open: talkK(t, 7), smile: -0.3, brow: 0.6 + 0.3 * Math.sin(t * 3), tilt: 4 });
+          T("s7gi", `translate(0 ${(Math.sin(t * 2.2) * 12).toFixed(1)}) rotate(${(Math.sin(t * 1.4) * 2).toFixed(2)})`);
+          A("s7q", "opacity", (0.6 + 0.4 * Math.abs(Math.sin(t * 5))).toFixed(2));
+          T("s7bg", `translate(${(-40 * u).toFixed(1)} 0)`);
+        }
+        // S8: whip-pan away to the window and back; the hand holds when we land
+        if (W(t, C[7], C[8])) {
+          const a0 = w(8, 2) - 0.05, a1 = a0 + 0.35, b0 = w(8, 5) - 0.05, b1 = b0 + 0.3;
+          const away = EIO(sm(a0, a1, t)) * (1 - EIO(sm(b0, b1, t)));
+          const vel = Math.max(Math.sin(cl((t - a0) / 0.35, 0, 1) * Math.PI), Math.sin(cl((t - b0) / 0.3, 0, 1) * Math.PI));
+          A("mblurB", "stdDeviation", `${(60 * vel).toFixed(1)} 0`);
+          const px = 540 - 1160 * away, u = sm(C[7], C[8], t);
+          cam("s8cam", 1.0 + 0.04 * u + 0.08 * sm(b1, C[8], t), px, 860, 540, 960, -3 * vel * (t < b0 ? 1 : -1));
+          const land = b1; setClock("k8", t < land ? tickSec(t, C[7] + 0.3, 20) : Math.min(tickSec(land, C[7] + 0.3, 20), 99) + 0);
+          A("s8ret", "opacity", (sm(land, land + 0.1, t) * (0.7 + 0.3 * Math.sin(t * 12))).toFixed(2));
+          A("s8try", "opacity", sm(w(8, 0) - 0.1, w(8, 0), t).toFixed(2));
+          A("s8a", "opacity", (sm(a0 - 0.1, a0, t) * (1 - sm(b0 - 0.15, b0, t))).toFixed(2));
+          A("s8b", "opacity", sm(b0 - 0.05, b0 + 0.05, t).toFixed(2));
+        }
+        // S9: low angle, hand still stuck, it finally ticks on AGAIN; Jess gasps
+        if (W(t, C[8], C[9])) {
+          const s = t - C[8], u = EIO(sm(C[8], C[9], t)), tk = w(9, 2) + 0.08;
+          cam("s9cam", 1.06 + 0.06 * u, 540, 980, 540, 960, 0);
+          const b1 = w(8, 5) - 0.05 + 0.3, held = Math.min(tickSec(b1, C[7] + 0.3, 20), 99);
+          setClock("k9", t < tk ? held : held + (t - tk < 0.09 ? BK((t - tk) / 0.09) : 1));
+          A("s9ring", "opacity", (0.5 + 0.5 * Math.sin(t * 14)) * (1 - sm(tk, tk + 0.2, t))); T("s9ring", `translate(640 700) scale(${(1 + 0.04 * Math.sin(t * 14)).toFixed(3)}) translate(-640 -700)`);
+          jLife("j9", t, { noBlink: true, gaze: [10, -16], open: 0.25 + talkK(t, 9) * 1.1, smile: -0.4, brow: 1.0, pupil: 0.8, tilt: 6 });
+        }
+        // S10: match cut from the clock to its frame, pull back to the film; copy, slide backward, paste
+        if (W(t, C[9], C[10])) {
+          const s = t - C[9], zo = EIO(sm(0, 0.7, s)), F = window.F10;
+          const sc = 3.2 - 2.2 * zo + 0.02 * sm(C[9] + 0.7, C[10], t);
+          cam("s10cam", sc, F.cx + (540 - F.cx) * zo, 965 + (980 - 965) * zo, 540, 960, 0);
+          const up = E3(sm(w(10, 2) - 0.1, w(10, 2) + 0.35, t)), slide = EIO(sm(w(10, 7) - 0.25, w(10, 7) + 0.35, t)), drop = E3(sm(w(10, 8) - 0.1, w(10, 8) + 0.2, t));
+          const x = F.cx + (F.gx - F.cx) * slide, y = 965 - 230 * up * (1 - drop);
+          A("cp10", "opacity", sm(w(10, 2) - 0.12, w(10, 2), t).toFixed(2)); T("cp10", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); T("cp10i", `scale(${(1 + 0.12 * up * (1 - drop)).toFixed(3)})`);
+          A("cp10arc", "opacity", (0.9 * sm(w(10, 6), w(10, 7), t) * (1 - drop)).toFixed(2));
+          A("g10t", "opacity", ((1 - drop) * sm(0.55, 0.75, s)).toFixed(2)); A("s10lbl", "opacity", sm(0.55, 0.8, s).toFixed(2));
+          A("s10c", "opacity", sm(w(10, 8), w(10, 8) + 0.12, t).toFixed(2)); T("s10c", `translate(540 1400) scale(${pop(sm(w(10, 8), w(10, 8) + 0.3, t)).toFixed(3)}) translate(-540 -1400)`);
+        }
+        // S11: rewind: RGB split + tracking bars, image jitters backward
+        if (W(t, C[10], C[11])) {
+          const s = t - C[10], u = EIO(sm(C[10], C[11], t)), rw = sm(w(11, 3) - 0.3, w(11, 3), t);
+          cam("s11cam", 1.0 + 0.06 * u, 540, 1000, 540, 960, Math.sin(t * 40) * 0.6 * rw);
+          jLife("j11", t, { gaze: [0, -4], open: talkK(t, 11) * 1.1, smile: -0.3, brow: 0.9, tilt: -3 });
+          const off = 10 + 14 * rw + 6 * Math.sin(t * 50); T("s11r", `translate(${(-off).toFixed(1)} 0)`); T("s11c", `translate(${off.toFixed(1)} 0)`); A("s11r", "opacity", (0.4 + 0.3 * rw).toFixed(2)); A("s11c", "opacity", (0.4 + 0.3 * rw).toFixed(2));
+          A("s11b", "opacity", (0.5 + 0.5 * rw).toFixed(2)); for (let k = 0; k < 3; k++) T(`vb11_${k}`, `translate(0 ${(((1 - (s * (0.9 + k * 0.5) + k * 0.33)) % 1 + 1) % 1 * 1920).toFixed(1)})`);
+          A("s11osd", "opacity", ((t % 0.5) < 0.36 ? 1 : 0.15) * sm(C[10], C[10] + 0.1, t));
+        }
+        // S12: experiment; eye jumps to counter, first number, darkness, +120 ms, real vs felt
+        if (W(t, C[11], C[12])) {
+          const s = t - C[11], jT = w(12, 3), n120 = w(12, 10), fN = w(12, 6);
+          const u = EIO(sm(C[11], n120 - 0.5, t)), big = sm(n120 - 0.06, n120 + 0.06, t);
+          cam("s12cam", 1.0 + 0.08 * u, 540 + 50 * u, 960 + 10 * u, 540, 960, 0); A("s12cam", "opacity", (1 - big).toFixed(2));
+          A("s12src", "opacity", (sm(w(12, 1) - 0.1, w(12, 1) + 0.1, t) * (1 - big)).toFixed(2));
+          const jp = E3(sm(jT - 0.1, jT + 0.12, t));
+          A("s12look", "opacity", (0.8 * (1 - jp) * sm(C[11], C[11] + 0.3, t)).toFixed(2));
+          A("s12arc", "opacity", (sm(jT - 0.1, jT, t) * (1 - sm(jT + 0.6, jT + 1.0, t))).toFixed(2)); A("s12arc", "stroke-dasharray", "6 14");
+          T("s12pupil", `translate(${(6 * jp).toFixed(1)} ${(8 * jp).toFixed(1)})`);
+          const land = jT + 0.12; A("s12dig", "opacity", sm(land, land + 0.03, t).toFixed(2));
+          const dg = "0"; document.getElementById("s12dig").textContent = dg;
+          A("s12bar", "opacity", (sm(fN - 0.1, fN, t) * (1 - big)).toFixed(2)); A("s12barF", "width", (260 * cl((t - fN) / 1.1, 0, 1)).toFixed(1));
+          A("s12dim", "opacity", (0.6 * sm(w(12, 9) - 0.1, n120 - 0.05, t) * (1 - 0.6 * big)).toFixed(2));
+          A("s12big", "opacity", big.toFixed(2)); T("s12bigi", `translate(540 820) scale(${(pop(sm(n120 - 0.06, n120 + 0.3, t)) + 0.02 * (t - n120 > 0 ? t - n120 : 0)).toFixed(3)})`);
+          const gl = big * (1 - sm(n120 + 0.25, n120 + 0.4, t)); A("s12br", "opacity", gl.toFixed(2)); A("s12bb", "opacity", gl.toFixed(2));
+          const cm = sm(w(12, 11) - 0.1, w(12, 11) + 0.1, t); A("s12cmp", "opacity", cm.toFixed(2)); A("s12felt", "width", (480 + 58 * EIO(sm(w(12, 12) - 0.2, w(12, 13) + 0.2, t))).toFixed(1));
+        }
+        // S13: Jess quieter, eyes darting; each jump ticked +1
+        if (W(t, C[12], C[13])) {
+          const s = t - C[12], u = EIO(sm(C[12], C[13], t)), k = Math.floor(s / 0.333), side = k % 2 ? 1 : -1, f = (s % 0.333) / 0.333, gx = side * 18 * E3(f / 0.25);
+          cam("s13cam", 1.0 + 0.1 * u, 540, 940, 540, 960, 0);
+          jLife("j13", t, { gaze: [gx, -2], open: talkK(t, 13) * 0.8, smile: -0.25, brow: 0.35, pupil: 1.1, tilt: -2 });
+          for (let i = 0; i < 6; i++) { const ti = i * 0.333, a = s >= ti ? Math.max(0, 1 - (s - ti) / 0.6) : 0, sd = i % 2 ? 1 : -1; A(`tk13_${i}`, "opacity", a.toFixed(2)); T(`tk13_${i}`, `translate(${(540 + sd * 150).toFixed(1)} ${(700 - 70 * (s - ti)).toFixed(1)}) scale(${(0.8 + 0.2 * E3((s - ti) / 0.15)).toFixed(3)})`); }
+        }
+        // S14: bloom of jumps all over the room, then push in to the clock; the seam splits the first tick
+        if (t >= C[13] - 0.05) {
+          const s = t - C[13], cT = w(14, 5), push = EIO(sm(cT - 0.6, cT + 0.5, t)), seam = sm(w(14, 9) - 0.4, w(14, 9), t);
+          cam("s14cam", 0.72 + 0.08 * sm(C[13], cT - 0.6, t) + (2.05 - 0.8) * push, 540 + 0 * push, 1000 - 280 * push, 540, 960 + 60 * push, 0);
+          for (let i = 0; i < 44; i++) { const ti = C[13] + 0.04 + i * 0.05, a = t >= ti ? (1 - 0.9 * push) : 0, g = E3(sm(ti, ti + 0.18, t)); A(`nb14_${i}`, "opacity", (a * 0.85).toFixed(2)); A(`nb14_${i}`, "stroke-dasharray", `${(1400 * g).toFixed(0)} 1400`); A(`nd14_${i}`, "opacity", (a * g).toFixed(2)); }
+          setClock("k14", Math.min(tickSec(t, C[13] + 0.35, 56), 60));
+          A("s14sm", "opacity", seam.toFixed(2)); const sp = 8 * seam + 3 * Math.sin(t * 20) * seam; T("s14ckw", `translate(0 0)`);
+          if (false) A("s14arc", "d", (() => { const R = 170 * 1.02, a0 = 0, a1 = 6 * (1 + 0.12 * seam) * 5; const p = (a) => [540 + Math.sin(a * Math.PI / 180) * R, 700 - Math.cos(a * Math.PI / 180) * R]; const [x0, y0] = p(198), [x1, y1] = p(198 + a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; })());
+          T("s14line", `translate(${(sp * 0.3).toFixed(1)} 0)`);
+          const sb = document.getElementById("subs"); if (sb && t >= D - 0.2) sb.style.opacity = 0;
+        }
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
+      tl.set("#c1a", { scale: 1, opacity: 1 }, 0);
+      tl.fromTo("#c1a", { scale: 1 }, { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 1.6);
+      tl.fromTo("#c2a", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)" }, 4.3);
+      tl.fromTo("#c4a", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "power2.out" }, 11.5);
+      tl.fromTo("#c14a", { scale: 1.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 44.25);
+      for (const at of [C[1], C[9], C[11]]) {
+        tl.fromTo("#flash", { opacity: at === C[1] ? 0.6 : 0.3 }, { opacity: 0, duration: 0.24, ease: "power2.out", immediateRender: false }, at);
+        tl.fromTo("#scan", { y: -20, opacity: 1 }, { y: 1940, opacity: 1, duration: 0.42, ease: "power1.in", immediateRender: false }, at); tl.set("#scan", { opacity: 0 }, at + 0.43);
+      }
+      tl.fromTo("#flash", { opacity: 0.45 }, { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, C[4]);
+      const gr = { k: 0 };
+      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); document.getElementById("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
+      window.__timelines["main"] = tl;
+      X.tick(0);
+      tl.seek(0);
+    </script>
+  </body>
+</html>

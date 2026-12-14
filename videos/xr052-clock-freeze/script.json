@@ -1,0 +1,74 @@
+{
+ "lang": "en-us",
+ "tone": "mystery",
+ "voice": "xr1",
+ "seed": 5252,
+ "sentences": [
+  [
+   "[gasps] I looked. The clock FROZE!",
+   0.1,
+   "jess"
+  ],
+  [
+   "It didn't. Your brain stretched that first second.",
+   0.1
+  ],
+  [
+   "Stretched it?! WHY?!",
+   0.1,
+   "jess"
+  ],
+  [
+   "[whispers] Because a moment before, you were nearly blind.",
+   0.1
+  ],
+  [
+   "[shouting] BLIND?!",
+   0.1,
+   "jess"
+  ],
+  [
+   "Your eyes jump about three times a second, and your brain hides every blur.",
+   0.1
+  ],
+  [
+   "So where does that time go?!",
+   0.1,
+   "jess"
+  ],
+  [
+   "Try it: look away, then snap back to the clock.",
+   0.1
+  ],
+  [
+   "[gasps] It stuck AGAIN!",
+   0.1,
+   "jess"
+  ],
+  [
+   "Your brain pastes what you landed on backward, over the jump.",
+   0.1
+  ],
+  [
+   "It edits the PAST?!",
+   0.45,
+   "jess"
+  ],
+  [
+   "In a 2001 Nature study, that first moment lasted about 120 milliseconds too long.",
+   0.1
+  ],
+  [
+   "Every single time?",
+   0.1,
+   "jess"
+  ],
+  [
+   "Every jump, all day. The clock just shows you the seam. [pause]",
+   0.05
+  ]
+ ],
+ "cast": {
+  "jess": "xr9"
+ }
+}
