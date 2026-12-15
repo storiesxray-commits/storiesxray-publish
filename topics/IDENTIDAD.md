@@ -35,3 +35,19 @@ Automatizar esto es justo lo que delataría al canal:
 
 ## 4. Videos ya subidos
 No se editan en masa (HUMAN.md §3). Los controles nuevos aplican desde el próximo video. Al 14/12/2026: xr048 tiene en `pinned_comment` "Tomorrow: …" → no pegarlo / editarlo a mano si ya está fijado.
+
+## 5. Descripciones escritas por una persona (dueño, 14/12/2026: "re parecen hechas por IA… como si lo escribe una persona… algunas más largas, más cortas, diversas formas")
+Escribir como alguien que le cuenta el dato a un amigo, no como un resumen de paper.
+- **Rotar el largo** (sin contar fuentes ni hashtags): corta < 450 caracteres, media 450–900, larga 900+. Nunca 3 seguidas del mismo largo (`audit_human.py`: ROJO).
+- **Rotar la forma**, nunca la misma 2 veces seguidas:
+  (a) 2–3 frases y listo; (b) "probalo primero" y después la explicación; (c) arranca con una cifra o una comparación ("79,999 vs 80,000"); (d) explicación charlada en 2–4 párrafos; (e) pasos numerados en minúscula; (f) opinión o comentario del canal al final ("Funny how…").
+- **Cómo suena una persona:** contracciones (it's, don't), palabras simples, frases de largo distinto, alguna sin verbo, un comentario propio de vez en cuando. La keyword va natural dentro de la primera línea (no tiene que abrirla).
+- **Prohibido (lo marca `audit_human.py`; 2 = AMARILLO, 3 en el video nuevo = ROJO):** revista entre paréntesis ("(Current Biology)"), listas de 3+ autores (usar "a Brown University team", como mucho un apellido), el aviso de molde "X, Y and Z are illustrations… from the sources below", remates tipo "It isn't the mattress.", "The idea:" con dos puntos, muletillas ("Not quite", "Here's the thing", "Turns out", "In other words"), raya larga (—) y palabras de IA (delve, crucial, fascinating, remarkable, testament…).
+- **Honestidad sin molde:** si algo del video puede confundirse con un dato real (una pantalla, una oferta, una cuenta), aclararlo con palabras normales y corto: "(The trade-in offer on screen is made up. The numbers aren't.)". Si son personajes animados obvios, no hace falta aclarar nada.
+- Fuentes: bloque "Sources:" al final con todos los links (lo exige `handoff.py`). Hashtags: 3 a 5, que no sean siempre los mismos.
+
+## 6. Títulos con forma variada (dueño, 14/12/2026: "lo mismo con los títulos, algunas partes en mayúscula, cosas más raras, evitar que parezca todo igual")
+- **Rotar la forma:** todo en minúscula ("stop daydreaming about your dream house") / oración normal / una o dos palabras en MAYÚSCULA ("Your car loses $200 at EXACTLY 80,000 miles") / pregunta directa ("Did the clock just freeze when you looked at it?") / dos frases cortas ("Spaghetti NEVER snaps in two. MIT figured out how") / cita o frase de alguien. Title Case completo, rara vez.
+- Nunca 3 seguidos con la misma forma (`audit_human.py`: ROJO en el video nuevo). Mayúsculas en 1–2 palabras como mucho, nunca el título entero.
+- No 3 de los últimos 5 abriendo con la misma palabra ("Why…"), nada de "(aclaración entre paréntesis)" de molde (HUMAN.md §2).
+- Cambios de título de videos ya públicos: máx. 1 cada 30 días por video (HUMAN.md §3). Los programados que todavía no salieron se pueden corregir.

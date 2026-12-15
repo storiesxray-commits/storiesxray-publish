@@ -332,6 +332,45 @@ def audit(vs, focus=None):
         if True:
             flag("ROJO" if focus else "AMARILLO", "comentarios fijados del mismo tipo",
                  f"4 seguidos de tipo '{win[0][1]}' (HUMAN.md §2: máx. 3): rotar pregunta / dato extra / reto / opinión", [x[0] for x in win])
+    # 8. Descripciones que suenan a IA y títulos todos con la misma forma (dueño, 14/12/2026: "las descripciones
+    #    re parecen hechas por IA… como si lo escribe una persona… algunas más largas, más cortas, diversas formas";
+    #    "lo mismo con los títulos, algunas partes en mayúscula, cosas más raras"). Guía: topics/IDENTIDAD.md §5–6.
+    AI_TELLS = [
+        (r"\((?:[A-Z][a-z]+ )*(?:Journal|Review|Nature|Science|PNAS|Current Biology|Psychological)[^)]*\)", "revista entre paréntesis"),
+        (r"\b[A-Z][a-z]+(?: [A-Z][a-z]+)?, [A-Z][a-z]+(?: [A-Z][a-z]+)?,? and [A-Z][a-z]+", "lista de 3+ autores"),
+        (r"\bare (?:illustrations|an illustration)\b|\bis an illustration\b|from the sources below", "aviso de ilustración de molde"),
+        (r"(?:^|\. )(?:It isn't|It's not|That's not) (?:the |a )?\w+\.", "remate 'It isn't the X.'"),
+        (r"(?:^|\n)(?:The idea|The catch|The twist|The result|The answer):", "'The idea:' con dos puntos"),
+        (r"\b(?:Not quite|That's the problem|Here's the thing|Here's why|In other words|Turns out)\b", "muletilla de IA"),
+        (r"—", "raya larga (—)"),
+        (r"\b(?:delve|crucial|fascinating|intriguing|remarkable|showcas\w+|testament|realm|unveil\w*)\b", "palabra típica de IA"),
+    ]
+    def tells(d):
+        b = re.split(r"\n\s*sources?\s*:", d or "", flags=re.I)[0]
+        return [lab for rx, lab in AI_TELLS if re.search(rx, b)]
+    for v in vs:
+        t = tells(v["desc"])
+        if len(t) >= 2:
+            flag("ROJO" if (focus and len(t) >= 3) else "AMARILLO", "descripción que suena a IA", ", ".join(t), [v["id"]])
+    def dlen(d):
+        n = len(re.split(r"\n\s*sources?\s*:", d or "", flags=re.I)[0])
+        return "corta" if n < 450 else ("media" if n < 900 else "larga")
+    lens = [(v["id"], dlen(v["desc"])) for v in last5 if v["desc"]]
+    if len(lens) >= 3 and lens[-1][1] == lens[-2][1] == lens[-3][1]:
+        flag("ROJO" if focus else "AMARILLO", "descripciones del mismo largo",
+             f"3 seguidas '{lens[-1][1]}' (corta < 450, media < 900, larga ≥ 900 caracteres sin fuentes): alternar", [x[0] for x in lens[-3:]])
+    def tshape(t):
+        w = re.findall(r"[A-Za-z][A-Za-z']*", t or "")
+        if not w: return ""
+        if any(len(x) >= 3 and x.isupper() for x in w) and not all(x.isupper() for x in w): return "palabra en MAYÚSCULA"
+        if all(x.islower() for x in w): return "todo minúscula"
+        big = [x for x in w if len(x) > 3]
+        if big and sum(x[0].isupper() for x in big) / len(big) > 0.85: return "Title Case"
+        return "oración normal"
+    shp = [(v["id"], tshape(v["title"])) for v in last5 if v["title"]]
+    if len(shp) >= 3 and shp[-1][1] and shp[-1][1] == shp[-2][1] == shp[-3][1]:
+        flag("ROJO" if focus else "AMARILLO", "títulos con la misma forma",
+             f"3 seguidos en '{shp[-1][1]}': rotar minúscula / oración / una palabra en MAYÚSCULA / pregunta / cita", [x[0] for x in shp[-3:]])
     # nunca prometer otro video (dueño, 11/12/2026: cada video es completo)
     for v in vs:
         if re.search(r"\b(tomorrow|part (2|two)|next video|next episode|coming soon|stay tuned)\b", (v["pinned"] + " " + v["desc"]).lower()):
