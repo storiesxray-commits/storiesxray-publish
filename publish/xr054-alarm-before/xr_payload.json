@@ -1,15 +1,15 @@
 {
   "content_id": "xr-054",
   "repo_id": "xr054-alarm-before",
-  "sha256": "c1ee885a449a22ab9980898aba49adc0c4ce6e39fccb9bcb2cf23c3e83605c96",
-  "file_size_bytes": 73521474,
+  "sha256": "ea3b7922b11e21fcc137907b75bc417bfe9a4bc5a5732295a464965c4085899c",
+  "file_size_bytes": 73495117,
   "duration_seconds": 47.671,
   "width": 1080,
   "height": 1920,
   "video_codec": "h264",
   "audio_codec": "aac",
   "fps": 59.973,
-  "video_bit_rate": 12199019,
+  "video_bit_rate": 12194605,
   "faststart": true,
   "title_youtube": "Waking up 2 minutes before your alarm isn't luck",
   "description_youtube": "Alarm set for 6:00, eyes open at 5:58. If you wake up before your alarm almost every morning, it isn't a coincidence, and the reason starts about an hour before you open your eyes.\n\nBack in 1999, a sleep lab in Germany ran a simple test on 15 volunteers over three nights. One night they were told: we'll wake you at 6. On the other nights they were told 9. When people expected 6, their blood level of ACTH, a stress hormone that helps get the body ready to get up, started climbing roughly an hour ahead of time.\n\nThe sneaky part came on a night when they'd been told 9 and got woken at 6 anyway. No climb. The hormone stayed flat, because nobody in that bed was expecting to get up yet.\n\nSo your body isn't just reading the time on the nightstand. It's following the time you told yourself before you fell asleep. Kind of wild that a thought you had at 11 p.m. is still steering your hormones at 5 a.m.\n\n(The curves in the video show the shape of the result, not the lab's exact numbers.)\n\nSources:\nhttps://link.springer.com/article/10.1038/16166\nhttps://www.psychologytoday.com/us/articles/199905/the-stirring-sound-of-stress\nhttps://www.ncbi.nlm.nih.gov/pmc/articles/PMC3538054/\n\n#sleep #alarm #brain #hormones",
@@ -49,6 +49,6 @@
   "publishing_targets": [
     "youtube"
   ],
-  "publish_time_local": "21:39",
+  "publish_time_local": "21:31",
   "checks_failed": []
 }

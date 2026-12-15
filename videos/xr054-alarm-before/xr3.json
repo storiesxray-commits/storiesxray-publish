@@ -660,8 +660,8 @@
   },
   {
    "role": "audiovisual_director",
-   "objection": "first draft had the hook title over the nightstand and subtitles over Dana's mouth on frame 0; the independent reviewer then failed R1 for Dana's subtitle on her chin at 'An HOUR?!' and 'Flat.' sitting on the flat line; the dynamics gate also failed (5.9 events/10 s, 4.8 s gap)",
-   "change": "bed and face moved up; close-up at 11 s reframed higher; FLAT chart lifted above the subtitle band; EXPECTED cards dealt in before the cut and scaled into the safe area; STILL ASLEEP / NOT THE TIME pills moved inside x 90-930; motivated exposure blooms and reframes on stressed words (rewind, COLD, body clock, FLAT, EXPECTED, phone tap, dawn) to pass the dynamics gate"
+   "objection": "the first cut passed review (8.55) but used full-screen exposure blooms and punch reframes to pass the dynamics gate; the owner's CERO DESTELLOS / smooth-motion rules (15/12) landed during the run",
+   "change": "rebuilt with zero flashes: eased glides instead of punches, 22 inserts onto the object the voice names (0.42 s), titles in a fixed UI layer, X-ray only as the mint scan line; five more review rounds fixed subtitles crossing faces during inserts and text cut by the frame edge; final R8 PASS 8.55, dynamics 6.5 ev/10 s, 0 jumps"
   },
   {
    "role": "identity_editor",

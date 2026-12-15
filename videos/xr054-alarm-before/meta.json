@@ -75,7 +75,7 @@
   "duration_s": 47.64,
   "x01": "none",
   "hook_type": "clock_contradiction_over_evidence",
-  "technique": "Night Clock Ribbon + Reality Freeze X-ray + Number Glitch + Two Ledgers + Echo Frame",
+  "technique": "Night Clock Ribbon + Reality Freeze X-ray (scan line) + Number Glitch + Two Ledgers + inserts + Echo Frame",
   "loop": true,
   "cta": "none",
   "voice": "xr8",
@@ -111,10 +111,15 @@
    "rounds": [
     8.0,
     8.1,
+    8.55,
+    7.9,
+    8.45,
+    8.2,
+    8.1,
     8.55
    ],
    "final": 8.55,
-   "verdict": "Three fresh reviewers. R1 FAIL 8.0 (typography 6): Dana's subtitle on her chin at 'An HOUR?!' and 'Flat.' on the flat line; nits: EXPECTED cards entering late, STILL ASLEEP / NOT THE TIME pills outside x 90-930, small chart labels -> close-up reframed higher, FLAT chart lifted, cards dealt in before the cut and scaled, pills moved, TOLD labels enlarged. R2 FAIL 8.1 (typography 7): NOT THE TIME pill over Dana's eyes at 34.5 s -> pill moved above her hair, struck clock moved inside the safe area, big ACTH moved to the top. R3 PASS 8.55 (hook 8.5, clarity 9, reveal 8, writing 8.5, direction 8, type 8.5, Exi 10, sound 8 unheard, ending 9, share 8); nits left: strike line drawn over Dana's shoulder at 34.5 s, hair edge cut on the BACKUP punch, FLAT stamp / THE TRICK pill briefly above y 288 during camera moves, foreground 5:58 behind the 'Two minutes' subtitle, the TOLD 9:00 bell shot is the plainest, 2 MIN EARLY pill close to HOW?!. In-house before review: hook title vs nightstand overlap and frame-0 subtitle on the face fixed; dynamics gate failed 6 renders (5.9-6.3 events/10 s, gaps 3.4-4.8 s) -> motivated exposure blooms and reframes on stressed beats until 6.9 events/10 s, max gap 2.4 s, 28% still."
+   "verdict": "Eight fresh reviewers. R1-R3 on the first cut (R3 PASS 8.55) were voided: the owner's CERO DESTELLOS and smooth-motion rules (15/12) landed mid-run and that cut used exposure blooms and punch reframes. Rebuilt with zero flashes: every punch replaced by eased glides, 22 inserts (0.42 s glides onto the object the voice names), titles moved to a fixed UI layer, X-ray transitions only as the mint scan line. R4 FAIL 7.9 (subtitles crossing faces during inserts, foreground 5:58 cut, SUBJECT 07 cut, axis labels cut) -> inserts recomputed so no face crosses the subtitle row and no text touches the frame edge, ribbon narrowed. R5 FAIL 8.45 (phone ALARM 6:00 cut on the pull-back) -> camera ends with the phone whole. R6 FAIL 8.2 (mouth into the subtitle on 'morning!') -> insert recentred. R7 FAIL 8.1 (final push brought the face into 'rings second.') -> final push removed. R8 PASS 8.55 (hook 8.5, clarity 9, reveal 8.5, writing 8.5, direction 8, type 8, Exi 10, sound 8 unheard, ending 8.5, share 8.5); nits left: day labels of the left 5:58 cards near x 50, BODY CLOCK? pill end at x 975, EXPECTED cards touch the edge during the pull-back, struck 5:58 heavily blurred, sleeper mostly off-frame on the bell insert, phone edge past x 930 at 39.5 s. Gates: dynamics 6.5 events/10 s, max gap 2.87 s, 0 jumps inside shots, 0 flashes."
   }
  },
  "everyday": {
@@ -177,7 +182,7 @@
   "glow": false,
   "font": "anton",
   "tilt": -3,
-  "text_y": 190,
+  "text_y": 165,
   "band": 140,
   "lines": [
    {
