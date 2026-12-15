@@ -311,6 +311,64 @@
     L.attr(`${id}-mouth`, "d", `M${-w} ${(-sm * 5).toFixed(1)} Q0 ${(-sm * 5 + sm * 12 - op * 6).toFixed(1)} ${w} ${(-sm * 5).toFixed(1)} Q0 ${(8 + op * 44 + sm * 10).toFixed(1)} ${-w} ${(-sm * 5).toFixed(1)}Z`);
   };
 
+  // ---------- NIVEL CINE (owner 15/12/2026: "ir a otro nivel… todo impecable") ----------
+  // HAND: origin at the wrist, fingers pointing +y. pose: open | point | fist | grip | relaxed. o: skin, skinD, s (scale), nails.
+  // Shaded palm (gradient skin->skinD), jointed fingers with knuckle creases and nails, a real thumb. Ids: `${id}`, `${id}-f0..3`, `${id}-th`.
+  L.hand = (id, o = {}) => {
+    const sk = o.skin || "#f2c29b", sd = o.skinD || "#c98a64", ol = o.ol || "#1d120b", pose = o.pose || "relaxed", s = o.s || 1, side = o.left ? -1 : 1;
+    const gid = `${id}-hg`;
+    const grad = `<linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${sk}"/><stop offset="1" stop-color="${sd}"/></linearGradient>`;
+    const ext = { open: [1, 1, 1, 1], relaxed: [0.88, 0.84, 0.78, 0.72], point: [1, 0.3, 0.28, 0.26], fist: [0.3, 0.3, 0.3, 0.3], grip: [0.6, 0.62, 0.58, 0.52] }[pose] || [0.88, 0.84, 0.78, 0.72];
+    const fan = { open: 7, relaxed: 3.5, point: 2, fist: 0, grip: 1.5 }[pose] ?? 3.5;
+    const base = [-25, -8.5, 8.5, 24], lens = [60, 68, 62, 48], wds = [25, 26, 25, 21];
+    // tapered finger with rounded tip, two knuckle creases and a nail
+    const finger = (L, w) => { const t = w * 0.9, d = `M${-w / 2} 0 L${-t / 2} ${L - t / 2} A${t / 2} ${t / 2} 0 0 0 ${t / 2} ${L - t / 2} L${w / 2} 0`; return `<path d="${d}Z" fill="url(#${gid})"/><path d="${d}" fill="none" stroke="${ol}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M${-w * 0.32} ${(L * 0.38).toFixed(1)} q${w * 0.32} 3 ${w * 0.64} 0 M${-w * 0.3} ${(L * 0.68).toFixed(1)} q${w * 0.3} 3 ${w * 0.6} 0" stroke="${sd}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>
+        <path d="M${-t * 0.26} ${(L - t * 0.95).toFixed(1)} q${t * 0.26} -4 ${t * 0.52} 0 v${(t * 0.45).toFixed(1)} q${-t * 0.26} 4 ${-t * 0.52} 0Z" fill="#fff" opacity=".28"/>`; };
+    const knuckle = (w) => `<path d="M${-w / 2} 0 C${-w / 2} ${w * 1.1} ${w / 2} ${w * 1.1} ${w / 2} 0Z" fill="url(#${gid})"/><path d="M${-w / 2} 0 C${-w / 2} ${w * 1.1} ${w / 2} ${w * 1.1} ${w / 2} 0" fill="none" stroke="${ol}" stroke-width="4.5"/>`;
+    let f = "";
+    for (let i = 0; i < 4; i++) { const a = (i - 1.5) * fan * side, x = base[i] * side, L1 = lens[i] * ext[i];
+      f += `<g id="${id}-f${i}" transform="translate(${x} 40) rotate(${a})">${ext[i] < 0.5 ? knuckle(wds[i]) : finger(L1 + 10, wds[i])}</g>`; }
+    const thA = { open: 52, relaxed: 36, point: 26, fist: 12, grip: 20 }[pose] ?? 32, thL = pose === "fist" ? 34 : 50;
+    const th = `<g id="${id}-th" transform="translate(${30 * side} 4) rotate(${-thA * side})">${finger(thL, 23)}</g>`;
+    // palm: wide at the knuckles, narrower at the wrist, soft side curves
+    const palm = `<path d="M-30 -14 C-40 2 -44 26 -38 54 C-24 62 24 62 38 54 C44 26 40 2 30 -14 C12 -20 -12 -20 -30 -14Z" fill="url(#${gid})" stroke="${ol}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M${-22 * side} 18 C${-6 * side} 28 ${10 * side} 28 ${20 * side} 20" stroke="${sd}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>`;
+    // order: thumb (its base hides under the palm), fingers (bases under the palm edge), palm on top
+    return `<g id="${id}" transform="scale(${s})"><defs>${grad}</defs>${th}${palm}${f}</g>`;
+  };
+  // ARM: shoulder at (0,0), hangs along +y. Upper arm (sleeve) + forearm (skin) + hand, tapered, shaded, with an elbow.
+  // Pose it every frame with XR.armPose(id, shoulderDeg, elbowDeg, wristDeg). o: sleeve, sleeveD, skin, skinD, up (len), lo (len), w (width), pose (hand), cuff
+  L.arm = (id, o = {}) => {
+    const sl = o.sleeve || "#2f6fd6", sld = o.sleeveD || L.dim(o.sleeve || "#2f6fd6"), sk = o.skin || "#f2c29b", skd = o.skinD || "#c98a64", ol = o.ol || "#1d120b";
+    const U = o.up || 170, F = o.lo || 160, W = o.w || 70, g1 = `${id}-sg`, g2 = `${id}-kg`;
+    const defs = `<defs><linearGradient id="${g1}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${sld}"/><stop offset=".45" stop-color="${sl}"/><stop offset="1" stop-color="${sld}"/></linearGradient>
+      <linearGradient id="${g2}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${skd}"/><stop offset=".5" stop-color="${sk}"/><stop offset="1" stop-color="${skd}"/></linearGradient></defs>`;
+    const seg = (len, w0, w1, fill) => `<path d="M${-w0 / 2} 0 C${-w0 / 2} ${len * 0.5} ${-w1 / 2} ${len * 0.7} ${-w1 / 2} ${len} L${w1 / 2} ${len} C${w1 / 2} ${len * 0.7} ${w0 / 2} ${len * 0.5} ${w0 / 2} 0Z" fill="${fill}" stroke="${ol}" stroke-width="6" stroke-linejoin="round"/>`;
+    return `<g id="${id}">${defs}<g id="${id}-up">
+        ${seg(U + 14, W, W * 0.86, `url(#${g1})`)}<path d="M${-W * 0.18} 12 C${-W * 0.2} ${U * 0.5} ${-W * 0.16} ${U * 0.8} ${-W * 0.12} ${U}" stroke="#fff" stroke-width="7" opacity=".14" fill="none" stroke-linecap="round"/>
+        <g id="${id}-lo" transform="translate(0 ${U})">${seg(F, W * 0.74, W * 0.56, `url(#${g2})`)}
+          ${o.cuff === false ? "" : `<rect x="${-W * 0.5}" y="-8" width="${W}" height="30" rx="14" fill="url(#${g1})" stroke="${ol}" stroke-width="6"/>`}
+          <g id="${id}-wr" transform="translate(0 ${F - 4})">${L.hand(id + "-h", { skin: sk, skinD: skd, ol, pose: o.pose, s: (o.handS || W / 82), left: o.left })}</g>
+        </g></g></g>`;
+  };
+  L.armPose = (id, sh = 0, el = 0, wr = 0) => {
+    L.tf(`${id}-up`, `rotate(${sh.toFixed(2)})`);
+    const lo = document.getElementById(`${id}-lo`); if (lo) { const tr = lo.getAttribute("transform").replace(/ rotate\([^)]*\)/, ""); lo.setAttribute("transform", `${tr} rotate(${el.toFixed(2)})`); }
+    const w = document.getElementById(`${id}-wr`); if (w) { const tr = w.getAttribute("transform").replace(/ rotate\([^)]*\)/, ""); w.setAttribute("transform", `${tr} rotate(${wr.toFixed(2)})`); }
+  };
+  // LIGHT: motivated volumetric beams from a practical source (window, lamp). Static by design (no pulsing: CERO DESTELLOS).
+  // x,y source; ang direction (deg, 90 = down); spread (deg); len px; n beams; color; op (0.05-0.14 looks real)
+  L.lightRays = (x, y, o = {}) => {
+    const ang = o.ang ?? 90, sp = o.spread ?? 30, len = o.len ?? 1600, n = o.n ?? 5, col = o.color || "#dff6ff", op = o.op ?? 0.09, rnd = L.rand(o.seed || 11);
+    let g = "";
+    for (let i = 0; i < n; i++) { const a = (ang - sp / 2 + sp * (i + 0.5) / n + (rnd() - 0.5) * sp / n) * Math.PI / 180, w = (0.03 + rnd() * 0.05);
+      const a0 = a - w, a1 = a + w; g += `<path d="M${x} ${y} L${(x + Math.cos(a0) * len).toFixed(0)} ${(y + Math.sin(a0) * len).toFixed(0)} L${(x + Math.cos(a1) * len).toFixed(0)} ${(y + Math.sin(a1) * len).toFixed(0)}Z" fill="${col}" opacity="${(op * (0.6 + rnd() * 0.8)).toFixed(3)}"/>`; }
+    return `<g filter="url(#b16)" style="mix-blend-mode:screen">${g}</g>`;
+  };
+  // CONTACT SHADOW: soft ellipse under anything that touches a surface (objects never float)
+  L.contact = (x, y, w, op = 0.45) => `<ellipse cx="${x}" cy="${y}" rx="${w / 2}" ry="${Math.max(6, w * 0.07).toFixed(1)}" fill="#000" opacity="${op}" filter="url(#b8)"/>`;
+
   // ---------- CAPTIONS (owner 22/11/2026: always subtitles, calm style) ----------
   // Same chunking as engine/cartoon/core.js and tools/qa.py: max 3 words / 12 letters, a chunk ends on , . ! ?
   // Style: sentence case, Archivo Black, white, thin black outline + soft drop shadow (no caps, no bounce).

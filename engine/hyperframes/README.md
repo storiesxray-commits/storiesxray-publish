@@ -46,3 +46,12 @@ El personaje de la marca va en 3D real con `assets/x01.bundle.js` (lo copia `hf_
 - `XR.punch("sNlive", t, [[t, 1.25, cx, cy], ...], { shake: 10 })`: reencuadres duros dentro de la escena que caen 4 % grandes y se asientan en 0,18 s.
 - `XR.shake(t, t0, dur, amp)` → `[dx, dy, rot]` para impactos. `XR.pulse(t, tiempos)` para golpear cosas al ritmo de la voz (`XR.words(i)` = inicios de palabra de la frase i).
 - `hf_build.py` pone `data-motion-blur="on"` (180°) en `#root` y renderiza a 60 fps: no escribir animaciones atadas a "cuadros", solo a segundos.
+
+## Nivel cine 3.0 (15/12/2026) — ver topics/SYSTEM_3.md §13
+- `XR.hand(id, {pose, skin, skinD, s, left})`: mano con palma sombreada, dedos con nudillos y uñas, pulgar; poses `open | relaxed | point | fist | grip`. Origen en la muñeca, dedos hacia +y.
+- `XR.arm(id, {sleeve, skin, skinD, up, lo, w, pose, left})` + `XR.armPose(id, hombro°, codo°, muñeca°)` cada cuadro: brazo articulado (manga sombreada con brillo, puño, antebrazo, mano). Hombro en (0,0), cuelga hacia +y.
+- `XR.lightRays(x, y, {ang, spread, len, n, color, op})`: haces de luz volumétricos estáticos desde una fuente (ventana, lámpara). Nunca animar su opacidad (CERO DESTELLOS).
+- `XR.contact(x, y, ancho)`: sombra de contacto suave bajo lo que apoya en una superficie.
+- `XR.pulseS(t, tiempos, decay, attack)`: pulso con subida suave; `personLife` ya lo usa para actuar al hablar.
+- Cámara: usar un `glide` como el de `videos/xr053-ice-water-choice/hyperframes/index.html` (cada movimiento parte de la posición real de la cámara); no usar `XR.punch` (salta y rebota).
+
