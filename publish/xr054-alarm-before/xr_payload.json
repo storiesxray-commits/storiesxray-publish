@@ -1,0 +1,54 @@
+{
+  "content_id": "xr-054",
+  "repo_id": "xr054-alarm-before",
+  "sha256": "c1ee885a449a22ab9980898aba49adc0c4ce6e39fccb9bcb2cf23c3e83605c96",
+  "file_size_bytes": 73521474,
+  "duration_seconds": 47.671,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 59.973,
+  "video_bit_rate": 12199019,
+  "faststart": true,
+  "title_youtube": "Waking up 2 minutes before your alarm isn't luck",
+  "description_youtube": "Alarm set for 6:00, eyes open at 5:58. If you wake up before your alarm almost every morning, it isn't a coincidence, and the reason starts about an hour before you open your eyes.\n\nBack in 1999, a sleep lab in Germany ran a simple test on 15 volunteers over three nights. One night they were told: we'll wake you at 6. On the other nights they were told 9. When people expected 6, their blood level of ACTH, a stress hormone that helps get the body ready to get up, started climbing roughly an hour ahead of time.\n\nThe sneaky part came on a night when they'd been told 9 and got woken at 6 anyway. No climb. The hormone stayed flat, because nobody in that bed was expecting to get up yet.\n\nSo your body isn't just reading the time on the nightstand. It's following the time you told yourself before you fell asleep. Kind of wild that a thought you had at 11 p.m. is still steering your hormones at 5 a.m.\n\n(The curves in the video show the shape of the result, not the lab's exact numbers.)\n\nSources:\nhttps://link.springer.com/article/10.1038/16166\nhttps://www.psychologytoday.com/us/articles/199905/the-stirring-sound-of-stress\nhttps://www.ncbi.nlm.nih.gov/pmc/articles/PMC3538054/\n\n#sleep #alarm #brain #hormones",
+  "caption_instagram": "Up at 5:58 with the alarm set for 6? Your body started an hour earlier. #sleep #brain",
+  "tags": [
+    "wake up before your alarm",
+    "why do I wake up before my alarm",
+    "waking up before alarm clock",
+    "body clock",
+    "ACTH",
+    "stress hormone before waking",
+    "Born 1999 sleep study",
+    "anticipation of waking",
+    "sleep science",
+    "internal alarm clock",
+    "self-awakening",
+    "X-Ray Everyday",
+    "animated science short"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Born, Hansen, Marshall, Mölle & Fehm (1999), 'Timing the end of nocturnal sleep', Nature 397: 29-30: anticipating the end of sleep at a set time induces a marked increase in plasma ACTH about one hour before the expected awakening, a preparatory process in anticipation of waking",
+      "url": "https://link.springer.com/article/10.1038/16166"
+    },
+    {
+      "title": "Psychology Today (May 1999), 'The Stirring Sound of Stress': 15 volunteers, three nights; told they'd be woken at 6 a.m. on one night and 9 a.m. on the other two; expecting 6, ACTH (the central stress hormone) began rising around 4:30 a.m.; those expecting 9 but roused at 6 showed no such rise",
+      "url": "https://www.psychologytoday.com/us/articles/199905/the-stirring-sound-of-stress"
+    },
+    {
+      "title": "Aritake et al. (2012), 'Increased cerebral blood flow in the right frontal lobe area during sleep precedes self-awakening in humans', BMC Neuroscience: cites Born et al. for the ACTH rise about 1 hour before anticipated sleep termination; in their own study 7 of 15 volunteers woke within 30 min of a requested 3:00 a.m.",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3538054/"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "21:39",
+  "checks_failed": []
+}

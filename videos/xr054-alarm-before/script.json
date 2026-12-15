@@ -1,0 +1,23 @@
+{
+ "lang": "en-us",
+ "tone": "comedy",
+ "voice": "xr8",
+ "seed": 5454,
+ "sentences": [
+  ["Alarm at six. Awake at five fifty-eight. AGAIN.", 0.1],
+  ["[shouting] EVERY morning! Two minutes early! HOW?!", 0.1, "dana"],
+  ["Your body started getting you up an HOUR ago.", 0.1],
+  ["An HOUR?! I was out COLD!", 0.15, "dana"],
+  ["Nineteen ninety-nine. Fifteen people sleep in a German lab.", 0.1],
+  ["Told: we wake you at six. About an hour before, a stress hormone, ACTH, starts climbing.", 0.1],
+  ["Okay, so... body clock.", 0.15, "dana"],
+  ["[whispers] Then the trick. Told NINE... but woken at six.", 0.35],
+  ["No climb. Flat.", 0.15],
+  ["[gasps] Wait. It's not the time... it's what they EXPECTED?!", 0.1, "dana"],
+  ["Your brain heard you set that alarm. And quietly set its own.", 0.1],
+  ["So my alarm is just... the BACKUP?!", 0.1, "dana"],
+  ["[laughs] Yours just rings second. [pause]", 0.05]
+ ],
+ "cast": {"dana": "xr7"},
+ "max_gap": 0.35
+}

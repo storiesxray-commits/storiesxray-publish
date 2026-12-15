@@ -1,0 +1,708 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md. Fill every field honestly; xr3.py check audits it.",
+ "idea_id": "",
+ "topic": "Waking up 2 minutes before your alarm isn't luck",
+ "central_question": "Why do so many people wake up a minute or two before their alarm, and how could a sleeping body know the time?",
+ "duration_estimated_s": 45,
+ "duration_real_s": 47.64,
+ "hook_lab": {
+  "chosen": "Alarm at six. Awake at five fifty-eight. AGAIN.",
+  "why": "A clock contradiction over the evidence: frame 0 already shows the red LED 5:58 next to the phone alarm 6:00 and a woman wide awake on the pillow, with ALARM 6:00 / AWAKE 5:58 on screen, so it reads without sound and almost everyone has lived it. It makes no scientific claim (illustrative scene), so it cannot overclaim; it opens the macroloop (how does a sleeping body know?). The measured facts (1 hour, 15 sleepers, the told-9 trick) are saved as rewards. Architecture new:clock_contradiction was not used by xr052 (inexplicable_everyday) or xr053 (paradox).",
+  "hooks": [
+   {
+    "text": "Alarm at six. Awake at five fifty-eight. AGAIN.",
+    "architecture": "new:clock_contradiction"
+   },
+   {
+    "text": "You woke up 2 minutes before your alarm. Your blood knew first.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "Your body set an alarm an hour before yours.",
+    "architecture": "impossible_claim"
+   },
+   {
+    "text": "Ever beat your alarm by two minutes? It's not luck.",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "Scientists lied about the wake-up time. The sleepers' blood gave it away.",
+    "architecture": "true_story"
+   },
+   {
+    "text": "Told 6 a.m.: the hormone climbs. Told 9: flat. Same 6 a.m. wake-up.",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "An hour before your alarm, your body is already getting up.",
+    "architecture": "unsettling_reveal"
+   },
+   {
+    "text": "Tonight, tell yourself a wake-up time. Then watch what happens at dawn.",
+    "architecture": "instant_experiment"
+   },
+   {
+    "text": "It's not a body clock. It's a body that listens.",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "The alarm on your phone is the backup.",
+    "architecture": "perspective_shift"
+   },
+   {
+    "text": "While you sleep, a stress hormone is counting down to your alarm.",
+    "architecture": "creepy_phenomenon"
+   },
+   {
+    "text": "Fifteen people slept in a lab. One night, scientists tricked them.",
+    "architecture": "historical_reveal"
+   },
+   {
+    "text": "5:58. 5:58. 5:58. Every single morning.",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "Your brain heard you set the alarm last night.",
+    "architecture": "sensory_experience"
+   },
+   {
+    "text": "One hour. That's how early your body starts waking you.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "Two people, same 6 a.m. wake-up. Only one body got ready.",
+    "architecture": "extreme_comparison"
+   },
+   {
+    "text": "Why can't you sleep in on the day you don't need to?",
+    "architecture": "child_question_deep_answer"
+   },
+   {
+    "text": "Your blood changes an hour before the alarm. Unless you expect 9.",
+    "architecture": "paradox"
+   },
+   {
+    "text": "What you tell yourself at 11 p.m. is still running at 5 a.m.",
+    "architecture": "future_anticipation"
+   },
+   {
+    "text": "The weird reason you open your eyes right before the beep.",
+    "architecture": "new:beep_beaten"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "Bird's-eye of a woman on her pillow, eyes wide open; on the nightstand above her a red LED clock reads 5:58 next to a phone showing ALARM 6:00 (not ringing); title ALARM 6:00 / AWAKE 5:58",
+  "verbal": "Narrator: Alarm at six. Awake at five fifty-eight. AGAIN.",
+  "audio": "sub hit on frame 0, night room tone, LED blip on six and on fifty-eight",
+  "emotional": "recognition: this happens to me",
+  "cognitive": "contradiction: she beat an alarm that never rang",
+  "motion": "slow push down toward the clock, the LED colon blinks, her pupils dart, punch-in on fifty-eight"
+ },
+ "windows": {
+  "0-0.3": "woman awake + LED 5:58 vs phone 6:00 + ALARM 6:00 / AWAKE 5:58 read without sound",
+  "0.3-1": "'Alarm at six' makes the 6:00 the plan",
+  "1-2": "'Awake' lands: she beat it",
+  "2-3": "'five fifty-eight' + punch on the clock: two minutes early",
+  "3-5": "AGAIN slams over a week of 5:58 cards; Dana bolts up: EVERY morning",
+  "first_reward_s": 4.4
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "How does a sleeping body know to wake up right before the alarm?",
+   "open_s": 0,
+   "close_s": 40.9,
+   "promise": "there is a measured mechanism",
+   "reward": "the body follows the wake-up time you expect: told 6, the stress hormone climbs an hour before; told 9, it doesn't. Your brain sets its own alarm."
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "When did the waking actually start?",
+   "open_s": 7.25,
+   "close_s": 10.6,
+   "promise": "a time before 5:58",
+   "reward": "about an hour earlier (the clock rewinds to 4:58)"
+  },
+  {
+   "id": "L2",
+   "type": "conceptual",
+   "question": "How can anything start while she's out cold?",
+   "open_s": 11.3,
+   "close_s": 23.9,
+   "promise": "a lab that measured it",
+   "reward": "1999: told 6:00, ACTH (a stress hormone) climbs about an hour before"
+  },
+  {
+   "id": "L3",
+   "type": "perspective",
+   "question": "Is it just a body clock keeping time?",
+   "open_s": 24.2,
+   "close_s": 36.9,
+   "promise": "a trick that separates clock from expectation",
+   "reward": "told 9 but woken at 6: no climb, flat; it's what they expected"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": 0,
+   "claim": "Alarm at six (6:00). Awake at five fifty-eight (5:58). Again.",
+   "source_url": "https://link.springer.com/article/10.1038/16166",
+   "evidence": "illustrative everyday scene; the study measured hormones, not who wakes at 5:58",
+   "study_type": "illustrative scene",
+   "quality": "n/a",
+   "limitations": "Dana and her 5:58 are a dramatization (LAB note T01: the 2 minutes are illustrative)",
+   "interpretation": "a common experience framed as the question",
+   "epistemic": "ESCENARIO HIPOTÉTICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": 1,
+   "claim": "Every morning, two (2) minutes early.",
+   "source_url": "https://link.springer.com/article/10.1038/16166",
+   "evidence": "dramatization of the hook scene",
+   "study_type": "illustrative scene",
+   "quality": "n/a",
+   "limitations": "not a measured interval",
+   "interpretation": "Dana's complaint, not data",
+   "epistemic": "ESCENARIO HIPOTÉTICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": 2,
+   "claim": "Your body started getting you up an hour (1 hour) before the expected wake-up.",
+   "source_url": "https://link.springer.com/article/10.1038/16166",
+   "evidence": "Nature abstract: expecting to wake at a set time induces a marked increase in ACTH one hour before waking, a preparatory process in anticipation of the end of sleep",
+   "study_type": "laboratory experiment (within-subject, hormone sampling during sleep)",
+   "quality": "high (Nature)",
+   "limitations": "small sample (15); measured ACTH, not the moment of waking",
+   "interpretation": "'getting you up' = the body's preparation for waking, measured as ACTH rise",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": 4,
+   "claim": "In 1999, fifteen (15) people slept in a German sleep lab.",
+   "source_url": "https://www.psychologytoday.com/us/articles/199905/the-stirring-sound-of-stress",
+   "evidence": "Psychology Today 1999: 15 volunteers, three nights; Born et al. (University of Lübeck), Nature 1999",
+   "study_type": "laboratory experiment",
+   "quality": "high",
+   "limitations": "published 1999, small sample",
+   "interpretation": "the setting of the experiment",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "line": 5,
+   "claim": "Told: we wake you at six (6). About an hour (1 hour) before, a stress hormone, ACTH, started climbing.",
+   "source_url": "https://link.springer.com/article/10.1038/16166",
+   "evidence": "abstract: marked increase in ACTH one hour before waking when expected; Psych Today: rising from about 4:30 when 6 a.m. was expected; Aritake 2012 cites the ~1 h rise",
+   "study_type": "laboratory experiment",
+   "quality": "high",
+   "limitations": "onset reported as 'about an hour' (abstract) and 'around 4:30' (press); the video uses 'about an hour'",
+   "interpretation": "ACTH is described as the central stress hormone; the curve on screen is schematic",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C8",
+   "line": 7,
+   "claim": "The trick: told nine (9) but woken at six (6).",
+   "source_url": "https://www.psychologytoday.com/us/articles/199905/the-stirring-sound-of-stress",
+   "evidence": "Psych Today: subjects who expected 9 a.m. but were roused at 6 a.m.",
+   "study_type": "laboratory experiment (surprise condition)",
+   "quality": "high",
+   "limitations": "one surprise night",
+   "interpretation": "separates the clock time from the expected time",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C9",
+   "line": 8,
+   "claim": "No climb. The ACTH stayed flat in the told-nine, woken-at-six night.",
+   "source_url": "https://www.psychologytoday.com/us/articles/199905/the-stirring-sound-of-stress",
+   "evidence": "Psych Today: those expecting 9 a.m. but roused at 6 a.m. showed no such rise",
+   "study_type": "laboratory experiment",
+   "quality": "high",
+   "limitations": "'flat' = no anticipatory rise; the flat line on screen is schematic",
+   "interpretation": "no early preparation without the expectation",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C10",
+   "line": 9,
+   "claim": "It's not the time, it's what they expected.",
+   "source_url": "https://link.springer.com/article/10.1038/16166",
+   "evidence": "abstract: the ACTH rise reflects a preparatory process in anticipation of the end of sleep",
+   "study_type": "laboratory experiment",
+   "quality": "high",
+   "limitations": "tested with one expected time each",
+   "interpretation": "the authors' own conclusion: anticipation drives the rise",
+   "epistemic": "CAUSALIDAD",
+   "confidence": "medium-high",
+   "status": "verified"
+  },
+  {
+   "id": "C11",
+   "line": 10,
+   "claim": "Your brain heard you set that alarm and set its own.",
+   "source_url": "https://link.springer.com/article/10.1038/16166",
+   "evidence": "anticipation of a set wake time triggers the preparatory ACTH rise",
+   "study_type": "interpretation of the experiment",
+   "quality": "high",
+   "limitations": "metaphor; the brain does not literally hear the phone; the expectation is what counts",
+   "interpretation": "plain-language version of 'preparatory process in anticipation of the end of sleep'",
+   "epistemic": "TEORÍA CIENTÍFICA",
+   "confidence": "medium",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0,
+   "t1": 2.35,
+   "sees": "bird's-eye: Dana wide awake, LED 5:58 vs phone 6:00, ALARM 6:00 / AWAKE 5:58",
+   "hears": "'Alarm at six. Awake at five fifty-eight.' + hit + LED blips",
+   "understands": "she beat an alarm that didn't ring",
+   "open_question": "how?",
+   "new_info": "the 2-minute gap",
+   "emotion": "recognition",
+   "visual_aid": "title + clock",
+   "device": "Echo Frame start",
+   "exit_risk": "low: contradiction on frame 0",
+   "reward": ""
+  },
+  {
+   "t0": 2.35,
+   "t1": 4.0,
+   "sees": "a week of 5:58 cards slam in, AGAIN.",
+   "hears": "'AGAIN.' + card slams",
+   "understands": "it happens every day",
+   "open_question": "why every day?",
+   "new_info": "it's a pattern, not chance",
+   "emotion": "frustration",
+   "visual_aid": "five day cards",
+   "device": "Number glitch",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 4.0,
+   "t1": 5.6,
+   "sees": "Dana bolts upright in bed, speed lines",
+   "hears": "'EVERY morning!' (shout)",
+   "understands": "she's living it",
+   "open_question": "how?",
+   "new_info": "second voice: the person it happens to",
+   "emotion": "comic outrage",
+   "visual_aid": "shake + speed lines",
+   "device": "crash-up",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 5.6,
+   "t1": 7.7,
+   "sees": "over the blurred LED: 2 MIN EARLY, HOW?!",
+   "hears": "'Two minutes early! HOW?!'",
+   "understands": "the question is posed",
+   "open_question": "how does a sleeping body know?",
+   "new_info": "the exact gap",
+   "emotion": "bafflement",
+   "visual_aid": "chip + red sting",
+   "device": "rack focus",
+   "exit_risk": "low: question at peak",
+   "reward": ""
+  },
+  {
+   "t0": 7.7,
+   "t1": 10.65,
+   "sees": "reality freeze to X-ray: the clock rewinds 5:58 -> 4:58, a core lights up in the mint body",
+   "hears": "'Your body started getting you up an HOUR ago.'",
+   "understands": "it started an hour earlier",
+   "open_question": "an hour? while asleep?",
+   "new_info": "first reward: ~1 hour earlier",
+   "emotion": "surprise",
+   "visual_aid": "rewinding clock + mint core",
+   "device": "Reality Freeze -> X-ray",
+   "exit_risk": "low",
+   "reward": "the waking began an hour before"
+  },
+  {
+   "t0": 10.65,
+   "t1": 12.4,
+   "sees": "Dana crash-in: An HOUR?!",
+   "hears": "'An HOUR?!'",
+   "understands": "she can't believe it",
+   "open_question": "how, asleep?",
+   "new_info": "reaction",
+   "emotion": "disbelief",
+   "visual_aid": "crash zoom",
+   "device": "crash-in",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 12.4,
+   "t1": 14.3,
+   "sees": "bird's-eye: she sleeps at 4:58, Zzz, a mint glow pulses under the blanket",
+   "hears": "'I was out COLD!'",
+   "understands": "asleep, yet something is already working",
+   "open_question": "what is working?",
+   "new_info": "the body works while she sleeps",
+   "emotion": "comic irony",
+   "visual_aid": "mint glow under blanket",
+   "device": "Bird's-Eye",
+   "exit_risk": "medium: reaction beat, kept short with the glow",
+   "reward": ""
+  },
+  {
+   "t0": 14.3,
+   "t1": 15.7,
+   "sees": "1999 sepia lab, EEG pens scribbling, 1999 glitch",
+   "hears": "'Nineteen ninety-nine.'",
+   "understands": "a real study",
+   "open_question": "what did they find?",
+   "new_info": "the year",
+   "emotion": "curiosity",
+   "visual_aid": "film + glitch",
+   "device": "match to past",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 15.7,
+   "t1": 17.75,
+   "sees": "15 beds light up from above, SLEEP LAB · GERMANY",
+   "hears": "'Fifteen people sleep in a German lab.'",
+   "understands": "15 volunteers",
+   "open_question": "what happened to them?",
+   "new_info": "15 sleepers, Germany",
+   "emotion": "curiosity",
+   "visual_aid": "bed grid",
+   "device": "Network Bloom",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 17.75,
+   "t1": 19.75,
+   "sees": "clipboard WAKE-UP 6:00 circled",
+   "hears": "'Told: we wake you at six.'",
+   "understands": "they were given a wake time",
+   "open_question": "what happens before 6?",
+   "new_info": "the instruction",
+   "emotion": "anticipation",
+   "visual_aid": "pen circle",
+   "device": "push-in",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 19.75,
+   "t1": 21.05,
+   "sees": "night clock ribbon, marker slides from 6:00 to 5:00, ≈1 HOUR",
+   "hears": "'About an hour before,'",
+   "understands": "an hour ahead",
+   "open_question": "what happens then?",
+   "new_info": "the time window",
+   "emotion": "tension",
+   "visual_aid": "Night Clock Ribbon",
+   "device": "slide",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 21.05,
+   "t1": 22.5,
+   "sees": "X-ray head: the pituitary flares, particles pour down, STRESS HORMONE, ACTH",
+   "hears": "'a stress hormone, ACTH,'",
+   "understands": "a hormone is released",
+   "open_question": "what does it do?",
+   "new_info": "the name of the hormone",
+   "emotion": "awe",
+   "visual_aid": "X-ray head",
+   "device": "X-ray layer",
+   "exit_risk": "medium: technical word, shown big",
+   "reward": ""
+  },
+  {
+   "t0": 22.5,
+   "t1": 24.15,
+   "sees": "ACTH line climbs from 5:00 to the 6:00 wake-up",
+   "hears": "'starts climbing.'",
+   "understands": "measured rise before waking",
+   "open_question": "is it just a clock?",
+   "new_info": "measured rise",
+   "emotion": "satisfaction",
+   "visual_aid": "ribbon curve",
+   "device": "riser",
+   "exit_risk": "low",
+   "reward": "the measured mechanism"
+  },
+  {
+   "t0": 24.15,
+   "t1": 26.7,
+   "sees": "Dana shrugs, BODY CLOCK? bubble with spinning hands",
+   "hears": "'Okay, so... body clock.'",
+   "understands": "the obvious guess",
+   "open_question": "is that it?",
+   "new_info": "the common belief stated",
+   "emotion": "smugness",
+   "visual_aid": "thought bubble",
+   "device": "misdirection",
+   "exit_risk": "medium: setup line, kept with the spinning clock",
+   "reward": ""
+  },
+  {
+   "t0": 26.7,
+   "t1": 28.9,
+   "sees": "red safelight, clipboard: 6:00 struck out, 9:00 written",
+   "hears": "'(whispers) Then the trick. Told NINE...'",
+   "understands": "they changed the expectation",
+   "open_question": "what happens now?",
+   "new_info": "the twist",
+   "emotion": "suspense",
+   "visual_aid": "whisper + red light",
+   "device": "hush",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 28.9,
+   "t1": 30.6,
+   "sees": "lab clock hits 6:00, bell rings, the sleeper jolts; TOLD 9:00 · WOKEN 6:00",
+   "hears": "'...but woken at six.'",
+   "understands": "same 6:00 wake-up",
+   "open_question": "did the hormone climb?",
+   "new_info": "the surprise condition",
+   "emotion": "shock",
+   "visual_aid": "bell + jolt",
+   "device": "alarm",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 30.6,
+   "t1": 32.9,
+   "sees": "ribbon: coral line stays flat under the ghost of the climb, FLAT stamp",
+   "hears": "'No climb. Flat.'",
+   "understands": "no rise without expectation",
+   "open_question": "so what is it?",
+   "new_info": "the decisive result",
+   "emotion": "surprise",
+   "visual_aid": "flat line vs ghost",
+   "device": "silence before FLAT",
+   "exit_risk": "low",
+   "reward": "the clock alone doesn't trigger it"
+  },
+  {
+   "t0": 32.9,
+   "t1": 35.6,
+   "sees": "Dana freezes, room dims, the clock behind her gets struck out",
+   "hears": "'Wait. It's not the time...'",
+   "understands": "the clock isn't the cause",
+   "open_question": "then what is?",
+   "new_info": "the deduction starts",
+   "emotion": "realization",
+   "visual_aid": "strike on the clock",
+   "device": "slow push",
+   "exit_risk": "medium: thinking beat, motion on the strike",
+   "reward": ""
+  },
+  {
+   "t0": 35.6,
+   "t1": 37.75,
+   "sees": "two ledgers: EXPECTED 6:00 climbs, EXPECTED 9:00 flat",
+   "hears": "'...it's what they EXPECTED?!'",
+   "understands": "expectation drives it",
+   "open_question": "what does that mean for me?",
+   "new_info": "the comparison",
+   "emotion": "aha",
+   "visual_aid": "Two Ledgers",
+   "device": "ledger deal",
+   "exit_risk": "low",
+   "reward": "expectation, not time"
+  },
+  {
+   "t0": 37.75,
+   "t1": 39.6,
+   "sees": "last night: Dana sets 6:00, mint rings travel into her head",
+   "hears": "'Your brain heard you set that alarm.'",
+   "understands": "setting the alarm sets the expectation",
+   "open_question": "then what?",
+   "new_info": "applies to her",
+   "emotion": "intrigue",
+   "visual_aid": "rings into head",
+   "device": "match cut phone -> head",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 39.6,
+   "t1": 41.45,
+   "sees": "inside the X-ray head a mint clock builds and locks",
+   "hears": "'And quietly set its own.'",
+   "understands": "the body has its own alarm",
+   "open_question": "what's the phone for?",
+   "new_info": "macroloop closes",
+   "emotion": "wonder",
+   "visual_aid": "inner clock",
+   "device": "X-ray layer",
+   "exit_risk": "low",
+   "reward": "the macro answer"
+  },
+  {
+   "t0": 41.45,
+   "t1": 44.75,
+   "sees": "dawn: Dana with her phone, BACKUP stamp",
+   "hears": "'So my alarm is just... the BACKUP?!'",
+   "understands": "consequence for her",
+   "open_question": "is it?",
+   "new_info": "perspective flip",
+   "emotion": "comic outrage",
+   "visual_aid": "stamp",
+   "device": "punch",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 44.75,
+   "t1": 47.64,
+   "sees": "echo of frame 0 with the X-ray layer on: glow in her chest, the climb reaching the clock, IT RINGS SECOND",
+   "hears": "'Yours just rings second.'",
+   "understands": "the full picture on the opening shot",
+   "open_question": "none: closed; loop restarts",
+   "new_info": "final line",
+   "emotion": "satisfaction",
+   "visual_aid": "Echo Frame",
+   "device": "Echo Frame",
+   "exit_risk": "low",
+   "reward": "the alarm rings second"
+  }
+ ],
+ "payoff": {
+  "type": "mechanism + measured trick + perspective flip",
+  "answers_macroloop": "A sleeping body prepares for the wake-up time it expects: told 6:00, the stress hormone ACTH climbs about an hour before; told 9:00 and woken at 6:00 by surprise, no climb. So waking just before the alarm follows the expectation you set, and the phone alarm rings second.",
+  "text": "Your brain heard you set that alarm. And quietly set its own. ... Yours just rings second."
+ },
+ "rewatch": {
+  "used": true,
+  "how": "the last shot returns to frame 0 (pillow, LED 5:58, phone 6:00) with the mint X-ray climb reaching the clock, so the loop restarts on ALARM 6:00 / AWAKE 5:58 and now the viewer knows why"
+ },
+ "share_reason": "almost everyone has beaten their alarm and blamed luck or a 'body clock'; the told-9 trick is a fact people repeat at breakfast, and it names the friend who always wakes at 5:58",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 14,
+   "verbal_hook": 13,
+   "curiosity": 14,
+   "universal_identification": 10,
+   "originality": 8,
+   "microhook_capacity": 9,
+   "payoff": 9,
+   "educational_depth": 4,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 4
+  },
+  "penalties": [
+   {
+    "reason": "'body clock' is a common guess, so part of the audience thinks they know it",
+    "points": 2
+   },
+   {
+    "reason": "47 s is long for a single mechanism",
+    "points": 1
+   }
+  ],
+  "total": 87
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "47 s with a 1999 study in the middle risks a lecture dip around 14-22 s",
+   "change": "the study is cut into 1.3-2 s shots with a new event in each (year glitch, 15 beds blooming, pen circling 6:00, marker sliding back, pituitary flare, climbing line)"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "press coverage says ACTH rose from 4:30 (1.5 h), the abstract says one hour",
+   "change": "script says 'about an hour', on screen ≈1 HOUR, 4:30 not used; the curves are schematic and the description says so"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "Dana's 'Okay, so... body clock' line is a pause in the information",
+   "change": "kept because it voices the obvious guess the trick then destroys; spinning-clock bubble and a punch on 'body clock' keep it moving"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "the item hook 'You woke up at 5:58' is a 'You did X' mold",
+   "change": "rewritten as three clipped beats over the evidence: 'Alarm at six. Awake at five fifty-eight. AGAIN.' with the numbers on screen from frame 0"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "'ACTH' means nothing to most viewers",
+   "change": "introduced as 'a stress hormone, ACTH' with the X-ray head and a STRESS HORMONE chip before the acronym"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "first draft had the hook title over the nightstand and subtitles over Dana's mouth on frame 0; the independent reviewer then failed R1 for Dana's subtitle on her chin at 'An HOUR?!' and 'Flat.' sitting on the flat line; the dynamics gate also failed (5.9 events/10 s, 4.8 s gap)",
+   "change": "bed and face moved up; close-up at 11 s reframed higher; FLAT chart lifted above the subtitle band; EXPECTED cards dealt in before the cut and scaled into the safe area; STILL ASLEEP / NOT THE TIME pills moved inside x 90-930; motivated exposure blooms and reframes on stressed words (rewind, COLD, body clock, FLAT, EXPECTED, phone tap, dawn) to pass the dynamics gate"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "bedroom scenes could feel like a generic cartoon",
+   "change": "Reality Freeze into the X-Ray Mint layer twice, Night Clock Ribbon in mint, Space Grotesk numbers, Echo Frame with the X-ray climb on"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "xr047 was also about sleep (hotel first night)",
+   "change": "different mechanism (hormone anticipation vs one hemisphere on watch), 6 videos apart, the previous video (xr053) was memory/pain"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "12.4-14.3 reaction beat (out cold)",
+  "24.15-26.7 setup line before the trick"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "04_first_frame": "pass",
+  "05_first_second": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "17_audiovisual": "pass",
+  "18_sound": "pass",
+  "19_sync": "pass",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "22_technical": "pass",
+  "23_identity": "pass",
+  "24_final_editorial": "pass"
+ }
+}

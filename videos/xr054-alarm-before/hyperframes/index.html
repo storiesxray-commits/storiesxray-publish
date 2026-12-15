@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/lib.js"></script>
+    <style>
+      @font-face { font-family: "SG"; src: url("assets/fonts/SpaceGrotesk-700.ttf"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0e22; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: #0b0e22; }
+      .scene svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .cap { position: absolute; left: 0; width: 1080px; text-align: center; z-index: 20; }
+      .ln { display: inline-block; font-family: "SG"; font-weight: 700; font-size: 128px; line-height: 1.02; color: #F3F5F2; text-transform: uppercase;
+            -webkit-text-stroke: 16px #101820; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(16,24,32,.6); letter-spacing: 1px; }
+      .ln .m { color: #86E8DB; } .ln .r { color: #ff6a52; } .ln .p { color: #ffa9c4; }
+      #grain { position: absolute; inset: 0; z-index: 30; opacity: .09; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 48%, rgba(2,3,12,.72) 100%); }
+      #flash { position: absolute; inset: 0; z-index: 31; background: #e6fffa; opacity: 0; }
+      #hit { position: absolute; inset: 0; z-index: 27; opacity: 0; mix-blend-mode: screen; background: radial-gradient(ellipse at 50% 46%, rgba(226,255,250,.9) 0%, rgba(160,238,228,.7) 55%, rgba(134,232,219,.4) 100%); }
+      #redf { position: absolute; inset: 0; z-index: 28; background: #ff3b2f; opacity: 0; mix-blend-mode: screen; }
+      #scan { position: absolute; left: 0; top: 0; width: 1080px; height: 14px; z-index: 31; background: #86E8DB; box-shadow: 0 0 40px 14px rgba(134,232,219,.7); opacity: 0; }
+      html.clean .cap, html.clean #subs, html.clean .ttl { opacity: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <svg id="gdefs" width="0" height="0" style="position:absolute"><g id="defsHost"></g>
+      <defs>
+        <linearGradient id="nightWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2152"/><stop offset=".55" stop-color="#151a40"/><stop offset="1" stop-color="#0b0e26"/></linearGradient>
+        <linearGradient id="dawnWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3f63"/><stop offset=".55" stop-color="#3a2d52"/><stop offset="1" stop-color="#1d1a36"/></linearGradient>
+        <linearGradient id="moonCone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bcd2ff" stop-opacity=".30"/><stop offset="1" stop-color="#bcd2ff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="dawnCone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc58a" stop-opacity=".42"/><stop offset="1" stop-color="#ffc58a" stop-opacity="0"/></linearGradient>
+        <linearGradient id="winNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4a9a"/><stop offset="1" stop-color="#101c4a"/></linearGradient>
+        <linearGradient id="winDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb56b"/><stop offset=".6" stop-color="#ff8a6a"/><stop offset="1" stop-color="#7a4f8a"/></linearGradient>
+        <linearGradient id="sheet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a6fc4"/><stop offset="1" stop-color="#2c3a80"/></linearGradient>
+        <linearGradient id="pillow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6ebff"/><stop offset="1" stop-color="#a9b4e0"/></linearGradient>
+        <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3b2c"/><stop offset="1" stop-color="#2e1c14"/></linearGradient>
+        <linearGradient id="sepiaWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2e22"/><stop offset="1" stop-color="#1c150f"/></linearGradient>
+        <linearGradient id="safeWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0f14"/><stop offset="1" stop-color="#14060a"/></linearGradient>
+        <linearGradient id="graph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1016"/><stop offset="1" stop-color="#121d26"/></linearGradient>
+        <radialGradient id="mintG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#86E8DB" stop-opacity=".8"/><stop offset="1" stop-color="#86E8DB" stop-opacity="0"/></radialGradient>
+        <radialGradient id="ledG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff5a47" stop-opacity=".75"/><stop offset="1" stop-color="#ff5a47" stop-opacity="0"/></radialGradient>
+        <radialGradient id="phoneG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#bfe4ff" stop-opacity=".7"/><stop offset="1" stop-color="#bfe4ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="lampG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd08a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="coralG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff7a66" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a66" stop-opacity="0"/></radialGradient>
+        <filter id="ds" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".55"/></filter>
+        <filter id="mglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="ledglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="b4" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4"/></filter>
+        <filter id="b8" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+        <filter id="b16" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+        <filter id="b30" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="30"/></filter>
+        <filter id="sepia"><feColorMatrix type="matrix" values=".39 .77 .19 0 0  .35 .69 .17 0 0  .27 .53 .13 0 0  0 0 0 1 0"/></filter>
+        <filter id="onlyR"><feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+        <filter id="onlyC"><feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+      </defs>
+    </svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="47.64" data-width="1080" data-height="1920">
+
+      <!-- S1 cold open (evidence): bird's-eye, Dana wide awake on the pillow, LED clock 5:58, phone alarm 6:00 not ringing -->
+      <div id="s1" class="clip scene" data-start="0" data-duration="2.35" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s1p"><g id="s1live"><g id="s1bg"></g><g id="s1fg"></g></g><g id="s1f"></g></g></svg>
+      </div>
+      <!-- S2 AGAIN: a week of mornings slams in, every card 5:58 -->
+      <div id="s2" class="clip scene" data-start="2.35" data-duration="1.65" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s2p"><g id="s2live"><g id="s2bg" filter="url(#b8)"></g><g id="s2fg"></g></g><g id="s2ui"></g></g></svg>
+      </div>
+      <!-- S3 Dana bolts upright: "EVERY morning!" -->
+      <div id="s3" class="clip scene" data-start="4.0" data-duration="1.6" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s3p"><g id="s3live"><g id="s3bg" filter="url(#b8)"></g><g id="s3lines"></g><g id="s3fg"></g></g></g></svg>
+      </div>
+      <!-- S4 over-the-clock: "Two minutes early! HOW?!" -->
+      <div id="s4" class="clip scene" data-start="5.6" data-duration="2.1" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s4p"><g id="s4live"><g id="s4bg" filter="url(#b16)"></g><g id="s4fg"></g><g id="s4near"></g></g><g id="s4ui" class="ttl"></g></g></svg>
+      </div>
+      <!-- S5 Reality freeze -> X-ray: the clock rewinds an hour, the body starts at 4:58 -->
+      <div id="s5" class="clip scene" data-start="7.7" data-duration="2.95" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s5p"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#graph)"/><g id="s5grid"></g><g id="s5live"><g id="s5fg"></g></g><g id="s5ui" class="ttl"></g></g></svg>
+      </div>
+      <!-- S6 Dana crash-in: "An HOUR?!" -->
+      <div id="s6" class="clip scene" data-start="10.65" data-duration="1.75" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s6p"><g id="s6live"><g id="s6bg" filter="url(#b16)"></g><g id="s6lines"></g><g id="s6fg"></g></g></g></svg>
+      </div>
+      <!-- S7 "I was out COLD!": bird's-eye of her asleep at 4:58 while a mint glow already pulses in her chest -->
+      <div id="s7" class="clip scene" data-start="12.4" data-duration="1.9" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s7p"><g id="s7live"><g id="s7bg"></g><g id="s7fg"></g></g><g id="s7ui" class="ttl"></g></g></svg>
+      </div>
+      <!-- S8 1999: sepia sleep lab, EEG pens scribbling, the year slams -->
+      <div id="s8" class="clip scene" data-start="14.3" data-duration="1.4" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s8p"><g id="s8live"><g id="s8bg"></g><g id="s8fg"></g></g><g id="s8ui"></g></g></svg>
+      </div>
+      <!-- S9 fifteen sleepers, bird's-eye grid of lab beds lighting up -->
+      <div id="s9" class="clip scene" data-start="15.7" data-duration="2.05" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s9p"><g id="s9live"><g id="s9bg"></g><g id="s9fg"></g></g><g id="s9ui" class="ttl"></g></g></svg>
+      </div>
+      <!-- S10 "Told: we wake you at six": the clipboard, WAKE-UP 6:00 circled -->
+      <div id="s10" class="clip scene" data-start="17.75" data-duration="2.0" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s10p"><g id="s10live"><g id="s10bg" filter="url(#b8)"></g><g id="s10fg"></g></g></g></svg>
+      </div>
+      <!-- S11 Night clock ribbon: 4:00 -> 6:00, the marker slides back one hour -->
+      <div id="s11" class="clip scene" data-start="19.75" data-duration="1.3" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s11p"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#graph)"/><g id="s11grid"></g><g id="s11live"><g id="s11fg"></g></g></g></svg>
+      </div>
+      <!-- S12 X-ray head: the pituitary lights up, stress hormone pours into the blood: ACTH -->
+      <div id="s12" class="clip scene" data-start="21.05" data-duration="1.45" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s12p"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#graph)"/><g id="s12grid"></g><g id="s12live"><g id="s12fg"></g></g><g id="s12ui" class="ttl"></g></g></svg>
+      </div>
+      <!-- S13 the ribbon again: the ACTH line climbs from 5:00 to 6:00 -->
+      <div id="s13" class="clip scene" data-start="22.5" data-duration="1.65" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s13p"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#graph)"/><g id="s13grid"></g><g id="s13live"><g id="s13fg"></g></g></g></svg>
+      </div>
+      <!-- S14 Dana: "Okay, so... body clock." (the obvious guess, a ticking clock pops over her head) -->
+      <div id="s14" class="clip scene" data-start="24.15" data-duration="2.55" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s14p"><g id="s14live"><g id="s14bg" filter="url(#b8)"></g><g id="s14fg"></g></g><g id="s14ui" class="ttl"></g></g></svg>
+      </div>
+      <!-- S15 whisper, red safelight: the clipboard, 6:00 struck out, NINE written in -->
+      <div id="s15" class="clip scene" data-start="26.7" data-duration="2.2" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s15p"><g id="s15live"><g id="s15bg" filter="url(#b8)"></g><g id="s15fg"></g></g></g></svg>
+      </div>
+      <!-- S16 "but woken at six": the lab bell rings at 6:00, the sleeper jolts awake -->
+      <div id="s16" class="clip scene" data-start="28.9" data-duration="1.7" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s16p"><g id="s16live"><g id="s16bg"></g><g id="s16fg"></g></g><g id="s16ui" class="ttl"></g></g></svg>
+      </div>
+      <!-- S17 the ribbon: told-nine line stays flat under the ghost of the climb. FLAT. -->
+      <div id="s17" class="clip scene" data-start="30.6" data-duration="2.3" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s17p"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#graph)"/><g id="s17grid"></g><g id="s17live"><g id="s17fg"></g></g></g></svg>
+      </div>
+      <!-- S18 Dana freezes: "Wait. It's not the time..." the clock behind her blurs out -->
+      <div id="s18" class="clip scene" data-start="32.9" data-duration="2.7" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s18p"><g id="s18live"><g id="s18bg"></g><g id="s18fg"></g></g><rect id="s18dim" x="-200" y="-200" width="1480" height="2320" fill="#02030c" opacity="0"/><g id="s18ui" class="ttl"></g></g></svg>
+      </div>
+      <!-- S19 two ledgers: EXPECTED 6:00 climbs, EXPECTED 9:00 flat -->
+      <div id="s19" class="clip scene" data-start="35.6" data-duration="2.15" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s19p"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#graph)"/><g id="s19grid"></g><g id="s19live"><g id="s19fg"></g></g></g></svg>
+      </div>
+      <!-- S20 last night: Dana sets the phone alarm, mint rings travel from the screen into her head -->
+      <div id="s20" class="clip scene" data-start="37.75" data-duration="1.85" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s20p"><g id="s20live"><g id="s20bg"></g><g id="s20fg"></g><g id="s20x"></g></g></g></svg>
+      </div>
+      <!-- S21 inside the X-ray head: a mint clock assembles itself and sets its own time -->
+      <div id="s21" class="clip scene" data-start="39.6" data-duration="1.85" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s21p"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#graph)"/><g id="s21grid"></g><g id="s21live"><g id="s21fg"></g></g><g id="s21ui" class="ttl"></g></g></svg>
+      </div>
+      <!-- S22 morning: "So my alarm is just... the BACKUP?!" the phone gets stamped -->
+      <div id="s22" class="clip scene" data-start="41.45" data-duration="3.3" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s22p"><g id="s22live"><g id="s22bg" filter="url(#b8)"></g><g id="s22fg"></g></g><g id="s22ui" class="ttl"></g></g></svg>
+      </div>
+      <!-- S23 Echo frame: frame 0 again, now with the X-ray layer on: the climb behind the 5:58 -->
+      <div id="s23" class="clip scene" data-start="44.75" data-duration="2.89" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s23p"><g id="s23live"><g id="s23bg"></g><g id="s23fg"></g><g id="s23x"></g></g><g id="s23f"></g></g></svg>
+      </div>
+
+      <div id="c1" class="clip cap" data-start="0" data-duration="2.35" data-track-index="1" style="top:292px"><span id="c1a" class="ln">ALARM <span class="m">6:00</span><br/>AWAKE <span class="r">5:58</span></span></div>
+      <div id="c23" class="clip cap" data-start="45.3" data-duration="2.34" data-track-index="1" style="top:292px"><span id="c23a" class="ln">IT RINGS<br/><span class="m">SECOND</span></span></div>
+
+      <audio id="mix" class="clip" data-start="0" data-duration="47.64" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="subs"></div>
+      <div id="hit"></div>
+      <div id="redf"></div>
+      <div id="vig"></div>
+      <div id="grain"></div>
+      <div id="scan"></div>
+      <div id="flash"></div>
+    </div>
+
+    <script>
+      const X = window.XR, T = X.tf, A = X.attr;
+      document.getElementById("defsHost").outerHTML = X.defs();
+      { const st = document.createElement("style"); st.textContent = X.CAP_CSS + `#subs{font-family:"SG";font-weight:700;font-size:80px;-webkit-text-stroke:14px #101820;text-shadow:0 8px 0 rgba(0,0,0,.7),0 0 26px rgba(0,0,0,.55);}`; document.head.appendChild(st); }
+      const C = [0, 2.35, 4.0, 5.6, 7.7, 10.65, 12.4, 14.3, 15.7, 17.75, 19.75, 21.05, 22.5, 24.15, 26.7, 28.9, 30.6, 32.9, 35.6, 37.75, 39.6, 41.45, 44.75, 47.64];
+      const D = 47.64, NS = 23;
+      // hit times measured on the real voice track (the ElevenLabs word stamps run 0.1-0.3 s early inside some lines)
+      const H = { six: 0.62, awake: 1.37, f58: 2.5, again: 3.3, every: 4.33, morning: 4.78, two: 5.7, early: 6.5, how: 7.25,
+        body: 8.5, hour: 9.95, anhour: 11.3, out: 12.76, cold: 13.4, y99: 14.42, fifteen: 15.78, german: 17.0,
+        told: 17.87, wake6: 19.41, about: 19.8, before: 20.5, stress: 21.12, acth: 22.15, climb: 23.3, okay: 24.24, bodyclock: 25.64,
+        trick: 27.09, told9: 27.78, nine: 28.2, woken: 29.05, at6: 29.63, six2: 30.15, noclimb: 30.77, flat: 31.78,
+        wait: 33.04, time: 34.45, its: 35.99, expected: 36.6, brain: 37.95, alarm: 39.04, quietly: 39.74, own: 40.9,
+        so: 41.59, just: 42.6, backup: 43.79, yours: 45.49, second: 46.1 };
+      const capAt = [1400, 1400, 1405, 1405, 1405, 1405, 1405, 1400, 1405, 1405, 1405, 1405, 1405, 1405, 1405, 1405, 1405, 1405, 1405, 1405, 1405, 1405, 1400];
+      X.captions({ colors: { narrator: "#F3F5F2", dana: "#ffa9c4" }, capY: (t) => { let i = 0; while (i < NS - 1 && t >= C[i + 1]) i++; return capAt[i]; } });
+      const INK = "#1d120b", OL = "#101820", MINT = "#86E8DB", SW = "#F3F5F2", LED = "#ff5a47", AMB = "#ffb84d", CORAL = "#ff7a66", GRAY = "#7c8794", PINK = "#ffa9c4", SEP = "#d9b98a", SEPD = "#8a6a44";
+      const sm = X.sm, cl = X.clamp, E3 = (x) => 1 - Math.pow(1 - cl(x, 0, 1), 3), EIO = (x) => { x = cl(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+      const BK = (x) => { x = cl(x, 0, 1); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+      const W = (t, a, b) => t >= a - 0.05 && t < b + 0.05;
+      const pop = (x) => (1.35 - 0.35 * BK(x));
+      const popAt = (id, cx, cy, t0, t) => { A(id, "opacity", sm(t0, t0 + 0.08, t).toFixed(2)); T(id, `translate(${cx} ${cy}) scale(${pop(sm(t0, t0 + 0.32, t)).toFixed(3)}) translate(${-cx} ${-cy})`); };
+      const chip = (id, x, y, wd, txt, col = MINT, fs = 40, op = 0) => `<g id="${id}" opacity="${op}"><rect x="${x - wd / 2}" y="${y - fs * 1.05}" width="${wd}" height="${fs * 1.75}" rx="${fs * 0.87}" fill="#0a1016" stroke="${col}" stroke-width="4" opacity=".94"/><text x="${x}" y="${y}" text-anchor="middle" font-family="SG" font-weight="700" font-size="${fs}" fill="${col}" letter-spacing="2">${txt}</text></g>`;
+      const big = (txt, x, y, fs, col = SW, sw = 16, extra = "") => `<text x="${x}" y="${y}" text-anchor="middle" font-family="SG" font-weight="700" font-size="${fs}" fill="${col}" stroke="${OL}" stroke-width="${sw}" paint-order="stroke" ${extra}>${txt}</text>`;
+      const mintGrid = (op = 0.07) => [...Array(14)].map((_, i) => `<path d="M${i * 90 - 60} -100 V2000" stroke="${MINT}" stroke-width="1.5" opacity="${op}"/>`).join("") + [...Array(24)].map((_, i) => `<path d="M-100 ${i * 90 - 20} H1180" stroke="${MINT}" stroke-width="1.5" opacity="${op}"/>`).join("");
+      const dust = (k) => [...Array(34)].map((_, i) => `<circle id="du${k}_${i}" r="${3 + (i % 4) * 2}" fill="${MINT}" opacity="${(0.16 + (i % 5) * 0.07).toFixed(2)}"/>`).join("");
+      const clk = (m) => { m = ((Math.round(m) % 1440) + 1440) % 1440; return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`; };
+
+      // ---------- Dana: curly hair, lavender pyjama ----------
+      const DN = { skin: "#a8714f", skinD: "#7d4f33", hair: "#24140f", hairStyle: "curly", shirt: "#6f63c9", iris: "#3b2414" };
+      const dana = (id, s) => X.person(id, s, DN);
+      const dLife = (id, t, o) => X.personLife(id, t, Object.assign({ mw: 48 }, o));
+      const talkK = (t, si) => { const S = window.TIMING_FULL.sentences[si - 1]; return t > S.start - 0.02 && t < S.end + 0.35 ? 0.3 + 0.6 * Math.abs(Math.sin(t * 15.5) * Math.sin(t * 6.1 + 1)) : 0; };
+
+      // ---------- bedroom (night / dawn): wall, window with moon light, blinds shadows, headboard, lamp ----------
+      const bedroom = (o = {}) => {
+        const dawn = !!o.dawn, wx = o.winX ?? 700, rb = X.rand(o.seed || 5); let bok = "", stripes = "";
+        for (let i = 0; i < 14; i++) { const c = dawn ? ["#ffc58a", "#ff9a8a", "#ffe0b0"][i % 3] : ["#9fb7ff", MINT, "#d8e2ff"][i % 3]; bok += `<circle cx="${(-300 + rb() * 1700).toFixed(0)}" cy="${(-200 + rb() * 1500).toFixed(0)}" r="${(20 + rb() * 60).toFixed(0)}" fill="${c}" opacity="${(0.08 + rb() * 0.18).toFixed(2)}" filter="url(#b16)"/>`; }
+        for (let i = 0; i < 7; i++) stripes += `<path d="M${wx - 160 + i * 20} ${700 + i * 64} L${wx + 520 + i * 40} ${1500 + i * 64} L${wx + 560 + i * 40} ${1530 + i * 64} L${wx - 140 + i * 20} ${730 + i * 64}Z" fill="${dawn ? "#ffd2a0" : "#c9d8ff"}" opacity="${dawn ? 0.12 : 0.07}"/>`;
+        return `<rect x="-800" y="-700" width="2700" height="3400" fill="url(#${dawn ? "dawnWall" : "nightWall"})"/>
+          <g transform="translate(${wx} 360)"><rect x="-200" y="-40" width="400" height="560" rx="10" fill="url(#${dawn ? "winDawn" : "winNight"})" stroke="#0a0c1e" stroke-width="18"/>
+            ${dawn ? `<circle cx="60" cy="380" r="90" fill="#ffe2a8" opacity=".85" filter="url(#b16)"/>` : `<circle cx="80" cy="90" r="46" fill="#eef3ff"/><circle cx="96" cy="80" r="40" fill="url(#winNight)"/>${[...Array(9)].map((_, i) => `<circle cx="${-150 + (i * 97) % 300}" cy="${(i * 131) % 460}" r="${2 + (i % 3)}" fill="#fff" opacity=".7"/>`).join("")}`}
+            ${[...Array(12)].map((_, i) => `<rect x="-200" y="${-40 + i * 47}" width="400" height="14" fill="#0a0c1e" opacity=".55"/>`).join("")}
+            <path d="M0 -40 V520" stroke="#0a0c1e" stroke-width="14"/></g>
+          <path d="M${wx - 200} 320 L${wx - 900} 2100 L${wx + 900} 2100 L${wx + 200} 320Z" fill="url(#${dawn ? "dawnCone" : "moonCone"})"/>${stripes}
+          <g transform="translate(${o.frameX ?? 170} 520)"><rect x="-90" y="-120" width="180" height="230" rx="6" fill="#0e1230" stroke="#3a3f6e" stroke-width="10"/><path d="M-60 60 L-10 -30 L30 30 L50 0 L70 60Z" fill="#3a4a8a" opacity=".8"/></g>
+          ${bok}
+          <rect x="-800" y="${o.headY ?? 1200}" width="2700" height="900" fill="#20183a"/><rect x="-800" y="${(o.headY ?? 1200) - 40}" width="2700" height="60" rx="20" fill="#2c2250"/>`;
+      };
+      // ---------- LED clock (local origin centre) and phone (local origin centre) ----------
+      const clockSVG = (id, s = 1) => `<g id="${id}" transform="scale(${s})"><rect x="-200" y="-110" width="400" height="220" rx="44" fill="#08090f" stroke="#2c2f44" stroke-width="10" filter="url(#ds)"/>
+          <rect x="-172" y="-82" width="344" height="164" rx="26" fill="#120608"/><ellipse cx="0" cy="0" rx="190" ry="110" fill="url(#ledG)" opacity=".45"/>
+          <text id="${id}-g" x="0" y="52" text-anchor="middle" font-family="SG" font-weight="700" font-size="150" fill="#3a0f0c" letter-spacing="4">8:88</text>
+          <text id="${id}-t" x="0" y="52" text-anchor="middle" font-family="SG" font-weight="700" font-size="150" fill="${LED}" letter-spacing="4" filter="url(#ledglow)">5:58</text>
+          <circle cx="152" cy="-58" r="9" fill="${LED}" opacity=".9"/><text x="-150" y="-50" font-family="SG" font-weight="700" font-size="24" fill="${LED}" opacity=".7">AM</text></g>`;
+      const phoneSVG = (id, o = {}) => `<g id="${id}"><rect x="-150" y="-290" width="300" height="580" rx="48" fill="#0c0d14" stroke="#3b3f55" stroke-width="8" filter="url(#ds)"/>
+          <rect x="-132" y="-266" width="264" height="532" rx="34" fill="${o.lit === false ? "#06070c" : "#101a3a"}"/>
+          ${o.lit === false ? "" : `<ellipse cx="0" cy="-40" rx="150" ry="220" fill="url(#phoneG)" opacity=".25"/>
+          <text x="0" y="-170" text-anchor="middle" font-family="SG" font-weight="700" font-size="34" fill="#9fb4e8" letter-spacing="4">ALARM</text>
+          <text id="${id}-t" x="0" y="-40" text-anchor="middle" font-family="SG" font-weight="700" font-size="112" fill="#ffffff">6:00</text>
+          <rect x="-56" y="20" width="112" height="60" rx="30" fill="${o.on === false ? "#3b3f55" : AMB}"/><circle id="${id}-k" cx="${o.on === false ? -26 : 26}" cy="50" r="24" fill="#fff"/>
+          <text x="0" y="160" text-anchor="middle" font-family="SG" font-weight="700" font-size="30" fill="#6f7fb0">${o.sub || "SET"}</text>`}
+          <rect x="-40" y="-282" width="80" height="16" rx="8" fill="#000"/></g>`;
+      // ---------- bird's-eye bed: Dana on the pillow, face up, blanket over the body ----------
+      const bedTop = (id, o = {}) => {
+        const s = o.s ?? 0.95; let folds = "";
+        for (let i = 0; i < 6; i++) folds += `<path d="M${-330 + i * 20} ${560 + i * 120} Q0 ${520 + i * 120 + (i % 2 ? 40 : -20)} ${330 - i * 10} ${570 + i * 120}" fill="none" stroke="#1e2a66" stroke-width="10" opacity=".45"/>`;
+        return `<g id="${id}"><rect x="-430" y="-420" width="860" height="1900" rx="40" fill="url(#wood)"/><rect x="-400" y="-390" width="800" height="1860" rx="30" fill="#e8ecff" opacity=".9"/>
+          <rect x="-330" y="-330" width="660" height="400" rx="120" fill="url(#pillow)" stroke="#8d97c4" stroke-width="6"/><path d="M-260 -230 Q0 -300 260 -230" fill="none" stroke="#c4cbee" stroke-width="10"/>
+          <g transform="translate(0 -60)"><g id="${id}-pw">${dana(id + "-d", s)}</g></g>
+          <path d="M-400 ${o.blanketY ?? 330} Q-200 ${(o.blanketY ?? 330) - 50} 0 ${(o.blanketY ?? 330) - 20} Q220 ${(o.blanketY ?? 330) - 60} 400 ${(o.blanketY ?? 330)} L400 1470 L-400 1470Z" fill="url(#sheet)" stroke="#1e2a66" stroke-width="8"/>${folds}
+          <path d="M-400 ${(o.blanketY ?? 330) + 40} Q0 ${(o.blanketY ?? 330) - 10} 400 ${(o.blanketY ?? 330) + 40}" fill="none" stroke="#e8ecff" stroke-width="44" opacity=".9"/>
+          <g id="${id}-glow" opacity="0"><circle cx="0" cy="${(o.blanketY ?? 330) + 200}" r="240" fill="url(#mintG)"/><circle cx="0" cy="${(o.blanketY ?? 330) + 200}" r="70" fill="none" stroke="${MINT}" stroke-width="6" filter="url(#mglow)"/></g>
+          <g id="${id}-hands"><ellipse cx="-200" cy="${(o.blanketY ?? 330) + 70}" rx="58" ry="44" fill="${DN.skin}" stroke="${INK}" stroke-width="6"/><ellipse cx="200" cy="${(o.blanketY ?? 330) + 70}" rx="58" ry="44" fill="${DN.skin}" stroke="${INK}" stroke-width="6"/></g></g>`;
+      };
+      const nightstandTop = (id) => `<g id="${id}"><rect x="-260" y="-190" width="520" height="380" rx="22" fill="url(#wood)" stroke="#1a0f0a" stroke-width="8" filter="url(#ds)"/><rect x="-240" y="-170" width="480" height="340" rx="16" fill="#4a3022" opacity=".6"/></g>`;
+      // ---------- X-ray head, front view (mint outline, brain, pituitary), local origin = centre of brain ----------
+      const xHead = (id) => `<g id="${id}" filter="url(#mglow)">
+          <path d="M-250 -60 C-260 -260 -140 -380 0 -380 C140 -380 260 -260 250 -60 C246 100 190 260 120 330 C80 370 40 380 0 380 C-40 380 -80 370 -120 330 C-190 260 -246 100 -250 -60Z" fill="rgba(134,232,219,.05)" stroke="${MINT}" stroke-width="6"/>
+          <path d="M-110 350 L-120 520 C-260 560 -400 610 -460 760 M110 350 L120 520 C260 560 400 610 460 760" fill="none" stroke="${MINT}" stroke-width="6"/>
+          <path d="M-205 -110 C-220 -250 -120 -320 0 -320 C120 -320 220 -250 205 -110 C200 -10 140 30 60 24 C20 50 -20 50 -60 24 C-140 30 -200 -10 -205 -110Z" fill="rgba(134,232,219,.1)" stroke="${MINT}" stroke-width="5"/>
+          <path d="M0 -318 V20 M-170 -200 C-120 -240 -80 -170 -40 -220 M40 -220 C80 -170 120 -240 170 -200 M-180 -110 C-130 -150 -90 -80 -40 -130 M40 -130 C90 -80 130 -150 180 -110 M-150 -30 C-110 -60 -70 -10 -30 -40 M30 -40 C70 -10 110 -60 150 -30" fill="none" stroke="${MINT}" stroke-width="4" opacity=".7"/>
+          <ellipse cx="-90" cy="-10" rx="32" ry="20" fill="none" stroke="${MINT}" stroke-width="3" opacity=".5"/><ellipse cx="90" cy="-10" rx="32" ry="20" fill="none" stroke="${MINT}" stroke-width="3" opacity=".5"/>
+          <circle id="${id}-pg" cx="0" cy="60" r="90" fill="url(#mintG)" opacity=".3"/><circle id="${id}-pc" cx="0" cy="60" r="20" fill="${MINT}" opacity=".6"/>
+          <path d="M0 80 V520" stroke="${MINT}" stroke-width="3" stroke-dasharray="10 12" opacity=".45"/></g>`;
+      // ---------- night clock ribbon: 4:00 -> 6:00 timeline with curves (schematic shape; the ~1 h onset is the measured part) ----------
+      const RX0 = 150, RX1 = 930, RY = 1220, RTOP = 700, rx = (m) => RX0 + (RX1 - RX0) * (m - 240) / 120;
+      const acthUp = (m) => m < 300 ? 0.08 + 0.02 * Math.sin(m * 0.3) : 0.08 + 0.82 * Math.pow((m - 300) / 60, 1.25);
+      const acthFlat = (m) => 0.08 + 0.02 * Math.sin(m * 0.3) + 0.015 * Math.sin(m * 0.9);
+      const ry = (v) => RY - (RY - RTOP) * v;
+      const path = (f, m0 = 240, m1 = 360) => { let d = ""; for (let m = m0; m <= m1; m += 1.5) d += (m > m0 ? " L" : "M") + rx(m).toFixed(1) + " " + ry(f(m)).toFixed(1); return d; };
+      const ribbon = (k) => `<path d="M${RX0} ${RTOP - 60} V${RY} H${RX1 + 30}" fill="none" stroke="${MINT}" stroke-width="5" opacity=".75"/>
+          ${[240, 270, 300, 330, 360].map((m) => `<path d="M${rx(m)} ${RY} V${RY + 18}" stroke="${MINT}" stroke-width="4"/><text x="${rx(m)}" y="${RY + 64}" text-anchor="middle" font-family="SG" font-weight="700" font-size="${m % 60 ? 32 : 40}" fill="${m === 360 ? AMB : GRAY}">${clk(m)}</text>`).join("")}
+          <path d="M${rx(360)} ${RTOP - 50} V${RY}" stroke="${AMB}" stroke-width="5" stroke-dasharray="14 12" opacity=".85"/>
+          <text x="${rx(360) - 14}" y="${RTOP - 70}" text-anchor="end" font-family="SG" font-weight="700" font-size="36" fill="${AMB}">WAKE-UP</text>
+          <text x="${RX0 + 20}" y="${RTOP - 20}" font-family="SG" font-weight="700" font-size="36" fill="${MINT}">ACTH IN BLOOD</text>`;
+
+      // ================= BUILD =================
+      // S1: bird's-eye: nightstand with LED clock + phone (upper), Dana wide awake on the pillow (lower)
+      X.put("s1bg", `<rect x="-400" y="-400" width="1900" height="2800" fill="#140f24"/><rect x="-400" y="-400" width="1900" height="2800" fill="url(#moonCone)" opacity=".6"/>`);
+      X.put("s1fg", `<g transform="translate(540 1250) scale(.9)">${bedTop("b1", { s: 0.8 })}</g>
+        <g transform="translate(540 772) scale(.82)">${nightstandTop("ns1")}<g transform="translate(-95 0)">${clockSVG("k1", 0.78)}</g><g transform="translate(150 -10) rotate(12) scale(.42)">${phoneSVG("ph1", { sub: "NOT YET" })}</g></g>
+        <ellipse cx="462" cy="772" rx="200" ry="105" fill="url(#ledG)" opacity=".35"/>`);
+      X.put("s1f", "");
+      // S2: a week of mornings
+      X.put("s2bg", bedroom({ seed: 7, winX: 760 }));
+      { const days = ["MON", "TUE", "WED", "THU", "FRI"]; let g = "";
+        days.forEach((d, i) => { const x = 280 + (i % 2) * 520, y = 560 + i * 190, r = (i % 2 ? 5 : -5) + i;
+          g += `<g transform="translate(${i % 2 ? 790 : 290} ${575 + i * 165})"><g id="s2c${i}" opacity="0"><g transform="rotate(${(i % 2 ? 4 : -4)})">
+            <rect x="-230" y="-92" width="460" height="184" rx="28" fill="#0c0d18" stroke="#2c2f44" stroke-width="8" filter="url(#ds)"/>
+            <text x="-200" y="-40" font-family="SG" font-weight="700" font-size="34" fill="#9fa6c8" letter-spacing="3">${d}</text>
+            <text x="40" y="62" text-anchor="middle" font-family="SG" font-weight="700" font-size="130" fill="${LED}" filter="url(#ledglow)">5:58</text></g></g></g>`; });
+        X.put("s2fg", g); }
+      X.put("s2ui", `<g id="s2a" opacity="0">${big("AGAIN.", 540, 450, 180, CORAL, 18)}</g>`);
+      // S3: Dana bolts upright in bed (medium), speed lines
+      X.put("s3bg", bedroom({ seed: 11, winX: 820, headY: 1260 }));
+      X.put("s3lines", [...Array(28)].map((_, i) => { const a = i / 28 * Math.PI * 2; return `<path id="s3l${i}" d="M${540 + Math.cos(a) * 520} ${900 + Math.sin(a) * 700} L${540 + Math.cos(a) * 1300} ${900 + Math.sin(a) * 1500}" stroke="#ffd0e0" stroke-width="${6 + (i % 3) * 4}" opacity="0"/>`; }).join(""));
+      X.put("s3fg", `<g transform="translate(540 930)"><g id="d3w">${dana("d3", 1.3)}</g></g>
+        <path d="M-200 1500 Q300 1380 540 1430 Q800 1470 1300 1380 L1300 2100 L-200 2100Z" fill="url(#sheet)" stroke="#1e2a66" stroke-width="10"/>
+        <path d="M-200 1560 Q400 1470 1300 1500" fill="none" stroke="#1e2a66" stroke-width="10" opacity=".5"/>`);
+      // S4: over-the-shoulder of the clock: big LED out of focus foreground, Dana behind
+      X.put("s4bg", bedroom({ seed: 13, winX: 300, headY: 1300 }));
+      X.put("s4fg", `<g transform="translate(640 880)"><g id="d4w">${dana("d4", 1.05)}</g></g>`);
+      X.put("s4near", `<g transform="translate(330 1330)"><g id="s4clk" filter="url(#b4)">${clockSVG("k4", 1.25)}</g></g><ellipse cx="330" cy="1330" rx="380" ry="220" fill="url(#ledG)" opacity=".5"/>`);
+      X.put("s4ui", chip("s4m", 640, 380, 380, "2 MIN EARLY", PINK, 48, 0) + `<g id="s4q" opacity="0">${big("HOW?!", 640, 560, 170, SW, 18)}</g>`);
+      // S5: X-ray: mint outline of the sleeper from above, the clock rewinds 5:58 -> 4:58
+      X.put("s5grid", mintGrid(0.06) + dust("5"));
+      X.put("s5fg", `<g transform="translate(540 1080)"><g id="s5bed" filter="url(#mglow)">
+          <rect x="-330" y="-420" width="660" height="1150" rx="36" fill="rgba(134,232,219,.04)" stroke="${MINT}" stroke-width="5" opacity=".7"/>
+          <rect x="-260" y="-370" width="520" height="280" rx="100" fill="none" stroke="${MINT}" stroke-width="4" opacity=".6"/>
+          <ellipse cx="0" cy="-210" rx="130" ry="150" fill="rgba(134,232,219,.08)" stroke="${MINT}" stroke-width="6"/>
+          <path d="M-230 70 C-220 -40 -120 -70 0 -70 C120 -70 220 -40 230 70 L250 600 L-250 600Z" fill="rgba(134,232,219,.06)" stroke="${MINT}" stroke-width="6"/>
+          <circle id="s5core" cx="0" cy="-230" r="26" fill="${MINT}" opacity="0"/><circle id="s5ring" cx="0" cy="-230" r="40" fill="none" stroke="${MINT}" stroke-width="6" opacity="0"/>
+          ${[...Array(26)].map((_, i) => `<circle id="s5p${i}" r="${5 + (i % 3) * 3}" fill="${MINT}" opacity="0"/>`).join("")}</g></g>`);
+      X.put("s5ui", `<g id="s5clk"><text id="s5t" x="540" y="560" text-anchor="middle" font-family="SG" font-weight="700" font-size="230" fill="${LED}" stroke="${OL}" stroke-width="16" paint-order="stroke">5:58</text></g>`
+        + chip("s5c", 540, 700, 470, "BODY: WAKING UP", MINT, 46, 0));
+      // S6: Dana crash-in "An HOUR?!"
+      X.put("s6bg", bedroom({ seed: 17, winX: 260, headY: 1500 }));
+      X.put("s6lines", [...Array(30)].map((_, i) => { const a = i / 30 * Math.PI * 2; return `<path id="s6l${i}" d="M${540 + Math.cos(a) * 560} ${930 + Math.sin(a) * 760} L${540 + Math.cos(a) * 1400} ${930 + Math.sin(a) * 1600}" stroke="${MINT}" stroke-width="${6 + (i % 3) * 5}" opacity="0"/>`; }).join(""));
+      X.put("s6fg", `<g transform="translate(540 790) rotate(5)"><g id="d6w">${dana("d6", 1.72)}</g></g>`);
+      // S7: bird's-eye asleep at 4:58, Zzz, the mint glow already pulsing under the blanket
+      X.put("s7bg", `<rect x="-400" y="-400" width="1900" height="2800" fill="#100c1e"/><rect x="-400" y="-400" width="1900" height="2800" fill="url(#moonCone)" opacity=".4"/>`);
+      X.put("s7fg", `<g transform="translate(560 860)">${bedTop("b7", { s: 0.9, blanketY: 300 })}</g>
+        <g transform="translate(860 470)">${nightstandTop("ns7")}<g transform="translate(-80 0)">${clockSVG("k7", 0.62)}</g></g>
+        ${[0, 1, 2].map((i) => `<text id="z7_${i}" x="0" y="0" font-family="SG" font-weight="700" font-size="${70 + i * 26}" fill="#cfd8ff" stroke="${OL}" stroke-width="10" paint-order="stroke" opacity="0">Z</text>`).join("")}`);
+      X.put("s7ui", chip("s7c", 430, 1240, 400, "STILL ASLEEP", "#cfd8ff", 42, 0));
+      // S8: 1999 sepia sleep lab: EEG chart recorder
+      X.put("s8bg", `<g filter="url(#sepia)"><rect x="-400" y="-400" width="1900" height="2800" fill="url(#sepiaWall)"/>
+          ${[...Array(10)].map((_, i) => `<rect x="${-200 + i * 160}" y="-200" width="8" height="2400" fill="#000" opacity=".25"/>`).join("")}
+          <rect x="-200" y="1250" width="1500" height="900" fill="#2a2017"/>
+          <circle cx="760" cy="300" r="240" fill="#ffe7b0" opacity=".25" filter="url(#b30)"/></g>`);
+      X.put("s8fg", `<g filter="url(#sepia)"><g transform="translate(540 1020)"><rect x="-430" y="-250" width="860" height="500" rx="26" fill="#5a4a38" stroke="#1d140c" stroke-width="10" filter="url(#ds)"/>
+          <rect x="-390" y="-210" width="780" height="300" fill="#efe2c4"/><g id="s8paper">${[...Array(9)].map((_, i) => `<path d="M-390 ${-180 + i * 33} H2400" stroke="#c9b58e" stroke-width="2"/>`).join("")}</g>
+          ${[0, 1, 2, 3, 4].map((i) => `<path id="s8tr${i}" d="" fill="none" stroke="#2b1c10" stroke-width="4"/><g id="s8pen${i}"><path d="M0 0 L90 -40" stroke="#2b1c10" stroke-width="8"/><circle r="8" fill="#7a1f12"/></g>`).join("")}
+          ${[...Array(6)].map((_, i) => `<circle cx="${-330 + i * 130}" cy="170" r="24" fill="#2a2018" stroke="#d9c49a" stroke-width="4"/>`).join("")}</g></g>`);
+      X.put("s8ui", `<g id="s8y"><g id="s8yr" filter="url(#onlyR)" opacity="0" style="mix-blend-mode:screen">${big("1999", 540, 560, 280, "#fff", 0)}</g><g id="s8yc" filter="url(#onlyC)" opacity="0" style="mix-blend-mode:screen">${big("1999", 540, 560, 280, "#fff", 0)}</g>${big("1999", 540, 560, 280, SEP, 18)}</g>`);
+      // S9: 15 lab beds from above (5 x 3), each lights up
+      X.put("s9bg", `<g filter="url(#sepia)"><rect x="-400" y="-400" width="1900" height="2800" fill="#2a2119"/>${[...Array(20)].map((_, i) => `<path d="M-200 ${i * 120} H1300" stroke="#000" stroke-width="3" opacity=".25"/>`).join("")}</g>`);
+      { let g = ""; for (let i = 0; i < 15; i++) { const c = i % 3, r = Math.floor(i / 3), x = 250 + c * 290, y = 700 + r * 150;
+          g += `<g transform="translate(${x} ${y}) scale(.86)"><g id="s9b${i}"><rect x="-110" y="-82" width="220" height="164" rx="16" fill="#4a3a2a" stroke="#1d140c" stroke-width="5"/>
+            <rect x="-96" y="-70" width="70" height="140" rx="20" fill="#e9dcc0"/><circle cx="-60" cy="0" r="30" fill="#c9a47e" stroke="#1d140c" stroke-width="4"/>
+            <path d="M-60 -30 C-40 -60 -10 -60 10 -40 M-60 -30 C-80 -60 -100 -50 -110 -30" fill="none" stroke="#1d140c" stroke-width="3"/>
+            <rect x="-26" y="-70" width="122" height="140" rx="14" fill="#8a7a62"/>
+            <g id="s9g${i}" opacity="0"><rect x="-110" y="-82" width="220" height="164" rx="16" fill="none" stroke="${MINT}" stroke-width="7" filter="url(#mglow)"/><circle cx="-60" cy="0" r="40" fill="url(#mintG)"/></g></g></g>`; }
+        X.put("s9fg", g); }
+      X.put("s9ui", `<g id="s9n">${big("0", 540, 430, 112, MINT, 14, 'id="s9t"')}</g>` + chip("s9g", 540, 555, 540, "SLEEP LAB · GERMANY", SEP, 40, 0));
+      // S10: clipboard: WAKE-UP 6:00 circled
+      X.put("s10bg", `<g filter="url(#sepia)"><rect x="-400" y="-400" width="1900" height="2800" fill="url(#sepiaWall)"/><circle cx="300" cy="300" r="300" fill="#ffe7b0" opacity=".2" filter="url(#b30)"/>
+          ${[...Array(5)].map((_, i) => `<rect x="${600 + i * 70}" y="200" width="40" height="1400" fill="#000" opacity=".2"/>`).join("")}</g>`);
+      const board = (id, o = {}) => `<g id="${id}"><rect x="-330" y="-460" width="660" height="920" rx="30" fill="#6b4a2e" stroke="#2a1a0e" stroke-width="10" filter="url(#ds)"/>
+          <rect x="-290" y="-400" width="580" height="830" rx="8" fill="#f3ead6"/><rect x="-110" y="-490" width="220" height="80" rx="18" fill="#9aa3ad" stroke="#2a1a0e" stroke-width="8"/>
+          <text x="-250" y="-310" font-family="SG" font-weight="700" font-size="40" fill="#3a2c1e">SUBJECT 07</text>
+          ${[...Array(4)].map((_, i) => `<path d="M-250 ${-240 + i * 50} H${150 - (i % 2) * 90}" stroke="#bcae92" stroke-width="12" stroke-linecap="round"/>`).join("")}
+          <text x="-250" y="20" font-family="SG" font-weight="700" font-size="52" fill="#3a2c1e">WAKE-UP:</text>
+          <text id="${id}-t" x="40" y="160" text-anchor="middle" font-family="SG" font-weight="700" font-size="170" fill="#1f3a8a">6:00</text>
+          <path id="${id}-ring" d="M-170 100 C-170 0 260 0 260 100 C260 220 -180 220 -170 100" fill="none" stroke="#c0392b" stroke-width="12" stroke-dasharray="0 1600" stroke-linecap="round"/>
+          <path id="${id}-x" d="M-150 130 L230 70" stroke="#c0392b" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 600"/>
+          <text id="${id}-n" x="60" y="350" text-anchor="middle" font-family="SG" font-weight="700" font-size="170" fill="#c0392b" opacity="0">9:00</text></g>`;
+      X.put("s10fg", `<g transform="translate(540 960) rotate(-5)">${board("bd10")}</g>
+        <g id="s10pen"><path d="M0 0 L40 -380" stroke="#1d1d1d" stroke-width="30" stroke-linecap="round"/><path d="M0 0 L8 -50" stroke="#c0392b" stroke-width="12"/></g>`);
+      // S11: the ribbon; a marker slides back one hour from 6:00 to 5:00
+      X.put("s11grid", mintGrid(0.06) + dust("11"));
+      X.put("s11fg", ribbon("11") + `<g id="s11m"><path d="M0 ${RTOP - 30} V${RY}" stroke="${MINT}" stroke-width="7" filter="url(#mglow)"/><circle cx="0" cy="${RY}" r="16" fill="${MINT}"/></g>
+        <g id="s11br" opacity="0"><path d="M${rx(300)} ${RY - 210} V${RY - 240} H${rx(360)} V${RY - 210}" fill="none" stroke="${MINT}" stroke-width="7"/>${big("≈1 HOUR", (rx(300) + rx(360)) / 2, RY - 280, 92, MINT, 12)}</g>
+        <g id="s11ttl">${big("BEFORE 6:00", 540, 470, 110, SW, 16)}</g>`);
+      // S12: X-ray head, the pituitary flares, particles pour into the blood
+      X.put("s12grid", mintGrid(0.07) + dust("12"));
+      X.put("s12fg", `<g transform="translate(540 880)"><g id="s12h">${xHead("xh12")}</g>${[...Array(40)].map((_, i) => `<circle id="s12q${i}" r="${6 + (i % 3) * 3}" fill="${MINT}" opacity="0"/>`).join("")}</g>`);
+      X.put("s12ui", chip("s12c", 540, 410, 520, "STRESS HORMONE", MINT, 50, 0) + `<g id="s12a" opacity="0">${big("ACTH", 540, 415, 0, MINT, 0)}</g>`);
+      // S13: ribbon: ACTH climbs from 5:00 to 6:00
+      X.put("s13grid", mintGrid(0.06) + dust("13"));
+      X.put("s13fg", ribbon("13") + `<path id="s13c" d="${path(acthUp)}" fill="none" stroke="${MINT}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" filter="url(#mglow)" stroke-dasharray="0 3000"/>
+        <circle id="s13d" r="20" fill="#fff" filter="url(#mglow)"/>
+        <g id="s13t">${big("ACTH", 540, 470, 210, MINT, 18)}</g>
+        <path id="s13ar" d="M830 400 L885 330 L940 400 M885 330 V480" fill="none" stroke="${MINT}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>`);
+      // S14: Dana "Okay, so... body clock." a ticking clock pops over her head
+      X.put("s14bg", bedroom({ seed: 23, winX: 820, headY: 1350, frameX: 180 }));
+      X.put("s14fg", `<g transform="translate(460 920)"><g id="d14w">${dana("d14", 1.15)}</g></g>
+        <g id="s14bub" opacity="0"><g transform="translate(790 560)"><g id="s14bi"><circle r="150" fill="#f3f5f2" stroke="${OL}" stroke-width="10" filter="url(#ds)"/><circle r="118" fill="none" stroke="#c9ced6" stroke-width="6"/>
+          ${[...Array(12)].map((_, i) => `<path d="M0 -108 V-90" stroke="${OL}" stroke-width="8" transform="rotate(${i * 30})"/>`).join("")}
+          <path id="s14hh" d="M0 0 V-60" stroke="${OL}" stroke-width="14" stroke-linecap="round"/><path id="s14mh" d="M0 0 V-92" stroke="${CORAL}" stroke-width="8" stroke-linecap="round"/><circle r="12" fill="${OL}"/></g></g>
+          <circle cx="660" cy="760" r="30" fill="#f3f5f2" stroke="${OL}" stroke-width="8"/><circle cx="620" cy="830" r="18" fill="#f3f5f2" stroke="${OL}" stroke-width="7"/></g>`);
+      X.put("s14ui", chip("s14c", 790, 340, 400, "BODY CLOCK?", PINK, 48, 0));
+      // S15: red safelight, whisper: 6:00 struck, 9:00 written
+      X.put("s15bg", `<rect x="-400" y="-400" width="1900" height="2800" fill="url(#safeWall)"/><circle cx="820" cy="240" r="200" fill="#ff3b2f" opacity=".35" filter="url(#b30)"/>
+          ${[...Array(5)].map((_, i) => `<rect x="${80 + i * 70}" y="200" width="40" height="1400" fill="#000" opacity=".3"/>`).join("")}`);
+      X.put("s15fg", `<g transform="translate(540 980) rotate(4)"><g filter="url(#sepia)" opacity=".98">${board("bd15")}</g></g><rect x="-200" y="-200" width="1480" height="2320" fill="#ff2a1a" opacity=".16" style="mix-blend-mode:multiply"/>
+        <g id="s15pen"><path d="M0 0 L40 -380" stroke="#1d1d1d" stroke-width="30" stroke-linecap="round"/><path d="M0 0 L8 -50" stroke="#c0392b" stroke-width="12"/></g>
+        ${chip("s15c", 540, 380, 400, "THE TRICK", CORAL, 50, 0)}`);
+      // S16: the lab bell rings at 6:00; the sleeper jolts
+      X.put("s16bg", `<g filter="url(#sepia)"><rect x="-400" y="-400" width="1900" height="2800" fill="url(#sepiaWall)"/><rect x="-200" y="1350" width="1500" height="900" fill="#2a2017"/></g>`);
+      X.put("s16fg", `<g transform="translate(330 560)"><g id="s16clk"><circle r="170" fill="#f3ead6" stroke="#2a1a0e" stroke-width="14" filter="url(#ds)"/>${[...Array(12)].map((_, i) => `<path d="M0 -150 V-126" stroke="#2a1a0e" stroke-width="8" transform="rotate(${i * 30})"/>`).join("")}
+          <path id="s16hh" d="M0 0 V-80" stroke="#2a1a0e" stroke-width="16" stroke-linecap="round"/><path id="s16mh" d="M0 0 V-128" stroke="#2a1a0e" stroke-width="9" stroke-linecap="round"/><circle r="14" fill="#2a1a0e"/></g></g>
+        <g transform="translate(790 520)"><g id="s16bell"><path d="M-120 60 C-120 -60 -70 -130 0 -130 C70 -130 120 -60 120 60 L150 100 L-150 100Z" fill="#d9a441" stroke="#3a2410" stroke-width="10"/><circle cy="120" r="26" fill="#3a2410"/><rect x="-14" y="-170" width="28" height="44" fill="#3a2410"/></g>
+          ${[0, 1, 2].map((i) => `<path id="s16w${i}" d="M${170 + i * 40} -60 Q${200 + i * 40} 0 ${170 + i * 40} 60 M${-170 - i * 40} -60 Q${-200 - i * 40} 0 ${-170 - i * 40} 60" fill="none" stroke="${CORAL}" stroke-width="10" stroke-linecap="round" opacity="0"/>`).join("")}</g>
+        <g transform="translate(540 1060)"><g id="s16s"><rect x="-300" y="-150" width="600" height="300" rx="30" fill="#4a3a2a" stroke="#1d140c" stroke-width="8"/><rect x="-280" y="-130" width="170" height="260" rx="40" fill="#e9dcc0"/>
+          <g transform="translate(-195 0) rotate(-90) scale(.42)"><g id="s16dw">${X.person("s16d", 1, { skin: "#c9a47e", skinD: "#9a7a5a", hair: "#3a2a1a", hairStyle: "short", shirt: "#7a6a52" })}</g></g>
+          <rect x="-90" y="-130" width="370" height="260" rx="30" fill="#8a7a62"/></g></g>`);
+      X.put("s16ui", chip("s16c", 540, 850, 620, "TOLD 9:00 · WOKEN 6:00", CORAL, 44, 0));
+      // S17: ribbon: told-nine line stays flat, ghost of the climb
+      X.put("s17grid", mintGrid(0.06) + dust("17"));
+      X.put("s17fg", ribbon("17") + `<path d="${path(acthUp)}" fill="none" stroke="${MINT}" stroke-width="10" stroke-linecap="round" opacity=".28" stroke-dasharray="18 14"/>
+        <text x="${rx(345)}" y="${ry(0.86) - 30}" text-anchor="end" font-family="SG" font-weight="700" font-size="46" fill="${MINT}" opacity=".75">TOLD 6:00</text>
+        <path id="s17c" d="${path(acthFlat)}" fill="none" stroke="${CORAL}" stroke-width="14" stroke-linecap="round" filter="url(#mglow)" stroke-dasharray="0 3000"/>
+        <circle id="s17d" r="20" fill="#fff"/>
+        <text id="s17l" x="${rx(352)}" y="${ry(0.1) - 70}" text-anchor="end" font-family="SG" font-weight="700" font-size="48" fill="${CORAL}" opacity="0">TOLD 9:00</text>
+        <g id="s17a" opacity="0">${big("NO CLIMB", 540, 470, 120, SW, 16)}</g>
+        <g id="s17f" opacity="0"><g transform="translate(540 470) rotate(-5)"><rect x="-260" y="-110" width="520" height="160" rx="22" fill="none" stroke="${CORAL}" stroke-width="14"/>${big("FLAT", 0, 22, 140, CORAL, 0)}</g></g>`);
+      // S18: Dana freezes; the clock behind blurs
+      X.put("s18bg", bedroom({ seed: 29, winX: 270, headY: 1400 }) + `<g transform="translate(740 1190)"><g id="s18k" filter="url(#b8)">${clockSVG("k18", 0.82)}</g><path id="s18x" d="M-210 90 L210 -90" stroke="${CORAL}" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 600"/></g>`);
+      X.put("s18fg", `<g transform="translate(470 940)"><g id="d18w">${dana("d18", 1.25)}</g></g>`);
+      X.put("s18ui", chip("s18c", 540, 470, 380, "NOT THE TIME", CORAL, 44, 0));
+      // S19: two ledgers
+      X.put("s19grid", mintGrid(0.06) + dust("19"));
+      const ledger = (id, x, col, label, up) => { let d = ""; for (let i = 0; i <= 40; i++) { const u = i / 40, v = up ? (u < 0.5 ? 0.1 : 0.1 + 0.8 * Math.pow((u - 0.5) / 0.5, 1.25)) : 0.1 + 0.02 * Math.sin(u * 20); d += (i ? " L" : "M") + (-170 + 340 * u).toFixed(1) + " " + (170 - 300 * v).toFixed(1); }
+        return `<g transform="translate(${x} 1000) scale(.88)"><g id="${id}" opacity="0"><rect x="-225" y="-330" width="450" height="620" rx="34" fill="#0a1016" stroke="${col}" stroke-width="8" filter="url(#ds)"/>
+          <text x="0" y="-250" text-anchor="middle" font-family="SG" font-weight="700" font-size="40" fill="${GRAY}" letter-spacing="3">EXPECTED</text>
+          <text x="0" y="-150" text-anchor="middle" font-family="SG" font-weight="700" font-size="110" fill="${col}">${label}</text>
+          <path d="M-170 -60 V190 H180" fill="none" stroke="${GRAY}" stroke-width="4" opacity=".6"/>
+          <path id="${id}-c" d="${d}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" filter="url(#mglow)" stroke-dasharray="0 1200"/>
+          <text x="0" y="262" text-anchor="middle" font-family="SG" font-weight="700" font-size="44" fill="${col}">${up ? "ACTH ↑" : "NO CLIMB"}</text></g></g>`; };
+      X.put("s19fg", ledger("s19L", 305, MINT, "6:00", true) + ledger("s19R", 775, CORAL, "9:00", false) + `<g id="s19t" opacity="0">${big("EXPECTED", 540, 520, 150, PINK, 18)}</g>`);
+      // S20: last night: Dana in bed, phone glow, setting 6:00; mint rings into her head
+      X.put("s20bg", `<rect x="-400" y="-400" width="1900" height="2800" fill="#090b1c"/><circle cx="300" cy="400" r="300" fill="#2c3f8a" opacity=".35" filter="url(#b30)"/>
+          <rect x="-400" y="1350" width="1900" height="1000" fill="#1a1438"/><path d="M-400 1350 Q540 1290 1500 1350" fill="none" stroke="#2c2250" stroke-width="40"/>`);
+      X.put("s20fg", `<ellipse cx="420" cy="900" rx="420" ry="380" fill="url(#phoneG)" opacity=".5"/>
+        <g transform="translate(400 900)"><g id="d20w">${dana("d20", 1.0)}</g></g>
+        <path d="M-200 1380 Q300 1320 560 1350 Q900 1380 1300 1320 L1300 2100 L-200 2100Z" fill="url(#sheet)" stroke="#1e2a66" stroke-width="10"/>
+        <g transform="translate(800 1150) rotate(-14)"><g id="s20ph">${phoneSVG("ph20", { sub: "SET" })}</g>
+          <ellipse cx="-110" cy="200" rx="90" ry="70" fill="${DN.skin}" stroke="${INK}" stroke-width="7"/><ellipse cx="130" cy="170" rx="50" ry="34" fill="${DN.skin}" stroke="${INK}" stroke-width="6"/></g>`);
+      X.put("s20x", [0, 1, 2, 3].map((i) => `<circle id="s20r${i}" cx="0" cy="0" r="60" fill="none" stroke="${MINT}" stroke-width="8" filter="url(#mglow)" opacity="0"/>`).join("") + `<g id="s20hx" opacity="0"><g transform="translate(400 820) scale(.5)">${xHead("xh20")}</g></g>`);
+      // S21: inside the X-ray head: a mint clock builds itself and sets its own time
+      X.put("s21grid", mintGrid(0.07) + dust("21"));
+      X.put("s21fg", `<g transform="translate(540 960)"><g id="s21hw">${xHead("xh21")}</g>
+        <g transform="translate(0 -130)"><g id="s21ck" opacity="0"><circle r="150" fill="rgba(10,16,22,.85)" stroke="${MINT}" stroke-width="10" filter="url(#mglow)"/>
+          ${[...Array(12)].map((_, i) => `<path id="s21k${i}" d="M0 -132 V-108" stroke="${MINT}" stroke-width="8" transform="rotate(${i * 30})" opacity="0"/>`).join("")}
+          <path id="s21hh" d="M0 0 V-62" stroke="${MINT}" stroke-width="14" stroke-linecap="round"/><path id="s21mh" d="M0 0 V-100" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle r="12" fill="${MINT}"/></g></g></g>`);
+      X.put("s21ui", chip("s21c", 540, 400, 470, "ITS OWN ALARM", MINT, 50, 0));
+      // S22: dawn: Dana with the phone; the BACKUP stamp
+      X.put("s22bg", bedroom({ dawn: true, seed: 31, winX: 800, headY: 1420, frameX: 170 }));
+      X.put("s22fg", `<g transform="translate(400 930)"><g id="d22w">${dana("d22", 1.1)}</g></g>
+        <g transform="translate(790 1060) rotate(8)"><g id="s22ph">${phoneSVG("ph22", { sub: "SNOOZE" })}
+          <g id="s22st" opacity="0"><g transform="rotate(-18)"><rect x="-200" y="-70" width="400" height="140" rx="18" fill="rgba(255,90,71,.12)" stroke="${CORAL}" stroke-width="12"/>${big("BACKUP", 0, 34, 92, CORAL, 0)}</g></g>
+          <ellipse cx="-120" cy="220" rx="90" ry="70" fill="${DN.skin}" stroke="${INK}" stroke-width="7"/></g></g>`);
+      X.put("s22ui", "");
+      // S23: echo of frame 0 + the X-ray layer: the climb behind the 5:58
+      X.put("s23bg", `<rect x="-400" y="-400" width="1900" height="2800" fill="#140f24"/><rect x="-400" y="-400" width="1900" height="2800" fill="url(#moonCone)" opacity=".6"/>`);
+      X.put("s23fg", `<g transform="translate(540 1250) scale(.9)">${bedTop("b23", { s: 0.8 })}</g>
+        <g transform="translate(540 772) scale(.82)">${nightstandTop("ns23")}<g transform="translate(-95 0)">${clockSVG("k23", 0.78)}</g><g transform="translate(150 -10) rotate(12) scale(.42)">${phoneSVG("ph23", { sub: "NOT YET" })}</g></g>
+        <ellipse cx="462" cy="772" rx="200" ry="105" fill="url(#ledG)" opacity=".35"/>`);
+      { let d = ""; for (let m = 290; m <= 358; m += 1.5) { const u = (m - 290) / 68, v = (acthUp(m) - 0.08) / 0.82, x = 150 + 160 * u + 40 * v, y = 1700 - 760 * v - 60 * u; d += (m > 290 ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1); }
+        X.put("s23x", `<g id="s23xr" opacity="0"><rect x="-200" y="-200" width="1480" height="2320" fill="rgba(6,10,16,.38)"/>
+          <g transform="translate(540 1420)"><circle id="s23gl" r="250" fill="url(#mintG)" opacity=".6"/></g>
+          <path id="s23cv" d="${d}" fill="none" stroke="${MINT}" stroke-width="12" stroke-linecap="round" filter="url(#mglow)" stroke-dasharray="0 2000"/>
+          <circle id="s23e" cx="${150 + 160 + 40 * (acthUp(358) - 0.08) / 0.82}" cy="${(1700 - 760 * (acthUp(358) - 0.08) / 0.82 - 60).toFixed(1)}" r="20" fill="#fff" filter="url(#mglow)" opacity="0"/>
+          ${chip("s23c", 250, 1130, 230, "ACTH ↑", MINT, 40, 1)}</g>`); }
+      X.put("s23f", "");
+
+      // ================= LIFE =================
+      for (const k of ["k1", "k23"]) document.getElementById(k + "-t").textContent = "5:58";
+      document.getElementById("k7-t").textContent = "4:58"; document.getElementById("k4-t").textContent = "5:58"; document.getElementById("k18-t").textContent = "5:58";
+      X.life((t) => {
+        // hard reframes on the stressed words (outer sNp wrapper)
+        const PK = {
+          s1: [[0, 1, 540, 960], [H.six, 1.08, 540, 880], [H.awake, 1.0, 540, 1000], [1.9, 1.06, 560, 1050], [H.f58, 1.12, 470, 860]],
+          s2: [[C[1], 1, 540, 960], [H.again, 1.05, 540, 900]],
+          s3: [[C[2], 1, 540, 960], [H.morning, 1.06, 540, 880]],
+          s4: [[C[3], 1, 540, 960], [H.two, 1.08, 600, 880], [H.early, 1.0, 540, 960], [6.95, 1.06, 560, 1000], [H.how, 1.14, 640, 860]],
+          s5: [[C[4], 1, 540, 960], [H.body, 1.04, 540, 1000], [9.3, 1.0, 540, 960], [H.hour, 1.07, 540, 820]],
+          s6: [[C[5], 1, 540, 960], [H.anhour, 1.08, 540, 860]],
+          s7: [[C[6], 1, 540, 960], [H.out, 1.05, 560, 1000], [H.cold, 1.08, 600, 980]],
+          s8: [[C[7], 1, 540, 960], [H.y99, 1.06, 540, 800]],
+          s9: [[C[8], 1, 540, 960], [16.6, 1.05, 540, 1000], [H.german, 1.0, 540, 960]],
+          s10: [[C[9], 1, 540, 960], [H.told, 1.05, 540, 900], [H.wake6, 1.12, 580, 1100]],
+          s11: [[C[10], 1, 540, 960], [H.before, 1.04, 580, 1000]],
+          s12: [[C[11], 1, 540, 960], [H.stress, 1.05, 540, 900], [H.acth, 1.08, 540, 1050]],
+          s13: [[C[12], 1, 540, 960], [H.climb, 1.05, 580, 900]],
+          s14: [[C[13], 1, 540, 960], [H.okay, 1.07, 480, 940], [24.84, 1.0, 540, 960], [H.bodyclock, 1.08, 620, 880]],
+          s15: [[C[14], 1, 540, 960], [H.told9, 1.06, 560, 1050], [H.nine, 1.12, 600, 1250]],
+          s16: [[C[15], 1, 540, 960], [H.at6, 1.05, 560, 820], [H.six2, 1.0, 540, 960]],
+          s17: [[C[16], 1, 540, 1040], [H.noclimb, 1.04, 540, 1060], [H.flat, 1.06, 540, 1070]],
+          s18: [[C[17], 1, 540, 960], [H.wait, 1.08, 480, 900], [33.9, 1.0, 540, 960], [H.time, 1.1, 640, 1000], [35.0, 1.04, 520, 940]],
+          s19: [[C[18], 1, 540, 960], [H.its, 1.05, 540, 1000], [H.expected, 1.1, 540, 880]],
+          s20: [[C[19], 1, 540, 960], [38.3, 1.07, 700, 1100], [H.alarm, 1.0, 540, 960]],
+          s21: [[C[20], 1, 540, 960], [H.own, 1.08, 540, 880]],
+          s22: [[C[21], 1, 540, 960], [H.so, 1.06, 460, 920], [H.just, 1.0, 540, 960], [43.2, 1.06, 480, 900], [H.backup, 1.08, 640, 1020], [44.25, 1.04, 580, 990]],
+          s23: [[C[22], 1, 540, 960], [H.yours, 1.06, 500, 900], [H.second, 1.0, 540, 960], [47.0, 1.05, 520, 1000]] };
+        { const HITS = [H.six, H.awake, H.f58, H.morning, H.two, 6.95, H.how, H.body, H.hour, H.cold, H.fifteen, H.told, H.before, H.stress, H.climb, H.okay, H.bodyclock, H.nine, H.six2, H.flat, H.wait, 33.9, H.time, 35.0, H.its, H.expected, 38.3, H.alarm, H.own, H.so, 43.2, H.backup, H.yours, H.second, 47.0];
+          const k = X.pulse(t, HITS, 0.12)[0]; document.getElementById("hit").style.opacity = Math.min(0.44, 0.4 * k).toFixed(3); }
+        for (let i = 0; i < NS; i++) if (W(t, C[i], C[i + 1])) X.punch(`s${i + 1}p`, t, PK[`s${i + 1}`]);
+        for (const k of ["5", "11", "12", "13", "17", "19", "21"]) { const t0 = C[+k - 1]; if (!W(t, t0, C[+k])) continue;
+          for (let i = 0; i < 34; i++) { const x = (i * 211 + 40 + t * (30 + (i % 7) * 14)) % 1180 - 50, y = (i * 389 + 100 - t * (60 + (i % 5) * 25)) % 2000; T(`du${k}_${i}`, `translate(${x.toFixed(1)} ${(y < 0 ? y + 2000 : y).toFixed(1)})`); } }
+
+        // S1: slow push down onto the clock; Dana stares wide-eyed; the 5:58 colon blinks
+        if (W(t, C[0], C[1])) {
+          X.travel("s1live", t, [[0, 1.0, 540, 1000], [C[1], 1.08, 500, 900]], 6, 2);
+          dLife("b1-d", t, { noBlink: true, lid: 0, pupil: 0.7, gaze: [-6 + 4 * Math.sin(t * 3), -14], open: 0.08, smile: -0.5, brow: 0.6 });
+          A("k1-t", "opacity", (0.85 + 0.15 * Math.sin(t * 9)).toFixed(2));
+          T("b1-hands", `translate(0 ${(Math.sin(t * 2) * 3).toFixed(1)})`);
+        }
+        // S2: the week slams in, card by card; AGAIN.
+        if (W(t, C[1], C[2])) {
+          X.travel("s2live", t, [[C[1], 1.1, 540, 900], [C[2], 1.0, 540, 1000]], 7, 4);
+          for (let i = 0; i < 5; i++) { const ti = C[1] + 0.05 + i * 0.17, u = sm(ti, ti + 0.12, t); A(`s2c${i}`, "opacity", u.toFixed(2)); T(`s2c${i}`, `scale(${(1.5 - 0.5 * E3(sm(ti, ti + 0.18, t))).toFixed(3)})`); }
+          popAt("s2a", 540, 400, H.again - 0.04, t);
+        }
+        // S3: bolt upright, shake, speed lines
+        if (W(t, C[2], C[3])) {
+          const up = E3(sm(C[2], C[2] + 0.25, t)), [sx, sy, sr] = X.shake(t, H.every, 0.45, 16);
+          X.travel("s3live", t, [[C[2], 1.12, 540, 1000], [C[3], 1.0, 540, 940]], 7, 6);
+          T("d3w", `translate(${sx.toFixed(1)} ${(380 * (1 - up) + sy).toFixed(1)}) rotate(${(sr - 14 * (1 - up)).toFixed(2)})`);
+          dLife("d3", t, { noBlink: true, speak: 2, stress: [H.every, H.morning], act: 1.4, open: 0.4 + 0.55 * talkK(t, 2), smile: -0.6, brow: -0.6, pupil: 0.8, tilt: -4 });
+          const pp = X.pulse(t, [H.every, H.morning], 0.2)[0]; for (let i = 0; i < 28; i++) A(`s3l${i}`, "opacity", (0.5 * (1 - sm(C[2], C[2] + 0.3, t)) + 0.4 * pp).toFixed(2));
+        }
+        // S4: clock out of focus in front, Dana behind; 2 MIN EARLY; HOW?!
+        if (W(t, C[3], C[4])) {
+          X.travel("s4live", t, [[C[3], 1.0, 560, 980], [C[4], 1.06, 600, 940]], 6, 8);
+          T("s4clk", `translate(${(-40 * sm(C[3], C[4], t)).toFixed(1)} 0)`);
+          dLife("d4", t, { speak: 2, stress: [H.two, H.how], act: 1.3, open: 0.3 + 0.6 * talkK(t, 2), smile: -0.5, brow: t > H.how - 0.1 ? 1 : 0.4, pupil: t > H.how ? 0.7 : 0.9, gaze: [-16, 10], tilt: 5 });
+          popAt("s4m", 640, 360, H.two, t); popAt("s4q", 640, 520, H.how, t);
+          T("d4w", `translate(${(X.shake(t, H.how, 0.4, 12)[0]).toFixed(1)} 0)`);
+        }
+        // S5: X-ray: the LED rewinds 5:58 -> 4:58 (one hour), the core lights at 4:58 and pulses outward
+        if (W(t, C[4], C[5])) {
+          X.travel("s5live", t, [[C[4], 1.06, 540, 1000], [C[5], 1.0, 540, 960]], 5, 10);
+          const rw = EIO(sm(H.body, H.hour, t)), m = 358 - 60 * rw;
+          document.getElementById("s5t").textContent = clk(m);
+          A("s5t", "fill", rw > 0.98 ? MINT : LED); T("s5clk", `translate(540 480) scale(${(1 + 0.15 * X.pulse(t, [H.hour], 0.18)[0]).toFixed(3)}) translate(-540 -480) translate(${(Math.sin(t * 60) * 4 * (rw > 0.02 && rw < 0.98 ? 1 : 0)).toFixed(1)} 0)`);
+          const on = sm(H.hour - 0.05, H.hour + 0.1, t);
+          A("s5core", "opacity", on.toFixed(2)); A("s5ring", "opacity", (on * (1 - ((t - H.hour) * 1.6) % 1)).toFixed(2));
+          A("s5ring", "r", (40 + 160 * (((t - H.hour) * 1.6) % 1 + 1) % 1).toFixed(1));
+          for (let i = 0; i < 26; i++) { const ti = H.hour + i * 0.02, u = cl((t - ti) / 0.9, 0, 1), a = i * 2.4; A(`s5p${i}`, "opacity", (t > ti ? 1 - u : 0).toFixed(2)); T(`s5p${i}`, `translate(${(Math.cos(a) * 30 * (1 + 6 * u)).toFixed(1)} ${(-230 + Math.sin(a) * 30 + 520 * u).toFixed(1)})`); }
+          popAt("s5c", 540, 680, H.hour + 0.1, t);
+        }
+        // S6: crash-in An HOUR?!
+        if (W(t, C[5], C[6])) {
+          X.travel("s6live", t, [[C[5], 1.25, 540, 860], [C[5] + 0.22, 1.0, 540, 960], [C[6], 1.06, 540, 880]], 8, 12);
+          const pp = X.pulse(t, [H.anhour], 0.18)[0];
+          dLife("d6", t, { noBlink: true, speak: 4, stress: [H.anhour], act: 1.4, open: 0.3 + 0.6 * talkK(t, 4) + 0.3 * pp, smile: -0.3, brow: 1, pupil: 0.65, tilt: -3 });
+          T("d6w", `translate(${(X.shake(t, H.anhour, 0.4, 12)[0]).toFixed(1)} 0)`);
+          for (let i = 0; i < 30; i++) A(`s6l${i}`, "opacity", (0.5 * (1 - sm(C[5], C[5] + 0.35, t)) + 0.45 * pp).toFixed(2));
+        }
+        // S7: asleep, Zzz rising, mint glow under the blanket pulses
+        if (W(t, C[6], C[7])) {
+          X.travel("s7live", t, [[C[6], 1.0, 560, 900], [C[7], 1.06, 560, 1100]], 5, 14);
+          dLife("b7-d", t, { noBlink: true, lid: 1, open: 0.25 + 0.08 * Math.sin(t * 3), smile: 0.1, brow: 0.1, tilt: Math.sin(t * 1.3) * 3 });
+          A("b7-glow", "opacity", (sm(C[6] + 0.2, H.cold, t) * (0.55 + 0.45 * Math.abs(Math.sin(t * 4)))).toFixed(2));
+          for (let i = 0; i < 3; i++) { const u = ((t - C[6]) * 0.7 + i / 3) % 1; A(`z7_${i}`, "opacity", (Math.sin(u * Math.PI) * 0.95).toFixed(2)); T(`z7_${i}`, `translate(${(540 + 60 * u + 25 * Math.sin(u * 7)).toFixed(1)} ${(800 - 240 * u).toFixed(1)}) rotate(${(-10 + 20 * u).toFixed(1)})`); }
+          popAt("s7c", 430, 1220, H.cold, t);
+        }
+        // S8: EEG pens scribble, paper scrolls, 1999 glitch-slam
+        if (W(t, C[7], C[8])) {
+          X.travel("s8live", t, [[C[7], 1.1, 540, 1000], [C[8], 1.0, 540, 1000]], 6, 16);
+          T("s8paper", `translate(${(-((t * 160) % 33)).toFixed(1)} 0)`);
+          for (let i = 0; i < 5; i++) { let d = "", y0 = -160 + i * 60; for (let k = 0; k <= 60; k++) { const x = -390 + k * 6.5, tt = t - (60 - k) * 0.012, y = y0 + 18 * Math.sin(tt * (9 + i * 3)) * Math.sin(tt * (2.3 + i)) + 8 * Math.sin(tt * 31 + i); d += (k ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1); }
+            A(`s8tr${i}`, "d", d); const py = y0 + 18 * Math.sin(t * (9 + i * 3)) * Math.sin(t * (2.3 + i)) + 8 * Math.sin(t * 31 + i); T(`s8pen${i}`, `translate(0 ${py.toFixed(1)})`); }
+          const g = t - H.y99 < 0.25 && t > H.y99 ? 1 : (Math.sin(t * 40) > 0.88 && t > H.y99 ? 0.6 : 0);
+          A("s8yr", "opacity", g.toFixed(2)); A("s8yc", "opacity", g.toFixed(2)); T("s8yr", `translate(${(-14 * g).toFixed(1)} 0)`); T("s8yc", `translate(${(14 * g).toFixed(1)} 0)`);
+          A("s8y", "opacity", sm(C[7], C[7] + 0.08, t).toFixed(2)); T("s8y", `translate(540 480) scale(${pop(sm(H.y99 - 0.1, H.y99 + 0.25, t)).toFixed(3)}) translate(-540 -480)`);
+        }
+        // S9: 15 beds light up, the counter climbs
+        if (W(t, C[8], C[9])) {
+          X.travel("s9live", t, [[C[8], 1.12, 540, 900], [C[9], 1.0, 540, 980]], 5, 18);
+          let n = 0; for (let i = 0; i < 15; i++) { const ti = H.fifteen + i * 0.05; if (t >= ti) n = i + 1; A(`s9g${i}`, "opacity", sm(ti, ti + 0.08, t).toFixed(2)); T(`s9b${i}`, `scale(${(1 + 0.12 * X.pulse(t, [ti], 0.12)[0]).toFixed(3)})`); }
+          document.getElementById("s9t").textContent = n >= 15 ? "15 SLEEPERS" : String(n);
+          T("s9n", `translate(540 380) scale(${(n ? 1 : 0.001) * (1 + 0.1 * X.pulse(t, [H.fifteen + 0.7], 0.2)[0])}) translate(-540 -380)`);
+          popAt("s9g", 540, 535, H.german, t);
+        }
+        // S10: the pen circles WAKE-UP 6:00
+        if (W(t, C[9], C[10])) {
+          X.travel("s10live", t, [[C[9], 1.0, 540, 960], [C[10], 1.08, 560, 1080]], 6, 20);
+          const u = sm(H.wake6 - 0.35, H.wake6 + 0.25, t); A("bd10-ring", "stroke-dasharray", `${(1600 * u).toFixed(0)} 1600`);
+          const a = -Math.PI + u * Math.PI * 2.2, px = 540 + 45 + Math.cos(a) * 215, py = 960 + 100 + Math.sin(a) * 105;
+          T("s10pen", `translate(${(u > 0 && u < 1 ? px : 900 + 30 * Math.sin(t * 2)).toFixed(1)} ${(u > 0 && u < 1 ? py : 1480 + 20 * Math.sin(t * 3)).toFixed(1)}) rotate(28)`);
+        }
+        // S11: the marker slides back from 6:00 to 5:00; ≈1 HOUR bracket
+        if (W(t, C[10], C[11])) {
+          X.travel("s11live", t, [[C[10], 1.04, 540, 960], [C[11], 1.0, 540, 960]], 5, 22);
+          const u = EIO(sm(C[10] + 0.05, H.before, t)); T("s11m", `translate(${rx(360 - 60 * u).toFixed(1)} 0)`);
+          popAt("s11br", 540, RY - 280, H.before - 0.05, t); popAt("s11ttl", 540, 430, C[10] + 0.02, t);
+        }
+        // S12: the pituitary flares, particles pour down the neck into the blood
+        if (W(t, C[11], C[12])) {
+          X.travel("s12live", t, [[C[11], 1.1, 540, 900], [C[12], 1.0, 540, 1000]], 5, 24);
+          const f = sm(H.stress - 0.1, H.stress + 0.2, t); A("xh12-pg", "opacity", (0.3 + 0.7 * f * (0.8 + 0.2 * Math.sin(t * 12))).toFixed(2)); A("xh12-pc", "opacity", (0.6 + 0.4 * f).toFixed(2));
+          for (let i = 0; i < 40; i++) { const ti = H.stress + i * 0.03, u = cl((t - ti) / 0.8, 0, 1); A(`s12q${i}`, "opacity", (t > ti ? 1 - 0.6 * u : 0).toFixed(2)); T(`s12q${i}`, `translate(${(Math.sin(i * 1.7) * 26 * (1 + 3 * u)).toFixed(1)} ${(60 + 560 * u).toFixed(1)})`); }
+          popAt("s12c", 540, 390, H.stress, t); if (t > H.acth - 0.06) A("s12c", "opacity", (1 - sm(H.acth - 0.06, H.acth + 0.02, t)).toFixed(2));
+          A("s12a", "opacity", sm(H.acth - 0.05, H.acth + 0.05, t).toFixed(2));
+          const a = document.querySelector("#s12a text"); if (a) a.setAttribute("font-size", (170 * pop(sm(H.acth - 0.05, H.acth + 0.3, t))).toFixed(0)), a.setAttribute("stroke-width", "18");
+        }
+        // S13: the ACTH line climbs from 5:00 to 6:00
+        if (W(t, C[12], C[13])) {
+          X.travel("s13live", t, [[C[12], 1.0, 540, 960], [C[13], 1.03, 560, 940]], 5, 26);
+          const u = E3(sm(C[12] + 0.05, C[13] - 0.15, t)), L = 1250; A("s13c", "stroke-dasharray", `${(L * u).toFixed(0)} 3000`);
+          const m = 240 + 120 * u; T("s13d", `translate(${rx(m).toFixed(1)} ${ry(acthUp(m)).toFixed(1)})`);
+          popAt("s13t", 540, 420, C[12] + 0.02, t); A("s13ar", "opacity", sm(H.climb, H.climb + 0.1, t).toFixed(2)); T("s13ar", `translate(0 ${(-20 * X.pulse(t, [H.climb], 0.2)[0]).toFixed(1)})`);
+        }
+        // S14: shrug, body clock bubble with spinning hands
+        if (W(t, C[13], C[14])) {
+          X.travel("s14live", t, [[C[13], 1.0, 520, 960], [C[14], 1.06, 560, 900]], 6, 28);
+          dLife("d14", t, { speak: 7, stress: [H.okay, H.bodyclock], act: 1.2, open: 0.5 * talkK(t, 7), smile: 0.45, brow: 0.5, gaze: [18, -14], tilt: 8 * sm(24.6, 25.2, t) });
+          T("d14w", `translate(0 ${(-30 * X.pulse(t, [24.84], 0.3)[0]).toFixed(1)})`);
+          const b = sm(H.bodyclock - 0.15, H.bodyclock, t); A("s14bub", "opacity", b.toFixed(2)); T("s14bi", `scale(${pop(sm(H.bodyclock - 0.15, H.bodyclock + 0.2, t)).toFixed(3)})`);
+          T("s14mh", `rotate(${(t * 720).toFixed(1)})`); T("s14hh", `rotate(${(t * 60).toFixed(1)})`);
+          popAt("s14c", 790, 320, H.bodyclock + 0.1, t);
+        }
+        // S15: whisper: chip, the 6:00 gets struck, 9:00 written
+        if (W(t, C[14], C[15])) {
+          X.travel("s15live", t, [[C[14], 1.12, 540, 960], [C[15], 1.0, 560, 1020]], 4, 30);
+          popAt("s15c", 540, 360, H.trick, t);
+          const x = sm(H.told9, H.told9 + 0.3, t); A("bd15-x", "stroke-dasharray", `${(600 * x).toFixed(0)} 600`);
+          A("bd15-n", "opacity", sm(H.nine - 0.05, H.nine + 0.15, t).toFixed(2)); T("bd15-n", `translate(60 300) scale(${pop(sm(H.nine - 0.05, H.nine + 0.3, t)).toFixed(3)}) translate(-60 -300)`);
+          const pu = x > 0 && x < 1 ? [540 - 150 + 380 * x, 980 + 130 - 60 * x] : t < H.told9 ? [900, 1480] : [880 + 20 * Math.sin(t * 3), 1500];
+          T("s15pen", `translate(${pu[0].toFixed(1)} ${pu[1].toFixed(1)}) rotate(28)`);
+        }
+        // S16: wall clock hits 6:00, the bell rings, the sleeper jolts
+        if (W(t, C[15], C[16])) {
+          X.travel("s16live", t, [[C[15], 1.0, 540, 960], [C[16], 1.05, 540, 900]], 6, 32);
+          const mm = 354 + 6 * sm(C[15], H.at6, t); T("s16hh", `rotate(${(mm / 720 * 360).toFixed(1)})`); T("s16mh", `rotate(${((mm % 60) * 6).toFixed(1)})`);
+          const ring = t > H.at6 ? 1 : 0, [bx, , br] = X.shake(t, H.at6, 0.9, 16);
+          T("s16bell", `rotate(${(ring * 14 * Math.sin(t * 60)).toFixed(1)})`);
+          for (let i = 0; i < 3; i++) A(`s16w${i}`, "opacity", (ring * (0.5 + 0.5 * Math.sin(t * 30 - i))).toFixed(2));
+          const jolt = E3(sm(H.six2 - 0.1, H.six2 + 0.1, t)); T("s16s", `translate(${bx.toFixed(1)} ${(-30 * X.pulse(t, [H.six2], 0.2)[0]).toFixed(1)})`);
+          X.personLife("s16d", t, { noBlink: true, lid: 1 - jolt, pupil: 0.6, open: 0.5 * jolt, smile: -0.6 * jolt, brow: jolt });
+          popAt("s16c", 540, 830, H.woken, t);
+        }
+        // S17: told-nine line draws flat under the ghost; NO CLIMB; FLAT stamp
+        if (W(t, C[16], C[17])) {
+          X.travel("s17live", t, [[C[16], 1.03, 540, 980], [C[17], 1.0, 540, 960]], 5, 34);
+          const u = E3(sm(C[16] + 0.05, H.flat - 0.1, t)); A("s17c", "stroke-dasharray", `${(900 * u).toFixed(0)} 3000`);
+          const m = 240 + 120 * u; T("s17d", `translate(${rx(m).toFixed(1)} ${ry(acthFlat(m)).toFixed(1)})`); A("s17l", "opacity", sm(H.flat - 0.2, H.flat, t).toFixed(2));
+          A("s17a", "opacity", (sm(H.noclimb - 0.05, H.noclimb + 0.05, t) * (1 - sm(H.flat - 0.12, H.flat - 0.02, t))).toFixed(2));
+          T("s17a", `translate(540 430) scale(${pop(sm(H.noclimb - 0.05, H.noclimb + 0.25, t)).toFixed(3)}) translate(-540 -430)`);
+          popAt("s17f", 540, 470, H.flat - 0.02, t);
+        }
+        // S18: Dana freezes; room dims; the clock blurs and gets struck
+        if (W(t, C[17], C[18])) {
+          X.travel("s18live", t, [[C[17], 1.0, 540, 960], [C[18], 1.12, 520, 900]], 4, 36);
+          dLife("d18", t, { noBlink: t > H.wait, speak: 10, stress: [H.wait, H.time], act: 1.1, open: 0.45 * talkK(t, 10), smile: -0.2, brow: 0.9, pupil: 0.6, gaze: [0, -4], tilt: -2 });
+          A("s18dim", "opacity", (0.35 * sm(H.wait, H.wait + 0.5, t)).toFixed(2));
+          A("s18x", "stroke-dasharray", `${(600 * sm(H.time, H.time + 0.25, t)).toFixed(0)} 600`); popAt("s18c", 540, 450, H.time + 0.1, t);
+        }
+        // S19: two ledgers deal in, curves draw, EXPECTED slams
+        if (W(t, C[18], C[19])) {
+          X.travel("s19live", t, [[C[18], 1.06, 540, 960], [C[19], 1.0, 540, 980]], 5, 38);
+          const a = EIO(sm(C[18] - 0.2, C[18] + 0.1, t)), b = EIO(sm(C[18] - 0.14, C[18] + 0.16, t));
+          A("s19L", "opacity", a.toFixed(2)); T("s19L", `translate(${(-300 * (1 - a)).toFixed(1)} 0) rotate(${(-6 * (1 - a)).toFixed(1)})`);
+          A("s19R", "opacity", b.toFixed(2)); T("s19R", `translate(${(300 * (1 - b)).toFixed(1)} 0) rotate(${(6 * (1 - b)).toFixed(1)})`);
+          A("s19L-c", "stroke-dasharray", `${(700 * sm(C[18] + 0.3, H.expected, t)).toFixed(0)} 1200`); A("s19R-c", "stroke-dasharray", `${(700 * sm(C[18] + 0.4, H.expected, t)).toFixed(0)} 1200`);
+          popAt("s19t", 540, 470, H.expected - 0.05, t);
+        }
+        // S20: phone glow, mint rings travel from the screen into her head; the X-ray head ghosts in
+        if (W(t, C[19], C[20])) {
+          X.travel("s20live", t, [[C[19], 1.0, 560, 1000], [C[20], 1.08, 480, 900]], 5, 40);
+          dLife("d20", t, { lid: 0.25, gaze: [22, 24], open: 0.05, smile: 0.2, brow: 0.1, tilt: 6 });
+          T("ph20-k", `translate(${(-52 * (1 - sm(38.2, 38.45, t))).toFixed(1)} 0)`);
+          for (let i = 0; i < 4; i++) { const u = ((t - H.alarm + 0.4 + i * 0.25) / 1.0); const v = u - Math.floor(u); const on = t > H.alarm - 0.4 ? 1 : 0;
+            A(`s20r${i}`, "opacity", (on * Math.sin(v * Math.PI) * 0.9).toFixed(2)); A(`s20r${i}`, "r", (30 + 60 * v).toFixed(1)); T(`s20r${i}`, `translate(${(780 - 360 * v).toFixed(1)} ${(1000 - 200 * v).toFixed(1)})`); }
+          A("s20hx", "opacity", (0.9 * sm(H.alarm, H.alarm + 0.35, t)).toFixed(2));
+        }
+        // S21: the inner clock assembles, the hands sweep and lock: its own alarm
+        if (W(t, C[20], C[21])) {
+          X.travel("s21live", t, [[C[20], 1.0, 540, 960], [C[21], 1.1, 540, 860]], 5, 42);
+          A("s21ck", "opacity", sm(C[20], C[20] + 0.15, t).toFixed(2));
+          for (let i = 0; i < 12; i++) A(`s21k${i}`, "opacity", sm(C[20] + 0.05 + i * 0.03, C[20] + 0.1 + i * 0.03, t).toFixed(2));
+          const u = EIO(sm(H.quietly, H.own, t)); T("s21mh", `rotate(${(720 * u + 0).toFixed(1)})`); T("s21hh", `rotate(${(150 + 30 * u).toFixed(1)})`);
+          A("xh21-pg", "opacity", (0.4 + 0.5 * X.pulse(t, [H.own], 0.3)[0]).toFixed(2));
+          popAt("s21c", 540, 380, H.own - 0.05, t);
+        }
+        // S22: dawn; looks at the phone, deflates; BACKUP stamp slams
+        if (W(t, C[21], C[22])) {
+          X.travel("s22live", t, [[C[21], 1.0, 540, 980], [C[22], 1.06, 600, 960]], 5, 44);
+          const st = t > H.backup;
+          dLife("d22", t, { speak: 12, stress: [H.so, H.backup], act: 1.3, open: 0.3 * talkK(t, 12) + (st ? 0.45 : 0), smile: st ? -0.3 : -0.1, brow: st ? 1 : 0.2, pupil: st ? 0.65 : 1, gaze: st ? [0, -6] : [24, 16], lid: st ? 0 : 0.3, tilt: st ? -4 : 6 });
+          popAt("s22st", 0, 0, H.backup, t);
+          T("s22ph", `translate(${(X.shake(t, H.backup, 0.4, 14)[0]).toFixed(1)} ${(-10 * Math.sin(t * 2)).toFixed(1)})`);
+        }
+        // S23: echo: same push as frame 0; X-ray layer on: mint glow in the chest and the climb from 4:58
+        if (t >= C[22] - 0.05) {
+          X.travel("s23live", t, [[C[22], 1.08, 500, 900], [D, 1.0, 540, 1000]], 6, 2);
+          dLife("b23-d", t, { noBlink: true, pupil: 0.75, gaze: [-6, -14], open: 0.1, smile: 0.25, brow: 0.4 });
+          const x = sm(C[22] + 0.05, C[22] + 0.3, t), dr = E3(sm(C[22] + 0.15, H.second, t));
+          A("s23xr", "opacity", x.toFixed(2)); A("s23cv", "stroke-dasharray", `${(1300 * dr).toFixed(0)} 2000`); A("s23e", "opacity", sm(H.second - 0.1, H.second, t).toFixed(2));
+          A("s23gl", "opacity", (0.4 + 0.3 * Math.abs(Math.sin(t * 4))).toFixed(2));
+          A("k23-t", "opacity", (0.85 + 0.15 * Math.sin(t * 9)).toFixed(2));
+          const sb = document.getElementById("subs"); if (sb) sb.style.opacity = t >= 46.7 ? 0 : 1;
+        }
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
+      tl.set("#c1a", { scale: 1, opacity: 1 }, 0);
+      tl.fromTo("#c1a", { scale: 1 }, { scale: 1.08, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, H.f58);
+      tl.fromTo("#c23a", { scale: 1.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 45.3);
+      for (const at of [C[4], C[11], C[20], C[22]]) {
+        tl.fromTo("#flash", { opacity: 0.5 }, { opacity: 0, duration: 0.24, ease: "power2.out", immediateRender: false }, at);
+        tl.fromTo("#scan", { y: -20, opacity: 1 }, { y: 1940, opacity: 1, duration: 0.42, ease: "power1.in", immediateRender: false }, at); tl.set("#scan", { opacity: 0 }, at + 0.43);
+      }
+      tl.fromTo("#redf", { opacity: 0.4 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, H.how);
+      tl.fromTo("#redf", { opacity: 0.35 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, H.at6);
+      tl.fromTo("#flash", { opacity: 0.35 }, { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, C[7]);
+      tl.fromTo("#flash", { opacity: 0.3 }, { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, H.backup);
+      tl.fromTo("#redf", { opacity: 0.42 }, { opacity: 0, duration: 0.28, ease: "power2.out", immediateRender: false }, H.again);
+      tl.fromTo("#flash", { opacity: 0.4 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, C[2]);
+      tl.fromTo("#flash", { opacity: 0.45 }, { opacity: 0, duration: 0.24, ease: "power2.out", immediateRender: false }, H.anhour);
+      tl.fromTo("#flash", { opacity: 0.3 }, { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, C[6]);
+      tl.fromTo("#flash", { opacity: 0.3 }, { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, H.yours);
+      tl.fromTo("#flash", { opacity: 0.32 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, H.two);
+      tl.fromTo("#flash", { opacity: 0.3 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, H.german);
+      tl.fromTo("#flash", { opacity: 0.26 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, H.wake6);
+      tl.fromTo("#redf", { opacity: 0.3 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, H.wait);
+      tl.fromTo("#flash", { opacity: 0.26 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, H.told);
+      tl.fromTo("#flash", { opacity: 0.28 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, H.time);
+      tl.fromTo("#flash", { opacity: 0.24 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, 46.35);
+      tl.fromTo("#flash", { opacity: 0.38 }, { opacity: 0, duration: 0.45, ease: "power1.out", immediateRender: false }, 8.6);
+      tl.fromTo("#flash", { opacity: 0.38 }, { opacity: 0, duration: 0.45, ease: "power1.out", immediateRender: false }, H.cold);
+      tl.fromTo("#flash", { opacity: 0.36 }, { opacity: 0, duration: 0.45, ease: "power1.out", immediateRender: false }, H.bodyclock);
+      tl.fromTo("#flash", { opacity: 0.4 }, { opacity: 0, duration: 0.45, ease: "power1.out", immediateRender: false }, H.flat);
+      tl.fromTo("#flash", { opacity: 0.4 }, { opacity: 0, duration: 0.45, ease: "power1.out", immediateRender: false }, H.expected);
+      tl.fromTo("#flash", { opacity: 0.36 }, { opacity: 0, duration: 0.45, ease: "power1.out", immediateRender: false }, 38.3);
+      tl.fromTo("#flash", { opacity: 0.36 }, { opacity: 0, duration: 0.45, ease: "power1.out", immediateRender: false }, H.so);
+      tl.fromTo("#flash", { opacity: 0.36 }, { opacity: 0, duration: 0.45, ease: "power1.out", immediateRender: false }, H.hour);
+      tl.fromTo("#flash", { opacity: 0.34 }, { opacity: 0, duration: 0.45, ease: "power1.out", immediateRender: false }, H.before);
+      tl.fromTo("#flash", { opacity: 0.36 }, { opacity: 0, duration: 0.45, ease: "power1.out", immediateRender: false }, H.climb);
+      tl.fromTo("#flash", { opacity: 0.44 }, { opacity: 0, duration: 0.45, ease: "power1.out", immediateRender: false }, 24.84);
+      tl.fromTo("#flash", { opacity: 0.4 }, { opacity: 0, duration: 0.45, ease: "power1.out", immediateRender: false }, C[14]);
+      tl.fromTo("#flash", { opacity: 0.38 }, { opacity: 0, duration: 0.45, ease: "power1.out", immediateRender: false }, H.fifteen);
+      tl.fromTo("#flash", { opacity: 0.38 }, { opacity: 0, duration: 0.45, ease: "power1.out", immediateRender: false }, H.noclimb);
+      tl.fromTo("#flash", { opacity: 0.4 }, { opacity: 0, duration: 0.45, ease: "power1.out", immediateRender: false }, C[1]);
+      tl.fromTo("#flash", { opacity: 0.34 }, { opacity: 0, duration: 0.45, ease: "power1.out", immediateRender: false }, C[15]);
+      const gr = { k: 0 };
+      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); document.getElementById("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
+      window.__timelines["main"] = tl;
+      X.tick(0);
+      tl.seek(0);
+    </script>
+  </body>
+</html>
