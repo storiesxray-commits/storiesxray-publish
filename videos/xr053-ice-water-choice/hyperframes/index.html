@@ -234,14 +234,14 @@
       const MK = { skin: SK, skinD: SKD, hair: "#2a1a12", hairStyle: "short", shirt: HOOD, beard: true, iris: "#3b5a7a" };
       const mike = (id, s) => X.person(id, s, MK);
       const mLife = (id, t, o) => X.personLife(id, t, Object.assign({ mw: 46 }, o));
-      const talkK = (t, si) => { const S = window.TIMING_FULL.sentences[si - 1]; return t > S.start - 0.02 && t < S.end + 0.3 ? 0.3 + 0.6 * Math.abs(Math.sin(t * 15.5) * Math.sin(t * 6.1 + 1)) : 0; };
+      const talkK = (t, si) => { const S = window.TIMING_FULL.sentences[si - 1]; return t > S.start - 0.02 && t < S.end + 0.3 ? 0.35 + 0.5 * (0.5 + 0.5 * Math.sin(t * 9.4)) * (0.6 + 0.4 * Math.sin(t * 3.7 + 1)) : 0; };
 
       // ================= BUILD =================
       // S1: tank + arm from top right, timers 1:00 (grey) vs 1:30 (amber, ticked)
       const ARM1 = { sx: 820, sy: -820, ex: 300, ey: -170, hx: 40, hy: 380 };
       X.put("s1bg", labBG({ benchY: 1420, seed: 3 }));
       X.put("s1fg", `<g transform="translate(540 640)">${tankSVG("k1", 620, 780, { arm: ARM1, therm: true, seed: 4, wl: 96 })}</g>
-        <g transform="translate(300 1225)"><g id="s1tA">${timerSVG("tm1a", GRAY)}</g></g><g transform="translate(780 1225)"><g id="s1tB">${timerSVG("tm1b", AMB)}</g></g><g id="s1ring" opacity="1"><circle cx="780" cy="1225" r="170" fill="none" stroke="${MINT}" stroke-width="10" filter="url(#mglow)"/>
+        <g transform="translate(300 1225)"><g id="s1tA">${timerSVG("tm1a", GRAY)}</g></g><g transform="translate(780 1225)"><g id="s1tB">${timerSVG("tm1b", AMB)}</g></g><g id="s1ring" opacity="1"><circle id="s1rc" cx="780" cy="1225" r="170" fill="none" stroke="${MINT}" stroke-width="10" filter="url(#mglow)" transform="rotate(-90 780 1225)"/>
         <g transform="translate(910 1105)"><circle r="46" fill="${MINT}"/><path d="M-24 2 L-6 22 L28 -20" fill="none" stroke="${OL}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g></g><path d="M170 1295 L430 1155" stroke="${HOT}" stroke-width="14" stroke-linecap="round" opacity=".9" id="s1x"/><g id="s1f"></g>`);
       X.put("s1ui", `
         `);
@@ -388,6 +388,16 @@
           <circle id="s15e" cx="800" cy="${(1060 - 330 * 0.3 / 0.6).toFixed(1)}" r="20" fill="${AMB}" filter="url(#mglow)"/></g>`); }
       
 
+      // FLUID CAMERA (owner 15/12: "no se ven fluidos los movimientos"): every reframe glides from the previous framing
+      // with an ease-in-out, no instant steps, no spring bounce. dur = move length in s.
+      const EIOc = (x) => { x = cl(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+      const glide = (id, t, keys, dur = 0.5, ease = EIOc) => {
+        // state at time t, each move starting from wherever the camera really is when it begins (moves can overlap without a jump)
+        const at = (i, tt) => { if (i === 0) return keys[0].slice(1); const from = at(i - 1, keys[i][0]), e = ease((tt - keys[i][0]) / dur);
+          return [0, 1, 2].map((j) => from[j] + (keys[i][j + 1] - from[j]) * e); };
+        let i = 0; for (let j = 0; j < keys.length; j++) if (t >= keys[j][0]) i = j;
+        const [sc, cx, cy] = at(i, t);
+        T(id, `translate(${(540 - cx * sc).toFixed(2)} ${(960 - cy * sc).toFixed(2)}) scale(${sc.toFixed(4)})`); };
       // ================= LIFE =================
       setTherm("k1-th", 57); setTherm("k3-th", 57); setTherm("k5-th", 57); setTherm("k15-th", 57); setTherm("th6", 57);
       document.getElementById("tm1a-t").textContent = "1:00"; document.getElementById("tm1b-t").textContent = "1:30";
@@ -422,23 +432,23 @@
             s7: [[C[6], 1, 540, 960], [14.15, 1.5, 280, 820]],
             s9: [[C[8], 1.5, 540, 820], [C[8] + 0.02, 1, 540, 960]],
             s11: [[C[10], 1, 540, 960], [H.seconds, 1.5, 600, 700]],
-            s12: [[C[11], 1, 540, 960], [H.keeps, 1.2, 340, 1000], [H.worst + 0.15, 1.35, 670, 760], [H.moment, 1, 540, 960]],
+            s12: [[C[11], 1, 540, 960], [H.keeps, 1.2, 315, 1000], [H.worst + 0.15, 1.35, 670, 760], [H.moment, 1, 540, 960]],
             s13: [[C[12], 1, 540, 960], [H.andthe, 1.45, 680, 820], [H.end, 1.3, 700, 900], [H.end + 0.3, 1, 540, 960]],
             s14: [[C[13], 1, 540, 960], [27.65, 1.8, 640, 920], [H.gentler, 1, 540, 960]],
             s15: [[C[14], 1, 540, 960], [H.last, 1.5, 840, 1100]] };
-          const SNAP = { s9: 1, s11: 1, s12: 1, s13: 1 };   // dark graphic scenes: a fast 0.25 s snap zoom instead of a one-frame step
-          for (const k in CZ) { const i = +k.slice(1) - 1; if (!W(t, C[i], C[i + 1])) continue; let c = CZ[k][0], pv = c; for (const q of CZ[k]) if (t >= q[0]) { pv = c; c = q; }
-            let sc = c[1], cx = c[2], cy = c[3];
-            if (SNAP[k] && c !== pv) { const u = cl((t - c[0]) / 0.25, 0, 1), e = 1 - Math.pow(1 - u, 4); sc = pv[1] + (c[1] - pv[1]) * e; cx = pv[2] + (c[2] - pv[2]) * e; cy = pv[3] + (c[3] - pv[3]) * e; }
-            T(`${k}z`, `translate(${(540 - cx * sc).toFixed(1)} ${(960 - cy * sc).toFixed(1)}) scale(${sc.toFixed(4)})`); } }
-        for (let i = 0; i < 15; i++) if (W(t, C[i], C[i + 1])) X.punch(`s${i + 1}p`, t, PK[`s${i + 1}`]);
+          const EO = (x) => 1 - Math.pow(1 - cl(x, 0, 1), 3);
+          for (const k in CZ) { const i = +k.slice(1) - 1; if (!W(t, C[i], C[i + 1])) continue;
+            if (k === "s9") glide(`${k}z`, t, CZ[k], 0.35, EO); else glide(`${k}z`, t, CZ[k], 0.42); } }
+        for (let i = 0; i < 15; i++) if (W(t, C[i], C[i + 1])) glide(`s${i + 1}p`, t, PK[`s${i + 1}`], 0.6);
         for (const k of ["8", "9", "11", "12", "13"]) { const t0 = C[+k - 1]; if (!W(t, t0, C[+k])) continue;
           for (let i = 0; i < 36; i++) { const x = (i * 211 + 40 + t * (30 + (i % 7) * 14)) % 1180 - 50, y = (i * 389 + 100 - t * (60 + (i % 5) * 25)) % 2000; T(`du${k}_${i}`, `translate(${x.toFixed(1)} ${(y < 0 ? y + 2000 : y).toFixed(1)})`); } }
         // S1: push in on the ticked 1:30 timer; punch on MORE
         if (W(t, C[0], C[1])) {
-          X.travel("s1live", t, [[0, 1.0, 540, 960], [2.42, 1.06, 560, 990]], 7, 2);
+          { const e = 1 - Math.pow(1 - cl(t / 1.0, 0, 1), 3), sc = 1.0 + 0.07 * e + 0.015 * sm(1.0, 2.42, t), cx = 540 + 30 * e, cy = 960 + 40 * e, dr = 5 * Math.sin(t * 1.7);
+            T("s1live", `translate(${(540 - cx * sc + dr).toFixed(2)} ${(960 - cy * sc).toFixed(2)}) scale(${sc.toFixed(4)})`);
+            A("s1x", "stroke-dasharray", `${(140 + 160 * E3(sm(0.0, 0.4, t))).toFixed(0)} 400`); A("s1rc", "stroke-dasharray", `${(520 + 560 * E3(sm(0.0, 0.5, t))).toFixed(0)} 1200`); }
           tankLife("k1", 620, t, { wl: 96, Ht: 780, amp: 5 });
-          const p = X.pulse(t, [H.more], 0.2)[0]; T("s1tB", `scale(${(1 + 0.08 * p).toFixed(3)})`);
+          const p = X.pulseS(t, [H.more], 0.2)[0]; T("s1tB", `scale(${(1 + 0.08 * p).toFixed(3)})`);
           A("s1ring", "opacity", (0.75 + 0.25 * Math.sin(t * 7)).toFixed(2));
           const tr = (t * 11) % 1; T("tm1b", ""); A("tm1b-t", "opacity", 1);
         }
@@ -446,10 +456,10 @@
         if (W(t, C[1], C[2])) {
           const s = t - C[1];
           X.travel("s2live", t, [[C[1], 1.25, 540, 900], [C[1] + 0.22, 1.0, 540, 940], [C[2], 1.08, 540, 900]], 8, 5);
-          const pp = X.pulse(t, [H.purpose], 0.18)[0];
+          const pp = X.pulseS(t, [H.purpose], 0.18)[0];
           mLife("m2", t, { noBlink: true, speak: 2, stress: [H.purpose], act: 1.4, open: 0.25 + 0.65 * talkK(t, 2) + 0.3 * pp, smile: -0.4, brow: 0.9, pupil: 0.75, tilt: -3 });
           T("m2w", `translate(${(X.shake(t, H.purpose, 0.4, 10)[0]).toFixed(1)} 0)`);
-          for (let i = 0; i < 28; i++) A(`s2l${i}`, "opacity", (0.5 * (1 - sm(C[1], C[1] + 0.35, t)) + 0.45 * pp).toFixed(2));
+          for (let i = 0; i < 28; i++) A(`s2l${i}`, "opacity", (0.5 * (1 - sm(C[1], C[1] + 0.55, t)) + 0.4 * pp * (1 - sm(C[2] - 0.25, C[2], t))).toFixed(3));
           tankLife("k2", 520, t, { Ht: 600 });
         }
         // S3: dolly, time-lapse timer to 1:00, Mike strains
@@ -478,7 +488,7 @@
           X.travel("s5live", t, [[C[4], 1.0, 540, 960], [H.plus, 1.04, 580, 1000], [C[5], 1.1, 640, 1060]], 7, 9);
           tankLife("k5", 600, t, { wl: 90, Ht: 660, amp: 6 });
           document.getElementById("tm5-t").textContent = mmss(sec);
-          A("s5ui", "opacity", (t >= 8.3 && t < H.plus ? 0 : 1)); A("s5b1", "width", (505 * E3(a)).toFixed(1)); A("s5b2", "width", (255 * E3(b)).toFixed(1));
+          A("s5ui", "opacity", (1 - sm(8.3, 8.48, t) + sm(H.plus - 0.02, H.plus + 0.16, t)).toFixed(3)); A("s5b1", "width", (505 * E3(a)).toFixed(1)); A("s5b2", "width", (255 * E3(b)).toFixed(1));
           A("s5l1", "opacity", sm(C[4] + 0.3, C[4] + 0.5, t).toFixed(2)); A("s5l2", "opacity", sm(H.plus, H.plus + 0.15, t).toFixed(2));
           T("s5l2", `translate(780 680) scale(${pop(sm(H.plus, H.plus + 0.3, t)).toFixed(3)}) translate(-780 -680)`);
           T("k5-armA", `translate(${(Math.sin(t * 29) * 2).toFixed(1)} 0)`); T("k5-armB", `translate(${(Math.sin(t * 29) * 2).toFixed(1)} 0)`);
@@ -500,7 +510,7 @@
         // S7: Mike smug; punch on SHORT; then the quiet before the number (dim, slow push)
         if (W(t, C[6], C[7])) {
           X.travel("s7live", t, [[C[6], 1.0, 540, 960], [C[7], 1.1, 520, 920]], 6, 13);
-          const p = X.pulse(t, [H.short], 0.2)[0];
+          const p = X.pulseS(t, [H.short], 0.2)[0];
           mLife("m7", t, { speak: 6, stress: [H.short], act: 1.3, open: 0.6 * talkK(t, 6), smile: 0.75, brow: 0.35, gaze: [14, -4], tilt: 6 });
           T("s7card", `scale(${(1 + 0.12 * p).toFixed(3)}) rotate(${(-3 * p).toFixed(2)})`);
           A("s7dim", "opacity", (0.45 * sm(H.one + 0.3, C[7], t)).toFixed(2));
@@ -509,7 +519,7 @@
         if (W(t, C[7], C[8])) {
           X.travel("s8live", t, [[C[7], 1.04, 540, 960], [C[8], 1.0, 540, 960]], 5, 15);
           const t0 = H.tt - 0.05, t1 = H.chose - 0.15; let n = 0;
-          for (let j = 0; j < 22; j++) { const tj = t0 + (t1 - t0) * j / 21, i = window.LIT8[j], g = sm(tj, tj + 0.08, t); if (t >= tj) n = j + 1; A(`p8g_${i}`, "opacity", g.toFixed(2)); T(`p8_${i}`, `scale(${(1 + 0.25 * X.pulse(t, [tj], 0.12)[0]).toFixed(3)})`); }
+          for (let j = 0; j < 22; j++) { const tj = t0 + (t1 - t0) * j / 21, i = window.LIT8[j], g = sm(tj, tj + 0.08, t); if (t >= tj) n = j + 1; A(`p8g_${i}`, "opacity", g.toFixed(2)); T(`p8_${i}`, `scale(${(1 + 0.25 * X.pulseS(t, [tj], 0.12)[0]).toFixed(3)})`); }
           document.getElementById("s8n").textContent = n + (t > H.t32 ? " / 32" : "");
           A("s8k1", "opacity", sm(t0 + 0.4, t0 + 0.6, t).toFixed(2)); A("s8k2", "opacity", sm(H.t32, H.t32 + 0.2, t).toFixed(2));
         }
@@ -525,7 +535,7 @@
         }
         // S10: WHY?! red flash, shake, speed lines
         if (W(t, C[9], C[10])) {
-          const pp = X.pulse(t, [H.morep, H.why], 0.2)[0], [sx, sy, sr] = X.shake(t, H.why, 0.5, 18);
+          const pp = X.pulseS(t, [H.morep, H.why], 0.2)[0], [sx, sy, sr] = X.shake(t, H.why, 0.5, 18);
           X.travel("s10live", t, [[C[9], 1.0, 540, 940], [H.why, 1.08, 560, 910], [C[10], 1.14, 570, 900]], 6, 19);
           T("m10w", `translate(${sx.toFixed(1)} ${sy.toFixed(1)}) rotate(${sr.toFixed(2)})`);
           mLife("m10", t, { noBlink: true, speak: 8, stress: [H.morep, H.why], act: 1.5, open: 0.45 + 0.5 * talkK(t, 8) + 0.3 * pp, smile: -0.8, brow: t > H.why ? -0.9 : 0.8, pupil: 0.7, tilt: -4 });
@@ -550,7 +560,7 @@
           A("c12b", "stroke-dasharray", `${(1400 * dr).toFixed(0)} 3000`); A("c12a", "stroke-dasharray", dr < 0.99 ? `22 14` : `22 14`); A("c12a", "opacity", sm(C[11], C[11] + 0.2, t).toFixed(2));
           A("c12a", "stroke-dashoffset", (-t * 60).toFixed(1));
           T("c12a", ""); A("c12a", "clip-path", "");
-          const pk = sm(H.worst - 0.05, H.worst + 0.1, t); A("pk12", "opacity", pk.toFixed(2)); T("pk12i", `translate(0 ${(-120 * (1 - E3(sm(H.worst - 0.05, H.worst + 0.2, t)))).toFixed(1)}) scale(${(1 + 0.3 * X.pulse(t, [H.worst + 0.2], 0.15)[0]).toFixed(3)})`);
+          const pk = sm(H.worst - 0.05, H.worst + 0.1, t); A("pk12", "opacity", pk.toFixed(2)); T("pk12i", `translate(0 ${(-120 * (1 - E3(sm(H.worst - 0.05, H.worst + 0.2, t)))).toFixed(1)}) scale(${(1 + 0.3 * X.pulseS(t, [H.worst + 0.2], 0.15)[0]).toFixed(3)})`);
           A("pkl12", "opacity", sm(H.worst + 0.05, H.worst + 0.2, t).toFixed(2)); A("lab12", "opacity", sm(C[11] + 0.6, C[11] + 0.9, t).toFixed(2));
         }
         // S13: END markers, then the memory bars

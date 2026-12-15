@@ -149,6 +149,8 @@
   L.wordsOf = (list) => [].concat(...[].concat(list).map((i) => L.words(i)));
   // decaying pulse after each event time: 1 at the event, ~0 after 4*decay. Use it to hit things on the beat of speech.
   L.pulse = (t, times, decay = 0.16) => { let m = 0, k = -1; times.forEach((x, i) => { if (t >= x) { const v = Math.exp(-(t - x) / decay); if (v > m) { m = v; k = i; } } }); return [m, k]; };
+  // smooth pulse (owner 15/12/2026: "no se ven fluidos los movimientos"): eases in over `attack` s instead of jumping, then decays.
+  L.pulseS = (t, times, decay = 0.16, attack = 0.07) => { let m = 0, k = -1; times.forEach((x, i) => { const u = t - x + attack; if (u >= 0) { const a = Math.min(1, u / attack), v = a * a * (3 - 2 * a) * Math.exp(-Math.max(0, u - attack) / decay); if (v > m) { m = v; k = i; } } }); return [m, k]; };
   // impact shake: decaying, seeded, deterministic. Returns [dx, dy, rotDeg].
   L.shake = (t, t0, dur = 0.35, amp = 14, seed = 7) => {
     if (t < t0 || t > t0 + dur) return [0, 0, 0];
@@ -182,7 +184,7 @@
     // alternating sides, plus a bigger beat on stressed words (o.stress = [times]). o.act scales it (default 1).
     let actY = 0, actR = 0, actS = 1;
     if (o.speak != null) {
-      const A = o.act ?? 1, [pw, k] = L.pulse(t, L.wordsOf(o.speak), 0.14), [ps] = L.pulse(t, o.stress || [], 0.22);
+      const A = o.act ?? 1, [pw, k] = L.pulseS(t, L.wordsOf(o.speak), 0.18, 0.06), [ps] = L.pulseS(t, o.stress || [], 0.26, 0.09);
       actY = (pw * 7 + ps * 16) * A; actR = (pw * (k % 2 ? 3 : -3.5) + ps * 5) * A; actS = 1 + ps * 0.035 * A;
     }
     const bt = (t + ph) % 3.1, bl = !o.noBlink && bt < 0.16 ? Math.sin((bt / 0.16) * Math.PI) : 0;
