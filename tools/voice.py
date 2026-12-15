@@ -170,6 +170,23 @@ def multi():
             b, a2 = SG.butter(4, [350 / (sr / 2), 3200 / (sr / 2)], "band"); x = SG.lfilter(b, a2, g["seg"]) * 2.2
             y = np.tanh(x * 1.6) / np.tanh(1.6); y = y * (0.085 / max(1e-6, np.sqrt(np.mean(y[np.abs(y) > 0.01] ** 2))))
             g["seg"] = np.clip(y, -0.95, 0.95).astype(np.float32)
+    # optional tight dialogue (script.json "max_gap": 0.3, xr053): trims ONLY silence at the edges of each line so the
+    # silence between two lines is at most max_gap (+ the sentence pause). Breaths/gasps/tags are sound, so they stay.
+    mg = cfg.get("max_gap")
+    if mg:
+        for g in segs.values():
+            x = g["seg"]; fr = int(0.01 * sr)
+            loud = [i for i in range(0, max(1, len(x) - fr), fr) if 20 * np.log10(np.sqrt(np.mean(x[i:i + fr] ** 2)) + 1e-9) > -45]
+            if not loud: continue
+            s0, s1 = loud[0], loud[-1] + fr
+            c0 = min(max(0, s0 - int(mg / 2 * sr)), max(0, int((g["words"][0]["s"] - 0.03) * sr)))
+            c1 = min(len(x), max(s1 + int(mg / 2 * sr), int((g["words"][-1]["e"] + 0.03) * sr)))   # never cut inside a timestamped word
+            if c0 > 0 or c1 < len(x):
+                y = x[c0:c1].copy(); fz = min(int(0.006 * sr), len(y) // 4)
+                if fz: y[:fz] *= np.linspace(0, 1, fz); y[-fz:] *= np.linspace(1, 0, fz)
+                g["seg"] = y; d = c0 / sr
+                g["words"] = [dict(w=w["w"], s=w["s"] - d, e=w["e"] - d) for w in g["words"]]
+                g["lead"] = max(0.0, g["lead"] - d); g["trail"] = max(0.0, len(y) / sr - (g["words"][-1]["e"]))
     out = [np.zeros(int(sr * 0.03), dtype=np.float32)]; t = 0.03; meta = []; seams = []
     n = len(S)
     for i in range(n):

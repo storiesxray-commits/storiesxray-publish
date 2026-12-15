@@ -1,0 +1,54 @@
+{
+  "content_id": "xr-053",
+  "repo_id": "xr053-ice-water-choice",
+  "sha256": "f7e800068ceca409269e308a6ffeb7d43b24dcf8a935985d853b55c0fea9745c",
+  "file_size_bytes": 49493935,
+  "duration_seconds": 31.852,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 59.96,
+  "video_bit_rate": 12295949,
+  "faststart": true,
+  "title_youtube": "they picked 30 extra seconds of pain on purpose",
+  "description_youtube": "60 seconds of cold water, or 90? In a 1993 study, 22 of 32 people chose to redo the 90. More pain, on purpose. It's the peak-end rule: memory keeps the worst moment and the last one, and barely counts how long it lasted. Those last 30 seconds were a little less cold, so the whole thing got remembered as better. A 2003 colonoscopy trial found the same.\n\nSources:\nhttps://ius.uzh.ch/dam/jcr:5ae9adc9-61ec-4174-b37c-4b752f36c23b/Kahnemann%20et%20al.%20-%20When%20More%20Pain%20is%20Preferred%20to%20Less%20(1993).pdf\nhttps://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.1993.tb00589.x/\nhttps://pubmed.ncbi.nlm.nih.gov/12855328/\n\n#psychology #memory #peakendrule #brain",
+  "caption_instagram": "More pain, on purpose. Memory keeps the worst moment and the ending. #psychology #memory",
+  "tags": [
+    "peak-end rule",
+    "why people choose more pain",
+    "Kahneman cold water experiment",
+    "duration neglect",
+    "how memory judges pain",
+    "When More Pain Is Preferred to Less",
+    "memory remembers the ending",
+    "colonoscopy memory study",
+    "psychology of pain",
+    "behavioral science",
+    "remembering self",
+    "X-Ray Everyday",
+    "animated psychology short"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Kahneman, Fredrickson, Schreiber & Redelmeier (1993), 'When More Pain Is Preferred to Less: Adding a Better End', Psychological Science 4(6): 401-405 (full text): 32 participants; short trial 60 s at 14 C; long trial the same 60 s plus 30 s while the water warmed to about 15 C (mean 14.1 to 15.2 C); 22 of 32 (69%) chose to repeat the long trial; most rated it as less uncomfortable overall",
+      "url": "https://ius.uzh.ch/dam/jcr:5ae9adc9-61ec-4174-b37c-4b752f36c23b/Kahnemann%20et%20al.%20-%20When%20More%20Pain%20is%20Preferred%20to%20Less%20(1993).pdf"
+    },
+    {
+      "title": "Association for Psychological Science, journal page of Kahneman et al. (1993): short trial 60 s at 14 C; long trial 60 s at 14 C plus 30 s while the water warmed gradually to 15 C, 'still painful but distinctly less so'; a significant majority chose to repeat the long trial; retrospective evaluations dominated by the worst and final moments, small role of duration",
+      "url": "https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.1993.tb00589.x/"
+    },
+    {
+      "title": "Redelmeier, Katz & Kahneman (2003), 'Memories of colonoscopy: a randomized trial', Pain 104(1-2): 187-194 (PubMed): 682 patients; half got a short interval added at the end with the scope left in place; they rated the final moments as less painful and the whole procedure as less unpleasant (4.4 vs 4.9), and were slightly more likely to return for a repeat colonoscopy",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12855328/"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "16:12",
+  "checks_failed": []
+}

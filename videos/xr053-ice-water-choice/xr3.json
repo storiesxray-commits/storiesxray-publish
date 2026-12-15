@@ -1,0 +1,572 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md. Fill every field honestly; xr3.py check audits it.",
+ "idea_id": "",
+ "topic": "they picked 30 extra seconds of pain on purpose",
+ "central_question": "Why would most people, given the choice, repeat a longer painful experience instead of a shorter one?",
+ "duration_estimated_s": 30,
+ "duration_real_s": 31.83,
+ "hook_lab": {
+  "chosen": "They picked MORE pain.",
+  "why": "Paradox in four words over the evidence: frame 0 shows the hand in cold water and two timers, 1:00 crossed and 1:30 ticked, so the contradiction reads without sound. It is literally what 22 of 32 participants did, so it cannot overclaim, and it opens the macroloop (why?). The numbers (60 s, 30 s, 22 of 32) are kept as rewards inside the video. Architecture 'paradox' was not used by xr051 (false_intuition) or xr052 (inexplicable_everyday).",
+  "hooks": [
+   {
+    "text": "They picked MORE pain.",
+    "architecture": "paradox"
+   },
+   {
+    "text": "22 out of 32 chose the longer ice bath.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "60 seconds of pain, or 90? Most chose 90.",
+    "architecture": "surprising_probability"
+   },
+   {
+    "text": "Which would you redo: the short pain or the long one?",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "Your memory can't count. A 1993 experiment proved it.",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "Adding pain made people like it more.",
+    "architecture": "impossible_claim"
+   },
+   {
+    "text": "Put your hand in cold water. Now choose: 60 or 90 seconds?",
+    "architecture": "instant_experiment"
+   },
+   {
+    "text": "The worst moment and the last one. That's all you remember.",
+    "architecture": "unsettling_reveal"
+   },
+   {
+    "text": "You'd pick the short one. You'd be in the minority.",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "Thirty extra seconds of pain made it hurt less. In memory.",
+    "architecture": "emotional_inversion"
+   },
+   {
+    "text": "Doctors made a procedure longer and patients hated it less.",
+    "architecture": "unexpected_consequence"
+   },
+   {
+    "text": "Two hands, two buckets, one weird choice.",
+    "architecture": "visual_demo"
+   },
+   {
+    "text": "Why your vacation's last day decides the whole trip.",
+    "architecture": "perspective_shift"
+   },
+   {
+    "text": "Your brain doesn't remember how long it hurt.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "A Nobel winner made people choose extra pain.",
+    "architecture": "true_story"
+   },
+   {
+    "text": "Longer pain, better memory. Here's the experiment.",
+    "architecture": "new:longer_is_better"
+   },
+   {
+    "text": "The ending rewrites everything you lived.",
+    "architecture": "existential_question"
+   },
+   {
+    "text": "Same pain, plus more pain, rated less painful.",
+    "architecture": "extreme_comparison"
+   },
+   {
+    "text": "Remember the dentist? You remember the end, not the hour.",
+    "architecture": "sensory_experience"
+   },
+   {
+    "text": "Ice water versus ice water plus. People chose plus.",
+    "architecture": "new:versus_plus"
+   },
+   {
+    "text": "A hospital trial found that longer can feel kinder.",
+    "architecture": "contextual_warning"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "Cold lab tank with a hand submerged (refracted under the water), thermometer at 57°F, two amber lab timers on the bench: 1:00 crossed out in red, 1:30 ringed in X-Ray Mint with a check, title THEY PICKED MORE PAIN",
+  "verbal": "Narrator: They picked MORE pain.",
+  "audio": "sub hit on frame 0, lab hum and a cold water bed, glass ring on MORE",
+  "emotional": "disbelief: nobody would do that",
+  "cognitive": "contradiction: the longer, more painful option is the one ticked",
+  "motion": "slow push-in toward the ticked 1:30 timer, rippling water, rising bubbles and mist, the timer bumps on MORE"
+ },
+ "windows": {
+  "0-0.3": "hand in cold water + 1:00 crossed vs 1:30 ticked + THEY PICKED MORE PAIN read without sound",
+  "0.3-1": "the voice makes it a fact: someone chose the longer pain",
+  "1-2": "MORE lands with a glass ring; clear the video is about choosing more pain",
+  "2-3": "Mike: On PURPOSE?! (promise: there is a reason)",
+  "3-5": "first reward: the setup is a real experiment, round one is 60 s in cold water at 57°F, timer racing",
+  "first_reward_s": 4.2
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "Why would anyone choose more pain?",
+   "open_s": 0,
+   "close_s": 25.9,
+   "promise": "there is a reason hidden in how memory works",
+   "reward": "memory barely counts seconds; it keeps the worst moment and the end, and the long round ended less cold"
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "Which round would you redo?",
+   "open_s": 11.6,
+   "close_s": 17.7,
+   "promise": "the real result of the experiment",
+   "reward": "22 of 32 (69%) chose the long one"
+  },
+  {
+   "id": "L2",
+   "type": "conceptual",
+   "question": "What does memory actually count, if not the seconds?",
+   "open_s": 20.3,
+   "close_s": 25.9,
+   "promise": "a rule about what memory stores",
+   "reward": "the worst moment and the end (peak-end rule)"
+  },
+  {
+   "id": "L3",
+   "type": "consequence",
+   "question": "Does this matter outside a lab?",
+   "open_s": 26.4,
+   "close_s": 30.7,
+   "promise": "a real-world test",
+   "reward": "a 2003 colonoscopy trial with 682 patients: a gentler ending, a kinder memory of the whole exam"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": 0,
+   "claim": "Most participants chose to repeat the longer painful trial (more pain).",
+   "source_url": "https://ius.uzh.ch/dam/jcr:5ae9adc9-61ec-4174-b37c-4b752f36c23b/Kahnemann%20et%20al.%20-%20When%20More%20Pain%20is%20Preferred%20to%20Less%20(1993).pdf",
+   "evidence": "22 of 32 subjects (69%) chose to repeat the long trial, which contained all the pain of the short one plus 30 s more",
+   "study_type": "within-subject laboratory experiment",
+   "quality": "high (Psychological Science, Kahneman et al.)",
+   "limitations": "32 male university students, one session, cold-pressor pain",
+   "interpretation": "'they' = the participants of the 1993 study; Mike is an illustrative stand-in",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": 2,
+   "claim": "Round one: sixty seconds with a hand in cold water (14 °C / 57 °F).",
+   "source_url": "https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.1993.tb00589.x/",
+   "evidence": "short trial: one hand in 14 °C water for 60 s",
+   "study_type": "laboratory experiment",
+   "quality": "high",
+   "limitations": "temperature shown in °F for a US audience (14.1 °C mean = 57.4 °F)",
+   "interpretation": "the timer time-lapse is illustrative",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": 4,
+   "claim": "Round two: the same sixty seconds plus thirty seconds while the water warmed slightly (about 1 °C, 57 to 59 °F).",
+   "source_url": "https://ius.uzh.ch/dam/jcr:5ae9adc9-61ec-4174-b37c-4b752f36c23b/Kahnemann%20et%20al.%20-%20When%20More%20Pain%20is%20Preferred%20to%20Less%20(1993).pdf",
+   "evidence": "long trial: 60 s at 14 °C then 30 s while the temperature rose; measured mean 14.1 to 15.2 °C; 'still painful but distinctly less so'",
+   "study_type": "laboratory experiment",
+   "quality": "high",
+   "limitations": "order of trials counterbalanced in the study, simplified to round one / round two",
+   "interpretation": "'slightly warmer' = still cold and painful, just less",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "line": 5,
+   "claim": "Mike's intuitive answer: the short one.",
+   "source_url": "https://ius.uzh.ch/dam/jcr:5ae9adc9-61ec-4174-b37c-4b752f36c23b/Kahnemann%20et%20al.%20-%20When%20More%20Pain%20is%20Preferred%20to%20Less%20(1993).pdf",
+   "evidence": "the authors note the proportion choosing the long trial would be zero if people minimized pain, i.e. the short one is the 'obvious' answer",
+   "study_type": "laboratory experiment",
+   "quality": "high",
+   "limitations": "a character's opinion, not a data claim",
+   "interpretation": "sets up the contradiction",
+   "epistemic": "EXPERIMENTO MENTAL",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C7",
+   "line": 6,
+   "claim": "Twenty-two of thirty-two chose the long one (69%).",
+   "source_url": "https://ius.uzh.ch/dam/jcr:5ae9adc9-61ec-4174-b37c-4b752f36c23b/Kahnemann%20et%20al.%20-%20When%20More%20Pain%20is%20Preferred%20to%20Less%20(1993).pdf",
+   "evidence": "22 of 32 subjects (69%) chose to repeat the long trial (sign test z = 2.15, p < .05)",
+   "study_type": "laboratory experiment",
+   "quality": "high",
+   "limitations": "small sample; replicated in a second sample of 37 without real-time ratings",
+   "interpretation": "a majority, not everyone",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C9",
+   "line": 8,
+   "claim": "Memory barely counts the seconds; it keeps the worst moment and the end (peak-end rule, duration neglect).",
+   "source_url": "https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.1993.tb00589.x/",
+   "evidence": "duration plays a small role in retrospective evaluations, which are dominated by the worst and the final moments",
+   "study_type": "laboratory experiment + theory (Kahneman's peak-end rule)",
+   "quality": "high, widely replicated",
+   "limitations": "'barely counts' rather than 'ignores': duration has a small effect; the rule is an approximation",
+   "interpretation": "why the less-bad ending made the longer trial remembered as better",
+   "epistemic": "CONSENSO CIENTÍFICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C10",
+   "line": 9,
+   "claim": "In colonoscopies, a gentler ending led to a kinder memory of the whole procedure.",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/12855328/",
+   "evidence": "randomized trial of 682 patients; a short extension at the end with the scope left in place; final moments rated less painful (1.7 vs 2.5) and overall experience less unpleasant (4.4 vs 4.9)",
+   "study_type": "randomized controlled trial",
+   "quality": "high (Pain, 2003)",
+   "limitations": "effect is modest; one hospital",
+   "interpretation": "'kinder memory' = rated less unpleasant in retrospect, not that the exam hurt less",
+   "epistemic": "CAUSALIDAD",
+   "confidence": "high",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0,
+   "t1": 2.42,
+   "sees": "hand in cold tank, timers 1:00 crossed vs 1:30 ticked, THEY PICKED MORE PAIN",
+   "hears": "'They picked MORE pain.' + hit + glass ring",
+   "understands": "people chose the longer pain",
+   "open_question": "why would anyone?",
+   "new_info": "the longer option was picked",
+   "emotion": "disbelief",
+   "visual_aid": "mint ring + check on 1:30",
+   "device": "Echo Frame start",
+   "exit_risk": "low: contradiction on frame 0",
+   "reward": ""
+  },
+  {
+   "t0": 2.42,
+   "t1": 3.95,
+   "sees": "Mike crash-in close-up, speed lines",
+   "hears": "Mike: 'On PURPOSE?!'",
+   "understands": "it was a deliberate choice",
+   "open_question": "what was the choice exactly?",
+   "new_info": "on purpose, not by mistake",
+   "emotion": "shock, comedy",
+   "visual_aid": "speed lines, punch",
+   "device": "crash zoom",
+   "exit_risk": "low: new face, loud reaction",
+   "reward": "confirms the paradox"
+  },
+  {
+   "t0": 3.95,
+   "t1": 6.7,
+   "sees": "Mike at the bench, arm in the tank, timer racing to 1:00, 57°F, ROUND 1",
+   "hears": "'Sixty seconds, hand in cold water.'",
+   "understands": "round one is 60 s of cold water",
+   "open_question": "what is round two?",
+   "new_info": "60 s at 57°F",
+   "emotion": "discomfort",
+   "visual_aid": "timer, thermometer, chip",
+   "device": "dolly + time-lapse",
+   "exit_risk": "low: timer moving",
+   "reward": "first reward: the real setup"
+  },
+  {
+   "t0": 6.7,
+   "t1": 7.5,
+   "sees": "hand yanked out, splash, 1:00 STOP stamp",
+   "hears": "Mike: 'OW!' + splash",
+   "understands": "round one ended at the worst point",
+   "open_question": "and round two?",
+   "new_info": "it ends when it hurts most",
+   "emotion": "comedy",
+   "visual_aid": "STOP stamp",
+   "device": "whip + shake",
+   "exit_risk": "low: impact",
+   "reward": "round one done"
+  },
+  {
+   "t0": 7.5,
+   "t1": 9.9,
+   "sees": "second tank, timeline bar 60 + 30 grows, timer past 1:00",
+   "hears": "'Then the same, plus thirty seconds'",
+   "understands": "round two = round one + 30 s",
+   "open_question": "why add 30 s?",
+   "new_info": "90 s total",
+   "emotion": "suspense",
+   "visual_aid": "bar SAME 60 s / +30 s",
+   "device": "push-in",
+   "exit_risk": "low: bar growing",
+   "reward": "the twist: longer"
+  },
+  {
+   "t0": 9.9,
+   "t1": 12.8,
+   "sees": "thermometer macro 57 to 59°F, warm glow; then cards 60 s vs 90 s, REDO?",
+   "hears": "'slightly warmer. Which do you redo?'",
+   "understands": "the extra 30 s are slightly less cold",
+   "open_question": "which would you redo?",
+   "new_info": "+2°F, still cold",
+   "emotion": "curiosity",
+   "visual_aid": "+2°F chip, two cards",
+   "device": "macro + pull back",
+   "exit_risk": "low: question to viewer",
+   "reward": "the choice is set"
+  },
+  {
+   "t0": 12.8,
+   "t1": 14.6,
+   "sees": "Mike smug next to the 60 s card; light dims into silence",
+   "hears": "Mike: 'The SHORT one.' then 0.45 s silence",
+   "understands": "the obvious answer",
+   "open_question": "was he right?",
+   "new_info": "the intuitive choice",
+   "emotion": "smugness, tension",
+   "visual_aid": "card punch, dim",
+   "device": "silence before the number",
+   "exit_risk": "medium: silence (short, intentional)",
+   "reward": ""
+  },
+  {
+   "t0": 14.6,
+   "t1": 16.5,
+   "sees": "32 volunteers, 22 light up mint one by one, counter",
+   "hears": "'Twenty-two of thirty-two'",
+   "understands": "most chose the long one",
+   "open_question": "why?",
+   "new_info": "22 of 32",
+   "emotion": "surprise",
+   "visual_aid": "counter + legend 90 s / 60 s",
+   "device": "Network Bloom",
+   "exit_risk": "low: counter climbing",
+   "reward": "the real result"
+  },
+  {
+   "t0": 16.5,
+   "t1": 18.45,
+   "sees": "22/32 glitch slam, CHOSE THE LONG ONE, 69% bar",
+   "hears": "'chose the LONG one.'",
+   "understands": "69% picked more pain",
+   "open_question": "why?",
+   "new_info": "69%",
+   "emotion": "astonishment",
+   "visual_aid": "big number + bar",
+   "device": "Number Glitch",
+   "exit_risk": "low: slam",
+   "reward": "measured number"
+  },
+  {
+   "t0": 18.45,
+   "t1": 20.25,
+   "sees": "Mike extreme close-up, dutch angle, red flash, shake",
+   "hears": "Mike: 'MORE pain?! WHY?!'",
+   "understands": "the viewer's own question, loud",
+   "open_question": "why?",
+   "new_info": "",
+   "emotion": "outrage, comedy",
+   "visual_aid": "speed lines, red flash",
+   "device": "shake",
+   "exit_risk": "low: peak emotion",
+   "reward": ""
+  },
+  {
+   "t0": 20.25,
+   "t1": 22.1,
+   "sees": "X-ray head in mint, 90 seconds of ticks flow in and dissolve, DURATION NEGLECT, 90 s struck",
+   "hears": "'Memory barely counts seconds.'",
+   "understands": "memory ignores most of the length",
+   "open_question": "then what does it keep?",
+   "new_info": "duration neglect",
+   "emotion": "insight",
+   "visual_aid": "mint X-ray, struck 90 s",
+   "device": "Reality Freeze -> X-ray",
+   "exit_risk": "low: scan + new world",
+   "reward": "part of the answer"
+  },
+  {
+   "t0": 22.1,
+   "t1": 24.1,
+   "sees": "two pain curves draw; WORST pin drops on the shared peak",
+   "hears": "'It keeps the worst moment,'",
+   "understands": "both rounds had the same worst moment",
+   "open_question": "what else?",
+   "new_info": "same peak",
+   "emotion": "clarity",
+   "visual_aid": "Two curves, WORST pin",
+   "device": "curve draw + pin drop",
+   "exit_risk": "low: drawing",
+   "reward": "peak"
+  },
+  {
+   "t0": 24.1,
+   "t1": 26.4,
+   "sees": "END markers: round 1 ends high, round 2 ends lower; REMEMBERED AS bars, LESS BAD",
+   "hears": "'and the end.'",
+   "understands": "round two ended better, so it is remembered as less bad",
+   "open_question": "does this matter in real life?",
+   "new_info": "the end decides",
+   "emotion": "aha",
+   "visual_aid": "END chip, bars",
+   "device": "bars fill",
+   "exit_risk": "low: bars",
+   "reward": "macroloop closed"
+  },
+  {
+   "t0": 26.4,
+   "t1": 29.45,
+   "sees": "hospital monitor, trace with a gentle tail, 682 PATIENTS, RANDOMIZED 2003, GENTLER END",
+   "hears": "'Even colonoscopies: gentler end,'",
+   "understands": "doctors tested it on a real procedure",
+   "open_question": "did it work?",
+   "new_info": "682-patient randomized trial",
+   "emotion": "surprise",
+   "visual_aid": "monitor trace + chips",
+   "device": "push-in",
+   "exit_risk": "low: new place",
+   "reward": "real-world proof"
+  },
+  {
+   "t0": 29.45,
+   "t1": 31.83,
+   "sees": "echo of frame 0: tank and timers, mint memory curve over the water, END dot, ring on 1:30, THE ENDING WINS",
+   "hears": "'kinder memory.' + chord",
+   "understands": "the long round won because of its ending",
+   "open_question": "(loop back to frame 0)",
+   "new_info": "kinder memory",
+   "emotion": "satisfaction",
+   "visual_aid": "mint curve + ring",
+   "device": "Echo Frame",
+   "exit_risk": "low: payoff + loop",
+   "reward": "full answer"
+  }
+ ],
+ "payoff": {
+  "type": "mechanism + measured number + real-world trial",
+  "answers_macroloop": "They chose more pain because memory barely counts seconds and keeps the worst moment and the end; the long round ended slightly less cold, so it was remembered as better. A colonoscopy trial found the same.",
+  "text": "Even colonoscopies: gentler end, kinder memory."
+ },
+ "rewatch": {
+  "used": true,
+  "how": "the last shot returns to frame 0 (tank + 1:00 vs 1:30) with the mint memory curve on, so the loop restarts on THEY PICKED MORE PAIN and now the viewer knows why"
+ },
+ "share_reason": "a choice everyone gets wrong (the short one, obviously) plus a rule people can use: end things on a good note",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 14,
+   "verbal_hook": 14,
+   "curiosity": 14,
+   "universal_identification": 8,
+   "originality": 9,
+   "microhook_capacity": 9,
+   "payoff": 9,
+   "educational_depth": 5,
+   "audiovisual_potential": 4,
+   "emotional_shareable": 4
+  },
+  "penalties": [
+   {
+    "reason": "peak-end rule is known to psychology fans",
+    "points": 2
+   },
+   {
+    "reason": "cold-water lab setting is less universal than daily life",
+    "points": 1
+   }
+  ],
+  "total": 87
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "the first draft ran 43 s with slow setup lines",
+   "change": "cut to 31.8 s: hook in 4 words, setup in two lines, reaction lines kept short"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "'ice water' is wrong: it was 14 °C water, not ice",
+   "change": "script says 'cold water', screen says 57°F, no ice cubes drawn"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "round two explanation was a 6 s single shot",
+   "change": "split in two shots: the timeline bar + timer, then the thermometer macro and the cards"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "a number hook (22 of 32) might stop more thumbs",
+   "change": "kept the paradox because frame 0 shows the numbers on the timers; 22/32 saved as the mid-video reward"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "'peak-end' as a term would confuse",
+   "change": "the term is never spoken; the voice says 'the worst moment, and the end' and the two-curve shot shows WORST and END"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "Mike's close-ups at 0:02 and 0:18 could look the same",
+   "change": "0:18 is an extreme close-up with a dutch angle, red flash and shake"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "needs the X-ray moment",
+   "change": "Reality Freeze with scan line into a mint X-ray head at 0:20, and the mint memory curve over the tank in the echo frame"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "xr040 was also about memory (rosy view)",
+   "change": "different mechanism (peak-end rule, duration neglect), different reward (the ending decides), different world (lab, hospital)"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "12.8-14.6 smug beat + intentional silence",
+  "20.3-22.1 abstract X-ray shot"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "04_first_frame": "pass",
+  "05_first_second": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "17_audiovisual": "pass",
+  "18_sound": "pass",
+  "19_sync": "pass",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "22_technical": "pass",
+  "23_identity": "pass",
+  "24_final_editorial": "pass"
+ }
+}

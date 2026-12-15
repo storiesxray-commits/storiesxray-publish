@@ -1,0 +1,56 @@
+{
+ "lang": "en-us",
+ "tone": "shock",
+ "voice": "xr2",
+ "seed": 5356,
+ "sentences": [
+  [
+   "They picked MORE pain.",
+   0.1
+  ],
+  [
+   "[gasps] On PURPOSE?!",
+   0.1,
+   "mike"
+  ],
+  [
+   "Sixty seconds, hand in cold water.",
+   0.1
+  ],
+  [
+   "[shouting] OW!",
+   0.1,
+   "mike"
+  ],
+  [
+   "Then the same, plus thirty seconds slightly warmer. Which do you redo?",
+   0.1
+  ],
+  [
+   "The SHORT one.",
+   0.45,
+   "mike"
+  ],
+  [
+   "Twenty-two of thirty-two chose the LONG one.",
+   0.1
+  ],
+  [
+   "MORE pain?! WHY?!",
+   0.1,
+   "mike"
+  ],
+  [
+   "[whispers] Memory barely counts seconds. It keeps the worst moment, and the end.",
+   0.1
+  ],
+  [
+   "Even colonoscopies: gentler end, kinder memory. [pause]",
+   0.05
+  ]
+ ],
+ "cast": {
+  "mike": "xr4"
+ },
+ "max_gap": 0.3
+}

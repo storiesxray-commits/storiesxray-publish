@@ -1,0 +1,225 @@
+{
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "title": "they picked 30 extra seconds of pain on purpose",
+ "description": "60 seconds of cold water, or 90? In a 1993 study, 22 of 32 people chose to redo the 90. More pain, on purpose. It's the peak-end rule: memory keeps the worst moment and the last one, and barely counts how long it lasted. Those last 30 seconds were a little less cold, so the whole thing got remembered as better. A 2003 colonoscopy trial found the same.\n\nSources:\nhttps://ius.uzh.ch/dam/jcr:5ae9adc9-61ec-4174-b37c-4b752f36c23b/Kahnemann%20et%20al.%20-%20When%20More%20Pain%20is%20Preferred%20to%20Less%20(1993).pdf\nhttps://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.1993.tb00589.x/\nhttps://pubmed.ncbi.nlm.nih.gov/12855328/\n\n#psychology #memory #peakendrule #brain",
+ "tags": [
+  "peak-end rule",
+  "why people choose more pain",
+  "Kahneman cold water experiment",
+  "duration neglect",
+  "how memory judges pain",
+  "When More Pain Is Preferred to Less",
+  "memory remembers the ending",
+  "colonoscopy memory study",
+  "psychology of pain",
+  "behavioral science",
+  "remembering self",
+  "X-Ray Everyday",
+  "animated psychology short"
+ ],
+ "pinned_comment": "Extra detail: in the long round the water only warmed by about 1°C (2°F). Still painful, just a bit less, and that was enough to flip the choice for most people.",
+ "caption_instagram": "More pain, on purpose. Memory keeps the worst moment and the ending. #psychology #memory",
+ "human_angle": "Takes the famous cold-water experiment most people never heard of and lets the viewer make the same choice first (short or long?), so the 22-of-32 result hits as a personal surprise, then connects it to a real hospital trial where a gentler ending changed how patients remembered a colonoscopy.",
+ "promise_check": "0:00 THEY PICKED MORE PAIN over the 1:00 vs 1:30 timers (title: 30 extra seconds of pain); 0:04-0:07 round one: 60 s in cold water; 0:07-0:13 round two: the same 60 s plus 30 s slightly warmer (57 to 59 F); 0:15-0:18 22 of 32 (69%) chose the long one, on purpose; 0:20-0:26 why: memory barely counts seconds, it keeps the worst moment and the end (title answered); 0:26-0:30 the 2003 colonoscopy trial (682 patients): gentler end, kinder memory.",
+ "sources": [
+  {
+   "title": "Kahneman, Fredrickson, Schreiber & Redelmeier (1993), 'When More Pain Is Preferred to Less: Adding a Better End', Psychological Science 4(6): 401-405 (full text): 32 participants; short trial 60 s at 14 C; long trial the same 60 s plus 30 s while the water warmed to about 15 C (mean 14.1 to 15.2 C); 22 of 32 (69%) chose to repeat the long trial; most rated it as less uncomfortable overall",
+   "url": "https://ius.uzh.ch/dam/jcr:5ae9adc9-61ec-4174-b37c-4b752f36c23b/Kahnemann%20et%20al.%20-%20When%20More%20Pain%20is%20Preferred%20to%20Less%20(1993).pdf"
+  },
+  {
+   "title": "Association for Psychological Science, journal page of Kahneman et al. (1993): short trial 60 s at 14 C; long trial 60 s at 14 C plus 30 s while the water warmed gradually to 15 C, 'still painful but distinctly less so'; a significant majority chose to repeat the long trial; retrospective evaluations dominated by the worst and final moments, small role of duration",
+   "url": "https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.1993.tb00589.x/"
+  },
+  {
+   "title": "Redelmeier, Katz & Kahneman (2003), 'Memories of colonoscopy: a randomized trial', Pain 104(1-2): 187-194 (PubMed): 682 patients; half got a short interval added at the end with the scope left in place; they rated the final moments as less painful and the whole procedure as less unpleasant (4.4 vs 4.9), and were slightly more likely to return for a repeat colonoscopy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/12855328/"
+  }
+ ],
+ "notes": "LAB M04 (pico-final), novelty 5. Facts: Kahneman et al. 1993 full text (uzh PDF) + APS page: 32 male students; short trial 60 s at 14 C; long trial 60 s at 14 C + 30 s while water warmed by ~1 C (14.1 -> 15.2 C mean) -> script 'the same, plus thirty seconds slightly warmer', on screen 57 F -> 59 F (+2 F; 14.1 C = 57.4 F, 15.2 C = 59.4 F); 22 of 32 = 69% chose to repeat the long trial -> 'Twenty-two of thirty-two chose the LONG one', 22/32 and 69% on screen; 'duration plays a small role... dominated by the worst and final moments' -> 'Memory barely counts seconds. It keeps the worst moment, and the end.' (DURATION NEGLECT chip). Redelmeier, Katz & Kahneman 2003 Pain (PubMed 12855328): 682 patients randomized, extended end with the scope left in place, final moments rated less painful and overall experience less unpleasant -> 'Even colonoscopies: gentler end, kinder memory.' (682 PATIENTS, RANDOMIZED 2003). Illustrative, not data: Mike (the study used 32 male students; he is a stand-in), the 2.7 s time-lapse of the 60 s timer, the two pain curves (schematic shape after the paper, not plotted data), the 'REMEMBERED AS' bars (schematic peak+end average), the 32-figure grid (real count, random order), the hospital monitor trace (schematic). Voices (owner 4/12 + 11/12): explainer xr2 (Unhinged Podcaster, woman) + Mike xr4 (Absolute Lunatic, man); pair not used in the last 4 videos (xr049 xr7+xr4, xr050 xr2+xr1, xr051 xr9+xr8, xr052 xr1+xr9). Tone shock (casting list xr4/xr2). Voice: script.json max_gap 0.3 trims only silence between lines (new voice.py option) to keep the dialogue tight and the video in the core bucket.",
+ "qa_words_ok": [
+  "kahneman",
+  "redelmeier",
+  "fredrickson",
+  "schreiber",
+  "katz",
+  "colonoscopy",
+  "colonoscopies",
+  "mike",
+  "peakendrule",
+  "uzh"
+ ],
+ "thumb_time": 31.4,
+ "writing": {
+  "title_form": "minúscula",
+  "desc_form": "(c) arranca con una cifra",
+  "desc_len": "corta",
+  "pinned_type": "dato"
+ },
+ "experiment": {
+  "engine": "hyperframes",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
+  "lab_id": "M04",
+  "topic_type": "memory",
+  "duration_bucket": "core",
+  "duration_s": 31.83,
+  "x01": "none",
+  "hook_type": "behavior_paradox_over_evidence",
+  "technique": "Two curves + Number Glitch + Network Bloom + Reality Freeze + Echo Frame",
+  "loop": true,
+  "cta": "none",
+  "voice": "xr2",
+  "tone": "shock",
+  "opening": "tank_and_two_timers_ticked_longer",
+  "ending": "echo_frame_xray_curve_on_tank",
+  "voices": [
+   "xr2",
+   "xr4"
+  ],
+  "multi_voice": true
+ },
+ "brand": {
+  "score": 90,
+  "score_detail": {
+   "identification": 4,
+   "surprise": 5,
+   "novelty": 5,
+   "evidence": 5,
+   "visual": 5,
+   "share": 5,
+   "differentiation": 4
+  },
+  "x01": "none",
+  "narrator": "xr2",
+  "technique": "Two curves + Number Glitch + Network Bloom + Reality Freeze + Echo Frame",
+  "palette": "Cold lab: blue-teal tiled walls, steel cabinets and bench, a practical light cone, cyan water with refraction of the submerged arm, condensation, mist; Mike in a maroon hoodie with a dark beard; amber lab timers; warm amber glow for 'slightly warmer'; hospital room in deep teal with curtains; graphite + X-Ray Mint for memory (head, curves, 22/32); coral for round one and pain; amber for round two and Mike's captions",
+  "voices": {
+   "narrator": "xr2",
+   "mike": "xr4"
+  },
+  "craft_score": {
+   "rounds": [
+    8.2,
+    8.1,
+    8.4
+   ],
+   "final": 8.4,
+   "verdict": "Three fresh reviewers. R1 FAIL 8.2 (typography 6): subtitles at y 1600-1720 sat under the YouTube bottom overlay; nits: crossed 1:00 read like 4:00, no cold cue in frame 0, crude underwater hand, graph cropped on the END push, colonoscopy shot only a monitor -> subtitles raised, diagonal strike, 57°F tag in frame 0, ring/timers moved up. R2 FAIL 8.1 (typography 6): text bottom still ~1580 -> every subtitle starts at y 1400 (bottom ~1485), timers, STOP stamp, grid legend, 69% bar, X-ray head and the REMEMBERED AS bars moved to make room, TIME label moved off the subtitle line, LESS BAD kept inside the safe area. R3 PASS 8.4 (hook 9, clarity 8, reveal 8, writing 8, direction 9, type 8, Exi 10, sound 8 unheard, ending 8, share 8); nits left: subtitle touches Mike's beard tip at 3.85 s, ear cut on the WHY close-up (intentional), counters pass through intermediate values while animating, ROUND 2 label sits below the tail, Round 2 card edge at x 940 on 12 s. Earlier in-house fixes: a duplicated element id that blanked shot 9 (16.5-17.2 s) was found on the contact sheet and fixed; dynamics gate failed twice (43% still, 5.9 s without events) -> punch reframes on stressed words + mint exposure hits + drifting dust."
+  }
+ },
+ "everyday": {
+  "concept": "People asked to repeat one of two cold-water trials mostly chose the longer one (60 s + 30 s slightly warmer) because memory judges an experience by its worst moment and its ending and barely counts its length (peak-end rule, Kahneman et al. 1993).",
+  "emotion": "'more pain?!', then 'obviously the short one', then '22 of 32?!', then 'why?!', then 'the ending rewrites it'",
+  "question": "Why would people choose more pain?",
+  "phenomenon": "Peak-end rule and duration neglect",
+  "evidence": [
+   "https://ius.uzh.ch/dam/jcr:5ae9adc9-61ec-4174-b37c-4b752f36c23b/Kahnemann%20et%20al.%20-%20When%20More%20Pain%20is%20Preferred%20to%20Less%20(1993).pdf",
+   "https://pubmed.ncbi.nlm.nih.gov/12855328/"
+  ],
+  "closing_line": "Even colonoscopies: gentler end, kinder memory.",
+  "human_angle": "Your memory of any experience is written by its worst moment and its ending."
+ },
+ "seo": {
+  "keyword": "peak-end rule",
+  "playlist": "X-Ray Everyday: your brain's hidden edits",
+  "title_alts": [
+   "The cold water experiment that broke logic",
+   "Why the ending of anything matters more than its length"
+  ],
+  "questions": [
+   {
+    "q": "What is the peak-end rule?",
+    "a": "We judge a past experience mostly by its most intense moment and by how it ended, not by the average or its length (Kahneman et al., 1993)."
+   },
+   {
+    "q": "Did people really choose more pain?",
+    "a": "Yes. In the 1993 cold-water study 22 of 32 participants chose to repeat the 90-second trial, whose last 30 seconds were slightly less cold, over the 60-second one."
+   },
+   {
+    "q": "Does the peak-end rule apply to medical procedures?",
+    "a": "A 2003 randomized trial of 682 colonoscopy patients found that adding a gentler ending made patients remember the whole procedure as less unpleasant."
+   }
+  ],
+  "demand": [
+   {
+    "query": "peak-end rule",
+    "evidence": "Classic behavioral science concept from Kahneman's work",
+    "url": "https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.1993.tb00589.x/"
+   },
+   {
+    "query": "cold water experiment kahneman",
+    "evidence": "Original 1993 study, Psychological Science",
+    "url": "https://ius.uzh.ch/dam/jcr:5ae9adc9-61ec-4174-b37c-4b752f36c23b/Kahnemann%20et%20al.%20-%20When%20More%20Pain%20is%20Preferred%20to%20Less%20(1993).pdf"
+   }
+  ]
+ },
+ "thumbnail": {
+  "time": 31.4,
+  "zoom": 1.0,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "protect": [
+   160,
+   700,
+   1000,
+   1480
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "space-grotesk",
+  "tilt": 0,
+  "text_y": 150,
+  "band": 140,
+  "lines": [
+   {
+    "text": "THEY CHOSE"
+   },
+   {
+    "text": "MORE PAIN",
+    "color": "#ff7a66"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "60 OR 90"
+     },
+     {
+      "text": "SECONDS?",
+      "color": "#ff7a66"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "text": "22/32"
+     },
+     {
+      "text": "CHOSE MORE",
+      "color": "#86E8DB"
+     }
+    ]
+   }
+  ],
+  "pick": 0,
+  "saturation": 1.08,
+  "contrast": 1.06,
+  "design_note": "Owner 11/12/2026 'identity, not automated': same family (real frame from the video, thick white text + one brand accent); element chosen for this topic: the mint ring + check already locked on the 1:30 timer (the longer, more painful trial), the contradiction readable without words; Space Grotesk on top with a coral accent, because xr052 was Anton lower third and xr051 SG top tilted (no 3 in a row in the same zone)."
+ }
+}

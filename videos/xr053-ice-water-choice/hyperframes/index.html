@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/lib.js"></script>
+    <style>
+      @font-face { font-family: "SG"; src: url("assets/fonts/SpaceGrotesk-700.ttf"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #101820; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: #0a141c; }
+      .scene svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .cap { position: absolute; left: 0; width: 1080px; text-align: center; z-index: 20; }
+      .ln { display: inline-block; font-family: "SG"; font-weight: 700; font-size: 132px; line-height: 1.02; color: #F3F5F2; text-transform: uppercase;
+            -webkit-text-stroke: 16px #101820; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(16,24,32,.6); letter-spacing: 1px; }
+      .ln .m { color: #86E8DB; } .ln .a { color: #ffb84d; } .ln .c { color: #ff7a66; } .ln.sm { font-size: 112px; }
+      #grain { position: absolute; inset: 0; z-index: 30; opacity: .08; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 50%, rgba(2,6,10,.7) 100%); }
+      #flash { position: absolute; inset: 0; z-index: 31; background: #e6fffa; opacity: 0; }
+      #hit { position: absolute; inset: 0; z-index: 27; opacity: 0; mix-blend-mode: screen; background: radial-gradient(ellipse at 50% 46%, rgba(226,255,250,.95) 0%, rgba(160,238,228,.75) 55%, rgba(134,232,219,.45) 100%); }
+      #redf { position: absolute; inset: 0; z-index: 28; background: #ff3b2f; opacity: 0; mix-blend-mode: screen; }
+      #scan { position: absolute; left: 0; top: 0; width: 1080px; height: 14px; z-index: 31; background: #86E8DB; box-shadow: 0 0 40px 14px rgba(134,232,219,.7); opacity: 0; }
+      html.clean .cap, html.clean #subs, html.clean .ttl { opacity: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <svg id="gdefs" width="0" height="0" style="position:absolute"><g id="defsHost"></g>
+      <defs>
+        <linearGradient id="labWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1c28"/><stop offset=".6" stop-color="#132c3a"/><stop offset="1" stop-color="#0a1820"/></linearGradient>
+        <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6c78"/><stop offset=".08" stop-color="#2e3a44"/><stop offset="1" stop-color="#121a20"/></linearGradient>
+        <linearGradient id="waterBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb6e0"/><stop offset=".5" stop-color="#1f6f9a"/><stop offset="1" stop-color="#0b3550"/></linearGradient>
+        <linearGradient id="waterFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfeaff" stop-opacity=".55"/><stop offset=".45" stop-color="#4aa8d8" stop-opacity=".35"/><stop offset="1" stop-color="#0e4a6c" stop-opacity=".55"/></linearGradient>
+        <linearGradient id="warmG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb84d" stop-opacity=".85"/><stop offset=".6" stop-color="#ff9a3d" stop-opacity=".25"/><stop offset="1" stop-color="#ff9a3d" stop-opacity="0"/></linearGradient>
+        <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8f6ff" stop-opacity=".32"/><stop offset="1" stop-color="#d8f6ff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="graph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1016"/><stop offset="1" stop-color="#121d26"/></linearGradient>
+        <linearGradient id="hospW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2b33"/><stop offset="1" stop-color="#0e171d"/></linearGradient>
+        <linearGradient id="curt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f6f73"/><stop offset=".5" stop-color="#3f8a8c"/><stop offset="1" stop-color="#245a5e"/></linearGradient>
+        <radialGradient id="mintG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#86E8DB" stop-opacity=".75"/><stop offset="1" stop-color="#86E8DB" stop-opacity="0"/></radialGradient>
+        <radialGradient id="redG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff4a3d" stop-opacity=".8"/><stop offset="1" stop-color="#ff4a3d" stop-opacity="0"/></radialGradient>
+        <radialGradient id="ambG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb84d" stop-opacity=".8"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient>
+        <radialGradient id="coolG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9fe4ff" stop-opacity=".6"/><stop offset="1" stop-color="#9fe4ff" stop-opacity="0"/></radialGradient>
+        <filter id="ds" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".5"/></filter>
+        <filter id="mglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="b4" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4"/></filter>
+        <filter id="b8" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+        <filter id="b16" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+        <filter id="b30" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="30"/></filter>
+        <filter id="onlyR"><feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+        <filter id="onlyC"><feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+      </defs>
+    </svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31.83" data-width="1080" data-height="1920">
+
+      <!-- S1 cold open (evidence): hand in the cold tank, two timers 1:00 vs 1:30, the longer one is ticked -->
+      <div id="s1" class="clip scene" data-start="0" data-duration="2.42" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s1p"><g id="s1live"><g id="s1bg" filter="url(#b8)"></g><g id="s1fg"></g></g><g id="s1ui"></g><g id="s1f"></g></g></svg>
+      </div>
+      <!-- S2 Mike, crash-in reaction: "On PURPOSE?!" -->
+      <div id="s2" class="clip scene" data-start="2.42" data-duration="1.53" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s2p"><g id="s2live"><g id="s2bg" filter="url(#b16)"></g><g id="s2lines"></g><g id="s2fg"></g></g></g></svg>
+      </div>
+      <!-- S3 Round one: Mike at the bench, arm in the cold tank, the timer races to 1:00 (time-lapse), 57°F -->
+      <div id="s3" class="clip scene" data-start="3.95" data-duration="2.75" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s3p"><g id="s3live"><g id="s3bg" filter="url(#b4)"></g><g id="s3fg"></g></g><g id="s3ui" class="ttl"></g></g></svg>
+      </div>
+      <!-- S4 OW!: the hand yanked out, splash, 1:00 STOP -->
+      <div id="s4" class="clip scene" data-start="6.7" data-duration="0.8" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s4p"><g id="s4live"><g id="s4bg" filter="url(#b16)"></g><g id="s4fg"></g></g><g id="s4ui" class="ttl"></g></g></svg>
+      </div>
+      <!-- S5 Round two: same 60 s, then 30 more: the timeline bar grows past 1:00 -->
+      <div id="s5" class="clip scene" data-start="7.5" data-duration="2.4" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s5p"><g id="s5live"><g id="s5bg" filter="url(#b8)"></g><g id="s5fg"></g></g><g id="s5ui" class="ttl"></g></g></svg>
+      </div>
+      <!-- S6 slightly warmer: macro on the thermometer 57 -> 59°F, warm glow; then the two cards: which do you redo? -->
+      <div id="s6" class="clip scene" data-start="9.9" data-duration="2.9" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s6p"><g id="s6live"><g id="s6fg"></g></g><g id="s6cards"></g><g id="s6ui" class="ttl"></g></g></svg>
+      </div>
+      <!-- S7 Mike: "The SHORT one." smug; then the room goes quiet before the number -->
+      <div id="s7" class="clip scene" data-start="12.8" data-duration="1.8" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s7p"><g id="s7live"><g id="s7bg" filter="url(#b16)"></g><g id="s7fg"></g></g><rect id="s7dim" x="-200" y="-200" width="1480" height="2320" fill="#02060a" opacity="0"/></g></svg>
+      </div>
+      <!-- S8 32 volunteers, 22 light up for the LONG trial (network bloom) -->
+      <div id="s8" class="clip scene" data-start="14.6" data-duration="1.9" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s8p"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#graph)"/><g id="s8grid"></g><g id="s8live"><g id="s8fg"></g></g><g id="s8ui" class="ttl"></g></g></svg>
+      </div>
+      <!-- S9 Number glitch: 22 of 32 = 69% chose MORE pain -->
+      <div id="s9" class="clip scene" data-start="16.5" data-duration="1.95" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s9p"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#graph)"/><g id="s9grid"></g><g id="s9live"><g id="s9fg"></g></g></g></svg>
+      </div>
+      <!-- S10 Mike: "MORE pain?! WHY?!" red flash, shake -->
+      <div id="s10" class="clip scene" data-start="18.45" data-duration="1.8" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s10p"><g id="s10live"><g id="s10bg" filter="url(#b16)"></g><g id="s10lines"></g><g id="s10fg"></g></g></g></svg>
+      </div>
+      <!-- S11 Reality freeze -> X-ray: the 90 seconds flow into memory and dissolve (duration neglect) -->
+      <div id="s11" class="clip scene" data-start="20.25" data-duration="1.85" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s11p"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#graph)"/><g id="s11grid"></g><g id="s11live"><g id="s11fg"></g></g><g id="s11ui" class="ttl"></g></g></svg>
+      </div>
+      <!-- S12 Two curves: the worst moment is the same peak in both rounds -->
+      <div id="s12" class="clip scene" data-start="22.1" data-duration="2.0" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s12p"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#graph)"/><g id="s12grid"></g><g id="s12live"><g id="s12fg"></g></g></g></svg>
+      </div>
+      <!-- S13 ...and the end: round two ends lower -> remembered as less bad -->
+      <div id="s13" class="clip scene" data-start="24.1" data-duration="2.3" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s13p"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#graph)"/><g id="s13grid"></g><g id="s13live"><g id="s13fg"></g></g></g></svg>
+      </div>
+      <!-- S14 Hospital: colonoscopy trial monitor, a gentler ending (682 patients, 2003) -->
+      <div id="s14" class="clip scene" data-start="26.4" data-duration="3.05" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s14p"><g id="s14live"><g id="s14bg"></g><g id="s14fg"></g><g id="s14near" filter="url(#b16)"></g></g><g id="s14ui" class="ttl"></g></g></svg>
+      </div>
+      <!-- S15 Echo frame: back to the tank and the two timers, now with the X-ray memory curve on -->
+      <div id="s15" class="clip scene" data-start="29.45" data-duration="2.38" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s15p"><g id="s15live"><g id="s15bg" filter="url(#b8)"></g><g id="s15fg"></g><g id="s15x"></g></g><g id="s15ui"></g><g id="s15f"></g></g></svg>
+      </div>
+
+      <div id="c1" class="clip cap" data-start="0" data-duration="2.42" data-track-index="1" style="top:300px"><span id="c1a" class="ln">THEY PICKED<br/><span class="c">MORE PAIN</span></span></div>
+      <div id="c15" class="clip cap" data-start="29.7" data-duration="2.13" data-track-index="1" style="top:300px"><span id="c15a" class="ln">THE ENDING<br/><span class="m">WINS</span></span></div>
+
+      <audio id="mix" class="clip" data-start="0" data-duration="31.83" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="subs"></div>
+      <div id="hit"></div>
+      <div id="redf"></div>
+      <div id="vig"></div>
+      <div id="grain"></div>
+      <div id="scan"></div>
+      <div id="flash"></div>
+    </div>
+
+    <script>
+      const X = window.XR, T = X.tf, A = X.attr;
+      document.getElementById("defsHost").outerHTML = X.defs();
+      { const st = document.createElement("style"); st.textContent = X.CAP_CSS + `#subs{font-family:"SG";font-weight:700;font-size:80px;-webkit-text-stroke:14px #101820;text-shadow:0 8px 0 rgba(0,0,0,.7),0 0 26px rgba(0,0,0,.55);}`; document.head.appendChild(st); }
+      const w = (s, i) => window.TIMING[s][i];
+      const C = [0, 2.42, 3.95, 6.7, 7.5, 9.9, 12.8, 14.6, 16.5, 18.45, 20.25, 22.1, 24.1, 26.4, 29.45, 31.83];
+      const D = 31.83;
+      // hit times measured on the real voice track (ElevenLabs timestamps run ~0.3 s early on this take)
+      const H = { more: 1.04, pain: 1.9, purpose: 2.84, sixty: 4.18, cold: 5.9, ow: 6.8, then: 7.64, plus: 8.76, slightly: 10.0, warmer: 10.5, which: 11.64, redo: 11.94,
+        short: 12.92, one: 13.54, tt: 14.9, t32: 15.84, chose: 16.54, long: 17.35, morep: 18.52, why: 19.54, memory: 20.34, seconds: 21.54, keeps: 22.16, worst: 23.02,
+        moment: 23.58, andthe: 24.56, end: 25.44, even: 26.64, colon: 27.12, gentler: 28.36, kinder: 29.68, last: 30.66 };
+      const capAt = [1400, 1400, 1400, 1400, 1400, 1400, 1400, 1405, 1405, 310, 1400, 1405, 1405, 1400, 1400];
+      X.captions({ colors: { narrator: "#F3F5F2", mike: "#ffb84d" }, capY: (t) => { let i = 0; while (i < 14 && t >= C[i + 1]) i++; return capAt[i]; } });
+      const INK = "#1d120b", OL = "#101820", MINT = "#86E8DB", SW = "#F3F5F2", AMB = "#ffb84d", HOT = "#ff6b5a", CORAL = "#ff7a66", GRAY = "#7c8794", ICE = "#9fe4ff";
+      const SK = "#e0a57c", SKD = "#b97a52", HOOD = "#8c2f39", HOODD = "#5e1d26";
+      const sm = X.sm, cl = X.clamp, E3 = (x) => 1 - Math.pow(1 - cl(x, 0, 1), 3), EIO = (x) => { x = cl(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+      const BK = (x) => { x = cl(x, 0, 1); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+      const W = (t, a, b) => t >= a - 0.05 && t < b + 0.05;
+      const pop = (x) => (1.35 - 0.35 * BK(x));
+      const chip = (id, x, y, wd, txt, col = MINT, fs = 40, op = 0) => `<g id="${id}" opacity="${op}"><rect x="${x - wd / 2}" y="${y - fs * 1.05}" width="${wd}" height="${fs * 1.75}" rx="${fs * 0.87}" fill="#0a1016" stroke="${col}" stroke-width="4" opacity=".94"/><text x="${x}" y="${y}" text-anchor="middle" font-family="SG" font-weight="700" font-size="${fs}" fill="${col}" letter-spacing="2">${txt}</text></g>`;
+      const mintGrid = (op = 0.07) => [...Array(14)].map((_, i) => `<path d="M${i * 90 - 60} 0 V1920" stroke="${MINT}" stroke-width="1.5" opacity="${op}"/>`).join("") + [...Array(23)].map((_, i) => `<path d="M0 ${i * 90 - 20} H1080" stroke="${MINT}" stroke-width="1.5" opacity="${op}"/>`).join("");
+      const mmss = (s) => { s = Math.max(0, Math.floor(s + 1e-6)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+
+      // ---------- the lab: cold blue tiles, steel cabinets, practical light cone, bokeh, steel bench ----------
+      const labBG = (o = {}) => {
+        const by = o.benchY ?? 1500, rb = X.rand(o.seed || 5); let tiles = "", bok = "", cab = "";
+        for (let i = 0; i < 26; i++) tiles += `<path d="M${-700 + i * 120} -600 V${by}" stroke="#a8e6f2" stroke-width="3" opacity=".06"/>`;
+        for (let j = 0; j < 22; j++) tiles += `<path d="M-700 ${-600 + j * 120} H2400" stroke="#a8e6f2" stroke-width="3" opacity=".06"/>`;
+        for (let k = 0; k < 4; k++) { const x = -520 + k * 640; cab += `<rect x="${x}" y="${by - 820}" width="380" height="560" rx="14" fill="#0e2230" stroke="#2c4a5c" stroke-width="6"/><path d="M${x + 190} ${by - 820} V${by - 260}" stroke="#2c4a5c" stroke-width="5"/>
+          <rect x="${x + 160}" y="${by - 560}" width="10" height="70" rx="5" fill="#7d93a3"/><rect x="${x + 210}" y="${by - 560}" width="10" height="70" rx="5" fill="#7d93a3"/>
+          <path d="M${x + 24} ${by - 800} L${x + 120} ${by - 800} L${x + 30} ${by - 300}Z" fill="#bfefff" opacity=".05"/>`; }
+        for (let i = 0; i < 16; i++) { const c = [ICE, MINT, "#ffd28a", "#d8f3ff"][i % 4]; bok += `<circle cx="${(-400 + rb() * 1900).toFixed(0)}" cy="${(-300 + rb() * (by - 100)).toFixed(0)}" r="${(26 + rb() * 70).toFixed(0)}" fill="${c}" opacity="${(0.1 + rb() * 0.22).toFixed(2)}" filter="url(#b16)"/>`; }
+        return `<rect x="-800" y="-700" width="2700" height="${by + 700}" fill="url(#labWall)"/>${tiles}${cab}
+          <path d="M${o.coneX ?? 540} -400 L${(o.coneX ?? 540) - 520} ${by} L${(o.coneX ?? 540) + 520} ${by}Z" fill="url(#cone)"/>
+          <ellipse cx="${o.coneX ?? 540}" cy="-300" rx="260" ry="90" fill="#e8fbff" opacity=".35" filter="url(#b30)"/>${bok}
+          <rect x="-800" y="${by}" width="2700" height="900" fill="url(#steel)"/><path d="M-800 ${by + 2} H1900" stroke="#c9d6df" stroke-width="5" opacity=".7"/>
+          <path d="M-800 ${by + 40} H1900" stroke="#000" stroke-width="10" opacity=".25"/>`;
+      };
+
+      // ---------- arm (sleeve + forearm + hand), drawn in tank coordinates; tint = under water ----------
+      const armSVG = (a, tint) => {
+        const sk = tint ? "#b7c9cf" : SK, sl = tint ? "#6e4a58" : HOOD, ol = tint ? "#20394a" : INK;
+        const ang = Math.atan2(a.hy - a.ey, a.hx - a.ex) * 180 / Math.PI - 90;
+        const fing = [-27, -9, 9, 27].map((x, i) => `<rect x="${x - 9}" y="52" width="18" height="${62 - Math.abs(i - 1.5) * 10}" rx="9" fill="${sk}" stroke="${ol}" stroke-width="5"/>`).join("");
+        return `<path d="M${a.sx} ${a.sy} L${a.ex} ${a.ey} L${a.hx} ${a.hy}" fill="none" stroke="${ol}" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M${a.ex} ${a.ey} L${a.hx} ${a.hy}" fill="none" stroke="${sk}" stroke-width="82" stroke-linecap="round"/>
+          <path d="M${a.sx} ${a.sy} L${a.ex} ${a.ey}" fill="none" stroke="${sl}" stroke-width="104" stroke-linecap="round"/>
+          <path d="M${a.sx} ${a.sy} L${a.ex} ${a.ey}" fill="none" stroke="${tint ? "#8a6a76" : "#b0485a"}" stroke-width="22" stroke-linecap="round" opacity=".45" transform="translate(-14 -18)"/>
+          <g transform="translate(${a.hx} ${a.hy}) rotate(${ang.toFixed(1)})">${fing}<ellipse cx="0" cy="22" rx="46" ry="50" fill="${sk}" stroke="${ol}" stroke-width="5"/>
+            <rect x="34" y="-6" width="20" height="58" rx="10" fill="${sk}" stroke="${ol}" stroke-width="5" transform="rotate(-24 44 0)"/></g>`;
+      };
+
+      // ---------- thermometer (°F), local origin = centre of the tube ----------
+      const thermSVG = (id) => `<g id="${id}"><rect x="-22" y="-210" width="44" height="340" rx="22" fill="#eef6fa" stroke="${INK}" stroke-width="6"/>
+          <rect x="-8" y="-192" width="16" height="300" rx="8" fill="#cfdde5"/><rect id="${id}-lv" x="-8" y="0" width="16" height="100" rx="6" fill="#e2453b"/>
+          ${[...Array(9)].map((_, i) => `<path d="M14 ${-180 + i * 34} H${i % 2 ? 22 : 30}" stroke="${INK}" stroke-width="4"/>`).join("")}
+          <circle cy="150" r="34" fill="#e2453b" stroke="${INK}" stroke-width="6"/><circle cx="-10" cy="140" r="9" fill="#fff" opacity=".6"/></g>`;
+      const setTherm = (id, F) => { const h = cl((F - 48) / 22, 0, 1) * 290; A(id + "-lv", "y", (110 - h).toFixed(1)); A(id + "-lv", "height", (h + 12).toFixed(1)); };
+
+      // ---------- digital lab timer ----------
+      const timerSVG = (id, col = AMB) => `<g id="${id}"><rect x="-160" y="-86" width="320" height="172" rx="40" fill="#141c24" stroke="#3d4e5c" stroke-width="8" filter="url(#ds)"/>
+          <rect x="-60" y="-110" width="120" height="30" rx="12" fill="#3d4e5c"/><rect x="-130" y="-58" width="260" height="116" rx="20" fill="#05090c"/>
+          <text id="${id}-t" x="0" y="36" text-anchor="middle" font-family="SG" font-weight="700" font-size="96" fill="${col}" letter-spacing="2">0:00</text></g>`;
+
+      // ---------- the cold tank (glass, water, refraction of the submerged arm, bubbles, mist), origin = top centre ----------
+      const tankSVG = (id, Wd, Ht, o = {}) => {
+        const wl = o.wl ?? 90, rb = X.rand(o.seed || 9);
+        let bub = "", cond = "", cau = "";
+        for (let i = 0; i < 12; i++) bub += `<circle id="${id}-b${i}" cx="0" cy="0" r="${(4 + rb() * 7).toFixed(1)}" fill="#e9fbff" fill-opacity=".25" stroke="#e9fbff" stroke-width="2.5" opacity=".8"/>`;
+        for (let i = 0; i < 46; i++) cond += `<circle cx="${(-Wd / 2 + 16 + rb() * (Wd - 32)).toFixed(0)}" cy="${(wl + 30 + rb() * (Ht - wl - 60)).toFixed(0)}" r="${(1.5 + rb() * 3.5).toFixed(1)}" fill="#f2fcff" opacity="${(0.25 + rb() * 0.4).toFixed(2)}"/>`;
+        for (let i = 0; i < 5; i++) cau += `<path d="M${-Wd / 2} ${wl + 60 + i * 90} q${Wd / 8} -22 ${Wd / 4} 0 t${Wd / 4} 0 t${Wd / 4} 0 t${Wd / 4} 0" fill="none" stroke="#dff7ff" stroke-width="5" opacity=".14"/>`;
+        const arm = o.arm ? `<clipPath id="${id}-ca"><rect x="-3000" y="-3000" width="6000" height="${3000 + wl}"/></clipPath><clipPath id="${id}-cb"><rect x="${-Wd / 2 + 8}" y="${wl}" width="${Wd - 16}" height="${Ht - wl - 8}" rx="18"/></clipPath>
+            <g clip-path="url(#${id}-ca)"><g id="${id}-armA">${armSVG(o.arm, false)}</g></g>` : "";
+        const armB = o.arm ? `<g clip-path="url(#${id}-cb)"><g transform="translate(12 6)"><g id="${id}-armB">${armSVG(o.arm, true)}</g></g></g>` : "";
+        return `<g id="${id}"><ellipse cx="0" cy="${Ht + 14}" rx="${Wd * 0.62}" ry="34" fill="#000" opacity=".45" filter="url(#b16)"/>
+          <rect x="${-Wd / 2}" y="0" width="${Wd}" height="${Ht}" rx="26" fill="rgba(160,220,255,.07)" stroke="rgba(210,242,255,.45)" stroke-width="5"/>
+          <rect x="${-Wd / 2 + 8}" y="${wl}" width="${Wd - 16}" height="${Ht - wl - 8}" rx="18" fill="url(#waterBack)"/>
+          <g id="${id}-cau">${cau}</g>
+          ${o.therm ? `<g transform="translate(${-Wd / 2 + 78} ${wl + 150}) rotate(-6)">${thermSVG(id + "-th")}</g>` : ""}
+          ${arm}${armB}
+          <rect x="${-Wd / 2 + 8}" y="${wl}" width="${Wd - 16}" height="${Ht - wl - 8}" rx="18" fill="url(#waterFront)"/>
+          <rect id="${id}-warm" x="${-Wd / 2 + 8}" y="${wl}" width="${Wd - 16}" height="${Ht - wl - 8}" rx="18" fill="url(#warmG)" opacity="0"/>
+          ${bub}${cond}
+          <path id="${id}-surf" d="" fill="#dff6ff" fill-opacity=".28" stroke="#f2fcff" stroke-width="5" opacity=".9"/>
+          ${[0, 1, 2].map((i) => `<ellipse id="${id}-m${i}" cx="0" cy="${wl - 30}" rx="${Wd * 0.3}" ry="26" fill="#f2fbff" opacity=".12" filter="url(#b16)"/>`).join("")}
+          <path d="M${-Wd / 2 + 26} 30 V${Ht - 40}" stroke="#ffffff" stroke-width="14" opacity=".16" stroke-linecap="round"/>
+          <path d="M${-Wd / 2 + 52} 60 V${Ht * 0.55}" stroke="#ffffff" stroke-width="5" opacity=".2" stroke-linecap="round"/>
+          <path d="M${Wd / 2 - 30} 40 V${Ht - 60}" stroke="#ffffff" stroke-width="6" opacity=".12" stroke-linecap="round"/>
+          <rect x="${-Wd / 2 - 6}" y="-9" width="${Wd + 12}" height="18" rx="9" fill="#dff4ff" opacity=".55"/></g>`;
+      };
+      // per-frame water: rippling surface, rising bubbles, drifting mist, caustics
+      const tankLife = (id, Wd, t, o = {}) => {
+        const wl = o.wl ?? 90, amp = (o.amp ?? 6) + (o.splash || 0) * 40, x0 = -Wd / 2 + 10, x1 = Wd / 2 - 10; let d = "";
+        for (let i = 0; i <= 24; i++) { const x = x0 + (x1 - x0) * i / 24, y = wl + Math.sin(t * 5.2 + i * 0.9) * amp * 0.6 + Math.sin(t * 3.1 - i * 0.5) * amp * 0.4 - (o.splash || 0) * 30 * Math.exp(-Math.pow((x - (o.sx || 0)) / 90, 2)); d += (i ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1); }
+        A(id + "-surf", "d", d + ` L${x1} ${wl + 26} L${x0} ${wl + 26}Z`);
+        const Ht = o.Ht || 600;
+        for (let i = 0; i < 12; i++) { const sp = 120 + (i * 37) % 90, ph = (i * 0.618) % 1, y = Ht - 40 - ((t * sp / (Ht - wl) + ph) % 1) * (Ht - wl - 60), x = x0 + 40 + ((i * 97) % 100) / 100 * (x1 - x0 - 80) + Math.sin(t * 3 + i) * 8;
+          T(`${id}-b${i}`, `translate(${x.toFixed(1)} ${y.toFixed(1)})`); }
+        for (let i = 0; i < 3; i++) T(`${id}-m${i}`, `translate(${(Math.sin(t * 0.7 + i * 2.1) * Wd * 0.25).toFixed(1)} ${(-Math.abs(Math.sin(t * 0.5 + i)) * 20).toFixed(1)})`);
+        T(id + "-cau", `translate(${((t * 40) % (Wd / 4)).toFixed(1)} 0)`);
+      };
+
+      // ---------- Mike (the volunteer): front bust from lib.js, maroon hoodie, short beard ----------
+      const MK = { skin: SK, skinD: SKD, hair: "#2a1a12", hairStyle: "short", shirt: HOOD, beard: true, iris: "#3b5a7a" };
+      const mike = (id, s) => X.person(id, s, MK);
+      const mLife = (id, t, o) => X.personLife(id, t, Object.assign({ mw: 46 }, o));
+      const talkK = (t, si) => { const S = window.TIMING_FULL.sentences[si - 1]; return t > S.start - 0.02 && t < S.end + 0.3 ? 0.3 + 0.6 * Math.abs(Math.sin(t * 15.5) * Math.sin(t * 6.1 + 1)) : 0; };
+
+      // ================= BUILD =================
+      // S1: tank + arm from top right, timers 1:00 (grey) vs 1:30 (amber, ticked)
+      const ARM1 = { sx: 820, sy: -820, ex: 300, ey: -170, hx: 40, hy: 380 };
+      X.put("s1bg", labBG({ benchY: 1420, seed: 3 }));
+      X.put("s1fg", `<g transform="translate(540 640)">${tankSVG("k1", 620, 780, { arm: ARM1, therm: true, seed: 4, wl: 96 })}</g>
+        <g transform="translate(300 1225)"><g id="s1tA">${timerSVG("tm1a", GRAY)}</g></g><g transform="translate(780 1225)"><g id="s1tB">${timerSVG("tm1b", AMB)}</g></g>`);
+      X.put("s1ui", `<g id="s1ring" opacity="1"><circle cx="780" cy="1225" r="170" fill="none" stroke="${MINT}" stroke-width="10" filter="url(#mglow)"/>
+        <g transform="translate(910 1105)"><circle r="46" fill="${MINT}"/><path d="M-24 2 L-6 22 L28 -20" fill="none" stroke="${OL}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+        <path d="M170 1295 L430 1155" stroke="${HOT}" stroke-width="14" stroke-linecap="round" opacity=".9" id="s1x"/>`);
+      // S2: Mike close
+      X.put("s2bg", labBG({ benchY: 1700, seed: 8 }) + `<g transform="translate(860 1350) scale(.7)">${tankSVG("k2", 520, 600, { seed: 2 })}</g>`);
+      X.put("s2lines", [...Array(28)].map((_, i) => { const a = i / 28 * Math.PI * 2; return `<path id="s2l${i}" d="M${540 + Math.cos(a) * 520} ${930 + Math.sin(a) * 700} L${540 + Math.cos(a) * 1300} ${930 + Math.sin(a) * 1500}" stroke="#d8f6ff" stroke-width="${6 + (i % 3) * 4}" opacity="0"/>`; }).join(""));
+      X.put("s2fg", `<g transform="translate(540 870)"><g id="m2w">${mike("m2", 1.45)}</g></g>`);
+      // S3: wide: Mike behind the bench, arm in the tank, timer + thermometer
+      const ARM3 = { sx: 210, sy: 150, ex: 100, ey: -50, hx: 10, hy: 290 };
+      X.put("s3bg", labBG({ benchY: 1480, seed: 11, coneX: 420 }));
+      X.put("s3fg", `<g transform="translate(700 760)"><g id="m3w">${mike("m3", 0.9)}</g></g>
+        <rect x="-200" y="1480" width="1500" height="500" fill="url(#steel)"/><path d="M-200 1482 H1300" stroke="#c9d6df" stroke-width="5" opacity=".7"/>
+        <g transform="translate(380 960)">${tankSVG("k3", 470, 520, { arm: ARM3, therm: true, seed: 12, wl: 80 })}</g>
+        <g transform="translate(740 1320) scale(.7)">${timerSVG("tm3", AMB)}</g>`);
+      X.put("s1f", chip("s1fc", 250, 775, 190, "57°F", "#ff8f7a", 40, 1)); X.put("s15f", chip("s15fc", 250, 775, 190, "57°F", "#ff8f7a", 40, 1));
+      X.put("s3ui", chip("s3c", 270, 420, 330, "ROUND 1", ICE, 46, 1) + chip("s3f", 250, 880, 190, "57°F", "#ff8f7a", 40, 1));
+      // S4: hand yanked out, splash drops
+      const ARM4 = { sx: 560, sy: -1200, ex: 230, ey: -300, hx: 20, hy: 330 };
+      X.put("s4bg", labBG({ benchY: 1700, seed: 14 }));
+      X.put("s4fg", `<g transform="translate(540 820)">${tankSVG("k4", 760, 900, { arm: ARM4, seed: 15, wl: 120 })}</g>
+        ${[...Array(26)].map((_, i) => `<ellipse id="d4_${i}" cx="0" cy="0" rx="${8 + (i % 4) * 4}" ry="${12 + (i % 3) * 6}" fill="#e6f9ff" stroke="#9fd6ec" stroke-width="3" opacity="0"/>`).join("")}`);
+      X.put("s4ui", `<g id="s4st" opacity="0"><g transform="translate(540 1240) rotate(-6)"><rect x="-300" y="-92" width="600" height="184" rx="24" fill="none" stroke="${HOT}" stroke-width="14"/>
+        <text x="0" y="40" text-anchor="middle" font-family="SG" font-weight="700" font-size="118" fill="${HOT}" letter-spacing="4">1:00 STOP</text></g></g>`);
+      // S5: second tank, timer past 1:00, the timeline bar 60 + 30
+      const ARM5 = { sx: 1000, sy: 80, ex: 300, ey: -60, hx: 30, hy: 360 };
+      X.put("s5bg", labBG({ benchY: 1520, seed: 21, coneX: 640 }));
+      X.put("s5fg", `<g transform="translate(560 900)">${tankSVG("k5", 600, 660, { arm: ARM5, therm: true, seed: 22, wl: 90 })}</g>
+        <g transform="translate(790 1290) scale(.8)">${timerSVG("tm5", AMB)}</g>`);
+      X.put("s5ui", chip("s5c", 270, 420, 330, "ROUND 2", AMB, 46, 1) + `<g id="s5bar"><rect x="130" y="560" width="790" height="70" rx="35" fill="#0a1016" stroke="#3d4e5c" stroke-width="5" opacity=".92"/>
+        <rect id="s5b1" x="140" y="570" width="0" height="50" rx="25" fill="${ICE}"/><rect id="s5b2" x="655" y="570" width="0" height="50" rx="25" fill="${AMB}"/>
+        <text id="s5l1" x="395" y="700" text-anchor="middle" font-family="SG" font-weight="700" font-size="48" fill="${ICE}" opacity="0">SAME 60 s</text>
+        <text id="s5l2" x="780" y="700" text-anchor="middle" font-family="SG" font-weight="700" font-size="48" fill="${AMB}" opacity="0">+30 s</text></g>`);
+      // S6: macro of the thermometer in water (warming), then the choice cards
+      X.put("s6fg", `<rect x="-400" y="-400" width="1900" height="2700" fill="url(#waterBack)"/><rect id="s6warm" x="-400" y="-400" width="1900" height="2700" fill="url(#warmG)" opacity="0"/>
+        ${[...Array(7)].map((_, i) => `<path d="M-400 ${200 + i * 260} q135 -40 270 0 t270 0 t270 0 t270 0 t270 0 t270 0 t270 0" fill="none" stroke="#dff7ff" stroke-width="8" opacity=".13"/>`).join("")}
+        ${[...Array(18)].map((_, i) => `<circle id="s6b${i}" r="${6 + (i % 5) * 4}" fill="#e9fbff" fill-opacity=".2" stroke="#e9fbff" stroke-width="3" opacity=".7"/>`).join("")}
+        <g id="s6th"><g transform="translate(540 860) scale(1.9) rotate(-4)">${thermSVG("th6")}</g></g>
+        <g id="s6lab" opacity="1"><text id="s6t" x="790" y="760" text-anchor="middle" font-family="SG" font-weight="700" font-size="140" fill="#fff" stroke="${OL}" stroke-width="12" paint-order="stroke">57°F</text></g>
+        ${chip("s6d", 790, 900, 250, "+2°F", AMB, 56, 0)}`);
+      X.put("s6cards", `<rect id="s6dim" x="-200" y="-200" width="1480" height="2320" fill="#060b10" opacity="0"/>
+        <g id="s6cA" opacity="0"><g transform="translate(290 1000)"><g id="s6cAi"><rect x="-180" y="-260" width="360" height="520" rx="36" fill="#0d1820" stroke="${ICE}" stroke-width="8" filter="url(#ds)"/>
+          <text x="0" y="-160" text-anchor="middle" font-family="SG" font-weight="700" font-size="50" fill="${ICE}">ROUND 1</text>
+          <text x="0" y="20" text-anchor="middle" font-family="SG" font-weight="700" font-size="150" fill="#fff">60 s</text>
+          <text x="0" y="150" text-anchor="middle" font-family="SG" font-weight="700" font-size="44" fill="${GRAY}">cold</text></g></g></g>
+        <g id="s6cB" opacity="0"><g transform="translate(740 1000)"><g id="s6cBi"><rect x="-180" y="-260" width="360" height="520" rx="36" fill="#1a140c" stroke="${AMB}" stroke-width="8" filter="url(#ds)"/>
+          <text x="0" y="-160" text-anchor="middle" font-family="SG" font-weight="700" font-size="50" fill="${AMB}">ROUND 2</text>
+          <text x="0" y="20" text-anchor="middle" font-family="SG" font-weight="700" font-size="150" fill="#fff">90 s</text>
+          <text x="0" y="150" text-anchor="middle" font-family="SG" font-weight="700" font-size="40" fill="${GRAY}">cold, then</text>
+          <text x="0" y="200" text-anchor="middle" font-family="SG" font-weight="700" font-size="40" fill="${GRAY}">a bit less</text></g></g></g>
+        <g id="s6q" opacity="0"><text x="540" y="520" text-anchor="middle" font-family="SG" font-weight="700" font-size="150" fill="#fff" stroke="${OL}" stroke-width="16" paint-order="stroke">REDO <tspan fill="${MINT}">?</tspan></text></g>`);
+      // S7: Mike smug next to the 60 s card
+      X.put("s7bg", labBG({ benchY: 1700, seed: 31, coneX: 300 }));
+      X.put("s7fg", `<g transform="translate(360 930)"><g id="m7w">${mike("m7", 1.25)}</g></g>
+        <g transform="translate(770 720) rotate(6)"><g id="s7card"><rect x="-140" y="-180" width="280" height="360" rx="30" fill="#0d1820" stroke="${ICE}" stroke-width="7" filter="url(#ds)"/>
+        <text x="0" y="-90" text-anchor="middle" font-family="SG" font-weight="700" font-size="38" fill="${ICE}">ROUND 1</text>
+        <text x="0" y="50" text-anchor="middle" font-family="SG" font-weight="700" font-size="110" fill="#fff">60 s</text></g></g>`);
+      // S8: 32 volunteers (8 rows x 4), 22 light up
+      X.put("s8grid", mintGrid(0.06));
+      { const rb = X.rand(77), ord = [...Array(32).keys()]; for (let i = 31; i > 0; i--) { const j = Math.floor(rb() * (i + 1)); [ord[i], ord[j]] = [ord[j], ord[i]]; }
+        window.LIT8 = ord.slice(0, 22); let g = "";
+        for (let i = 0; i < 32; i++) { const c = i % 4, r = Math.floor(i / 4), x = 225 + c * 210, y = 480 + r * 104;
+          g += `<g transform="translate(${x} ${y})"><g id="p8_${i}"><path d="M-46 52 C-44 16 -24 6 0 6 C24 6 44 16 46 52Z" fill="#2c3944" stroke="#45566382" stroke-width="3"/><circle cy="-22" r="26" fill="#2c3944"/>
+            <g id="p8g_${i}" opacity="0"><path d="M-46 52 C-44 16 -24 6 0 6 C24 6 44 16 46 52Z" fill="${MINT}"/><circle cy="-22" r="26" fill="${MINT}"/><circle cy="10" r="70" fill="url(#mintG)" opacity=".55"/></g></g></g>`; }
+        X.put("s8fg", g); }
+      X.put("s8ui", `<g><text id="s8n" x="540" y="400" text-anchor="middle" font-family="SG" font-weight="700" font-size="150" fill="${MINT}" stroke="${OL}" stroke-width="14" paint-order="stroke">0</text>
+        <text x="540" y="1560" text-anchor="middle" font-family="SG" font-weight="700" font-size="0" fill="#fff"> </text></g>`
+        + chip("s8k1", 330, 1330, 330, "■ 90 s AGAIN", MINT, 38, 0) + chip("s8k2", 760, 1330, 330, "■ 60 s AGAIN", GRAY, 38, 0));
+      // S9: number glitch
+      X.put("s9grid", mintGrid(0.06));
+      X.put("s9fg", `<g transform="translate(540 820)"><g id="s9n">
+          <g id="s9r" filter="url(#onlyR)" opacity="0" style="mix-blend-mode:screen"><text x="0" y="0" text-anchor="middle" font-family="SG" font-weight="700" font-size="280" fill="#fff">22/32</text></g>
+          <g id="s9c" filter="url(#onlyC)" opacity="0" style="mix-blend-mode:screen"><text x="0" y="0" text-anchor="middle" font-family="SG" font-weight="700" font-size="280" fill="#fff">22/32</text></g>
+          <text x="0" y="0" text-anchor="middle" font-family="SG" font-weight="700" font-size="280" fill="${MINT}" stroke="${OL}" stroke-width="18" paint-order="stroke">22/32</text></g></g>
+        <g id="s9t" opacity="0"><text x="540" y="1130" text-anchor="middle" font-family="SG" font-weight="700" font-size="78" fill="#fff" stroke="${OL}" stroke-width="12" paint-order="stroke">CHOSE THE <tspan fill="${AMB}">LONG</tspan> ONE</text></g>
+        <g id="s9b" opacity="0"><rect x="140" y="1195" width="800" height="64" rx="32" fill="#0a1016" stroke="#3d4e5c" stroke-width="5"/><rect id="s9bf" x="150" y="1205" width="0" height="44" rx="22" fill="${AMB}"/>
+          <text id="s9pc" x="540" y="1335" text-anchor="middle" font-family="SG" font-weight="700" font-size="84" fill="${AMB}">69%</text></g>
+        <text x="540" y="430" text-anchor="middle" font-family="SG" font-weight="700" font-size="46" fill="${GRAY}" letter-spacing="3">VOLUNTEERS</text>`);
+      // S10: Mike, WHY?!
+      X.put("s10bg", labBG({ benchY: 1750, seed: 41 }));
+      X.put("s10lines", [...Array(30)].map((_, i) => { const a = i / 30 * Math.PI * 2; return `<path id="s10l${i}" d="M${540 + Math.cos(a) * 560} ${930 + Math.sin(a) * 760} L${540 + Math.cos(a) * 1400} ${930 + Math.sin(a) * 1600}" stroke="#ff9a8a" stroke-width="${6 + (i % 3) * 5}" opacity="0"/>`; }).join(""));
+      X.put("s10fg", `<g transform="translate(540 960) rotate(-7)"><g id="m10w">${mike("m10", 1.9)}</g></g>`);
+      // S11: X-ray memory: Mike's profile as mint lines, a strip of 90 seconds flows in and dissolves
+      X.put("s11grid", mintGrid(0.07));
+      { let ticks = ""; for (let i = 0; i < 90; i++) ticks += `<rect id="s11k${i}" x="-8" y="-40" width="16" height="80" rx="6" fill="${i >= 55 && i < 62 ? HOT : i >= 85 ? AMB : ICE}" opacity="0"/>`;
+        X.put("s11fg", `<g transform="translate(640 800)"><g id="s11head" filter="url(#mglow)">
+          <path d="M160 520 C150 420 180 360 220 300 C260 240 270 170 250 100 C300 60 300 20 270 -10 C290 -40 280 -60 260 -70 C280 -150 250 -260 170 -330 C80 -400 -60 -410 -170 -350 C-290 -280 -330 -150 -310 -20 C-290 100 -230 180 -200 300 C-180 380 -190 450 -200 520"
+            fill="rgba(134,232,219,.06)" stroke="${MINT}" stroke-width="6"/>
+          <path d="M-250 -120 C-260 -220 -170 -300 -60 -300 C40 -310 120 -260 140 -170 C200 -150 210 -70 160 -30 C150 40 70 70 0 50 C-60 90 -150 70 -180 20 C-250 10 -270 -60 -250 -120Z" fill="rgba(134,232,219,.12)" stroke="${MINT}" stroke-width="5"/>
+          <path d="M-200 -150 C-150 -190 -110 -130 -60 -180 C-10 -230 40 -160 90 -200 M-210 -60 C-150 -100 -90 -30 -30 -90 C20 -130 80 -60 130 -110 M-140 10 C-90 -20 -40 30 10 0" fill="none" stroke="${MINT}" stroke-width="4" opacity=".7"/>
+          <circle id="s11core" cx="-40" cy="-110" r="90" fill="url(#mintG)" opacity=".4"/></g>
+          <g id="s11ticks">${ticks}</g></g>`); }
+      X.put("s11ui", chip("s11c", 540, 400, 560, "DURATION NEGLECT", MINT, 50, 0) + `<g id="s11cnt" opacity="0"><text id="s11ct" x="250" y="1330" text-anchor="middle" font-family="SG" font-weight="700" font-size="92" fill="${ICE}">90 s</text>
+        <path id="s11strike" d="M150 1300 L350 1300" stroke="${HOT}" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400"/></g>`);
+      // S12/S13: two pain curves (schematic, after Kahneman et al. 1993)
+      const GX0 = 150, GX1 = 930, GY0 = 1250, GY1 = 560, px = (s) => GX0 + (GX1 - GX0) * s / 90, py = (p) => GY0 - (GY0 - GY1) * p;
+      const pain = (s, long) => s <= 60 ? 0.3 + 0.55 * Math.pow(s / 60, 0.8) : (long ? 0.85 - 0.25 * Math.pow((s - 60) / 30, 0.9) : null);
+      const curve = (long, dy = 0) => { let d = ""; const n = long ? 90 : 60; for (let s = 0; s <= n; s += 1.5) d += (s ? " L" : "M") + px(s).toFixed(1) + " " + (py(pain(s, long)) + dy).toFixed(1); return d; };
+      const axes = (k) => `<path d="M${GX0} ${GY1 - 60} V${GY0} H${GX1 + 30}" fill="none" stroke="${MINT}" stroke-width="5" opacity=".8"/>
+          <text x="${GX0 + 22}" y="${GY1 - 10}" font-family="SG" font-weight="700" font-size="40" fill="${MINT}">PAIN</text>
+          <text x="${GX1 + 10}" y="${GY0 - 24}" text-anchor="end" font-family="SG" font-weight="700" font-size="40" fill="${MINT}">TIME →</text>
+          ${[0, 30, 60, 90].map((s) => `<path d="M${px(s)} ${GY0} V${GY0 + 18}" stroke="${MINT}" stroke-width="4"/><text x="${px(s)}" y="${GY0 + 62}" text-anchor="middle" font-family="SG" font-weight="700" font-size="36" fill="${GRAY}">${s}s</text>`).join("")}
+          <path d="M${px(60)} ${GY1 - 40} V${GY0}" stroke="${GRAY}" stroke-width="3" stroke-dasharray="10 12" opacity=".7"/>`;
+      X.put("s12grid", mintGrid(0.06)); X.put("s13grid", mintGrid(0.06));
+      for (const k of ["8", "9", "11", "12", "13"]) X.put(`s${k}grid`, [...Array(36)].map((_, i) => `<circle id="du${k}_${i}" r="${3 + (i % 4) * 2}" fill="${MINT}" opacity="${(0.18 + (i % 5) * 0.08).toFixed(2)}"/>`).join(""));
+      for (const k of ["12", "13"]) X.put(`s${k}fg`, `${axes(k)}
+          <path id="c${k}b" d="${curve(true, 0)}" fill="none" stroke="${AMB}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" filter="url(#mglow)"/>
+          <path id="c${k}a" d="${curve(false, -10)}" fill="none" stroke="${CORAL}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="22 14"/>
+          <g id="lab${k}"><text x="${px(60) - 50}" y="${py(0.85) - 40}" text-anchor="end" font-family="SG" font-weight="700" font-size="40" fill="${CORAL}">ROUND 1</text>
+          <text x="${px(90)}" y="${py(0.6) + 200}" text-anchor="end" font-family="SG" font-weight="700" font-size="40" fill="${AMB}">ROUND 2</text></g>
+          <g id="pk${k}" opacity="0"><g transform="translate(${px(60)} ${py(0.85) - 5})"><g id="pk${k}i"><circle r="34" fill="none" stroke="${MINT}" stroke-width="8" filter="url(#mglow)"/><circle r="12" fill="${MINT}"/></g></g></g>
+          ${chip(`pkl${k}`, px(60), py(0.85) - 200, 300, "WORST", MINT, 52, 0)}`);
+      X.put("s13fg", `<g id="en13a" opacity="0"><g transform="translate(${px(60)} ${py(0.85) - 15})"><circle r="44" fill="none" stroke="${CORAL}" stroke-width="8"/></g></g>
+        <g id="en13b" opacity="0"><g transform="translate(${px(90)} ${py(0.6)})"><g id="en13bi"><circle r="40" fill="none" stroke="${AMB}" stroke-width="8" filter="url(#mglow)"/><circle r="12" fill="${AMB}"/></g></g></g>
+        ${chip("enl13", px(90) - 70, py(0.6) + 110, 200, "END", AMB, 52, 0)}
+        <g id="mem13" opacity="0"><text x="540" y="345" text-anchor="middle" font-family="SG" font-weight="700" font-size="44" fill="${SW}">REMEMBERED AS</text>
+          <text x="150" y="403" font-family="SG" font-weight="700" font-size="40" fill="${CORAL}">R1</text><rect x="220" y="370" width="0" height="42" rx="22" fill="${CORAL}" id="mb13a"/>
+          <text x="150" y="463" font-family="SG" font-weight="700" font-size="40" fill="${AMB}">R2</text><rect x="220" y="430" width="0" height="42" rx="22" fill="${AMB}" id="mb13b"/>
+          <text id="mb13t" x="690" y="463" font-family="SG" font-weight="700" font-size="40" fill="${AMB}" opacity="0">LESS BAD</text></g>`);
+      // S14: hospital room, monitor with the gentler ending
+      X.put("s14bg", `<rect x="-500" y="-500" width="2200" height="2900" fill="url(#hospW)"/>
+        ${[...Array(9)].map((_, i) => `<path d="M${-300 + i * 150} -300 C${-260 + i * 150} 400 ${-340 + i * 150} 900 ${-300 + i * 150} 1700" stroke="#1d4448" stroke-width="40" opacity=".55"/>`).join("")}
+        <rect x="-500" y="-300" width="760" height="2100" fill="url(#curt)" opacity=".85"/>
+        ${[...Array(7)].map((_, i) => `<path d="M${-460 + i * 110} -300 V1800" stroke="#1d4448" stroke-width="16" opacity=".5"/>`).join("")}
+        <rect x="-500" y="1500" width="2200" height="800" fill="#0c1418"/><path d="M-500 1500 H1700" stroke="#3b5560" stroke-width="6"/>
+        <circle cx="900" cy="140" r="160" fill="#dff6ff" opacity=".18" filter="url(#b30)"/>`);
+      { let grid = ""; for (let i = 0; i < 9; i++) grid += `<path d="M${-330 + i * 82} -190 V190" stroke="${MINT}" stroke-width="1.5" opacity=".12"/>`; for (let j = 0; j < 6; j++) grid += `<path d="M-330 ${-190 + j * 76} H330" stroke="${MINT}" stroke-width="1.5" opacity=".12"/>`;
+        X.put("s14fg", `<path d="M640 1500 V1180 M560 1500 H720" stroke="#55646e" stroke-width="22" stroke-linecap="round"/>
+          <g transform="translate(640 900)"><g id="mon14"><rect x="-370" y="-260" width="740" height="520" rx="34" fill="#1b252c" stroke="#55646e" stroke-width="10" filter="url(#ds)"/>
+          <rect x="-340" y="-220" width="680" height="440" rx="16" fill="#03080b"/>${grid}
+          <path id="mon14l" d="" fill="none" stroke="${MINT}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#mglow)"/>
+          <circle id="mon14d" r="12" fill="#fff"/>
+          <text x="-310" y="-170" font-family="SG" font-weight="700" font-size="30" fill="${MINT}" opacity=".85">DISCOMFORT</text>
+          <rect x="-340" y="-260" width="0" height="0"/></g></g>`); }
+      X.put("s14near", `<path d="M-100 1650 Q540 1560 1200 1650" stroke="#9aa7ae" stroke-width="40" fill="none" opacity=".75"/><path d="M-100 1720 Q540 1630 1200 1720" stroke="#6f7c84" stroke-width="30" fill="none" opacity=".7"/>`);
+      X.put("s14ui", chip("s14a", 540, 420, 540, "682 PATIENTS", MINT, 58, 0) + chip("s14b", 540, 540, 560, "RANDOMIZED · 2003", ICE, 40, 0) + chip("s14c", 790, 1300, 340, "GENTLER END", AMB, 42, 0));
+      // S15: echo of frame 0 with the X-ray curve over the water
+      X.put("s15bg", labBG({ benchY: 1420, seed: 3 }));
+      X.put("s15fg", `<g transform="translate(540 640)">${tankSVG("k15", 620, 780, { arm: ARM1, therm: true, seed: 4, wl: 96 })}</g>
+        <g transform="translate(300 1225)">${timerSVG("tm15a", GRAY)}</g><g transform="translate(780 1225)">${timerSVG("tm15b", AMB)}</g>`);
+      { let d = ""; for (let s = 0; s <= 90; s += 1.5) { const x = 280 + 520 * s / 90, y = 1060 - 330 * (pain(s, true) - 0.3) / 0.6; d += (s ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1); }
+        X.put("s15x", `<g id="s15xr" opacity="0"><rect x="231" y="736" width="618" height="680" fill="rgba(10,16,22,.35)"/><path id="s15cv" d="${d}" fill="none" stroke="${MINT}" stroke-width="10" stroke-linecap="round" filter="url(#mglow)"/>
+          <circle id="s15e" cx="800" cy="${(1060 - 330 * 0.3 / 0.6).toFixed(1)}" r="20" fill="${AMB}" filter="url(#mglow)"/></g>`); }
+      X.put("s15ui", `<g id="s15ring" opacity="0"><circle cx="780" cy="1225" r="170" fill="none" stroke="${MINT}" stroke-width="10" filter="url(#mglow)"/><g transform="translate(910 1105)"><circle r="46" fill="${MINT}"/><path d="M-24 2 L-6 22 L28 -20" fill="none" stroke="${OL}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g></g>`);
+
+      // ================= LIFE =================
+      setTherm("k1-th", 57); setTherm("k3-th", 57); setTherm("k5-th", 57); setTherm("k15-th", 57); setTherm("th6", 57);
+      document.getElementById("tm1a-t").textContent = "1:00"; document.getElementById("tm1b-t").textContent = "1:30";
+      document.getElementById("tm15a-t").textContent = "1:00"; document.getElementById("tm15b-t").textContent = "1:30";
+      X.life((t) => {
+        // DYNAMICS 2.0: hard reframes on the stressed words (outer sNp wrapper), mint dust drifting in the graphite scenes
+        const PK = {
+          s1: [[0, 1, 540, 960], [H.more, 1.05, 560, 1000], [H.pain, 1.0, 540, 960]],
+          s2: [[C[1], 1, 540, 960], [H.purpose, 1.1, 540, 900]],
+          s3: [[C[2], 1, 540, 960], [H.sixty, 1.06, 540, 1000], [5.3, 1.0, 540, 960], [H.cold, 1.07, 520, 980]],
+          s4: [[C[3], 1, 540, 960]],
+          s5: [[C[4], 1, 540, 960], [H.then + 0.05, 1.05, 540, 1000], [H.plus, 1.0, 540, 960], [9.35, 1.04, 540, 990]],
+          s6: [[C[5], 1, 540, 960], [H.warmer, 1.08, 700, 900], [H.which - 0.25, 1.0, 540, 960], [H.redo, 1.02, 540, 900]],
+          s7: [[C[6], 1, 540, 960], [H.short, 1.05, 560, 900], [H.one, 1.0, 540, 960], [14.15, 1.04, 480, 900]],
+          s8: [[C[7], 1, 540, 960], [H.tt, 1.03, 540, 960], [15.3, 1.0, 540, 960], [H.t32, 1.03, 540, 960]],
+          s9: [[C[8], 1, 540, 960], [H.long - 0.15, 1.05, 540, 1000], [18.0, 1.0, 540, 960]],
+          s10: [[C[9], 1, 540, 960], [H.morep, 1.06, 540, 900], [H.why, 1.12, 540, 880]],
+          s11: [[C[10], 1, 540, 960], [H.memory + 0.1, 1.04, 560, 960], [H.seconds, 1.05, 420, 960]],
+          s12: [[C[11], 1, 540, 960], [H.keeps, 1.04, 540, 1000], [22.6, 1.0, 540, 960], [H.worst + 0.15, 1.07, 560, 760], [H.moment, 1.03, 540, 900]],
+          s13: [[C[12], 1, 540, 960], [H.andthe, 1.05, 560, 900], [H.end, 1.08, 760, 1000], [H.end + 0.3, 1.0, 540, 960], [26.0, 1.03, 540, 980]],
+          s14: [[C[13], 1, 540, 960], [H.even, 1.05, 540, 700], [H.colon, 1.06, 600, 900], [27.65, 1.02, 560, 940], [H.gentler, 1.08, 640, 980], [29.0, 1.03, 600, 940]],
+          s15: [[C[14], 1, 540, 960], [H.kinder, 1.04, 560, 960], [H.last, 1.05, 560, 1050], [31.25, 1.0, 540, 960]] };
+
+        // light hits on the stressed beats (with the reframes): one soft mint exposure pop each, so every beat reads as an event
+        { const HITS = [H.more, H.cold, H.then + 0.05, H.plus, 14.15, H.long + 0.1, H.memory + 0.1, H.seconds, 22.6, H.andthe, 25.95, H.even, 27.65, H.last];
+          const k = X.pulse(t, HITS, 0.12)[0], dark = (t > C[10] && t < C[13]) || (t > C[7] && t < C[9]) ? 1.3 : 1;
+          document.getElementById("hit").style.opacity = Math.min(0.42, 0.32 * dark * k).toFixed(3); }
+        for (let i = 0; i < 15; i++) if (W(t, C[i], C[i + 1])) X.punch(`s${i + 1}p`, t, PK[`s${i + 1}`]);
+        for (const k of ["8", "9", "11", "12", "13"]) { const t0 = C[+k - 1]; if (!W(t, t0, C[+k])) continue;
+          for (let i = 0; i < 36; i++) { const x = (i * 211 + 40 + t * (30 + (i % 7) * 14)) % 1180 - 50, y = (i * 389 + 100 - t * (60 + (i % 5) * 25)) % 2000; T(`du${k}_${i}`, `translate(${x.toFixed(1)} ${(y < 0 ? y + 2000 : y).toFixed(1)})`); } }
+        // S1: push in on the ticked 1:30 timer; punch on MORE
+        if (W(t, C[0], C[1])) {
+          X.travel("s1live", t, [[0, 1.0, 540, 960], [2.42, 1.06, 560, 990]], 7, 2);
+          tankLife("k1", 620, t, { wl: 96, Ht: 780, amp: 5 });
+          const p = X.pulse(t, [H.more], 0.2)[0]; T("s1tB", `scale(${(1 + 0.08 * p).toFixed(3)})`);
+          A("s1ring", "opacity", (0.75 + 0.25 * Math.sin(t * 7)).toFixed(2));
+          const tr = (t * 11) % 1; T("tm1b", ""); A("tm1b-t", "opacity", 1);
+        }
+        // S2: Mike crash-in, speed lines
+        if (W(t, C[1], C[2])) {
+          const s = t - C[1];
+          X.travel("s2live", t, [[C[1], 1.25, 540, 900], [C[1] + 0.22, 1.0, 540, 940], [C[2], 1.08, 540, 900]], 8, 5);
+          const pp = X.pulse(t, [H.purpose], 0.18)[0];
+          mLife("m2", t, { noBlink: true, speak: 2, stress: [H.purpose], act: 1.4, open: 0.25 + 0.65 * talkK(t, 2) + 0.3 * pp, smile: -0.4, brow: 0.9, pupil: 0.75, tilt: -3 });
+          T("m2w", `translate(${(X.shake(t, H.purpose, 0.4, 10)[0]).toFixed(1)} 0)`);
+          for (let i = 0; i < 28; i++) A(`s2l${i}`, "opacity", (0.5 * (1 - sm(C[1], C[1] + 0.35, t)) + 0.45 * pp).toFixed(2));
+          tankLife("k2", 520, t, { Ht: 600 });
+        }
+        // S3: dolly, time-lapse timer to 1:00, Mike strains
+        if (W(t, C[2], C[3])) {
+          const u = sm(C[2] + 0.1, C[3] - 0.15, t);
+          X.travel("s3live", t, [[C[2], 1.12, 420, 1000], [C[3], 1.0, 560, 960]], 7, 7);
+          tankLife("k3", 470, t, { wl: 80, Ht: 520, amp: 6 + 4 * u });
+          document.getElementById("tm3-t").textContent = mmss(60 * u);
+          mLife("m3", t, { open: 0.05 + 0.15 * Math.abs(Math.sin(t * 9)) * u, smile: -0.6 * u, brow: -0.8 * u, lid: 0.35 * u, tilt: 4 * u + Math.sin(t * 13) * 1.5 * u, gaze: [-10, 12] });
+          T("k3-armA", `translate(${(Math.sin(t * 31) * 2.5 * u).toFixed(1)} 0)`); T("k3-armB", `translate(${(Math.sin(t * 31) * 2.5 * u).toFixed(1)} 0)`);
+        }
+        // S4: yank! splash drops, STOP stamp
+        if (W(t, C[3], C[4])) {
+          const y0 = H.ow - 0.04, k = E3(sm(y0, y0 + 0.22, t)), dy = -520 * k;
+          const [sx, sy, sr] = X.shake(t, H.ow, 0.45, 22);
+          T("s4live", `translate(${(sx - 40 * k).toFixed(1)} ${(sy + 30 * k).toFixed(1)}) rotate(${sr.toFixed(2)} 540 960) scale(${(1.05 + 0.08 * k).toFixed(3)})`);
+          T("k4-armA", `translate(0 ${dy.toFixed(1)})`); T("k4-armB", `translate(0 ${dy.toFixed(1)})`);
+          tankLife("k4", 760, t, { wl: 120, Ht: 900, splash: Math.max(0, 1 - (t - y0) / 0.5) * (t > y0 ? 1 : 0), sx: 20 });
+          for (let i = 0; i < 26; i++) { const a = -Math.PI / 2 + (i / 25 - 0.5) * 2.4, v = 900 + (i * 137) % 500, s = Math.max(0, t - y0);
+            const x = 560 + Math.cos(a) * v * s, y = 940 + Math.sin(a) * v * s + 1700 * s * s; A(`d4_${i}`, "opacity", (t > y0 && s < 0.7 ? 1 : 0)); T(`d4_${i}`, `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a * 57).toFixed(0)})`); }
+          A("s4st", "opacity", sm(H.ow + 0.08, H.ow + 0.14, t).toFixed(2)); T("s4st", `translate(540 1240) scale(${pop(sm(H.ow + 0.08, H.ow + 0.3, t)).toFixed(3)}) translate(-540 -1240)`);
+        }
+        // S5: round two: timer 0:00 -> 1:00 -> 1:30; bar 60 + 30
+        if (W(t, C[4], C[5])) {
+          const a = sm(C[4], H.plus - 0.05, t), b = sm(H.plus, C[5] - 0.1, t), sec = 60 * a + 30 * b;
+          X.travel("s5live", t, [[C[4], 1.0, 540, 960], [H.plus, 1.04, 580, 1000], [C[5], 1.1, 640, 1060]], 7, 9);
+          tankLife("k5", 600, t, { wl: 90, Ht: 660, amp: 6 });
+          document.getElementById("tm5-t").textContent = mmss(sec);
+          A("s5b1", "width", (505 * E3(a)).toFixed(1)); A("s5b2", "width", (255 * E3(b)).toFixed(1));
+          A("s5l1", "opacity", sm(C[4] + 0.3, C[4] + 0.5, t).toFixed(2)); A("s5l2", "opacity", sm(H.plus, H.plus + 0.15, t).toFixed(2));
+          T("s5l2", `translate(780 680) scale(${pop(sm(H.plus, H.plus + 0.3, t)).toFixed(3)}) translate(-780 -680)`);
+          T("k5-armA", `translate(${(Math.sin(t * 29) * 2).toFixed(1)} 0)`); T("k5-armB", `translate(${(Math.sin(t * 29) * 2).toFixed(1)} 0)`);
+        }
+        // S6: thermometer macro 57 -> 59, then pull back to the two cards
+        if (W(t, C[5], C[6])) {
+          const wu = sm(H.slightly - 0.1, H.warmer, t), cards = EIO(sm(H.which - 0.25, H.which + 0.35, t));
+          X.travel("s6live", t, [[C[5], 1.18, 560, 900], [H.which - 0.25, 1.05, 540, 960], [C[6], 0.96, 540, 980]], 6, 11);
+          setTherm("th6", 57 + 2 * wu); document.getElementById("s6t").textContent = `${Math.round(57 + 2 * wu)}°F`;
+          A("s6warm", "opacity", (0.55 * wu).toFixed(2)); A("s6d", "opacity", sm(H.warmer - 0.05, H.warmer + 0.07, t).toFixed(2));
+          T("s6d", `translate(790 900) scale(${pop(sm(H.warmer, H.warmer + 0.3, t)).toFixed(3)}) translate(-790 -900)`);
+          for (let i = 0; i < 18; i++) { const sp = 260 + (i * 53) % 200, ph = (i * 0.37) % 1, y = 1900 - ((t * sp / 2000 + ph) % 1) * 2100; T(`s6b${i}`, `translate(${(60 + (i * 211) % 960 + Math.sin(t * 2 + i) * 14).toFixed(1)} ${y.toFixed(1)})`); }
+          A("s6dim", "opacity", (0.72 * cards).toFixed(2)); A("s6th", "opacity", (1 - 0.92 * cards).toFixed(2)); A("s6lab", "opacity", (1 - cards).toFixed(2)); if (cards > 0.01) A("s6d", "opacity", (1 - cards).toFixed(2));
+          A("s6cA", "opacity", cards.toFixed(2)); A("s6cB", "opacity", sm(H.which - 0.1, H.which + 0.2, t).toFixed(2));
+          T("s6cAi", `translate(${(-260 * (1 - cards)).toFixed(1)} 0) rotate(${(-6 + 4 * cards).toFixed(1)})`);
+          const cb = EIO(sm(H.which - 0.1, H.which + 0.45, t)); T("s6cBi", `translate(${(300 * (1 - cb)).toFixed(1)} 0) rotate(${(8 - 5 * cb).toFixed(1)})`);
+          A("s6q", "opacity", sm(H.redo, H.redo + 0.1, t).toFixed(2)); T("s6q", `translate(540 470) scale(${pop(sm(H.redo, H.redo + 0.3, t)).toFixed(3)}) translate(-540 -470)`);
+        }
+        // S7: Mike smug; punch on SHORT; then the quiet before the number (dim, slow push)
+        if (W(t, C[6], C[7])) {
+          X.travel("s7live", t, [[C[6], 1.0, 540, 960], [C[7], 1.1, 520, 920]], 6, 13);
+          const p = X.pulse(t, [H.short], 0.2)[0];
+          mLife("m7", t, { speak: 6, stress: [H.short], act: 1.3, open: 0.6 * talkK(t, 6), smile: 0.75, brow: 0.35, gaze: [14, -4], tilt: 6 });
+          T("s7card", `scale(${(1 + 0.12 * p).toFixed(3)}) rotate(${(-3 * p).toFixed(2)})`);
+          A("s7dim", "opacity", (0.45 * sm(H.one + 0.3, C[7], t)).toFixed(2));
+        }
+        // S8: 22 of 32 light up
+        if (W(t, C[7], C[8])) {
+          X.travel("s8live", t, [[C[7], 1.04, 540, 960], [C[8], 1.0, 540, 960]], 5, 15);
+          const t0 = H.tt - 0.05, t1 = H.chose - 0.15; let n = 0;
+          for (let j = 0; j < 22; j++) { const tj = t0 + (t1 - t0) * j / 21, i = window.LIT8[j], g = sm(tj, tj + 0.08, t); if (t >= tj) n = j + 1; A(`p8g_${i}`, "opacity", g.toFixed(2)); T(`p8_${i}`, `scale(${(1 + 0.25 * X.pulse(t, [tj], 0.12)[0]).toFixed(3)})`); }
+          document.getElementById("s8n").textContent = n + (t > H.t32 ? " / 32" : "");
+          A("s8k1", "opacity", sm(t0 + 0.4, t0 + 0.6, t).toFixed(2)); A("s8k2", "opacity", sm(H.t32, H.t32 + 0.2, t).toFixed(2));
+        }
+        // S9: 22/32 glitch slam, 69% bar on LONG
+        if (W(t, C[8], C[9])) {
+          const s = t - C[8], g = s < 0.25 ? 1 : (Math.sin(t * 40) > 0.85 ? 0.6 : 0);
+          X.travel("s9live", t, [[C[8], 1.0, 540, 960], [C[9], 1.08, 540, 1020]], 5, 17);
+          T("s9n", `scale(${pop(sm(C[8], C[8] + 0.3, t)).toFixed(3)})`);
+          A("s9r", "opacity", g.toFixed(2)); A("s9c", "opacity", g.toFixed(2)); T("s9r", `translate(${(-14 * g).toFixed(1)} 0)`); T("s9c", `translate(${(14 * g).toFixed(1)} 0)`);
+          A("s9t", "opacity", sm(H.long - 0.15, H.long, t).toFixed(2)); T("s9t", `translate(540 1100) scale(${pop(sm(H.long - 0.15, H.long + 0.2, t)).toFixed(3)}) translate(-540 -1100)`);
+          A("s9b", "opacity", sm(C[8] + 0.2, C[8] + 0.35, t).toFixed(2)); A("s9bf", "width", (780 * 0.6875 * E3(sm(C[8] + 0.25, C[8] + 0.95, t))).toFixed(1));
+          document.getElementById("s9pc").textContent = Math.round(69 * E3(sm(C[8] + 0.25, C[8] + 0.95, t))) + "%";
+        }
+        // S10: WHY?! red flash, shake, speed lines
+        if (W(t, C[9], C[10])) {
+          const pp = X.pulse(t, [H.morep, H.why], 0.2)[0], [sx, sy, sr] = X.shake(t, H.why, 0.5, 18);
+          X.travel("s10live", t, [[C[9], 1.0, 540, 940], [H.why, 1.08, 560, 910], [C[10], 1.14, 570, 900]], 6, 19);
+          T("m10w", `translate(${sx.toFixed(1)} ${sy.toFixed(1)}) rotate(${sr.toFixed(2)})`);
+          mLife("m10", t, { noBlink: true, speak: 8, stress: [H.morep, H.why], act: 1.5, open: 0.45 + 0.5 * talkK(t, 8) + 0.3 * pp, smile: -0.8, brow: t > H.why ? -0.9 : 0.8, pupil: 0.7, tilt: -4 });
+          for (let i = 0; i < 30; i++) A(`s10l${i}`, "opacity", (0.55 * pp).toFixed(2));
+        }
+        // S11: X-ray head, the 90-second strip flows in and dissolves; DURATION NEGLECT
+        if (W(t, C[10], C[11])) {
+          const s = t - C[10];
+          X.travel("s11live", t, [[C[10], 1.08, 560, 900], [C[11], 0.98, 540, 960]], 5, 21);
+          for (let i = 0; i < 90; i++) { const ti = C[10] + 0.05 + i * 0.016, u = cl((t - ti) / 0.55, 0, 1), x = -600 + 560 * E3(u), y = 380 - 6 * i + (i % 3) * 10;
+            const keep = (i >= 55 && i < 62) || i >= 85, op = t < ti ? 0 : keep ? 1 : (1 - sm(0.55, 1.0, u + (t - ti > 0.55 ? (t - ti - 0.55) : 0)));
+            A(`s11k${i}`, "opacity", op.toFixed(2)); T(`s11k${i}`, `translate(${(x + (i - 45) * 3).toFixed(1)} ${(y * (1 - u) + (-110 + (i - 45) * 1.5) * u).toFixed(1)}) scale(${(1 - 0.5 * u).toFixed(3)})`); }
+          A("s11core", "opacity", (0.3 + 0.3 * Math.sin(t * 9) * 0.5 + 0.2).toFixed(2));
+          A("s11c", "opacity", sm(H.memory + 0.1, H.memory + 0.25, t).toFixed(2)); T("s11c", `translate(540 380) scale(${pop(sm(H.memory + 0.1, H.memory + 0.4, t)).toFixed(3)}) translate(-540 -380)`);
+          const cnt = sm(C[10] + 0.3, H.seconds, t); A("s11cnt", "opacity", sm(C[10] + 0.2, C[10] + 0.35, t).toFixed(2));
+          A("s11strike", "stroke-dasharray", `${(200 * sm(H.seconds - 0.1, H.seconds + 0.15, t)).toFixed(0)} 400`);
+        }
+        // S12: curves draw, the WORST pin drops on the shared peak
+        if (W(t, C[11], C[12])) {
+          X.travel("s12live", t, [[C[11], 1.0, 540, 960], [C[12], 1.03, 540, 960]], 5, 23);
+          const dr = E3(sm(C[11], H.worst - 0.1, t));
+          A("c12b", "stroke-dasharray", `${(1400 * dr).toFixed(0)} 3000`); A("c12a", "stroke-dasharray", dr < 0.99 ? `22 14` : `22 14`); A("c12a", "opacity", sm(C[11], C[11] + 0.2, t).toFixed(2));
+          A("c12a", "stroke-dashoffset", (-t * 60).toFixed(1));
+          T("c12a", ""); A("c12a", "clip-path", "");
+          const pk = sm(H.worst - 0.05, H.worst + 0.1, t); A("pk12", "opacity", pk.toFixed(2)); T("pk12i", `translate(0 ${(-120 * (1 - E3(sm(H.worst - 0.05, H.worst + 0.2, t)))).toFixed(1)}) scale(${(1 + 0.3 * X.pulse(t, [H.worst + 0.2], 0.15)[0]).toFixed(3)})`);
+          A("pkl12", "opacity", sm(H.worst + 0.05, H.worst + 0.2, t).toFixed(2)); A("lab12", "opacity", sm(C[11] + 0.6, C[11] + 0.9, t).toFixed(2));
+        }
+        // S13: END markers, then the memory bars
+        if (W(t, C[12], C[13])) {
+          X.travel("s13live", t, [[C[12], 1.03, 540, 960], [C[13], 1.0, 540, 980]], 5, 25);
+          A("c13b", "stroke-dasharray", "none"); A("c13a", "stroke-dashoffset", (-t * 60).toFixed(1)); A("pk13", "opacity", 1); A("pkl13", "opacity", (1 - sm(H.andthe, H.andthe + 0.2, t)).toFixed(2));
+          const e1 = sm(H.andthe, H.andthe + 0.15, t), e2 = sm(H.end - 0.1, H.end + 0.05, t);
+          A("en13a", "opacity", e1.toFixed(2)); A("en13b", "opacity", e2.toFixed(2)); T("en13bi", `scale(${pop(sm(H.end - 0.1, H.end + 0.25, t)).toFixed(3)})`);
+          A("enl13", "opacity", e2.toFixed(2));
+          const m = sm(H.end + 0.3, H.end + 0.42, t), mb = E3(sm(H.end + 0.32, H.end + 0.72, t)); A("mem13", "opacity", m.toFixed(2));
+          A("mb13a", "width", (600 * 0.85 * mb).toFixed(1)); A("mb13b", "width", (600 * 0.735 * mb).toFixed(1)); A("mb13t", "opacity", sm(H.end + 0.72, H.end + 0.82, t).toFixed(2));
+        }
+        // S14: hospital monitor: the trace draws, the gentler tail; chips
+        if (W(t, C[13], C[14])) {
+          X.travel("s14live", t, [[C[13], 1.0, 560, 980], [C[14], 1.06, 600, 960]], 6, 27);
+          T("s14near", `translate(${(-60 * sm(C[13], C[14], t)).toFixed(1)} 0)`);
+          const u = sm(C[13] + 0.05, H.gentler + 0.6, t); let d = ""; const n = Math.max(2, Math.floor(80 * u));
+          let lx = 0, ly = 0;
+          for (let i = 0; i <= n; i++) { const s = i / 80, x = -320 + 640 * s, base = s < 0.7 ? 0.25 + 0.6 * Math.pow(s / 0.7, 0.9) : 0.85 - 0.55 * Math.pow((s - 0.7) / 0.3, 0.8), y = 180 - 360 * base + Math.sin(i * 1.7) * 10 * (s < 0.7 ? 1 : 0.3); d += (i ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1); lx = x; ly = y; }
+          A("mon14l", "d", d); T("mon14d", `translate(${lx.toFixed(1)} ${ly.toFixed(1)})`);
+          A("s14a", "opacity", sm(H.colon - 0.1, H.colon + 0.1, t).toFixed(2)); A("s14b", "opacity", sm(H.colon + 0.4, H.colon + 0.6, t).toFixed(2));
+          A("s14c", "opacity", sm(H.gentler + 0.1, H.gentler + 0.3, t).toFixed(2)); T("s14c", `translate(790 1270) scale(${pop(sm(H.gentler + 0.1, H.gentler + 0.4, t)).toFixed(3)}) translate(-790 -1270)`);
+        }
+        // S15: echo frame: same push as frame 0, the X-ray curve over the water, END lands on 1:30
+        if (t >= C[14] - 0.05) {
+          X.travel("s15live", t, [[C[14], 1.06, 560, 980], [D, 1.0, 540, 960]], 6, 2);
+          tankLife("k15", 620, t, { wl: 96, Ht: 780, amp: 5 });
+          const x = sm(C[14] + 0.05, C[14] + 0.3, t), dr = E3(sm(C[14] + 0.1, H.kinder + 0.5, t));
+          A("s15xr", "opacity", x.toFixed(2)); A("s15cv", "stroke-dasharray", `${(900 * dr).toFixed(0)} 2000`);
+          A("s15e", "opacity", sm(H.kinder + 0.4, H.kinder + 0.55, t).toFixed(2));
+          A("s15ring", "opacity", sm(H.kinder + 0.5, H.kinder + 0.7, t).toFixed(2));
+          const sb = document.getElementById("subs"); if (sb && t >= D - 0.2) sb.style.opacity = 0;
+        }
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
+      tl.set("#c1a", { scale: 1, opacity: 1 }, 0);
+      tl.fromTo("#c1a", { scale: 1 }, { scale: 1.1, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, H.more);
+      tl.fromTo("#c15a", { scale: 1.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 29.7);
+      for (const at of [C[10], C[14]]) {
+        tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.24, ease: "power2.out", immediateRender: false }, at);
+        tl.fromTo("#scan", { y: -20, opacity: 1 }, { y: 1940, opacity: 1, duration: 0.42, ease: "power1.in", immediateRender: false }, at); tl.set("#scan", { opacity: 0 }, at + 0.43);
+      }
+      tl.fromTo("#flash", { opacity: 0.4 }, { opacity: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, H.ow);
+      tl.fromTo("#redf", { opacity: 0.45 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, H.why);
+      tl.fromTo("#flash", { opacity: 0.35 }, { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, C[8]);
+      const gr = { k: 0 };
+      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); document.getElementById("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
+      window.__timelines["main"] = tl;
+      X.tick(0);
+      tl.seek(0);
+    </script>
+  </body>
+</html>
