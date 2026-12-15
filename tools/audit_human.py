@@ -11,6 +11,8 @@ contenido sintético.
 Uso:
   python tools/audit_human.py            # últimos 10, informe en out/human_audit.md + .json
   python tools/audit_human.py -n 15
+  python tools/audit_human.py --context         # cómo viene el canal: forma de títulos, largo y forma de
+                                                # descripciones y tipo de fijado de los últimos 8 (leer ANTES de escribir)
   python tools/audit_human.py --id xr014-algo   # chequea un video nuevo contra los anteriores
                                                 # (sale con código 2 si hay un ROJO)
 Solo lee archivos del repo; no toca YouTube ni Make.
@@ -382,11 +384,51 @@ def audit(vs, focus=None):
             flag("AMARILLO", "misma combinación que el anterior", f"motor/voz/gancho {key(vs[-1])}", [vs[-1]["id"]])
     return F
 
+def context(vs):
+    """Lectura del canal antes de escribir (dueño, 14/12/2026: "ser ultra inteligente antes de publicar, ver cómo
+    venía todo, para que parezca que lo sube un humano"). Muestra lo reciente y lo que NO conviene repetir."""
+    def shape(t):
+        w = re.findall(r"[A-Za-z][A-Za-z']*", t or "")
+        if not w: return "-"
+        if any(len(x) >= 3 and x.isupper() for x in w) and not all(x.isupper() for x in w): return "MAYÚSCULA"
+        if all(x.islower() for x in w): return "minúscula"
+        big = [x for x in w if len(x) > 3]
+        if big and sum(x[0].isupper() for x in big) / len(big) > 0.85: return "Title Case"
+        return "pregunta" if (t or "").strip().endswith("?") else "oración"
+    def dlen(d):
+        n = len(re.split(r"\n\s*sources?\s*:", d or "", flags=re.I)[0])
+        return f"{'corta' if n < 450 else 'media' if n < 900 else 'larga'} ({n})"
+    def ptype(p):
+        p = (p or "").strip().lower()
+        if not p: return "-"
+        if re.search(r"\b(try (it|this)|next time you|right now|go (check|look))\b", p): return "reto"
+        if p.endswith("?"): return "pregunta"
+        if re.search(r"\b(i think|honestly|my take|unpopular)\b", p): return "opinión"
+        return "dato"
+    print("# Cómo viene el canal (últimos 8, del más viejo al más nuevo)\n")
+    print("| id | título | forma | 1.ª palabra desc. | largo desc. | fijado |")
+    print("|---|---|---|---|---|---|")
+    for v in vs:
+        fw = ((v["desc"] or "").split() or ["-"])[0]
+        print(f"| {v['id']} | {v['title']} | {shape(v['title'])} | {fw} | {dlen(v['desc'])} | {ptype(v['pinned'])} |")
+    last3 = vs[-3:]
+    print("\nPara el próximo:")
+    print("- título: NO en forma", ", ".join(sorted({shape(v['title']) for v in last3[-2:]})), "(elegir otra: minúscula / oración / MAYÚSCULA / pregunta / cita)")
+    print("- descripción: NO abrir con", ", ".join(sorted({(re.findall(r"[A-Za-z']+", (v['desc'] or '').split('\n')[0]) or ['-'])[0] for v in vs[-4:]})),
+          "| largo distinto de", ", ".join(sorted({dlen(v['desc']).split()[0] for v in last3[-2:]})))
+    pt = [ptype(v['pinned']) for v in last3]
+    print("- fijado: un tipo distinto de", pt[-1], "(pregunta / dato / reto / opinión)" + (f"; ojo, 3 seguidos de '{pt[-1]}'" if len(set(pt)) == 1 else ""))
+    print("- forma de descripción: elegir una de IDENTIDAD.md §5 distinta de las 2 últimas; escribir como persona, sin muletillas de IA.")
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("-n", type=int, default=10)
     ap.add_argument("--id")
+    ap.add_argument("--context", action="store_true")
     a = ap.parse_args()
+    if a.context:
+        context(items(8))
+        return
     vs = items(a.n, a.id)
     F = audit(vs, a.id)
     os.makedirs(OUT, exist_ok=True)

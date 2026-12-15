@@ -51,3 +51,13 @@ Escribir como alguien que le cuenta el dato a un amigo, no como un resumen de pa
 - Nunca 3 seguidos con la misma forma (`audit_human.py`: ROJO en el video nuevo). Mayúsculas en 1–2 palabras como mucho, nunca el título entero.
 - No 3 de los últimos 5 abriendo con la misma palabra ("Why…"), nada de "(aclaración entre paréntesis)" de molde (HUMAN.md §2).
 - Cambios de título de videos ya públicos: máx. 1 cada 30 días por video (HUMAN.md §3). Los programados que todavía no salieron se pueden corregir.
+
+## 7. Leer el canal antes de escribir (dueño, 14/12/2026: "ser ultra inteligente antes de publicar, ver cómo venía todo, para que parezca que lo sube un humano")
+Obligatorio en cada video nuevo y en cada reescritura, ANTES de escribir título, descripción y fijado:
+1. `python tools/audit_human.py --context`: tabla de los últimos 8 (forma de título, primera palabra y largo de descripción, tipo de fijado) y qué NO repetir.
+2. Leer enteros los títulos y descripciones de los últimos 3–4 como los vería alguien que entra al canal: ¿el nuevo se siente escrito por la misma persona pero otro día, con otro humor? Si se parece a alguno, reescribir.
+3. Elegir a propósito forma de título, forma y largo de descripción y tipo de fijado distintos de los últimos, y anotarlos en `meta.json` → `writing` (`{"title_form", "desc_form", "desc_len", "pinned_type"}`).
+4. Recién después escribir, y al final `audit_human.py --id` sin ROJO.
+
+## 8. Videos ya públicos: de a uno por semana
+`topics/REWRITE_QUEUE.json`: una tarea programada por semana, en días y horas distintos, reescribe la descripción de UN video ya público con esta guía (título solo si suena a molde y no se tocó en 30 días). Nunca varios el mismo día.
