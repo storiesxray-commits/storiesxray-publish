@@ -1,223 +1,224 @@
 {
-  "render_style": "hyperframes",
-  "language": "en-US",
-  "category": "Education",
-  "made_for_kids": false,
-  "altered_or_synthetic_realistic": false,
-  "publish_timezone": "America/New_York",
-  "platforms": [
-    "youtube"
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "title": "Waking up 2 minutes before your alarm isn't luck",
+ "description": "Alarm set for 6:00, eyes open at 5:58. If you wake up before your alarm almost every morning, it isn't a coincidence, and the reason starts about an hour before you open your eyes.\n\nBack in 1999, a sleep lab in Germany ran a simple test on 15 volunteers over three nights. One night they were told: we'll wake you at 6. On the other nights they were told 9. When people expected 6, their blood level of ACTH, a stress hormone that helps get the body ready to get up, started climbing roughly an hour ahead of time.\n\nThe sneaky part came on a night when they'd been told 9 and got woken at 6 anyway. No climb. The hormone stayed flat, because nobody in that bed was expecting to get up yet.\n\nSo your body isn't just reading the time on the nightstand. It's following the time you told yourself before you fell asleep. Kind of wild that a thought you had at 11 p.m. is still steering your hormones at 5 a.m.\n\n(The curves in the video show the shape of the result, not the lab's exact numbers.)\n\nSources:\nhttps://link.springer.com/article/10.1038/16166\nhttps://www.psychologytoday.com/us/articles/199905/the-stirring-sound-of-stress\nhttps://www.ncbi.nlm.nih.gov/pmc/articles/PMC3538054/\n\n#sleep #alarm #brain #hormones",
+ "tags": [
+  "wake up before your alarm",
+  "why do I wake up before my alarm",
+  "waking up before alarm clock",
+  "body clock",
+  "ACTH",
+  "stress hormone before waking",
+  "Born 1999 sleep study",
+  "anticipation of waking",
+  "sleep science",
+  "internal alarm clock",
+  "self-awakening",
+  "X-Ray Everyday",
+  "animated science short"
+ ],
+ "pinned_comment": "Does it happen to you on weekends too, when there's no alarm set at all? Or only on the days you have to get up?",
+ "caption_instagram": "Up at 5:58 with the alarm set for 6? Your body started an hour earlier. #sleep #brain",
+ "human_angle": "Most people blame a vague 'body clock'; this video shows the one experiment that tested it with a trick (told 9, woken at 6) and lets the viewer feel the twist: the hormone rise follows what you expect, not the time, so the alarm you set is the backup.",
+ "promise_check": "0:00 ALARM 6:00 / AWAKE 5:58 over the nightstand clock (title: waking up 2 minutes before your alarm); 0:08-0:10 first answer: the body started an hour earlier (clock rewinds to 4:58); 0:14-0:24 the 1999 lab, 15 sleepers, told 6:00, ACTH climbs about an hour before; 0:27-0:32 the trick: told 9:00, woken at 6:00, no climb, FLAT (title answered: not luck, expectation); 0:33-0:41 it's what they expected, your brain sets its own alarm; 0:41-0:47 so the phone alarm is the backup.",
+ "sources": [
+  {
+   "title": "Born, Hansen, Marshall, Mölle & Fehm (1999), 'Timing the end of nocturnal sleep', Nature 397: 29-30: anticipating the end of sleep at a set time induces a marked increase in plasma ACTH about one hour before the expected awakening, a preparatory process in anticipation of waking",
+   "url": "https://link.springer.com/article/10.1038/16166"
+  },
+  {
+   "title": "Psychology Today (May 1999), 'The Stirring Sound of Stress': 15 volunteers, three nights; told they'd be woken at 6 a.m. on one night and 9 a.m. on the other two; expecting 6, ACTH (the central stress hormone) began rising around 4:30 a.m.; those expecting 9 but roused at 6 showed no such rise",
+   "url": "https://www.psychologytoday.com/us/articles/199905/the-stirring-sound-of-stress"
+  },
+  {
+   "title": "Aritake et al. (2012), 'Increased cerebral blood flow in the right frontal lobe area during sleep precedes self-awakening in humans', BMC Neuroscience: cites Born et al. for the ACTH rise about 1 hour before anticipated sleep termination; in their own study 7 of 15 volunteers woke within 30 min of a requested 3:00 a.m.",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3538054/"
+  }
+ ],
+ "qa_words_ok": [
+  "acth",
+  "lübeck",
+  "luebeck",
+  "mölle",
+  "molle",
+  "fehm",
+  "aritake",
+  "dana",
+  "psychologytoday",
+  "ncbi",
+  "pmc"
+ ],
+ "writing": {
+  "title_form": "oración",
+  "desc_form": "(d) explicación charlada en 4 párrafos + comentario propio",
+  "desc_len": "larga",
+  "pinned_type": "pregunta"
+ },
+ "experiment": {
+  "engine": "hyperframes",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
+  "lab_id": "T01",
+  "topic_type": "sleep",
+  "duration_bucket": "long",
+  "duration_s": 47.64,
+  "x01": "none",
+  "hook_type": "clock_contradiction_over_evidence",
+  "technique": "Night Clock Ribbon + Reality Freeze X-ray + Number Glitch + Two Ledgers + Echo Frame",
+  "loop": true,
+  "cta": "none",
+  "voice": "xr8",
+  "tone": "comedy",
+  "opening": "birdseye_awake_on_pillow_led_558_vs_phone_600",
+  "ending": "echo_frame_xray_climb_into_clock",
+  "voices": [
+   "xr8",
+   "xr7"
   ],
-  "series": "X-Ray Everyday",
-  "title": "Waking up 2 minutes before your alarm isn't luck",
-  "description": "Alarm set for 6:00, eyes open at 5:58. If you wake up before your alarm almost every morning, it isn't a coincidence, and the reason starts about an hour before you open your eyes.\n\nBack in 1999, a sleep lab in Germany ran a simple test on 15 volunteers over three nights. One night they were told: we'll wake you at 6. On the other nights they were told 9. When people expected 6, their blood level of ACTH, a stress hormone that helps get the body ready to get up, started climbing roughly an hour ahead of time.\n\nThe sneaky part came on a night when they'd been told 9 and got woken at 6 anyway. No climb. The hormone stayed flat, because nobody in that bed was expecting to get up yet.\n\nSo your body isn't just reading the time on the nightstand. It's following the time you told yourself before you fell asleep. Kind of wild that a thought you had at 11 p.m. is still steering your hormones at 5 a.m.\n\n(The curves in the video show the shape of the result, not the lab's exact numbers.)\n\nSources:\nhttps://link.springer.com/article/10.1038/16166\nhttps://www.psychologytoday.com/us/articles/199905/the-stirring-sound-of-stress\nhttps://www.ncbi.nlm.nih.gov/pmc/articles/PMC3538054/\n\n#sleep #alarm #brain #hormones",
-  "tags": [
-    "wake up before your alarm",
-    "why do I wake up before my alarm",
-    "waking up before alarm clock",
-    "body clock",
-    "ACTH",
-    "stress hormone before waking",
-    "Born 1999 sleep study",
-    "anticipation of waking",
-    "sleep science",
-    "internal alarm clock",
-    "self-awakening",
-    "X-Ray Everyday",
-    "animated science short"
+  "multi_voice": true
+ },
+ "brand": {
+  "score": 89,
+  "score_detail": {
+   "identification": 5,
+   "surprise": 4,
+   "novelty": 4,
+   "evidence": 4,
+   "visual": 5,
+   "share": 5,
+   "differentiation": 4
+  },
+  "x01": "none",
+  "narrator": "xr8",
+  "technique": "Night Clock Ribbon + Reality Freeze X-ray + Number Glitch + Two Ledgers + Echo Frame",
+  "palette": "Night bedroom in indigo and violet with moonlight through blinds and a red LED clock; 1999 sleep lab in sepia film with an EEG chart recorder; red safelight for the whispered trick; dawn in peach and plum for BACKUP; graphite + X-Ray Mint for the body (hormone, ribbon, X-ray head); coral for 'flat' and the told-9 night; pink for Dana's captions",
+  "voices": {
+   "narrator": "xr8",
+   "dana": "xr7"
+  },
+  "craft_score": {
+   "rounds": [
+    8.0,
+    8.1,
+    8.55
+   ],
+   "final": 8.55,
+   "verdict": "Three fresh reviewers. R1 FAIL 8.0 (typography 6): Dana's subtitle on her chin at 'An HOUR?!' and 'Flat.' on the flat line; nits: EXPECTED cards entering late, STILL ASLEEP / NOT THE TIME pills outside x 90-930, small chart labels -> close-up reframed higher, FLAT chart lifted, cards dealt in before the cut and scaled, pills moved, TOLD labels enlarged. R2 FAIL 8.1 (typography 7): NOT THE TIME pill over Dana's eyes at 34.5 s -> pill moved above her hair, struck clock moved inside the safe area, big ACTH moved to the top. R3 PASS 8.55 (hook 8.5, clarity 9, reveal 8, writing 8.5, direction 8, type 8.5, Exi 10, sound 8 unheard, ending 9, share 8); nits left: strike line drawn over Dana's shoulder at 34.5 s, hair edge cut on the BACKUP punch, FLAT stamp / THE TRICK pill briefly above y 288 during camera moves, foreground 5:58 behind the 'Two minutes' subtitle, the TOLD 9:00 bell shot is the plainest, 2 MIN EARLY pill close to HOW?!. In-house before review: hook title vs nightstand overlap and frame-0 subtitle on the face fixed; dynamics gate failed 6 renders (5.9-6.3 events/10 s, gaps 3.4-4.8 s) -> motivated exposure blooms and reframes on stressed beats until 6.9 events/10 s, max gap 2.4 s, 28% still."
+  }
+ },
+ "everyday": {
+  "concept": "People who expected to be woken at 6:00 showed a rise of the stress hormone ACTH about an hour before; told 9:00 but woken at 6:00, no rise. The body prepares for the wake-up time it expects (Born et al., 1999, Nature).",
+  "emotion": "'again?!', then 'an hour?! I was asleep', then 'ok, body clock', then the trick, then 'it's what they expected', then 'my alarm is the backup'",
+  "question": "Why do you wake up right before your alarm?",
+  "phenomenon": "Anticipatory ACTH rise before an expected awakening",
+  "evidence": [
+   "https://link.springer.com/article/10.1038/16166",
+   "https://www.psychologytoday.com/us/articles/199905/the-stirring-sound-of-stress"
   ],
-  "pinned_comment": "Does it happen to you on weekends too, when there's no alarm set at all? Or only on the days you have to get up?",
-  "caption_instagram": "Up at 5:58 with the alarm set for 6? Your body started an hour earlier. #sleep #brain",
-  "human_angle": "Most people blame a vague 'body clock'; this video shows the one experiment that tested it with a trick (told 9, woken at 6) and lets the viewer feel the twist: the hormone rise follows what you expect, not the time, so the alarm you set is the backup.",
-  "promise_check": "0:00 ALARM 6:00 / AWAKE 5:58 over the nightstand clock (title: waking up 2 minutes before your alarm); 0:08-0:10 first answer: the body started an hour earlier (clock rewinds to 4:58); 0:14-0:24 the 1999 lab, 15 sleepers, told 6:00, ACTH climbs about an hour before; 0:27-0:32 the trick: told 9:00, woken at 6:00, no climb, FLAT (title answered: not luck, expectation); 0:33-0:41 it's what they expected, your brain sets its own alarm; 0:41-0:47 so the phone alarm is the backup.",
-  "sources": [
-    {
-      "title": "Born, Hansen, Marshall, Mölle & Fehm (1999), 'Timing the end of nocturnal sleep', Nature 397: 29-30: anticipating the end of sleep at a set time induces a marked increase in plasma ACTH about one hour before the expected awakening, a preparatory process in anticipation of waking",
-      "url": "https://link.springer.com/article/10.1038/16166"
-    },
-    {
-      "title": "Psychology Today (May 1999), 'The Stirring Sound of Stress': 15 volunteers, three nights; told they'd be woken at 6 a.m. on one night and 9 a.m. on the other two; expecting 6, ACTH (the central stress hormone) began rising around 4:30 a.m.; those expecting 9 but roused at 6 showed no such rise",
-      "url": "https://www.psychologytoday.com/us/articles/199905/the-stirring-sound-of-stress"
-    },
-    {
-      "title": "Aritake et al. (2012), 'Increased cerebral blood flow in the right frontal lobe area during sleep precedes self-awakening in humans', BMC Neuroscience: cites Born et al. for the ACTH rise about 1 hour before anticipated sleep termination; in their own study 7 of 15 volunteers woke within 30 min of a requested 3:00 a.m.",
-      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3538054/"
-    }
+  "closing_line": "Yours just rings second.",
+  "human_angle": "Your body follows the time you expect to wake, not the clock."
+ },
+ "seo": {
+  "keyword": "wake up before your alarm",
+  "playlist": "X-Ray Everyday: your body's hidden timers",
+  "title_alts": [
+   "Why you wake up right before your alarm",
+   "Your body heard you set the alarm"
   ],
-  "qa_words_ok": [
-    "acth",
-    "lübeck",
-    "luebeck",
-    "mölle",
-    "molle",
-    "fehm",
-    "aritake",
-    "dana",
-    "psychologytoday",
-    "ncbi",
-    "pmc"
+  "questions": [
+   {
+    "q": "Why do I wake up right before my alarm?",
+    "a": "When you expect to wake at a set time, your body starts raising the stress hormone ACTH about an hour before (Born et al., 1999, Nature), preparing you to wake."
+   },
+   {
+    "q": "Does the body know when the alarm will ring?",
+    "a": "It follows what you expect: volunteers told 9:00 but woken at 6:00 showed no early hormone rise, while those expecting 6:00 did."
+   },
+   {
+    "q": "What is ACTH?",
+    "a": "Adrenocorticotropic hormone, released by the pituitary; it tells the adrenal glands to release cortisol and is often called a stress hormone."
+   }
   ],
-  "writing": {
-    "title_form": "oración",
-    "desc_form": "(d) explicación charlada en 4 párrafos + comentario propio",
-    "desc_len": "larga",
-    "pinned_type": "pregunta"
-  },
-  "experiment": {
-    "engine": "hyperframes",
-    "universe": "X-Ray Everyday",
-    "format": "lab",
-    "lab_id": "T01",
-    "topic_type": "sleep",
-    "duration_bucket": "long",
-    "duration_s": 47.64,
-    "x01": "none",
-    "hook_type": "clock_contradiction_over_evidence",
-    "technique": "Night Clock Ribbon + Reality Freeze X-ray + Number Glitch + Two Ledgers + Echo Frame",
-    "loop": true,
-    "cta": "none",
-    "voice": "xr8",
-    "tone": "comedy",
-    "opening": "birdseye_awake_on_pillow_led_558_vs_phone_600",
-    "ending": "echo_frame_xray_climb_into_clock",
-    "voices": [
-      "xr8",
-      "xr7"
-    ],
-    "multi_voice": true
-  },
-  "brand": {
-    "score": 89,
-    "score_detail": {
-      "identification": 5,
-      "surprise": 4,
-      "novelty": 4,
-      "evidence": 4,
-      "visual": 5,
-      "share": 5,
-      "differentiation": 4
-    },
-    "x01": "none",
-    "narrator": "xr8",
-    "technique": "Night Clock Ribbon + Reality Freeze X-ray + Number Glitch + Two Ledgers + Echo Frame",
-    "palette": "Night bedroom in indigo and violet with moonlight through blinds and a red LED clock; 1999 sleep lab in sepia film with an EEG chart recorder; red safelight for the whispered trick; dawn in peach and plum for BACKUP; graphite + X-Ray Mint for the body (hormone, ribbon, X-ray head); coral for 'flat' and the told-9 night; pink for Dana's captions",
-    "voices": {
-      "narrator": "xr8",
-      "dana": "xr7"
-    },
-    "craft_score": {
-      "rounds": [
-        8.0,
-        8.1,
-        8.55
-      ],
-      "final": 8.55,
-      "verdict": "Three fresh reviewers. R1 FAIL 8.0 (typography 6): Dana's subtitle on her chin at 'An HOUR?!' and 'Flat.' on the flat line; nits: EXPECTED cards entering late, STILL ASLEEP / NOT THE TIME pills outside x 90-930, small chart labels -> close-up reframed higher, FLAT chart lifted, cards dealt in before the cut and scaled, pills moved, TOLD labels enlarged. R2 FAIL 8.1 (typography 7): NOT THE TIME pill over Dana's eyes at 34.5 s -> pill moved above her hair, struck clock moved inside the safe area, big ACTH moved to the top. R3 PASS 8.55 (hook 8.5, clarity 9, reveal 8, writing 8.5, direction 8, type 8.5, Exi 10, sound 8 unheard, ending 9, share 8); nits left: strike line drawn over Dana's shoulder at 34.5 s, hair edge cut on the BACKUP punch, FLAT stamp / THE TRICK pill briefly above y 288 during camera moves, foreground 5:58 behind the 'Two minutes' subtitle, the TOLD 9:00 bell shot is the plainest, 2 MIN EARLY pill close to HOW?!. In-house before review: hook title vs nightstand overlap and frame-0 subtitle on the face fixed; dynamics gate failed 6 renders (5.9-6.3 events/10 s, gaps 3.4-4.8 s) -> motivated exposure blooms and reframes on stressed beats until 6.9 events/10 s, max gap 2.4 s, 28% still."
-    }
-  },
-  "everyday": {
-    "concept": "People who expected to be woken at 6:00 showed a rise of the stress hormone ACTH about an hour before; told 9:00 but woken at 6:00, no rise. The body prepares for the wake-up time it expects (Born et al., 1999, Nature).",
-    "emotion": "'again?!', then 'an hour?! I was asleep', then 'ok, body clock', then the trick, then 'it's what they expected', then 'my alarm is the backup'",
-    "question": "Why do you wake up right before your alarm?",
-    "phenomenon": "Anticipatory ACTH rise before an expected awakening",
-    "evidence": [
-      "https://link.springer.com/article/10.1038/16166",
-      "https://www.psychologytoday.com/us/articles/199905/the-stirring-sound-of-stress"
-    ],
-    "closing_line": "Yours just rings second.",
-    "human_angle": "Your body follows the time you expect to wake, not the clock."
-  },
-  "seo": {
-    "keyword": "wake up before your alarm",
-    "playlist": "X-Ray Everyday: your body's hidden timers",
-    "title_alts": [
-      "Why you wake up right before your alarm",
-      "Your body heard you set the alarm"
-    ],
-    "questions": [
-      {
-        "q": "Why do I wake up right before my alarm?",
-        "a": "When you expect to wake at a set time, your body starts raising the stress hormone ACTH about an hour before (Born et al., 1999, Nature), preparing you to wake."
-      },
-      {
-        "q": "Does the body know when the alarm will ring?",
-        "a": "It follows what you expect: volunteers told 9:00 but woken at 6:00 showed no early hormone rise, while those expecting 6:00 did."
-      },
-      {
-        "q": "What is ACTH?",
-        "a": "Adrenocorticotropic hormone, released by the pituitary; it tells the adrenal glands to release cortisol and is often called a stress hormone."
-      }
-    ],
-    "demand": [
-      {
-        "query": "why do i wake up before my alarm",
-        "evidence": "Common question covered by NPR (2022) citing Born et al. 1999",
-        "url": "https://link.springer.com/article/10.1038/16166"
-      }
-    ]
-  },
-  "thumbnail": {
-    "time": 47.3,
-    "zoom": 1.0,
-    "focus": [
-      0.5,
-      0.55
-    ],
-    "protect": [
-      240,
-      600,
-      880,
-      1450
-    ],
-    "circle": false,
-    "rays": false,
-    "badge": false,
-    "glow": false,
-    "font": "anton",
-    "tilt": -3,
-    "text_y": 190,
-    "band": 140,
+  "demand": [
+   {
+    "query": "why do i wake up before my alarm",
+    "evidence": "Common question covered by NPR (2022) citing Born et al. 1999",
+    "url": "https://link.springer.com/article/10.1038/16166"
+   }
+  ]
+ },
+ "thumbnail": {
+  "time": 47.3,
+  "zoom": 1.0,
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "protect": [
+   240,
+   600,
+   880,
+   1450
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "anton",
+  "tilt": -3,
+  "text_y": 190,
+  "band": 140,
+  "lines": [
+   {
+    "text": "UP AT 5:58"
+   },
+   {
+    "text": "AGAIN?!",
+    "color": "#86E8DB"
+   }
+  ],
+  "variants": [
+   {},
+   {
     "lines": [
-      {
-        "text": "UP AT 5:58"
-      },
-      {
-        "text": "AGAIN?!",
-        "color": "#86E8DB"
-      }
-    ],
-    "variants": [
-      {},
-      {
-        "lines": [
-          {
-            "text": "ALARM 6:00"
-          },
-          {
-            "text": "BODY 5:00",
-            "color": "#86E8DB"
-          }
-        ]
-      },
-      {
-        "lines": [
-          {
-            "text": "YOUR ALARM"
-          },
-          {
-            "text": "IS THE BACKUP",
-            "color": "#86E8DB"
-          }
-        ]
-      }
-    ],
-    "pick": 0,
-    "saturation": 1.08,
-    "contrast": 1.06,
-    "design_note": "Owner 11/12/2026 'identity, not automated': same family (real frame from the video, thick white text + one brand accent); element chosen for this topic: the echo frame from above, red LED 5:58 next to the phone alarm 6:00 with the mint X-ray glow already lit in her chest and the climb reaching the clock (xr053 ring+check, xr052 reticle, xr051 numbered pieces). Anton at the top, tilted -3, because xr053 was Space Grotesk top untilted and xr052 Anton lower third."
-  },
-  "id": "xr054-alarm-before",
-  "duration_s": 47.67,
-  "status": "ready",
-  "publish_time_local": "21:39"
+     {
+      "text": "ALARM 6:00"
+     },
+     {
+      "text": "BODY 5:00",
+      "color": "#86E8DB"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "text": "YOUR ALARM"
+     },
+     {
+      "text": "IS THE BACKUP",
+      "color": "#86E8DB"
+     }
+    ]
+   }
+  ],
+  "pick": 0,
+  "saturation": 1.08,
+  "contrast": 1.06,
+  "design_note": "Owner 11/12/2026 'identity, not automated': same family (real frame from the video, thick white text + one brand accent); element chosen for this topic: the echo frame from above, red LED 5:58 next to the phone alarm 6:00 with the mint X-ray glow already lit in her chest and the climb reaching the clock (xr053 ring+check, xr052 reticle, xr051 numbered pieces). Anton at the top, tilted -3, because xr053 was Space Grotesk top untilted and xr052 Anton lower third."
+ },
+ "id": "xr054-alarm-before",
+ "duration_s": 47.67,
+ "status": "hold",
+ "publish_time_local": "21:39",
+ "hold_reason": "owner rule CERO DESTELLOS (15/12/2026) landed during this run: this cut uses full-screen blooms; being redone with inserts and real camera moves in the same run"
 }
