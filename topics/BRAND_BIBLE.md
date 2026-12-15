@@ -1,5 +1,7 @@
 # Brand Bible Stories X-Ray (dueño, 4/12/2026)
 
+> **14/12/2026: identidad sin personaje y blindaje anti-plantilla en `topics/IDENTIDAD.md` (gana sobre este archivo).**
+
 Documento completo para la dueña: https://claude.ai/artifact/QbKRoK3azuxQj9ZCWD7oFF
 Este archivo es la versión operativa para la producción automática. **Estándar de ejecución obligatorio: `topics/CRAFT.md`** (gancho, retención, escritura, viralización, suscripción, actuación de Exi, dirección visual, tipografía, sonido y rúbrica de calidad suprema). Gana sobre el formato Useless Facts (§0b viejo de AUTOPILOT). HUMAN.md, QUALITY.md y las reglas de honestidad siguen ganando sobre todo.
 
@@ -38,7 +40,7 @@ Reality (escena cotidiana creíble) → Break (algo detiene el tiempo) → X-Ray
 2. Loop: la última imagen conecta con la primera.
 3. Cierre que abre la pregunta siguiente del mismo universo ("And that's also why…"), sin prometer un video que no existe.
 4. Pedido de suscripción: 1 de cada 3 videos, nunca 2 seguidos, solo después de la revelación y con un motivo concreto (el próximo tema), en las formas a/b/c/d de CRAFT.md §5 (Exi solo si ya estaba en ese video).
-5. Comentario fijado: invitar a proponer situaciones ("What happens to you that we should X-ray next?").
+5. Comentario fijado: rotar pregunta / dato extra / reto / opinión, escrito para ese video (`topics/IDENTIDAD.md` §2, 14/12/2026). Nunca la misma invitación fija.
 
 > **4/12/2026, dueño: Exi queda FUERA de todos los videos ("no suma"). Esta sección queda solo como referencia por si se crea un formato propio para él. Ver CLAUDE.md.**
 

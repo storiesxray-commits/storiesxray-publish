@@ -281,6 +281,61 @@ def audit(vs, focus=None):
             flag(lvl, "consejo en tema sensible", f"\"{ADVICE.search(text).group(0)}\": un narrador IA no da consejos de salud/dinero; reescribir o sensitive_review", [v["id"]])
         elif focus and SENS.search(text) and not v["sensitive_review"]:
             flag("AMARILLO", "tema sensible", f"\"{SENS.search(text).group(0)}\": tono de curiosidad, fuentes serias, nada de 'experto'", [v["id"]])
+    # 7. Metadatos únicos de verdad (dueño, 14/12/2026: "todos los videos con diversos tipos de comentarios,
+    #    descripciones y cosas así; no quiero que YouTube me baje nada"). Las reglas de arriba miran las primeras
+    #    palabras; esto mira el texto entero y la forma.
+    def body(d):  # descripción sin bloque de fuentes, links ni hashtags
+        d = re.split(r"\n\s*sources?\s*:", d or "", flags=re.I)[0]
+        return re.sub(r"https?://\S+|#\w+", "", d).lower()
+    def shingles(t, k):
+        w = re.findall(r"[a-z0-9']+", t or "")
+        return {" ".join(w[i:i + k]) for i in range(len(w) - k + 1)}
+    def jac(a, b):
+        return len(a & b) / len(a | b) if a and b else 0.0
+    pool = items(30, focus) if focus else vs
+    tgt = {focus} if focus else {v["id"] for v in pool}
+    for a, b in combinations(pool, 2):
+        if not ({a["id"], b["id"]} & tgt):
+            continue
+        dj = jac(shingles(body(a["desc"]), 4), shingles(body(b["desc"]), 4))
+        if dj > 0.12:
+            flag("ROJO" if dj > 0.2 else "AMARILLO", "descripciones parecidas en el texto",
+                 f"{dj:.2f} de frases de 4 palabras en común (máx. 0,12): reescribir con otras palabras y otra forma", [a["id"], b["id"]])
+        pj = jac(shingles(a["pinned"].lower(), 3), shingles(b["pinned"].lower(), 3))
+        if pj > 0.25:
+            flag("ROJO", "comentarios fijados parecidos", f"{pj:.2f} en común (máx. 0,25)", [a["id"], b["id"]])
+    # forma de la primera línea de la descripción: no 3 de los últimos 5 con la misma primera palabra
+    # (14/12/2026: xr047–xr052 arrancan casi todas con "Why …?"). La keyword puede ir en la primera línea sin abrirla.
+    fw = lambda v: (re.findall(r"[a-z']+", (v["desc"] or "").split("\n")[0].lower()) or [""])[0]
+    c = Counter(fw(v) for v in last5)
+    for w, cnt in c.items():
+        if w and cnt >= 3:
+            flag("ROJO", "descripciones que abren con la misma palabra",
+                 f"\"{w.capitalize()} …\" en {cnt} de los últimos 5 (máx. 2): abrir con la escena, un dato, una cifra o una frase corta, y meter la keyword después",
+                 [v["id"] for v in last5 if fw(v) == w])
+    tw = lambda v: (re.findall(r"[a-z']+", (v["title"] or "").lower()) or [""])[0]
+    c = Counter(tw(v) for v in last5)
+    for w, cnt in c.items():
+        if w in ("why", "how", "what", "this", "your", "you", "the") and cnt >= 3:
+            flag("AMARILLO", "títulos que abren con la misma palabra", f"\"{w}\" en {cnt} de los últimos 5", [v["id"] for v in last5 if tw(v) == w])
+    # tipo de comentario fijado: rotar pregunta / dato extra / reto "probalo" / opinión. Máx. 3 seguidos del mismo tipo.
+    def ptype(p):
+        p = (p or "").strip().lower()
+        if not p: return ""
+        if re.search(r"\b(try (it|this)|next time you|right now|go (check|look))\b", p): return "reto"
+        if p.endswith("?"): return "pregunta"
+        if re.search(r"\b(i think|honestly|my take|unpopular)\b", p): return "opinión"
+        return "dato"
+    seq = [(v["id"], ptype(v["pinned"])) for v in vs if v["pinned"]]
+    runs4 = [seq[i:i + 4] for i in range(len(seq) - 3) if seq[i][1] and all(t == seq[i][1] for _, t in seq[i:i + 4])]
+    for win in runs4[-1:]:  # solo la racha más reciente
+        if True:
+            flag("ROJO" if focus else "AMARILLO", "comentarios fijados del mismo tipo",
+                 f"4 seguidos de tipo '{win[0][1]}' (HUMAN.md §2: máx. 3): rotar pregunta / dato extra / reto / opinión", [x[0] for x in win])
+    # nunca prometer otro video (dueño, 11/12/2026: cada video es completo)
+    for v in vs:
+        if re.search(r"\b(tomorrow|part (2|two)|next video|next episode|coming soon|stay tuned)\b", (v["pinned"] + " " + v["desc"]).lower()):
+            flag(lvl, "promete otro video", "fijado o descripción con 'tomorrow / part 2 / next video': cada video es completo", [v["id"]])
     # 6. Plantilla en producción: el video nuevo no puede repetir motor+voz+gancho del anterior.
     if focus and len(vs) >= 2:
         key = lambda v: (v["style"], str(v["exp"].get("voice")), str(v["exp"].get("hook_type")))

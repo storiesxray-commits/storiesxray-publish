@@ -5,7 +5,7 @@ Objetivo: que cada video se encuentre no solo en el feed de Shorts sino también
 ## 1. En cada video (lo controla `tools/seo.py`; si falla, `handoff.py` pone `hold`)
 Bloque `seo` en `meta.json`:
 - `keyword`: la frase exacta que escribiría alguien en EE. UU. (ortografía y vocabulario de EE. UU.: "color", "fall", "apartment", "cell phone"). Buscar la frase con autocompletado de YouTube/Google en la cabeza: preguntas ("why does…", "what happened…") o nombre propio + hecho.
-- El título contiene la keyword (o casi toda) y sigue siendo un gancho; la primera línea de la descripción también.
+- El título contiene la keyword (o casi toda) y sigue siendo un gancho; la primera línea de la descripción también. La keyword no tiene que ABRIR la primera línea: no 3 de los últimos 5 descripciones con la misma primera palabra (`topics/IDENTIDAD.md`).
 - Las palabras de la keyword van en los primeros 150 caracteres de la descripción (es lo que se ve en la búsqueda).
 - `tags`: 10 a 20; el primero es la keyword; al menos 2 de cola larga (4+ palabras); total < 500 caracteres.
 - 3 a 5 hashtags en la descripción.

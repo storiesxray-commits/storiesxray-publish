@@ -9,6 +9,7 @@ YouTube desmonetiza 3 cosas: (1) genérico/repetitivo/plantilla, (2) insatisfact
 - ≥ 2 fuentes https en `sources` y en la descripción.
 - `promise_check`: dónde el video cumple lo que prometen título y miniatura.
 - Consejos de salud/dinero/inversión en guion, título o descripción → ROJO salvo `sensitive_review`.
+- Metadatos únicos (14/12/2026, `topics/IDENTIDAD.md`): parecido de texto de descripciones y fijados contra los últimos 30, primera palabra de la descripción, tipo de fijado rotando, nada de "tomorrow/part 2".
 - Miniaturas casi iguales, fórmulas repetidas, misma combinación motor/voz/gancho que el anterior (AMARILLO/ROJO según HUMAN.md).
 
 ## Criterio (lo decide quien escribe el guion)
