@@ -221,5 +221,6 @@
   "saturation": 1.08,
   "contrast": 1.06,
   "design_note": "Owner 11/12/2026 'identity, not automated': same family (real frame from the video, thick white text + one brand accent); element chosen for this topic: the mint ring + check already locked on the 1:30 timer (the longer, more painful trial), the contradiction readable without words; Space Grotesk on top with a coral accent, because xr052 was Anton lower third and xr051 SG top tilted (no 3 in a row in the same zone)."
- }
+ },
+ "post_upload_fix": "15/12/2026, owner: the uploaded version (YouTube i5YTDlCzB08, scheduled 17/12 20:50 ET) has full-screen mint/white light flashes on stressed beats and a white flash on the X-ray scans, added to pass the dynamics gate; owner rejected them ('se ven como destellos blancos a propósito'). Owner chose to KEEP the scheduled upload untouched (no re-upload). The source in videos/ is the corrected version: no flashes at all (CERO DESTELLOS rule), rhythm from live-layer cut-ins and snap zooms, area fill under the curves, brighter hospital room; dynamics 6.6 events/10 s, max gap 2.95 s, 38% still; fresh reviewer PASS 8.5. publish/ was left as the uploaded package on purpose so Make does not re-ingest it."
 }
