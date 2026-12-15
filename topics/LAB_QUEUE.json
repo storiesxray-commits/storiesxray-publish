@@ -600,9 +600,11 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "",
-   "status": "todo",
+   "status": "claimed",
    "novelty": 5,
-   "system3": "pasa revisión 13/12/2026"
+   "system3": "pasa revisión 13/12/2026",
+   "claimed_by": "xr053",
+   "claimed_at": "2026-12-15T01:40:00Z"
   },
   {
    "rank": 7.7,
