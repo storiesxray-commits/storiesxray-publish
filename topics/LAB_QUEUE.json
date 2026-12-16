@@ -373,9 +373,11 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Fiestas: sobras",
-   "status": "todo",
+   "status": "claimed",
    "novelty": 4,
-   "system3": "pasa revisión 13/12/2026"
+   "system3": "pasa revisión 13/12/2026",
+   "claimed_by": "xr055",
+   "claimed_at": "2026-12-16T03:40:00Z"
   },
   {
    "rank": 21,
