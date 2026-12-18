@@ -27,12 +27,18 @@ def assemble(dst, clean=False):
     # can opt out per subtree with data-motion-blur="off" or set its own attributes on #root.
     if not a.no_blur and 'id="root"' in html and "data-motion-blur=" not in html.split('id="root"', 1)[1].split(">", 1)[0]:
         html = html.replace('id="root"', 'id="root" data-motion-blur="on" data-motion-blur-shutter="180" data-motion-blur-events="on"', 1)
+    st = None if clean or not os.path.exists(f"{OUT}/sting.json") else json.load(open(f"{OUT}/sting.json"))
+    if st:   # brand sting (owner 18/12/2026), drawn above the scenes and below the subtitles (#subs z-index 32)
+        inj = ('<style>@font-face{font-family:"XRSG";src:url("assets/fonts/SpaceGrotesk-700.ttf");font-weight:700}'
+               '#xrsting{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:31;pointer-events:none;visibility:hidden}</style>'
+               f'<script src="assets/sting.js"></script><script>XR.sting({json.dumps(st)});</script>')
+        html = html.replace("</body>", inj + "\n</body>", 1) if "</body>" in html else html + inj
     open(f"{dst}/index.html", "w", encoding="utf-8").write(html)
     for extra in os.listdir(f"{V}/hyperframes"):
         if extra not in ("index.html", "shots.json"):
             s = f"{V}/hyperframes/{extra}"
             (shutil.copytree if os.path.isdir(s) else shutil.copy)(s, f"{dst}/assets/{extra}")
-    shutil.copy(f"{ENG}/lib.js", f"{dst}/assets/lib.js"); shutil.copy(f"{ENG}/grain.png", f"{dst}/assets/grain.png")
+    shutil.copy(f"{ENG}/lib.js", f"{dst}/assets/lib.js"); shutil.copy(f"{ENG}/sting.js", f"{dst}/assets/sting.js"); shutil.copy(f"{ENG}/grain.png", f"{dst}/assets/grain.png")
     shutil.copy(f"{ENG}/hyperframes.json", f"{dst}/hyperframes.json")
     shutil.copy(f"{ROOT}/node_modules/gsap/dist/gsap.min.js", f"{dst}/assets/gsap.min.js")
     shutil.copy(f"{ROOT}/assets/fonts/Anton-Regular.ttf", f"{dst}/assets/fonts/Anton-Regular.ttf")
@@ -49,6 +55,33 @@ def assemble(dst, clean=False):
         if clean: f.write("window.XR_CLEAN=true;document.documentElement.classList.add('clean');\n")
     if os.path.exists(f"{OUT}/mix.wav"): shutil.copy(f"{OUT}/mix.wav", f"{dst}/assets/mix.wav")
     json.dump({"id": VID, "name": VID}, open(f"{dst}/meta.json", "w"))
+
+def sting_plan():
+    """Brand sting (owner 18/12/2026): the channel X, super animated, ~1.3 s right before the payoff.
+    meta.json "brand_sting": false (off) | {"at": s, "dur": 1.3, "entry": 0-2, "exit": 0-1}. Without "at" it is placed so the
+    X leaves exactly as the payoff line starts (the sentence where xr3.json's macroloop closes). Never before 5.5 s
+    (SYSTEM_3 §3: no logo on the first frame / intro). Entry and exit variants come from the id so it never looks stamped.
+    Writes out/<id>/sting.json (mix.py adds its whoosh/impact/scan/blip) or removes it."""
+    f = f"{OUT}/sting.json"
+    if os.path.exists(f): os.remove(f)
+    meta = json.load(open(f"{V}/meta.json")); cfg = meta.get("brand_sting", {})
+    if cfg is False: return None
+    cfg = dict(cfg) if isinstance(cfg, dict) else {}
+    tm = json.load(open(f"{OUT}/timing.json")); D = float(cfg.get("dur", 1.3))
+    if "at" not in cfg:
+        try: x3 = json.load(open(f"{V}/xr3.json"))
+        except FileNotFoundError: return None                     # videos before System 3.0: no sting unless asked
+        close = next((l.get("close_s") for l in x3.get("loops", []) if l.get("type") == "macro"), None)
+        if not isinstance(close, (int, float)): return None
+        sents = [(s_["words"][0]["s"], s_["words"][-1]["e"]) for s_ in tm["sentences"] if s_.get("words")]
+        starts = [a_ for a_, b_ in sents if a_ <= close + 0.05]
+        if not starts: return None
+        cfg["at"] = round(max(starts) - D + 0.12, 3)                # X exits as the payoff line begins
+    h = sum(ord(c) * (i + 7) for i, c in enumerate(VID))
+    cfg.setdefault("entry", h % 3); cfg.setdefault("exit", (h // 3) % 2)
+    cfg.update(at=round(max(5.5, float(cfg["at"])), 3), dur=D)
+    if cfg["at"] + D > tm["total"]: return None
+    json.dump(cfg, open(f, "w"), indent=1); print("brand sting:", cfg); return cfg
 
 def shots_file():
     sh = json.load(open(f"{V}/hyperframes/shots.json")); tm = json.load(open(f"{OUT}/timing.json"))
@@ -70,6 +103,7 @@ if a.mode == "clean":
 t0 = time.time()
 if not a.skip_voice: run(PY, "tools/voice.py", VID)
 shots_file()
+sting_plan()
 run(PY, "tools/mix.py", VID)
 assemble(HF)
 run(HFBIN, "lint", cwd=HF)

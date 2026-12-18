@@ -55,3 +55,8 @@ El personaje de la marca va en 3D real con `assets/x01.bundle.js` (lo copia `hf_
 - `XR.pulseS(t, tiempos, decay, attack)`: pulso con subida suave; `personLife` ya lo usa para actuar al hablar.
 - Cámara: usar un `glide` como el de `videos/xr053-ice-water-choice/hyperframes/index.html` (cada movimiento parte de la posición real de la cámara); no usar `XR.punch` (salta y rebota).
 
+
+## Placa del logo antes del payoff (18/12/2026)
+- `sting.js` (lo copia e inyecta `hf_build.py`; no hace falta tocar el `index.html`): `XR.sting({at, dur, entry, exit})`. La X del canal entra (0: chocan desde arriba/abajo a la izquierda, 1: cruzadas desde abajo, 2: gira desde el centro), la línea menta radiografía la mitad derecha, late el punto rojo, aparece "STORIES X-RAY" arriba de la X, y sale (0: atraviesa la cámara, 1: gira y se aleja). z-index 31: debajo de `#subs` (32). No aparece en los cuadros limpios de la miniatura.
+- Momento: automático desde `xr3.json` (termina cuando arranca la frase donde cierra el macroloop) o `meta.json` `"brand_sting": {"at": 31.2}`; `false` la apaga. Plan escrito en `out/<id>/sting.json`; `mix.py` le suma whoosh, golpe, zap del escaneo y blip del punto rojo.
+- Revisar con `--stills` en `at+0.25`, `at+0.7` y `at+1.1`.

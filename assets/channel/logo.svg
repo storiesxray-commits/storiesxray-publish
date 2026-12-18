@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-400 -400 800 800" width="800" height="800">
+<!-- Stories X-Ray logo (redrawn 18/12/2026 from the YouTube avatar): left half solid silver, right half x-rayed in mint, red dot. -->
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfbf8"/><stop offset=".55" stop-color="#dcdcd6"/><stop offset="1" stop-color="#a5a6a1"/></linearGradient>
+<filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="l"><rect x="-400" y="-400" width="400" height="800"/></clipPath><clipPath id="r"><rect x="0" y="-400" width="400" height="800"/></clipPath></defs>
+<circle r="390" fill="#05090c"/><circle r="372" fill="none" stroke="#5CE6EE" stroke-width="4" opacity=".55" filter="url(#g)"/>
+<g clip-path="url(#l)"><rect x="-260" y="-62" width="520" height="124" rx="62" fill="url(#s)" transform="rotate(-45)"/><rect x="-260" y="-62" width="520" height="124" rx="62" fill="url(#s)" transform="rotate(45)"/></g>
+<g clip-path="url(#r)" fill="none" stroke="#5CE6EE">
+<g transform="rotate(-45)"><rect x="-260" y="-62" width="520" height="124" rx="62" fill="#0a2a33" stroke-width="7" filter="url(#g)"/><path d="M0 0 H178" stroke="#9FF6EE" stroke-width="3.5"/><circle cx="196" r="19" fill="#ff3434" stroke="#ffd9d9" stroke-width="3.5"/></g>
+<g transform="rotate(45)"><rect x="-260" y="-62" width="520" height="124" rx="62" fill="#0a2a33" fill-opacity=".6" stroke-width="7" filter="url(#g)"/><path d="M0 0 H178" stroke="#9FF6EE" stroke-width="3.5"/><circle cx="196" r="17" fill="#06161b" stroke="#9FF6EE" stroke-width="4.5"/></g></g>
+</svg>

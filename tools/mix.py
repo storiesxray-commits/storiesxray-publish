@@ -67,6 +67,12 @@ MUSIC = dict(tension_start=10.0, tension_len=24.0, resolve=None, dip=None, dip_w
 ns = dict(globals()); code = open(f"{ROOT}/videos/{VID}/sound.py").read()
 code = "\n".join(l for l in code.split("\n") if not l.startswith("cuts=["))   # cut times now come from the shot list
 exec(code, ns); MUSIC = ns["MUSIC"]
+# brand sting (owner 18/12/2026, written by hf_build.py): bars fly in, crash, scan zap, red-dot blip, exit whoosh
+if os.path.exists(f"{OUT}/sting.json"):
+    _s = json.load(open(f"{OUT}/sting.json")); _a = _s["at"]
+    put(whoosh(0.3), _a - 0.06, 0.045, pan=-0.35); put(whoosh(0.3), _a - 0.02, 0.035, pan=0.35)
+    put(thump(58, 0.45), _a + 0.24, 0.09); put(glass(), _a + 0.25, 0.010); put(zap(0.38), _a + 0.30, 0.022)
+    put(blip(1900, 0.08), _a + 0.59, 0.014); put(whoosh(0.35), _a + _s["dur"] - 0.34, 0.04)
 sfxL, sfxR = L.copy() * 0.42, R.copy() * 0.42
 t = np.arange(N) / SR
 def pad(freqs, det=0.3):

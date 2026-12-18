@@ -32,7 +32,7 @@ Honestidad (§42 del prompt): **las 100.000 ideas no existen todavía.** Al 13/1
 - Por video: **≥ 20 hooks sustancialmente distintos** (hasta 50 en ideas excepcionales), de **≥ 8 arquitecturas** de la biblioteca (`xr3.py ARCH`, 40) o nuevas (`"new:nombre"`). Compiten entre sí; se elige por impacto, comprensión, curiosidad, originalidad, evidencia y capacidad narrativa, y se escribe el porqué.
 - El hook elegido **es la primera frase dicha** y cumple el mismo estándar de evidencia que el resto (si tiene un dato, es una afirmación de la matriz).
 - La arquitectura de apertura no se repite en los 2 videos anteriores (lo controla `xr3.py`).
-- **Primer cuadro = 6 componentes que dicen una sola idea:** visual, verbal, auditivo, emocional, cognitivo y de movimiento. Tiene que funcionar **sin sonido**. Prohibido: logo, saludo, pantalla negra, intro de marca, "in today's video", imagen genérica.
+- **Primer cuadro = 6 componentes que dicen una sola idea:** visual, verbal, auditivo, emocional, cognitivo y de movimiento. Tiene que funcionar **sin sonido**. Prohibido: logo, saludo, pantalla negra, intro de marca, "in today's video", imagen genérica. (La marca va recién antes del payoff: placa animada de la X, ver CLAUDE.md "LOGO ANTES DE LA MEJOR PARTE", 18/12/2026.)
 - Ventanas (referencias a calibrar con métricas, no a forzar): 0–0,3 s destaca y se reconoce; 0,3–1 s crea la pregunta; 1–2 s se entiende de qué trata; 2–3 s la promesa es clara; **3–5 s primera recompensa concreta** (el gate exige ≤ 5 s).
 
 ## 4. Hiperretención (§11–§16)
