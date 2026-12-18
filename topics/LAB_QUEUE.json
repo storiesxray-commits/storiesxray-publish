@@ -435,9 +435,10 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "",
-   "status": "todo",
+   "status": "dropped",
    "novelty": 4,
-   "system3": "pasa revisión 13/12/2026"
+   "system3": "pasa revisión 13/12/2026",
+   "drop_reason": "dueño 18/12/2026: no le cierra, no golpea lo suficiente"
   },
   {
    "rank": 7.3,
@@ -531,9 +532,10 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "",
-   "status": "todo",
+   "status": "dropped",
    "novelty": 4,
-   "system3": "pasa revisión 13/12/2026"
+   "system3": "pasa revisión 13/12/2026",
+   "drop_reason": "dueño 18/12/2026: no le cierra, no golpea lo suficiente"
   },
   {
    "rank": 30,
@@ -777,6 +779,38 @@
    "status": "dropped",
    "novelty": 3,
    "drop_reason": "Revisión System 3.0 (dueño 13/12/2026): tema de apuestas (riesgo de anunciantes) y falacia del jugador conocida"
+  },
+  {
+   "rank": 6.0,
+   "lab_id": "F01",
+   "title_es": "Odiás tus fotos",
+   "hook": "There's a reason you hate photos everyone loves.",
+   "first_frame": "Foto en el celular que ella odia y los amigos aman; su cara en el espejo al lado, invertida",
+   "mechanism": "Efecto de mera exposición: te conocés por el espejo (imagen invertida) y preferís esa versión; los demás prefieren la foto real (Mita, Dermer & Knight 1977)",
+   "visual": "Espejo vs foto, X-Ray de la cara volteándose",
+   "score": 92,
+   "verification": "conocida",
+   "sources_checked": [],
+   "note": "Pedido del dueño 18/12/2026: va primero. Rubro distinto de xr055 (comida).",
+   "status": "todo",
+   "novelty": 4,
+   "idea_id": "I000201"
+  },
+  {
+   "rank": 6.05,
+   "lab_id": "F02",
+   "title_es": "Comida de avión",
+   "hook": "Airplane food isn't bad. Your tongue is.",
+   "first_frame": "Bandeja de avión, bocado a mitad de camino, cara de decepción; altímetro 35,000 ft",
+   "mechanism": "Presión de cabina (~2.400 m), aire muy seco y ruido ~85 dB bajan dulce y salado hasta ~30 % (Fraunhofer IBP para Lufthansa, 2010); el ruido apaga el dulce y realza el umami (Cornell, Yan & Dando 2015): por eso el jugo de tomate",
+   "visual": "X-Ray de la lengua con papilas que se apagan",
+   "score": 92,
+   "verification": "conocida",
+   "sources_checked": [],
+   "note": "Pedido del dueño 18/12/2026: segundo (después de F01, para no repetir rubro comida tras xr055).",
+   "status": "todo",
+   "novelty": 4,
+   "idea_id": "I000204"
   }
  ]
 }
