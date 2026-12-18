@@ -877,10 +877,11 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Termina con la prueba para el espectador (try it now).",
-   "status": "todo",
+   "status": "dropped",
    "novelty": 4,
    "added_by": "dueño 18/12/2026",
-   "idea_id": "I000135"
+   "idea_id": "I000135",
+   "drop_reason": "dueño 18/12/2026: no va"
   },
   {
    "rank": 6.1,
