@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/lib.js"></script>
+    <style>
+      @font-face { font-family: "SG"; src: url("assets/fonts/SpaceGrotesk-700.ttf"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0e0c0b; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: #0e0c0b; }
+      .scene svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .cap { position: absolute; left: 0; width: 1080px; text-align: center; z-index: 20; }
+      .ln { display: inline-block; font-family: "SG"; font-weight: 700; font-size: 118px; line-height: 1.02; color: #F3F5F2; text-transform: uppercase;
+            -webkit-text-stroke: 16px #101820; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(16,24,32,.6); letter-spacing: 1px; }
+      .ln .m { color: #86E8DB; } .ln .r { color: #ff7a4d; } .ln .i { color: #a9dcff; }
+      #grain { position: absolute; inset: 0; z-index: 30; opacity: .08; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 50%, rgba(4,3,2,.7) 100%); }
+      #scan { position: absolute; left: 0; top: 0; width: 1080px; height: 12px; z-index: 31; background: #86E8DB; box-shadow: 0 0 34px 10px rgba(134,232,219,.55); opacity: 0; }
+      html.clean .cap, html.clean #subs, html.clean .ttl { opacity: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <svg id="gdefs" width="0" height="0" style="position:absolute"><g id="defsHost"></g>
+      <defs>
+        <radialGradient id="plateG" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#fbf7ef"/><stop offset=".7" stop-color="#e6ded0"/><stop offset="1" stop-color="#b9b0a2"/></radialGradient>
+        <radialGradient id="ttG" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#9fd0c0" stop-opacity=".30"/><stop offset="1" stop-color="#4a6e64" stop-opacity=".22"/></radialGradient>
+        <linearGradient id="sauceG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2602f"/><stop offset=".55" stop-color="#c13a1f"/><stop offset="1" stop-color="#8e2414"/></linearGradient>
+        <radialGradient id="cheeseG" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#ffd977"/><stop offset=".7" stop-color="#f0b94a"/><stop offset="1" stop-color="#d08a2a"/></radialGradient>
+        <radialGradient id="frostG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4fbff"/><stop offset=".6" stop-color="#cfe8f6"/><stop offset="1" stop-color="#a9d2ec" stop-opacity=".0"/></radialGradient>
+        <radialGradient id="bubG" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffe0c4"/><stop offset=".35" stop-color="#e8582a"/><stop offset="1" stop-color="#a52a14"/></radialGradient>
+        <radialGradient id="bulbG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd58a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="coldG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8cc8ff" stop-opacity=".6"/><stop offset="1" stop-color="#8cc8ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hotG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9a4a" stop-opacity=".85"/><stop offset="1" stop-color="#ff6a2a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="mintG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#86E8DB" stop-opacity=".8"/><stop offset="1" stop-color="#86E8DB" stop-opacity="0"/></radialGradient>
+        <radialGradient id="ovenIn" cx="50%" cy="20%" r="85%"><stop offset="0" stop-color="#ffe3a6"/><stop offset=".55" stop-color="#d79a45"/><stop offset="1" stop-color="#5a3a1c"/></radialGradient>
+        <linearGradient id="steelG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f58"/><stop offset=".5" stop-color="#2c3037"/><stop offset="1" stop-color="#1b1e23"/></linearGradient>
+        <linearGradient id="tileG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a31"/><stop offset=".6" stop-color="#33271f"/><stop offset="1" stop-color="#1e1713"/></linearGradient>
+        <linearGradient id="cabG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1f19"/><stop offset="1" stop-color="#1a130f"/></linearGradient>
+        <linearGradient id="stoneG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d1c4"/><stop offset=".6" stop-color="#b9b0a2"/><stop offset="1" stop-color="#8e867a"/></linearGradient>
+        <linearGradient id="stoneTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfc6b8"/><stop offset="1" stop-color="#9a9285"/></linearGradient>
+        <linearGradient id="winNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3566"/><stop offset="1" stop-color="#0c1630"/></linearGradient>
+        <linearGradient id="graph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1016"/><stop offset="1" stop-color="#121d26"/></linearGradient>
+        <linearGradient id="iceSec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9efff" stop-opacity=".85"/><stop offset="1" stop-color="#7fb6e0" stop-opacity=".75"/></linearGradient>
+        <linearGradient id="hotBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb066"/><stop offset="1" stop-color="#ff5a2a"/></linearGradient>
+        <linearGradient id="ledStrip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1d0"/><stop offset="1" stop-color="#ffc06a"/></linearGradient>
+        <pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="3.6" fill="#000" opacity=".5"/></pattern>
+        <pattern id="meshBig" width="46" height="46" patternUnits="userSpaceOnUse"><rect width="46" height="46" fill="#000" opacity=".42"/><circle cx="23" cy="23" r="15" fill="#000" opacity="0" /><circle cx="23" cy="23" r="15" fill="#fff" opacity=".0"/></pattern>
+        <clipPath id="lens"><circle cx="540" cy="1000" r="390"/></clipPath><mask id="meshMask"><rect x="-400" y="-400" width="1900" height="2800" fill="#fff"/></mask>
+        <filter id="ds" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".55"/></filter>
+        <filter id="mglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="hglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="b3" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
+        <filter id="b6" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="6"/></filter>
+        <filter id="b8" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+        <filter id="b16" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+        <filter id="b30" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="30"/></filter>
+      </defs>
+    </svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.73" data-width="1080" data-height="1920">
+
+      <!-- S1 cold open: top view inside the microwave, lasagna edges bubbling, middle frosted -->
+      <div id="s1" class="clip scene" data-start="0" data-duration="2.85" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s1live"><g id="s1z"><g id="s1bg"></g><g id="s1fg"></g><g id="s1near"></g></g></g><g id="s1ui" class="ttl"></g></svg>
+      </div>
+      <!-- S2 Jess at the kitchen counter yells at the microwave: FIVE minutes! -->
+      <div id="s2" class="clip scene" data-start="2.85" data-duration="1.7" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s2live"><g id="s2z"><g id="s2bg"></g><g id="s2fg"></g><g id="s2near"></g></g></g><g id="s2ui" class="ttl"></g></svg>
+      </div>
+      <!-- S3 POV insert: her fork hits ice in the middle of the plate: Still FROZEN -->
+      <div id="s3" class="clip scene" data-start="4.55" data-duration="1.45" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s3live"><g id="s3z"><g id="s3bg"></g><g id="s3fg"></g><g id="s3near"></g></g></g><g id="s3ui" class="ttl"></g></svg>
+      </div>
+      <!-- S4 X-ray section of the slab inside the cavity: microwaves come in -->
+      <div id="s4" class="clip scene" data-start="6.0" data-duration="1.6" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s4live"><g id="s4z"><g id="s4bg"></g><g id="s4fg"></g><g id="s4near"></g></g></g><g id="s4ui" class="ttl"></g></svg>
+      </div>
+      <!-- S5 closer on the edge: the energy dies in the outer half inch -->
+      <div id="s5" class="clip scene" data-start="7.6" data-duration="1.45" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s5live"><g id="s5z"><g id="s5bg"></g><g id="s5fg"></g><g id="s5near"></g></g></g><g id="s5ui" class="ttl"></g></svg>
+      </div>
+      <!-- S6 whisper: ice lattice, waves pass through, molecules barely move -->
+      <div id="s6" class="clip scene" data-start="9.05" data-duration="2.15" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s6live"><g id="s6z"><g id="s6ctx"></g><g clip-path="url(#lens)"><g id="s6bg"></g><g id="s6fg"></g><g id="s6near"></g></g><g id="s6rim"></g></g></g><g id="s6ui" class="ttl"></g></svg>
+      </div>
+      <!-- S7 liquid water: molecules flip with the field and heat up -->
+      <div id="s7" class="clip scene" data-start="11.2" data-duration="1.4" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s7live"><g id="s7z"><g id="s7ctx"></g><g clip-path="url(#lens)"><g id="s7bg"></g><g id="s7fg"></g><g id="s7near"></g></g><g id="s7rim"></g></g></g><g id="s7ui" class="ttl"></g></svg>
+      </div>
+      <!-- S8 ice vs water absorption: about 4,000x -->
+      <div id="s8" class="clip scene" data-start="12.6" data-duration="1.85" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s8live"><g id="s8z"><g id="s8bg"></g><g id="s8fg"></g><g id="s8near"></g></g></g><g id="s8ui" class="ttl"></g></svg>
+      </div>
+      <!-- S9 Jess close-up: FOUR THOUSAND?! -->
+      <div id="s9" class="clip scene" data-start="14.45" data-duration="1.85" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s9live"><g id="s9z"><g id="s9bg"></g><g id="s9fg"></g><g id="s9near"></g></g></g><g id="s9ui" class="ttl"></g></svg>
+      </div>
+      <!-- S10 section: the edge thaws first (thawed band = water) -->
+      <div id="s10" class="clip scene" data-start="16.3" data-duration="1.7" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s10live"><g id="s10z"><g id="s10bg"></g><g id="s10fg"></g><g id="s10near"></g></g></g><g id="s10ui" class="ttl"></g></svg>
+      </div>
+      <!-- S11 the thawed band grabs even more energy -->
+      <div id="s11" class="clip scene" data-start="18.0" data-duration="1.5" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s11live"><g id="s11z"><g id="s11bg"></g><g id="s11fg"></g><g id="s11near"></g></g></g><g id="s11ui" class="ttl"></g></svg>
+      </div>
+      <!-- S12 macro: the edge boils -->
+      <div id="s12" class="clip scene" data-start="19.5" data-duration="0.95" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s12live"><g id="s12z"><g id="s12bg"></g><g id="s12fg"></g><g id="s12near"></g></g></g><g id="s12ui" class="ttl"></g></svg>
+      </div>
+      <!-- S13 microwave door: the hotter it gets, the faster it heats (runaway curve) -->
+      <div id="s13" class="clip scene" data-start="20.45" data-duration="2.85" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s13live"><g id="s13z"><g id="s13bg"></g><g id="s13fg"></g><g id="s13near"></g></g></g><g id="s13ui" class="ttl"></g></svg>
+      </div>
+      <!-- S14 over Jess's shoulder: My microwave plays FAVORITES?! -->
+      <div id="s14" class="clip scene" data-start="23.3" data-duration="1.65" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s14live"><g id="s14z"><g id="s14bg"></g><g id="s14fg"></g><g id="s14near"></g></g></g><g id="s14ui" class="ttl"></g></svg>
+      </div>
+      <!-- S15 reverse from inside the microwave: Jess glares through the door mesh -->
+      <div id="s15" class="clip scene" data-start="24.95" data-duration="1.55" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s15live"><g id="s15z"><g id="s15bg"></g><g id="s15fg"></g><g id="s15near"></g></g></g><g id="s15ui" class="ttl"></g></svg>
+      </div>
+      <!-- S16 control panel: DEFROST, power drops to low (on/off cycling) -->
+      <div id="s16" class="clip scene" data-start="26.5" data-duration="1.7" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s16live"><g id="s16z"><g id="s16bg"></g><g id="s16fg"></g><g id="s16near"></g></g></g><g id="s16ui" class="ttl"></g></svg>
+      </div>
+      <!-- S17 echo frame: top view again, X-ray layer: heat spreads inward, the ice melts -->
+      <div id="s17" class="clip scene" data-start="28.2" data-duration="1.2" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s17live"><g id="s17z"><g id="s17bg"></g><g id="s17fg"></g><g id="s17near"></g></g></g><g id="s17ui" class="ttl"></g></svg>
+      </div>
+      <!-- S18 payoff: same plate as the fork shot, now thawed: the fork slides in and lifts a steaming bite -->
+      <div id="s18" class="clip scene" data-start="29.4" data-duration="1.33" data-track-index="0">
+        <svg viewBox="0 0 1080 1920"><g id="s18live"><g id="s18z"><g id="s18bg"></g><g id="s18fg"></g><g id="s18near"></g></g></g><g id="s18ui" class="ttl"></g></svg>
+      </div>
+
+      <div id="c1" class="clip cap" data-start="0" data-duration="2.85" data-track-index="1" style="top:300px"><span id="c1a" class="ln">EDGES: <span class="r">LAVA</span><br/>MIDDLE: <span class="i">ICE</span></span></div>
+      <div id="c17" class="clip cap" data-start="28.6" data-duration="2.13" data-track-index="1" style="top:300px"><span id="c17a" class="ln">LET THE HEAT<br/><span class="m">CATCH UP</span></span></div>
+
+      <audio id="mix" class="clip" data-start="0" data-duration="30.73" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="subs"></div>
+      <div id="vig"></div>
+      <div id="grain"></div>
+      <div id="scan"></div>
+    </div>
+
+    <script>
+      const X = window.XR, T = X.tf, A = X.attr;
+      document.getElementById("defsHost").outerHTML = X.defs();
+      { const st = document.createElement("style"); st.textContent = X.CAP_CSS + `#subs{font-family:"SG";font-weight:700;font-size:80px;-webkit-text-stroke:14px #101820;text-shadow:0 8px 0 rgba(0,0,0,.7),0 0 26px rgba(0,0,0,.55);}`; document.head.appendChild(st); }
+      const C = [0, 2.85, 4.55, 6.0, 7.6, 9.05, 11.2, 12.6, 14.45, 16.3, 18.0, 19.5, 20.45, 23.3, 24.95, 26.5, 28.2, 29.4, 30.73];
+      const D = 30.73, NS = 18;
+      // hit times measured on the real voice track (ElevenLabs word stamps run up to 0.2 s off inside some lines)
+      const H = { lava: 0.08, edges: 0.8, ice: 1.62, middle: 2.3, five: 2.95, minutes: 3.45, still: 4.2, frozen: 4.86,
+        micro: 6.1, only: 6.95, reach: 7.2, outer: 7.75, half: 8.05, inch: 8.5, and: 9.1, ice2: 9.3, barely: 9.9, feels: 10.3, them: 10.67,
+        water: 11.32, soaks: 11.68, about: 12.15, four: 12.66, thousand: 13.0, times: 13.35, more1: 13.75, FOUR: 14.5, THOU: 15.0,
+        so: 16.4, edge: 16.6, thaws: 17.1, first: 17.5, grabs: 18.1, even: 18.42, MORE: 18.75, and2: 19.35, boils: 19.72,
+        hotter: 20.6, gets: 21.25, faster: 21.8, heats: 22.42, my: 23.65, microwave: 23.85, plays: 24.6, fav: 25.2,
+        defrost: 26.65, runs: 27.1, low: 27.62, so2: 28.28, heat: 28.5, catches: 28.88, up: 29.33 };
+      const capAt = [1450, 1450, 1450, 1450, 1450, 1450, 1450, 1450, 1450, 1450, 1450, 1450, 1450, 1450, 1450, 1450, 1450, 1450];
+      X.captions({ colors: { narrator: "#F3F5F2", jess: "#ffd27a" }, capY: (t) => { let i = 0; while (i < NS - 1 && t >= C[i + 1]) i++; return capAt[i]; } });
+      const INK = "#1d120b", OL = "#101820", MINT = "#86E8DB", SW = "#F3F5F2", CORAL = "#ff7a4d", AMB = "#ffb84d", ICEB = "#a9dcff", GRAY = "#7c8794", WARM = "#ffcf8a";
+      const sm = X.sm, cl = X.clamp, E3 = (x) => 1 - Math.pow(1 - cl(x, 0, 1), 3);
+      const BK = (x) => { x = cl(x, 0, 1); const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+      const W = (t, a, b) => t >= a - 0.05 && t < b + 0.05;
+      const pop = (x) => (1.3 - 0.3 * BK(x));
+      const popAt = (id, cx, cy, t0, t, k = 1) => { A(id, "opacity", sm(t0 - 0.02, t0 + 0.14, t).toFixed(2)); T(id, `translate(${cx} ${cy}) scale(${(1 + (pop(sm(t0, t0 + 0.34, t)) - 1) * k).toFixed(3)}) translate(${-cx} ${-cy})`); };
+      const chip = (id, x, y, wd, txt, col = MINT, fs = 40, op = 0) => `<g id="${id}" opacity="${op}"><rect x="${x - wd / 2}" y="${y - fs * 1.05}" width="${wd}" height="${fs * 1.75}" rx="${fs * 0.87}" fill="#0a1016" stroke="${col}" stroke-width="4" opacity=".94"/><text x="${x}" y="${y}" text-anchor="middle" font-family="SG" font-weight="700" font-size="${fs}" fill="${col}" letter-spacing="2">${txt}</text></g>`;
+      const big = (txt, x, y, fs, col = SW, sw = 16, extra = "") => `<text x="${x}" y="${y}" text-anchor="middle" font-family="SG" font-weight="700" font-size="${fs}" fill="${col}" stroke="${OL}" stroke-width="${sw}" paint-order="stroke" ${extra}>${txt}</text>`;
+      const mintGrid = (op = 0.07) => [...Array(14)].map((_, i) => `<path d="M${i * 90 - 60} -100 V2000" stroke="${MINT}" stroke-width="1.5" opacity="${op}"/>`).join("") + [...Array(24)].map((_, i) => `<path d="M-100 ${i * 90 - 20} H1180" stroke="${MINT}" stroke-width="1.5" opacity="${op}"/>`).join("");
+      const dust = (k) => [...Array(30)].map((_, i) => `<circle id="du${k}_${i}" r="${3 + (i % 4) * 2}" fill="${MINT}" opacity="${(0.14 + (i % 5) * 0.06).toFixed(2)}"/>`).join("");
+      const rot = (x, y, a) => { const r = a * Math.PI / 180, c = Math.cos(r), s = Math.sin(r); return [x * c - y * s, x * s + y * c]; };
+
+      // ---------- Jess: auburn bun, mustard sweater, green eyes ----------
+      const JS = { skin: "#f0c3a0", skinD: "#cf9a77", hair: "#7a3b1c", hairStyle: "bun", shirt: "#d39a2c", iris: "#3c6a3a" };
+      const ARM = { sleeve: "#d39a2c", sleeveD: "#9c6e1c", skin: JS.skin, skinD: JS.skinD };
+      const jess = (id, s) => X.person(id, s, JS);
+      const jLife = (id, t, o) => X.personLife(id, t, Object.assign({ mw: 46 }, o));
+      // mouth on the real voice: open while Jess's own lines sound
+      const talk = (t, si, k = 0.65) => { const S = window.TIMING_FULL.sentences[si - 1]; if (!(t > S.start - 0.03 && t < S.end + 0.05)) return 0; const [p] = X.pulseS(t, X.words(si), 0.14, 0.05); return 0.18 + k * (0.45 + 0.55 * Math.abs(Math.sin(t * 14.5) * Math.sin(t * 5.3 + 1))) * (0.6 + 0.4 * p); };
+      const jessBack = (id) => `<g id="${id}"><path d="M-270 600 C-262 340 -140 270 0 270 C140 270 262 340 270 600Z" fill="#a8761c" stroke="${INK}" stroke-width="6"/>
+          <path d="M-200 420 C-150 360 -60 340 0 340" fill="none" stroke="#7d5512" stroke-width="10" opacity=".6"/>
+          <path d="M-58 220 L-62 300 Q0 326 62 300 L58 220Z" fill="${JS.skinD}" stroke="${INK}" stroke-width="6"/>
+          <g id="${id}-head"><ellipse cx="-156" cy="24" rx="24" ry="38" fill="${JS.skinD}" stroke="${INK}" stroke-width="6"/><ellipse cx="156" cy="24" rx="24" ry="38" fill="${JS.skinD}" stroke="${INK}" stroke-width="6"/>
+            <path d="M-158 -30 C-165 -175 -80 -210 0 -210 C80 -210 165 -175 158 -30 C152 100 100 230 0 236 C-100 230 -152 100 -158 -30Z" fill="${JS.hair}" stroke="${INK}" stroke-width="6"/>
+            <path d="M-120 -120 C-80 -60 -60 60 -40 180 M-60 -170 C-30 -80 -20 60 -6 200 M10 -180 C20 -80 30 60 40 190 M80 -150 C90 -60 100 60 100 160" fill="none" stroke="#4e2410" stroke-width="7" opacity=".7" stroke-linecap="round"/>
+            <path d="M150 -60 C160 20 140 140 100 200" fill="none" stroke="#ffcf8a" stroke-width="8" opacity=".55" stroke-linecap="round"/>
+            <circle cx="0" cy="-214" r="66" fill="${JS.hair}" stroke="${INK}" stroke-width="6"/><path d="M-40 -170 Q0 -152 40 -170" stroke="#2d6a4f" stroke-width="12" fill="none" stroke-linecap="round"/></g></g>`;
+
+      // ---------- leftover lasagna on a plate, seen from above (local origin = plate centre) ----------
+      const sup = (a, w, h, p = 0.42) => { const c = Math.cos(a), s = Math.sin(a); return [w * Math.sign(c) * Math.pow(Math.abs(c), p), h * Math.sign(s) * Math.pow(Math.abs(s), p)]; };
+      const supPath = (w, h, n = 72, p = 0.42) => { let d = ""; for (let i = 0; i <= n; i++) { const [x, y] = sup(i / n * Math.PI * 2, w, h, p); d += (i ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1); } return d + "Z"; };
+      const NB = 30;
+      const plateTop = (id, o = {}) => {
+        const r = X.rand(o.seed || 3); let bb = "", spots = "", cr = "";
+        for (let i = 0; i < NB; i++) { const [x, y] = sup(i / NB * Math.PI * 2 + 0.07, 196, 166); bb += `<circle id="${id}-b${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="0" fill="url(#bubG)" stroke="#6e1a0c" stroke-width="2"/>`; }
+        for (let i = 0; i < 26; i++) { const a = r() * Math.PI * 2, rr = 40 + r() * 120; spots += `<ellipse cx="${(Math.cos(a) * rr * 1.1).toFixed(0)}" cy="${(Math.sin(a) * rr * 0.9).toFixed(0)}" rx="${(8 + r() * 18).toFixed(0)}" ry="${(6 + r() * 12).toFixed(0)}" fill="#b8742a" opacity="${(0.25 + r() * 0.35).toFixed(2)}"/>`; }
+        for (let i = 0; i < 22; i++) { const a = r() * Math.PI * 2, rr = r() * 78, s = 0.6 + r() * 0.8; cr += `<g transform="translate(${(Math.cos(a) * rr * 1.15).toFixed(0)} ${(Math.sin(a) * rr * 0.95).toFixed(0)}) rotate(${(r() * 60).toFixed(0)}) scale(${s.toFixed(2)})"><path d="M-12 0 H12 M-6 -10.4 L6 10.4 M-6 10.4 L6 -10.4" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".9"/></g>`; }
+        let rim = ""; for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 2, rr = 1 + (i % 2 ? 0.07 : -0.05) * (1 + r()); rim += (i ? " L" : "M") + (Math.cos(a) * 125 * rr).toFixed(1) + " " + (Math.sin(a) * 104 * rr).toFixed(1); }
+        return `<g id="${id}">${o.turn === false ? "" : `<circle r="490" fill="url(#ttG)" stroke="#cfe6dc" stroke-opacity=".4" stroke-width="6"/><path d="M-330 -330 A470 470 0 0 1 120 -460" fill="none" stroke="#fff" stroke-width="10" opacity=".14" stroke-linecap="round"/>`}
+          <g id="${id}-rot">
+            <circle r="372" fill="#000" opacity=".4" filter="url(#b16)" transform="translate(16 26)"/>
+            <circle r="360" fill="url(#plateG)" stroke="#8e867a" stroke-width="5"/><circle r="292" fill="none" stroke="#d6cdbd" stroke-width="12" opacity=".7"/>
+            <path d="M-250 -200 A320 320 0 0 1 120 -300" fill="none" stroke="#fff" stroke-width="12" opacity=".5" stroke-linecap="round"/>
+            <path d="${supPath(228, 198)}" fill="#000" opacity=".35" filter="url(#b8)" transform="translate(10 16)"/>
+            <path d="${supPath(224, 194)}" fill="url(#sauceG)" stroke="#5e1408" stroke-width="5"/>
+            <path d="${supPath(198, 168)}" fill="url(#cheeseG)"/>${spots}
+            <g id="${id}-hot" opacity="1"><path d="${supPath(214, 184)}" fill="none" stroke="#ff5a1f" stroke-width="34" opacity=".55" filter="url(#b8)"/></g>
+            ${bb}
+            <path d="M-150 -150 Q-40 -186 90 -160" fill="none" stroke="#fff3d0" stroke-width="9" opacity=".55" stroke-linecap="round"/>
+            <g id="${id}-fr"><ellipse rx="140" ry="118" fill="url(#frostG)"/><path d="${rim}Z" fill="#e8f6ff" opacity=".55"/>
+              <path d="${rim}Z" fill="none" stroke="#ffffff" stroke-width="4" opacity=".7"/>${cr}</g>
+          </g></g>`;
+      };
+      const steam = (id, n = 10, spread = 1) => [...Array(n)].map((_, i) => `<circle id="${id}${i}" r="${(40 + (i % 4) * 22) * spread}" fill="#fff" opacity="0" filter="url(#b16)"/>`).join("");
+      const steamLife = (id, n, t, cx, cy, R, k = 1) => { for (let i = 0; i < n; i++) { const ph = (t * 0.55 + i / n) % 1, a = i / n * Math.PI * 2 + 0.4, rr = R + ph * 160 * k;
+          A(`${id}${i}`, "cx", (cx + Math.cos(a) * rr).toFixed(1)); A(`${id}${i}`, "cy", (cy + Math.sin(a) * rr * 0.85 - ph * 120 * k).toFixed(1)); A(`${id}${i}`, "opacity", (0.32 * Math.sin(ph * Math.PI) * k).toFixed(3)); } };
+      const bubbleLife = (id, t, k = 1) => { for (let i = 0; i < NB; i++) { const u = (t * 1.7 + i * 0.37) % 1; A(`${id}-b${i}`, "r", (k * (3 + 15 * sm(0, 0.85, u)) * (u < 0.9 ? 1 : 0)).toFixed(1)); } };
+
+      // ---------- kitchen at night (warm under-cabinet light, window, fridge) ----------
+      const kitchen = (o = {}) => {
+        const cy = o.counterY ?? 1330, wx = o.winX ?? 820, rb = X.rand(o.seed || 5); let tiles = "", bok = "";
+        for (let r = 0; r < 18; r++) for (let c = 0; c < 9; c++) tiles += `<rect x="${-200 + c * 160 + (r % 2) * 80}" y="${380 + r * 56}" width="152" height="50" rx="6" fill="#5a463b" opacity="${(0.25 + rb() * 0.2).toFixed(2)}"/>`;
+        for (let i = 0; i < 12; i++) bok += `<circle cx="${(-200 + rb() * 1500).toFixed(0)}" cy="${(380 + rb() * 900).toFixed(0)}" r="${(20 + rb() * 50).toFixed(0)}" fill="${["#ffcf8a", "#ffe0b0", "#8cc8ff"][i % 3]}" opacity="${(0.07 + rb() * 0.12).toFixed(2)}" filter="url(#b16)"/>`;
+        return `<rect x="-600" y="-600" width="2300" height="3200" fill="url(#tileG)"/>${tiles}
+          <g transform="translate(${wx} 640)"><rect x="-190" y="-230" width="380" height="430" rx="10" fill="url(#winNight)" stroke="#120d0a" stroke-width="18"/>
+            ${[...Array(14)].map((_, i) => `<circle id="${o.id || "k"}sn${i}" cx="${-160 + (i * 61) % 320}" cy="${-200 + (i * 97) % 380}" r="${3 + (i % 3)}" fill="#fff" opacity=".6"/>`).join("")}
+            <path d="M0 -230 V200 M-190 -15 H190" stroke="#120d0a" stroke-width="14"/><circle cx="-90" cy="-120" r="70" fill="#8cc8ff" opacity=".12" filter="url(#b16)"/></g>
+          <rect x="-600" y="-300" width="2300" height="660" fill="url(#cabG)"/>${[...Array(8)].map((_, i) => `<rect x="${-180 + i * 200}" y="-200" width="184" height="530" rx="8" fill="none" stroke="#3b2c23" stroke-width="6"/><rect x="${-180 + i * 200 + 150}" y="280" width="12" height="40" rx="6" fill="#8a7a6a"/>`).join("")}
+          <rect x="-600" y="352" width="2300" height="14" fill="url(#ledStrip)"/><rect x="-600" y="356" width="2300" height="60" fill="#ffcf8a" opacity=".22" filter="url(#b16)"/>
+          ${X.lightRays(200, 366, { ang: 95, spread: 40, len: 1100, n: 5, color: "#ffd9a0", op: 0.06, seed: o.seed || 5 })}${X.lightRays(760, 366, { ang: 88, spread: 36, len: 1100, n: 4, color: "#ffd9a0", op: 0.05, seed: (o.seed || 5) + 3 })}
+          ${bok}
+          <rect x="-600" y="${cy - 30}" width="2300" height="40" fill="url(#stoneTop)"/><rect x="-600" y="${cy + 10}" width="2300" height="1400" fill="#1c1512"/>
+          ${[...Array(7)].map((_, i) => `<rect x="${-160 + i * 230}" y="${cy + 50}" width="214" height="700" rx="10" fill="#241b16" stroke="#120d0a" stroke-width="6"/>`).join("")}`;
+      };
+      // ---------- microwave, front (local origin = centre) ----------
+      const mwFront = (id, o = {}) => `<g id="${id}"><rect x="-330" y="-195" width="660" height="390" rx="26" fill="url(#steelG)" stroke="#0d0f12" stroke-width="8" filter="url(#ds)"/>
+          <rect x="-306" y="-172" width="452" height="344" rx="16" fill="#15171b" stroke="#3a3f47" stroke-width="6"/>
+          <rect x="-282" y="-146" width="404" height="292" rx="10" fill="${o.on ? "url(#ovenIn)" : "#0b0c0f"}"/>
+          <g id="${id}-in" opacity="${o.on ? 1 : 0.35}"><ellipse cx="-80" cy="96" rx="160" ry="30" fill="#000" opacity=".35"/><g id="${id}-pl"><ellipse cx="-80" cy="86" rx="150" ry="32" fill="#e8e0d2" stroke="#6a6258" stroke-width="4"/><path d="M-160 78 C-150 40 -10 36 0 78Z" fill="#c8452a" stroke="#5e1408" stroke-width="4"/><path d="M-140 70 C-120 50 -40 48 -20 70Z" fill="#f0c04a"/></g></g>
+          <rect x="-282" y="-146" width="404" height="292" rx="10" fill="url(#mesh)"/><path d="M-262 120 L-60 -140 L20 -140 L-182 120Z" fill="#fff" opacity=".05"/>
+          <rect x="120" y="-120" width="16" height="240" rx="8" fill="#5a6068"/>
+          <rect x="176" y="-160" width="128" height="62" rx="8" fill="#061210" stroke="#2c3238" stroke-width="4"/><text id="${id}-d" x="240" y="-114" text-anchor="middle" font-family="SG" font-weight="700" font-size="38" fill="#7ff5e0">${o.d || "0:00"}</text>
+          ${[...Array(12)].map((_, i) => `<rect x="${186 + (i % 3) * 38}" y="${-70 + Math.floor(i / 3) * 40}" width="30" height="30" rx="7" fill="#3a3f47"/>`).join("")}
+          <rect x="186" y="104" width="106" height="44" rx="12" fill="#2f7a5a"/></g>`;
+      // ---------- X-ray cross-section of the slab in the cavity (local origin = slab centre) ----------
+      const SW2 = 380, SH2 = 140;
+      const sine = (x0, y0, x1, y1, amp, wl, ph = 0) => { const L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L; let d = ""; for (let s = 0; s <= L; s += 5) { const w = Math.sin(2 * Math.PI * s / wl + ph) * amp; d += (s ? " L" : "M") + (x0 + ux * s - uy * w).toFixed(1) + " " + (y0 + uy * s + ux * w).toFixed(1); } return d; };
+      const bandPath = (w) => `M${-SW2} ${-SH2} H${SW2} V${SH2} H${-SW2}Z M${-SW2 + w} ${-SH2 + w} V${SH2 - w * 0.4} H${SW2 - w} V${-SH2 + w}Z`;
+      // microwave cavity seen from the front, door off (X-ray cutaway context): warm steel walls, bulb, waveguide cover, floor
+      const cavityFront = (k, fy = 1420, real = false) => `<rect x="-400" y="-400" width="1900" height="2800" fill="#16120f"/>
+          <path d="M-60 330 L1140 330 L1140 ${fy} L-60 ${fy}Z" fill="#4a4036"/>
+          ${[...Array(26)].map((_, i) => `<path d="M${-40 + i * 46} 340 V${fy - 10}" stroke="#463c33" stroke-width="3" opacity=".6"/>`).join("")}
+          <path d="M-400 -100 L-60 330 L-60 ${fy} L-400 ${fy + 380}Z" fill="#2e261f"/><path d="M1480 -100 L1140 330 L1140 ${fy} L1480 ${fy + 380}Z" fill="#2b231d"/>
+          <path d="M-400 -100 L1480 -100 L1140 330 L-60 330Z" fill="#2c251f"/><path d="M-400 ${fy + 380} L-60 ${fy} L1140 ${fy} L1480 ${fy + 380} L1480 2600 L-400 2600Z" fill="#2a231d"/>${[...Array(9)].map((_, i) => `<path d="M${-60 + i * 150} ${fy} L${-400 + i * 235} 2600" stroke="#352c24" stroke-width="4"/>`).join("")}<ellipse cx="540" cy="${fy + 30}" rx="700" ry="60" fill="#9fd0c0" opacity=".12"/>
+          <g transform="translate(1180 760) skewY(-14)"><rect x="-40" y="-110" width="80" height="220" rx="8" fill="#b9a27a" opacity=".85"/><rect x="-40" y="-110" width="80" height="220" rx="8" fill="none" stroke="#6f5d40" stroke-width="5"/></g>
+          ${[...Array(5)].map((_, i) => `<circle cx="${960 + (i % 3) * 22}" cy="${400 + Math.floor(i / 3) * 22}" r="6" fill="#0c0a08"/>`).join("")}
+          <circle cx="120" cy="250" r="420" fill="url(#bulbG)" opacity=".75"/><circle cx="60" cy="300" r="40" fill="#fff2cf" opacity=".9" filter="url(#b8)"/>
+          ${X.lightRays(60, 300, { ang: 50, spread: 34, len: 1900, n: 5, color: "#ffd89a", op: 0.06, seed: 40 + k })}
+          ${real ? "" : `<rect x="-400" y="-400" width="1900" height="2800" fill="#0a1016" opacity=".22"/>${mintGrid(0.03)}${dust(k)}`}`;
+      const section = (id) => {
+        let layers = ""; const ly = [[-140, 56, "#f0c04a"], [-84, 40, "#c4432a"], [-44, 34, "#e9c98a"], [-10, 40, "#c4432a"], [30, 34, "#e9c98a"], [64, 40, "#c4432a"], [104, 36, "#e9c98a"]];
+        for (const [y, h, c] of ly) layers += `<rect x="${-SW2}" y="${y}" width="${SW2 * 2}" height="${h}" fill="${c}"/>`;
+        { const r2 = X.rand(55); for (let i = 0; i < 18; i++) layers += `<ellipse cx="${(-SW2 + 20 + r2() * (SW2 * 2 - 40)).toFixed(0)}" cy="${(-128 + r2() * 30).toFixed(0)}" rx="${(10 + r2() * 20).toFixed(0)}" ry="6" fill="#b8742a" opacity=".55"/>`; }
+        let waves = "";
+        for (let k = 0; k < 3; k++) { const y = -90 + k * 90; waves += `<path id="${id}-wl${k}" d="${sine(-560, y, -SW2, y, 22, 92, k)}" fill="none" stroke="${MINT}" stroke-width="7" stroke-dasharray="46 22" filter="url(#mglow)"/><path id="${id}-wr${k}" d="${sine(560, y, SW2, y, 22, 92, k)}" fill="none" stroke="${MINT}" stroke-width="7" stroke-dasharray="46 22" filter="url(#mglow)"/>`;
+          for (let j = 0; j < 3; j++) waves += `<path id="${id}-il${k}_${j}" d="${sine(-SW2 + j * 31, y, -SW2 + (j + 1) * 31, y, 18 - j * 4, 92, k)}" fill="none" stroke="${MINT}" stroke-width="${6 - j * 1.5}" opacity="0"/><path id="${id}-ir${k}_${j}" d="${sine(SW2 - j * 31, y, SW2 - (j + 1) * 31, y, 18 - j * 4, 92, k)}" fill="none" stroke="${MINT}" stroke-width="${6 - j * 1.5}" opacity="0"/>`; }
+        for (let k = 0; k < 4; k++) { const x = -270 + k * 180; waves += `<path id="${id}-wt${k}" d="${sine(x, -470, x, -SH2, 22, 92, k)}" fill="none" stroke="${MINT}" stroke-width="7" stroke-dasharray="46 22" filter="url(#mglow)"/>`;
+          for (let j = 0; j < 3; j++) waves += `<path id="${id}-it${k}_${j}" d="${sine(x, -SH2 + j * 31, x, -SH2 + (j + 1) * 31, 18 - j * 4, 92, k)}" fill="none" stroke="${MINT}" stroke-width="${6 - j * 1.5}" opacity="0"/>`; }
+        let cr = ""; const r = X.rand(41); for (let i = 0; i < 40; i++) cr += `<path d="M-9 0 H9 M-4.5 -7.8 L4.5 7.8 M-4.5 7.8 L4.5 -7.8" transform="translate(${(-SW2 + 20 + r() * (SW2 * 2 - 40)).toFixed(0)} ${(-SH2 + 16 + r() * (SH2 * 2 - 32)).toFixed(0)}) rotate(${(r() * 60).toFixed(0)})" stroke="#fff" stroke-width="2.6" opacity=".75"/>`;
+        return `<g id="${id}">
+          <rect x="-600" y="${SH2 + 46}" width="1200" height="22" rx="6" fill="#9fd0c0" opacity=".3" stroke="#cfe6dc" stroke-opacity=".5" stroke-width="3"/>
+          ${X.contact(0, SH2 + 46, 1000, 0.55)}<path d="M-470 ${SH2 + 4} H470 Q474 ${SH2 + 40} 420 ${SH2 + 46} H-420 Q-474 ${SH2 + 40} -470 ${SH2 + 4}Z" fill="url(#plateG)" stroke="#6a6258" stroke-width="5"/>
+          ${X.contact(0, SH2 + 4, 820, 0.5)}
+          ${waves}
+          ${layers}
+          <g id="${id}-icew"><rect x="${-SW2}" y="${-SH2}" width="${SW2 * 2}" height="${SH2 * 2}" fill="url(#iceSec)" opacity=".72"/>${cr}</g>
+          <path id="${id}-band" d="${bandPath(0)}" fill="#d2482a" fill-rule="evenodd" opacity=".95"/>
+          <path id="${id}-hot" d="${bandPath(0)}" fill="url(#hotBand)" fill-rule="evenodd" opacity="0" filter="url(#hglow)"/>
+          <path id="${id}-mb" d="${bandPath(0)}" fill="${MINT}" fill-rule="evenodd" opacity="0" filter="url(#mglow)"/>
+          <rect x="${-SW2}" y="${-SH2}" width="${SW2 * 2}" height="${SH2 * 2}" fill="none" stroke="${MINT}" stroke-width="6" filter="url(#mglow)"/></g>`;
+      };
+      const BAND = 92;   // 1/2 inch on a ~4 inch slab
+      const secLife = (id, t, o = {}) => {
+        const flow = t * 150;   // waves travel inward
+        for (let k = 0; k < 3; k++) { A(`${id}-wl${k}`, "stroke-dashoffset", (-flow).toFixed(1)); A(`${id}-wr${k}`, "stroke-dashoffset", (-flow).toFixed(1)); }
+        for (let k = 0; k < 4; k++) A(`${id}-wt${k}`, "stroke-dashoffset", (-flow).toFixed(1));
+        const wop = o.waves ?? 1; for (const s of ["wl", "wr"]) for (let k = 0; k < 3; k++) A(`${id}-${s}${k}`, "opacity", wop.toFixed(2)); for (let k = 0; k < 4; k++) A(`${id}-wt${k}`, "opacity", wop.toFixed(2));
+        const pen = o.pen ?? 0;   // energy entering the outer band
+        for (let k = 0; k < 3; k++) for (let j = 0; j < 3; j++) { const v = (pen * [0.8, 0.45, 0.16][j] * (0.75 + 0.25 * Math.sin(t * 9 + k + j))).toFixed(2); A(`${id}-il${k}_${j}`, "opacity", v); A(`${id}-ir${k}_${j}`, "opacity", v); }
+        for (let k = 0; k < 4; k++) for (let j = 0; j < 3; j++) A(`${id}-it${k}_${j}`, "opacity", (pen * [0.8, 0.45, 0.16][j]).toFixed(2));
+        const th = o.thaw ?? 0; A(`${id}-band`, "d", bandPath(BAND * th)); A(`${id}-band`, "opacity", th > 0.01 ? 0.95 : 0);
+        A(`${id}-hot`, "d", bandPath(BAND * Math.max(th, 0.01))); A(`${id}-hot`, "opacity", (o.hot ?? 0).toFixed(2));
+        A(`${id}-mb`, "d", bandPath(BAND)); A(`${id}-mb`, "opacity", (o.mb ?? 0).toFixed(2));
+      };
+      // ---------- molecules ----------
+      const h2o = (id, s = 1, warm = false) => `<g id="${id}" transform="scale(${s})"><line x1="0" y1="0" x2="-30" y2="24" stroke="${warm ? "#ffc9a0" : ICEB}" stroke-width="6"/><line x1="0" y1="0" x2="30" y2="24" stroke="${warm ? "#ffc9a0" : ICEB}" stroke-width="6"/>
+          <circle cx="-30" cy="24" r="12" fill="#f3f5f2" stroke="${OL}" stroke-width="3"/><circle cx="30" cy="24" r="12" fill="#f3f5f2" stroke="${OL}" stroke-width="3"/>
+          <circle id="${id}-o" r="24" fill="${warm ? "#ff7a3a" : "#16405a"}" stroke="${warm ? "#ffd0a8" : ICEB}" stroke-width="5"/></g>`;
+
+      // ---------- control panel, close (local origin = centre of the keypad) ----------
+      const panel = (id) => { const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "DEFROST", "0", "START"]; let g = "";
+        keys.forEach((k, i) => { const x = -160 + (i % 3) * 160, y = -40 + Math.floor(i / 3) * 140, wide = k.length > 1;
+          g += `<g transform="translate(${x} ${y})"><g id="${id}-k${i}"><rect x="-68" y="-52" width="136" height="104" rx="20" fill="${k === "START" ? "#2f7a5a" : k === "DEFROST" ? "#3d4450" : "#2e333b"}" stroke="#0d0f12" stroke-width="6"/>
+            <rect x="-60" y="-46" width="120" height="30" rx="12" fill="#fff" opacity=".07"/>
+            <text x="0" y="${wide ? 12 : 18}" text-anchor="middle" font-family="SG" font-weight="700" font-size="${wide ? 26 : 50}" fill="${k === "DEFROST" ? ICEB : "#c9ced6"}">${k}</text></g></g>`; });
+        return `<g id="${id}"><rect x="-270" y="-470" width="540" height="1080" rx="30" fill="url(#steelG)" stroke="#0d0f12" stroke-width="8"/>
+          <rect x="-230" y="-420" width="460" height="230" rx="18" fill="#04100d" stroke="#2c3238" stroke-width="6"/>
+          <text id="${id}-d" x="0" y="-318" text-anchor="middle" font-family="SG" font-weight="700" font-size="88" fill="#7ff5e0" letter-spacing="6">5:00</text>
+          <g id="${id}-bars" opacity="0">${[...Array(10)].map((_, i) => `<rect id="${id}-bar${i}" x="${-200 + i * 40}" y="-292" width="30" height="40" rx="5" fill="#7ff5e0"/>`).join("")}</g>
+          <text id="${id}-lo" x="0" y="-212" text-anchor="middle" font-family="SG" font-weight="700" font-size="34" fill="#7ff5e0" opacity="0" letter-spacing="3">LOW</text>
+          ${g}</g>`; };
+
+      // ================= BUILD =================
+      // S1: top view inside the microwave
+      const cavityTop = (k) => `<rect x="-500" y="-500" width="2100" height="2900" fill="#1a1613"/>
+          ${[...Array(30)].map((_, i) => `<path d="M-500 ${-400 + i * 90} H1600" stroke="#2a241f" stroke-width="3"/>`).join("")}
+          <circle cx="160" cy="180" r="900" fill="url(#bulbG)" opacity=".55"/>${X.lightRays(120, -80, { ang: 62, spread: 38, len: 2300, n: 6, color: "#ffd89a", op: 0.07, seed: k })}`;
+      X.put("s1bg", cavityTop(7));
+      X.put("s1fg", `<g transform="translate(540 1080) scale(1.1)">${plateTop("p1")}</g>`);
+      X.put("s1near", steam("st1_", 12) + `<rect x="-300" y="-300" width="420" height="2600" fill="#0d0b0a" opacity=".85" filter="url(#b30)"/>`);
+      // S2: Jess at the counter, the microwave on the left, the plate steaming in front of her
+      X.put("s2bg", `<g filter="url(#b8)">${kitchen({ seed: 7, winX: 870, id: "k2" })}</g>`);
+      X.put("s2fg", `<g transform="translate(262 1170) scale(.82)"><g filter="url(#b3)">${mwFront("mw2", { d: "END" })}</g></g>${X.contact(262, 1332, 560, 0.5)}
+        <g transform="translate(660 830) scale(1.08)">${jess("j2", 1)}<g transform="translate(-160 330)"><ellipse cx="6" cy="14" rx="46" ry="54" fill="${ARM.sleeve}" stroke="${INK}" stroke-width="6"/>${X.arm("j2a", Object.assign({ pose: "point" }, ARM))}<ellipse cx="6" cy="14" rx="40" ry="48" fill="${ARM.sleeve}"/></g></g>`);
+      X.put("s2near", `<rect x="-200" y="1300" width="1500" height="60" fill="url(#stoneTop)"/><rect x="-200" y="1356" width="1500" height="700" fill="#211915"/>
+        ${[...Array(5)].map((_, i) => `<rect x="${-120 + i * 300}" y="1400" width="280" height="600" rx="12" fill="#2a201a" stroke="#120d0a" stroke-width="6"/>`).join("")}
+        <g transform="translate(600 1320)">${X.contact(0, 18, 400, 0.5)}<ellipse cx="0" cy="0" rx="200" ry="40" fill="url(#plateG)" stroke="#6a6258" stroke-width="5"/><path d="M-120 -4 C-110 -60 110 -60 120 -4 Q0 16 -120 -4Z" fill="#c8452a" stroke="#5e1408" stroke-width="5"/><path d="M-96 -18 C-80 -50 80 -50 96 -18Z" fill="#f0c04a"/><ellipse cx="0" cy="-30" rx="44" ry="10" fill="#e8f6ff" opacity=".85"/></g>
+        ${steam("st2_", 8, 0.7)}`);
+      // S3: POV insert, fork into the frozen middle (plate on the stone counter)
+      X.put("s3bg", `<rect x="-500" y="-500" width="2100" height="2900" fill="url(#stoneG)"/>${[...Array(160)].map((_, i) => `<circle cx="${(i * 137) % 1300 - 100}" cy="${(i * 263) % 2100 - 100}" r="${2 + (i % 3)}" fill="#6e665c" opacity=".35"/>`).join("")}
+        <rect x="-500" y="-500" width="2100" height="2900" fill="#ffcf8a" opacity=".08"/>
+        <g transform="translate(940 360)" filter="url(#b8)">${X.contact(10, 20, 260, 0.4)}<circle r="120" fill="#dfe9ee" opacity=".55" stroke="#fff" stroke-width="10"/><circle r="95" fill="#bfd8e6" opacity=".5"/></g>
+        <g transform="translate(110 1620) rotate(-12)" filter="url(#b8)"><rect x="-200" y="-140" width="400" height="280" rx="20" fill="#e8dfcf"/><path d="M-200 -60 H200 M-200 20 H200" stroke="#c9bca6" stroke-width="10"/></g>`);
+      X.put("s3fg", `<g transform="translate(540 980) scale(1.75) rotate(8)">${plateTop("p3", { turn: false, seed: 9 })}</g><g id="s3ch">${[...Array(14)].map((_, i) => `<path id="s3c${i}" d="M0 -9 L7 0 L0 11 L-6 1Z" fill="#f2fbff" stroke="#9fd0ee" stroke-width="2" opacity="0"/>`).join("")}</g>`);
+      { const k = 1.55; X.put("s3near", `<g id="a3w"><g transform="scale(${k})"><g id="a3r"><rect x="-37" y="-900" width="74" height="920" fill="${ARM.sleeve}" stroke="${INK}" stroke-width="6"/>${X.arm("a3", Object.assign({ pose: "grip", up: 170, lo: 160 }, ARM))}</g></g></g>`);
+        X.put("a3-wr", `<g transform="scale(${(70 / 82).toFixed(3)})"><rect x="-9" y="10" width="18" height="190" rx="8" fill="#c9ced6" stroke="#4a4f58" stroke-width="4"/><path d="M-26 200 H26 L22 232 H-22Z" fill="#c9ced6" stroke="#4a4f58" stroke-width="4"/>${[-18, -6, 6, 18].map((x) => `<rect x="${x - 3.5}" y="228" width="7" height="68" rx="3" fill="#dfe3e8" stroke="#4a4f58" stroke-width="2.5"/>`).join("")}<path d="M-4 20 V190" stroke="#fff" stroke-width="3" opacity=".6"/></g>`); }
+      X.put("s18bg", `<rect x="-500" y="-500" width="2100" height="2900" fill="url(#stoneG)"/>${[...Array(160)].map((_, i) => `<circle cx="${(i * 137) % 1300 - 100}" cy="${(i * 263) % 2100 - 100}" r="${2 + (i % 3)}" fill="#6e665c" opacity=".35"/>`).join("")}
+        <rect x="-500" y="-500" width="2100" height="2900" fill="#ffcf8a" opacity=".08"/>
+        <g transform="translate(940 360)" filter="url(#b8)">${X.contact(10, 20, 260, 0.4)}<circle r="120" fill="#dfe9ee" opacity=".55" stroke="#fff" stroke-width="10"/><circle r="95" fill="#bfd8e6" opacity=".5"/></g>
+        <g transform="translate(110 1620) rotate(-12)" filter="url(#b8)"><rect x="-200" y="-140" width="400" height="280" rx="20" fill="#e8dfcf"/><path d="M-200 -60 H200 M-200 20 H200" stroke="#c9bca6" stroke-width="10"/></g>`);
+      X.put("s18fg", `<g transform="translate(540 980) scale(1.75) rotate(8)">${plateTop("p18", { turn: false, seed: 9 })}</g>`);
+      { let c = ""; for (let i = 0; i < 4; i++) c += `<path id="s18s${i}" d="" fill="none" stroke="#ffe08a" stroke-width="${7 - i}" stroke-linecap="round"/>`; X.put("s18fg", c); }
+      { const k = 1.55; X.put("s18near", `<g id="a18w"><g transform="scale(${k})"><g id="a18r"><rect x="-37" y="-900" width="74" height="920" fill="${ARM.sleeve}" stroke="${INK}" stroke-width="6"/>${X.arm("a18", Object.assign({ pose: "grip", up: 170, lo: 160 }, ARM))}</g></g></g>`);
+        X.put("a18-wr", `<g transform="scale(${(70 / 82).toFixed(3)})"><rect x="-9" y="10" width="18" height="190" rx="8" fill="#c9ced6" stroke="#4a4f58" stroke-width="4"/><path d="M-26 200 H26 L22 232 H-22Z" fill="#c9ced6" stroke="#4a4f58" stroke-width="4"/>${[-18, -6, 6, 18].map((x) => `<rect x="${x - 3.5}" y="228" width="7" height="68" rx="3" fill="#dfe3e8" stroke="#4a4f58" stroke-width="2.5"/>`).join("")}<path d="M-4 20 V190" stroke="#fff" stroke-width="3" opacity=".6"/></g>`); }
+      // S4/S5/S10/S11: X-ray cross-sections
+      for (const k of ["4", "10"]) X.put(`s${k}bg`, cavityFront(+k, 1200)); for (const k of ["5", "11"]) X.put(`s${k}bg`, cavityFront(+k, 1350));
+      X.put("s4fg", `<g transform="translate(540 1000) scale(.98)">${section("x4")}</g>`);
+      X.put("s4ui", chip("s4c", 540, 330, 420, "MICROWAVES", MINT, 50, 0));
+      X.put("s5fg", `<g transform="translate(880 1010) scale(1.75)">${section("x5")}</g>
+        <g id="s5br" opacity="0"><path d="M${880 - SW2 * 1.75} 720 V680 H${880 - (SW2 - BAND) * 1.75} V720" fill="none" stroke="${MINT}" stroke-width="12" stroke-linejoin="round" filter="url(#mglow)"/></g>`);
+      X.put("s5ui", `<g id="s5t" opacity="0"><rect x="250" y="380" width="580" height="190" rx="40" fill="#0a1016" opacity=".82"/>${big("½ INCH", 540, 530, 150, MINT, 16)}</g>`);
+      X.put("s10fg", `<g transform="translate(540 1000) scale(.86)">${section("x10")}</g>`);
+      X.put("s10ui", chip("s10c", 540, 330, 620, "EDGE THAWS = WATER", CORAL, 44, 0));
+      X.put("s11fg", `<g transform="translate(250 1010) scale(1.75)">${section("x11")}</g>`);
+      X.put("s11ui", `<g id="s11t" opacity="0">${big("GRABS MORE", 540, 520, 112, CORAL, 16)}</g>`);
+      // S6: ice lattice
+      X.put("s6bg", `<rect x="-400" y="-400" width="1900" height="2800" fill="#cfe6f4"/><g filter="url(#b16)">${[...Array(40)].map((_, i) => `<path d="M-40 0 H40 M-20 -34 L20 34 M-20 34 L20 -34" transform="translate(${(i * 173) % 1200 - 60} ${(i * 311) % 2000 - 40}) rotate(${i * 23}) scale(${1.5 + (i % 4)})" stroke="#fff" stroke-width="10"/>`).join("")}</g><rect x="-400" y="-400" width="1900" height="2800" fill="#06121c" opacity=".72"/><circle cx="540" cy="960" r="900" fill="url(#coldG)" opacity=".3"/>${mintGrid(0.03)}`);
+      { let g = "", bonds = "", wv = ""; const P = [];
+        for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) P.push([60 + j * 160 + (i % 2) * 80, 420 + i * 140]);
+        P.forEach(([x, y]) => { for (const [dx, dy] of [[160, 0], [80, 140], [-80, 140]]) bonds += `<path d="M${x} ${y} L${x + dx} ${y + dy}" stroke="${ICEB}" stroke-width="4" stroke-dasharray="10 10" opacity=".35"/>`; });
+        P.forEach(([x, y], i) => { g += `<g transform="translate(${x} ${y})"><g id="m6_${i}">${h2o("h6_" + i, 1)}</g></g>`; });
+        for (let k = 0; k < 5; k++) wv += `<path id="s6w${k}" d="${sine(-100, 500 + k * 230, 1180, 500 + k * 230, 26, 120, k)}" fill="none" stroke="${MINT}" stroke-width="6" stroke-dasharray="60 24" opacity=".55" filter="url(#mglow)"/>`;
+        X.put("s6fg", bonds + g); X.put("s6near", wv); }
+      X.put("s6ui", chip("s6c", 540, 330, 360, "ICE", ICEB, 54, 0) + chip("s6b", 540, 330, 640, "ICE · BARELY ABSORBS", ICEB, 44, 0));
+      // S7: liquid water
+      X.put("s7bg", `<rect x="-400" y="-400" width="1900" height="2800" fill="#a8321a"/><g filter="url(#b16)">${[...Array(26)].map((_, i) => `<circle cx="${(i * 197) % 1200 - 60}" cy="${(i * 331) % 2000 - 40}" r="${50 + (i % 5) * 30}" fill="url(#bubG)" opacity=".8"/>`).join("")}</g><rect x="-400" y="-400" width="1900" height="2800" fill="#140b08" opacity=".72"/><circle id="s7glow" cx="540" cy="980" r="900" fill="url(#hotG)" opacity=".2"/>${mintGrid(0.04)}`);
+      { let g = "", wv = ""; const r = X.rand(77);
+        for (let i = 0; i < 34; i++) { const x = 80 + r() * 920, y = 440 + r() * 1100; g += `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><g id="m7_${i}">${h2o("h7_" + i, 0.95, true)}</g></g>`; }
+        for (let k = 0; k < 5; k++) { const y = 520 + k * 230; for (let j = 0; j < 4; j++) wv += `<path id="s7w${k}_${j}" d="${sine(-100 + j * 320, y, 220 + j * 320, y, 26 * (1 - j * 0.22), 120, k + j * 0.8)}" fill="none" stroke="${MINT}" stroke-width="${6 - j}" stroke-dasharray="60 24" opacity="${(0.6 - j * 0.17).toFixed(2)}" filter="url(#mglow)"/>`; }
+        X.put("s7fg", wv + g); }
+      X.put("s7ui", chip("s7c", 540, 330, 400, "WATER", CORAL, 54, 0));
+      // X-ray lens over the real plate (owner rule: never a diagram in the void): ice lattice over the frozen middle, water over the thawed edge
+      const rimSVG = (col, txt) => `<circle cx="540" cy="1000" r="396" fill="none" stroke="${OL}" stroke-width="26"/><circle cx="540" cy="1000" r="392" fill="none" stroke="${col}" stroke-width="10" filter="url(#mglow)"/>
+          <circle cx="540" cy="1000" r="430" fill="none" stroke="${col}" stroke-width="3" opacity=".5" stroke-dasharray="6 14"/>`;
+      X.put("s6ctx", `${cavityTop(6)}<g transform="translate(540 1000) scale(2.2)">${plateTop("p6", { seed: 5 })}</g><rect x="-400" y="-400" width="1900" height="2800" fill="#000" opacity=".25"/>`);
+      X.put("s6rim", rimSVG(ICEB));
+      X.put("s7ctx", `${cavityTop(7)}<g transform="translate(760 1060) scale(2.2)">${plateTop("p7", { seed: 5 })}</g><rect x="-400" y="-400" width="1900" height="2800" fill="#000" opacity=".25"/>`);
+      X.put("s7rim", rimSVG(CORAL));
+      // S8: ice vs water, absorption
+      X.put("s8bg", `<rect x="-500" y="-500" width="2100" height="2900" fill="url(#stoneG)"/>${[...Array(160)].map((_, i) => `<circle cx="${(i * 137) % 1300 - 100}" cy="${(i * 263) % 2100 - 100}" r="${2 + (i % 3)}" fill="#6e665c" opacity=".35"/>`).join("")}<g filter="url(#b16)"><g transform="translate(540 330) scale(.9)">${plateTop("p8", { turn: false, seed: 9 })}</g></g><rect x="-400" y="-400" width="1900" height="2800" fill="#140f0b" opacity=".5"/>`);
+      X.put("s8fg", `<g transform="translate(320 1230)">${X.contact(0, 70, 230, 0.5)}<g id="s8cube"><path d="M-90 -40 L0 -85 L90 -40 L0 5Z" fill="#e6f6ff" stroke="${ICEB}" stroke-width="5"/><path d="M-90 -40 V60 L0 105 V5Z" fill="#a9d2ec" stroke="${ICEB}" stroke-width="5"/><path d="M90 -40 V60 L0 105 V5Z" fill="#cfe8f6" stroke="${ICEB}" stroke-width="5"/><path d="M-40 -50 L10 -70" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g></g>
+        <g transform="translate(760 1270)">${X.contact(0, 40, 300, 0.4)}<path d="M-140 20 C-150 -20 -60 -40 0 -30 C70 -44 150 -10 140 20 C130 50 -130 52 -140 20Z" fill="#7fc8ff" opacity=".55" stroke="#d6f0ff" stroke-width="5"/><ellipse cx="-40" cy="-8" rx="40" ry="8" fill="#fff" opacity=".6"/></g>
+        <rect id="s8bi" x="275" y="1066" width="90" height="4" rx="2" fill="${ICEB}"/>
+        <rect id="s8bw" x="700" y="1150" width="120" height="0" rx="10" fill="${CORAL}" filter="url(#hglow)"/>
+        <path id="s8zz" d="M690 700 L720 680 L760 712 L800 680 L830 700" fill="none" stroke="${SW}" stroke-width="10" stroke-linejoin="round" opacity="0"/>
+        <text x="320" y="1395" text-anchor="middle" font-family="SG" font-weight="700" font-size="56" fill="${ICEB}" stroke="${OL}" stroke-width="10" paint-order="stroke">ICE</text>
+        <text x="760" y="1395" text-anchor="middle" font-family="SG" font-weight="700" font-size="56" fill="${CORAL}" stroke="${OL}" stroke-width="10" paint-order="stroke">WATER</text>`);
+      X.put("s8ui", `<g id="s8n" opacity="0">${big("≈4,000×", 520, 560, 170, CORAL, 18)}</g>`);
+      // S9: Jess close-up, cold freezer light from the left, warm kitchen from the right
+      X.put("s9bg", `<g filter="url(#b16)">${kitchen({ seed: 13, winX: 240, id: "k9" })}</g><rect x="-400" y="-400" width="700" height="2800" fill="#8cc8ff" opacity=".1" filter="url(#b30)"/>`);
+      X.put("s9fg", `<g transform="translate(560 770) scale(1.42)">${jess("j9", 1)}<g transform="translate(-170 338)">${X.arm("j9a", Object.assign({ pose: "open" }, ARM))}</g></g>
+        <path d="M-200 600 Q120 700 300 1100" fill="none" stroke="#8cc8ff" stroke-width="40" opacity=".1" filter="url(#b16)"/>`);
+      X.put("s9near", `<rect x="-200" y="1520" width="1500" height="70" fill="url(#stoneTop)" filter="url(#b6)"/><rect x="-200" y="1586" width="1500" height="500" fill="#1c1512" filter="url(#b6)"/>
+        <g transform="translate(860 1560)" filter="url(#b16)"><ellipse rx="300" ry="70" fill="url(#plateG)"/><path d="M-170 -10 C-150 -90 150 -90 170 -10Z" fill="#c8452a"/></g>${steam("st9_", 7, 0.9)}`);
+      // S12: macro, side view of the edge boiling
+      X.put("s12bg", `<g filter="url(#b8)">${cavityFront(12, 1420, true)}</g>`);
+      X.put("s12fg", `${X.contact(540, 1430, 1000, 0.55)}<ellipse cx="540" cy="1400" rx="560" ry="95" fill="url(#plateG)" stroke="#6a6258" stroke-width="6"/><ellipse cx="540" cy="1385" rx="470" ry="66" fill="none" stroke="#d6cdbd" stroke-width="10" opacity=".7"/>
+        <path d="M170 1080 L910 1080 L910 1370 L170 1370Z" fill="url(#sauceG)" stroke="#5e1408" stroke-width="6"/>
+        ${[[1140, "#e9c98a", 26], [1200, "#a8321a", 30], [1262, "#e9c98a", 24], [1318, "#a8321a", 28]].map(([y, c, w]) => `<path d="M170 ${y} H910" stroke="${c}" stroke-width="${w}"/>`).join("")}
+        <path d="M170 1080 L300 900 L1040 900 L910 1080Z" fill="url(#cheeseG)" stroke="#7a4a10" stroke-width="6"/><path d="M910 1080 L1040 900 L1040 1190 L910 1370Z" fill="#8e2414" stroke="#5e1408" stroke-width="6"/>
+        <g filter="url(#b3)"><ellipse cx="640" cy="960" rx="170" ry="40" fill="#e8f6ff" opacity=".9"/>${[...Array(7)].map((_, i) => `<path d="M${560 + i * 26} 950 l10 10 m0 -10 l-10 10" stroke="#fff" stroke-width="3"/>`).join("")}</g>
+        <path d="M170 1080 L910 1080" stroke="#ffb066" stroke-width="16" opacity=".8" filter="url(#hglow)"/>
+        ${[...Array(16)].map((_, i) => `<circle id="s12b${i}" cx="${190 + i * 46}" cy="${1078 - (i % 3) * 6}" r="0" fill="url(#bubG)" stroke="#6e1a0c" stroke-width="3"/>`).join("")}`);
+      X.put("s12near", steam("st12_", 10, 1.2));
+      X.put("s12ui", chip("s12c", 540, 520, 360, "BOILING", CORAL, 56, 0));
+      // S13: the microwave door fills the frame; the runaway curve drawn on the dark glass
+      X.put("s13bg", `<g filter="url(#b8)">${kitchen({ seed: 19, winX: 900, id: "k13" })}</g>`);
+      X.put("s13fg", `<g transform="translate(600 980) scale(2.0)">${mwFront("mw13", { on: true, d: " " })}</g>
+        <g id="s13g"><path d="M170 1200 H860 M170 1200 V700" stroke="${SW}" stroke-width="6" opacity=".7"/>
+        <text id="s13tl" x="860" y="1250" text-anchor="end" font-family="SG" font-weight="700" font-size="36" fill="${SW}" opacity=".8">TIME</text>
+        <text x="190" y="690" font-family="SG" font-weight="700" font-size="36" fill="${SW}" opacity=".8">HEAT</text>
+        <path id="s13m" d="" fill="none" stroke="${ICEB}" stroke-width="12" stroke-linecap="round"/>
+        <path id="s13e" d="" fill="none" stroke="${CORAL}" stroke-width="14" stroke-linecap="round" filter="url(#hglow)"/>
+        <circle id="s13d" r="16" fill="#fff"/>
+        <text id="s13el" x="0" y="0" font-family="SG" font-weight="700" font-size="44" fill="${CORAL}" stroke="${OL}" stroke-width="10" paint-order="stroke" opacity="0">EDGE</text>
+        <text id="s13ml" x="842" y="1150" text-anchor="end" font-family="SG" font-weight="700" font-size="44" fill="${ICEB}" stroke="${OL}" stroke-width="10" paint-order="stroke" opacity="0">MIDDLE</text></g>`);
+      X.put("s13ui", chip("s13c", 540, 470, 620, "HOTTER → GRABS MORE", CORAL, 44, 0));
+      // S14: over Jess's shoulder toward the lit microwave
+      X.put("s14bg", `<g filter="url(#b6)">${kitchen({ seed: 23, winX: 180, counterY: 1180, id: "k14" })}</g>`);
+      X.put("s14fg", `<g transform="translate(680 1010) scale(.9)">${mwFront("mw14", { on: true, d: "0:12" })}</g>${X.contact(680, 1185, 620, 0.5)}<ellipse cx="640" cy="1000" rx="380" ry="260" fill="url(#bulbG)" opacity=".35"/>`);
+      X.put("s14near", `<g transform="translate(250 1330) scale(1.55)" filter="url(#b3)">${jessBack("jb14")}<g transform="translate(176 330)">${X.arm("j14a", Object.assign({ pose: "point" }, ARM))}</g></g>`);
+      // S15: from inside the microwave, looking out through the door at Jess
+      X.put("s15bg", `<rect x="-400" y="-400" width="1900" height="2800" fill="#1a1411"/><g filter="url(#b6)">${kitchen({ seed: 29, winX: 860, id: "k15" })}</g>`);
+      X.put("s15fg", `<g transform="translate(540 860) scale(1.5)">${jess("j15", 1)}</g><rect x="-400" y="-400" width="1900" height="2800" fill="#ffcf8a" opacity=".1"/>`);
+      X.put("s15near", `<rect x="-400" y="-400" width="1900" height="2800" fill="url(#mesh)" opacity=".9"/><rect x="-400" y="-400" width="1900" height="2800" fill="#000" opacity=".12"/>
+        <path d="M-60 -200 L300 -200 L-60 900Z" fill="#fff" opacity=".04"/>
+        <g transform="translate(560 1750)" filter="url(#b16)"><ellipse rx="620" ry="140" fill="url(#plateG)"/><path d="M-420 -20 C-380 -170 380 -170 420 -20Z" fill="#c8452a"/><path d="M-330 -60 C-300 -150 300 -150 330 -60Z" fill="#f0c04a"/></g>
+        <g transform="translate(560 1640)"><path d="M-430 -20 C-390 -160 390 -160 430 -20" fill="none" stroke="#ff7a3a" stroke-width="22" opacity=".55" filter="url(#hglow)"/></g>${steam("st15_", 8, 1.3)}`);
+      // S16: the control panel, her finger on DEFROST
+      X.put("s16bg", `<rect x="-400" y="-400" width="1900" height="2800" fill="#121417"/><g filter="url(#b8)"><rect x="-400" y="-200" width="620" height="2400" fill="url(#ovenIn)" opacity=".75"/><rect x="-400" y="-200" width="620" height="2400" fill="url(#mesh)"/></g>
+        <rect x="200" y="-200" width="40" height="2400" fill="#5a6068" filter="url(#b3)"/>`);
+      X.put("s16fg", `<g transform="translate(640 700)">${panel("pn16")}</g>`);
+      { const k = 1.5; X.put("s16near", `<g id="a16w"><g transform="scale(${k})"><g id="a16r"><rect x="-37" y="-900" width="74" height="920" fill="${ARM.sleeve}" stroke="${INK}" stroke-width="6"/>${X.arm("a16", Object.assign({ pose: "point", up: 170, lo: 160 }, ARM))}</g></g></g>`); }
+      // S17: echo of frame 0 + X-ray layer: heat flows inward, the ice disappears
+      X.put("s17bg", cavityTop(7));
+      X.put("s17fg", `<g transform="translate(540 1060)">${plateTop("p17")}</g>`);
+      X.put("s17near", steam("st17_", 12) + `<g id="s17x" opacity="0"><rect x="-200" y="-200" width="1480" height="2320" fill="rgba(6,10,16,.42)"/>
+        <g transform="translate(540 1060)"><g id="s17rg"><path id="s17ring" d="${supPath(214, 184)}" fill="none" stroke="${MINT}" stroke-width="10" filter="url(#mglow)"/>
+        ${[...Array(10)].map((_, i) => { const [x, y] = sup(i / 10 * Math.PI * 2 + 0.3, 200, 170); return `<path id="s17a${i}" d="M${x.toFixed(0)} ${y.toFixed(0)} L${(x * 0.3).toFixed(0)} ${(y * 0.3).toFixed(0)}" stroke="${MINT}" stroke-width="12" stroke-linecap="round" stroke-dasharray="26 22" filter="url(#mglow)"/>`; }).join("")}</g></g></g>
+        <rect x="-300" y="-300" width="420" height="2600" fill="#0d0b0a" opacity=".85" filter="url(#b30)"/>`);
+
+      // FLUID CAMERA (owner 15/12): every reframe glides from where the camera really is, ease-in-out, no steps, no bounce
+      const EIOc = (x) => { x = cl(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+      const glide = (id, t, keys, dur = 0.5, ease = EIOc) => {
+        const at = (i, tt) => { if (i === 0) return keys[0].slice(1); const from = at(i - 1, keys[i][0]), e = ease((tt - keys[i][0]) / dur);
+          return [0, 1, 2].map((j) => from[j] + (keys[i][j + 1] - from[j]) * e); };
+        let i = 0; for (let j = 0; j < keys.length; j++) if (t >= keys[j][0]) i = j;
+        const [sc, cx, cy] = at(i, t);
+        T(id, `translate(${(540 - cx * sc).toFixed(2)} ${(960 - cy * sc).toFixed(2)}) scale(${sc.toFixed(4)})`); };
+      // arm IK helper: place a POV arm so the tool tip lands on (tx, ty)
+      const povArm = (wid, rid, aid, t, o) => { const k = o.k, th = o.th, e = o.el || 0, w = o.wr || 0, U = 170, F = 160, tipL = o.tip;
+        let v = rot(0, tipL, w); v = [v[0], v[1] + F - 4]; v = rot(v[0], v[1], e); v = [v[0], v[1] + U]; v = rot(v[0], v[1], th);
+        const back = o.back || 0, [bx, by] = rot(0, -back, th);
+        T(wid, `translate(${(o.tx - k * v[0] + k * bx).toFixed(2)} ${(o.ty - k * v[1] + k * by).toFixed(2)})`); T(rid, `rotate(${th.toFixed(2)})`); X.armPose(aid, 0, e, w); };
+
+      // ================= LIFE =================
+      X.life((t) => {
+        // cut-ins: the picture layer glides onto what the voice names, then holds
+        const CZ = {
+          s1: [[0, 1, 540, 960], [H.ice - 0.14, 1.3, 540, 1080]],
+          s2: [[C[1], 1, 540, 960], [H.minutes + 0.15, 1.12, 470, 960]],
+          s4: [[C[3], 1, 540, 960], [H.only - 0.1, 1.1, 540, 1000]],
+          s6: [[C[5], 1, 540, 960], [H.barely - 0.1, 1.18, 540, 1000]],
+          s7: [[C[6], 1, 540, 960], [H.soaks - 0.05, 1.12, 540, 980]],
+          s9: [[C[8], 1, 540, 960], [H.THOU - 0.12, 1.12, 560, 900]],
+          s10: [[C[9], 1, 540, 960], [H.first - 0.1, 1.22, 380, 1000]],
+          s11: [[C[10], 1, 540, 960], [H.MORE - 0.12, 1.18, 400, 1020]],
+          s13: [[C[12], 1.3, 360, 1120], [21.15, 1.0, 540, 960], [H.faster - 0.1, 1.12, 600, 900], [H.heats - 0.02, 1.0, 540, 960]],
+          s15: [[C[14], 1, 540, 960], [H.fav - 0.12, 1.12, 540, 880]],
+          s16: [[C[15], 1, 540, 960], [H.low - 0.12, 1.12, 620, 760]],
+          s8: [[C[7], 1.25, 540, 1150], [12.62, 1.0, 540, 960]],
+          s17: [[C[16], 1, 540, 960], [H.heat - 0.12, 1.3, 540, 980]],
+        };
+        for (const k in CZ) { const i = +k.slice(1) - 1; if (W(t, C[i], C[i + 1])) glide(`${k}z`, t, CZ[k], 0.45); }
+        for (const k of ["4", "5", "10", "11"]) { const t0 = C[+k - 1]; if (!W(t, t0, C[+k])) continue;
+          for (let i = 0; i < 30; i++) { const x = (i * 211 + 40 + t * (24 + (i % 7) * 11)) % 1180 - 50, y = (i * 389 + 100 - t * (50 + (i % 5) * 20)) % 2000; T(`du${k}_${i}`, `translate(${x.toFixed(1)} ${(y < 0 ? y + 2000 : y).toFixed(1)})`); } }
+        const turn = (id, tt) => T(`${id}-rot`, `rotate(${(tt * 16).toFixed(2)})`);
+
+        // S1: camera drops toward the plate (already moving on frame 0), turntable turns, edges boil, steam rises
+        if (W(t, C[0], C[1])) {
+          X.travel("s1live", t, [[0, 0.9, 540, 1130], [1.1, 1.02, 540, 1080], [C[1], 1.06, 540, 1070]], 3, 2);
+          turn("p1", t); bubbleLife("p1", t); steamLife("st1_", 12, t, 540, 1080, 240);
+          A("p1-hot", "opacity", (0.7 + 0.3 * Math.sin(t * 5)).toFixed(2));
+        }
+        // S2: Jess yells at the microwave, arm pointing at it on FIVE
+        if (W(t, C[1], C[2])) {
+          X.travel("s2live", t, [[C[1], 1.03, 540, 960], [C[2], 1.0, 540, 960]], 3, 4);
+          const up = E3(sm(H.five - 0.3, H.five + 0.05, t));
+          X.armPose("j2a", 22 + 98 * up, -18 - 22 * up, -6);
+          jLife("j2", t, { speak: 2, stress: [H.five, H.frozen], act: 1.2, open: talk(t, 2, 0.75) > 0 ? 0.25 + talk(t, 2, 0.75) : 0.12, smile: -0.6, brow: -0.7 + 0.4 * sm(4.0, 4.4, t), gaze: [-22, 2], pupil: 0.85 });
+          steamLife("st2_", 8, t, 600, 1290, 40, 0.8);
+          for (let i = 0; i < 14; i++) T(`k2sn${i}`, `translate(0 ${((t * 40 + i * 30) % 120).toFixed(1)})`);
+        }
+        // S3: POV: the fork comes down into the middle and stops dead on ice; chips fly
+        if (W(t, C[2], C[3])) {
+          X.travel("s3live", t, [[C[2], 1.0, 540, 980], [C[3], 1.05, 540, 960]], 3, 6);
+          const hit = 4.74, dn = E3(sm(4.45, hit, t)), rec = Math.exp(-Math.max(0, t - hit) / 0.08) * (t > hit ? 1 : 0);
+          const [sx, sy] = X.shake(t, hit, 0.22, 6);
+          povArm("a3w", "a3r", "a3", t, { k: 1.55, th: 152, el: -14, wr: 6, tip: 250 * 70 / 82 + 40, tx: 548 + sx, ty: 968 + sy, back: 150 * (1 - dn) - 10 * rec });
+          bubbleLife("p3", t, 0.9);
+          for (let i = 0; i < 14; i++) { const u = sm(hit, hit + 0.6, t), a = -Math.PI * (0.15 + 0.7 * ((i * 0.618) % 1)), sp = 90 + (i % 5) * 45;
+            A(`s3c${i}`, "opacity", t < hit ? 0 : (1 - sm(hit + 0.35, hit + 0.75, t)).toFixed(2));
+            T(`s3c${i}`, `translate(${(548 + Math.cos(a) * sp * u * 1.6).toFixed(1)} ${(968 + Math.sin(a) * sp * u + 260 * u * u).toFixed(1)}) rotate(${(i * 47 + t * 400).toFixed(0)}) scale(${(1.4 + (i % 3) * 0.5).toFixed(2)})`); }
+        }
+        // S4: X-ray: waves come in from the walls; energy lights the outer band only
+        if (W(t, C[3], C[4])) {
+          X.travel("s4live", t, [[C[3], 1.0, 540, 960], [C[4], 1.1, 540, 1000]], 4, 8);
+          secLife("x4", t, { waves: sm(C[3], H.micro + 0.1, t), pen: sm(H.reach - 0.1, H.reach + 0.3, t), mb: 0.35 * sm(H.outer - 0.1, H.outer + 0.3, t) });
+          popAt("s4c", 540, 310, H.micro - 0.05, t);
+        }
+        // S5: closer on the left edge: half an inch
+        if (W(t, C[4], C[5])) {
+          X.travel("s5live", t, [[C[4], 1.0, 420, 990], [C[5], 1.1, 360, 980]], 4, 10);
+          secLife("x5", t, { pen: 1, mb: 0.45 });
+          A("s5br", "opacity", sm(H.half - 0.15, H.half + 0.05, t).toFixed(2)); popAt("s5t", 540, 475, H.half - 0.05, t);
+        }
+        // S6: whisper. Ice: the waves pass straight through, molecules barely tremble
+        if (W(t, C[5], C[6])) {
+          X.travel("s6live", t, [[C[5], 1.0, 540, 960], [C[6], 1.04, 540, 980]], 2, 12);
+          for (let k = 0; k < 5; k++) A(`s6w${k}`, "stroke-dashoffset", (-t * 170).toFixed(1)); bubbleLife("p6", t);
+          for (let i = 0; i < 63; i++) T(`m6_${i}`, `translate(${(Math.sin(t * 31 + i) * 1.2).toFixed(2)} 0) rotate(${(Math.sin(t * 23 + i * 2) * 1.5).toFixed(2)})`);
+          A("s6c", "opacity", (sm(H.ice2 - 0.05, H.ice2 + 0.12, t) * (1 - sm(H.barely - 0.1, H.barely + 0.05, t))).toFixed(2)); A("s6b", "opacity", sm(H.barely - 0.05, H.barely + 0.12, t).toFixed(2));
+        }
+        // S7: water: the molecules flip with the field and glow hot; the waves die as they go
+        if (W(t, C[6], C[7])) {
+          X.travel("s7live", t, [[C[6], 1.0, 540, 960], [C[7], 1.04, 540, 960]], 3, 14);
+          const heat = sm(C[6], C[7], t); bubbleLife("p7", t);
+          for (let k = 0; k < 5; k++) for (let j = 0; j < 4; j++) A(`s7w${k}_${j}`, "stroke-dashoffset", (-t * 170).toFixed(1));
+          for (let i = 0; i < 34; i++) T(`m7_${i}`, `rotate(${(i * 37 + 70 * Math.sin(t * 15 + i * 1.3)).toFixed(1)}) scale(${(1 + 0.05 * heat).toFixed(3)})`);
+          A("s7glow", "opacity", (0.18 + 0.4 * heat).toFixed(2)); A("s7c", "opacity", sm(H.water - 0.05, H.water + 0.12, t).toFixed(2));
+        }
+        // S8: the bars: ice a sliver, water off the chart; ≈4,000×
+        if (W(t, C[7], C[8])) {
+          X.travel("s8live", t, [[C[7], 1.0, 540, 960], [C[8], 1.07, 600, 960]], 3, 16);
+          const g = E3(sm(12.7, H.thousand, t)), hgt = 440 * g;
+          A("s8bw", "height", hgt.toFixed(1)); A("s8bw", "y", (1150 - hgt).toFixed(1)); A("s8zz", "opacity", sm(H.thousand - 0.05, H.thousand + 0.1, t).toFixed(2));
+          popAt("s8n", 520, 500, H.thousand - 0.04, t);
+        }
+        // S9: Jess: FOUR THOUSAND?! hand up in disbelief
+        if (W(t, C[8], C[9])) {
+          X.travel("s9live", t, [[C[8], 1.0, 540, 960], [C[9], 1.02, 540, 940]], 3, 18);
+          const up = E3(sm(H.FOUR - 0.2, H.THOU, t));
+          X.armPose("j9a", 20 + 145 * (0.8 + 0.2 * up), -30 + 65 * (0.8 + 0.2 * up), -10);
+          jLife("j9", t, { speak: 6, stress: [H.FOUR, H.THOU], act: 1.1, open: Math.max(talk(t, 6, 0.8), 0.2 * sm(C[8], H.FOUR, t)), smile: -0.2, brow: 0.9, gaze: [-4, -2], pupil: 0.7, noBlink: true });
+          steamLife("st9_", 7, t, 860, 1500, 60, 0.9);
+        }
+        // S10: the edge thaws first: the band becomes water
+        if (W(t, C[9], C[10])) {
+          X.travel("s10live", t, [[C[9], 1.0, 540, 960], [C[10], 1.08, 500, 990]], 4, 20);
+          secLife("x10", t, { pen: 1, thaw: E3(sm(H.edge, H.first + 0.2, t)), hot: 0.2 * sm(H.first, C[10], t) });
+          popAt("s10c", 540, 310, H.thaws - 0.05, t);
+        }
+        // S11: the thawed band grabs even more, glows hotter
+        if (W(t, C[10], C[11])) {
+          X.travel("s11live", t, [[C[10], 1.0, 540, 960], [C[11], 1.08, 520, 1000]], 4, 22);
+          secLife("x11", t, { pen: 1 + 0.6 * sm(H.grabs, H.MORE, t), thaw: 1, hot: 0.3 + 0.7 * sm(H.grabs, H.MORE + 0.2, t) });
+          popAt("s11t", 540, 480, H.MORE - 0.04, t, 0.33);
+        }
+        // S12: macro: the edge boils
+        if (W(t, C[11], C[12])) {
+          X.travel("s12live", t, [[C[11], 1.08, 560, 1080], [C[12], 1.0, 540, 1060]], 3, 24);
+          for (let i = 0; i < 16; i++) { const u = (t * 2.3 + i * 0.41) % 1; A(`s12b${i}`, "r", ((16 + (i % 3) * 10) * sm(0, 0.85, u) * (u < 0.92 ? 1 : 0)).toFixed(1)); }
+          steamLife("st12_", 10, t, 540, 1000, 140, 1.3); popAt("s12c", 540, 500, H.boils - 0.05, t);
+        }
+        // S13: the curve: EDGE accelerates, MIDDLE stays flat
+        if (W(t, C[12], C[13])) {
+          X.travel("s13live", t, [[C[12], 1.0, 540, 960], [C[13], 1.05, 560, 940]], 3, 26);
+          T("mw13-pl", `translate(${(Math.sin(t * 1.4) * 30).toFixed(1)} 0)`);
+          const p = E3(sm(H.hotter - 0.1, 22.9, t)), x0 = 190, x1 = 820, n = 60; let de = "", dm = "", ex = 0, ey = 0;
+          for (let i = 0; i <= n * p; i++) { const u = i / n, x = x0 + (x1 - x0) * u; ex = x; ey = 1180 - 440 * Math.pow(u, 2.6) - 20 * u; de += (i ? " L" : "M") + x.toFixed(1) + " " + ey.toFixed(1); dm += (i ? " L" : "M") + x.toFixed(1) + " " + (1180 - 18 * u).toFixed(1); }
+          A("s13e", "d", de); A("s13m", "d", dm); A("s13d", "cx", ex.toFixed(1)); A("s13d", "cy", ey.toFixed(1));
+          A("s13el", "x", (ex - 150).toFixed(1)); A("s13el", "y", (ey + 10).toFixed(1)); A("s13el", "opacity", sm(21.4, 21.6, t).toFixed(2)); A("s13ml", "opacity", sm(21.9, 22.1, t).toFixed(2)); A("s13tl", "opacity", (0.8 * sm(21.55, 21.7, t)).toFixed(2));
+          popAt("s13c", 540, 450, H.faster - 0.04, t);
+        }
+        // S14: over the shoulder: she points at the microwave
+        if (W(t, C[13], C[14])) {
+          X.travel("s14live", t, [[C[13], 1.0, 540, 960], [C[14], 1.05, 600, 960]], 3, 28);
+          const up = E3(sm(H.my - 0.1, H.microwave + 0.15, t));
+          X.armPose("j14a", -10 - 158 * up, -12 + 6 * up, 0);
+          T("jb14-head", `rotate(${(-3 + 4 * X.pulseS(t, X.words(9), 0.18, 0.06)[0]).toFixed(2)} 0 200)`);
+          T("mw14-pl", `translate(${(Math.sin(t * 1.4) * 30).toFixed(1)} 0)`);
+        }
+        // S15: from inside: she glares through the door mesh
+        if (W(t, C[14], C[15])) {
+          X.travel("s15live", t, [[C[14], 1.0, 540, 960], [C[15], 1.02, 540, 940]], 3, 30);
+          jLife("j15", t, { speak: 9, stress: [H.fav], act: 1.0, open: talk(t, 9, 0.7), smile: -0.5, brow: -0.8, lid: 0.32, gaze: [0, 10], pupil: 0.9 });
+          steamLife("st15_", 8, t, 560, 1620, 160, 1.2);
+        }
+        // S16: finger presses DEFROST; display: dEF, power bars drop to LOW; magnetron on/off
+        if (W(t, C[15], C[16])) {
+          X.travel("s16live", t, [[C[15], 1.0, 540, 960], [C[16], 1.02, 560, 960]], 3, 32);
+          const press = H.defrost - 0.05, dn = E3(sm(26.5, press, t)), rel = sm(press + 0.15, press + 0.4, t);
+          povArm("a16w", "a16r", "a16", t, { k: 1.5, th: 158, el: -10, wr: 8, tip: 70 * 1.0 + 30, tx: 640 - 160, ty: 700 + 380 + 40, back: 110 * (1 - dn) });
+          T("pn16-k9", `translate(0 ${(6 * dn).toFixed(1)}) scale(${(1 - 0.05 * dn).toFixed(3)})`);
+          document.getElementById("pn16-d").textContent = t < press ? "5:00" : "dEF";
+          A("pn16-bars", "opacity", sm(press, press + 0.15, t).toFixed(2));
+          const lv = 10 - 7 * E3(sm(H.low - 0.2, H.low + 0.25, t)); for (let i = 0; i < 10; i++) A(`pn16-bar${i}`, "opacity", (cl(lv - i, 0, 1) * 0.92 + 0.08).toFixed(2));
+          A("pn16-lo", "opacity", sm(H.low, H.low + 0.15, t).toFixed(2)); document.getElementById("pn16-lo").textContent = t < H.low + 0.1 ? "LOW" : (Math.floor((t - H.low) / 0.32) % 2 ? "LOW · OFF" : "LOW · ON");
+        }
+        // S17: echo of frame 0, X-ray on: heat creeps inward, the ice shrinks away
+        if (W(t, C[16], C[17])) {
+          X.travel("s17live", t, [[C[16], 1.04, 540, 1050], [C[17], 1.0, 540, 1060]], 3, 2);
+          turn("p17", t); bubbleLife("p17", t, 0.6); steamLife("st17_", 12, t, 540, 1060, 220, 0.8);
+          const m = E3(sm(28.4, 30.2, t));
+          T("p17-fr", `scale(${(1 - 0.85 * m).toFixed(3)})`); A("p17-fr", "opacity", (1 - m).toFixed(2)); A("p17-hot", "opacity", (0.8 - 0.5 * m).toFixed(2));
+          A("s17x", "opacity", sm(C[16] + 0.05, C[16] + 0.35, t).toFixed(2));
+          for (let i = 0; i < 10; i++) A(`s17a${i}`, "stroke-dashoffset", (t * 90).toFixed(1));
+          T("s17rg", `rotate(${(t * 16).toFixed(2)})`);
+        }
+        // S18: payoff: thawed plate, the fork slides in (no clink) and lifts a steaming, stringy bite
+        if (t >= C[17] - 0.05) {
+          X.travel("s18live", t, [[C[17], 1.02, 540, 980], [D, 1.06, 540, 950]], 3, 6);
+          A("p18-fr", "opacity", 0); A("p18-hot", "opacity", 0.35); bubbleLife("p18", t, 0.5);
+          const dn = E3(sm(C[17], 29.75, t)), up = E3(sm(29.95, 30.5, t));
+          povArm("a18w", "a18r", "a18", t, { k: 1.55, th: 152, el: -14, wr: 6, tip: 250 * 70 / 82 + 40, tx: 548, ty: 968, back: 150 * (1 - dn) + 230 * up });
+          const [bx, by] = rot(0, -(150 * (1 - dn) + 230 * up) * 1.55, 152);
+          for (let i = 0; i < 4; i++) { const x0 = 548 + (i - 1.5) * 14, y0 = 968, x1 = x0 + bx * 0.97, y1 = y0 + by * 0.97; A(`s18s${i}`, "d", up > 0.02 ? `M${x0} ${y0} Q${(x0 + x1) / 2 + (i - 1.5) * 10} ${((y0 + y1) / 2 + 30).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}` : ""); A(`s18s${i}`, "opacity", (up * (1 - sm(30.4, 30.7, t))).toFixed(2)); }
+          const sb = document.getElementById("subs"); if (sb) sb.style.opacity = t >= 29.95 ? 0 : 1;
+        }
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
+      tl.set("#c1a", { scale: 1, opacity: 1 }, 0);
+      tl.fromTo("#c17a", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 28.6);
+      for (const at of [C[3], C[16]]) {
+        tl.fromTo("#scan", { y: -20, opacity: 1 }, { y: 1940, opacity: 1, duration: 0.42, ease: "power1.in", immediateRender: false }, at - 0.2); tl.set("#scan", { opacity: 0 }, at + 0.23);
+      }
+      const gr = { k: 0 };
+      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); document.getElementById("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
+      window.__timelines["main"] = tl;
+      X.tick(0);
+      tl.seek(0);
+    </script>
+  </body>
+</html>

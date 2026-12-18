@@ -1,0 +1,230 @@
+{
+  "render_style": "hyperframes",
+  "language": "en-US",
+  "category": "Education",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
+  ],
+  "series": "X-Ray Everyday",
+  "title": "Boiling edges, frozen middle. Is your microwave broken?",
+  "description": "Got a microwave frozen middle under lava edges again? Next time, try two plates: one on full power, one on defrost. Then stab the middle of each with a fork.\n\nFull power usually gives you a bubbling rim around an icy core, and the microwave is working exactly as designed. Ice barely absorbs microwaves. Liquid water soaks them up thousands of times better (roughly 4,000x if you compare the lab values for ice and room-temperature water at 2.45 GHz). So the rim thaws first, and the moment it's liquid it grabs even more energy and keeps climbing. In wet food most of that energy is used up in about the outer half inch anyway, so the frozen middle just waits.\n\nDefrost is low power, done by switching the magnetron on and off. The off moments let heat creep inward before the edge cooks.\n\n(The heat curve in the video shows the shape of the effect, not measured data.)\n\nSources:\nhttps://water.lsbu.ac.uk/water/microwave_water.html\nhttps://www.sfu.ca/phys/346/121/resources/physics_of_microwave_ovens.pdf\nhttps://www.pueschner.com/en/microwave-technology/penetration-depths\nhttps://www.tf.uni-kiel.de/matwis/amat/elmat_en/kap_3/advanced/t3_4_1.html\n\n#microwave #leftovers #kitchenscience #physics",
+  "tags": [
+    "microwave frozen middle",
+    "why is food frozen in the middle microwave",
+    "microwave hot edges cold center",
+    "why microwave heats unevenly",
+    "defrost setting explained",
+    "microwave thermal runaway",
+    "ice vs water microwave absorption",
+    "microwave penetration depth",
+    "reheating leftovers",
+    "kitchen science",
+    "X-Ray Everyday",
+    "animated science short"
+  ],
+  "pinned_comment": "Leftover test: one plate on full power, one on defrost and then full. Fork the middle of both. Report back which one still crunched.",
+  "caption_instagram": "Lava on the edges, ice in the middle? Ice barely feels microwaves. #microwave #kitchenscience",
+  "human_angle": "Everyone blames a cheap or broken microwave; this video shows the two physical reasons the middle stays frozen (ice barely absorbs microwaves while liquid water soaks them up, and the thawed rim then runs away with the energy) and turns them into the one practical fix: defrost runs on low so heat can creep inward.",
+  "promise_check": "0:00 EDGES: LAVA / MIDDLE: ICE over the bubbling plate (title: boiling edges, frozen middle); 0:03-0:05 five minutes and the fork hits ice; 0:06-0:09 first answer: microwaves mostly get through the outer half inch (½ INCH); 0:09-0:15 ice barely feels them, water soaks up about 4,000x more (title answered: not broken, physics); 0:16-0:23 the edge thaws first, grabs more, boils, runaway curve; 0:26-0:30 the fix: defrost runs on low so the heat catches up.",
+  "sources": [
+    {
+      "title": "London South Bank University, Water Structure and Science (M. Chaplin), 'Water and microwaves': liquid water at 25 °C and 2.45 GHz has loss factor ~12 and penetration depth 1.4 cm; ice is almost transparent to microwaves and absorbs little energy; in thawing, thawed material may get very hot while unthawed material stays frozen; for lossy food 'the hotter it gets, the quicker it gets hotter'",
+      "url": "https://water.lsbu.ac.uk/water/microwave_water.html"
+    },
+    {
+      "title": "M. Vollmer (2004), 'Physics of the microwave oven', Physics Education 39: the absorption (ε2) of ice at 2.45 GHz is three to four orders of magnitude below that of liquid water; defrost works by switching the oven on for short periods and off for longer ones",
+      "url": "https://www.sfu.ca/phys/346/121/resources/physics_of_microwave_ovens.pdf"
+    },
+    {
+      "title": "Püschner, 'Penetration depths' table at 2450 MHz: water 1.4 cm (45 °C) vs ice (-12 °C) 1100 cm",
+      "url": "https://www.pueschner.com/en/microwave-technology/penetration-depths"
+    },
+    {
+      "title": "Uni Kiel, H. Föll, 'Cooking with microwaves': little microwave energy is absorbed by ice, frozen food takes forever to thaw, then heats quickly once thawing starts",
+      "url": "https://www.tf.uni-kiel.de/matwis/amat/elmat_en/kap_3/advanced/t3_4_1.html"
+    }
+  ],
+  "qa_words_ok": [
+    "lsbu",
+    "chaplin",
+    "vollmer",
+    "püschner",
+    "pueschner",
+    "kiel",
+    "föll",
+    "foll",
+    "magnetron",
+    "jess",
+    "sfu",
+    "ghz",
+    "uni"
+  ],
+  "writing": {
+    "title_form": "pregunta",
+    "desc_form": "(b) probalo primero y después la explicación",
+    "desc_len": "media",
+    "pinned_type": "reto"
+  },
+  "experiment": {
+    "engine": "hyperframes",
+    "universe": "X-Ray Everyday",
+    "format": "lab",
+    "lab_id": "K01",
+    "topic_type": "kitchen physics",
+    "duration_bucket": "core",
+    "duration_s": 30.73,
+    "x01": "none",
+    "hook_type": "hot_cold_contradiction_over_evidence",
+    "technique": "Layer Cut (X-ray cross-section) + molecule macro + off-chart bars + runaway curve on the door glass + reverse shot through the door mesh + Echo Frame",
+    "loop": true,
+    "cta": "none",
+    "voice": "xr4",
+    "tone": "shock",
+    "opening": "topdown_turntable_lava_rim_frost_core",
+    "ending": "echo_frame_xray_heat_flows_inward",
+    "voices": [
+      "xr4",
+      "xr9"
+    ],
+    "multi_voice": true
+  },
+  "brand": {
+    "score": 88,
+    "score_detail": {
+      "identification": 5,
+      "surprise": 4,
+      "novelty": 4,
+      "evidence": 4,
+      "visual": 5,
+      "share": 4,
+      "differentiation": 4
+    },
+    "x01": "none",
+    "narrator": "xr4",
+    "technique": "Layer Cut + molecule macro + runaway curve + Echo Frame",
+    "palette": "Inside the microwave: warm bulb amber on a dark cavity; kitchen at night with tungsten under-cabinet light and a cold blue window; ice in pale blue-white; graphite + X-Ray Mint for the X-ray cuts and microwaves; coral for heat and the runaway edge; amber captions for Jess",
+    "voices": {
+      "narrator": "xr4",
+      "jess": "xr9"
+    },
+    "craft_score": {
+      "rounds": [
+        8.0,
+        8.2,
+        8.1,
+        8.0
+      ],
+      "final": 8.1,
+      "verdict": "Four fresh reviewers. R1 FAIL (Dirección visual 7: X-ray cross-sections on an empty grid, subtitles at two heights, chip text touching its pill, shoulderless arm at the start of s9) -> cross-sections set inside a drawn microwave cavity (walls, bulb, waveguide cover, plate on the turntable), one subtitle height (1450), wider chip, arm starts raised. R2 FAIL (Dirección visual 6.5: molecule shots and bars in the void, s12 macro abstract, DEFROST label covered, tube arm in s2) -> molecules on frost and sauce textures, bars on the kitchen counter, s12 rebuilt as the boiling slab on its plate, finger lower on the key, shoulder cap + bent elbow. R3 FAIL 8.1 (Dirección visual 7.5: molecule shots still read as slides) -> X-ray lens held over the real plate (ice lattice over the frozen middle, water over the thawed edge). R4 PASS (Dirección visual 8.0, no blocking defects). Gates: qa 0 errors, dynamics calm 38 %, max event gap < 3 s, 0 jumps inside shots, 0 flashes. Also added s18: the fork from 0:04 slides into the thawed plate and lifts a stringy bite (payoff + last visual event)."
+    }
+  },
+  "everyday": {
+    "concept": "Ice barely absorbs microwaves while liquid water absorbs them thousands of times better, so the rim of frozen food thaws first, then absorbs even more and runs away while the middle stays frozen; defrost uses low power (on/off cycling) so heat can conduct inward.",
+    "emotion": "'five minutes, still frozen?!', then 'only half an inch?', then '4,000?!', then 'my microwave plays favorites', then 'ahh, that's why defrost exists'",
+    "question": "Why is the middle still frozen when the edges are boiling?",
+    "phenomenon": "Dielectric loss of ice vs liquid water + thermal runaway in microwave thawing",
+    "evidence": [
+      "https://water.lsbu.ac.uk/water/microwave_water.html",
+      "https://www.sfu.ca/phys/346/121/resources/physics_of_microwave_ovens.pdf"
+    ],
+    "closing_line": "Defrost runs on low, so the heat catches up.",
+    "human_angle": "The frozen middle isn't a broken microwave: ice is nearly invisible to it."
+  },
+  "seo": {
+    "keyword": "microwave frozen middle",
+    "playlist": "X-Ray Everyday: kitchen physics",
+    "title_alts": [
+      "Why the middle stays frozen in the microwave",
+      "Ice barely feels your microwave"
+    ],
+    "questions": [
+      {
+        "q": "Why is my food still frozen in the middle after microwaving?",
+        "a": "Ice barely absorbs microwaves, while liquid water absorbs them thousands of times better, so the thawed rim takes most of the energy and the frozen core lags behind."
+      },
+      {
+        "q": "Why do microwaves heat unevenly?",
+        "a": "Most of the energy is absorbed in roughly the outer centimeter or two of wet food, and once part of it is hotter or thawed it absorbs even more (thermal runaway)."
+      },
+      {
+        "q": "What does the defrost setting do?",
+        "a": "It runs at low average power by switching the magnetron on and off, giving heat time to conduct from the thawed edge into the frozen center."
+      }
+    ],
+    "demand": [
+      {
+        "query": "why is food still frozen in the middle microwave",
+        "evidence": "common kitchen question; covered by LSBU water science pages",
+        "url": "https://water.lsbu.ac.uk/water/microwave_water.html"
+      }
+    ]
+  },
+  "thumbnail": {
+    "time": 2.3,
+    "zoom": 1.25,
+    "focus": [
+      0.5,
+      0.62
+    ],
+    "protect": [
+      170,
+      290,
+      910,
+      1050
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "glow": false,
+    "font": "space-grotesk",
+    "tilt": 3,
+    "text_y": 1100,
+    "band": 150,
+    "lines": [
+      {
+        "text": "LAVA EDGES",
+        "color": "#ff7a4d"
+      },
+      {
+        "text": "ICE MIDDLE",
+        "color": "#a9dcff"
+      }
+    ],
+    "variants": [
+      {},
+      {
+        "lines": [
+          {
+            "text": "5 MINUTES"
+          },
+          {
+            "text": "STILL ICE?",
+            "color": "#a9dcff"
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "text": "ICE IGNORES"
+          },
+          {
+            "text": "MICROWAVES",
+            "color": "#86E8DB"
+          }
+        ]
+      }
+    ],
+    "pick": 0,
+    "saturation": 1.1,
+    "contrast": 1.08,
+    "design_note": "Owner 11/12 'identity, not automated': same family (real frame from the video, thick text + brand accent); element chosen for this topic: hot/cold split lettering (coral LAVA EDGES over ice-blue ICE MIDDLE) under a tight top-down crop of the lasagna whose rim bubbles around a frosted core. Space Grotesk in the lower third, tilted +3 (xr054 Anton top tilted -3, xr053 Space Grotesk top untilted, xr052 Anton lower third)."
+  },
+  "id": "xr055-microwave-frozen-middle",
+  "duration_s": 30.75,
+  "status": "ready",
+  "publish_time_local": "17:46"
+}

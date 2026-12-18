@@ -371,13 +371,18 @@
    "visual": "Corte por capas",
    "score": 92,
    "verification": "conocida",
-   "sources_checked": [],
+   "sources_checked": [
+    "https://water.lsbu.ac.uk/water/microwave_water.html",
+    "https://www.sfu.ca/phys/346/121/resources/physics_of_microwave_ovens.pdf",
+    "https://www.pueschner.com/en/microwave-technology/penetration-depths"
+   ],
    "note": "Fiestas: sobras",
-   "status": "claimed",
+   "status": "done",
    "novelty": 4,
    "system3": "pasa revisión 13/12/2026",
    "claimed_by": "xr055",
-   "claimed_at": "2026-12-16T03:40:00Z"
+   "claimed_at": "2026-12-16T03:40:00Z",
+   "id": "xr055-microwave-frozen-middle"
   },
   {
    "rank": 21,

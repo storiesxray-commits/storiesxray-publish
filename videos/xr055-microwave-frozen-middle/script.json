@@ -1,0 +1,58 @@
+{
+ "lang": "en-us",
+ "tone": "shock",
+ "voice": "xr4",
+ "seed": 5501,
+ "sentences": [
+  [
+   "Lava on the edges. Ice in the middle.",
+   0.1
+  ],
+  [
+   "[shouting] FIVE minutes! Still FROZEN?!",
+   0.15,
+   "jess"
+  ],
+  [
+   "Microwaves only reach the outer half inch.",
+   0.1
+  ],
+  [
+   "[whispers] And ice? Barely feels them.",
+   0.32
+  ],
+  [
+   "Water soaks up about four thousand times more.",
+   0.1
+  ],
+  [
+   "[gasps] FOUR THOUSAND?!",
+   0.15,
+   "jess"
+  ],
+  [
+   "So the edge thaws first, grabs even MORE, and boils.",
+   0.1
+  ],
+  [
+   "The hotter it gets, the faster it heats.",
+   0.1
+  ],
+  [
+   "My microwave plays FAVORITES?!",
+   0.15,
+   "jess"
+  ],
+  [
+   "[laughs] Defrost runs on low, so the heat catches up. [pause]",
+   0.05
+  ]
+ ],
+ "cast": {
+  "jess": "xr9"
+ },
+ "max_gap": 0.35,
+ "gain_db": {
+  "4": 10
+ }
+}

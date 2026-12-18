@@ -1,0 +1,57 @@
+{
+  "content_id": "xr-055",
+  "repo_id": "xr055-microwave-frozen-middle",
+  "sha256": "3399058dafd94444e2ce1ce7bf79cc1dedad87291635657ed35688db059bafe4",
+  "file_size_bytes": 47789784,
+  "duration_seconds": 30.755,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 59.958,
+  "video_bit_rate": 12292324,
+  "faststart": true,
+  "title_youtube": "Boiling edges, frozen middle. Is your microwave broken?",
+  "description_youtube": "Got a microwave frozen middle under lava edges again? Next time, try two plates: one on full power, one on defrost. Then stab the middle of each with a fork.\n\nFull power usually gives you a bubbling rim around an icy core, and the microwave is working exactly as designed. Ice barely absorbs microwaves. Liquid water soaks them up thousands of times better (roughly 4,000x if you compare the lab values for ice and room-temperature water at 2.45 GHz). So the rim thaws first, and the moment it's liquid it grabs even more energy and keeps climbing. In wet food most of that energy is used up in about the outer half inch anyway, so the frozen middle just waits.\n\nDefrost is low power, done by switching the magnetron on and off. The off moments let heat creep inward before the edge cooks.\n\n(The heat curve in the video shows the shape of the effect, not measured data.)\n\nSources:\nhttps://water.lsbu.ac.uk/water/microwave_water.html\nhttps://www.sfu.ca/phys/346/121/resources/physics_of_microwave_ovens.pdf\nhttps://www.pueschner.com/en/microwave-technology/penetration-depths\nhttps://www.tf.uni-kiel.de/matwis/amat/elmat_en/kap_3/advanced/t3_4_1.html\n\n#microwave #leftovers #kitchenscience #physics",
+  "caption_instagram": "Lava on the edges, ice in the middle? Ice barely feels microwaves. #microwave #kitchenscience",
+  "tags": [
+    "microwave frozen middle",
+    "why is food frozen in the middle microwave",
+    "microwave hot edges cold center",
+    "why microwave heats unevenly",
+    "defrost setting explained",
+    "microwave thermal runaway",
+    "ice vs water microwave absorption",
+    "microwave penetration depth",
+    "reheating leftovers",
+    "kitchen science",
+    "X-Ray Everyday",
+    "animated science short"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "London South Bank University, Water Structure and Science (M. Chaplin), 'Water and microwaves': liquid water at 25 °C and 2.45 GHz has loss factor ~12 and penetration depth 1.4 cm; ice is almost transparent to microwaves and absorbs little energy; in thawing, thawed material may get very hot while unthawed material stays frozen; for lossy food 'the hotter it gets, the quicker it gets hotter'",
+      "url": "https://water.lsbu.ac.uk/water/microwave_water.html"
+    },
+    {
+      "title": "M. Vollmer (2004), 'Physics of the microwave oven', Physics Education 39: the absorption (ε2) of ice at 2.45 GHz is three to four orders of magnitude below that of liquid water; defrost works by switching the oven on for short periods and off for longer ones",
+      "url": "https://www.sfu.ca/phys/346/121/resources/physics_of_microwave_ovens.pdf"
+    },
+    {
+      "title": "Püschner, 'Penetration depths' table at 2450 MHz: water 1.4 cm (45 °C) vs ice (-12 °C) 1100 cm",
+      "url": "https://www.pueschner.com/en/microwave-technology/penetration-depths"
+    },
+    {
+      "title": "Uni Kiel, H. Föll, 'Cooking with microwaves': little microwave energy is absorbed by ice, frozen food takes forever to thaw, then heats quickly once thawing starts",
+      "url": "https://www.tf.uni-kiel.de/matwis/amat/elmat_en/kap_3/advanced/t3_4_1.html"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "17:46",
+  "checks_failed": []
+}

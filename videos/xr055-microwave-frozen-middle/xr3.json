@@ -1,0 +1,651 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md. Fill every field honestly; xr3.py check audits it.",
+ "idea_id": "LAB-K01",
+ "topic": "Boiling edges, frozen middle. Is your microwave broken?",
+ "central_question": "Why does microwaved frozen food come out boiling at the edges and still frozen in the middle?",
+ "duration_estimated_s": 30,
+ "duration_real_s": 30.73,
+ "hook_lab": {
+  "chosen": "Lava on the edges. Ice in the middle.",
+  "why": "A hot/cold contradiction that frame 0 already proves without sound (bubbling coral rim around a white frosted core, EDGES: LAVA / MIDDLE: ICE); everyone has lived it, so recognition is instant and the question (how can one plate be both?) opens itself. Different architecture from xr053 (paradox) and xr054 (clock contradiction).",
+  "hooks": [
+   {
+    "text": "Lava on the edges. Ice in the middle.",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "Five minutes in the microwave and the middle is still ice.",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "Your microwave isn't broken. Ice is just invisible to it.",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "Ice barely feels microwaves. Water feels them four thousand times more.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "Why does the edge boil while the center stays frozen?",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "Your microwave plays favorites, and the favorite is water.",
+    "architecture": "perspective_shift"
+   },
+   {
+    "text": "Stab the middle of your leftovers. Hear that clink?",
+    "architecture": "instant_experiment"
+   },
+   {
+    "text": "Microwaves only get through the first half inch of your food.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "The hotter the edge gets, the faster it heats. The middle never catches up.",
+    "architecture": "unexpected_consequence"
+   },
+   {
+    "text": "To a microwave, your frozen lasagna is mostly empty space.",
+    "architecture": "alien_perspective"
+   },
+   {
+    "text": "Boiling sauce, frozen core, same plate, same five minutes.",
+    "architecture": "paradox"
+   },
+   {
+    "text": "Ice and water: same molecule, four thousand times different in a microwave.",
+    "architecture": "extreme_comparison"
+   },
+   {
+    "text": "Defrost isn't a weaker microwave. It's a microwave taking breaks.",
+    "architecture": "tech_reveal"
+   },
+   {
+    "text": "Shrink down inside your leftovers and watch the waves skip the ice.",
+    "architecture": "scale_shift"
+   },
+   {
+    "text": "Everyone blames the cheap microwave. Physics blames the ice.",
+    "architecture": "emotional_inversion"
+   },
+   {
+    "text": "Before you reheat that frozen plate on high, look at what happens inside.",
+    "architecture": "contextual_warning"
+   },
+   {
+    "text": "If your mouth gets burned and your fork hits ice, this is why.",
+    "architecture": "sensory_experience"
+   },
+   {
+    "text": "Why does defrost even exist? Your middle knows.",
+    "architecture": "child_question_deep_answer"
+   },
+   {
+    "text": "A thawed edge is a trap: it steals every microwave from the ice.",
+    "architecture": "unsettling_reveal"
+   },
+   {
+    "text": "Hot rim, cold heart: the most common kitchen mystery, solved in 30 seconds.",
+    "architecture": "documented_mystery"
+   },
+   {
+    "text": "Imagine a microwave that only heated ice. Your food would cook inside out.",
+    "architecture": "impossible_scenario"
+   },
+   {
+    "text": "Full power is the reason your food is still frozen.",
+    "architecture": "impossible_claim"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "top view inside a running microwave: the turntable carries a plate of leftover lasagna whose rim bubbles red-orange around a white frosted middle; warm bulb light from the top-left; title EDGES: LAVA / MIDDLE: ICE",
+  "verbal": "Narrator: Lava on the edges. Ice in the middle.",
+  "audio": "sub hit on frame 0, magnetron hum, sizzle and bubbling, a glassy tick on 'Ice'",
+  "emotional": "recognition: this happens to my leftovers",
+  "cognitive": "contradiction: boiling and frozen on the same plate after the same minutes",
+  "motion": "camera already descending toward the plate on frame 0, turntable turning, rim bubbling, steam drifting, then a glide onto the frosted middle on 'Ice'"
+ },
+ "windows": {
+  "0-0.3": "plate with bubbling rim + frosted core + EDGES: LAVA / MIDDLE: ICE read without sound",
+  "0.3-1": "'Lava on the edges' names the rim",
+  "1-2": "'Ice in the middle' + glide onto the frost",
+  "2-3": "three microwave 'done' beeps: it already ran",
+  "3-5": "Jess points at the microwave: FIVE minutes! then the fork clinks on ice: Still FROZEN?!",
+  "first_reward_s": 4.8
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "How can the same plate be boiling at the rim and frozen in the middle after five minutes?",
+   "open_s": 0,
+   "close_s": 22.9,
+   "promise": "a physical reason, not a broken microwave",
+   "reward": "ice barely absorbs microwaves, water absorbs ~4,000x more; the thawed rim runs away with the energy while the middle waits"
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "Where do the microwaves actually go?",
+   "open_s": 4.9,
+   "close_s": 8.9,
+   "promise": "a depth",
+   "reward": "mostly the outer half inch"
+  },
+  {
+   "id": "L2",
+   "type": "conceptual",
+   "question": "Then why doesn't the ice in that outer half inch heat too?",
+   "open_s": 9.1,
+   "close_s": 15.9,
+   "promise": "ice vs water",
+   "reward": "ice barely feels them; water soaks up about 4,000x more"
+  },
+  {
+   "id": "L3",
+   "type": "consequence",
+   "question": "So what happens once the rim melts?",
+   "open_s": 16.3,
+   "close_s": 22.9,
+   "promise": "a chain reaction",
+   "reward": "it grabs even more, boils; hotter = faster (runaway curve)"
+  },
+  {
+   "id": "L4",
+   "type": "perspective",
+   "question": "So how do you ever thaw it evenly?",
+   "open_s": 23.5,
+   "close_s": 29.6,
+   "promise": "the button you ignore",
+   "reward": "defrost runs on low (on/off) so heat can creep into the middle"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": 0,
+   "claim": "Lava on the edges. Ice in the middle.",
+   "source_url": "https://water.lsbu.ac.uk/water/microwave_water.html",
+   "evidence": "LSBU: in microwave thawing, thawed material may get very hot while unthawed material stays frozen",
+   "study_type": "reference text (university water-science site)",
+   "quality": "good",
+   "limitations": "describes the typical outcome, depends on food and power",
+   "interpretation": "common, physically explained outcome",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": 1,
+   "claim": "FIVE minutes! Still FROZEN?!",
+   "source_url": "https://www.tf.uni-kiel.de/matwis/amat/elmat_en/kap_3/advanced/t3_4_1.html",
+   "evidence": "Föll (Kiel): frozen food can take a long time to thaw in a microwave, then heats fast once thawing starts",
+   "study_type": "illustrative scene",
+   "quality": "n/a",
+   "limitations": "five minutes is Jess's dramatization, not a measured time",
+   "interpretation": "everyday scene",
+   "epistemic": "ESCENARIO HIPOTÉTICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": 2,
+   "claim": "Microwaves only reach the outer half inch.",
+   "source_url": "https://water.lsbu.ac.uk/water/microwave_water.html",
+   "evidence": "LSBU: penetration depth of liquid water at 2.45 GHz = 1.4 cm (≈0.55 in); Püschner table 1.4 cm",
+   "study_type": "physical property tables",
+   "quality": "good",
+   "limitations": "penetration depth = where power falls to 37 %; some energy goes deeper; depends on food",
+   "interpretation": "most of the energy is absorbed in roughly the outer half inch of wet food",
+   "epistemic": "CONSENSO CIENTÍFICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "line": 3,
+   "claim": "And ice? Barely feels them.",
+   "source_url": "https://www.sfu.ca/phys/346/121/resources/physics_of_microwave_ovens.pdf",
+   "evidence": "Vollmer 2004: ε2 of ice at 2.45 GHz is three to four orders of magnitude below liquid water; Püschner: ice penetration depth 1100 cm",
+   "study_type": "peer-reviewed physics education article + tables",
+   "quality": "good",
+   "limitations": "exact value depends on ice temperature",
+   "interpretation": "ice is nearly transparent to microwaves",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": 4,
+   "claim": "Water soaks up about four thousand times more.",
+   "source_url": "https://www.sfu.ca/phys/346/121/resources/physics_of_microwave_ovens.pdf",
+   "evidence": "Vollmer: 3-4 orders of magnitude; LSBU: water loss factor ≈12 at 25 °C vs ice ≈0.003 in standard dielectric tables (ratio ≈4,000)",
+   "study_type": "physical property tables",
+   "quality": "good",
+   "limitations": "ratio varies with temperature (10^3-10^4); said with 'about'",
+   "interpretation": "order of magnitude of the absorption difference",
+   "epistemic": "CONSENSO CIENTÍFICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "line": 5,
+   "claim": "FOUR THOUSAND?!",
+   "source_url": "https://www.sfu.ca/phys/346/121/resources/physics_of_microwave_ovens.pdf",
+   "evidence": "Jess repeats C5",
+   "study_type": "reaction line",
+   "quality": "n/a",
+   "limitations": "same as C5",
+   "interpretation": "same as C5",
+   "epistemic": "CONSENSO CIENTÍFICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C7",
+   "line": 6,
+   "claim": "So the edge thaws first, grabs even MORE, and boils.",
+   "source_url": "https://water.lsbu.ac.uk/water/microwave_water.html",
+   "evidence": "LSBU: thawed material may get very hot while unthawed material stays frozen; liquid absorbs far more than ice",
+   "study_type": "reference text",
+   "quality": "good",
+   "limitations": "simplified sequence",
+   "interpretation": "runaway heating during thawing",
+   "epistemic": "CAUSALIDAD",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C8",
+   "line": 7,
+   "claim": "The hotter it gets, the faster it heats.",
+   "source_url": "https://water.lsbu.ac.uk/water/microwave_water.html",
+   "evidence": "LSBU: for lossy (salty) food 'the hotter it gets, the quicker it gets hotter'",
+   "study_type": "reference text",
+   "quality": "good",
+   "limitations": "holds for salty foods (most leftovers); pure water absorbs less as it warms",
+   "interpretation": "thermal runaway",
+   "epistemic": "CAUSALIDAD",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C9",
+   "line": 9,
+   "claim": "Defrost runs on low, so the heat catches up.",
+   "source_url": "https://www.sfu.ca/phys/346/121/resources/physics_of_microwave_ovens.pdf",
+   "evidence": "Vollmer: in defrost the oven is turned on for short periods and off for longer intervals, so melted spots don't run away",
+   "study_type": "peer-reviewed physics education article",
+   "quality": "good",
+   "limitations": "models differ (some use inverter power), principle the same: lower average power",
+   "interpretation": "low power gives conduction time to move heat inward",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0,
+   "t1": 2.85,
+   "sees": "top view: rim bubbling, frosted middle, EDGES: LAVA / MIDDLE: ICE; glide onto the frost",
+   "hears": "'Lava on the edges. Ice in the middle.' + hit + hum + sizzle",
+   "understands": "one plate, boiling and frozen",
+   "open_question": "how?",
+   "new_info": "the contradiction",
+   "emotion": "recognition",
+   "visual_aid": "title + plate",
+   "device": "Echo Frame start",
+   "exit_risk": "low: contradiction on frame 0",
+   "reward": ""
+  },
+  {
+   "t0": 2.85,
+   "t1": 4.55,
+   "sees": "Jess at the counter points at the microwave (display END), plate steaming in front of her",
+   "hears": "three done-beeps, 'FIVE minutes!'",
+   "understands": "it already ran five minutes",
+   "open_question": "why still cold?",
+   "new_info": "time spent",
+   "emotion": "frustration",
+   "visual_aid": "pointing arm + END display",
+   "device": "contraplano",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 4.55,
+   "t1": 6.0,
+   "sees": "POV: her fork comes down and stops dead on ice, chips fly",
+   "hears": "clink, chips skitter, 'Still FROZEN?!'",
+   "understands": "the middle is literally ice",
+   "open_question": "why?",
+   "new_info": "proof by touch",
+   "emotion": "shock",
+   "visual_aid": "fork + ice chips",
+   "device": "insert",
+   "exit_risk": "low",
+   "reward": "first reward: fork hits ice"
+  },
+  {
+   "t0": 6.0,
+   "t1": 7.6,
+   "sees": "X-ray scan line: cross-section of the slab in the cavity, waves come in from the walls",
+   "hears": "zap, wave hum, 'Microwaves only reach'",
+   "understands": "waves enter from outside",
+   "open_question": "how far?",
+   "new_info": "microwaves come from the walls",
+   "emotion": "curiosity",
+   "visual_aid": "layer cut + waves",
+   "device": "Reality Freeze → X-ray",
+   "exit_risk": "medium: switch to diagram",
+   "reward": ""
+  },
+  {
+   "t0": 7.6,
+   "t1": 9.05,
+   "sees": "closer on the left edge: the energy lights only the outer band; bracket + ½ INCH",
+   "hears": "'the outer half inch' + thump",
+   "understands": "they mostly stop near the surface",
+   "open_question": "why not the ice there?",
+   "new_info": "½ inch",
+   "emotion": "surprise",
+   "visual_aid": "bracket + big number",
+   "device": "inserto",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 9.05,
+   "t1": 11.2,
+   "sees": "ice lattice, waves pass straight through, molecules barely tremble; ICE, BARELY ABSORBS",
+   "hears": "whisper 'And ice? Barely feels them.' + glassy ticks",
+   "understands": "ice ignores the waves",
+   "open_question": "what does absorb them?",
+   "new_info": "ice is transparent",
+   "emotion": "creepy calm",
+   "visual_aid": "molecule macro",
+   "device": "tone change (hush)",
+   "exit_risk": "medium: whisper",
+   "reward": ""
+  },
+  {
+   "t0": 11.2,
+   "t1": 12.6,
+   "sees": "liquid water: molecules flip with the field and glow hot, waves die out",
+   "hears": "sizzle, 'Water soaks up'",
+   "understands": "water eats the waves",
+   "open_question": "how much more?",
+   "new_info": "liquid vs solid",
+   "emotion": "energy",
+   "visual_aid": "molecule macro",
+   "device": "contrast cut",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 12.6,
+   "t1": 14.45,
+   "sees": "ICE sliver vs WATER bar off the chart, ≈4,000×",
+   "hears": "riser, silence, slam on 'thousand'",
+   "understands": "thousands of times more",
+   "open_question": "so?",
+   "new_info": "the number",
+   "emotion": "awe",
+   "visual_aid": "bars + big number",
+   "device": "number slam",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 14.45,
+   "t1": 16.3,
+   "sees": "Jess, hand to her head: FOUR THOUSAND?!",
+   "hears": "'FOUR THOUSAND?!'",
+   "understands": "even she can't believe it",
+   "open_question": "what happens next?",
+   "new_info": "reaction",
+   "emotion": "disbelief",
+   "visual_aid": "close-up",
+   "device": "contraplano",
+   "exit_risk": "medium: reaction beat",
+   "reward": ""
+  },
+  {
+   "t0": 16.3,
+   "t1": 18.0,
+   "sees": "back to the section: the outer band turns to liquid sauce (EDGE THAWS = WATER)",
+   "hears": "zap, creak, 'So the edge thaws first'",
+   "understands": "the edge becomes water",
+   "open_question": "and then?",
+   "new_info": "thaw front",
+   "emotion": "curiosity",
+   "visual_aid": "layer cut",
+   "device": "match cut",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 18.0,
+   "t1": 19.5,
+   "sees": "closer: the thawed band glows hotter as waves pour into it; GRABS MORE",
+   "hears": "rising hum, 'grabs even MORE'",
+   "understands": "water edge takes even more",
+   "open_question": "how hot?",
+   "new_info": "runaway starts",
+   "emotion": "tension",
+   "visual_aid": "glowing band",
+   "device": "inserto",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 19.5,
+   "t1": 20.45,
+   "sees": "macro side view: the edge boils, bubbles pop, steam; BOILING",
+   "hears": "bubbling, 'and boils.'",
+   "understands": "the edge boils while the middle is ice",
+   "open_question": "why doesn't it spread?",
+   "new_info": "boiling",
+   "emotion": "visceral",
+   "visual_aid": "macro",
+   "device": "insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 20.45,
+   "t1": 23.3,
+   "sees": "microwave door glass: EDGE curve accelerates, MIDDLE stays flat; HOTTER → GRABS MORE",
+   "hears": "accelerating sweep, 'The hotter it gets, the faster it heats.'",
+   "understands": "runaway: the gap grows",
+   "open_question": "is there a fix?",
+   "new_info": "feedback loop",
+   "emotion": "clarity",
+   "visual_aid": "curve on the glass",
+   "device": "graph in context",
+   "exit_risk": "medium",
+   "reward": ""
+  },
+  {
+   "t0": 23.3,
+   "t1": 24.95,
+   "sees": "over Jess's shoulder, she points at the lit microwave",
+   "hears": "'My microwave'",
+   "understands": "she blames the machine",
+   "open_question": "favorites?",
+   "new_info": "personification",
+   "emotion": "comedy",
+   "visual_aid": "OTS + point",
+   "device": "contraplano",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 24.95,
+   "t1": 26.5,
+   "sees": "from inside the microwave looking out through the door mesh at Jess's glare",
+   "hears": "'plays FAVORITES?!'",
+   "understands": "it does favor water",
+   "open_question": "so how to be fair?",
+   "new_info": "funny restatement",
+   "emotion": "comedy",
+   "visual_aid": "reverse through mesh",
+   "device": "reverse shot",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 26.5,
+   "t1": 28.2,
+   "sees": "her finger presses DEFROST; power bars drop to LOW, display LOW · ON / LOW · OFF",
+   "hears": "laugh, click, beep, 'Defrost runs on low'",
+   "understands": "defrost = low power, on/off",
+   "open_question": "why does that help?",
+   "new_info": "the fix",
+   "emotion": "relief",
+   "visual_aid": "panel + finger",
+   "device": "inserto",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 28.2,
+   "t1": 29.4,
+   "sees": "echo of frame 0 with the X-ray layer: heat arrows flow inward, the frost shrinks away; LET THE HEAT CATCH UP",
+   "hears": "'so the heat catches up.' + warm chord",
+   "understands": "low power gives heat time to reach the middle",
+   "open_question": "—",
+   "new_info": "resolution",
+   "emotion": "ahh",
+   "visual_aid": "echo frame + arrows",
+   "device": "Echo Frame",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 29.4,
+   "t1": 30.73,
+   "sees": "payoff: the same plate as the fork shot, now thawed: the fork slides in with no clink and lifts a stringy, steaming bite; LET THE HEAT CATCH UP",
+   "hears": "'catches up.' + soft squish + warm chord",
+   "understands": "low power fixed the frozen middle",
+   "open_question": "—",
+   "new_info": "resolution of the fork-on-ice moment",
+   "emotion": "satisfaction",
+   "visual_aid": "POV fork, cheese strings",
+   "device": "callback to the s3 insert",
+   "exit_risk": "low",
+   "reward": "the middle is soft now"
+  }
+ ],
+ "payoff": {
+  "type": "mechanism + chain reaction + practical fix",
+  "answers_macroloop": "Ice is nearly transparent to microwaves while liquid water absorbs about 4,000x more, and most of the energy is used in the outer half inch; the rim thaws first, absorbs even more and boils (runaway), while the frozen middle is skipped. Defrost runs at low power so heat can conduct inward.",
+  "text": "So the edge thaws first, grabs even MORE, and boils. The hotter it gets, the faster it heats. ... Defrost runs on low, so the heat catches up."
+ },
+ "rewatch": {
+  "used": true,
+  "how": "the X-ray echo returns to the frame-0 plate on the turntable (frost melting under mint heat arrows), then the fork shot from 0:04 repeats with no clink: the fork slides in and lifts a stringy bite, so the opening reads differently on a replay"
+ },
+ "share_reason": "everyone has bitten into lava and hit ice in the same bite; '4,000 times' and 'defrost isn't useless' are things people send to the family member who always microwaves on high",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 14,
+   "verbal_hook": 13,
+   "curiosity": 13,
+   "universal_identification": 10,
+   "originality": 7,
+   "microhook_capacity": 9,
+   "payoff": 9,
+   "educational_depth": 4,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 4
+  },
+  "penalties": [
+   {
+    "reason": "part of the audience already suspects 'microwaves heat from the outside'",
+    "points": 2
+   }
+  ],
+  "total": 86
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "a physics explanation risks a lecture dip after the hook",
+   "change": "17 shots in 30.7 s, each with a new event (fork clink, ½ INCH, molecules, 4,000× slam, boil macro, runaway curve, reverse through the mesh, DEFROST press)"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "'only reach the outer half inch' overstates: penetration depth is where power drops to 37 %",
+   "change": "on screen the band glows strongest at the surface and fades inward; description says 'most of that energy is used up in about the outer half inch'; claim marked with its limitation"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "two X-ray section shots in a row (s4, s5) could feel static",
+   "change": "s5 is a closer, different framing with the bracket and the big ½ INCH; the section returns only after the molecule and reaction shots"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "'Lava on the edges' needs the picture to land in under a second",
+   "change": "frame 0 already shows the bubbling coral rim and frosted core with the title; camera is already moving"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "why would a thawed edge absorb more? viewers may miss the link",
+   "change": "s7 shows water molecules flipping and glowing vs the still ice lattice in s6, then the bar off the chart; s11 shows waves pouring into the thawed band"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "risk of gratuitous motion in the molecule shots",
+   "change": "camera drifts only; the molecules' motion is the content (ice barely trembles, water flips with the field); no shakes except the fork impact"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "needs the X-ray signature",
+   "change": "mint scan-line transition into the cross-section and into the echo frame; X-Ray Mint waves and heat arrows; Space Grotesk titles"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "microwave myths videos exist",
+   "change": "angle on the ice-vs-water absorption and runaway, told as a dialogue with a reverse shot from inside the microwave; no repeated scenes from earlier videos"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "9.05-11.2 whispered ice line (calm, slower)",
+  "20.45-23.3 graph shot"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "04_first_frame": "pass",
+  "05_first_second": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "17_audiovisual": "pass",
+  "18_sound": "pass",
+  "19_sync": "pass",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "22_technical": "pass",
+  "23_identity": "pass",
+  "24_final_editorial": "pass"
+ }
+}
