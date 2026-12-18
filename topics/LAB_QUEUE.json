@@ -796,9 +796,11 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Pedido del dueño 18/12/2026: va primero. Rubro distinto de xr055 (comida).",
-   "status": "todo",
+   "status": "claimed",
    "novelty": 4,
-   "idea_id": "I000201"
+   "idea_id": "I000201",
+   "claimed_by": "xr056",
+   "claimed_at": "2026-12-18T19:30:00Z"
   },
   {
    "rank": 6.05,
