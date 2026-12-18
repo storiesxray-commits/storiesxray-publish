@@ -7,7 +7,7 @@ Steps: 1 narration (voice.py)  2 shots  3 sound mix (mix.py)  4 assemble out/<id
 Usage: python tools/hf_build.py <id> [--no-publish] [--skip-voice] [--reuse-render] [--stills 0.2,3.5,...]  (stills: only snapshots, no render)
        python tools/hf_build.py <id> clean <T>   -> out/<id>/frames/c_<T>.jpg (no subtitles/titles, for tools/thumbnail.py)
 Render time: ~6-7 s of wall clock per second of video (software GL), a 30 s Short ~3.5 min."""
-import argparse, json, os, shutil, subprocess, sys, time
+import argparse, json, os, re, shutil, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ap = argparse.ArgumentParser(); ap.add_argument("vid"); ap.add_argument("mode", nargs="?", default="build"); ap.add_argument("t", nargs="?")
 ap.add_argument("--no-publish", action="store_true"); ap.add_argument("--skip-voice", action="store_true"); ap.add_argument("--stills", default=""); ap.add_argument("--reuse-render", action="store_true")
@@ -30,7 +30,7 @@ def assemble(dst, clean=False):
     st = None if clean or not os.path.exists(f"{OUT}/sting.json") else json.load(open(f"{OUT}/sting.json"))
     if st:   # brand sting (owner 18/12/2026), drawn above the scenes and below the subtitles (#subs z-index 32)
         inj = ('<style>@font-face{font-family:"XRSG";src:url("assets/fonts/SpaceGrotesk-700.ttf");font-weight:700}'
-               '#xrsting{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:31;pointer-events:none;visibility:hidden}</style>'
+               '@font-face{font-family:"XRAN";src:url("assets/fonts/Anton-Regular.ttf")}#xrsting{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:31;pointer-events:none;visibility:hidden}</style>'
                f'<script src="assets/sting.js"></script><script>XR.sting({json.dumps(st)});</script>')
         html = html.replace("</body>", inj + "\n</body>", 1) if "</body>" in html else html + inj
     open(f"{dst}/index.html", "w", encoding="utf-8").write(html)
@@ -57,8 +57,9 @@ def assemble(dst, clean=False):
     json.dump({"id": VID, "name": VID}, open(f"{dst}/meta.json", "w"))
 
 def sting_plan():
-    """Brand sting (owner 18/12/2026): the channel X, super animated, ~1.3 s right before the payoff.
-    meta.json "brand_sting": false (off) | {"at": s, "dur": 1.3, "entry": 0-2, "exit": 0-1}. Without "at" it is placed so the
+    """Brand sting (owner 18/12/2026): the channel X, super animated, ~1.8 s right before the payoff.
+    meta.json "brand_sting": false (off) | {"at": s, "dur": 1.8, "entry": 0-2, "exit": 0-1}. If a script line names the channel
+    ("This is Stories X-Ray..."), the sting rides that line. Without "at" it is placed so the
     X leaves exactly as the payoff line starts (the sentence where xr3.json's macroloop closes). Never before 5.5 s
     (SYSTEM_3 §3: no logo on the first frame / intro). Entry and exit variants come from the id so it never looks stamped.
     Writes out/<id>/sting.json (mix.py adds its whoosh/impact/scan/blip) or removes it."""
@@ -67,7 +68,14 @@ def sting_plan():
     meta = json.load(open(f"{V}/meta.json")); cfg = meta.get("brand_sting", {})
     if cfg is False: return None
     cfg = dict(cfg) if isinstance(cfg, dict) else {}
-    tm = json.load(open(f"{OUT}/timing.json")); D = float(cfg.get("dur", 1.3))
+    tm = json.load(open(f"{OUT}/timing.json")); D = float(cfg.get("dur", 1.8))
+    # brand line (owner 18/12/2026: "this is Stories X-Ray, donde explicamos todo"): when the script says the channel
+    # name, the sting rides that line (starts just before it, the X leaves as it ends, right before the payoff)
+    brand = [s_ for s_ in tm["sentences"] if s_.get("words") and re.search(r"stories\W*x\W*ray", s_.get("text", ""), re.I)]
+    if brand and "at" not in cfg:
+        b0, b1 = brand[-1]["words"][0]["s"], brand[-1]["words"][-1]["e"]
+        D = float(cfg.get("dur", max(1.8, round(b1 - b0 + 0.55, 2))))
+        cfg["at"] = round(b0 - 0.2, 3)
     if "at" not in cfg:
         try: x3 = json.load(open(f"{V}/xr3.json"))
         except FileNotFoundError: return None                     # videos before System 3.0: no sting unless asked

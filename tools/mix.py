@@ -69,10 +69,10 @@ code = "\n".join(l for l in code.split("\n") if not l.startswith("cuts=["))   # 
 exec(code, ns); MUSIC = ns["MUSIC"]
 # brand sting (owner 18/12/2026, written by hf_build.py): bars fly in, crash, scan zap, red-dot blip, exit whoosh
 if os.path.exists(f"{OUT}/sting.json"):
-    _s = json.load(open(f"{OUT}/sting.json")); _a = _s["at"]
-    put(whoosh(0.3), _a - 0.06, 0.045, pan=-0.35); put(whoosh(0.3), _a - 0.02, 0.035, pan=0.35)
-    put(thump(58, 0.45), _a + 0.24, 0.09); put(glass(), _a + 0.25, 0.010); put(zap(0.38), _a + 0.30, 0.022)
-    put(blip(1900, 0.08), _a + 0.59, 0.014); put(whoosh(0.35), _a + _s["dur"] - 0.34, 0.04)
+    _s = json.load(open(f"{OUT}/sting.json")); _a = _s["at"]; _k = min(1.45, max(1.0, _s["dur"] / 1.3))   # same pace as sting.js
+    put(whoosh(0.3 * _k), _a - 0.06, 0.045, pan=-0.35); put(whoosh(0.3 * _k), _a - 0.02, 0.035, pan=0.35)
+    put(thump(58, 0.45), _a + 0.24 * _k, 0.09); put(glass(), _a + 0.25 * _k, 0.010); put(zap(0.38 * _k), _a + 0.30 * _k, 0.022)
+    put(thump(74, 0.3), _a + 0.62 * _k, 0.05); put(blip(1900, 0.08), _a + 0.59 * _k, 0.014); put(whoosh(0.35), _a + _s["dur"] - 0.34 * _k, 0.04)
 sfxL, sfxR = L.copy() * 0.42, R.copy() * 0.42
 t = np.arange(N) / SR
 def pad(freqs, det=0.3):

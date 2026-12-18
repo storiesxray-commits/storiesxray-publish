@@ -2,6 +2,7 @@
 // The channel logo (the X: left half solid silver, right half x-rayed in mint with a red dot) appears for ~1.3 s right
 // before the payoff, NEVER in the first seconds (SYSTEM_3 §3: no logo/intro on the first frame). tools/hf_build.py injects
 // it automatically from videos/<id>/xr3.json (macroloop close) or meta.json "brand_sting": {"at": s} / false.
+// Lockup (owner 18/12): "STORIES" Space Grotesk wide-tracked + "X-RAY" big in Anton, thick and readable on a phone.
 // Animation: the two bars fly in and crash into an X (impact ring + shake), a mint scan line sweeps right-to-left and
 // x-rays the right half, the red dot pops and pulses, data runs along the x-ray tubes, the wordmark is scanned in,
 // then the X leaves (zoom through camera or spin away). Entry/exit variants are chosen per video so it never looks stamped.
@@ -40,7 +41,10 @@
   XR.sting = (o) => {
     if (window.XR_CLEAN) return;                      // clean frames (thumbnails) never show it
     const at = +o.at, D = +(o.dur || 1.3), entry = o.entry | 0, exit = o.exit | 0;
-    const CX = 520, CY = 860, S = 1.32;               // inside the safe zone (x 90-930, y > 288); wordmark above the X so the subtitles (top 1290, z 32) stay clear
+    const CX = 520, CY = 950, S = 1.3;               // safe zone (x 90-930, y > 288); lockup above the X so the subtitles (top 1290, z 32) stay clear
+    // pace (owner 18/12: "un poquito más lento"): the build-up is stretched by k, the X holds alive while the narrator
+    // says the brand line, and the exit always takes the last 0.3*k s
+    const k = Math.min(1.45, Math.max(1, D / 1.3));
     const root = document.getElementById("root");
     const div = document.createElement("div");
     div.id = "xrsting";
@@ -52,7 +56,8 @@
         <filter id="xst-soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="16"/></filter>
         <clipPath id="xst-cl" clipPathUnits="userSpaceOnUse"><rect id="xst-clL" x="-700" y="-700" width="1000" height="1400"/></clipPath>
         <clipPath id="xst-cr" clipPathUnits="userSpaceOnUse"><rect id="xst-clR" x="300" y="-700" width="400" height="1400"/></clipPath>
-        <clipPath id="xst-cw" clipPathUnits="userSpaceOnUse"><rect id="xst-clW" x="90" y="290" width="0" height="170"/></clipPath>
+        <clipPath id="xst-cw" clipPathUnits="userSpaceOnUse"><rect id="xst-clW" x="90" y="282" width="0" height="90"/></clipPath>
+        <filter id="xst-tsh" x="-20%" y="-40%" width="140%" height="180%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".75"/></filter>
       </defs>
       <rect id="xst-dim" width="1080" height="1920" fill="url(#xst-bg)"/>
       <g transform="translate(${CX} ${CY})"><g id="xst-rings" fill="none" stroke="${MINT}">
@@ -67,33 +72,35 @@
         <g id="xst-scan" opacity="0"><rect x="-34" y="-330" width="68" height="660" fill="${MINT}" opacity=".28" filter="url(#xst-soft)"/>
           <rect x="-3.5" y="-330" width="7" height="660" fill="${MINT2}"/><rect x="-1.5" y="-330" width="3" height="660" fill="#fff"/></g>
       </g></g>
-      <g id="xst-wordg"><g clip-path="url(#xst-cw)">
-        <text x="${CX}" y="410" text-anchor="middle" font-family="XRSG, 'Space Grotesk', sans-serif" font-weight="700" font-size="88" letter-spacing="5"><tspan fill="#ffffff">STORIES </tspan><tspan fill="${MINT}">X-RAY</tspan></text></g>
-        <rect id="xst-cur" x="90" y="324" width="7" height="104" fill="${MINT2}" opacity="0"/>
-        <rect id="xst-ul" x="${CX - 330}" y="446" width="0" height="7" rx="3.5" fill="${MINT}"/></g>
+      <g id="xst-wordg">
+        <g clip-path="url(#xst-cw)"><text x="${CX}" y="354" text-anchor="middle" font-family="XRSG, 'Space Grotesk', sans-serif" font-weight="700" font-size="60" letter-spacing="24" fill="#ffffff" filter="url(#xst-tsh)">STORIES</text></g>
+        <rect id="xst-cur" x="90" y="294" width="6" height="74" fill="${MINT2}" opacity="0"/>
+        <rect id="xst-rl" x="0" y="331" width="0" height="5" rx="2.5" fill="${MINT}"/><rect id="xst-rr" x="0" y="331" width="0" height="5" rx="2.5" fill="${MINT}"/>
+        <g transform="translate(${CX} 520)"><g id="xst-xr" opacity="0"><text x="0" y="0" text-anchor="middle" font-family="XRAN, Anton, Impact, sans-serif" font-size="176" letter-spacing="6" fill="${MINT}" stroke="#03141a" stroke-width="12" paint-order="stroke fill" stroke-linejoin="round" filter="url(#xst-tsh)">X-RAY</text></g></g></g>
     </svg>`;
     root.insertBefore(div, document.getElementById("subs"));
     const $ = (id) => document.getElementById(id);
     const E = {}; for (const id of ["xst-dim", "xst-rings", "xst-wave", "xst-x", "xst-b1s", "xst-b1x", "xst-b2s", "xst-b2x", "xst-clL", "xst-clR",
-      "xst-scan", "xst-dot", "xst-dotring", "xst-clW", "xst-cur", "xst-ul", "xst-wordg"]) E[id] = $(id);
+      "xst-scan", "xst-dot", "xst-dotring", "xst-clW", "xst-cur", "xst-rl", "xst-rr", "xst-xr", "xst-wordg"]) E[id] = $(id);
     const data = div.querySelectorAll(".xst-data");
     const R2 = Math.SQRT1_2;
 
     XR.life((t) => {
-      const u = t - at;
-      if (u < 0 || u > D) { div.style.visibility = "hidden"; return; }
+      const U = t - at;
+      if (U < 0 || U > D) { div.style.visibility = "hidden"; return; }
       div.style.visibility = "visible";
-      const fadeOut = 1 - sm(D - 0.22, D, u);
+      const u = U / k;                                  // build-up clock (slower by k)
+      const fadeOut = 1 - sm(D - 0.22 * k, D, U);
       E["xst-dim"].setAttribute("opacity", sm(0, 0.14, u) * fadeOut);
       E["xst-rings"].setAttribute("transform", `rotate(${-30 + u * 70}) scale(${0.72 + 0.28 * outC(cl(u / 0.4)) + 0.05 * u})`);
       E["xst-rings"].setAttribute("opacity", sm(0.04, 0.3, u) * fadeOut);
 
       // 1) entry: bars crash into an X (impact at 0.24 s)
-      const e = cl(u / 0.24), k = back(e);
+      const e = cl(u / 0.24), kb = back(e);
       let d1 = 0, d2 = 0, sc = 1, rot = 0;
-      if (entry === 0) { d1 = (1 - k) * -1150; d2 = (1 - k) * -1150; }          // from top-left and bottom-left
-      else if (entry === 1) { d1 = (1 - k) * 1150; d2 = (1 - k) * -1150; }      // from bottom-right and bottom-left
-      else { sc = 0.12 + 0.88 * k; rot = (1 - outC(e)) * -220; }               // spinning in from the center
+      if (entry === 0) { d1 = (1 - kb) * -1150; d2 = (1 - kb) * -1150; }          // from top-left and bottom-left
+      else if (entry === 1) { d1 = (1 - kb) * 1150; d2 = (1 - kb) * -1150; }      // from bottom-right and bottom-left
+      else { sc = 0.12 + 0.88 * kb; rot = (1 - outC(e)) * -220; }               // spinning in from the center
       const tr1 = `translate(${d1 * R2} ${d1 * R2})`, tr2 = `translate(${d2 * R2} ${-d2 * R2})`;
       E["xst-b1s"].setAttribute("transform", tr1); E["xst-b1x"].setAttribute("transform", tr1);
       E["xst-b2s"].setAttribute("transform", tr2); E["xst-b2x"].setAttribute("transform", tr2);
@@ -118,15 +125,20 @@
       E["xst-dotring"].setAttribute("r", 18 + 46 * ph);
       E["xst-dotring"].setAttribute("opacity", u > 0.62 ? 0.9 * (1 - ph) : 0);
 
-      // 4) wordmark scanned in, underline draws
-      const wp = outC(cl((u - 0.48) / 0.32));
+      // 4) lockup: STORIES scanned in (wide tracking), mint rules draw outward, X-RAY punches in (Anton)
+      const wp = outC(cl((u - 0.46) / 0.28));
       E["xst-clW"].setAttribute("width", 840 * wp);
       E["xst-cur"].setAttribute("x", 90 + 840 * wp);
-      E["xst-cur"].setAttribute("opacity", sm(0.46, 0.5, u) * (1 - sm(0.78, 0.86, u)));
-      E["xst-ul"].setAttribute("width", 660 * outC(cl((u - 0.62) / 0.3)));
+      E["xst-cur"].setAttribute("opacity", sm(0.44, 0.48, u) * (1 - sm(0.72, 0.8, u)));
+      const rw = 150 * outC(cl((u - 0.62) / 0.3));
+      E["xst-rl"].setAttribute("x", 300 - rw); E["xst-rl"].setAttribute("width", rw);
+      E["xst-rr"].setAttribute("x", 740); E["xst-rr"].setAttribute("width", rw);
+      const xp = cl((u - 0.6) / 0.2);
+      E["xst-xr"].setAttribute("opacity", sm(0, 0.35, xp));
+      E["xst-xr"].setAttribute("transform", `scale(${u < 0.6 ? 1.45 : 1.45 - 0.45 * back(xp)})`);
 
       // 5) idle life + exit (zoom through the camera, or spin away)
-      const x = cl((u - (D - 0.3)) / 0.3), x2 = x * x;
+      const x = cl((U - (D - 0.3 * k)) / (0.3 * k)), x2 = x * x;
       let esc = 1, erot = 0, eop = 1;
       if (exit === 0) { esc = 1 + x2 * 5.5; eop = 1 - sm(0.15, 0.8, x); }
       else { esc = 1 - 0.85 * x2; erot = x2 * 200; eop = 1 - sm(0.5, 1, x); }
