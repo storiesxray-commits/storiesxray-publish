@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "title": "A coin toss isn't 50/50. Peek before you call it.",
- "description": "Is a coin toss 50/50? Not quite. A real coin flipped by hand lands on the side that started face up about 50.8% of the time.\n\nIn a study published in the Journal of the American Statistical Association (2025), Frantisek Bartos and 47 other researchers flipped coins 350,757 times, recording which side was up before each toss. Heads and tails came out dead even (50.0%), but the coin landed on its starting side 50.8% of the time, and one flipper hit 60.1%. The reason was predicted in 2007 by Persi Diaconis, Susan Holmes and Richard Montgomery: a flipped coin doesn't just spin, it wobbles (precession), so it spends slightly more of its flight with the starting face up.\n\nSo if someone else is about to flip and you can see the coin: call the side facing up. The edge is small, roughly 1 extra win per 125 calls compared with pure chance, and it only shows over many flips.\n\nThe living room, Jake and the timing bar in the video are illustrations (the bar exaggerates the gap so you can see it). The 350,757 flips, 48 people, 50.8% and 60.1% are from the study.\n\nSources:\nhttps://www.mpi.nl/publications/item3674839/fair-coins-tend-land-same-side-they-started-evidence-350757-flips\nhttps://www.uva.nl/en/news/2023/heads-or-tails-pure-chance\nhttps://arxiv.org/abs/2310.04153\n\n#cointoss #probability #science",
+ "description": "Heads vs tails, is a coin toss 50/50? Yep, dead even. The catch is the side that starts face up.\n\n48 people flipped coins 350,757 times, and the coin landed the way it started 50.8% of the time. One of them got just over 60%. A flipped coin wobbles in the air instead of spinning clean, so the starting face stays up a bit longer. Small edge, but it's free. I'd peek.\n\n(The timing bar in the video is stretched so you can see the gap.)\n\nSources:\nhttps://www.mpi.nl/publications/item3674839/fair-coins-tend-land-same-side-they-started-evidence-350757-flips\nhttps://www.uva.nl/en/news/2023/heads-or-tails-pure-chance\nhttps://arxiv.org/abs/2310.04153\n\n#cointoss #headsortails #probability #mathfacts",
  "tags": [
   "is a coin toss 50/50",
   "coin flip not 50 50",
@@ -219,5 +219,10 @@
   "saturation": 1.1,
   "contrast": 1.08,
   "design_note": "Owner 11/12/2026 'identity, not automated': same family (real frame from the video, thick white text + one brand accent); element chosen for this topic: a red ring around the coin sitting heads-up on the thumb (xr049 used an arrow, the rest of the last 5 none), the evidence IS the hook; text on top (a bottom layout left no room under the fist), Anton tilted +2 with an amber '50/50?' (xr049 SG middle, xr048 Anton bottom mint, xr047 SG top, xr046 Anton top without any hook element)."
+ },
+ "description_rewritten": "2026-12-18",
+ "writing": {
+  "desc_form": "(a)+(f) 3 frases cortas + comentario propio",
+  "desc_len": "corta"
  }
 }
