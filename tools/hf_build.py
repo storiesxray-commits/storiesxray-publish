@@ -74,6 +74,8 @@ def sting_plan():
     brand = [s_ for s_ in tm["sentences"] if s_.get("words") and re.search(r"stories\W*x\W*ray", s_.get("text", ""), re.I)]
     if brand and "at" not in cfg:
         b0, b1 = brand[-1]["words"][0]["s"], brand[-1]["words"][-1]["e"]
+        floor = max(8.0, 0.25 * tm["total"])                       # owner 18/12: never in the opening seconds
+        if b0 < floor: sys.exit(f"brand line starts at {b0:.1f}s: too early (minimum {floor:.1f}s = max(8 s, 25 % of the video)). Move it to the middle or right before a key reveal.")
         D = float(cfg.get("dur", max(1.8, round(b1 - b0 + 0.55, 2))))
         cfg["at"] = round(b0 - 0.2, 3)
     if "at" not in cfg:
@@ -87,7 +89,7 @@ def sting_plan():
         cfg["at"] = round(max(starts) - D + 0.12, 3)                # X exits as the payoff line begins
     h = sum(ord(c) * (i + 7) for i, c in enumerate(VID))
     cfg.setdefault("entry", h % 3); cfg.setdefault("exit", (h // 3) % 2)
-    cfg.update(at=round(max(5.5, float(cfg["at"])), 3), dur=D)
+    cfg.update(at=round(max(8.0, 0.25 * tm["total"], float(cfg["at"])), 3), dur=D)
     if cfg["at"] + D > tm["total"]: return None
     json.dump(cfg, open(f, "w"), indent=1); print("brand sting:", cfg); return cfg
 
