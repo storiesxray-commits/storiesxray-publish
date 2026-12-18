@@ -1,0 +1,49 @@
+{
+  "content_id": "xr-056",
+  "repo_id": "xr056-hate-your-photos",
+  "sha256": "0fd4f9ef3356ab08e29d7d157d336e8a83e00ff05b4312893dde64247d64e97d",
+  "file_size_bytes": 57102850,
+  "duration_seconds": 36.871,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 59.965,
+  "video_bit_rate": 12249632,
+  "faststart": true,
+  "title_youtube": "Everyone loves that photo of you. You HATE it.",
+  "description_youtube": "Why do I hate photos of myself when everyone else loves them? Because the face you know is the mirror one, flipped left to right, and a 1977 study found people prefer that flipped version of themselves while their friends prefer the real one. Familiarity wins, every single morning.\n\nSources:\nhttps://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2010.00039/full\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3153757\n\n#photos #psychology #mirror",
+  "caption_instagram": "Everyone loves that photo. You hate it. Blame the mirror. #psychology #photos",
+  "tags": [
+    "why do I hate photos of myself",
+    "hate pictures of myself",
+    "mirror vs photo face",
+    "mere exposure effect",
+    "mirror image preference",
+    "why do I look weird in photos",
+    "Mita Dermer Knight 1977",
+    "true mirror",
+    "psychology of selfies",
+    "self-perception",
+    "X-Ray Everyday",
+    "animated science short"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Amestoy, Bouvard & Cazalets (2010), Frontiers in Psychology 1:39, 'Left-right facial orientation of familiar faces': reviews Mita, Dermer & Knight (1977, Journal of Personality and Social Psychology 35:597-601): participants preferred the mirror image of their own face, their friends preferred the true image",
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2010.00039/full"
+    },
+    {
+      "title": "Same article (PMC full text): mere-exposure explanation of the mirror-face preference",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3153757"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "14:09",
+  "checks_failed": []
+}

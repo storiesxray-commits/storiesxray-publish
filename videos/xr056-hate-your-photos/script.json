@@ -1,0 +1,51 @@
+{
+ "lang": "en-us",
+ "tone": "comedy",
+ "voice": "xr2",
+ "seed": 5602,
+ "sentences": [
+  [
+   "Everyone loves this photo. You hate it.",
+   0.1
+  ],
+  [
+   "[shouting] DELETE it! I look so WEIRD!",
+   0.15,
+   "mia"
+  ],
+  [
+   "Weird? That's your real face.",
+   0.1
+  ],
+  [
+   "[gasps] Then who's in my MIRROR?!",
+   0.15,
+   "mia"
+  ],
+  [
+   "You. Flipped. Every single morning.",
+   0.15
+  ],
+  [
+   "This is Stories X-Ray: everyday life, explained by science.",
+   0.1
+  ],
+  [
+   "In 1977, people preferred their mirror face. Their friends preferred the real one. [laughs]",
+   0.1
+  ],
+  [
+   "So they love... the me I hate?",
+   0.15,
+   "mia"
+  ],
+  [
+   "They've seen that face all along. [pause]",
+   0.05
+  ]
+ ],
+ "cast": {
+  "mia": "xr7"
+ },
+ "max_gap": 0.35
+}

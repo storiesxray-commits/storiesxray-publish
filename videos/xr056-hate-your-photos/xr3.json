@@ -1,0 +1,581 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md. Fill every field honestly; xr3.py check audits it.",
+ "idea_id": "I000201",
+ "topic": "Everyone loves that photo of you. You HATE it.",
+ "central_question": "Why do you hate photos of yourself that everyone else loves?",
+ "duration_estimated_s": 35,
+ "duration_real_s": 36.84,
+ "hook_lab": {
+  "chosen": "Everyone loves this photo. You hate it.",
+  "why": "A social contradiction everyone has lived, proven on frame 0 by the phone (47 likes, friends' comments) and the title; architecture differs from xr054 (clock contradiction) and xr055 (inexplicable everyday).",
+  "hooks": [
+   {
+    "text": "Everyone loves this photo. You hate it.",
+    "architecture": "social_dilemma"
+   },
+   {
+    "text": "Your mirror has been lying to you your whole life.",
+    "architecture": "unsettling_reveal"
+   },
+   {
+    "text": "The face in your photos is the real you. That's the problem.",
+    "architecture": "paradox"
+   },
+   {
+    "text": "Your friends have never seen the face you see every morning.",
+    "architecture": "perspective_shift"
+   },
+   {
+    "text": "Why does every photo of you look slightly wrong?",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "Flip your camera. Feel that? That's 1977 science.",
+    "architecture": "instant_experiment"
+   },
+   {
+    "text": "In 1977, scientists showed people two photos of themselves.",
+    "architecture": "historical_reveal"
+   },
+   {
+    "text": "You're not ugly in photos. You're flipped in the mirror.",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "The you you love is backwards.",
+    "architecture": "impossible_claim"
+   },
+   {
+    "text": "Your best friend prefers a face you've never seen.",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "Mirror face vs real face: you pick one, your friends pick the other.",
+    "architecture": "extreme_comparison"
+   },
+   {
+    "text": "You've looked at a stranger in the mirror for 20 years.",
+    "architecture": "creepy_phenomenon"
+   },
+   {
+    "text": "Delete that photo and you delete the face everyone knows.",
+    "architecture": "emotional_inversion"
+   },
+   {
+    "text": "Why selfie apps flip your face back.",
+    "architecture": "tech_reveal"
+   },
+   {
+    "text": "Look at a photo of yourself. Something's off. Here's what.",
+    "architecture": "sensory_experience"
+   },
+   {
+    "text": "Imagine meeting yourself. You wouldn't recognize the real you.",
+    "architecture": "impossible_scenario"
+   },
+   {
+    "text": "Kids don't hate their photos. Adults do. Why?",
+    "architecture": "childhood_identification"
+   },
+   {
+    "text": "Your brain trusts the mirror more than the camera.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "Every morning your mirror shows you a face nobody else sees.",
+    "architecture": "documented_mystery"
+   },
+   {
+    "text": "Swap left and right and you'd like yourself more.",
+    "architecture": "surprising_probability"
+   },
+   {
+    "text": "Which one is really you: the mirror or the photo?",
+    "architecture": "existential_question"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "party at night; her hand holds a phone with a group photo, hearts flying, the like counter climbing, title 47 LIKES. YOU HATE IT.",
+  "verbal": "Narrator: Everyone loves this photo. You hate it.",
+  "audio": "sub hit on frame 0, party murmur, like blips",
+  "emotional": "recognition: I do that",
+  "cognitive": "contradiction: loved by all, hated by me",
+  "motion": "camera already pushing toward the phone, hearts rising, counter climbing, then a glide onto the photo on 'hate'"
+ },
+ "windows": {
+  "0-0.3": "phone + likes + title read without sound",
+  "0.3-1": "'Everyone loves this photo'",
+  "1-2": "likes keep climbing",
+  "2-3": "'You hate it' + her face sours",
+  "3-5": "thumb on DELETE: 'DELETE it! I look so WEIRD!'",
+  "first_reward_s": 4.6
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "Why does a photo everyone loves look wrong to you?",
+   "open_s": 0,
+   "close_s": 34.0,
+   "promise": "a measured reason",
+   "reward": "you only know your mirror (flipped) face; people prefer their mirror face, friends prefer the real one: they've seen that face all along"
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "What's weird about the photo?",
+   "open_s": 5.0,
+   "close_s": 10.0,
+   "promise": "a fact about the photo",
+   "reward": "it's your real face"
+  },
+  {
+   "id": "L2",
+   "type": "conceptual",
+   "question": "Then who's in the mirror?",
+   "open_s": 10.6,
+   "close_s": 17.7,
+   "promise": "the mirror's trick",
+   "reward": "you, flipped, every morning"
+  },
+  {
+   "id": "L3",
+   "type": "perspective",
+   "question": "Does anyone actually prefer the mirror version?",
+   "open_s": 22.4,
+   "close_s": 28.3,
+   "promise": "a 1977 test",
+   "reward": "people prefer their mirror face; friends prefer the real one"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": 0,
+   "claim": "Everyone loves this photo. You hate it.",
+   "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2010.00039/full",
+   "evidence": "dramatized scene of the documented preference gap between self and friends",
+   "study_type": "illustrative scene",
+   "quality": "n/a",
+   "limitations": "47 likes is illustrative",
+   "interpretation": "everyday scene",
+   "epistemic": "ESCENARIO HIPOTÉTICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": 2,
+   "claim": "Weird? That's your real face.",
+   "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2010.00039/full",
+   "evidence": "a photo shows the un-reversed face others see; the mirror reverses left and right",
+   "study_type": "consensus (optics) + review",
+   "quality": "good",
+   "limitations": "lens distortion aside",
+   "interpretation": "photos show true orientation",
+   "epistemic": "CONSENSO CIENTÍFICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": 4,
+   "claim": "You. Flipped. Every single morning.",
+   "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2010.00039/full",
+   "evidence": "mirror image = left-right reversed face, the version people see most of themselves",
+   "study_type": "consensus",
+   "quality": "good",
+   "limitations": "—",
+   "interpretation": "mirror reverses the face",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C7",
+   "line": 6,
+   "claim": "In 1977, people preferred their mirror face. Their friends preferred the real one.",
+   "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2010.00039/full",
+   "evidence": "Mita, Dermer & Knight (1977, JPSP 35:597-601), reviewed in Frontiers 2010: participants preferred their mirror image, friends the true image",
+   "study_type": "experiment (reviewed)",
+   "quality": "good",
+   "limitations": "small classic study; replicated in later work on face orientation preferences",
+   "interpretation": "mere exposure",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C9",
+   "line": 8,
+   "claim": "They've seen that face all along.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3153757",
+   "evidence": "mere exposure explanation: friends are familiar with the true face",
+   "study_type": "theory with evidence",
+   "quality": "good",
+   "limitations": "—",
+   "interpretation": "familiarity breeds liking",
+   "epistemic": "TEORÍA CIENTÍFICA",
+   "confidence": "high",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0,
+   "t1": 2.05,
+   "sees": "phone at the party, 47 likes, hearts, title",
+   "hears": "voice line + effects",
+   "understands": "phone at the party, 47 likes, hearts, title",
+   "open_question": "why?",
+   "new_info": "phone at the party, 47 likes, hearts, title",
+   "emotion": "recognition",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 2.05,
+   "t1": 4.05,
+   "sees": "Mia's face sours on 'hate'",
+   "hears": "voice line + effects",
+   "understands": "Mia's face sours on 'hate'",
+   "open_question": "why?",
+   "new_info": "Mia's face sours on 'hate'",
+   "emotion": "recognition",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 4.05,
+   "t1": 5.6,
+   "sees": "her thumb hits DELETE",
+   "hears": "voice line + effects",
+   "understands": "her thumb hits DELETE",
+   "open_question": "why?",
+   "new_info": "her thumb hits DELETE",
+   "emotion": "recognition",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "first reward: the DELETE moment"
+  },
+  {
+   "t0": 5.6,
+   "t1": 7.0,
+   "sees": "Mia points at her own face, friends laugh: WEIRD",
+   "hears": "voice line + effects",
+   "understands": "Mia points at her own face, friends laugh: WEIRD",
+   "open_question": "why?",
+   "new_info": "Mia points at her own face, friends laugh: WEIRD",
+   "emotion": "recognition",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 7.0,
+   "t1": 8.9,
+   "sees": "scan into the photo: mint axis down her face",
+   "hears": "voice line + effects",
+   "understands": "scan into the photo: mint axis down her face",
+   "open_question": "why?",
+   "new_info": "scan into the photo: mint axis down her face",
+   "emotion": "curiosity",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 8.9,
+   "t1": 10.6,
+   "sees": "REAL YOU over her real face",
+   "hears": "voice line + effects",
+   "understands": "REAL YOU over her real face",
+   "open_question": "why?",
+   "new_info": "REAL YOU over her real face",
+   "emotion": "curiosity",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 10.6,
+   "t1": 13.3,
+   "sees": "bathroom, over her shoulder into the mirror: who's in my mirror?",
+   "hears": "voice line + effects",
+   "understands": "bathroom, over her shoulder into the mirror: who's in my mirror?",
+   "open_question": "why?",
+   "new_info": "bathroom, over her shoulder into the mirror: who's in my mirror?",
+   "emotion": "curiosity",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 13.3,
+   "t1": 15.7,
+   "sees": "X-ray: the reflection flips, star clip and mole swap sides, L/R",
+   "hears": "voice line + effects",
+   "understands": "X-ray: the reflection flips, star clip and mole swap sides, L/R",
+   "open_question": "why?",
+   "new_info": "X-ray: the reflection flips, star clip and mole swap sides, L/R",
+   "emotion": "curiosity",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 15.7,
+   "t1": 17.8,
+   "sees": "toothbrush in the mirror, MON TUE WED THU",
+   "hears": "voice line + effects",
+   "understands": "toothbrush in the mirror, MON TUE WED THU",
+   "open_question": "why?",
+   "new_info": "toothbrush in the mirror, MON TUE WED THU",
+   "emotion": "curiosity",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 17.8,
+   "t1": 20.1,
+   "sees": "brand sting over the mirror close-up (This is Stories X-Ray)",
+   "hears": "voice line + effects",
+   "understands": "brand sting over the mirror close-up (This is Stories X-Ray)",
+   "open_question": "why?",
+   "new_info": "brand sting over the mirror close-up (This is Stories X-Ray)",
+   "emotion": "curiosity",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 20.1,
+   "t1": 22.4,
+   "sees": "phone held next to the mirror: MIRROR vs PHOTO, two different faces",
+   "hears": "voice line + effects",
+   "understands": "phone held next to the mirror: MIRROR vs PHOTO, two different faces",
+   "open_question": "why?",
+   "new_info": "phone held next to the mirror: MIRROR vs PHOTO, two different faces",
+   "emotion": "curiosity",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 22.4,
+   "t1": 24.4,
+   "sees": "1977 sepia desk, two prints of the same face",
+   "hears": "voice line + effects",
+   "understands": "1977 sepia desk, two prints of the same face",
+   "open_question": "why?",
+   "new_info": "1977 sepia desk, two prints of the same face",
+   "emotion": "curiosity",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 24.4,
+   "t1": 26.2,
+   "sees": "a hand picks the MIRROR print: PEOPLE PICK: MIRROR",
+   "hears": "voice line + effects",
+   "understands": "a hand picks the MIRROR print: PEOPLE PICK: MIRROR",
+   "open_question": "why?",
+   "new_info": "a hand picks the MIRROR print: PEOPLE PICK: MIRROR",
+   "emotion": "curiosity",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 26.2,
+   "t1": 28.4,
+   "sees": "a friend's hand picks the REAL print: FRIENDS PICK: REAL",
+   "hears": "voice line + effects",
+   "understands": "a friend's hand picks the REAL print: FRIENDS PICK: REAL",
+   "open_question": "why?",
+   "new_info": "a friend's hand picks the REAL print: FRIENDS PICK: REAL",
+   "emotion": "curiosity",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 28.4,
+   "t1": 30.4,
+   "sees": "party: friends smile at the phone, Mia watches: So they love...",
+   "hears": "voice line + effects",
+   "understands": "party: friends smile at the phone, Mia watches: So they love...",
+   "open_question": "why?",
+   "new_info": "party: friends smile at the phone, Mia watches: So they love...",
+   "emotion": "curiosity",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 30.4,
+   "t1": 32.4,
+   "sees": "close-up: the me I hate?",
+   "hears": "voice line + effects",
+   "understands": "close-up: the me I hate?",
+   "open_question": "why?",
+   "new_info": "close-up: the me I hate?",
+   "emotion": "curiosity",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 32.4,
+   "t1": 34.6,
+   "sees": "friends' mint sightlines to her real face: they've seen that face all along",
+   "hears": "voice line + effects",
+   "understands": "friends' mint sightlines to her real face: they've seen that face all along",
+   "open_question": "—",
+   "new_info": "friends' mint sightlines to her real face: they've seen that face all along",
+   "emotion": "curiosity",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 34.6,
+   "t1": 36.84,
+   "sees": "echo: same photo, her finger taps the heart, 48, THE FACE THEY KNOW",
+   "hears": "voice line + effects",
+   "understands": "echo: same photo, her finger taps the heart, 48, THE FACE THEY KNOW",
+   "open_question": "—",
+   "new_info": "echo: same photo, her finger taps the heart, 48, THE FACE THEY KNOW",
+   "emotion": "curiosity",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  }
+ ],
+ "payoff": {
+  "type": "mechanism + measured preference + perspective flip",
+  "answers_macroloop": "You only see your face flipped in the mirror, so you like that version; in 1977 people preferred their mirror image and their friends the real one, because friends have seen the real face all along.",
+  "text": "In 1977, people preferred their mirror face. Their friends preferred the real one... They've seen that face all along."
+ },
+ "rewatch": {
+  "used": true,
+  "how": "the last shot returns to the frame-0 phone; this time she taps the heart herself (48) and the comment reads 'ok fine. I like it.'"
+ },
+ "share_reason": "almost everyone hates their photos; 'your friends prefer the real you' is a reassurance people send to friends",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 14,
+   "verbal_hook": 14,
+   "curiosity": 13,
+   "universal_identification": 10,
+   "originality": 7,
+   "microhook_capacity": 9,
+   "payoff": 9,
+   "educational_depth": 4,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 5
+  },
+  "penalties": [
+   {
+    "reason": "the mirror explanation circulates online",
+    "points": 2
+   }
+  ],
+  "total": 88
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "a brand line in the middle could drop retention",
+   "change": "placed right before the 1977 fact (pre_key) and kept to one short line with the 2.3 s sting"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "1977 is one small study",
+   "change": "said as 'people preferred' without numbers; reviewed in Frontiers 2010"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "the bathroom block is 7 s",
+   "change": "5 shots: over-shoulder, flip X-ray, toothbrush days, close-up, phone vs mirror"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "hook must read without sound",
+   "change": "47 LIKES. YOU HATE IT. + hearts on frame 0"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "'flipped' is abstract",
+   "change": "the star clip and the mole visibly swap sides with L/R labels"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "hands without arms look broken",
+   "change": "every hand is on a POV arm with sleeve off-frame"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "needs the X-ray signature",
+   "change": "mint scan transitions, mint axis, mint sightlines, brand sting"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "mirror videos exist",
+   "change": "dialogue + the friends' POV payoff + the 1977 picks"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "17.8-20.1 brand sting"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "04_first_frame": "pass",
+  "05_first_second": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "17_audiovisual": "pass",
+  "18_sound": "pass",
+  "19_sync": "pass",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "22_technical": "pass",
+  "23_identity": "pass",
+  "24_final_editorial": "pass"
+ }
+}

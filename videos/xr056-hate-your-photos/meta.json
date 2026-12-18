@@ -1,0 +1,207 @@
+{
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "title": "Everyone loves that photo of you. You HATE it.",
+ "thumb_time": 10.0,
+ "experiment": {
+  "engine": "hyperframes",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
+  "lab_id": "F01",
+  "topic_type": "self-perception",
+  "duration_bucket": "long",
+  "duration_s": 36.84,
+  "x01": "none",
+  "hook_type": "social_contradiction_over_evidence",
+  "technique": "phone photo + mirror flip X-ray (asymmetric marks swap) + 1977 sepia prints + friends' sightlines + Echo Frame",
+  "loop": true,
+  "cta": "none",
+  "voice": "xr2",
+  "tone": "comedy",
+  "opening": "phone_group_photo_47_likes",
+  "ending": "echo_frame_she_likes_the_photo",
+  "voices": [
+   "xr2",
+   "xr7"
+  ],
+  "multi_voice": true,
+  "brand_line": "This is Stories X-Ray: everyday life, explained by science.",
+  "brand_line_family": "científica",
+  "brand_position": "pre_key"
+ },
+ "brand_sting": {
+  "at": 17.7,
+  "dur": 2.3
+ },
+ "description": "Why do I hate photos of myself when everyone else loves them? Because the face you know is the mirror one, flipped left to right, and a 1977 study found people prefer that flipped version of themselves while their friends prefer the real one. Familiarity wins, every single morning.\n\nSources:\nhttps://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2010.00039/full\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3153757\n\n#photos #psychology #mirror",
+ "tags": [
+  "why do I hate photos of myself",
+  "hate pictures of myself",
+  "mirror vs photo face",
+  "mere exposure effect",
+  "mirror image preference",
+  "why do I look weird in photos",
+  "Mita Dermer Knight 1977",
+  "true mirror",
+  "psychology of selfies",
+  "self-perception",
+  "X-Ray Everyday",
+  "animated science short"
+ ],
+ "pinned_comment": "Honestly the mirror is the weirdest relationship we all have. Flip your camera preview and tell me it doesn't feel off.",
+ "caption_instagram": "Everyone loves that photo. You hate it. Blame the mirror. #psychology #photos",
+ "human_angle": "Instead of 'you're just insecure', the video shows the concrete reason: you only ever see your face flipped in the mirror, so the real (photo) version feels wrong to you and right to your friends, as Mita, Dermer & Knight measured in 1977.",
+ "promise_check": "0:00 47 LIKES. YOU HATE IT over the group photo (title: everyone loves that photo, you hate it); 0:07-0:10 first answer: that's your real face; 0:10-0:17 the mirror shows you flipped (star clip and mole change sides); 0:22-0:28 1977: people prefer their mirror face, friends prefer the real one; 0:32-0:35 they've seen that face all along.",
+ "sources": [
+  {
+   "title": "Amestoy, Bouvard & Cazalets (2010), Frontiers in Psychology 1:39, 'Left-right facial orientation of familiar faces': reviews Mita, Dermer & Knight (1977, Journal of Personality and Social Psychology 35:597-601): participants preferred the mirror image of their own face, their friends preferred the true image",
+   "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2010.00039/full"
+  },
+  {
+   "title": "Same article (PMC full text): mere-exposure explanation of the mirror-face preference",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3153757"
+  }
+ ],
+ "notes": "LAB F01 (pedido del dueño 18/12). Facts: Mita, Dermer & Knight 1977 via Frontiers 2010 review (and PMC copy): self prefers mirror image, friends prefer true image; mere exposure. Illustrative: Mia, party, 47 likes, the star clip and mole (asymmetry to make the flip visible), the 1977 prints labelled A/B/MIRROR/REAL (the study used photo prints of each participant), MON-THU chips. Voices: explainer xr2 + Mia xr7; pair not used in the last 4 (xr055 xr4+xr9, xr054 xr8+xr7, xr053 xr2+xr4, xr052 xr1+xr9). Tone comedy. Bucket long (xr055 core). Brand line pre_key (first video with the rule). Owner budget rule: 1 full render, 1 reviewer.",
+ "qa_words_ok": [
+  "mita",
+  "dermer",
+  "amestoy",
+  "bouvard",
+  "cazalets",
+  "mia",
+  "pmc",
+  "frontiersin"
+ ],
+ "writing": {
+  "title_form": "MAYÚSCULA",
+  "desc_form": "(a) 2-3 frases y listo",
+  "desc_len": "corta",
+  "pinned_type": "opinión"
+ },
+ "brand": {
+  "score": 90,
+  "x01": "none",
+  "narrator": "xr2",
+  "voices": {
+   "narrator": "xr2",
+   "mia": "xr7"
+  },
+  "palette": "party night in plum and warm string-light amber, a cream morning bathroom with window light, a sepia 1977 desk, X-Ray Mint for the axis, the flip and the friends' sightlines, pink for Mia's captions",
+  "craft_score": {
+   "rounds": [
+    8.1
+   ],
+   "final": 8.1,
+   "verdict": "One fresh reviewer (owner budget rule): PASS, Dirección visual 8. Nits left: DELETE subtitle on the phone bezel, FLIPPED pill over the mirror lamp, right polaroid cropped at 25.4, KNOW touching the phone notch, the phone-photo faces lack the mole. Two full renders (first failed dynamics 62 % still and the last-shot voice margin; fixed with motivated pans/tilts on every shot and moving the last cut to 33.55)."
+  }
+ },
+ "everyday": {
+  "concept": "People prefer the mirror image of their own face (the version they see daily), while friends prefer the true image (Mita, Dermer & Knight 1977): mere exposure.",
+  "question": "Why do I hate photos of myself that everyone else loves?",
+  "phenomenon": "Mere exposure to one's mirror image",
+  "evidence": [
+   "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2010.00039/full",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3153757"
+  ],
+  "closing_line": "They've seen that face all along.",
+  "human_angle": "Your photo looks wrong because you only know your face flipped."
+ },
+ "seo": {
+  "keyword": "why do I hate photos of myself",
+  "playlist": "X-Ray Everyday: your brain vs you",
+  "title_alts": [
+   "Why you look weird in photos",
+   "Your mirror has been lying to you"
+  ],
+  "questions": [
+   {
+    "q": "Why do I hate photos of myself?",
+    "a": "You are used to your mirror image, which is flipped; the true image in a photo looks slightly wrong to you, while friends, who see your real face, prefer it (Mita et al. 1977)."
+   },
+   {
+    "q": "Is the mirror or the photo how others see me?",
+    "a": "Others see you un-flipped, like a photo (lens distortion aside)."
+   },
+   {
+    "q": "Why do I look better in the mirror than in photos?",
+    "a": "Mere exposure: you see your mirror image every day, so it feels more attractive to you; in a 1977 study people preferred their mirror image while friends preferred the true one."
+   }
+  ],
+  "demand": [
+   {
+    "query": "why do i hate photos of myself",
+    "evidence": "very common search",
+    "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2010.00039/full"
+   }
+  ]
+ },
+ "thumbnail": {
+  "time": 9.8,
+  "zoom": 1.15,
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "protect": [
+   300,
+   420,
+   780,
+   1040
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "anton",
+  "tilt": -2,
+  "text_y": 1100,
+  "band": 150,
+  "lines": [
+   {
+    "text": "HATE THIS"
+   },
+   {
+    "text": "PHOTO?",
+    "color": "#ff8fb1"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "MIRROR"
+     },
+     {
+      "text": "LIES",
+      "color": "#86E8DB"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "text": "REAL"
+     },
+     {
+      "text": "YOU",
+      "color": "#86E8DB"
+     }
+    ]
+   }
+  ],
+  "pick": 0,
+  "saturation": 1.08,
+  "contrast": 1.06,
+  "design_note": "Family: real frame + thick text + one accent. Element for this topic: the zoomed group photo (her real face, mint axis) with pink lettering below; Anton lower third, tilted -2 (xr055 Space Grotesk lower +3)."
+ }
+}
