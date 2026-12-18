@@ -964,6 +964,22 @@
    "status": "todo",
    "novelty": 4,
    "added_by": "dueño 18/12/2026"
+  },
+  {
+   "rank": 6.095,
+   "lab_id": "H10",
+   "title_es": "Te parecés a tu perro",
+   "hook": "People really do look like their dogs. But not for the reason you think.",
+   "first_frame": "Dueña y perro lado a lado, mismo pelo y misma cara; extraños que los emparejan",
+   "mechanism": "Roy & Christenfeld 2004 (Psychological Science): extraños emparejaron dueños con sus perros de raza por encima del azar; no dependía de cuánto tiempo hacía que lo tenían, así que no es que te vas pareciendo: lo elegiste parecido a vos. Nakajima (2009, 2013): la clave está en los ojos",
+   "visual": "Juego de emparejar dueños y perros + X-Ray de la zona de los ojos",
+   "score": 93,
+   "verification": "conocida",
+   "sources_checked": [],
+   "note": "Pedido del dueño 18/12/2026. Giro honesto: no te transformás en tu perro, lo elegiste parecido a vos (verificar con 2 fuentes; solo perros de raza en el estudio de 2004).",
+   "status": "todo",
+   "novelty": 4,
+   "added_by": "dueño 18/12/2026"
   }
  ]
 }
