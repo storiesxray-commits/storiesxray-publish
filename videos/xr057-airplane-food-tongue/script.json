@@ -1,0 +1,61 @@
+{
+ "lang": "en-us",
+ "tone": "comedy",
+ "voice": "xr8",
+ "seed": 5702,
+ "sentences": [
+  [
+   "Airplane food isn't bad. Your tongue is.",
+   0.1
+  ],
+  [
+   "[gasps] My TONGUE?!",
+   0.12,
+   "dana"
+  ],
+  [
+   "Up here, salt tastes up to thirty percent weaker.",
+   0.1
+  ],
+  [
+   "[shouting] Because we're so HIGH?!",
+   0.12,
+   "dana"
+  ],
+  [
+   "Partly. Thin, bone-dry air. And that roar? Eighty-five decibels.",
+   0.1
+  ],
+  [
+   "Wait, the ENGINE?!",
+   0.1,
+   "dana"
+  ],
+  [
+   "Welcome to Stories X-Ray. Let's X-ray it.",
+   0.1
+  ],
+  [
+   "That noise mutes sweet... and turns savory UP.",
+   0.12
+  ],
+  [
+   "[excited] THAT'S why I crave tomato juice up here!",
+   0.1,
+   "dana"
+  ],
+  [
+   "One airline served as much tomato juice as beer.",
+   0.12
+  ],
+  [
+   "Cheers, tongue. [pause]",
+   0.05,
+   "dana"
+  ]
+ ],
+ "cast": {
+  "dana": "xr9"
+ },
+ "max_gap": 0.3
+}

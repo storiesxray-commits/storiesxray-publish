@@ -818,11 +818,13 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Pedido del dueño 18/12/2026: segundo (después de F01, para no repetir rubro comida tras xr055).",
-   "status": "claimed",
+   "status": "done",
    "novelty": 4,
    "idea_id": "I000204",
    "claimed_by": "xr057",
-   "claimed_at": "2026-12-19T01:40:00Z"
+   "claimed_at": "2026-12-19T01:40:00Z",
+   "id": "xr057-airplane-food-tongue",
+   "done_at": "2026-12-19T03:40:00Z"
   },
   {
    "rank": 6.06,

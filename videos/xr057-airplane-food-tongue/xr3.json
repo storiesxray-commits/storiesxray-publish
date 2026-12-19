@@ -1,0 +1,590 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md. Fill every field honestly; xr3.py check audits it.",
+ "idea_id": "I000204",
+ "topic": "airplane food isn't bad. your tongue is",
+ "central_question": "Why does airplane food taste bad?",
+ "duration_estimated_s": 30,
+ "duration_real_s": 30.49,
+ "hook_lab": {
+  "chosen": "Airplane food isn't bad. Your tongue is.",
+  "why": "Flips the blame everyone has placed on airline cooks (false intuition), proven on frame 0 by the tray, the fork stopped halfway, her disgust and the 35,000 ft window; architecture differs from xr056 (social dilemma) and xr055 (inexplicable everyday).",
+  "hooks": [
+   {
+    "text": "Airplane food isn't bad. Your tongue is.",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "At 35,000 feet, a third of your salt disappears.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "The same chicken tastes worse in the sky.",
+    "architecture": "paradox"
+   },
+   {
+    "text": "Your plane is quietly changing your sense of taste.",
+    "architecture": "unsettling_reveal"
+   },
+   {
+    "text": "Why does tomato juice only taste good on planes?",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "The engine noise is seasoning your food.",
+    "architecture": "impossible_claim"
+   },
+   {
+    "text": "Chefs add more salt to plane food. On purpose.",
+    "architecture": "documented_business_secret"
+   },
+   {
+    "text": "Take one bite on the ground and one at cruise. Different meal.",
+    "architecture": "instant_experiment"
+   },
+   {
+    "text": "Your ears can change what your tongue tastes.",
+    "architecture": "sensory_experience"
+   },
+   {
+    "text": "An airline built a fake cabin just to taste food.",
+    "architecture": "true_story"
+   },
+   {
+    "text": "Passengers drink as much tomato juice as beer. Why?",
+    "architecture": "known_brand_question"
+   },
+   {
+    "text": "Sitting in a plane is like eating on a mountaintop.",
+    "architecture": "extreme_comparison"
+   },
+   {
+    "text": "The air on your flight is drier than your house by half.",
+    "architecture": "contextual_warning"
+   },
+   {
+    "text": "Loud noise makes sweet things taste less sweet.",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "You never ate airplane food. You ate a muted version.",
+    "architecture": "perspective_shift"
+   },
+   {
+    "text": "What if the meal was fine and you were the problem?",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "Remember asking for tomato juice only on planes as a kid?",
+    "architecture": "childhood_identification"
+   },
+   {
+    "text": "Every flight, your taste buds get turned down.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "Up here, sugar loses a fifth of its sweetness.",
+    "architecture": "surprising_probability"
+   },
+   {
+    "text": "Engine roar: 85 decibels. Your sweet tooth: off.",
+    "architecture": "unexpected_consequence"
+   },
+   {
+    "text": "Imagine a restaurant where everything tastes 30% weaker.",
+    "architecture": "impossible_scenario"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "cabin from the seatback: Dana at the window seat, fork with chicken stopped halfway, disgust, tray with the meal and a red cup, window with wing and clouds, 35,000 FT chip, title IT'S NOT THE FOOD.",
+  "verbal": "Narrator: Airplane food isn't bad. Your tongue is.",
+  "audio": "sub hit on frame 0, engine bed, fork clink",
+  "emotional": "recognition: plane food is always bland",
+  "cognitive": "contradiction: not the food?",
+  "motion": "camera already pushing in, her face souring, fork lifting"
+ },
+ "windows": {
+  "0-0.3": "tray + fork + disgust + IT'S NOT THE FOOD read without sound",
+  "0.3-1": "'Airplane food isn't bad'",
+  "1-2": "scan line: cut to her mouth",
+  "2-3": "'Your tongue is' + the X-ray tongue lights up (culprit revealed)",
+  "3-5": "'My TONGUE?!' then 'Up here, salt tastes'",
+  "first_reward_s": 2.5
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "If the food isn't bad, why does it taste bad up there?",
+   "open_s": 0.0,
+   "close_s": 21.78,
+   "promise": "what the cabin does to your tongue",
+   "reward": "low pressure and dry air cut salt up to 30%, and the 85 dB roar mutes sweet and turns savory up"
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "What's wrong with my tongue?",
+   "open_s": 3.2,
+   "close_s": 7.22,
+   "promise": "a measured number",
+   "reward": "salt tastes up to 30% weaker up here"
+  },
+  {
+   "id": "L2",
+   "type": "consequence",
+   "question": "Is it because we're so high?",
+   "open_s": 7.45,
+   "close_s": 11.5,
+   "promise": "what altitude changes",
+   "reward": "partly: thin, bone-dry cabin air (mountaintop pressure, 10-20% humidity)"
+  },
+  {
+   "id": "L3",
+   "type": "conceptual",
+   "question": "The engine? What does noise have to do with taste?",
+   "open_s": 12.21,
+   "close_s": 21.78,
+   "promise": "the noise effect",
+   "reward": "85 dB mutes sweet and turns savory up"
+  },
+  {
+   "id": "L4",
+   "type": "perspective",
+   "question": "So is that why tomato juice is everywhere on planes?",
+   "open_s": 22.51,
+   "close_s": 27.9,
+   "promise": "proof from an airline",
+   "reward": "one airline served as much tomato juice as beer"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": 0,
+   "claim": "Airplane food isn't bad. Your tongue is.",
+   "source_url": "https://www.ibp.fraunhofer.de/en/press-media/research-in-focus/a-feast-for-research.html",
+   "evidence": "in a simulated cabin, the same meals were perceived as less salty and less sweet; the change is in perception, not the recipe",
+   "study_type": "industry lab tests + peer-reviewed simulated-cabin study",
+   "quality": "good",
+   "limitations": "rhetorical simplification: recipe quality also varies; the video's point is that perception drops",
+   "interpretation": "your taste perception falls at altitude",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "medium-high",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": 2,
+   "claim": "Up here, salt tastes up to thirty (30) percent weaker.",
+   "source_url": "https://www.ibp.fraunhofer.de/en/press-media/research-in-focus/a-feast-for-research.html",
+   "evidence": "Fraunhofer IBP for Lufthansa: salt perceived 20-30% less intense, sugar 15-20%; Burdack-Freitag 2011: salt thresholds rose at low pressure",
+   "study_type": "lab experiment in a flight test facility",
+   "quality": "good",
+   "limitations": "range 20-30%; said as 'up to'",
+   "interpretation": "salt reads weaker in the cabin",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": 4,
+   "claim": "Partly. Thin, bone-dry air. And that roar? Eighty-five (85) decibels.",
+   "source_url": "https://www.caa.co.uk/air-passengers/about-your-trip/health-and-medical/guidance-for-health-professionals/physiology-of-flight/",
+   "evidence": "CAA: cabin altitude up to 8,000 ft, humidity typically 10-20%; Cornell: jet cabin noise about 85 dB",
+   "study_type": "regulator guidance + university study",
+   "quality": "good",
+   "limitations": "85 dB is the level used in the study as typical of a jetliner",
+   "interpretation": "the cabin is low-pressure, dry and loud",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C8",
+   "line": 7,
+   "claim": "That noise mutes sweet... and turns savory UP.",
+   "source_url": "https://www.news.cornell.edu/stories/2015/05/planes-savory-tomato-becomes-favored-flavor",
+   "evidence": "Yan & Dando 2015: at 85 dB, sweet taste was suppressed and umami significantly enhanced",
+   "study_type": "controlled experiment",
+   "quality": "good",
+   "limitations": "lab noise, small sample; mechanism proposed, not proven",
+   "interpretation": "loud noise shifts taste toward savory",
+   "epistemic": "CAUSALIDAD",
+   "confidence": "medium-high",
+   "status": "verified"
+  },
+  {
+   "id": "C10",
+   "line": 9,
+   "claim": "One airline served as much tomato juice as beer.",
+   "source_url": "https://www.news.cornell.edu/stories/2015/05/planes-savory-tomato-becomes-favored-flavor",
+   "evidence": "Cornell: Lufthansa noticed passengers drinking about as much tomato juice as beer",
+   "study_type": "airline observation reported by Cornell",
+   "quality": "fair",
+   "limitations": "'about as much'; one airline",
+   "interpretation": "tomato juice is unusually popular in the air",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "medium",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0,
+   "t1": 1.45,
+   "sees": "cabin, fork halfway, disgust, IT'S NOT THE FOOD",
+   "hears": "voice line + effects",
+   "understands": "cabin, fork halfway, disgust, IT'S NOT THE FOOD",
+   "open_question": "why does it taste bad?",
+   "new_info": "cabin, fork halfway, disgust, IT'S NOT THE FOOD",
+   "emotion": "recognition",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 1.45,
+   "t1": 3.15,
+   "sees": "scan into her mouth: X-ray tongue, YOUR TONGUE",
+   "hears": "voice line + effects",
+   "understands": "scan into her mouth: X-ray tongue, YOUR TONGUE",
+   "open_question": "my tongue?",
+   "new_info": "scan into her mouth: X-ray tongue, YOUR TONGUE",
+   "emotion": "surprise",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "scan into her mouth: X-ray tongue, YOUR TONGUE"
+  },
+  {
+   "t0": 3.15,
+   "t1": 4.34,
+   "sees": "Dana: My TONGUE?! pointing at her mouth",
+   "hears": "voice line + effects",
+   "understands": "Dana: My TONGUE?! pointing at her mouth",
+   "open_question": "what's wrong with it?",
+   "new_info": "Dana: My TONGUE?! pointing at her mouth",
+   "emotion": "outrage",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 4.34,
+   "t1": 5.82,
+   "sees": "bird's-eye: salt shaken on the chicken",
+   "hears": "voice line + effects",
+   "understands": "bird's-eye: salt shaken on the chicken",
+   "open_question": "how much weaker?",
+   "new_info": "bird's-eye: salt shaken on the chicken",
+   "emotion": "curiosity",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 5.82,
+   "t1": 7.38,
+   "sees": "X-ray inside the mouth: crystals land, sensors go dark, UP TO -30%",
+   "hears": "voice line + effects",
+   "understands": "X-ray inside the mouth: crystals land, sensors go dark, UP TO -30%",
+   "open_question": "why up here?",
+   "new_info": "X-ray inside the mouth: crystals land, sensors go dark, UP TO -30%",
+   "emotion": "shock",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "X-ray inside the mouth: crystals land, sensors go dark, UP TO -30%"
+  },
+  {
+   "t0": 7.38,
+   "t1": 8.35,
+   "sees": "Dana points at the window: so HIGH?!",
+   "hears": "voice line + effects",
+   "understands": "Dana points at the window: so HIGH?!",
+   "open_question": "because we're high?",
+   "new_info": "Dana points at the window: so HIGH?!",
+   "emotion": "disbelief",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 8.35,
+   "t1": 9.45,
+   "sees": "window POV: wing over the clouds, 35,000 FEET UP",
+   "hears": "voice line + effects",
+   "understands": "window POV: wing over the clouds, 35,000 FEET UP",
+   "open_question": "what does height change?",
+   "new_info": "window POV: wing over the clouds, 35,000 FEET UP",
+   "emotion": "awe",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 9.45,
+   "t1": 10.62,
+   "sees": "cutaway: plane at 35,000 ft, cabin like an 8,000 ft mountaintop",
+   "hears": "voice line + effects",
+   "understands": "cutaway: plane at 35,000 ft, cabin like an 8,000 ft mountaintop",
+   "open_question": "what else?",
+   "new_info": "cutaway: plane at 35,000 ft, cabin like an 8,000 ft mountaintop",
+   "emotion": "understanding",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "cutaway: plane at 35,000 ft, cabin like an 8,000 ft mountaintop"
+  },
+  {
+   "t0": 10.62,
+   "t1": 11.95,
+   "sees": "air nozzle blows on her face: HUMIDITY 10-20% vs HOME 40-50%",
+   "hears": "voice line + effects",
+   "understands": "air nozzle blows on her face: HUMIDITY 10-20% vs HOME 40-50%",
+   "open_question": "so it's the air?",
+   "new_info": "air nozzle blows on her face: HUMIDITY 10-20% vs HOME 40-50%",
+   "emotion": "discomfort",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "air nozzle blows on her face: HUMIDITY 10-20% vs HOME 40-50%"
+  },
+  {
+   "t0": 11.95,
+   "t1": 14.22,
+   "sees": "the engine: sound rings, 85 DECIBELS",
+   "hears": "voice line + effects",
+   "understands": "the engine: sound rings, 85 DECIBELS",
+   "open_question": "the engine?",
+   "new_info": "the engine: sound rings, 85 DECIBELS",
+   "emotion": "surprise",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "the engine: sound rings, 85 DECIBELS"
+  },
+  {
+   "t0": 14.22,
+   "t1": 16.04,
+   "sees": "Dana cups her ear: the ENGINE?!",
+   "hears": "voice line + effects",
+   "understands": "Dana cups her ear: the ENGINE?!",
+   "open_question": "what does noise do?",
+   "new_info": "Dana cups her ear: the ENGINE?!",
+   "emotion": "alarm",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 16.04,
+   "t1": 18.47,
+   "sees": "down the aisle in cruise light; brand sting",
+   "hears": "voice line + effects",
+   "understands": "down the aisle in cruise light; brand sting",
+   "open_question": "what does noise do?",
+   "new_info": "down the aisle in cruise light; brand sting",
+   "emotion": "anticipation",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "medium",
+   "reward": ""
+  },
+  {
+   "t0": 18.47,
+   "t1": 20.02,
+   "sees": "X-ray head: rings into the ear, sweet sensors fade, SWEET down",
+   "hears": "voice line + effects",
+   "understands": "X-ray head: rings into the ear, sweet sensors fade, SWEET down",
+   "open_question": "what about savory?",
+   "new_info": "X-ray head: rings into the ear, sweet sensors fade, SWEET down",
+   "emotion": "revelation",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "X-ray head: rings into the ear, sweet sensors fade, SWEET down"
+  },
+  {
+   "t0": 20.02,
+   "t1": 22.39,
+   "sees": "bird's-eye: brownie dulls, tomato juice glows, SAVORY meter up",
+   "hears": "voice line + effects",
+   "understands": "bird's-eye: brownie dulls, tomato juice glows, SAVORY meter up",
+   "open_question": "so tomato juice?",
+   "new_info": "bird's-eye: brownie dulls, tomato juice glows, SAVORY meter up",
+   "emotion": "satisfaction",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "bird's-eye: brownie dulls, tomato juice glows, SAVORY meter up"
+  },
+  {
+   "t0": 22.39,
+   "t1": 24.05,
+   "sees": "Dana lifts the tomato juice: THAT'S why",
+   "hears": "voice line + effects",
+   "understands": "Dana lifts the tomato juice: THAT'S why",
+   "open_question": "is that real?",
+   "new_info": "Dana lifts the tomato juice: THAT'S why",
+   "emotion": "delight",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 24.05,
+   "t1": 25.26,
+   "sees": "the cart: attendant pours another tomato juice",
+   "hears": "voice line + effects",
+   "understands": "the cart: attendant pours another tomato juice",
+   "open_question": "how much tomato juice?",
+   "new_info": "the cart: attendant pours another tomato juice",
+   "emotion": "proof",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  },
+  {
+   "t0": 25.26,
+   "t1": 27.92,
+   "sees": "galley: tomato juice cans stack as high as beer",
+   "hears": "voice line + effects",
+   "understands": "galley: tomato juice cans stack as high as beer",
+   "open_question": "resolved",
+   "new_info": "galley: tomato juice cans stack as high as beer",
+   "emotion": "proof",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "galley: tomato juice cans stack as high as beer"
+  },
+  {
+   "t0": 27.92,
+   "t1": 30.61,
+   "sees": "sunset window, cheers, BLAME YOUR TONGUE",
+   "hears": "voice line + effects",
+   "understands": "sunset window, cheers, BLAME YOUR TONGUE",
+   "open_question": "resolved",
+   "new_info": "sunset window, cheers, BLAME YOUR TONGUE",
+   "emotion": "warmth",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": ""
+  }
+ ],
+ "payoff": {
+  "type": "mechanism + measured effect + real-world proof",
+  "answers_macroloop": "The cabin's low pressure and dry air dull salt (up to 30%) and the 85 dB engine roar mutes sweet while boosting savory, so bland food and great tomato juice are both your tongue, not the kitchen.",
+  "text": "That noise mutes sweet... and turns savory UP. THAT'S why I crave tomato juice up here! One airline served as much tomato juice as beer."
+ },
+ "rewatch": {
+  "used": false,
+  "how": "no echo frame this time (xr056 used it): the ending is a toast with the title BLAME YOUR TONGUE"
+ },
+ "share_reason": "everyone has complained about plane food; 'the engine noise changes your taste' is the kind of fact people text before a trip",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 14,
+   "verbal_hook": 14,
+   "curiosity": 13,
+   "universal_identification": 9,
+   "originality": 8,
+   "microhook_capacity": 9,
+   "payoff": 9,
+   "educational_depth": 4,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 4
+  },
+  "penalties": [
+   {
+    "reason": "'food tastes bland on planes' has circulated in travel articles",
+    "points": 2
+   }
+  ],
+  "total": 87
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "the brand line right before the payoff could lose people",
+   "change": "kept to a 2.3 s line, after the strongest open loop (the engine?!) so the question carries them through"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "'your tongue is' overstates: smell and the brain matter too, and food quality varies",
+   "change": "claim marked as simplification; the script only states measured effects (salt up to 30%, sweet down, savory up) and no tongue map is drawn"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "the altitude block risks a geography lesson",
+   "change": "three 1.3-1.5 s shots: window POV, mountaintop cutaway, nozzle on her face; one fact each"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "the hook needs to read without sound",
+   "change": "IT'S NOT THE FOOD title + fork stopped halfway + disgust + 35,000 FT on frame 0"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "umami is jargon",
+   "change": "script says 'savory'; the meter reads SAVORY"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "too many talking-head shots of Dana in the same seat",
+   "change": "alternated with bird's-eye tray, X-ray macro, window POV, cutaway, engine, aisle, cart and galley"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "X-ray moment must carry the reveal",
+   "change": "mint X-ray of her mouth on 'tongue', sensors dimming at -30%, and her X-ray head when the noise mutes sweet"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "tomato juice trivia is known to frequent flyers",
+   "change": "the payoff is the noise mechanism (sweet down, savory up), not just the trivia, plus the as-much-as-beer proof"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "15.96-18.77 brand sting"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "04_first_frame": "pass",
+  "05_first_second": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "17_audiovisual": "pass",
+  "18_sound": "pass",
+  "19_sync": "pass",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "22_technical": "pass",
+  "23_identity": "pass",
+  "24_final_editorial": "pass"
+ }
+}

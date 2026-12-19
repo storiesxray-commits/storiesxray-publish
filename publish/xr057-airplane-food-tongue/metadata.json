@@ -1,0 +1,216 @@
+{
+  "render_style": "hyperframes",
+  "language": "en-US",
+  "category": "Education",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
+  ],
+  "series": "X-Ray Everyday",
+  "title": "airplane food isn't bad. your tongue is",
+  "experiment": {
+    "engine": "hyperframes",
+    "universe": "X-Ray Everyday",
+    "format": "lab",
+    "lab_id": "F02",
+    "topic_type": "taste-perception",
+    "duration_bucket": "core",
+    "duration_s": 30.49,
+    "x01": "none",
+    "hook_type": "blame_reversal_over_evidence",
+    "technique": "cabin set from the seatback + X-ray of the mouth (taste sensors dim) + bird's-eye tray + window POV + mountaintop cutaway + engine sound rings + can stacks in the galley",
+    "loop": false,
+    "cta": "none",
+    "voice": "xr8",
+    "tone": "comedy",
+    "opening": "tray_fork_halfway_35000ft_window",
+    "ending": "cheers_tomato_juice_sunset_title",
+    "voices": [
+      "xr8",
+      "xr9"
+    ],
+    "multi_voice": true,
+    "brand_line": "Welcome to Stories X-Ray. Let's X-ray it.",
+    "brand_line_family": "promesa",
+    "brand_position": "pre_payoff"
+  },
+  "description": "At 35,000 feet your chicken tastes like cardboard, and it's not entirely the chef's fault. Why does airplane food taste bad? Mostly because of what the cabin does to you. It's pressurized to about the air of a mountaintop, and the humidity sits around 10 to 20 percent, far drier than a normal home. In tests for Lufthansa, run inside a mock airplane cabin at the Fraunhofer institute in Germany, salt tasted 20 to 30 percent weaker up there and sugar 15 to 20 percent weaker.\n\nThen there's the engine. A Cornell team played noise at around 85 decibels, about what you hear on a jet, and it dulled sweet while making savory, the umami taste, come through stronger. Tomato juice is loaded with umami, so it's one of the few things that actually tastes better in the air. One airline noticed its passengers drinking about as much tomato juice as beer.\n\nFunny how the drink almost nobody orders on the ground turns into the one everybody wants on the plane.\n\nSources:\nhttps://www.ibp.fraunhofer.de/en/press-media/research-in-focus/a-feast-for-research.html\nhttps://link.springer.com/article/10.1007/s00003-010-0630-y\nhttps://www.news.cornell.edu/stories/2015/05/planes-savory-tomato-becomes-favored-flavor\nhttps://www.caa.co.uk/air-passengers/about-your-trip/health-and-medical/guidance-for-health-professionals/physiology-of-flight/\n\n#airplanefood #tastescience #umami #travel",
+  "tags": [
+    "why does airplane food taste bad",
+    "airplane food",
+    "taste at altitude",
+    "tomato juice on planes",
+    "umami",
+    "cabin pressure taste",
+    "engine noise taste",
+    "Fraunhofer Lufthansa study",
+    "Cornell sound and taste",
+    "food science",
+    "X-Ray Everyday",
+    "animated science short"
+  ],
+  "pinned_comment": "Next flight, take one sip of tomato juice on the ground and another at cruising altitude. If it doesn't taste better up there, I owe you a pretzel.",
+  "caption_instagram": "Airplane food isn't bad. Your tongue is. #airplanefood #umami",
+  "human_angle": "Instead of 'airline food is cheap', the video shows what the cabin does to the eater: mountaintop pressure and bone-dry air cut salt up to 30 percent (Fraunhofer for Lufthansa), and 85 dB of engine roar mutes sweet while boosting savory (Yan and Dando, Cornell 2015), which is why tomato juice suddenly tastes great.",
+  "promise_check": "0:00 IT'S NOT THE FOOD over the tray at 35,000 ft (title: airplane food isn't bad, your tongue is); 0:01-0:03 X-ray of her tongue; 0:05-0:07 salt tastes up to 30% weaker; 0:10-0:13 thin, bone-dry cabin air; 0:13-0:15 the engine at 85 dB; 0:20-0:23 noise mutes sweet and turns savory up; 0:27-0:29 one airline served as much tomato juice as beer.",
+  "sources": [
+    {
+      "title": "Fraunhofer IBP, 'Everything tastes different in the air' (flight test facility, commissioned by Lufthansa): salt perceived 20-30% less intense, sugar 15-20%; explains why tomato juice tastes better on board",
+      "url": "https://www.ibp.fraunhofer.de/en/press-media/research-in-focus/a-feast-for-research.html"
+    },
+    {
+      "title": "Burdack-Freitag et al. (2011), J. Verbr. Lebensm. 6:95-109, 'Odor and taste perception at normal and low atmospheric pressure in a simulated aircraft cabin': salt, sugar and glutamate thresholds rose at low pressure",
+      "url": "https://link.springer.com/article/10.1007/s00003-010-0630-y"
+    },
+    {
+      "title": "Cornell Chronicle (2015) on Yan & Dando, J Exp Psychol Hum Percept Perform: 85 dB jet-cabin noise suppressed sweet and enhanced umami; Lufthansa passengers drank about as much tomato juice as beer",
+      "url": "https://www.news.cornell.edu/stories/2015/05/planes-savory-tomato-becomes-favored-flavor"
+    },
+    {
+      "title": "UK Civil Aviation Authority, Physiology of flight: cabin altitude max 8,000 ft (typically 5,000-7,500 ft), cabin humidity typically 10-20% vs 40-50% in buildings",
+      "url": "https://www.caa.co.uk/air-passengers/about-your-trip/health-and-medical/guidance-for-health-professionals/physiology-of-flight/"
+    }
+  ],
+  "qa_words_ok": [
+    "dana",
+    "fraunhofer",
+    "lufthansa",
+    "umami",
+    "cornell",
+    "dando",
+    "freitag",
+    "burdack",
+    "verbr",
+    "lebensm",
+    "caa",
+    "ibp"
+  ],
+  "writing": {
+    "title_form": "minúscula",
+    "desc_form": "(f) opinión o comentario del canal al final",
+    "desc_len": "larga",
+    "pinned_type": "reto"
+  },
+  "brand": {
+    "score": 90,
+    "x01": "none",
+    "narrator": "xr8",
+    "voices": {
+      "narrator": "xr8",
+      "dana": "xr9"
+    },
+    "palette": "cream daylight cabin with a navy seat and a mustard cardigan, deep-blue sky and white cloud sea through the window, cool blue cruise aisle, graphite X-ray of the mouth in X-Ray Mint, tomato red as the payoff colour, a sunset window at the end, amber for Dana's captions and the numbers",
+    "score_detail": {
+      "novelty": 4
+    }
+  },
+  "everyday": {
+    "concept": "At cruising altitude low cabin pressure and very dry air raise taste thresholds (salt perceived 20-30% weaker, sugar 15-20%), and ~85 dB engine noise suppresses sweet while enhancing umami, so savory tomato juice tastes better on planes.",
+    "question": "Why does airplane food taste bad?",
+    "phenomenon": "Taste perception at altitude (pressure, humidity, noise)",
+    "evidence": [
+      "https://www.ibp.fraunhofer.de/en/press-media/research-in-focus/a-feast-for-research.html",
+      "https://link.springer.com/article/10.1007/s00003-010-0630-y",
+      "https://www.news.cornell.edu/stories/2015/05/planes-savory-tomato-becomes-favored-flavor",
+      "https://www.caa.co.uk/air-passengers/about-your-trip/health-and-medical/guidance-for-health-professionals/physiology-of-flight/"
+    ],
+    "closing_line": "Cheers, tongue.",
+    "human_angle": "Your taste changes in the air; the noise even swaps sweet for savory."
+  },
+  "seo": {
+    "keyword": "why does airplane food taste bad",
+    "playlist": "X-Ray Everyday: your body vs everyday life",
+    "title_alts": [
+      "Why food tastes bland on a plane",
+      "Why tomato juice tastes better on planes"
+    ],
+    "questions": [
+      {
+        "q": "Why does airplane food taste bad?",
+        "a": "Low cabin pressure and very dry air make salt taste up to 30% weaker and sugar up to 20% weaker (Fraunhofer tests for Lufthansa), and loud engine noise dulls sweetness."
+      },
+      {
+        "q": "Why does tomato juice taste better on a plane?",
+        "a": "Around 85 dB of cabin noise suppresses sweet taste and enhances umami (Yan and Dando, Cornell 2015); tomato juice is rich in umami, so it tastes stronger in the air."
+      },
+      {
+        "q": "How dry is the air on a plane?",
+        "a": "Cabin humidity is typically 10 to 20 percent, compared with 40 to 50 percent in buildings (UK Civil Aviation Authority)."
+      }
+    ],
+    "demand": [
+      {
+        "query": "why does airplane food taste bad",
+        "evidence": "very common search",
+        "url": "https://www.ibp.fraunhofer.de/en/press-media/research-in-focus/a-feast-for-research.html"
+      }
+    ]
+  },
+  "thumbnail": {
+    "time": 2.7,
+    "zoom": 1.15,
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "protect": [
+      300,
+      560,
+      800,
+      1180
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "glow": "#86E8DB",
+    "font": "anton",
+    "tilt": -4,
+    "text_y": 230,
+    "band": 150,
+    "lines": [
+      {
+        "text": "IT'S YOUR"
+      },
+      {
+        "text": "TONGUE",
+        "color": "#86E8DB"
+      }
+    ],
+    "variants": [
+      {},
+      {
+        "lines": [
+          {
+            "text": "SALT"
+          },
+          {
+            "text": "-30%",
+            "color": "#ffb84d"
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "text": "NOT THE"
+          },
+          {
+            "text": "FOOD",
+            "color": "#ff7a4d"
+          }
+        ]
+      }
+    ],
+    "pick": 0,
+    "saturation": 1.08,
+    "contrast": 1.06,
+    "design_note": "Family: real frame + thick text + one accent. Element for this topic: the X-rayed mouth mid-bite (mint tongue inside her face) with Anton on top, tilted -4 (xr056 Anton lower third -2, xr055 Space Grotesk lower +3). Recipe change: mint glow behind the lettering (10 of the last 11 used none)."
+  },
+  "brand_sting_note": "auto: rides sentence 7 (Welcome to Stories X-Ray)",
+  "id": "xr057-airplane-food-tongue",
+  "duration_s": 30.63,
+  "status": "ready",
+  "publish_time_local": "19:14"
+}

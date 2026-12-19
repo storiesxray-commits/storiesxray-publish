@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/lib.js"></script>
+    <style>
+      @font-face { font-family: "SG"; src: url("assets/fonts/SpaceGrotesk-700.ttf"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #101820; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: #101820; }
+      .scene svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .cap { position: absolute; left: 0; width: 1080px; text-align: center; z-index: 20; }
+      .ln { display: inline-block; font-family: "SG"; font-weight: 700; font-size: 124px; line-height: 1.0; color: #F3F5F2; text-transform: uppercase;
+            -webkit-text-stroke: 16px #101820; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(16,24,32,.6); letter-spacing: 1px; }
+      .ln .m { color: #86E8DB; } .ln .r { color: #ff7a4d; }
+      #grain { position: absolute; inset: 0; z-index: 30; opacity: .07; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 52%, rgba(6,8,12,.62) 100%); }
+      #scan { position: absolute; left: 0; top: 0; width: 1080px; height: 10px; z-index: 31; background: #86E8DB; box-shadow: 0 0 30px 8px rgba(134,232,219,.5); opacity: 0; }
+      html.clean .cap, html.clean #subs, html.clean .ttl { opacity: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <svg id="gdefs" width="0" height="0" style="position:absolute"><g id="defsHost"></g>
+      <defs>
+        <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6dfd1"/><stop offset=".6" stop-color="#d3cab9"/><stop offset="1" stop-color="#a99f8c"/></linearGradient>
+        <linearGradient id="sideG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b3a995"/><stop offset="1" stop-color="#d6cdbc"/></linearGradient>
+        <linearGradient id="binG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfc7b7"/><stop offset=".8" stop-color="#ece6da"/><stop offset="1" stop-color="#f4efe5"/></linearGradient>
+        <linearGradient id="seatG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a2440"/><stop offset=".5" stop-color="#2c3b66"/><stop offset="1" stop-color="#172038"/></linearGradient>
+        <linearGradient id="trayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9c4ba"/><stop offset="1" stop-color="#8f8a80"/></linearGradient>
+        <linearGradient id="trayTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4cfc5"/><stop offset="1" stop-color="#aaa59b"/></linearGradient>
+        <linearGradient id="foilG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f4"/><stop offset=".5" stop-color="#b9c0c8"/><stop offset="1" stop-color="#e3e7eb"/></linearGradient>
+        <linearGradient id="juiceG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2462b"/><stop offset="1" stop-color="#9e1f12"/></linearGradient>
+        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5fb8"/><stop offset=".55" stop-color="#6ea6e2"/><stop offset="1" stop-color="#cfe4f6"/></linearGradient>
+        <linearGradient id="skyDeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a5c"/><stop offset=".6" stop-color="#3f7cc8"/><stop offset="1" stop-color="#bcd8f0"/></linearGradient>
+        <linearGradient id="skySet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a7a"/><stop offset=".5" stop-color="#e07a4a"/><stop offset="1" stop-color="#ffd08a"/></linearGradient>
+        <linearGradient id="wingG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset="1" stop-color="#a9b2bc"/></linearGradient>
+        <linearGradient id="nacG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f4"/><stop offset=".5" stop-color="#c3cbd3"/><stop offset="1" stop-color="#7d8792"/></linearGradient>
+        <linearGradient id="steelG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7e868f"/><stop offset=".5" stop-color="#c9d0d6"/><stop offset="1" stop-color="#727a83"/></linearGradient>
+        <linearGradient id="aisleG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2a44"/><stop offset="1" stop-color="#0c1424"/></linearGradient>
+        <linearGradient id="carpetG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2338"/><stop offset="1" stop-color="#2d3a5a"/></linearGradient>
+        <linearGradient id="graph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1016"/><stop offset="1" stop-color="#132028"/></linearGradient>
+        <linearGradient id="mtnG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eef4"/><stop offset=".25" stop-color="#8a97a8"/><stop offset="1" stop-color="#3a4658"/></linearGradient>
+        <radialGradient id="sunG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffbe8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>
+        <radialGradient id="mintG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#86E8DB" stop-opacity=".7"/><stop offset="1" stop-color="#86E8DB" stop-opacity="0"/></radialGradient>
+        <radialGradient id="redG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff6a3a" stop-opacity=".75"/><stop offset="1" stop-color="#ff6a3a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="warmG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd59a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb35a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="tongueG" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#1e4a48"/><stop offset="1" stop-color="#0d2226"/></radialGradient>
+        <filter id="ds" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#000" flood-opacity=".5"/></filter>
+        <filter id="mglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="b3" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
+        <filter id="b6" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="6"/></filter>
+        <filter id="b8" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+        <filter id="b16" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+        <filter id="b30" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="30"/></filter>
+        <filter id="xrf"><feColorMatrix type="matrix" values=".05 .1 .02 0 .02  .12 .3 .06 0 .06  .12 .3 .06 0 .08  0 0 0 1 0"/></filter>
+        <filter id="dull"><feColorMatrix type="saturate" values=".15"/></filter>
+      </defs>
+    </svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.61" data-width="1080" data-height="1920">
+      <div id="s1" class="clip scene" data-start="0" data-duration="1.45" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s1live"><g id="s1z"><g id="s1bg"></g><g id="s1fg"></g><g id="s1near"></g></g></g><g id="s1ui" class="ttl"></g></svg></div>
+      <div id="s2" class="clip scene" data-start="1.45" data-duration="1.7" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s2live"><g id="s2z"><g id="s2bg"></g><g id="s2fg"></g><g id="s2near"></g></g></g><g id="s2ui" class="ttl"></g></svg></div>
+      <div id="s3" class="clip scene" data-start="3.15" data-duration="1.19" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s3live"><g id="s3z"><g id="s3bg"></g><g id="s3fg"></g><g id="s3near"></g></g></g><g id="s3ui" class="ttl"></g></svg></div>
+      <div id="s4" class="clip scene" data-start="4.34" data-duration="1.48" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s4live"><g id="s4z"><g id="s4bg"></g><g id="s4fg"></g><g id="s4near"></g></g></g><g id="s4ui" class="ttl"></g></svg></div>
+      <div id="s5" class="clip scene" data-start="5.82" data-duration="1.56" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s5live"><g id="s5z"><g id="s5bg"></g><g id="s5fg"></g><g id="s5near"></g></g></g><g id="s5ui" class="ttl"></g></svg></div>
+      <div id="s6" class="clip scene" data-start="7.38" data-duration="0.97" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s6live"><g id="s6z"><g id="s6bg"></g><g id="s6fg"></g><g id="s6near"></g></g></g><g id="s6ui" class="ttl"></g></svg></div>
+      <div id="s7" class="clip scene" data-start="8.35" data-duration="1.1" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s7live"><g id="s7z"><g id="s7bg"></g><g id="s7fg"></g><g id="s7near"></g></g></g><g id="s7ui" class="ttl"></g></svg></div>
+      <div id="s8" class="clip scene" data-start="9.45" data-duration="1.17" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s8live"><g id="s8z"><g id="s8bg"></g><g id="s8fg"></g><g id="s8near"></g></g></g><g id="s8ui" class="ttl"></g></svg></div>
+      <div id="s9" class="clip scene" data-start="10.62" data-duration="1.33" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s9live"><g id="s9z"><g id="s9bg"></g><g id="s9fg"></g><g id="s9near"></g></g></g><g id="s9ui" class="ttl"></g></svg></div>
+      <div id="s10" class="clip scene" data-start="11.95" data-duration="2.27" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s10live"><g id="s10z"><g id="s10bg"></g><g id="s10fg"></g><g id="s10near"></g></g></g><g id="s10ui" class="ttl"></g></svg></div>
+      <div id="s11" class="clip scene" data-start="14.22" data-duration="1.82" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s11live"><g id="s11z"><g id="s11bg"></g><g id="s11fg"></g><g id="s11near"></g></g></g><g id="s11ui" class="ttl"></g></svg></div>
+      <div id="s12" class="clip scene" data-start="16.04" data-duration="2.43" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s12live"><g id="s12z"><g id="s12bg"></g><g id="s12fg"></g><g id="s12near"></g></g></g><g id="s12ui" class="ttl"></g></svg></div>
+      <div id="s13" class="clip scene" data-start="18.47" data-duration="1.55" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s13live"><g id="s13z"><g id="s13bg"></g><g id="s13fg"></g><g id="s13near"></g></g></g><g id="s13ui" class="ttl"></g></svg></div>
+      <div id="s14" class="clip scene" data-start="20.02" data-duration="2.37" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s14live"><g id="s14z"><g id="s14bg"></g><g id="s14fg"></g><g id="s14near"></g></g></g><g id="s14ui" class="ttl"></g></svg></div>
+      <div id="s15" class="clip scene" data-start="22.39" data-duration="1.66" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s15live"><g id="s15z"><g id="s15bg"></g><g id="s15fg"></g><g id="s15near"></g></g></g><g id="s15ui" class="ttl"></g></svg></div>
+      <div id="s16" class="clip scene" data-start="24.05" data-duration="1.21" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s16live"><g id="s16z"><g id="s16bg"></g><g id="s16fg"></g><g id="s16near"></g></g></g><g id="s16ui" class="ttl"></g></svg></div>
+      <div id="s17" class="clip scene" data-start="25.26" data-duration="2.66" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s17live"><g id="s17z"><g id="s17bg"></g><g id="s17fg"></g><g id="s17near"></g></g></g><g id="s17ui" class="ttl"></g></svg></div>
+      <div id="s18" class="clip scene" data-start="27.92" data-duration="2.69" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s18live"><g id="s18z"><g id="s18bg"></g><g id="s18fg"></g><g id="s18near"></g></g></g><g id="s18ui" class="ttl"></g></svg></div>
+
+      <div id="c1" class="clip cap" data-start="0" data-duration="1.45" data-track-index="1" style="top:300px"><span id="c1a" class="ln">IT'S NOT<br/>THE <span class="r">FOOD</span>.</span></div>
+      <div id="c18" class="clip cap" data-start="28.92" data-duration="1.69" data-track-index="1" style="top:300px"><span id="c18a" class="ln">BLAME YOUR<br/><span class="m">TONGUE</span></span></div>
+
+      <audio id="mix" class="clip" data-start="0" data-duration="30.61" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="subs"></div>
+      <div id="vig"></div>
+      <div id="grain"></div>
+      <div id="scan"></div>
+    </div>
+
+    <script>
+      const X = window.XR, T = X.tf, A = X.attr;
+      document.getElementById("defsHost").outerHTML = X.defs();
+      { const st = document.createElement("style"); st.textContent = X.CAP_CSS + `#subs{font-family:"SG";font-weight:700;font-size:80px;-webkit-text-stroke:14px #101820;text-shadow:0 8px 0 rgba(0,0,0,.7),0 0 26px rgba(0,0,0,.55);}`; document.head.appendChild(st); }
+      const C = [0, 1.45, 3.15, 4.34, 5.82, 7.38, 8.35, 9.45, 10.62, 11.95, 14.22, 16.04, 18.47, 20.02, 22.39, 24.05, 25.26, 27.92, 30.61];
+      const D = 30.61;
+      const H = { food: 0.41, bad: 1.07, tongue: 1.67, my: 3.25, tongue2: 3.58, up: 4.47, salt: 5.04, thirty: 5.92, weaker: 6.7, because: 7.49, high: 8.48, partly: 9.46, thin: 10.2, dry: 10.74, air: 11.41, roar: 12.28, e85: 12.68, db: 13.41, wait: 14.24, engine: 15.35, welcome: 16.12, noise: 18.69, mutes: 19.0, sweet: 19.43, turns: 20.19, savory: 20.63, upw: 21.17, thats: 22.64, tomato: 23.65, juice: 24.12, here: 24.62, airline: 25.45, served: 25.83, tomato2: 26.48, beer: 27.3, cheers: 28.0, tongue3: 28.9 };
+      X.captions({ colors: { narrator: "#F3F5F2", dana: "#ffc46b" }, capY: () => 1450 });
+      const INK = "#1d120b", OL = "#101820", MINT = "#86E8DB", SW = "#F3F5F2", CORAL = "#ff7a4d", AMB = "#ffb84d", PINK = "#ff8fb1", RED = "#d8341e";
+      const sm = X.sm, cl = X.clamp, E3 = (x) => 1 - Math.pow(1 - cl(x, 0, 1), 3);
+      const BK = (x) => { x = cl(x, 0, 1); const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+      const W = (t, a, b) => t >= a - 0.05 && t < b + 0.05;
+      const popAt = (id, cx, cy, t0, t, k = 0.3) => { A(id, "opacity", sm(t0 - 0.02, t0 + 0.14, t).toFixed(2)); T(id, `translate(${cx} ${cy}) scale(${(1 + k - k * BK(sm(t0, t0 + 0.34, t))).toFixed(3)}) translate(${-cx} ${-cy})`); };
+      const chip = (id, x, y, wd, txt, col = MINT, fs = 40, op = 0) => `<g id="${id}" opacity="${op}"><rect x="${x - wd / 2}" y="${y - fs * 1.05}" width="${wd}" height="${fs * 1.75}" rx="${fs * 0.87}" fill="#0a1016" stroke="${col}" stroke-width="4" opacity=".94"/><text x="${x}" y="${y}" text-anchor="middle" font-family="SG" font-weight="700" font-size="${fs}" fill="${col}" letter-spacing="2">${txt}</text></g>`;
+      const big = (txt, x, y, fs, col = SW, sw = 16, extra = "") => `<text x="${x}" y="${y}" text-anchor="middle" font-family="SG" font-weight="700" font-size="${fs}" fill="${col}" stroke="${OL}" stroke-width="${sw}" paint-order="stroke" ${extra}>${txt}</text>`;
+      const mintGrid = (op = 0.06) => [...Array(14)].map((_, i) => `<path d="M${i * 90 - 60} -100 V2000" stroke="${MINT}" stroke-width="1.5" opacity="${op}"/>`).join("") + [...Array(24)].map((_, i) => `<path d="M-100 ${i * 90 - 20} H1180" stroke="${MINT}" stroke-width="1.5" opacity="${op}"/>`).join("");
+      const setN = (id, n) => { const e = document.getElementById(id); if (e && e.textContent !== String(n)) e.textContent = String(n); };
+
+      // ---------- cast: Dana (curly auburn hair, mustard cardigan) ----------
+      const DA = { skin: "#d9a07a", skinD: "#b0754f", hair: "#8a3b1c", hairStyle: "curly", shirt: "#e3a33a", iris: "#3a5a2a" };
+      const DARM = { sleeve: "#e3a33a", sleeveD: "#a8741c", skin: DA.skin, skinD: DA.skinD };
+      const FA = { sleeve: "#1f2c55", sleeveD: "#121a36", skin: "#8d5a3b", skinD: "#6a3f26" };   // flight attendant's sleeve
+      const talk = (t, si, k = 0.7) => { const S = window.TIMING_FULL.sentences[si - 1]; if (!(t > S.start - 0.03 && t < S.end + 0.05)) return 0; const [p] = X.pulseS(t, X.words(si), 0.14, 0.05); return 0.2 + k * (0.45 + 0.55 * Math.abs(Math.sin(t * 14.5) * Math.sin(t * 5.3 + 1))) * (0.6 + 0.4 * p); };
+      const dLife = (id, t, o) => X.personLife(id, t, Object.assign({ mw: 46 }, o));
+
+      // ---------- IK arm (shoulder S -> wrist P in the parent's units; bend +1/-1; hand angle in degrees, 0 = along +y) ----------
+      const R2D = 180 / Math.PI, ang = (dx, dy) => Math.atan2(-dx, dy) * R2D;
+      const armAt = (gid, aid, sx, sy, k, o) => `<g id="${gid}" transform="translate(${sx} ${sy}) scale(${k})">${X.arm(aid, Object.assign({ up: 170, lo: 160 }, o))}</g>`;
+      const ik = (aid, sx, sy, k, px, py, bend = 1, hand = null, U = 170, F = 156) => { let dx = (px - sx) / k, dy = (py - sy) / k; let d = Math.hypot(dx, dy); const mx = U + F - 2;
+        if (d > mx) { dx *= mx / d; dy *= mx / d; d = mx; } if (d < 40) d = 40;
+        const a = Math.atan2(dy, dx), al = Math.acos(cl((U * U + d * d - F * F) / (2 * U * d), -1, 1)), ua = a - bend * al;
+        const ex = U * Math.cos(ua), ey = U * Math.sin(ua), th1 = ang(ex, ey), th2 = ang(dx - ex, dy - ey);
+        X.armPose(aid, th1, th2 - th1, hand == null ? 0 : hand - th2); return th2; };
+
+      // ---------- the view outside (local coords: centre 0,0, spans the full frame) ----------
+      const view = (p, o = {}) => { const r = X.rand(o.seed || 5); let cl1 = "", cl2 = "";
+        for (let i = 0; i < 26; i++) cl1 += `<ellipse cx="${(-700 + r() * 1400).toFixed(0)}" cy="${(o.hz ?? 300) + r() * 120}" rx="${(110 + r() * 160).toFixed(0)}" ry="${(40 + r() * 50).toFixed(0)}" fill="${o.sunset ? "#ffe2c0" : "#ffffff"}" opacity="${(0.6 + r() * 0.35).toFixed(2)}"/>`;
+        for (let i = 0; i < 14; i++) cl2 += `<ellipse cx="${(-700 + r() * 1400).toFixed(0)}" cy="${(o.hz ?? 300) + 160 + r() * 500}" rx="${(160 + r() * 220).toFixed(0)}" ry="${(60 + r() * 60).toFixed(0)}" fill="${o.sunset ? "#f0b894" : "#eef4fb"}" opacity=".9"/>`;
+        return `<rect x="-800" y="-1100" width="1600" height="2400" fill="url(#${o.sunset ? "skySet" : "skyG"})"/>
+          <circle cx="${o.sunX ?? 300}" cy="${o.sunY ?? -420}" r="330" fill="url(#sunG)"/>
+          <g id="${p}-clouds" filter="url(#b6)">${cl1}${cl2}</g>
+          ${o.wing === false ? "" : `<g id="${p}-wing"><path d="M-800 ${(o.wy ?? 520)} L360 ${(o.wy ?? 520) - 150} L420 ${(o.wy ?? 520) - 140} L-800 ${(o.wy ?? 520) + 190}Z" fill="url(#wingG)" stroke="#7d8792" stroke-width="5"/>
+            <path d="M360 ${(o.wy ?? 520) - 150} L395 ${(o.wy ?? 520) - 330} L440 ${(o.wy ?? 520) - 320} L420 ${(o.wy ?? 520) - 140}Z" fill="#dfe4e9" stroke="#7d8792" stroke-width="5"/>
+            <path d="M-800 ${(o.wy ?? 520) + 30} L360 ${(o.wy ?? 520) - 140}" stroke="#ffffff" stroke-width="6" opacity=".6"/></g>`}`;
+      };
+      // ---------- the cabin: window seat seen from the seatback in front (Dana sits at 560,870) ----------
+      const cabin = (p, o = {}) => { const wx = 170, wy = 800;
+        return `<g filter="url(#b3)"><rect x="-500" y="-500" width="2100" height="2900" fill="url(#wallG)"/>
+          <path d="M-200 260 L330 340 L330 1520 L-200 1700Z" fill="url(#sideG)"/>
+          <g transform="translate(${wx} ${wy})"><ellipse rx="128" ry="182" fill="#ece6da" filter="url(#ds)"/><ellipse rx="110" ry="162" fill="#8e8778"/>
+            <clipPath id="${p}-wc"><ellipse rx="100" ry="150"/></clipPath>
+            <g clip-path="url(#${p}-wc)"><g id="${p}-view" transform="scale(.3)">${view(p + "v", o)}</g><rect x="-110" y="-160" width="220" height="${o.shade ?? 26}" fill="#e9e3d6"/>
+              <path d="M-60 -120 L-10 -120 L-80 60 L-100 60Z" fill="#fff" opacity=".16"/></g></g>
+          <rect x="-200" y="-200" width="1500" height="490" fill="url(#binG)"/><path d="M360 -200 V280 M760 -200 V280" stroke="#b8af9e" stroke-width="5"/>
+          <rect x="-200" y="270" width="1500" height="62" fill="#d6cdbb"/><rect x="480" y="226" width="160" height="22" rx="11" fill="#8c8474"/>
+          <rect x="-200" y="332" width="1500" height="84" fill="#ddd5c5"/><path d="M-200 416 H1300" stroke="#a49b89" stroke-width="5"/>
+          <circle cx="430" cy="374" r="19" fill="#f6f0e0" stroke="#a49b89" stroke-width="4"/><circle cx="560" cy="374" r="19" fill="#f6f0e0" stroke="#a49b89" stroke-width="4"/>
+          <g id="${p}-gasper" transform="translate(690 374)"><circle r="28" fill="#c2b9a8" stroke="#8c8474" stroke-width="4"/><circle r="13" fill="#5e584f"/></g>
+          <rect x="840" y="356" width="70" height="36" rx="8" fill="#5e584f"/><circle cx="875" cy="374" r="9" fill="${o.belt ? "#ffcf6a" : "#8c8474"}"/>
+          ${X.lightRays(wx + 40, wy - 40, { ang: o.rayAng ?? 22, spread: 30, len: 1500, n: 5, color: o.sunset ? "#ffcf9a" : "#fff4d8", op: 0.1, seed: 4 })}</g>
+          <g filter="url(#b8)"><rect x="850" y="560" width="360" height="1200" rx="80" fill="url(#seatG)"/><path d="M880 590 H1180 V800 Q1030 830 880 800Z" fill="#efeae0"/></g>
+          <rect x="330" y="470" width="460" height="1300" rx="96" fill="url(#seatG)"/>
+          <path d="M366 500 H754 V760 Q560 800 366 760Z" fill="#f1ede4" stroke="#cfc8ba" stroke-width="4"/><path d="M384 744 Q560 780 736 744" stroke="#cfc8ba" stroke-width="3" stroke-dasharray="10 8" fill="none"/>
+          <path d="M330 900 Q360 1100 340 1500" stroke="#0e1528" stroke-width="18" fill="none" opacity=".5"/><path d="M790 900 Q760 1100 780 1500" stroke="#0e1528" stroke-width="18" fill="none" opacity=".5"/>`;
+      };
+      // ---------- the meal on the tray table (front view, near the lens) ----------
+      const meal = (p, o = {}) => `<g id="${p}"><path d="M40 1440 L1040 1440 L1160 1940 L-80 1940Z" fill="url(#trayG)"/><path d="M40 1440 L1040 1440" stroke="#ece8e0" stroke-width="6"/>
+          <rect x="160" y="1470" width="740" height="330" rx="26" fill="#ebe7de" stroke="#b9b3a7" stroke-width="5"/>
+          ${X.contact(380, 1712, 340, 0.3)}<rect x="200" y="1490" width="360" height="215" rx="20" fill="url(#foilG)" stroke="#8f979f" stroke-width="5"/>
+          <ellipse cx="300" cy="1600" rx="80" ry="54" fill="#f2ecd6"/><g id="${p}-chick"><path d="M380 1560 C400 1530 470 1530 490 1560 C505 1590 470 1615 430 1612 C390 1610 365 1590 380 1560Z" fill="#a8642e" stroke="${INK}" stroke-width="4"/>
+          <path d="M400 1625 C420 1600 490 1605 500 1635 C505 1662 460 1675 430 1668 C400 1662 388 1645 400 1625Z" fill="#9a5826" stroke="${INK}" stroke-width="4"/><path d="M395 1585 Q440 1575 480 1590" stroke="#6a3010" stroke-width="7" fill="none" opacity=".7"/></g>
+          ${[0, 1, 2, 3, 4, 5].map((i) => `<circle cx="${270 + (i * 37) % 90}" cy="${1650 + (i * 23) % 35}" r="9" fill="#6aa24a" stroke="${INK}" stroke-width="2.5"/>`).join("")}
+          <g id="${p}-salt"></g>
+          ${X.contact(640, 1556, 120, 0.3)}<ellipse cx="640" cy="1530" rx="58" ry="36" fill="#d9a25a" stroke="${INK}" stroke-width="4"/><path d="M606 1520 Q640 1508 676 1522" stroke="#f0c888" stroke-width="5" fill="none"/>
+          <g id="${p}-brownie"><rect x="596" y="1606" width="124" height="88" rx="10" fill="#5a3420" stroke="${INK}" stroke-width="4"/><rect x="604" y="1612" width="108" height="24" rx="8" fill="#7a4a2c"/></g>
+          ${o.cup === false ? "" : `<g id="${p}-cup">${X.contact(800, 1690, 120, 0.35)}<path d="M748 1540 L852 1540 L840 1690 L760 1690Z" fill="url(#juiceG)" stroke="#6a1a10" stroke-width="4"/><ellipse cx="800" cy="1540" rx="52" ry="13" fill="#f05a3a" stroke="#ffffff" stroke-width="4" opacity=".95"/><path d="M760 1560 L770 1670" stroke="#fff" stroke-width="6" opacity=".35"/></g>`}
+          <g transform="translate(860 1740) rotate(-12)"><rect x="-34" y="-20" width="68" height="40" rx="5" fill="#f4f4f0" stroke="#9a968c" stroke-width="3"/><text x="0" y="8" text-anchor="middle" font-family="SG" font-weight="700" font-size="20" fill="#5a564e">SALT</text></g></g>`;
+      const cupSVG = (id, s = 1) => `<g id="${id}" transform="scale(${s})"><path d="M-52 -75 L52 -75 L40 75 L-40 75Z" fill="url(#juiceG)" stroke="#6a1a10" stroke-width="4"/><ellipse cy="-75" rx="52" ry="13" fill="#f05a3a" stroke="#fff" stroke-width="4"/><path d="M-40 -55 L-30 60" stroke="#fff" stroke-width="7" opacity=".35"/></g>`;
+      const fork = (id, chicken = true) => `<g id="${id}"><rect x="-7" y="10" width="14" height="150" rx="6" fill="#f4f4f6" stroke="#8a8a90" stroke-width="3"/><path d="M-18 150 L-18 210 M-6 150 L-6 215 M6 150 L6 215 M18 150 L18 210 M-18 150 H18" stroke="#f4f4f6" stroke-width="7" stroke-linecap="round"/>
+          ${chicken ? `<path d="M-38 190 C-30 160 30 160 40 190 C46 216 20 232 0 230 C-24 230 -44 214 -38 190Z" fill="#a8642e" stroke="${INK}" stroke-width="4"/>` : ""}</g>`;
+      // x-ray of the mouth, drawn into the head (head-local coords; mouth at y 130)
+      const xMouth = (id, dots) => `<g id="${id}" opacity="0"><path d="M-160 -40 C-160 -190 -80 -215 0 -215 C80 -215 160 -190 160 -40 C155 100 100 235 0 245 C-100 235 -155 100 -160 -40Z" fill="#0d2226" opacity=".82"/>
+          <path d="M-145 40 C-135 190 -60 238 0 240 C60 238 135 190 145 40" fill="none" stroke="${MINT}" stroke-width="4" opacity=".55"/>
+          <path d="M-70 118 Q0 100 70 118" fill="none" stroke="${MINT}" stroke-width="5"/>${[-52, -26, 0, 26, 52].map((x) => `<path d="M${x - 11} 116 L${x - 9} 132 L${x + 9} 132 L${x + 11} 114" fill="none" stroke="${MINT}" stroke-width="3"/>`).join("")}
+          <path d="M-78 150 C-84 230 -36 286 0 286 C36 286 84 230 78 150 C46 132 -46 132 -78 150Z" fill="url(#tongueG)" stroke="${MINT}" stroke-width="5" filter="url(#mglow)"/>
+          <path d="M0 150 V270" stroke="${MINT}" stroke-width="2.5" opacity=".6"/>${dots}</g>`;
+      const tDots = (id, n, cols) => { let s = ""; const pts = [];
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) { const x = -52 + c * 26 + (r % 2) * 13, y = 168 + r * 26; if (Math.abs(x) < 70 - r * 8) pts.push([x, y]); }
+        pts.forEach(([x, y], i) => { s += `<circle id="${id}${i}" cx="${x}" cy="${y}" r="7" fill="${cols[i % cols.length]}" filter="url(#mglow)"/>`; }); return s; };
+
+      // ---------- sound rings from a source ----------
+      const rings = (id, cx, cy, n = 5, col = MINT, w = 7) => `<g id="${id}">${[...Array(n)].map((_, i) => `<circle id="${id}${i}" cx="${cx}" cy="${cy}" r="10" fill="none" stroke="${col}" stroke-width="${w}" opacity="0" filter="url(#mglow)"/>`).join("")}</g>`;
+      const ringsLife = (id, t, t0, n = 5, r0 = 60, span = 900, sp = 0.9) => { for (let i = 0; i < n; i++) { const u = ((t - t0) * sp + i / n) % 1, on = sm(t0, t0 + 0.2, t);
+        A(`${id}${i}`, "r", (r0 + u * span).toFixed(1)); A(`${id}${i}`, "opacity", (on * Math.sin(Math.PI * Math.min(1, u * 1.2)) * 0.85).toFixed(2)); } };
+
+      // ---------- Dana in the cabin (arm ids per shot) ----------
+      const danaSet = (p, o = {}) => `${o.noArm ? "" : armAt(p + "aw", p + "a", 400, 1180, 1, Object.assign({ pose: o.pose || "grip", up: 118, lo: 112 }, DARM))}`;
+
+      // ================= BUILD =================
+      // S1: frame 0: Dana with the tray, fork halfway, disgust; the window shows the wing above the clouds
+      X.put("s1bg", cabin("c1"));
+      X.put("s1fg", `<g transform="translate(560 870)">${X.person("d1", 1, DA)}</g>${danaSet("s1")}`);
+      X.put("s1a-wr", `<g transform="rotate(10)">${fork("f1")}</g>`);
+      X.put("s1near", `<g filter="url(#b3)">${meal("m1")}</g>`);
+      X.put("s1ui", chip("s1alt", 175, 1050, 220, "35,000 FT", AMB, 30, 1));
+      // S2: close on the mouth: the scan turns her face to X-ray: the tongue
+      X.put("s2bg", cabin("c2"));
+      X.put("s2fg", `<g transform="translate(560 870)">${X.person("d2", 1, DA)}</g>${danaSet("s2")}`);
+      X.put("s2a-wr", `<g transform="rotate(4)">${fork("f2")}</g>`);
+      X.put("d2-head", xMouth("x2", tDots("x2d", 0, ["#ffffff", MINT])));
+      X.put("s2near", `<g filter="url(#b3)">${meal("m2")}</g>`);
+      X.put("s2ui", chip("s2c", 540, 340, 420, "YOUR TONGUE", MINT, 52, 0));
+      // S3: MY TONGUE?!: she points at her open mouth
+      X.put("s3bg", cabin("c3"));
+      X.put("s3fg", `<g transform="translate(560 870)">${X.person("d3", 1, DA)}</g>${danaSet("s3", { pose: "point" })}`);
+      X.put("s3near", `<g filter="url(#b3)">${meal("m3")}</g>`);
+      // S4: bird's-eye: she shakes a salt packet over the chicken
+      const birdTray = (p, o = {}) => `<rect x="-300" y="-300" width="1700" height="2500" fill="url(#trayTop)"/>${[...Array(10)].map((_, i) => `<path d="M-100 ${i * 210} H1200" stroke="#b9b4aa" stroke-width="2" opacity=".5"/>`).join("")}
+          <rect x="130" y="470" width="820" height="1060" rx="34" fill="#ece8df" stroke="#b9b3a7" stroke-width="6" filter="url(#ds)"/>
+          <rect x="170" y="520" width="470" height="560" rx="26" fill="url(#foilG)" stroke="#8f979f" stroke-width="6"/>
+          <ellipse cx="300" cy="700" rx="100" ry="120" fill="#f2ecd6"/>${[...Array(30)].map((_, i) => `<ellipse cx="${240 + (i * 37) % 120}" cy="${610 + (i * 53) % 180}" rx="9" ry="5" fill="#fffaf0" opacity=".9"/>`).join("")}
+          <g id="${p}-chick"><path d="M420 640 C440 590 560 590 590 650 C610 700 560 760 500 760 C440 760 400 700 420 640Z" fill="#a8642e" stroke="${INK}" stroke-width="5"/>
+            <path d="M400 820 C420 770 540 780 580 830 C600 880 550 930 490 930 C430 930 380 880 400 820Z" fill="#9a5826" stroke="${INK}" stroke-width="5"/><path d="M440 660 Q500 640 560 668 M425 840 Q490 820 555 850" stroke="#6a3010" stroke-width="8" fill="none" opacity=".7"/></g>
+          ${[...Array(9)].map((_, i) => `<circle cx="${230 + (i * 41) % 140}" cy="${930 + (i * 29) % 100}" r="13" fill="#6aa24a" stroke="${INK}" stroke-width="3"/>`).join("")}
+          <g id="${p}-grains"></g>
+          <g id="${p}-cupT">${X.contact(800, 790, 230, 0.35)}<circle cx="800" cy="760" r="108" fill="#f4f1ea" stroke="#c9c3b6" stroke-width="6"/><circle id="${p}-juice" cx="800" cy="760" r="92" fill="url(#juiceG)"/><ellipse cx="770" cy="725" rx="38" ry="16" fill="#fff" opacity=".35"/></g>
+          <g id="${p}-brw"><rect x="690" y="1110" width="200" height="170" rx="14" fill="#5a3420" stroke="${INK}" stroke-width="5"/><rect x="705" y="1125" width="170" height="50" rx="10" fill="#7a4a2c"/></g>
+          <ellipse cx="320" cy="1290" rx="110" ry="80" fill="#d9a25a" stroke="${INK}" stroke-width="5"/><path d="M250 1270 Q320 1240 390 1275" stroke="#f0c888" stroke-width="7" fill="none"/>
+          <g transform="translate(520 1350) rotate(8)"><rect x="-14" y="-150" width="28" height="300" rx="12" fill="#f4f4f6" stroke="#8a8a90" stroke-width="4"/></g>`;
+      X.put("s4bg", birdTray("b4"));
+      X.put("s4fg", `${armAt("s4aw", "s4a", 1010, 2010, 1.8, Object.assign({ pose: "grip", up: 460, lo: 300 }, DARM))}<g id="s4pk"><g id="s4pkr"><rect x="-60" y="-40" width="120" height="80" rx="6" fill="#f4f4f0" stroke="#9a968c" stroke-width="4"/><path d="M-60 -40 L-40 -50 L-20 -40 L0 -50 L20 -40 L40 -50 L60 -40" fill="#f4f4f0" stroke="#9a968c" stroke-width="3"/><text x="0" y="12" text-anchor="middle" font-family="SG" font-weight="700" font-size="30" fill="#5a564e">SALT</text></g></g>`);
+      X.put("b4-grains", [...Array(36)].map((_, i) => `<rect id="g4${i}" x="0" y="0" width="11" height="11" rx="2" fill="#ffffff" stroke="#c9c9c9" stroke-width="1.5" opacity="0"/>`).join(""));
+      X.put("s4ui", chip("s4c", 540, 340, 300, "SALT", SW, 52, 0));
+      // S5: X-ray macro inside the mouth: salt crystals land, a third of the salt sensors go dark: -30%
+      const tongueBig = (p) => { let d = ""; const pts = [];
+        for (let r = 0; r < 9; r++) for (let c = 0; c < 7; c++) { const x = 540 + (c - 3) * 70 + (r % 2) * 35, y = 860 + r * 78; const half = 250 - Math.max(0, (r - 4)) * 30 - (r < 1 ? 30 : 0); if (Math.abs(x - 540) < half - 20) pts.push([x, y]); }
+        pts.forEach(([x, y], i) => { d += `<g id="${p}d${i}"><circle cx="${x}" cy="${y}" r="20" fill="#0d2226" stroke="${MINT}" stroke-width="4"/><circle id="${p}c${i}" cx="${x}" cy="${y}" r="11" fill="#ffffff" filter="url(#mglow)"/></g>`; });
+        window["N_" + p] = pts.length; window["P_" + p] = pts;
+        return `<rect x="-300" y="-300" width="1700" height="2500" fill="url(#graph)"/>${mintGrid(0.05)}
+          <path d="M60 600 Q540 500 1020 600" stroke="${MINT}" stroke-width="5" fill="none" opacity=".6"/>${[...Array(9)].map((_, i) => `<path d="M${150 + i * 98} ${588 - 30 * Math.sin((i + 0.5) / 9 * Math.PI)} l6 70 l60 0 l6 -72" fill="none" stroke="${MINT}" stroke-width="4" opacity=".75"/>`).join("")}
+          <path d="M260 700 C240 1000 280 1450 540 1560 C800 1450 840 1000 820 700 C700 640 380 640 260 700Z" fill="url(#tongueG)" stroke="${MINT}" stroke-width="7" filter="url(#mglow)"/>
+          <path d="M540 690 V1500" stroke="${MINT}" stroke-width="3" opacity=".5"/>${d}`; };
+      X.put("s5bg", tongueBig("t5"));
+      X.put("s5fg", [...Array(22)].map((_, i) => `<rect id="k5${i}" x="-14" y="-14" width="28" height="28" rx="3" fill="#ffffff" stroke="${MINT}" stroke-width="3" opacity="0"/>`).join(""));
+      X.put("s5ui", `<g id="s5n" opacity="0">${big("UP TO", 540, 320, 56, SW, 10)}<text id="s5num" x="540" y="520" text-anchor="middle" font-family="SG" font-weight="700" font-size="210" fill="${AMB}" stroke="${OL}" stroke-width="20" paint-order="stroke">-0%</text></g>` + chip("s5c", 540, 1700, 330, "SALT TASTE", SW, 44, 0));
+      // S6: so HIGH?!: she points at the window
+      X.put("s6bg", cabin("c6"));
+      X.put("s6fg", `<g transform="translate(560 870)">${X.person("d6", 1, DA)}</g>${armAt("s6aw", "s6a", 400, 1180, 1, Object.assign({ pose: "point" }, DARM))}`);
+      X.put("s6near", `<g filter="url(#b3)">${meal("m6")}</g>`);
+      // S7: through the window: the wing, the clouds far below, 35,000 ft
+      X.put("s7bg", `<g transform="translate(540 960)"><g id="s7v">${view("v7", { hz: 360, wy: 330, seed: 8 })}</g></g>`);
+      X.put("s7fg", `<path fill-rule="evenodd" d="M-300 -300 H1400 V2300 H-300Z M540 380 C860 380 940 600 940 960 C940 1320 860 1560 540 1560 C220 1560 140 1320 140 960 C140 600 220 380 540 380Z" fill="#e6dfd1"/>
+        <path d="M540 380 C860 380 940 600 940 960 C940 1320 860 1560 540 1560 C220 1560 140 1320 140 960 C140 600 220 380 540 380Z" fill="none" stroke="#8e8778" stroke-width="34"/>
+        <path d="M540 400 C840 400 916 610 916 960" fill="none" stroke="#ffffff" stroke-width="10" opacity=".25"/>
+        <rect x="-300" y="1640" width="1700" height="600" fill="#cfc6b4" filter="url(#b6)"/>`);
+      X.put("s7ui", `<g id="s7n" opacity="0">${big("35,000", 540, 640, 190, AMB, 18)}${big("FEET UP", 540, 760, 80, SW, 12)}</g>`);
+      // S8: cutaway: the plane at 35,000 ft, its cabin air pressurised like a mountaintop
+      X.put("s8bg", `<rect x="-300" y="-300" width="1700" height="2500" fill="url(#skyDeep)"/><circle cx="880" cy="260" r="300" fill="url(#sunG)" opacity=".6"/>
+        <g filter="url(#b6)">${[...Array(12)].map((_, i) => `<ellipse cx="${(i * 173) % 1300 - 100}" cy="${1180 + (i * 37) % 90}" rx="${180 + (i * 47) % 120}" ry="50" fill="#fff" opacity=".7"/>`).join("")}</g>
+        <path d="M-200 1900 L-200 1500 L120 1240 L300 1060 L420 1180 L560 1090 L760 1300 L980 1220 L1300 1450 L1300 1900Z" fill="url(#mtnG)" stroke="#2a3446" stroke-width="6"/>
+        <path d="M300 1060 L250 1110 L290 1105 L320 1130 L350 1100 L380 1150 L420 1180Z" fill="#ffffff"/>${X.contact(540, 1900, 900, 0.2)}`);
+      X.put("s8fg", `<g id="s8pl" transform="translate(540 560)"><path d="M-330 0 C-330 -40 -290 -56 -200 -56 L260 -56 C320 -56 360 -30 380 0 C360 30 320 44 260 44 L-200 44 C-290 44 -330 30 -330 0Z" fill="#eef1f4" stroke="#55606c" stroke-width="6"/>
+          <path d="M-320 -20 L-400 -140 L-340 -140 L-250 -50Z" fill="#dfe4e9" stroke="#55606c" stroke-width="6"/><path d="M-40 20 L-160 150 L-90 150 L80 30Z" fill="#c9d0d6" stroke="#55606c" stroke-width="6"/>
+          ${[...Array(12)].map((_, i) => `<circle cx="${-220 + i * 38}" cy="-14" r="8" fill="#2a3a55"/>`).join("")}
+          <g id="s8x" opacity="0"><path d="M-300 0 C-300 -30 -270 -44 -200 -44 L250 -44 C300 -44 330 -24 350 0 C330 24 300 34 250 34 L-200 34 C-270 34 -300 24 -300 0Z" fill="#0d2226" opacity=".85" stroke="${MINT}" stroke-width="5" filter="url(#mglow)"/>
+            ${[...Array(9)].map((_, i) => `<circle cx="${-210 + i * 52}" cy="-4" r="9" fill="${MINT}" opacity=".85"/>`).join("")}</g></g>
+        <path id="s8ln" d="M480 610 C420 800 330 900 305 1050" stroke="${MINT}" stroke-width="7" stroke-dasharray="20 14" fill="none" filter="url(#mglow)" opacity="0"/>`);
+      X.put("s8ui", chip("s8a", 760, 420, 280, "35,000 FT", SW, 42, 0) + chip("s8b", 600, 900, 520, "CABIN: UP TO 8,000 FT", MINT, 38, 0));
+      // S9: bone-dry air: the overhead nozzle blows on her face; humidity readout
+      X.put("s9bg", cabin("c9"));
+      X.put("s9fg", `<g transform="translate(560 870)">${X.person("d9", 1, DA)}</g><g id="s9air">${[...Array(7)].map((_, i) => `<path id="s9f${i}" d="M${690 + (i - 3) * 8} 400 C${690 + (i - 3) * 30} 520 ${640 + (i - 3) * 40} 620 ${600 + (i - 3) * 46} 760" stroke="${MINT}" stroke-width="5" fill="none" stroke-dasharray="26 22" opacity="0" filter="url(#mglow)"/>`).join("")}</g>`);
+      X.put("s9ui", chip("s9a", 315, 340, 430, "HUMIDITY 10-20%", MINT, 38, 0) + chip("s9b", 760, 340, 300, "HOME 40-50%", SW, 34, 0));
+      // S10: the engine: the roar, 85 dB
+      X.put("s10bg", `<g transform="translate(540 960)">${view("v10", { hz: 520, wing: false, seed: 12, sunX: -300, sunY: -600 })}</g>
+        <path d="M-200 1260 L1300 900 L1300 1110 L-200 1560Z" fill="url(#wingG)" stroke="#7d8792" stroke-width="6"/>
+        <g transform="translate(470 1200)"><path d="M-40 -260 L330 -230 C420 -220 460 -120 460 0 C460 120 420 220 330 230 L-40 260Z" fill="url(#nacG)" stroke="#55606c" stroke-width="6"/>
+          <path d="M-40 -270 L120 -380 L220 -380 L160 -240Z" fill="#c9d0d6" stroke="#55606c" stroke-width="6"/>
+          <ellipse cx="-40" cy="0" rx="150" ry="262" fill="#d9dee3" stroke="#55606c" stroke-width="8"/><ellipse cx="-34" cy="0" rx="124" ry="228" fill="#1b2027"/>
+          <g id="s10fan" transform="translate(-34 0) scale(.54 1)">${[...Array(16)].map((_, i) => `<path d="M0 0 L${(218 * Math.cos(i * Math.PI / 8)).toFixed(1)} ${(218 * Math.sin(i * Math.PI / 8)).toFixed(1)} L${(218 * Math.cos(i * Math.PI / 8 + 0.16)).toFixed(1)} ${(218 * Math.sin(i * Math.PI / 8 + 0.16)).toFixed(1)}Z" fill="#59616b" stroke="#2a3038" stroke-width="3"/>`).join("")}</g>
+          <ellipse cx="-30" cy="0" rx="36" ry="62" fill="#e6eaee" stroke="#55606c" stroke-width="5"/><path d="M-42 -30 Q-24 0 -42 30" stroke="#55606c" stroke-width="5" fill="none"/></g>`);
+      X.put("s10fg", rings("r10", 436, 1200, 6, MINT, 8) + `<path fill-rule="evenodd" d="M-300 -300 H1400 V2300 H-300Z M540 300 C900 300 1000 560 1000 960 C1000 1360 900 1640 540 1640 C180 1640 80 1360 80 960 C80 560 180 300 540 300Z" fill="#e6dfd1" filter="url(#b6)"/>`);
+      X.put("s10ui", `<g id="s10n" opacity="0"><text id="s10num" x="540" y="620" text-anchor="middle" font-family="SG" font-weight="700" font-size="240" fill="${AMB}" stroke="${OL}" stroke-width="20" paint-order="stroke">0</text>${big("DECIBELS", 540, 740, 76, SW, 12)}</g>`);
+      // S11: Wait, the ENGINE?!: she cups her ear; the rings come through the wall
+      X.put("s11bg", cabin("c11"));
+      X.put("s11fg", `<g transform="translate(560 870)">${X.person("d11", 1, DA)}</g>${armAt("s11aw", "s11a", 400, 1180, 1, Object.assign({ pose: "open", up: 130, lo: 124 }, DARM))}` + rings("r11", 170, 800, 5, MINT, 6));
+      X.put("s11near", `<g filter="url(#b3)">${meal("m11")}</g>`);
+      // S12: wide down the aisle in cruise light (the brand sting rides this line)
+      const aisle = () => { let s = `<rect x="-300" y="-300" width="1700" height="2500" fill="url(#aisleG)"/>
+          <path d="M-200 -200 L1280 -200 L620 720 L460 720Z" fill="#26344e"/><path d="M-200 -200 L460 720 L460 760 L-200 300Z" fill="#33435f"/><path d="M1280 -200 L620 720 L620 760 L1280 300Z" fill="#2d3c58"/>
+          <path d="M200 1920 L460 790 L620 790 L880 1920Z" fill="url(#carpetG)"/>${[...Array(12)].map((_, i) => { const u = i / 12, y = 800 + Math.pow(u, 1.7) * 1100, x0 = 465 - Math.pow(u, 1.7) * 250, x1 = 615 + Math.pow(u, 1.7) * 250; return `<circle cx="${x0.toFixed(0)}" cy="${y.toFixed(0)}" r="${(3 + u * 7).toFixed(1)}" fill="#9fd4ff" opacity=".8"/><circle cx="${x1.toFixed(0)}" cy="${y.toFixed(0)}" r="${(3 + u * 7).toFixed(1)}" fill="#9fd4ff" opacity=".8"/>`; }).join("")}
+          <path d="M460 720 L-200 -120" stroke="#8fb8ff" stroke-width="10" opacity=".35" filter="url(#b8)"/><path d="M620 720 L1280 -120" stroke="#8fb8ff" stroke-width="10" opacity=".35" filter="url(#b8)"/>`;
+        for (let i = 7; i >= 0; i--) { const k = Math.pow(0.78, i), sw = 360 * k, sh = 520 * k, yb = 790 + 1130 * k, xl = 460 - 40 * k - sw, xr = 620 + 40 * k, hy = yb - sh;
+          const seat = (x) => `<rect x="${x.toFixed(0)}" y="${hy.toFixed(0)}" width="${sw.toFixed(0)}" height="${sh.toFixed(0)}" rx="${(40 * k).toFixed(0)}" fill="url(#seatG)" stroke="#0a0f1c" stroke-width="${(4 * k + 1).toFixed(1)}"/><rect x="${(x + sw * 0.1).toFixed(0)}" y="${(hy + sh * 0.05).toFixed(0)}" width="${(sw * 0.8).toFixed(0)}" height="${(sh * 0.3).toFixed(0)}" rx="${(20 * k).toFixed(0)}" fill="#d9dfe8" opacity=".85"/>`;
+          const head = (x, c) => i % 2 === 0 ? `<circle cx="${(x + sw * 0.5).toFixed(0)}" cy="${(hy - 10 * k).toFixed(0)}" r="${(70 * k).toFixed(0)}" fill="${c}" stroke="#0a0f1c" stroke-width="${(3 * k + 1).toFixed(1)}"/>` : "";
+          s += `<g filter="url(#b${i > 4 ? 6 : i > 1 ? 3 : 3})">${head(xl, ["#3a2418", "#c98a3a", "#1a120c", "#6a4a3a"][i % 4])}${seat(xl)}${head(xr, ["#1a120c", "#8a5a3a", "#d9b07a", "#3a2a1a"][i % 4])}${seat(xr)}</g>`; }
+        return s + `<rect x="-300" y="-300" width="1700" height="2500" fill="#2a5a9a" opacity=".18" style="mix-blend-mode:multiply"/>`; };
+      X.put("s12bg", aisle());
+      // S13: X-ray head: the roar goes in, the sweet sensors fade
+      X.put("s13bg", `<g filter="url(#b8)">${cabin("c13")}</g><rect x="-300" y="-300" width="1700" height="2500" fill="#0a1016" opacity=".72"/>${mintGrid(0.05)}`);
+      X.put("s13fg", `<g transform="translate(560 900) scale(1.35)"><g filter="url(#xrf)">${X.person("d13", 1, DA)}</g></g>` + rings("r13", -60, 880, 5, MINT, 7));
+      X.put("d13-head", xMouth("x13", tDots("x13d", 0, [PINK, AMB])));
+      X.put("s13ui", chip("s13a", 540, 340, 330, "SWEET  ▼", PINK, 52, 0));
+      // S14: bird's-eye tray again: the brownie dulls, the tomato juice glows; two meters
+      X.put("s14bg", birdTray("b14"));
+      X.put("s14fg", `<circle id="s14glow" cx="800" cy="760" r="240" fill="url(#redG)" opacity="0"/>`);
+      X.put("s14ui", `<g id="s14m" opacity="0"><rect x="120" y="300" width="840" height="150" rx="30" fill="#0a1016" stroke="${MINT}" stroke-width="4" opacity=".94"/>
+          <text x="190" y="368" font-family="SG" font-weight="700" font-size="40" fill="${PINK}" letter-spacing="2">SWEET</text><rect x="190" y="390" width="300" height="26" rx="13" fill="#24303a"/><rect id="s14sw" x="190" y="390" width="300" height="26" rx="13" fill="${PINK}"/>
+          <text x="590" y="368" font-family="SG" font-weight="700" font-size="40" fill="${AMB}" letter-spacing="2">SAVORY</text><rect x="590" y="390" width="300" height="26" rx="13" fill="#24303a"/><rect id="s14sv" x="590" y="390" width="120" height="26" rx="13" fill="${AMB}"/></g>`);
+      // S15: THAT'S why: she grabs the tomato juice
+      X.put("s15bg", cabin("c15"));
+      X.put("s15fg", `<g transform="translate(560 870)">${X.person("d15", 1, DA)}</g>${armAt("s15aw", "s15a", 725, 1180, 1, Object.assign({ pose: "grip", left: true }, DARM))}`);
+      document.getElementById("s15a-wr").insertAdjacentHTML("afterbegin", `<g id="s15cupR">${cupSVG("s15cup", 0.85)}</g>`);
+      X.put("s15near", `<g filter="url(#b3)">${meal("m15", { cup: false })}</g>`);
+      // S16: the drink cart: the attendant pours another tomato juice
+      X.put("s16bg", `<g filter="url(#b8)">${aisle()}</g><rect x="-300" y="-300" width="1700" height="2500" fill="#f0e6d0" opacity=".18"/>`);
+      X.put("s16fg", `${X.contact(540, 1880, 900, 0.5)}<rect x="160" y="1180" width="760" height="760" rx="20" fill="url(#steelG)" stroke="#4a525a" stroke-width="6"/>${[0, 1, 2].map((i) => `<rect x="200" y="${1260 + i * 200}" width="680" height="170" rx="12" fill="#9aa2aa" stroke="#4a525a" stroke-width="5"/><rect x="480" y="${1320 + i * 200}" width="120" height="22" rx="11" fill="#4a525a"/>`).join("")}
+          <rect x="140" y="1150" width="800" height="50" rx="14" fill="#d9dfe4" stroke="#4a525a" stroke-width="5"/>
+          ${[0, 1, 2].map((i) => `<g transform="translate(${260 + i * 90} 1080)"><rect x="-34" y="-70" width="68" height="140" rx="12" fill="${["#c8321e", "#d9a32a", "#c8321e"][i]}" stroke="${INK}" stroke-width="4"/><rect x="-34" y="-20" width="68" height="34" fill="#f4f0e6" opacity=".9"/><ellipse cy="-70" rx="34" ry="9" fill="#d9dfe4" stroke="${INK}" stroke-width="3"/></g>`).join("")}
+          <g transform="translate(700 1060)">${X.contact(0, 90, 130, 0.4)}<path d="M-52 -80 L52 -80 L40 85 L-40 85Z" fill="#ffffff" fill-opacity=".25" stroke="#d9dfe4" stroke-width="4"/><clipPath id="s16cc"><path d="M-52 -80 L52 -80 L40 85 L-40 85Z"/></clipPath><g clip-path="url(#s16cc)"><rect id="s16lvl" x="-60" y="85" width="120" height="200" fill="url(#juiceG)"/></g></g>
+          <path id="s16pour" d="M702 872 C703 930 702 990 701 1050" stroke="#c8321e" stroke-width="16" fill="none" stroke-linecap="round" opacity="0"/>
+          <g id="s16can" transform="translate(792 862)"><g id="s16canr"><rect x="-44" y="-90" width="88" height="180" rx="14" fill="#c8321e" stroke="${INK}" stroke-width="5"/><rect x="-44" y="-26" width="88" height="44" fill="#f4f0e6"/><text x="0" y="6" text-anchor="middle" font-family="SG" font-weight="700" font-size="20" fill="#8a1e10">TOMATO</text><ellipse cy="-90" rx="44" ry="11" fill="#d9dfe4" stroke="${INK}" stroke-width="4"/></g></g>
+          ${armAt("s16aw", "s16a", 1150, 600, 1.25, Object.assign({ pose: "grip" }, FA))}`);
+      // S17: the galley: tomato juice stacks up as high as beer
+      X.put("s17bg", `<rect x="-300" y="-300" width="1700" height="2500" fill="url(#steelG)"/>${[...Array(8)].map((_, i) => `<path d="M${i * 160 - 40} -100 V2100" stroke="#5a626a" stroke-width="4" opacity=".6"/>`).join("")}
+          <rect x="-300" y="1640" width="1700" height="600" fill="#3a4048"/>${X.lightRays(540, -40, { ang: 90, spread: 40, len: 1800, n: 5, color: "#fff4e0", op: 0.08, seed: 6 })}
+          <rect x="110" y="560" width="400" height="1100" rx="16" fill="#161b21" stroke="#4a525a" stroke-width="8"/><rect x="570" y="560" width="400" height="1100" rx="16" fill="#161b21" stroke="#4a525a" stroke-width="8"/>`);
+      const can = (x, y, col, id) => `<g id="${id}" opacity="0"><rect x="${x - 50}" y="${y - 84}" width="100" height="84" rx="10" fill="${col}" stroke="${INK}" stroke-width="4"/><rect x="${x - 50}" y="${y - 58}" width="100" height="26" fill="#f4f0e6" opacity=".85"/><ellipse cx="${x}" cy="${y - 84}" rx="50" ry="10" fill="#d9dfe4" stroke="${INK}" stroke-width="3"/></g>`;
+      let cans = ""; for (let r = 0; r < 11; r++) for (let c = 0; c < 3; c++) { cans += can(195 + c * 115, 1640 - r * 92, "#c8321e", `ct${r}_${c}`) + can(655 + c * 115, 1640 - r * 92, "#d9a32a", `cb${r}_${c}`); }
+      X.put("s17fg", cans);
+      X.put("s17ui", chip("s17a", 310, 440, 340, "TOMATO JUICE", CORAL, 40, 0) + chip("s17b", 770, 440, 200, "BEER", AMB, 40, 0) + `<g id="s17eq" opacity="0">${big("=", 540, 1060, 200, MINT, 16)}</g>`);
+      // S18: cheers: sunset in the window, she raises the cup to the lens
+      X.put("s18bg", cabin("c18", { sunset: true, sunX: -100, sunY: 200, rayAng: 18 }));
+      X.put("s18fg", `<g transform="translate(560 870)">${X.person("d18", 1, DA)}</g>${armAt("s18aw", "s18a", 725, 1180, 1, Object.assign({ pose: "grip", left: true }, DARM))}`);
+      document.getElementById("s18a-wr").insertAdjacentHTML("afterbegin", `<g id="s18cupR">${cupSVG("s18cup", 0.85)}</g>`);
+      X.put("s18near", `<g filter="url(#b3)">${meal("m18", { cup: false })}</g>`);
+
+      // FLUID CAMERA
+      const EIOc = (x) => { x = cl(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+      const glide = (id, t, keys, dur = 0.5, ease = EIOc) => {
+        const at = (i, tt) => { if (i === 0) return keys[0].slice(1); const from = at(i - 1, keys[i][0]), e = ease((tt - keys[i][0]) / dur); return [0, 1, 2].map((j) => from[j] + (keys[i][j + 1] - from[j]) * e); };
+        let i = 0; for (let j = 0; j < keys.length; j++) if (t >= keys[j][0]) i = j;
+        const [sc, cx, cy] = at(i, t); T(id, `translate(${(540 - cx * sc).toFixed(2)} ${(960 - cy * sc).toFixed(2)}) scale(${sc.toFixed(4)})`); };
+      const cupUp = (wrapId, hand) => T(wrapId, `translate(0 62) rotate(${(-hand).toFixed(2)})`);
+
+      X.life((t) => {
+        const CZ = {
+          s1: [[0, 1.0, 540, 980], [0.85, 1.1, 520, 960]],
+          s2: [[C[1], 2.0, 560, 1000], [H.tongue + 0.1, 2.35, 560, 1010]],
+          s3: [[C[2], 1.3, 540, 960], [H.tongue2 - 0.08, 1.42, 540, 930]],
+          s4: [[C[3], 1.0, 540, 960], [H.salt - 0.1, 1.18, 500, 780]],
+          s5: [[C[4], 1.0, 540, 1000], [H.weaker - 0.3, 1.05, 540, 980]],
+          s6: [[C[5], 1.12, 470, 920], [H.high - 0.2, 1.3, 340, 860]],
+          s7: [[C[6], 1.0, 540, 900], [8.85, 1.08, 540, 1060]],
+          s8: [[C[7], 1.0, 540, 760], [H.thin - 0.15, 1.0, 540, 930]],
+          s9: [[C[8], 1.35, 620, 760], [H.air - 0.15, 1.42, 600, 790]],
+          s10: [[C[9], 1.0, 540, 1100], [H.roar - 0.05, 1.45, 470, 1190], [H.e85 + 0.25, 0.94, 540, 990]],
+          s11: [[C[10], 1.3, 470, 900], [H.engine - 0.25, 1.75, 450, 900]],
+          s12: [[C[11], 1.0, 540, 960], [16.87, 1.12, 540, 940]],
+          s13: [[C[12], 1.15, 560, 1000], [H.sweet - 0.1, 1.35, 560, 1080]],
+          s14: [[C[13], 1.0, 540, 960], [20.22, 1.0, 540, 960], [H.savory - 0.12, 1.45, 760, 820]],
+          s15: [[C[14], 1.15, 540, 980], [H.tomato - 0.15, 1.25, 560, 960]],
+          s16: [[C[15], 1.0, 560, 1080], [24.55, 1.5, 700, 1000]],
+          s17: [[C[16], 1.0, 540, 1100], [26.4, 1.0, 540, 1000], [H.beer - 0.2, 1.3, 540, 1060]],
+          s18: [[C[17], 1.12, 540, 960], [H.cheers + 0.1, 1.0, 540, 980], [H.tongue3 - 0.1, 1.22, 620, 900]],
+        };
+        for (const k in CZ) { const i = +k.slice(1) - 1; if (W(t, C[i], C[i + 1])) glide(`${k}z`, t, CZ[k]); }
+
+        // S1: fork stops halfway; disgust grows; camera already pushing in
+        if (W(t, C[0], C[1])) {
+          X.travel("s1live", t, [[0, 0.94, 540, 1000], [C[1], 1.0, 540, 960]], 3, 2);
+          const d = sm(0.1, 0.9, t); dLife("d1", t, { smile: 0.1 - 1.0 * d, brow: -0.6 * d, open: 0.05, gaze: [6, 30], lid: 0.2 });
+          ik("s1a", 400, 1180, 1, 470 - 6 * E3(sm(0, 0.6, t)), 1300 - 30 * E3(sm(0, 0.6, t)), 1, 192, 118, 108);
+        }
+        // S2: close on the mouth: she takes the bite, the scan turns it to X-ray
+        if (W(t, C[1], C[2])) {
+          X.travel("s2live", t, [[C[1], 1.0, 540, 960], [C[2], 1.03, 540, 950]], 2, 4);
+          const op = sm(H.tongue - 0.25, H.tongue + 0.05, t);
+          dLife("d2", t, { open: 0.55, smile: -0.3, brow: -0.3, gaze: [0, 28], lid: 0.15 }); A("x2", "opacity", op.toFixed(2));
+          for (let i = 0; i < 14; i++) A(`x2d${i}`, "opacity", (0.35 + 0.65 * sm(H.tongue + i * 0.04, H.tongue + 0.1 + i * 0.04, t)).toFixed(2));
+          ik("s2a", 400, 1180, 1, 478, 1225, 1, 196, 118, 108); popAt("s2c", 540, 320, H.tongue + 0.05, t);
+        }
+        // S3: MY TONGUE?!: she points at her own mouth
+        if (W(t, C[2], C[3])) {
+          X.travel("s3live", t, [[C[2], 1.0, 540, 960], [C[3], 1.02, 550, 950]], 3, 6);
+          dLife("d3", t, { speak: 2, stress: [H.tongue2], act: 1.2, open: Math.max(0.35, talk(t, 2, 0.8)), smile: -0.5, brow: 0.9, pupil: 0.8, gaze: [0, 0] });
+          const up = E3(sm(C[2], C[2] + 0.35, t)); ik("s3a", 400, 1180, 1, 430 + 50 * up, 1300 - 180 * up, 1, 160 + 20 * up, 118, 108);
+        }
+        // S4: salt shaken over the chicken (bird's-eye)
+        if (W(t, C[3], C[4])) {
+          X.travel("s4live", t, [[C[3], 1.0, 540, 960], [C[4], 1.02, 520, 940]], 3, 8);
+          const sh = Math.sin(t * 34) * 14 * sm(H.salt - 0.2, H.salt, t), wx = 690 + sh, wy = 860, ha = 160 + sh * 0.4, hr = ha * Math.PI / 180;
+          ik("s4a", 1010, 2010, 1.8, wx, wy, 1, ha, 460, 300); const px = wx - 1.8 * 75 * Math.sin(hr), py = wy + 1.8 * 75 * Math.cos(hr);
+          T("s4pk", `translate(${px.toFixed(1)} ${py.toFixed(1)})`); T("s4pkr", `rotate(${(ha + 90).toFixed(1)})`);
+          for (let i = 0; i < 36; i++) { const t0 = H.salt - 0.15 + i * 0.022, u = sm(t0, t0 + 0.25, t), r = X.rand(i + 3), gx = 440 + r() * 150, gy = 640 + r() * 260;
+            A(`g4${i}`, "x", (px + (gx - px) * u).toFixed(1)); A(`g4${i}`, "y", (py + (gy - py) * u).toFixed(1)); A(`g4${i}`, "opacity", (u > 0 ? 1 : 0)); }
+          popAt("s4c", 540, 320, H.salt - 0.05, t);
+        }
+        // S5: inside the mouth: crystals land, 30 % of the salt sensors go dark
+        if (W(t, C[4], C[5])) {
+          X.travel("s5live", t, [[C[4], 1.0, 540, 960], [C[5], 1.03, 540, 950]], 3, 10);
+          const N = window.N_t5, P = window.P_t5;
+          for (let i = 0; i < 22; i++) { const r = X.rand(i + 11), p = P[(i * 7) % N], t0 = C[4] + 0.02 + i * 0.03, u = E3(sm(t0, t0 + 0.35, t));
+            A(`k5${i}`, "opacity", (u > 0 ? 1 : 0)); T(`k5${i}`, `translate(${(p[0] + (r() - 0.5) * 30).toFixed(1)} ${(p[1] - 800 * (1 - u)).toFixed(1)}) rotate(${(r() * 90 + 200 * (1 - u)).toFixed(1)})`); }
+          const k = sm(H.thirty - 0.1, H.weaker + 0.1, t);
+          for (let i = 0; i < N; i++) { const dark = (i * 37) % 10 < 3; A(`t5c${i}`, "opacity", (dark ? 1 - 0.9 * sm(H.thirty + (i % 5) * 0.06, H.thirty + 0.2 + (i % 5) * 0.06, t) : 1).toFixed(2)); }
+          A("s5n", "opacity", sm(H.thirty - 0.2, H.thirty, t).toFixed(2)); setN("s5num", `-${Math.round(30 * E3(k))}%`);
+          popAt("s5c", 540, 1680, C[4] + 0.15, t);
+        }
+        // S6: so HIGH?!: she turns and points at the window
+        if (W(t, C[5], C[6])) {
+          X.travel("s6live", t, [[C[5], 1.0, 540, 960], [C[6], 1.02, 530, 950]], 3, 12);
+          const g = E3(sm(C[5], C[5] + 0.35, t));
+          dLife("d6", t, { speak: 4, stress: [H.high], act: 1.3, open: talk(t, 4, 0.85), smile: 0.2, brow: 0.8, gaze: [-30 * g, -8 * g], tilt: -6 * g });
+          ik("s6a", 400, 1180, 1, 400 - 150 * g, 1150 - 260 * g, 1, 150 + 30 * g);
+        }
+        // S7: through the window, looking down at the clouds
+        if (W(t, C[6], C[7])) {
+          X.travel("s7live", t, [[C[6], 1.0, 540, 960], [C[7], 1.02, 540, 960]], 3, 14);
+          T("v7-clouds", `translate(${(-60 * (t - C[6])).toFixed(1)} 0)`);
+          popAt("s7n", 540, 640, C[6] + 0.15, t);
+        }
+        // S8: cutaway, then the line down to the mountaintop
+        if (W(t, C[7], C[8])) {
+          X.travel("s8live", t, [[C[7], 1.0, 540, 960], [C[8], 1.03, 520, 980]], 3, 16);
+          T("s8pl", `translate(${(540 + 40 * (t - C[7])).toFixed(1)} 560)`);
+          A("s8x", "opacity", sm(C[7] + 0.1, C[7] + 0.3, t).toFixed(2)); popAt("s8a", 760, 400, C[7] + 0.1, t);
+          A("s8ln", "opacity", sm(H.thin - 0.35, H.thin - 0.15, t).toFixed(2)); A("s8ln", "stroke-dashoffset", (-t * 80).toFixed(1));
+          popAt("s8b", 600, 880, H.thin - 0.1, t);
+        }
+        // S9: dry air pours from the nozzle; humidity readouts
+        if (W(t, C[8], C[9])) {
+          X.travel("s9live", t, [[C[8], 1.0, 540, 960], [C[9], 1.02, 540, 950]], 3, 18);
+          dLife("d9", t, { smile: -0.3, brow: -0.2, lid: 0.45 + 0.15 * sm(H.air, H.air + 0.3, t), open: 0.08, gaze: [0, -18], tilt: 3 });
+          for (let i = 0; i < 7; i++) { A(`s9f${i}`, "opacity", (0.85 * sm(C[8], C[8] + 0.2, t)).toFixed(2)); A(`s9f${i}`, "stroke-dashoffset", (-(t - C[8]) * 260 - i * 13).toFixed(1)); }
+          popAt("s9a", 315, 320, H.dry - 0.05, t); popAt("s9b", 760, 320, H.dry + 0.35, t);
+        }
+        // S10: the engine roars; rings; 85 dB counts up
+        if (W(t, C[9], C[10])) {
+          X.travel("s10live", t, [[C[9], 1.0, 540, 960], [C[10], 1.02, 550, 950]], 3, 20);
+          T("s10fan", `translate(-34 0) scale(.54 1) rotate(${(t * 900).toFixed(1)})`); ringsLife("r10", t, H.roar - 0.1, 6, 120, 1000, 0.8);
+          A("s10n", "opacity", sm(H.e85 - 0.15, H.e85, t).toFixed(2)); setN("s10num", `${Math.round(85 * E3(sm(H.e85 - 0.05, H.db + 0.2, t)))}`);
+        }
+        // S11: Wait, the ENGINE?!: hand to her ear
+        if (W(t, C[10], C[11])) {
+          X.travel("s11live", t, [[C[10], 1.0, 540, 960], [C[11], 1.02, 530, 950]], 3, 22);
+          const g = E3(sm(C[10] + 0.1, C[10] + 0.5, t));
+          dLife("d11", t, { speak: 6, stress: [H.engine], act: 1.3, open: talk(t, 6, 0.85), smile: -0.2, brow: 1.0, pupil: 0.8, gaze: [-26 * g, 0], tilt: -5 * g });
+          ik("s11a", 400, 1180, 1, 380 + 10 * g, 1300 - 370 * g, 1, 165 + 20 * g, 130, 120); ringsLife("r11", t, C[10], 5, 80, 700, 0.9);
+        }
+        // S12: aisle dolly (sting)
+        if (W(t, C[11], C[12])) X.travel("s12live", t, [[C[11], 1.0, 540, 960], [C[12], 1.03, 540, 950]], 2, 24);
+        // S13: X-ray head: rings into the ear; sweet (pink) sensors fade
+        if (W(t, C[12], C[13])) {
+          X.travel("s13live", t, [[C[12], 1.0, 540, 960], [C[13], 1.02, 540, 950]], 2, 26);
+          dLife("d13", t, { open: 0.5, smile: 0, brow: 0.2, gaze: [-10, 0] }); A("x13", "opacity", 1); ringsLife("r13", t, H.noise - 0.1, 5, 40, 520, 1.0);
+          for (let i = 0; i < 14; i++) A(`x13d${i}`, "opacity", (i % 2 === 0 ? 1 - 0.85 * sm(H.sweet - 0.1 + (i % 5) * 0.05, H.sweet + 0.25 + (i % 5) * 0.05, t) : 1).toFixed(2));
+          popAt("s13a", 540, 320, H.sweet, t);
+        }
+        // S14: bird's-eye: brownie dulls, juice glows; meters move
+        if (W(t, C[13], C[14])) {
+          X.travel("s14live", t, [[C[13], 1.0, 540, 960], [C[14], 1.02, 540, 950]], 3, 28);
+          A("s14m", "opacity", sm(C[13], C[13] + 0.15, t).toFixed(2));
+          A("s14sw", "width", (300 - 220 * E3(sm(C[13] + 0.05, C[13] + 0.6, t))).toFixed(1)); A("s14sv", "width", (120 + 180 * E3(sm(H.savory - 0.1, H.upw + 0.2, t))).toFixed(1));
+          A("b14-brw", "opacity", (1 - 0.55 * sm(C[13] + 0.05, C[13] + 0.6, t)).toFixed(2)); A("s14glow", "opacity", (0.9 * sm(H.savory - 0.1, H.upw, t)).toFixed(2));
+        }
+        // S15: THAT'S why: she lifts the tomato juice
+        if (W(t, C[14], C[15])) {
+          X.travel("s15live", t, [[C[14], 1.0, 540, 960], [C[15], 1.02, 550, 950]], 3, 30);
+          dLife("d15", t, { speak: 9, stress: [H.thats, H.tomato], act: 1.3, open: talk(t, 9, 0.85), smile: 0.8, brow: 0.7, gaze: [16, 22] });
+          const g = E3(sm(H.thats - 0.1, H.tomato, t)), hd = 180 - 15 * g; ik("s15a", 725, 1180, 1, 800 - 20 * g, 1470 - 340 * g, -1, hd); cupUp("s15cupR", hd);
+        }
+        // S16: the attendant pours; the cup fills
+        if (W(t, C[15], C[16])) {
+          X.travel("s16live", t, [[C[15], 1.0, 540, 960], [C[16], 1.02, 550, 950]], 3, 32);
+          const tilt = E3(sm(C[15], C[15] + 0.4, t)); T("s16canr", `rotate(${(-95 * tilt).toFixed(1)})`);
+          A("s16pour", "opacity", sm(C[15] + 0.35, C[15] + 0.45, t).toFixed(2)); A("s16lvl", "y", (85 - 140 * sm(C[15] + 0.4, C[16], t)).toFixed(1));
+          ik("s16a", 1150, 600, 1.25, 900, 820, -1, 90);
+        }
+        // S17: cans stack up: tomato as high as beer
+        if (W(t, C[16], C[17])) {
+          X.travel("s17live", t, [[C[16], 1.0, 540, 960], [C[17], 1.02, 540, 950]], 3, 34);
+          popAt("s17a", 310, 420, H.airline, t); popAt("s17b", 770, 420, H.airline + 0.25, t);
+          for (let r = 0; r < 11; r++) for (let c = 0; c < 3; c++) { const tb = C[16] + 0.1 + r * 0.09 + c * 0.02, tt = H.tomato2 - 0.6 + r * 0.1 + c * 0.02;
+            A(`cb${r}_${c}`, "opacity", sm(tb, tb + 0.08, t).toFixed(2)); A(`ct${r}_${c}`, "opacity", sm(tt, tt + 0.08, t).toFixed(2)); }
+          popAt("s17eq", 540, 1000, H.beer, t);
+        }
+        // S18: cheers: cup up to the lens; laugh
+        if (t >= C[17] - 0.05) {
+          X.travel("s18live", t, [[C[17], 1.0, 540, 960], [D, 1.03, 540, 950]], 3, 36);
+          dLife("d18", t, { speak: 11, stress: [H.cheers], act: 1.2, open: Math.max(talk(t, 11, 0.8), 0.25 * sm(27.8, 28.0, t)), smile: 1.0, brow: 0.5, gaze: [0, 10], lid: 0.2 });
+          const g = E3(sm(H.cheers - 0.25, H.cheers + 0.3, t)), hd = 180 - 10 * g; ik("s18a", 725, 1180, 1, 800, 1250 - 230 * g, -1, hd); cupUp("s18cupR", hd);
+        }
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
+      tl.set("#c1a", { scale: 1, opacity: 1 }, 0);
+      tl.fromTo("#c18a", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 28.92);
+      for (const at of [C[1], C[4], C[7], C[12]]) { tl.fromTo("#scan", { y: -20, opacity: 1 }, { y: 1940, opacity: 1, duration: 0.42, ease: "power1.in", immediateRender: false }, at - 0.2); tl.set("#scan", { opacity: 0 }, at + 0.23); }
+      const gr = { k: 0 };
+      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); document.getElementById("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
+      window.__timelines["main"] = tl;
+      X.tick(0);
+      tl.seek(0);
+    </script>
+  </body>
+</html>
