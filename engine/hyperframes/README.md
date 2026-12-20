@@ -70,14 +70,22 @@ X.captions2({
   show: { thirty: "30%", percent: "", seventeen: "17,000", thousand: "" },   // números en cifras ("" = se une a la palabra anterior)
   keys: ["salt", "weaker"],                          // en celeste (MAYÚSCULAS del guion y cifras ya van solas)
   big: ["WEIRD!", "30%"],                            // 1 a 3 por video: más grandes, con entrada propia
-  look: { line: "mask", key: "sweep", big: "slam", num: "roll" },          // opcional: elegir a mano en vez de la semilla
+  prev: { line: "scale", key: "pop", big: "grow", num: "count" },        // caption_look del video anterior (para no repetir)
+  look: { line: "focus", key: "underline", key2: "pop", big: "stack", num: "tick", exit: "up" },   // opcional: elegir a mano
   fx: { "30%": { num: "drop" } },                    // opcional: una palabra con otro gesto
 });
 ```
-- **Repertorio:** entrada de palabras `rise | mask | cascade | scale` · palabra clave `sweep | tracking | lift | pop` · palabra grande `grow | slam | letters` · números `roll | count | drop`. Cada video usa una combinación distinta (no repetir la del video anterior; anotarla en `meta.json` → `experiment.caption_look`; `XR.CAPLOOK` la muestra).
+- **Repertorio amplio (dueño, 20/12: "me gustó la versión C, pero tener muchísimas alternativas para no cansar"):** la semilla sortea con pesos; los gestos de la versión C (`scale`, `pop`, `grow`, `count`) pesan más, pero cada video sale distinto.
+  - entrada de palabras `line`: **scale** · focus (desenfoque a foco) · rise · mask · cascade · slide (lateral, cambia de lado frase a frase) · split (letras que se juntan) · drop (caída suave)
+  - palabra clave `key`: **pop** · settle (entra grande y se asienta en celeste) · underline (subrayado celeste que se dibuja) · sweep · ink (el celeste llena de abajo hacia arriba) · tracking · lift · flip (giro 3D corto)
+  - segundo gesto `key2`: alterna con `key` palabra clave por palabra clave, o `"none"`
+  - palabra grande `big`: **grow** · stack (la frase anterior queda arriba, más chica, y la palabra entra debajo) · slam · letters · wipe (revelado desde abajo) · zoomblur
+  - números `num`: **count** · growcount (crece mientras cuenta) · roll (cuentakilómetros) · tick (cartel de aeropuerto) · drop
+  - salida `exit`: fade · up · blur · left
+  - `prev: <experiment.caption_look del video anterior>` vuelve a sortear hasta que cambien al menos 2 de line/key/big/num. Anotar `XR.CAPLOOK` en `meta.json` → `experiment.caption_look`.
 - Las palabras entran al ritmo exacto de la voz; un número se anima solo la primera vez que se dice; mientras una palabra grande entra con "slam", el resto de la línea baja un poco.
 - Revisar en cuadros sueltos que cada texto se lea sobre su fondo; si no, cambiar de lado en ese plano.
-- Demo: `videos/zz-captions-v2/` (fragmentos de xr055–xr058).
+- Demo: `videos/zz-captions-v2/` (fragmentos de xr055–xr058). Versiones C (favorita), D, E y F aprobadas para mostrar el rango.
 
 ## Gráficos de estudio (20/12/2026, DESCARTADO por el dueño el mismo día; no usar) — `XR.gfx` en `lib.js`
 Pedido del dueño: "que nada delate plantilla de IA… ultra perfecto… identidad de canal". Lenguaje de noticiero/documental de alta gama. Referencia completa: `videos/zz-gfx-demo/hyperframes/index.html` (bloque "GFX v2").

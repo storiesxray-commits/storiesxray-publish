@@ -377,17 +377,32 @@
   // ---------- CAPTIONS v2/v3 (owner 20/12/2026): white + celeste only, always centered, top OR bottom per shot.
   // No halo, no data cards, no on-screen sources (sources live in the description). Legibility the way editors do it:
   // a thin dark outline + a short tight shadow on the letters. Numbers live inside the sentence as hero words.
-  // ANTI-TEMPLATE: a repertoire of motion presets; each video gets its own mix (opt.seed = video id), so no two look alike.
-  //   line:  rise | mask | cascade | scale          (how ordinary words enter, on the exact voice timing)
-  //   key:   sweep | tracking | lift | pop          (how celeste key words light up)
-  //   big:   grow | slam | letters                  (1-2 very important words per video, bigger)
-  //   num:   roll | count | drop                    (numbers: odometer roll, count-up, digits dropping in)
-  // opt: pos:(t)=>"top"|"bottom", keys:[], big:[], show:{word:display}, seed:"xr059-...", look:{line,key,big,num}, fx:{word:{key|big|num:preset}}
+  // ANTI-TEMPLATE (owner 20/12: "me gustó la versión C, pero tener muchísimas alternativas para no cansar"):
+  // a large repertoire of motion presets; each video gets its own weighted mix (opt.seed = video id). Version C
+  // (scale + pop + grow + count) is the favourite, so its presets weigh more, but every video still differs.
+  //   line:  scale* | focus | rise | mask | cascade | slide | split | drop     (ordinary words, on the exact voice timing)
+  //   key:   pop* | settle | underline | sweep | ink | tracking | lift | flip  (celeste key words)
+  //   key2:  a second key gesture that alternates with key, or "none"
+  //   big:   grow* | stack | slam | letters | wipe | zoomblur                   (1-2 very important words per video)
+  //   num:   count* | growcount | roll | tick | drop                          (numbers, first time they are said)
+  //   exit:  fade | up | blur | left                                           (how a phrase leaves)
+  // opt: pos:(t)=>"top"|"bottom", keys:[], big:[], show:{word:display}, seed:"xr059-...", look:{...}, fx:{word:{key|big|num|line:preset}},
+  //      prev:{...} = previous video's experiment.caption_look (the mix is re-rolled until it differs in at least 2 of line/key/big/num)
+  const C2 = { line: [["scale", 4], ["focus", 2], ["rise", 1.5], ["mask", 1], ["cascade", 1], ["slide", 1], ["split", 1], ["drop", 1]],
+    key: [["pop", 4], ["settle", 2], ["underline", 2], ["sweep", 1], ["ink", 1], ["tracking", 1], ["lift", 1], ["flip", 1]],
+    big: [["grow", 4], ["stack", 2], ["slam", 1], ["letters", 1], ["wipe", 1], ["zoomblur", 1]],
+    num: [["count", 4], ["growcount", 2], ["roll", 1], ["tick", 1], ["drop", 1]], exit: [["fade", 2], ["up", 2], ["blur", 1], ["left", 1]] };
+  L.C2PRESETS = C2;
   L.captions2 = (opt = {}) => {
     const tm = window.TIMING_FULL; if (!tm) return; const host = document.getElementById("subs"); if (!host) return;
     host.removeAttribute("style"); host.style.cssText = "position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:32;pointer-events:none";
-    let h = 0; for (const ch of String(opt.seed || "x")) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const R = L.rand(h || 7), pick = (a) => a[Math.floor(R() * a.length)];
-    const look = Object.assign({ line: pick(["rise", "mask", "cascade", "scale"]), key: pick(["sweep", "tracking", "lift", "pop"]), big: pick(["grow", "slam", "letters"]), num: pick(["roll", "count", "drop"]) }, opt.look || {});
+    let h = 0; for (const ch of String(opt.seed || "x")) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const R = L.rand(h || 7);
+    const wp = (a) => { const tot = a.reduce((s, x) => s + x[1], 0); let r = R() * tot; for (const [n, w] of a) { r -= w; if (r <= 0) return n; } return a[a.length - 1][0]; };
+    const roll = () => { const k = wp(C2.key), k2 = R() < 0.45 ? "none" : wp(C2.key.filter((x) => x[0] !== k && x[0] !== "sweep" && x[0] !== "ink"));
+      return { line: wp(C2.line), key: k, key2: k2, big: wp(C2.big), num: wp(C2.num), exit: wp(C2.exit) }; };
+    const prev = opt.prev || null, same = (a) => prev ? ["line", "key", "big", "num"].filter((f) => a[f] === prev[f]).length : 0;
+    let base = roll(); for (let i = 0; i < 24 && same(base) > 2; i++) base = roll();
+    const look = Object.assign(base, opt.look || {});
     L.CAPLOOK = look;
     { const st = document.createElement("style"); st.textContent = `@font-face{font-family:"C2";src:url("assets/fonts/SpaceGrotesk-500.ttf");font-weight:500}@font-face{font-family:"C2";src:url("assets/fonts/SpaceGrotesk-700.ttf");font-weight:700}
       .c2l{position:absolute;left:90px;width:900px;text-align:center;font-family:"C2";font-weight:500;font-size:${opt.size || 76}px;line-height:1.1;letter-spacing:-1.2px;color:#fff;opacity:0}
@@ -395,14 +410,18 @@
       .c2l .k,.c2l .k .ch{font-weight:700}.c2l .kc{color:#86E8DB}.c2l .b{font-weight:700;font-size:1.45em;letter-spacing:-3px}
       .c2l .mk{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 4px 8px;margin:0 -4px -8px}
       .c2l .sw{position:relative}.c2l .sw .ov{position:absolute;left:0;top:0;color:#86E8DB;white-space:pre}
-      .c2l .dg{display:inline-block;height:1.1em;overflow:hidden;vertical-align:top}.c2l .dg>span{display:block;line-height:1.1em}.c2l .dg .ch{display:block;height:1.1em;line-height:1.1em;-webkit-text-stroke:3px rgba(8,12,20,.55);paint-order:stroke fill;text-shadow:0 3px 5px rgba(0,0,0,.45)}`; document.head.appendChild(st); }
+      .c2l .ul{position:relative}.c2l .ul .ln{position:absolute;left:2%;right:2%;bottom:-.02em;height:.075em;border-radius:.04em;background:#86E8DB;transform-origin:0 50%;box-shadow:0 2px 3px rgba(0,0,0,.45)}
+      .c2l .dg{display:inline-block;height:1.1em;overflow:hidden;vertical-align:top}.c2l .dg>span{display:block;line-height:1.1em}.c2l .dg .ch{display:block;height:1.1em;line-height:1.1em;-webkit-text-stroke:3px rgba(8,12,20,.55);paint-order:stroke fill;text-shadow:0 3px 5px rgba(0,0,0,.45)}
+      .c2l .fl{display:inline-block;transform-origin:50% 50%;backface-visibility:hidden}`; document.head.appendChild(st); }
     const cl = (x) => Math.min(1, Math.max(0, x)), eo = (x) => 1 - Math.pow(1 - cl(x), 3), ex = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * cl(x)));
+    const eb = (x) => { x = cl(x); const c1 = 1.2, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };   // soft back-out (tiny overshoot, no bounce)
+    const W = [255, 255, 255], CE = [134, 232, 219], mix = (q) => `rgb(${W.map((v, i) => Math.round(v + (CE[i] - v) * cl(q))).join(",")})`;
     const nset = (a) => new Set((a || []).map((w) => w.toLowerCase().replace(/[.,!?]/g, "")));
     const keys = nset(opt.keys), big = nset(opt.big), show = opt.show || {}, fx = opt.fx || {};
     const norm = (w) => w.toLowerCase().replace(/[.,!?…:"]/g, "");
-    const chunks = [], seenNum = new Set();
+    const chunks = [], seenNum = new Set(); let kIdx = 0;
     for (const S of tm.sentences) { let cur = [];
-      const flush = () => { if (cur.length) chunks.push({ sp: S.speaker || "narrator", ws: cur }); cur = []; };
+      const flush = () => { if (cur.length) chunks.push({ sp: S.speaker || "narrator", sent: S.i, ws: cur }); cur = []; };
       for (const w of S.words) { let d = show[w.w] ?? show[norm(w.w)] ?? w.w; if (d === "") { if (cur.length) cur[cur.length - 1].e = w.e; continue; }
         const caps = /[A-Z]{2,}/.test(d) && d === d.toUpperCase(); if (caps) d = d.toLowerCase();
         const n = norm(d), num = /\d/.test(d), isBig = big.has(n) || big.has(norm(w.w)), isKey = isBig || num || keys.has(n) || keys.has(norm(w.w)) || caps;
@@ -410,57 +429,91 @@
         if (cur.length && (len > (opt.chars || 26) || cur.length >= 4 || isBig)) flush();
         const f = fx[w.w] || fx[n] || {};
         const nd = num ? d.replace(/[^\d]/g, "") : null, again = num && seenNum.has(nd); if (num) seenNum.add(nd);   // a number animates only the first time it is said
-        cur.push({ d, s: w.s, e: w.e, k: isKey, b: isBig, num: num && !again, kfx: again ? "pop" : (f.key || look.key), bfx: f.big || look.big, nfx: f.num || look.num, lfx: f.line || look.line }); if (/[.,!?]$/.test(d) || isBig) flush(); }
+        let kf = f.key || look.key; if (isKey && !isBig && !num && !f.key && look.key2 && look.key2 !== "none") { kf = kIdx % 2 ? look.key2 : look.key; } if (isKey && !isBig && !num) kIdx++;
+        cur.push({ d, s: w.s, e: w.e, k: isKey, b: isBig, num: num && !again, kfx: again ? "pop" : kf, bfx: f.big || look.big, nfx: f.num || look.num, lfx: f.line || look.line }); if (/[.,!?]$/.test(d) || isBig) flush(); }
       flush(); }
     // build: every word is a span; the preset decides its inner structure
     const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-    chunks.forEach((c, i) => { c.s = c.ws[0].s; c.next = chunks[i + 1] ? chunks[i + 1].ws[0].s : tm.total + 0.2;
+    const ovK = (w) => w.k && !w.b && !w.num && (w.kfx === "sweep" || w.kfx === "ink"), fadeK = (w) => w.k && !w.b && !w.num && (w.kfx === "underline" || w.kfx === "settle");
+    chunks.forEach((c, i) => { c.i = i; c.s = c.ws[0].s; c.next = chunks[i + 1] ? chunks[i + 1].ws[0].s : tm.total + 0.2;
       const d = mk("div", "c2l"); c.ws.forEach((w, j) => { if (j) d.appendChild(document.createTextNode(" "));
-        let el = mk("span", "w" + (w.k ? " k" : "") + (w.b ? " b" : "") + (w.k && !(w.k && w.kfx === "sweep" && !w.b && !w.num) ? " kc" : ""));
-        if (w.num && (w.nfx === "roll" || w.nfx === "drop")) { el.style.webkitTextStroke = "0"; el.style.textShadow = "none";   // digits built from per-character cells
+        let el = mk("span", "w" + (w.k ? " k" : "") + (w.b ? " b" : "") + (w.k && !ovK(w) && !fadeK(w) ? " kc" : ""));
+        if (w.num && (w.nfx === "roll" || w.nfx === "drop" || w.nfx === "tick")) { el.style.webkitTextStroke = "0"; el.style.textShadow = "none";   // digits built from per-character cells
           w.cells = []; for (const ch of w.d) { if (/\d/.test(ch) && w.nfx === "roll") { const col = mk("span", "dg"); const inner = mk("span"); inner.style.display = "block";
               for (let k = 0; k <= 9; k++) inner.appendChild(mk("span", "ch", String(k))); col.appendChild(inner); el.appendChild(col); w.cells.push({ inner, target: +ch }); }
+            else if (/\d/.test(ch) && w.nfx === "tick") { const c1 = mk("span", "ch fl", ch); el.appendChild(c1); w.cells.push({ el: c1, flap: +ch }); }
             else { const c1 = mk("span", "ch", ch); el.appendChild(c1); w.cells.push({ el: c1 }); } } }
-        else if (w.b && w.bfx === "letters" || w.lfx === "cascade" && !w.k) { w.chars = [...w.d].map((ch) => { const c1 = mk("span", "ch", ch); el.appendChild(c1); return c1; }); el.style.webkitTextStroke = "0"; el.style.textShadow = "none"; }
+        else if (w.b && w.bfx === "letters" || (w.lfx === "cascade" && !w.k)) { w.chars = [...w.d].map((ch) => { const c1 = mk("span", "ch", ch); el.appendChild(c1); return c1; }); el.style.webkitTextStroke = "0"; el.style.textShadow = "none"; }
         else el.textContent = w.d;
-        if (w.k && w.kfx === "sweep" && !w.b && !w.num) { el.classList.add("sw"); const ov = mk("span", "ov", w.d); el.appendChild(ov); w.ov = ov; }
-        if (w.lfx === "mask" && !w.b) { const m = mk("span", "mk"); m.appendChild(el); d.appendChild(m); } else d.appendChild(el);
+        if (ovK(w)) { el.classList.add("sw"); const ov = mk("span", "ov", w.d); el.appendChild(ov); w.ov = ov; }
+        if (w.k && !w.b && !w.num && w.kfx === "underline") { el.classList.add("ul"); const ln = mk("span", "ln"); el.appendChild(ln); w.ln = ln; }
+        if ((w.lfx === "mask" && !w.b) || (w.b && w.bfx === "wipe")) { const m = mk("span", "mk"); m.appendChild(el); d.appendChild(m); } else d.appendChild(el);
         w.el = el; });
       host.appendChild(d); c.el = d; });
+    // "stack": the phrase right before a hero word (same sentence) stays on screen, smaller, above it
+    chunks.forEach((c, i) => { const b = chunks[i + 1]; if (b && b.ws.length === 1 && b.ws[0].b && b.ws[0].bfx === "stack" && b.sent === c.sent && b.s - c.ws[c.ws.length - 1].e < 0.9) { c.stackOn = b; b.stackUnder = c; } });
+    chunks.forEach((c) => { c.z = (c.stackOn ? c.stackOn.next : c.next) - 0.08; });
     const place = (el, pos, ht) => { el.style.top = (pos === "bottom" ? 1470 - ht : typeof pos === "number" ? pos : 300) + "px"; };
     L.CHUNKS = chunks;
     L.life((t) => {
       if (window.XR_REAL_T != null) t = window.XR_REAL_T;
       if (window.XR_CLEAN) { host.style.opacity = 0; return; }
       const pos = opt.pos ? opt.pos(t) : "bottom";
-      for (const c of chunks) { const z = c.next - 0.08, vis = t >= c.s - 0.1 && t < z;
+      for (const c of chunks) { const z = c.z, vis = t >= c.s - 0.1 && t < z;
         if (!vis) { c.el.style.opacity = 0; continue; }
-        const out = t >= z - 0.1 ? cl((z - t) / 0.1) : 1; place(c.el, pos, c.el.offsetHeight || 90);
-        c.el.style.opacity = out; c.el.style.transform = `translateY(${(-8 * (1 - out)).toFixed(1)}px)`;
+        const ht = c.el.offsetHeight || 90; let top = pos === "bottom" ? 1470 - ht : typeof pos === "number" ? pos : 300, sc = 1;
+        if (c.stackOn && t >= c.stackOn.s - 0.1) { const b = c.stackOn, bh = b.el.offsetHeight || 120, k = eo((t - (b.s - 0.1)) / 0.3); sc = 1 - 0.2 * k;   // move up/shrink to make room
+          if (pos === "bottom") top = (1470 - ht) * (1 - k) + (1470 - bh - ht * 0.8 - 2) * k; }
+        if (c.stackUnder) { const u = c.stackUnder, uh = (u.el.offsetHeight || 90) * 0.8; top = pos === "bottom" ? 1470 - ht : top + uh + 4; }
+        c.el.style.top = top.toFixed(1) + "px";
+        const out = t >= z - 0.1 ? cl((z - t) / 0.1) : 1, o1 = 1 - out; let ctf = "", cfl = "none";
+        if (look.exit === "up") ctf = `translateY(${(-10 * o1).toFixed(1)}px)`;
+        if (look.exit === "left") ctf = `translateX(${(-24 * o1).toFixed(1)}px)`;
+        if (look.exit === "blur" && o1 > 0.01) cfl = `blur(${(7 * o1).toFixed(2)}px)`;
+        if (sc !== 1) ctf += ` scale(${sc.toFixed(4)})`;
+        c.el.style.transformOrigin = "50% 0%";
+        c.el.style.opacity = (out * (c.stackOn && t >= c.stackOn.s ? 1 - 0.3 * eo((t - c.stackOn.s) / 0.3) : 1)).toFixed(3); c.el.style.transform = ctf || "none"; c.el.style.filter = cfl;
         const bigOn = c.ws.find((w) => w.b && w.bfx === "slam" && t >= w.s - 0.06 && t < w.s + 0.5);
+        const dir = c.i % 2 ? -1 : 1;
         for (const w of c.ws) { const a = t - (w.s - 0.08), el = w.el; let tf = "none", op = 1, bl = 0;
           // ordinary entrance
           if (w.lfx === "rise") { const k = eo(a / 0.26); tf = `translateY(${(16 * (1 - k)).toFixed(1)}px)`; op = cl(a / 0.16); bl = 4 * (1 - k); }
           if (w.lfx === "mask") { const k = eo(a / 0.32); tf = `translateY(${(105 * (1 - k)).toFixed(1)}%)`; op = a > -0.02 ? 1 : 0; }
           if (w.lfx === "scale") { const k = eo(a / 0.3); tf = `scale(${(1.18 - 0.18 * k).toFixed(4)})`; op = cl(a / 0.18); }
+          if (w.lfx === "focus") { const k = eo(a / 0.34); op = cl(a / 0.2); bl = 9 * (1 - k); }
+          if (w.lfx === "slide") { const k = eo(a / 0.3); tf = `translateX(${(34 * dir * (1 - k)).toFixed(1)}px)`; op = cl(a / 0.18); }
+          if (w.lfx === "split") { const k = eo(a / 0.34); op = cl(a / 0.18); if (!w.k) el.style.letterSpacing = (0.32 * (1 - k) - 0.016).toFixed(3) + "em"; }
+          if (w.lfx === "drop") { const k = eo(a / 0.28); tf = `translateY(${(-20 * (1 - k)).toFixed(1)}px)`; op = cl(a / 0.16); }
           if (w.lfx === "cascade" && !w.chars) { const k = eo(a / 0.26); tf = `translateY(${(14 * (1 - k)).toFixed(1)}px)`; op = cl(a / 0.16); }
-          if (w.lfx === "cascade" && w.chars) { op = a > -0.02 ? 1 : 0; if (w.chars) w.chars.forEach((ch, q) => { const kk = eo((a - q * 0.028) / 0.2); ch.style.opacity = cl((a - q * 0.028) / 0.12).toFixed(3); ch.style.transform = `translateY(${(14 * (1 - kk)).toFixed(1)}px)`; }); }
+          if (w.lfx === "cascade" && w.chars) { op = a > -0.02 ? 1 : 0; w.chars.forEach((ch, q) => { const kk = eo((a - q * 0.028) / 0.2); ch.style.opacity = cl((a - q * 0.028) / 0.12).toFixed(3); ch.style.transform = `translateY(${(14 * (1 - kk)).toFixed(1)}px)`; }); }
           // celeste key words
           if (w.k && !w.b && !w.num) { const q = ex((a - 0.02) / 0.5);
             if (w.kfx === "sweep" && w.ov) { const sq = eo((a - 0.06) / 0.35); w.ov.style.clipPath = `inset(0 ${(100 * (1 - sq)).toFixed(1)}% 0 0)`; }
+            if (w.kfx === "ink" && w.ov) { const sq = eo((a - 0.05) / 0.38); w.ov.style.clipPath = `inset(${(100 * (1 - sq)).toFixed(1)}% 0 0 0)`; }
             if (w.kfx === "tracking") el.style.letterSpacing = (0.25 * (1 - q) - 0.02).toFixed(3) + "em";
             if (w.kfx === "lift") { tf = `translateY(${(-6 * Math.sin(Math.PI * cl(a / 0.45))).toFixed(1)}px)`; }
-            if (w.kfx === "pop") { tf = `scale(${(0.88 + 0.12 * q).toFixed(4)})`; op = cl(q * 2); } }
+            if (w.kfx === "pop") { tf = `scale(${(0.88 + 0.12 * q).toFixed(4)})`; op = cl(q * 2); }
+            if (w.kfx === "underline" && w.ln) { const sq = eo((a - 0.1) / 0.32); w.ln.style.transform = `scaleX(${sq.toFixed(4)})`; el.style.color = mix(eo((a - 0.04) / 0.3)); }
+            if (w.kfx === "settle") { const sq = eo(a / 0.42); tf = `scale(${(1.22 - 0.22 * sq).toFixed(4)})`; op = cl(a / 0.14); el.style.color = mix(eo((a - 0.1) / 0.3)); }
+            if (w.kfx === "flip") { const sq = eb(a / 0.36); tf = `perspective(500px) rotateX(${(-75 * (1 - sq)).toFixed(2)}deg)`; op = cl(a / 0.14); } }
           // the hero word
           if (w.b && !w.num) { const q = ex((a - 0.02) / 0.6);
             if (w.bfx === "grow") { tf = `scale(${(0.72 + 0.28 * q).toFixed(4)})`; op = cl(q * 2.2); bl = 8 * (1 - q); el.style.letterSpacing = (0.1 * (1 - q) - 0.03).toFixed(3) + "em"; }
+            if (w.bfx === "stack") { const k = eb(a / 0.42); tf = `translateY(${(30 * (1 - k)).toFixed(1)}px) scale(${(0.9 + 0.1 * k).toFixed(4)})`; op = cl(a / 0.16); }
             if (w.bfx === "slam") { const k = ex((a - 0.02) / 0.4); tf = `scale(${(1.7 - 0.7 * k).toFixed(4)})`; op = cl(a / 0.1); bl = 10 * (1 - k); }
+            if (w.bfx === "wipe") { const k = eo(a / 0.42); tf = `translateY(${(70 * (1 - k)).toFixed(1)}%)`; op = a > -0.02 ? 1 : 0; el.style.letterSpacing = (0.06 * (1 - k) - 0.03).toFixed(3) + "em"; }
+            if (w.bfx === "zoomblur") { const k = ex(a / 0.5); tf = `scale(${(1.38 - 0.38 * k).toFixed(4)})`; op = cl(a / 0.14); bl = 14 * (1 - k); }
             if (w.bfx === "letters" && w.chars) { op = a > -0.02 ? 1 : 0; w.chars.forEach((ch, q2) => { const kk = ex((a - q2 * 0.045) / 0.4); ch.style.opacity = cl((a - q2 * 0.045) / 0.12).toFixed(3); ch.style.transform = `translateY(${(-60 * (1 - kk)).toFixed(1)}px)`; }); } }
           // numbers
           if (w.num) { const big2 = w.b; if (big2 && !el.style.fontSize) el.style.fontSize = "1.45em";
             if (w.nfx === "roll" && w.cells) { op = cl(a / 0.12); let di = 0; w.cells.forEach((cc) => { if (cc.inner) { const k = eo((a - di * 0.08) / 0.7); cc.inner.style.transform = `translateY(${(-cc.target * 1.1 * k).toFixed(3)}em)`; di++; } else cc.el.style.opacity = cl((a - 0.3) / 0.2).toFixed(3); }); }
             if (w.nfx === "drop" && w.cells) { op = 1; w.cells.forEach((cc, q2) => { const kk = ex((a - q2 * 0.07) / 0.4), e2 = cc.el; e2.style.opacity = cl((a - q2 * 0.07) / 0.1).toFixed(3); e2.style.transform = `translateY(${(-50 * (1 - kk)).toFixed(1)}px)`; }); }
-            if (w.nfx === "count") { op = cl(a / 0.12); const m = w.d.match(/^([^\d]*)([\d,]+)(.*)$/); if (m) { const n = +m[2].replace(/,/g, ""), k = eo(a / (n > 100 ? 0.9 : 0.6)); el.firstChild.nodeValue = m[1] + Math.round(n * k).toLocaleString("en-US") + m[3]; } tf = `scale(${(0.9 + 0.1 * eo(a / 0.4)).toFixed(4)})`; } }
+            if (w.nfx === "tick" && w.cells) { op = cl(a / 0.1); let di = 0; w.cells.forEach((cc) => { if (cc.flap == null) { cc.el.style.opacity = cl((a - 0.35) / 0.15).toFixed(3); return; }
+                const flips = 4, per = 0.085, a2 = a - di * 0.06, n = Math.min(flips, Math.floor(Math.max(0, a2) / per)), ph = n >= flips ? 1 : cl((a2 - n * per) / per);
+                const dv = (cc.flap - (flips - n) + 20) % 10; if (cc.el.textContent !== String(dv)) cc.el.textContent = String(dv);
+                cc.el.style.transform = `perspective(400px) rotateX(${(-80 * (1 - eo(ph))).toFixed(2)}deg)`; cc.el.style.opacity = a2 > -0.02 ? "1" : "0"; di++; }); }
+            if (w.nfx === "count" || w.nfx === "growcount") { op = cl(a / 0.12); const m = w.d.match(/^([^\d]*)([\d,]+)(.*)$/); if (m) { const n = +m[2].replace(/,/g, ""), k = eo(a / (n > 100 ? 0.9 : 0.6)); el.firstChild.nodeValue = m[1] + Math.round(n * k).toLocaleString("en-US") + m[3]; }
+              tf = w.nfx === "count" ? `scale(${(0.9 + 0.1 * eo(a / 0.4)).toFixed(4)})` : `scale(${(0.62 + 0.38 * eb(a / 0.8)).toFixed(4)})`; } }
           if (bigOn && !w.b) op *= 0.55;   // while a hero word slams in, the rest of the line steps back
           el.style.opacity = op.toFixed(3); el.style.transform = tf; el.style.filter = bl > 0.05 ? `blur(${bl.toFixed(2)}px)` : "none"; } }
     });
