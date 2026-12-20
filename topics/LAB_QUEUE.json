@@ -838,9 +838,11 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Verificar el puesto actual del WHR (no decir #1 si es #2). El BMJ 2006 era de Navidad y medio en broma: citar con esa aclaración.",
-   "status": "todo",
+   "status": "claimed",
    "novelty": 4,
-   "added_by": "dueño 18/12/2026"
+   "added_by": "dueño 18/12/2026",
+   "claimed_by": "xr058",
+   "claimed_at": "2026-12-19T22:40:00-03:00"
   },
   {
    "rank": 6.07,
