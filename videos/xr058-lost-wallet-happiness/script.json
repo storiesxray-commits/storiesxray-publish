@@ -1,0 +1,94 @@
+{
+ "lang": "en-us",
+ "tone": "shock",
+ "voice": "xr4",
+ "seed": 5803,
+ "sentences": [
+  [
+   "Pitch dark by four PM. Freezing for months.",
+   0.08
+  ],
+  [
+   "[gasps] And it's the HAPPIEST country on Earth?!",
+   0.1,
+   "mia"
+  ],
+  [
+   "Finland. Number one, nine years straight.",
+   0.08
+  ],
+  [
+   "Saunas? Money?!",
+   0.08,
+   "mia"
+  ],
+  [
+   "America's richer, and ranks twenty-third.",
+   0.08
+  ],
+  [
+   "The secret? A lost wallet.",
+   0.06
+  ],
+  [
+   "[shouting] A WALLET?!",
+   0.1,
+   "mia"
+  ],
+  [
+   "This is Stories X-Ray. Here's what nobody tells you.",
+   0.08
+  ],
+  [
+   "Reporters dropped twelve wallets in Helsinki.",
+   0.06
+  ],
+  [
+   "Hey! You dropped this!",
+   0.08,
+   "guy"
+  ],
+  [
+   "Eleven came back.",
+   0.08
+  ],
+  [
+   "Cute. So what?",
+   0.08,
+   "mia"
+  ],
+  [
+   "Expecting your wallet back predicts more happiness than doubling your income.",
+   0.12
+  ],
+  [
+   "[gasps] More than DOUBLE my pay?!",
+   0.1,
+   "mia"
+  ],
+  [
+   "Then: seventeen thousand wallets, forty countries.",
+   0.08
+  ],
+  [
+   "Way more came back than people guessed. Even MORE with cash inside.",
+   0.12
+  ],
+  [
+   "So strangers are nicer than I think?",
+   0.1,
+   "mia"
+  ],
+  [
+   "Way nicer. Finns just expect it. [pause]",
+   0.05
+  ]
+ ],
+ "cast": {
+  "mia": "xr7",
+  "guy": "xr8"
+ },
+ "max_gap": 0.26,
+ "max_pause": 0.26,
+ "tempo": 1.075
+}

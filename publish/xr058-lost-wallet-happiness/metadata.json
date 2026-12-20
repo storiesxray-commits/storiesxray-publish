@@ -1,0 +1,230 @@
+{
+  "render_style": "hyperframes",
+  "language": "en-US",
+  "category": "Education",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
+  ],
+  "series": "X-Ray Everyday",
+  "title": "Dark by 4 PM and freezing. How is Finland the happiest country?",
+  "experiment": {
+    "engine": "hyperframes",
+    "universe": "X-Ray Everyday",
+    "format": "lab",
+    "lab_id": "H02",
+    "topic_type": "happiness-social-trust",
+    "duration_bucket": "long",
+    "duration_s": 49.55,
+    "x01": "none",
+    "hook_type": "place_paradox_over_evidence",
+    "technique": "snowy 4 PM street with the #1 board + ranking ladder that climbs + wallet drop with the stranger running back + X-ray of the wallet's path back to its owner (mint trail) + scale that weighs a wallet against a doubled paycheck + world map blooming with returned wallets + Echo-style return to the street at night",
+    "loop": false,
+    "cta": "none",
+    "voice": "xr4",
+    "tone": "shock",
+    "opening": "snowy_street_4pm_happiest_board",
+    "ending": "street_night_wallet_handed_back_title",
+    "voices": [
+      "xr4",
+      "xr7",
+      "xr8"
+    ],
+    "multi_voice": true,
+    "brand_line": "This is Stories X-Ray. Here's what nobody tells you.",
+    "brand_line_family": "misterio",
+    "brand_position": "mid",
+    "voice_tempo": 1.075
+  },
+  "description": "11 out of 12. That's how many wallets came back when reporters dropped them around Helsinki, and it might be the real reason Finland is the happiest country in the world, nine years running in the World Happiness Report. Not the saunas. Not the money either: the US is a lot richer and sits 23rd.\n\nThe report's researchers asked people a strange question: if you lost your wallet, would a neighbor, a stranger or the police give it back? People who say yes report a bigger boost in life satisfaction than doubling their income would predict. And in a study with 17,000 wallets in 40 countries, more came back than people expected, even more when there was cash inside.\n\nSo most of us are wrong about strangers, in the nice direction.\n\nSources:\nhttps://worldhappiness.report/ed/2025/caring-and-sharing-global-analysis-of-happiness-and-kindness/\nhttps://www.ksl.com/article/news/goodnews/a-nordic-nation-is-the-worlds-happiest-country-for-the-ninth-year-in-a-row/51590871\nhttps://pubmed.ncbi.nlm.nih.gov/31221770\nhttps://www.scientificamerican.com/article/missing-wallets-with-more-cash-are-more-likely-to-be-returned/\nhttps://newsfeed.time.com/?p=226407\nhttps://www.timeanddate.com/astronomy/finland/helsinki\nhttps://georank.org/economy/finland/united-states\n\n#happiness #finland #psychology #trust",
+  "tags": [
+    "why is Finland the happiest country",
+    "happiest country in the world",
+    "World Happiness Report 2026",
+    "lost wallet experiment",
+    "social trust and happiness",
+    "Finland happiness",
+    "civic honesty study",
+    "psychology of happiness",
+    "X-Ray Everyday",
+    "animated science short"
+  ],
+  "pinned_comment": "Honest answer, no thinking too long: if you dropped your wallet on your street today, would it come back to you?",
+  "caption_instagram": "Dark by 4 PM. Happiest country on Earth. The secret is a lost wallet. #happiness #finland",
+  "human_angle": "Instead of the usual saunas-and-welfare list, the video follows one measurable thing: whether people expect a lost wallet back. Reporters got 11 of 12 back in Helsinki, the World Happiness Report finds that expecting your wallet back predicts more life satisfaction than doubling income, and 17,000 wallets in 40 countries (Cohn et al., Science 2019) show strangers are kinder than we guess.",
+  "promise_check": "0:00 snowy street at 4 PM with the #1 HAPPIEST board (title: dark by 4 PM, how is Finland the happiest); 0:07-0:10 Finland #1 nine years straight; 0:12-0:15 the US is richer and ranks 23rd; 0:15-0:17 the secret is a lost wallet; 0:22-0:27 12 wallets dropped in Helsinki, 11 came back; 0:29-0:33 expecting your wallet back predicts more happiness than doubling your income; 0:35-0:43 17,000 wallets, 40 countries, more came back than people guessed, even more with cash.",
+  "sources": [
+    {
+      "title": "World Happiness Report 2025, ch. 2 'Caring and sharing': believing a lost wallet would be returned predicts a larger rise in life satisfaction than a doubling of income; actual return far above expected (40-country study ~1.8x); Nordic countries top expected and actual return",
+      "url": "https://worldhappiness.report/ed/2025/caring-and-sharing-global-analysis-of-happiness-and-kindness/"
+    },
+    {
+      "title": "KSL / AP (March 2026): World Happiness Report 2026, Finland happiest for the ninth year in a row; top 5 Finland, Iceland, Denmark, Costa Rica, Sweden; US 23rd",
+      "url": "https://www.ksl.com/article/news/goodnews/a-nordic-nation-is-the-worlds-happiest-country-for-the-ninth-year-in-a-row/51590871"
+    },
+    {
+      "title": "Cohn, Marechal, Tannenbaum & Zund (2019), Science 365:70-73, 'Civic honesty around the globe': 17,303 wallets in 355 cities of 40 countries; wallets with money returned more often (about 51% vs 40%); people and experts predicted the opposite",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31221770"
+    },
+    {
+      "title": "Scientific American (2019) on Cohn et al.: more than 17,000 wallets, 40 countries, return rose from about 40% to 51% with money",
+      "url": "https://www.scientificamerican.com/article/missing-wallets-with-more-cash-are-more-likely-to-be-returned/"
+    },
+    {
+      "title": "TIME (2013) on the Reader's Digest lost wallet test: 12 wallets per city in 16 cities; Helsinki returned 11 of 12",
+      "url": "https://newsfeed.time.com/?p=226407"
+    },
+    {
+      "title": "timeanddate.com, Helsinki: around the winter solstice sunset is about 3:12 PM (day under 6 hours) and civil twilight ends about 4:09 PM",
+      "url": "https://www.timeanddate.com/astronomy/finland/helsinki"
+    },
+    {
+      "title": "GeoRank (World Bank data), Finland vs United States: GDP per capita about $56,000 vs $90,000",
+      "url": "https://georank.org/economy/finland/united-states"
+    }
+  ],
+  "qa_words_ok": [
+    "mia",
+    "finland",
+    "finns",
+    "helsinki",
+    "saunas",
+    "cohn",
+    "marechal",
+    "tannenbaum",
+    "zund",
+    "georank",
+    "ksl",
+    "timeanddate"
+  ],
+  "writing": {
+    "title_form": "pregunta",
+    "desc_form": "(c) arranca con una cifra o una comparación",
+    "desc_len": "media",
+    "pinned_type": "pregunta"
+  },
+  "brand": {
+    "score": 91,
+    "x01": "none",
+    "narrator": "xr4",
+    "voices": {
+      "narrator": "xr4",
+      "mia": "xr7",
+      "guy": "xr8"
+    },
+    "palette": "blue-hour snow street with warm amber windows and street lamps, graphite night, X-Ray Mint for the wallet's path and the trust layer, warm signal coral for Mia's scarf, gold for the money scale and the numbers",
+    "score_detail": {
+      "novelty": 4
+    }
+  },
+  "everyday": {
+    "concept": "Finland tops the World Happiness Report despite long dark winters; a key measured ingredient is social trust: people there expect a lost wallet to come back, and it does (11 of 12 in Helsinki). Across people, expecting your wallet back predicts more life satisfaction than doubling income, and worldwide wallets come back far more often than people predict, even more with cash inside.",
+    "question": "Why is Finland the happiest country even though it's dark and cold?",
+    "phenomenon": "Social trust and life satisfaction (lost wallet experiments)",
+    "evidence": [
+      "https://worldhappiness.report/ed/2025/caring-and-sharing-global-analysis-of-happiness-and-kindness/",
+      "https://pubmed.ncbi.nlm.nih.gov/31221770",
+      "https://newsfeed.time.com/?p=226407"
+    ],
+    "closing_line": "Way nicer. Finns just expect it.",
+    "human_angle": "Happiness tracks how much you trust strangers, and strangers are kinder than you think."
+  },
+  "seo": {
+    "keyword": "why is Finland the happiest country",
+    "playlist": "X-Ray Everyday: your brain vs everyday life",
+    "title_alts": [
+      "The lost wallet test that explains the happiest country",
+      "Would your lost wallet come back?"
+    ],
+    "questions": [
+      {
+        "q": "Why is Finland the happiest country in the world?",
+        "a": "The World Happiness Report points to social factors like trust: Finns expect lost wallets to be returned, and in a Reader's Digest test 11 of 12 wallets came back in Helsinki."
+      },
+      {
+        "q": "What is the lost wallet experiment?",
+        "a": "Researchers drop wallets and count how many come back. Cohn et al. (Science, 2019) dropped over 17,000 wallets in 40 countries: more came back than people predicted, and more when they held cash."
+      },
+      {
+        "q": "Does trust make people happier?",
+        "a": "In the World Happiness Report, believing a lost wallet would be returned predicts a bigger rise in life satisfaction than doubling income (a correlation across people)."
+      }
+    ],
+    "demand": [
+      {
+        "query": "why is finland the happiest country",
+        "evidence": "very common search every March",
+        "url": "https://www.ksl.com/article/news/goodnews/a-nordic-nation-is-the-worlds-happiest-country-for-the-ninth-year-in-a-row/51590871"
+      }
+    ]
+  },
+  "thumbnail": {
+    "time": 25.9,
+    "zoom": 1.1,
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "protect": [
+      320,
+      330,
+      760,
+      1060
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "glow": false,
+    "font": "space-grotesk",
+    "tilt": 3,
+    "text_y": 1120,
+    "band": 0,
+    "lines": [
+      {
+        "text": "11/12"
+      },
+      {
+        "text": "CAME BACK",
+        "color": "#86E8DB"
+      }
+    ],
+    "variants": [
+      {},
+      {
+        "lines": [
+          {
+            "text": "WALLET"
+          },
+          {
+            "text": "TEST",
+            "color": "#86E8DB"
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "text": "DARK. COLD."
+          },
+          {
+            "text": "HAPPIEST?",
+            "color": "#ffb84d"
+          }
+        ]
+      }
+    ],
+    "pick": 1,
+    "saturation": 1.06,
+    "contrast": 1.06,
+    "design_note": "Family: real frame + thick text + one accent. Element for this topic: the stranger's hand giving the wallet back in the snowy blue-hour street, with the number in Space Grotesk low in the frame, tilted +3 (xr057 Anton top -4 with mint glow, xr056 Anton lower -2). No glow this time."
+  },
+  "brand_sting": {
+    "dur": 2.3
+  },
+  "id": "xr058-lost-wallet-happiness",
+  "duration_s": 49.57,
+  "status": "ready",
+  "publish_time_local": "13:12"
+}

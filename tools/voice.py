@@ -187,6 +187,35 @@ def multi():
                 g["seg"] = y; d = c0 / sr
                 g["words"] = [dict(w=w["w"], s=w["s"] - d, e=w["e"] - d) for w in g["words"]]
                 g["lead"] = max(0.0, g["lead"] - d); g["trail"] = max(0.0, len(y) / sr - (g["words"][-1]["e"]))
+    # optional "max_pause" (xr058): silent runs INSIDE a line (below -38 dB) longer than max_pause are shortened to
+    # max_pause; word timestamps after the cut move back. "keep_pause": [line numbers] leaves those lines untouched
+    # (e.g. the silence before a key number). Only true silence is removed: breaths and tags are sound and stay.
+    mp = cfg.get("max_pause")
+    if mp:
+        keep = set(int(k) for k in (cfg.get("keep_pause") or []))
+        for i, g in segs.items():
+            if i + 1 in keep: continue
+            x = g["seg"]; fr = int(0.01 * sr); nfr = len(x) // fr
+            q = [20 * np.log10(np.sqrt(np.mean(x[j * fr:(j + 1) * fr] ** 2)) + 1e-9) < -38 for j in range(nfr)]
+            w0 = int(g["words"][0]["s"] * sr) // fr + 2; w1 = min(nfr, int(g["words"][-1]["s"] * sr) // fr)
+            runs = []; j = w0
+            while j < w1:
+                if q[j]:
+                    k = j
+                    while k < w1 and q[k]: k += 1
+                    if (k - j) * 0.01 > mp: runs.append((j, k))
+                    j = k
+                else: j += 1
+            for (j, k) in reversed(runs):
+                keepn = int(round(mp / 0.01)); a0 = (j + keepn // 2) * fr; a1 = (k - (keepn - keepn // 2)) * fr
+                if a1 <= a0: continue
+                L = (a1 - a0) / sr; c = a0 / sr; fz = int(0.004 * sr)
+                y = np.concatenate([x[:a0], x[a1:]]).astype(np.float32)
+                if fz and a0 > fz: y[a0 - fz:a0] *= np.linspace(1, 0, fz); y[a0:a0 + fz] *= np.linspace(0, 1, fz)
+                x = y
+                g["words"] = [dict(w=w["w"], s=(w["s"] - L if w["s"] >= c else w["s"]), e=(w["e"] - L if w["e"] > c + L else (c if w["e"] > c else w["e"]))) for w in g["words"]]
+            g["seg"] = x
+            g["trail"] = max(0.0, len(x) / sr - g["words"][-1]["e"])
     out = [np.zeros(int(sr * 0.03), dtype=np.float32)]; t = 0.03; meta = []; seams = []
     n = len(S)
     for i in range(n):
@@ -218,6 +247,18 @@ def multi():
         audio[a0:a1] = audio[a0:a1] * (1 + (10 ** (g / 20) - 1) * ramp)
     audio = np.clip(audio, -0.99, 0.99)
     sf.write(f"{OUT}/voice.wav", audio, sr)
+    # optional "tempo" (xr058): pitch- and formant-preserving time stretch of the whole dialogue (ffmpeg rubberband,
+    # e.g. 1.06 = 6 % faster) to land in the duration bucket without re-generating good takes; all times scale with it.
+    tp = float(cfg.get("tempo") or 1.0)
+    if abs(tp - 1.0) > 1e-3:
+        tmp = f"{OUT}/voice_pre_tempo.wav"; os.replace(f"{OUT}/voice.wav", tmp)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-af", f"rubberband=tempo={tp}:formant=preserved:pitchq=quality:transients=smooth",
+                        "-ar", str(sr), "-ac", "1", f"{OUT}/voice.wav"], check=True)
+        os.remove(tmp)
+        for m in meta:
+            for w in m["words"]: w["s"] = round(w["s"] / tp, 3); w["e"] = round(w["e"] / tp, 3)
+            m["start"], m["end"] = m["words"][0]["s"], m["words"][-1]["e"]
+        seams = [round(s / tp, 4) for s in seams]
     key = TTS.pick_voice(VID, cfg); v = TTS.CFG["voices"][key]
     json.dump(dict(total=round(meta[-1]["end"] + 1.1, 3), voice=key, voice_key=key, voice_name=v["name"], engine="elevenlabs:" + TTS.CFG["model"],
                    cast={tk["speaker"]: tk["key"] for tk in takes}, tts_file=[f"tts/{tk['name']}.mp3" for tk in takes],

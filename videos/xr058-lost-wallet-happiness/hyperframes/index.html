@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/lib.js"></script>
+    <style>
+      @font-face { font-family: "SG"; src: url("assets/fonts/SpaceGrotesk-700.ttf"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b1426; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: #0b1426; }
+      .scene svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .cap { position: absolute; left: 0; width: 1080px; text-align: center; z-index: 20; }
+      .ln { display: inline-block; font-family: "SG"; font-weight: 700; font-size: 118px; line-height: 1.0; color: #F3F5F2; text-transform: uppercase;
+            -webkit-text-stroke: 16px #0b1426; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(8,12,22,.6); letter-spacing: 1px; }
+      .ln .m { color: #86E8DB; } .ln .a { color: #ffb84d; } .ln .r { color: #ff7a4d; }
+      #grain { position: absolute; inset: 0; z-index: 30; opacity: .07; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 50%, rgba(4,8,16,.66) 100%); }
+      #scan { position: absolute; left: 0; top: 0; width: 1080px; height: 10px; z-index: 31; background: #86E8DB; box-shadow: 0 0 30px 8px rgba(134,232,219,.5); opacity: 0; }
+      html.clean .cap, html.clean #subs, html.clean .ttl { opacity: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <svg id="gdefs" width="0" height="0" style="position:absolute"><g id="defsHost"></g>
+      <defs>
+        <linearGradient id="duskG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070f22"/><stop offset=".45" stop-color="#14305a"/><stop offset=".8" stop-color="#355a86"/><stop offset="1" stop-color="#6f6f8c"/></linearGradient>
+        <linearGradient id="nightG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040914"/><stop offset=".6" stop-color="#0d1f3c"/><stop offset="1" stop-color="#26385a"/></linearGradient>
+        <linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb2c9"/><stop offset="1" stop-color="#e4ecf5"/></linearGradient>
+        <linearGradient id="roadG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a55"/><stop offset="1" stop-color="#5d6f8a"/></linearGradient>
+        <linearGradient id="bldA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b2a44"/><stop offset="1" stop-color="#2c3f60"/></linearGradient>
+        <linearGradient id="bldB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34405a"/><stop offset="1" stop-color="#1f2a40"/></linearGradient>
+        <linearGradient id="bldC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4a52"/><stop offset="1" stop-color="#3a3242"/></linearGradient>
+        <linearGradient id="winG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a0"/><stop offset="1" stop-color="#ff9e3d"/></linearGradient>
+        <linearGradient id="screenG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06131c"/><stop offset="1" stop-color="#0c2230"/></linearGradient>
+        <linearGradient id="woodG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a34"/><stop offset=".5" stop-color="#a8723f"/><stop offset="1" stop-color="#7a4c2a"/></linearGradient>
+        <linearGradient id="woodD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4426"/><stop offset="1" stop-color="#4a2e18"/></linearGradient>
+        <linearGradient id="saunaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a4a"/><stop offset="1" stop-color="#8a5228"/></linearGradient>
+        <linearGradient id="leatherG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a5a2c"/><stop offset=".55" stop-color="#7a4220"/><stop offset="1" stop-color="#5a2e14"/></linearGradient>
+        <linearGradient id="billG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe6c4"/><stop offset="1" stop-color="#8fbf86"/></linearGradient>
+        <linearGradient id="cafeWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3428"/><stop offset="1" stop-color="#2e2018"/></linearGradient>
+        <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffcf6a"/><stop offset="1" stop-color="#ff9e2c"/></linearGradient>
+        <linearGradient id="oceanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040b18"/><stop offset="1" stop-color="#0a1a30"/></linearGradient>
+        <linearGradient id="counterG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6b7c"/><stop offset="1" stop-color="#3a4554"/></linearGradient>
+        <linearGradient id="wallLF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25364a"/><stop offset="1" stop-color="#18222f"/></linearGradient>
+        <radialGradient id="lampG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe0a0" stop-opacity=".85"/><stop offset=".4" stop-color="#ffb860" stop-opacity=".35"/><stop offset="1" stop-color="#ff9e3d" stop-opacity="0"/></radialGradient>
+        <radialGradient id="poolG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd890" stop-opacity=".55"/><stop offset="1" stop-color="#ffb860" stop-opacity="0"/></radialGradient>
+        <radialGradient id="mintG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#86E8DB" stop-opacity=".7"/><stop offset="1" stop-color="#86E8DB" stop-opacity="0"/></radialGradient>
+        <radialGradient id="steamG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6ea" stop-opacity=".7"/><stop offset="1" stop-color="#fff6ea" stop-opacity="0"/></radialGradient>
+        <radialGradient id="breathG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#eef6ff" stop-opacity=".75"/><stop offset="1" stop-color="#eef6ff" stop-opacity="0"/></radialGradient>
+        <filter id="ds" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#000" flood-opacity=".5"/></filter>
+        <filter id="mglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="b2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2"/></filter>
+        <filter id="b3" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
+        <filter id="b6" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="6"/></filter>
+        <filter id="b8" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+        <filter id="b16" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+        <filter id="b30" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="30"/></filter>
+        <filter id="xrf"><feColorMatrix type="matrix" values=".05 .1 .02 0 .02  .12 .3 .06 0 .06  .12 .3 .06 0 .08  0 0 0 1 0"/></filter>
+      </defs>
+    </svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="49.55" data-width="1080" data-height="1920">
+      <div id="scenes"></div>
+
+      <div id="c1" class="clip cap" data-start="0" data-duration="2.0" data-track-index="1" style="top:300px"><span id="c1a" class="ln">4 PM.<br/><span class="a">PITCH DARK.</span></span></div>
+      <div id="c23" class="clip cap" data-start="47.7" data-duration="1.85" data-track-index="1" style="top:300px"><span id="c23a" class="ln">KINDER THAN<br/><span class="m">YOU THINK</span></span></div>
+
+      <audio id="mix" class="clip" data-start="0" data-duration="49.55" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="subs"></div>
+      <div id="vig"></div>
+      <div id="grain"></div>
+      <div id="scan"></div>
+    </div>
+
+    <script>
+      const X = window.XR, T = X.tf, A = X.attr;
+      const C = [0, 2.0, 4.3, 5.95, 7.68, 10.62, 11.6, 12.9, 15.05, 17.12, 18.45, 22.2, 24.78, 26.1, 27.55, 29.25, 31.3, 33.48, 35.4, 39.02, 41.12, 43.45, 45.95, 49.55];
+      const D = 49.55;
+      // build the scene divs (same structure as the reference videos: live > z > bg / fg / near, plus a ui layer)
+      { let h = ""; for (let i = 0; i < 23; i++) { const n = i + 1;
+          h += `<div id="s${n}" class="clip scene" data-start="${C[i]}" data-duration="${(C[i + 1] - C[i]).toFixed(2)}" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s${n}live"><g id="s${n}z"><g id="s${n}bg"></g><g id="s${n}fg"></g><g id="s${n}near"></g></g></g><g id="s${n}ui" class="ttl"></g></svg></div>`; }
+        document.getElementById("scenes").outerHTML = h; }
+      document.getElementById("defsHost").outerHTML = X.defs();
+      { const st = document.createElement("style"); st.textContent = X.CAP_CSS + `#subs{font-family:"SG";font-weight:700;font-size:80px;-webkit-text-stroke:14px #0b1426;text-shadow:0 8px 0 rgba(0,0,0,.7),0 0 26px rgba(0,0,0,.55);}`; document.head.appendChild(st); }
+      // word times (timing.json, a few onsets corrected on the real audio)
+      const H = { pitch: 0.01, dark: 0.39, four: 1.04, pm: 1.5, freezing: 2.05, months: 3.09, and: 4.41, happiest: 5.26, country: 6.02, earth: 6.66,
+        finland: 7.76, number: 8.29, one: 8.6, nine: 9.05, years: 9.59, straight: 9.96, saunas: 10.73, money: 11.75, america: 12.37, richer: 12.97, ranks: 13.71, twenty: 14.07,
+        secret: 15.28, lost: 16.11, wallet: 16.61, wallet2: 17.38, brand: 18.6, reporters: 22.3, twelve: 23.09, wallets: 23.48, helsinki: 24.08,
+        hey: 24.87, dropped: 25.36, thisw: 25.75, eleven: 26.32, came: 26.81, back: 27.18, cute: 27.67, sowhat: 28.25,
+        expecting: 29.45, wallet3: 30.13, predicts: 30.79, happiness: 31.4, doubling: 32.21, income: 32.83, more: 33.59, double: 34.06, pay: 34.84,
+        then: 35.51, seventeen: 36.09, thousand: 36.61, wallets2: 37.14, forty: 37.88, countries: 38.26, way: 39.14, guessed: 40.56, even: 41.24, MORE: 41.51, cash: 42.21, inside: 42.6,
+        so: 43.66, strangers: 43.8, nicer: 44.55, think: 45.23, way2: 46.05, nicer2: 46.31, finns: 47.02, expect: 47.71, it: 48.27 };
+      X.captions({ colors: { narrator: "#F3F5F2", mia: "#ff9f7a", guy: "#9fd8ff" }, capY: () => 1462 });
+      const INK = "#1d120b", OL = "#0b1426", MINT = "#86E8DB", SW = "#F3F5F2", CORAL = "#ff7a4d", AMB = "#ffb84d", GOLD = "#ffcf6a";
+      const sm = X.sm, cl = X.clamp, E3 = (x) => 1 - Math.pow(1 - cl(x, 0, 1), 3);
+      const BK = (x) => { x = cl(x, 0, 1); const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+      const W = (t, a, b) => t >= a - 0.05 && t < b + 0.05;
+      const popAt = (id, cx, cy, t0, t, k = 0.3) => { A(id, "opacity", sm(t0 - 0.02, t0 + 0.14, t).toFixed(2)); T(id, `translate(${cx} ${cy}) scale(${(1 + k - k * BK(sm(t0, t0 + 0.34, t))).toFixed(3)}) translate(${-cx} ${-cy})`); };
+      const fadeAt = (id, t0, t, d = 0.18) => A(id, "opacity", sm(t0, t0 + d, t).toFixed(2));
+      const chip = (id, x, y, wd, txt, col = MINT, fs = 40, op = 0) => `<g id="${id}" opacity="${op}"><rect x="${x - wd / 2}" y="${y - fs * 1.05}" width="${wd}" height="${fs * 1.75}" rx="${fs * 0.87}" fill="#07101a" stroke="${col}" stroke-width="4" opacity=".94"/><text x="${x}" y="${y}" text-anchor="middle" font-family="SG" font-weight="700" font-size="${fs}" fill="${col}" letter-spacing="2">${txt}</text></g>`;
+      const big = (txt, x, y, fs, col = SW, sw = 16, extra = "") => `<text x="${x}" y="${y}" text-anchor="middle" font-family="SG" font-weight="700" font-size="${fs}" fill="${col}" stroke="${OL}" stroke-width="${sw}" paint-order="stroke" ${extra}>${txt}</text>`;
+      const setN = (id, n) => { const e = document.getElementById(id); if (e && e.textContent !== String(n)) e.textContent = String(n); };
+      const R2D = 180 / Math.PI, ang = (dx, dy) => Math.atan2(-dx, dy) * R2D;
+      const ik = (aid, sx, sy, k, px, py, bend = 1, hand = null, U = 150, F = 140) => { let dx = (px - sx) / k, dy = (py - sy) / k; let d = Math.hypot(dx, dy); const mx = U + F - 2;
+        if (d > mx) { dx *= mx / d; dy *= mx / d; d = mx; } if (d < 40) d = 40;
+        const a = Math.atan2(dy, dx), al = Math.acos(cl((U * U + d * d - F * F) / (2 * U * d), -1, 1)), ua = a - bend * al;
+        const ex = U * Math.cos(ua), ey = U * Math.sin(ua), th1 = ang(ex, ey), th2 = ang(dx - ex, dy - ey);
+        X.armPose(aid, th1, th2 - th1, hand == null ? 0 : hand - th2); return th2; };
+      const talk = (t, si, k = 0.7) => { const S = window.TIMING_FULL.sentences[si - 1]; if (!(t > S.start - 0.03 && t < S.end + 0.05)) return 0; const [p] = X.pulseS(t, X.words(si), 0.14, 0.05); return 0.2 + k * (0.45 + 0.55 * Math.abs(Math.sin(t * 14.5) * Math.sin(t * 5.3 + 1))) * (0.6 + 0.4 * p); };
+
+      // ---------- cast ----------
+      const MIA = { skin: "#e8b48f", skinD: "#c08660", hair: "#2b1a12", hairStyle: "long", shirt: "#3b4a7a", iris: "#4a2d1a" };
+      const MARM = { sleeve: "#3b4a7a", sleeveD: "#263258", skin: MIA.skin, skinD: MIA.skinD, up: 150, lo: 140, w: 66 };
+      const GUY = { skin: "#f0c7a8", skinD: "#cf9c7c", hair: "#b8925a", hairStyle: "short", shirt: "#22303f", iris: "#3a5a7a", beard: true };
+      const GARM = { sleeve: "#22303f", sleeveD: "#141c27", skin: GUY.skin, skinD: GUY.skinD, up: 150, lo: 140, w: 70 };
+      const beanie = (col, rib) => `<path d="M-168 -96 C-170 -250 -70 -300 0 -300 C70 -300 170 -250 168 -96 Z" fill="${col}" stroke="${INK}" stroke-width="6"/>
+          ${[...Array(9)].map((_, i) => `<path d="M${-130 + i * 32} -110 C${-128 + i * 32} -180 ${-120 + i * 30} -230 ${-110 + i * 28} -262" stroke="${rib}" stroke-width="5" fill="none" opacity=".5"/>`).join("")}
+          <rect x="-176" y="-130" width="352" height="54" rx="22" fill="${col}" stroke="${INK}" stroke-width="6"/><path d="M-160 -108 H160" stroke="${rib}" stroke-width="5" opacity=".55"/>`;
+      const scarf = (col, col2) => `<path d="M-120 238 C-90 300 90 300 120 238 L132 286 C80 350 -80 350 -132 286Z" fill="${col}" stroke="${INK}" stroke-width="6"/>
+          <path d="M40 300 L60 470 L110 462 L96 296Z" fill="${col}" stroke="${INK}" stroke-width="6"/><path d="M58 330 L102 326 M62 380 L106 376 M66 430 L108 424" stroke="${col2}" stroke-width="7"/>`;
+      const coatTail = (col) => `<path d="M-232 505 L-250 1300 L250 1300 L232 505Z" fill="${col}" stroke="#1d120b" stroke-width="6"/><path d="M0 340 V1300" stroke="#1d120b" stroke-width="5" opacity=".45"/>${[0, 1, 2].map((i) => `<circle cx="22" cy="${560 + i * 150}" r="12" fill="#1d120b" opacity=".6"/>`).join("")}`;
+      // a person placed at x,y with scale s, a coat continuing below the frame and two real arms (front layer)
+      const rig = (p, kind, x, y, s, o = {}) => { const L = kind === "mia" ? MIA : GUY, AR = kind === "mia" ? MARM : GARM;
+        const armL = (side) => `<g id="${p}a${side}w" transform="translate(${(x + (side === "R" ? -165 : 165) * s).toFixed(1)} ${(y + 395 * s).toFixed(1)}) scale(${s})">${X.arm(p + "a" + side, Object.assign({ pose: (o.pose && o.pose[side]) || "relaxed", left: side === "L" }, AR))}</g>`;
+        return `<g transform="translate(${x} ${y}) scale(${s})">${X.person(p, 1, L)}</g>${o.noArms ? "" : (o.armR === false ? "" : armL("R")) + (o.armL === false ? "" : armL("L"))}`; };
+      const dress = (p, kind) => { if (kind === "mia") { X.put(p + "-head", beanie("#efe6d6", "#c9bda8")); X.put(p + "-body", scarf(CORAL, "#ffd3c0") + coatTail("#3b4a7a")); }
+        else { X.put(p + "-head", beanie("#2f6b4f", "#5a9a7a")); X.put(p + "-body", coatTail("#22303f") + `<path d="M-120 250 C-80 300 80 300 120 250 L120 300 C80 340 -80 340 -120 300Z" fill="#c9a46a" stroke="${INK}" stroke-width="6"/>`); } };
+      const hang = (p, t, ph = 0) => { X.armPose(p + "aR", 9 + Math.sin(t * 1.3 + ph) * 1.2, 10, -6); X.armPose(p + "aL", -9 - Math.sin(t * 1.2 + ph) * 1.2, -10, 6); };
+      const pLife = (id, t, o) => X.personLife(id, t, Object.assign({ mw: 48 }, o));
+      // breath in the cold air: puffs drift up and away from the mouth while someone speaks
+      const breath = (id, x, y, n = 4) => `<g id="${id}" filter="url(#b8)">${[...Array(n)].map((_, i) => `<circle id="${id}${i}" cx="${x}" cy="${y}" r="20" fill="url(#breathG)" opacity="0"/>`).join("")}</g>`;
+      const breathLife = (id, t, si, x, y, dir = 1, n = 4) => { const S = window.TIMING_FULL.sentences[si - 1];
+        for (let i = 0; i < n; i++) { const t0 = S.start + i * (S.end - S.start) / n, u = cl((t - t0) / 1.1, 0, 1), on = t >= t0 ? Math.sin(Math.PI * u) : 0;
+          A(`${id}${i}`, "cx", (x + dir * (40 + 120 * u)).toFixed(1)); A(`${id}${i}`, "cy", (y - 30 - 90 * u).toFixed(1)); A(`${id}${i}`, "r", (26 + 70 * u).toFixed(1)); A(`${id}${i}`, "opacity", (0.8 * on).toFixed(2)); } };
+
+      // ---------- props ----------
+      const wallet = (id, s = 1, o = {}) => `<g id="${id}" transform="scale(${s})"><rect x="-80" y="-56" width="160" height="112" rx="16" fill="url(#leatherG)" stroke="${INK}" stroke-width="5"/>
+          <rect x="-68" y="-44" width="136" height="88" rx="10" fill="none" stroke="#e8b47a" stroke-width="3" stroke-dasharray="9 7" opacity=".8"/>
+          <path d="M-80 -6 H80" stroke="#4a2410" stroke-width="4" opacity=".7"/><rect x="40" y="-20" width="40" height="30" rx="8" fill="#6a3418" stroke="${INK}" stroke-width="4"/><circle cx="62" cy="-5" r="5" fill="#d9b070"/>
+          <path d="M-66 -40 Q-20 -50 30 -42" stroke="#fff" stroke-width="5" opacity=".2" fill="none"/>${o.cash ? `<rect x="-60" y="-78" width="110" height="40" rx="4" fill="url(#billG)" stroke="#3d6a3a" stroke-width="3"/>` : ""}</g>`;
+      const bill = (x, y, r, k = 1) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><rect x="-90" y="-42" width="180" height="84" rx="6" fill="url(#billG)" stroke="#3d6a3a" stroke-width="4"/><circle r="24" fill="none" stroke="#3d6a3a" stroke-width="4"/><text x="0" y="10" text-anchor="middle" font-family="SG" font-weight="700" font-size="28" fill="#3d6a3a">$</text><rect x="-78" y="-32" width="18" height="64" rx="3" fill="#3d6a3a" opacity=".25"/></g>`;
+      const envelope = (id, s = 1, lbl = "PAY") => `<g id="${id}" transform="scale(${s})"><rect x="-100" y="-62" width="200" height="124" rx="8" fill="#efe6d4" stroke="${INK}" stroke-width="5"/><path d="M-100 -62 L0 8 L100 -62" fill="none" stroke="#b8ab92" stroke-width="5"/><text x="0" y="46" text-anchor="middle" font-family="SG" font-weight="700" font-size="34" fill="#5a4e3a" letter-spacing="3">${lbl}</text></g>`;
+      // snowfall: deterministic flakes, lifeSnow(t) moves them (snow is falling all the time in the street shots)
+      const SNOW = {};
+      const snow = (id, n, seed, r0, r1, op, blur) => { const r = X.rand(seed), fl = []; let s = `<g id="${id}" ${blur ? `filter="url(#${blur})"` : ""}>`;
+        for (let i = 0; i < n; i++) { const f = { x: r() * 1180 - 50, y: r() * 2100, rr: r0 + r() * (r1 - r0), sp: 70 + r() * 90, sw: r() * 6.28 }; fl.push(f); s += `<circle id="${id}${i}" r="${f.rr.toFixed(1)}" fill="#f2f7ff" opacity="${(op * (0.6 + r() * 0.4)).toFixed(2)}"/>`; }
+        SNOW[id] = fl; return s + "</g>"; };
+      const snowLife = (id, t, k = 1) => { const fl = SNOW[id]; if (!fl) return; fl.forEach((f, i) => { const y = ((f.y + f.sp * k * t * (0.6 + f.rr / 12)) % 2160) - 120, x = f.x + Math.sin(t * 0.9 + f.sw) * 26;
+        A(`${id}${i}`, "cx", x.toFixed(1)); A(`${id}${i}`, "cy", y.toFixed(1)); }); };
+      const lamp = (x, y, h, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-7" y="0" width="14" height="${h}" fill="#1a2234"/><path d="M0 0 Q0 -40 40 -46 L60 -46" stroke="#1a2234" stroke-width="10" fill="none"/><path d="M44 -52 L76 -52 L70 -36 L50 -36Z" fill="#ffe3a8"/><circle cx="60" cy="-30" r="150" fill="url(#lampG)"/></g>`;
+      const winGrid = (x, y, cols, rows, w, h, gx, gy, seed, lit = 0.65) => { const r = X.rand(seed); let s = "";
+        for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { const on = r() < lit; s += `<rect x="${x + i * gx}" y="${y + j * gy}" width="${w}" height="${h}" rx="3" fill="${on ? "url(#winG)" : "#16223a"}" opacity="${on ? (0.75 + r() * 0.25).toFixed(2) : 1}" stroke="#0d1422" stroke-width="3"/>`; } return s; };
+      // walking passers-by (small, far: they smile; it's 4 PM and pitch dark)
+      const walker = (id, x, y, s, col, hat) => `<g transform="translate(${x} ${y})">${X.contact(0, 4, 120 * s, 0.35)}${X.fig(id, s, { shirt: col, pants: "#1c2433", hat: "beanie", hatC: hat, skin: "#efc3a0", smile: 0.6 })}</g>`;
+
+      // ---------- the board on the facade: World Happiness Report 2026 ----------
+      const ROWS = [["1", "FINLAND"], ["2", "ICELAND"], ["3", "DENMARK"], ["4", "COSTA RICA"], ["5", "SWEDEN"], ["…", ""], ["23", "UNITED STATES"]];
+      const board = (p, o = {}) => { let rows = ""; ROWS.forEach(([n, c], i) => { const y = 230 + i * 92;
+          rows += `<g id="${p}r${i}"><rect id="${p}rb${i}" x="34" y="${y - 62}" width="572" height="80" rx="12" fill="${i === 0 ? "#0f3a3a" : "#0b1c26"}" stroke="${i === 0 ? MINT : "#2a4a5a"}" stroke-width="3"/>
+            <text x="74" y="${y}" font-family="SG" font-weight="700" font-size="46" fill="${i === 0 ? MINT : SW}">${n}</text><text x="150" y="${y}" font-family="SG" font-weight="700" font-size="44" fill="${i === 0 ? MINT : SW}" letter-spacing="2">${c}</text></g>`; });
+        return `<g id="${p}"><rect x="-14" y="-14" width="668" height="${o.h || 760}" rx="18" fill="#0a0f18" stroke="#3a4a5e" stroke-width="8" filter="url(#ds)"/>
+          <rect width="640" height="${(o.h || 760) - 28}" rx="10" fill="url(#screenG)"/>
+          <text x="320" y="70" text-anchor="middle" font-family="SG" font-weight="700" font-size="34" fill="${AMB}" letter-spacing="5">WORLD HAPPINESS</text>
+          <text x="320" y="116" text-anchor="middle" font-family="SG" font-weight="700" font-size="34" fill="${AMB}" letter-spacing="5">REPORT 2026</text>
+          <clipPath id="${p}clip"><rect x="20" y="140" width="600" height="${(o.h || 760) - 190}"/></clipPath>
+          <g clip-path="url(#${p}clip)"><g id="${p}list">${rows}</g></g>
+          ${[...Array(24)].map((_, i) => `<path d="M0 ${i * 32} H640" stroke="#fff" stroke-width="1.5" opacity=".04"/>`).join("")}</g>`; };
+
+      // ---------- the street at 4 PM (blue hour, snow, warm windows) ----------
+      const street = (p, o = {}) => { const hz = o.hz ?? 1150;
+        return `<rect x="-300" y="-300" width="1700" height="2500" fill="url(#${o.night ? "nightG" : "duskG"})"/>
+          <g filter="url(#b6)" opacity=".9">${[...Array(9)].map((_, i) => { const x = -60 + i * 140, h = 260 + ((i * 97) % 220); return `<rect x="${x}" y="${hz - 80 - h}" width="150" height="${h + 80}" fill="#132440"/>${winGrid(x + 18, hz - 50 - h, 4, Math.floor(h / 70), 18, 26, 32, 60, 40 + i, 0.55)}`; }).join("")}</g>
+          <g filter="url(#b3)"><rect x="-120" y="${hz - 980}" width="430" height="1100" fill="url(#bldA)"/>${winGrid(-80, hz - 920, 4, 11, 56, 70, 96, 92, 7, 0.7)}
+            <rect x="760" y="${hz - 900}" width="440" height="1020" fill="url(#bldB)"/>${winGrid(800, hz - 840, 4, 10, 56, 70, 96, 92, 9, 0.7)}
+            <rect x="300" y="${hz - 760}" width="470" height="900" fill="url(#bldC)"/>${winGrid(330, (o.bx ?? 0) < -1000 ? hz - 720 : hz - 230, 5, (o.bx ?? 0) < -1000 ? 8 : 2, 50, 60, 88, 90, 11, 0.8)}
+            <g transform="translate(${o.bx ?? 230} ${o.by ?? (hz - 720)}) scale(${o.bs ?? 0.95})">${board(p + "b", { h: o.bh })}</g></g>
+          <path d="M-300 ${hz} L1380 ${hz} L1380 2300 L-300 2300Z" fill="url(#roadG)"/>
+          <path d="M-300 ${hz + 60} L380 ${hz} L470 ${hz} L-300 ${hz + 600}Z" fill="url(#snowG)"/><path d="M1380 ${hz + 60} L700 ${hz} L610 ${hz} L1380 ${hz + 600}Z" fill="url(#snowG)"/>
+          ${lamp(150, hz - 420, 520, 1)}${lamp(930, hz - 380, 480, 0.9)}${lamp(420, hz - 160, 200, 0.45)}${lamp(650, hz - 140, 180, 0.4)}
+          <ellipse cx="200" cy="${hz + 120}" rx="260" ry="70" fill="url(#poolG)"/><ellipse cx="960" cy="${hz + 110}" rx="240" ry="60" fill="url(#poolG)"/>
+          ${o.clock === false ? "" : `<g transform="translate(${o.cx ?? 110} ${hz - (o.cy ?? 640)})"><rect x="-6" y="40" width="12" height="600" fill="#141c2a"/><circle r="74" fill="#efe9da" stroke="#141c2a" stroke-width="12"/>
+            ${[...Array(12)].map((_, i) => `<path d="M${(58 * Math.sin(i * Math.PI / 6)).toFixed(1)} ${(-58 * Math.cos(i * Math.PI / 6)).toFixed(1)} L${(66 * Math.sin(i * Math.PI / 6)).toFixed(1)} ${(-66 * Math.cos(i * Math.PI / 6)).toFixed(1)}" stroke="#141c2a" stroke-width="5"/>`).join("")}
+            <path d="M0 0 L0 -48" stroke="#141c2a" stroke-width="7" stroke-linecap="round"/><path d="M0 0 L32 18" stroke="#141c2a" stroke-width="9" stroke-linecap="round"/><circle r="7" fill="#141c2a"/></g>`}
+          ${o.walkers === false ? "" : walker(p + "w1", 600, hz + 40, 0.36, "#7a3a3a", "#d9c06a") + walker(p + "w2", 470, hz + 70, 0.42, "#2f4a6a", "#c94a4a") + walker(p + "w3", 830, hz + 150, 0.55, "#4a5a3a", "#efe6d6")}`; };
+
+      // ================= BUILD =================
+      // S1: frame 0: the square at 4 PM, pitch dark, snow, the street clock at four, the facade board already lit (#1 HAPPIEST)
+      X.put("s1bg", street("t1", { hz: 1160, by: 560, cx: 175, cy: 520 }));
+      X.put("s1fg", `<g id="s1hap" transform="translate(526 800)"><rect x="-286" y="-112" width="572" height="390" rx="12" fill="#081a22"/><rect x="-270" y="-60" width="540" height="190" rx="16" fill="#0f3a3a" stroke="${MINT}" stroke-width="4"/>${big("#1", -170, 72, 120, MINT, 0)}<text x="-80" y="40" font-family="SG" font-weight="700" font-size="44" fill="${SW}" letter-spacing="2">HAPPIEST</text><text x="-80" y="96" font-family="SG" font-weight="700" font-size="44" fill="${SW}" letter-spacing="2">COUNTRY</text></g>`);
+      X.put("s1near", snow("sn1a", 70, 3, 3, 7, 0.8) + snow("sn1b", 14, 5, 16, 26, 0.55, "b6"));
+      // S2: freezing: a pharmacy temperature sign over the shop door; Mia's breath steams
+      X.put("s2bg", `<g filter="url(#b8)">${street("t2", { hz: 1300, walkers: false, clock: false })}</g><rect x="-300" y="-300" width="1700" height="2500" fill="#0a1426" opacity=".35"/>`);
+      X.put("s2fg", `<g transform="translate(250 380)"><rect x="-10" y="-40" width="20" height="120" fill="#141c2a"/><rect x="-190" y="60" width="380" height="250" rx="22" fill="#0a1016" stroke="#3a4a5e" stroke-width="8" filter="url(#ds)"/>
+          <text id="s2tmp" x="0" y="230" text-anchor="middle" font-family="SG" font-weight="700" font-size="150" fill="#9fe4ff" filter="url(#mglow)">-9°C</text><g id="s2frost" opacity="0">${[...Array(16)].map((_, i) => `<path d="M${-180 + i * 24} 70 l8 ${18 + (i * 7) % 16} l8 -${18 + (i * 7) % 16}" fill="#e8f6ff" opacity=".8"/>`).join("")}</g></g>
+          ${rig("m2", "mia", 640, 900, 0.95)}${breath("br2", 640, 1010)}`);
+      X.put("s2near", snow("sn2a", 50, 7, 4, 8, 0.85) + snow("sn2b", 10, 8, 20, 32, 0.5, "b8"));
+      // S3: Mia gasps up at the board
+      X.put("s3bg", `<g filter="url(#b6)">${street("t3", { hz: 1500, walkers: false })}</g>`);
+      X.put("s3fg", rig("m3", "mia", 540, 860, 1.05, { pose: { R: "open", L: "open" } }) + breath("br3", 540, 980));
+      X.put("s3near", snow("sn3a", 50, 9, 4, 8, 0.85) + snow("sn3b", 10, 10, 22, 34, 0.5, "b8"));
+      // S4: reverse: the facade board, low angle over the heads of the passers-by: HAPPIEST COUNTRY ON EARTH
+      X.put("s4bg", `<rect x="-300" y="-300" width="1700" height="2500" fill="url(#duskG)"/><rect x="40" y="-200" width="1000" height="2400" fill="url(#bldC)"/>${winGrid(80, 1180, 6, 3, 90, 110, 160, 160, 21, 0.85)}
+          <g transform="translate(170 300)"><rect x="-20" y="-20" width="780" height="820" rx="22" fill="#0a0f18" stroke="#3a4a5e" stroke-width="10" filter="url(#ds)"/><rect width="740" height="780" rx="12" fill="url(#screenG)"/>
+            <text x="370" y="96" text-anchor="middle" font-family="SG" font-weight="700" font-size="42" fill="${AMB}" letter-spacing="6">WORLD HAPPINESS REPORT</text>
+            <g id="s4n" opacity="0">${big("#1", 370, 380, 260, MINT, 0, 'filter="url(#mglow)"')}</g>
+            <g id="s4w" opacity="0"><text x="370" y="520" text-anchor="middle" font-family="SG" font-weight="700" font-size="76" fill="${SW}" letter-spacing="4">HAPPIEST</text><text x="370" y="610" text-anchor="middle" font-family="SG" font-weight="700" font-size="76" fill="${SW}" letter-spacing="4">COUNTRY</text><text x="370" y="700" text-anchor="middle" font-family="SG" font-weight="700" font-size="56" fill="${AMB}" letter-spacing="6">ON EARTH</text></g>
+            ${[...Array(26)].map((_, i) => `<path d="M0 ${i * 30} H740" stroke="#fff" stroke-width="1.5" opacity=".04"/>`).join("")}</g>
+          ${lamp(980, 900, 900, 1.1)}`);
+      X.put("s4fg", `<g filter="url(#b8)">${[[120, 1640, "#2f4a6a", "#c94a4a"], [430, 1700, "#7a3a3a", "#efe6d6"], [760, 1660, "#4a5a3a", "#d9c06a"], [1000, 1720, "#3a3a5a", "#7ac0d0"]].map(([x, y, c, h], i) => `<g transform="translate(${x} ${y}) scale(1.4)" opacity=".92"><ellipse cy="170" rx="150" ry="200" fill="#0c1424"/><circle cy="-30" r="80" fill="#121c30"/><path d="M-84 -46 C-84 -142 84 -142 84 -46Z" fill="#162238"/><path d="M-84 -46 C-84 -142 84 -142 84 -46" fill="none" stroke="${h}" stroke-width="8" opacity=".55"/></g>`).join("")}</g>`);
+      X.put("s4near", snow("sn4a", 60, 11, 3, 7, 0.85) + snow("sn4b", 12, 12, 18, 30, 0.5, "b8"));
+      // S5: close on the board: 1 FINLAND, and the years tick 2018 ... 2026 (nine in a row)
+      X.put("s5bg", `<rect x="-300" y="-300" width="1700" height="2500" fill="url(#bldC)"/>${winGrid(-40, 1500, 8, 3, 90, 110, 150, 150, 31, 0.8)}<g transform="translate(220 250) scale(1.0)">${board("b5", { h: 950 })}</g>${lamp(-40, 1000, 900, 1.2)}`);
+      X.put("s5fg", `<g id="s5yrs">${[...Array(9)].map((_, i) => { const x = 140 + (i % 5) * 200, y = 1290 + Math.floor(i / 5) * 120; return `<g id="s5y${i}" opacity="0"><rect x="${x - 86}" y="${y - 58}" width="172" height="84" rx="16" fill="#0f3a3a" stroke="${MINT}" stroke-width="4"/><text x="${x}" y="${y}" text-anchor="middle" font-family="SG" font-weight="700" font-size="46" fill="${MINT}">${2018 + i}</text></g>`; }).join("")}</g>`);
+      X.put("s5near", snow("sn5a", 55, 13, 4, 8, 0.8) + snow("sn5b", 10, 14, 20, 30, 0.45, "b8"));
+      X.put("s5ui", `<g id="s5x" opacity="0">${big("9 YEARS", 540, 1720, 96, AMB, 14)}</g>`);
+      // S6: Mia's guess #1: a sauna (wood, stones, steam)
+      X.put("s6bg", `<rect x="-300" y="-300" width="1700" height="2500" fill="url(#saunaG)"/>${[...Array(26)].map((_, i) => `<path d="M-300 ${i * 80} H1400" stroke="#6a3a1a" stroke-width="5" opacity=".45"/>`).join("")}
+          <rect x="-300" y="1080" width="1700" height="90" fill="url(#woodD)"/><rect x="-300" y="1170" width="1700" height="40" fill="#3a2010"/><rect x="-300" y="1460" width="1700" height="110" fill="url(#woodD)"/><rect x="-300" y="1570" width="1700" height="600" fill="#5a3418"/>
+          <g transform="translate(860 1010)">${X.contact(0, 160, 300, 0.5)}<rect x="-130" y="-40" width="260" height="200" rx="14" fill="#2a2a2e" stroke="${INK}" stroke-width="6"/><rect x="-100" y="40" width="200" height="70" rx="8" fill="#ff7a3a" opacity=".85"/>
+            ${[...Array(11)].map((_, i) => `<ellipse cx="${-100 + (i * 41) % 200}" cy="${-56 - (i % 3) * 22}" rx="34" ry="24" fill="#6a6a70" stroke="${INK}" stroke-width="4"/>`).join("")}</g>
+          ${X.lightRays(140, 300, { ang: 60, spread: 26, len: 1600, n: 4, color: "#ffe2b0", op: 0.14, seed: 3 })}<rect x="80" y="220" width="160" height="160" rx="12" fill="#ffe6b0" opacity=".85"/>`);
+      X.put("s6fg", `<g transform="translate(330 900) scale(.62)">${X.person("p6", 1, { skin: "#f0c0a0", skinD: "#d09878", hair: "#7a4a2a", hairStyle: "short", shirt: "#f0c0a0" })}</g><path d="M90 1210 Q330 1150 570 1210 L590 1300 L70 1300Z" fill="#f4f0e6" stroke="${INK}" stroke-width="5"/><g id="s6steam" filter="url(#b16)">${[...Array(9)].map((_, i) => `<circle id="s6s${i}" cx="860" cy="900" r="80" fill="url(#steamG)"/>`).join("")}</g>` + chip("s6c", 540, 420, 330, "SAUNAS?", AMB, 52, 0));
+      // S7: guess #2: Mia fans out a handful of cash
+      X.put("s7bg", `<g filter="url(#b8)">${street("t7", { hz: 1500, walkers: false, clock: false })}</g>`);
+      X.put("s7fg", rig("m7", "mia", 520, 850, 1.05, { pose: { R: "grip", L: "open" } }) + breath("br7", 520, 975));
+      X.put("s7near", snow("sn7a", 45, 15, 4, 8, 0.85));
+      X.put("s7ui", chip("s7c", 540, 420, 300, "MONEY?", GOLD, 52, 0));
+      // S8: the board scrolls down to the US at 23 while two bars show who's richer per person
+      X.put("s8bg", `<rect x="-300" y="-300" width="1700" height="2500" fill="url(#bldC)"/>${winGrid(-40, 1560, 8, 3, 90, 110, 150, 150, 33, 0.8)}<g transform="translate(220 230)">${board("b8", { h: 780 })}</g>${lamp(1080, 1000, 900, 1.2)}`);
+      X.put("s8fg", `<g transform="translate(140 1090)"><rect x="-40" y="-60" width="880" height="330" rx="22" fill="#07101a" stroke="#3a4a5e" stroke-width="5" opacity=".95"/>
+          <text x="0" y="-8" font-family="SG" font-weight="700" font-size="34" fill="${AMB}" letter-spacing="4">GDP PER PERSON</text>
+          <text x="0" y="74" font-family="SG" font-weight="700" font-size="40" fill="${SW}">US</text><rect x="150" y="38" width="560" height="50" rx="12" fill="#1a2a36"/><rect id="s8bu" x="150" y="38" width="0" height="50" rx="12" fill="url(#goldG)"/><text id="s8tu" x="0" y="74" font-family="SG" font-weight="700" font-size="40" fill="${GOLD}" opacity="0" transform="translate(724 0)">$90K</text>
+          <text x="0" y="184" font-family="SG" font-weight="700" font-size="40" fill="${SW}">FIN</text><rect x="150" y="148" width="560" height="50" rx="12" fill="#1a2a36"/><rect id="s8bf" x="150" y="148" width="0" height="50" rx="12" fill="${MINT}"/><text id="s8tf" x="0" y="184" font-family="SG" font-weight="700" font-size="40" fill="${MINT}" opacity="0" transform="translate(500 0)">$56K</text></g>`);
+      X.put("s8near", snow("sn8a", 50, 17, 4, 8, 0.75));
+      // S9: the secret: a wallet drops onto the snowy sidewalk (bird's-eye under a lamp)
+      X.put("s9bg", `<rect x="-300" y="-300" width="1700" height="2500" fill="url(#snowG)"/>${(() => { const r = X.rand(41); let s = ""; for (let i = 0; i < 260; i++) s += `<circle cx="${(r() * 1300 - 100).toFixed(0)}" cy="${(r() * 2100 - 100).toFixed(0)}" r="${(2 + r() * 5).toFixed(1)}" fill="#ffffff" opacity="${(0.4 + r() * 0.5).toFixed(2)}"/>`; return s; })()}
+          <rect x="-300" y="-300" width="300" height="2500" fill="#53637a"/><path d="M0 -300 V2300" stroke="#c9d4e2" stroke-width="22"/>
+          ${[...Array(7)].map((_, i) => `<g transform="translate(${300 + (i % 2) * 90} ${1900 - i * 300}) rotate(-4)"><ellipse rx="34" ry="62" fill="#a9b8cc"/><ellipse cy="-70" rx="26" ry="22" fill="#a9b8cc"/></g>`).join("")}
+          <rect x="-300" y="-300" width="1700" height="2500" fill="#0b1830" opacity=".7"/><ellipse cx="640" cy="900" rx="560" ry="520" fill="url(#poolG)"/>`);
+      X.put("s9fg", `<g id="s9sh">${X.contact(640, 1000, 300, 0.5)}</g><g id="s9w" transform="translate(640 960)"><g id="s9wr">${wallet("w9", 1.5)}</g></g><g id="s9xr" opacity="0"><rect x="512" y="868" width="256" height="184" rx="26" fill="none" stroke="${MINT}" stroke-width="6" filter="url(#mglow)"/></g>
+          <g id="s9puff">${[...Array(14)].map((_, i) => `<circle id="s9p${i}" cx="640" cy="1000" r="10" fill="#ffffff" opacity="0"/>`).join("")}</g>`);
+      X.put("s9near", snow("sn9a", 40, 19, 5, 10, 0.7) + snow("sn9b", 8, 20, 24, 36, 0.4, "b8"));
+      X.put("s9ui", chip("s9c", 540, 420, 420, "A LOST WALLET", MINT, 50, 0));
+      // S10: A WALLET?!: Mia close, shouting
+      X.put("s10bg", `<g filter="url(#b8)">${street("t10", { hz: 1700, walkers: false })}</g>`);
+      X.put("s10fg", rig("m10", "mia", 540, 820, 1.35, { pose: { R: "open", L: "open" } }) + breath("br10", 540, 1000));
+      X.put("s10near", snow("sn10a", 45, 21, 4, 9, 0.85) + snow("sn10b", 8, 22, 24, 36, 0.45, "b8"));
+      // S11: crane up over the square while the brand line plays (the sting rides it)
+      X.put("s11bg", street("t11", { hz: 1240 }));
+      X.put("s11near", snow("sn11a", 70, 23, 3, 7, 0.8) + snow("sn11b", 12, 24, 16, 26, 0.5, "b6"));
+      // S12: bird's-eye of the snowy city blocks at dusk: twelve wallets dropped around town
+      const city = () => { let s = `<rect x="-300" y="-300" width="1700" height="2500" fill="#1a2438"/>`; const r = X.rand(51);
+        for (let i = 0; i < 8; i++) for (let j = 0; j < 12; j++) { const x = -160 + i * 190, y = -120 + j * 190, w = 150, h = 150;
+          if (r() < 0.12) { s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#cfdbe6"/>${[0, 1, 2].map(() => `<circle cx="${x + 25 + r() * 100}" cy="${y + 25 + r() * 100}" r="${14 + r() * 10}" fill="#2a4a3a" stroke="#e8f0f6" stroke-width="5"/>`).join("")}`; continue; }
+          const n = 2 + Math.floor(r() * 3); for (let k = 0; k < n; k++) { const bw = 50 + r() * (w - 50), bh = 40 + r() * (h - 40), bx = x + r() * (w - bw), by = y + r() * (h - bh), sh = ["#e6edf4", "#d3dde8", "#c2cfdc", "#eef3f8"][k % 4];
+            s += `<rect x="${bx + 12}" y="${by + 12}" width="${bw}" height="${bh}" fill="#06090f" opacity=".45"/><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="3" fill="${sh}" stroke="#8a9ab0" stroke-width="2"/><path d="M${bx} ${by + bh / 2} H${bx + bw}" stroke="#aab8c8" stroke-width="2"/>${r() < 0.5 ? `<rect x="${bx + bw * 0.3}" y="${by + bh * 0.2}" width="14" height="14" fill="#7a8aa0"/>` : ""}`; } }
+        for (let k = 0; k < 40; k++) s += `<circle cx="${(-160 + Math.floor(r() * 8) * 190 + 165).toFixed(0)}" cy="${(-120 + r() * 2200).toFixed(0)}" r="40" fill="url(#poolG)"/>`;
+        return s; };
+      const WPTS = [[230, 520], [610, 400], [880, 690], [400, 860], [720, 1010], [180, 1120], [560, 1240], [900, 1290], [330, 1460], [700, 1560], [140, 1720], [860, 1760]];
+      X.put("s12bg", `<g transform="rotate(-10 540 960)">${city()}</g>`);
+      X.put("s12fg", WPTS.map(([x, y], i) => `<g id="s12p${i}" opacity="0"><circle id="s12r${i}" cx="${x}" cy="${y}" r="40" fill="none" stroke="${MINT}" stroke-width="6" filter="url(#mglow)"/><g id="s12w${i}" transform="translate(${x} ${y})">${wallet("w12_" + i, 0.42)}</g></g>`).join(""));
+      X.put("s12near", snow("sn12a", 40, 25, 4, 8, 0.6));
+      X.put("s12ui", `<g id="s12n" opacity="0"><rect x="250" y="292" width="580" height="150" rx="26" fill="#07101a" stroke="${MINT}" stroke-width="5" opacity=".95"/><text id="s12num" x="420" y="402" text-anchor="middle" font-family="SG" font-weight="700" font-size="110" fill="${MINT}">0</text><text x="650" y="390" text-anchor="middle" font-family="SG" font-weight="700" font-size="54" fill="${SW}" letter-spacing="3">WALLETS</text></g>`);
+      // S13: Hey! You dropped this!: a stranger jogs up and holds the wallet out to the lens
+      X.put("s13bg", `<g filter="url(#b8)">${street("t13", { hz: 1450, walkers: false })}</g>`);
+      X.put("s13fg", rig("g13", "guy", 450, 820, 1.05, { armR: false, pose: { L: "relaxed" } }) + `<g id="g13aRw" transform="translate(${450 - 165 * 1.05} ${820 + 395 * 1.05}) scale(1.3)">${X.arm("g13aR", Object.assign({ pose: "grip" }, GARM))}</g>` + breath("br13", 450, 950));
+      X.put("s13near", snow("sn13a", 45, 27, 4, 9, 0.85) + snow("sn13b", 8, 28, 24, 36, 0.45, "b8"));
+      // S14: the reporters' desk: wallets slide back in, 11 of the 12 slots fill
+      X.put("s14bg", `<rect x="-300" y="-300" width="1700" height="2500" fill="url(#woodG)"/>${[...Array(30)].map((_, i) => `<path d="M-300 ${i * 70 + (i % 3) * 9} H1400" stroke="#5a3418" stroke-width="3" opacity=".25"/>`).join("")}
+          <g transform="translate(90 1520) rotate(-6)"><rect width="300" height="380" rx="10" fill="#f2ecdc" stroke="${INK}" stroke-width="4"/>${[...Array(8)].map((_, i) => `<path d="M30 ${60 + i * 40} H270" stroke="#9aa8c0" stroke-width="3"/>`).join("")}<text x="30" y="40" font-family="SG" font-weight="700" font-size="26" fill="#2a3a5a">WALLET TEST</text></g>
+          <g transform="translate(880 1640)">${X.contact(0, 70, 200, 0.4)}<circle r="90" fill="#efe6d4" stroke="${INK}" stroke-width="5"/><circle r="70" fill="#3a2010"/><ellipse cx="-20" cy="-24" rx="24" ry="10" fill="#fff" opacity=".25"/></g>
+          ${X.lightRays(1100, -100, { ang: 120, spread: 30, len: 2000, n: 5, color: "#fff0d0", op: 0.08, seed: 5 })}`);
+      const SLOT = (i) => [190 + (i % 3) * 350, 640 + Math.floor(i / 3) * 235];
+      X.put("s14fg", [...Array(12)].map((_, i) => { const [x, y] = SLOT(i); return `<rect x="${x - 135}" y="${y - 95}" width="270" height="190" rx="22" fill="none" stroke="${i === 11 ? CORAL : "#3a2010"}" stroke-width="5" stroke-dasharray="16 12" opacity="${i === 11 ? 0.9 : 0.45}"/>${i === 11 ? big("?", x, y + 36, 110, CORAL, 10) : `<g id="s14w${i}" transform="translate(${x} ${y + 900})">${X.contact(0, 80, 230, 0.35)}${wallet("w14_" + i, 1.3)}</g>`}`; }).join(""));
+      X.put("s14ui", `<g id="s14n" opacity="0">${big("11", 420, 500, 190, GOLD, 18)}${big("/ 12", 700, 490, 110, SW, 14)}</g>`);
+      // S15: the café window table: Mia shrugs over a cocoa ("Cute. So what?")
+      const cafe = (p, o = {}) => `<rect x="-300" y="-300" width="1700" height="2500" fill="url(#cafeWall)"/>
+          <g><rect x="120" y="260" width="840" height="840" rx="20" fill="#0d1a30"/><clipPath id="${p}wc"><rect x="140" y="280" width="800" height="800" rx="12"/></clipPath>
+            <g clip-path="url(#${p}wc)" filter="url(#b6)"><g transform="translate(540 680) scale(.62) translate(-540 -960)">${street(p + "st", { hz: 1150, clock: false })}</g></g>
+            <path d="M540 260 V1100 M120 680 H960" stroke="#2e2018" stroke-width="22"/><rect x="120" y="260" width="840" height="840" rx="20" fill="none" stroke="#2e2018" stroke-width="30"/></g>
+          <g transform="translate(870 300)"><path d="M0 -300 V0" stroke="#1a120c" stroke-width="5"/><path d="M-70 0 L70 0 L44 -60 L-44 -60Z" fill="#c98a3a" stroke="${INK}" stroke-width="5"/><circle cy="10" r="200" fill="url(#lampG)"/></g>
+          ${X.lightRays(870, 320, { ang: 110, spread: 40, len: 1500, n: 5, color: "#ffd9a0", op: 0.1, seed: 7 })}`;
+      X.put("s15bg", cafe("cf15"));
+      X.put("s15fg", rig("m15", "mia", 540, 820, 0.95, { pose: { R: "open", L: "open" } }) + `<rect x="-300" y="1330" width="1700" height="900" fill="url(#woodG)"/><path d="M-300 1330 H1400" stroke="#d9a36a" stroke-width="8"/>
+          <g transform="translate(780 1400)">${X.contact(0, 80, 200, 0.45)}<path d="M-70 -70 L70 -70 L60 80 L-60 80Z" fill="#efe6d4" stroke="${INK}" stroke-width="5"/><path d="M70 -40 C120 -40 120 40 66 40" fill="none" stroke="${INK}" stroke-width="10"/><ellipse cy="-70" rx="70" ry="16" fill="#5a3018" stroke="${INK}" stroke-width="4"/></g>
+          <g id="s15steam" filter="url(#b8)">${[0, 1, 2].map((i) => `<circle id="s15s${i}" cx="780" cy="1300" r="30" fill="url(#steamG)"/>`).join("")}</g>`);
+      // S16: top-down on the café table: her wallet and a pay envelope; the scan turns it to X-ray and a balance rises
+      X.put("s16bg", `<rect x="-300" y="-300" width="1700" height="2500" fill="url(#woodG)"/>${[...Array(30)].map((_, i) => `<path d="M${-300 + i * 70} -300 V2300" stroke="#5a3418" stroke-width="3" opacity=".22"/>`).join("")}
+          <g id="s16dark" opacity="0"><rect x="-300" y="-300" width="1700" height="2500" fill="#06121a" opacity=".86"/>${[...Array(14)].map((_, i) => `<path d="M${i * 90 - 60} -100 V2000" stroke="${MINT}" stroke-width="1.5" opacity=".06"/>`).join("")}</g>`);
+      const beam = (p) => `<g id="${p}beam" opacity="0"><path d="M540 520 V760" stroke="${MINT}" stroke-width="22" opacity=".25"/><path d="M540 520 V760" stroke="${MINT}" stroke-width="8"/><path d="M470 760 H610 L540 700Z" fill="none" stroke="${MINT}" stroke-width="6"/>
+          <g id="${p}arm" transform="translate(540 520)"><path d="M-330 0 H330" stroke="${MINT}" stroke-width="26" stroke-linecap="round" opacity=".25"/><path d="M-330 0 H330" stroke="${MINT}" stroke-width="10" stroke-linecap="round"/><circle r="16" fill="${MINT}"/>
+            <g id="${p}pl" transform="translate(-300 0)"><path d="M0 0 L-90 220 M0 0 L90 220" stroke="${MINT}" stroke-width="4" opacity=".8"/><path d="M-130 220 Q0 280 130 220Z" fill="#0c2a2e" stroke="${MINT}" stroke-width="6"/></g>
+            <g id="${p}pr" transform="translate(300 0)"><path d="M0 0 L-90 220 M0 0 L90 220" stroke="${MINT}" stroke-width="4" opacity=".8"/><path d="M-130 220 Q0 280 130 220Z" fill="#0c2a2e" stroke="${MINT}" stroke-width="6"/></g></g></g>`;
+      X.put("s16fg", `<g id="s16wal" transform="translate(300 1180)">${wallet("w16", 1.5)}</g><g id="s16env" transform="translate(780 1180)">${envelope("e16", 1.3, "PAY")}</g>` + beam("s16"));
+      X.put("s16ui", chip("s16a", 300, 1430, 330, "EXPECT IT BACK", MINT, 36, 0) + chip("s16b", 780, 1430, 300, "INCOME ×2", GOLD, 36, 0));
+      // S17: closer on the X-ray balance: the wallet side sinks below a doubled paycheck
+      X.put("s17bg", `<rect x="-300" y="-300" width="1700" height="2500" fill="url(#woodG)"/>${[...Array(30)].map((_, i) => `<path d="M${-300 + i * 70} -300 V2300" stroke="#5a3418" stroke-width="3" opacity=".22"/>`).join("")}<rect x="-300" y="-300" width="1700" height="2500" fill="#06121a" opacity=".7"/>
+          <g transform="translate(860 1640)" opacity=".9"><circle r="130" fill="none" stroke="${MINT}" stroke-width="5"/><circle r="100" fill="none" stroke="${MINT}" stroke-width="3" opacity=".6"/><path d="M128 -20 C200 -20 200 40 126 40" fill="none" stroke="${MINT}" stroke-width="5"/></g>
+          <g transform="translate(170 1600) rotate(-20)" opacity=".85"><rect x="-10" y="-120" width="20" height="200" rx="8" fill="none" stroke="${MINT}" stroke-width="4"/><ellipse cy="-150" rx="34" ry="46" fill="none" stroke="${MINT}" stroke-width="4"/></g>${[...Array(14)].map((_, i) => `<path d="M${i * 90 - 60} -100 V2000" stroke="${MINT}" stroke-width="1.5" opacity=".07"/>`).join("")}${[...Array(24)].map((_, i) => `<path d="M-100 ${i * 90} H1180" stroke="${MINT}" stroke-width="1.5" opacity=".07"/>`).join("")}
+`);
+      X.put("s17fg", `<g transform="translate(0 260)">${beam("s17")}</g>`);
+      X.put("s17pl", `<g transform="translate(0 168)">${wallet("w17", 0.95)}</g><circle cx="0" cy="170" r="120" fill="url(#mintG)" opacity=".5"/>`);
+      X.put("s17pr", `<g transform="translate(-26 178)">${envelope("e17a", 0.8, "PAY")}</g><g id="s17envB" opacity="0"><g transform="translate(26 150)">${envelope("e17b", 0.8, "PAY")}</g></g>`);
+      X.put("s17ui", chip("s17a", 270, 1260, 340, "EXPECT IT BACK", MINT, 36, 0) + chip("s17b", 810, 1260, 300, "INCOME ×2", GOLD, 36, 0) + `<g id="s17m" opacity="0">${big("MORE HAPPINESS", 540, 380, 74, MINT, 14)}</g>`);
+      // S18: "More than DOUBLE my pay?!": Mia close in the café, hand to her chest
+      X.put("s18bg", `<g filter="url(#b8)">${cafe("cf18")}</g>`);
+      X.put("s18fg", rig("m18", "mia", 540, 800, 1.3, { pose: { R: "open", L: "relaxed" } }));
+      // S19: the world at night: 17,000 wallets, 40 countries bloom in mint
+      const LAND = ["M90 640 L170 600 L260 590 L330 610 L390 600 L420 640 L380 680 L350 700 L340 740 L300 760 L290 800 L260 840 L240 880 L210 860 L190 820 L150 790 L120 740 L100 700Z", "M420 560 L480 550 L500 590 L460 620 L430 600Z",
+        "M280 900 L330 890 L380 930 L400 980 L380 1050 L350 1110 L320 1180 L300 1240 L285 1200 L290 1120 L270 1040 L260 960Z",
+        "M500 640 L540 610 L590 600 L630 620 L640 660 L610 690 L570 700 L540 690 L510 680Z",
+        "M510 730 L570 710 L630 720 L670 760 L690 820 L660 880 L640 960 L610 1040 L580 1060 L560 1000 L540 920 L520 860 L500 800Z",
+        "M640 600 L720 570 L820 570 L920 590 L990 620 L1000 670 L960 700 L940 740 L900 780 L860 800 L830 770 L790 790 L760 760 L720 760 L690 720 L660 690 L650 650Z",
+        "M870 1000 L930 990 L990 1010 L1000 1060 L960 1090 L900 1090 L870 1060Z"];
+      const PTS = (() => { const r = X.rand(61), boxes = [[130, 620, 240, 160], [285, 930, 80, 220], [515, 620, 110, 60], [530, 740, 120, 250], [680, 595, 280, 150], [885, 1005, 100, 70]], w = [5, 3, 9, 7, 11, 2]; const pts = [];
+        boxes.forEach((b, k) => { for (let i = 0; i < w[k] * 4; i++) pts.push([b[0] + r() * b[2], b[1] + r() * b[3], r()]); }); return pts; })();
+      X.put("s19bg", `<rect x="-300" y="-300" width="1700" height="2500" fill="#02050c"/>${(() => { const r = X.rand(63); let s = ""; for (let i = 0; i < 90; i++) s += `<circle cx="${(r() * 1300 - 100).toFixed(0)}" cy="${(r() * 560 - 200).toFixed(0)}" r="${(0.8 + r() * 1.8).toFixed(1)}" fill="#fff" opacity="${(0.3 + r() * 0.6).toFixed(2)}"/>`; return s; })()}
+          <ellipse cx="540" cy="2200" rx="1500" ry="1700" fill="url(#oceanG)"/><ellipse cx="540" cy="2200" rx="1500" ry="1700" fill="none" stroke="#5ab8ff" stroke-width="26" opacity=".25" filter="url(#b16)"/><ellipse cx="540" cy="2200" rx="1500" ry="1700" fill="none" stroke="#9fd8ff" stroke-width="4" opacity=".6"/>${[...Array(12)].map((_, i) => `<path d="M-100 ${500 + i * 80} H1180" stroke="${MINT}" stroke-width="1.2" opacity=".05"/>`).join("")}
+          <g id="s19land">${LAND.map((d) => `<path d="${d}" fill="#18263c" stroke="#2e4466" stroke-width="4"/>`).join("")}</g>
+          ${(() => { const r = X.rand(62); let s = ""; for (let i = 0; i < 120; i++) { const p = PTS[Math.floor(r() * PTS.length)]; s += `<circle cx="${(p[0] + (r() - 0.5) * 40).toFixed(0)}" cy="${(p[1] + (r() - 0.5) * 40).toFixed(0)}" r="${(1.5 + r() * 2.5).toFixed(1)}" fill="#ffd890" opacity="${(0.4 + r() * 0.5).toFixed(2)}"/>`; } return s; })()}`);
+      X.put("s19fg", `<g filter="url(#mglow)">${PTS.map((p, i) => `<circle id="s19d${i}" cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="0" fill="${MINT}"/>`).join("")}</g>`);
+      X.put("s19ui", `<g id="s19a" opacity="0"><rect x="170" y="292" width="740" height="200" rx="28" fill="#07101a" stroke="${MINT}" stroke-width="5" opacity=".95"/><text id="s19num" x="540" y="408" text-anchor="middle" font-family="SG" font-weight="700" font-size="104" fill="${MINT}">0</text><text id="s19wl" x="540" y="468" text-anchor="middle" font-family="SG" font-weight="700" font-size="44" fill="${SW}" letter-spacing="6" opacity="0">WALLETS</text></g>
+          <g id="s19b" opacity="0">${chip("s19bc", 540, 1360, 420, "40 COUNTRIES", AMB, 52, 1)}</g>`);
+      // S20: a lost-and-found counter: wallets keep landing in the bin; on the wall, what people guessed vs what came back
+      X.put("s20bg", `<rect x="-300" y="-300" width="1700" height="2500" fill="url(#wallLF)"/><rect x="250" y="300" width="580" height="110" rx="14" fill="#0a1016" stroke="#3a4a5e" stroke-width="6"/><text x="540" y="378" text-anchor="middle" font-family="SG" font-weight="700" font-size="58" fill="${AMB}" letter-spacing="6">LOST &amp; FOUND</text>
+          <g transform="translate(160 480)"><rect x="-30" y="-30" width="820" height="620" rx="18" fill="#0d1622" stroke="#2c3c50" stroke-width="5"/><path d="M40 540 H740" stroke="#5a6a7e" stroke-width="5"/>
+            <path id="s20gh" d="M40 380 H740" stroke="${SW}" stroke-width="6" stroke-dasharray="22 14" opacity="0"/><text id="s20ght" x="50" y="360" text-anchor="start" font-family="SG" font-weight="700" font-size="38" fill="${SW}" opacity="0" letter-spacing="2">PEOPLE GUESSED</text>
+            <rect id="s20bar" x="500" y="540" width="200" height="0" rx="12" fill="${MINT}" filter="url(#mglow)"/><text id="s20bt" x="600" y="96" text-anchor="middle" font-family="SG" font-weight="700" font-size="44" fill="${MINT}" opacity="0" letter-spacing="2">CAME BACK</text></g>
+          ${X.lightRays(980, 200, { ang: 130, spread: 24, len: 1400, n: 4, color: "#e8f0ff", op: 0.07, seed: 8 })}`);
+      X.put("s20fg", `<g transform="translate(540 1150) scale(.8)">${X.person("k20", 1, { skin: "#c98a64", skinD: "#a06a48", hair: "#1a120c", hairStyle: "bun", shirt: "#2a4a6a", glasses: true })}</g>
+          <rect x="-300" y="1390" width="1700" height="900" fill="url(#counterG)"/><path d="M-300 1390 H1400" stroke="#8a98aa" stroke-width="10"/>
+          <g transform="translate(540 1610)"><path d="M-260 -120 L260 -120 L230 170 L-230 170Z" fill="#9fb6cc" fill-opacity=".3" stroke="#cfdbe8" stroke-width="6"/>${X.contact(0, 180, 480, 0.4)}
+            ${[...Array(14)].map((_, i) => `<g id="s20w${i}" opacity="0">${wallet("w20_" + i, 0.62)}</g>`).join("")}<path d="M-230 170 L230 170" stroke="#cfdbe8" stroke-width="6"/></g>`);
+      // S21: a wallet opens on the counter: cash inside; the WITH CASH bar beats the EMPTY one
+      X.put("s21bg", `<rect x="-300" y="-300" width="1700" height="2500" fill="url(#wallLF)"/><g transform="translate(130 330)"><rect x="-20" y="-20" width="860" height="700" rx="18" fill="#0d1622" stroke="#2c3c50" stroke-width="5"/><path d="M40 600 H780" stroke="#5a6a7e" stroke-width="5"/>
+            <rect id="s21be" x="130" y="600" width="210" height="0" rx="12" fill="#5d7f8a"/><rect id="s21bc" x="480" y="600" width="210" height="0" rx="12" fill="${GOLD}" filter="url(#mglow)"/>
+            <text id="s21te" x="235" y="560" text-anchor="middle" font-family="SG" font-weight="700" font-size="56" fill="${SW}" opacity="0">40%</text><text id="s21tc" x="585" y="560" text-anchor="middle" font-family="SG" font-weight="700" font-size="56" fill="${GOLD}" opacity="0">51%</text>
+            <text x="235" y="660" text-anchor="middle" font-family="SG" font-weight="700" font-size="36" fill="${SW}" letter-spacing="2">EMPTY</text><text x="585" y="660" text-anchor="middle" font-family="SG" font-weight="700" font-size="36" fill="${GOLD}" letter-spacing="2">WITH CASH</text></g>`);
+      X.put("s21fg", `<rect x="-300" y="1180" width="1700" height="1500" fill="url(#counterG)"/><path d="M-300 1180 H1400" stroke="#8a98aa" stroke-width="10"/>
+          <g transform="translate(540 1760)">${X.contact(0, 120, 520, 0.45)}<g id="s21L"><path d="M-250 -110 L0 -110 L0 110 L-250 110Z" fill="url(#leatherG)" stroke="${INK}" stroke-width="6"/><rect x="-230" y="-90" width="210" height="180" rx="10" fill="none" stroke="#e8b47a" stroke-width="3" stroke-dasharray="9 7"/></g>
+            <g id="s21cash">${bill(-120, -150, -8, 1.1)}${bill(-90, -170, 6, 1.1)}${bill(-140, -130, -2, 1.1)}</g>
+            <g id="s21R"><path d="M0 -110 L250 -110 L250 110 L0 110Z" fill="url(#leatherG)" stroke="${INK}" stroke-width="6"/><rect x="20" y="-90" width="210" height="180" rx="10" fill="none" stroke="#e8b47a" stroke-width="3" stroke-dasharray="9 7"/><rect x="40" y="-60" width="160" height="100" rx="10" fill="#e9e2d2" stroke="${INK}" stroke-width="4"/><text x="120" y="0" text-anchor="middle" font-family="SG" font-weight="700" font-size="24" fill="#5a4e3a">ID</text></g></g>`);
+      // S22: night street: Mia pats her empty pocket ("So strangers are nicer than I think?"); someone is coming up behind her
+      X.put("s22bg", `<g filter="url(#b6)">${street("t22", { hz: 1420, night: true, walkers: false, clock: false, bx: -2400 })}</g>`);
+      X.put("s22fg", `<g id="s22g" filter="url(#b6)"><g transform="translate(860 1080) scale(.42)">${X.person("g22", 1, GUY)}</g></g>` + rig("m22", "mia", 470, 840, 1.05, { pose: { R: "relaxed", L: "relaxed" } }) + breath("br22", 470, 965));
+      X.put("s22near", snow("sn22a", 45, 29, 4, 9, 0.85) + snow("sn22b", 8, 30, 24, 36, 0.45, "b8"));
+      // S23: two-shot: he hands Mia her wallet; she lights up; the mint trail of trust; pull back to the square
+      X.put("s23bg", street("t23", { hz: 1300, night: true, walkers: false, bx: -2400 }));
+      X.put("s23fg", rig("g23", "guy", 800, 880, 0.82, { armR: false }) + rig("m23", "mia", 290, 900, 0.85, { armL: false }) +
+        `<g id="g23aRw" transform="translate(${800 - 165 * 0.82} ${880 + 395 * 0.82}) scale(.82)">${X.arm("g23aR", Object.assign({ pose: "grip" }, GARM))}</g>` +
+        `<g id="m23aLw" transform="translate(${290 + 165 * 0.85} ${900 + 395 * 0.85}) scale(.85)">${X.arm("m23aL", Object.assign({ pose: "open", left: true }, MARM))}</g>` +
+        `<path id="s23trail" d="M760 1110 C680 940 420 940 340 1110" stroke="${MINT}" stroke-width="7" fill="none" stroke-dasharray="18 12" filter="url(#mglow)" opacity="0"/>` + breath("br23", 800, 1000));
+      X.put("s23near", snow("sn23a", 60, 31, 3, 8, 0.8) + snow("sn23b", 10, 32, 20, 30, 0.45, "b8"));
+      // dress the cast (hats, scarves, coats below the frame) and put the props in their hands
+      ["m2", "m3", "m7", "m10", "m15", "m18", "m22", "m23"].forEach((p) => dress(p, "mia")); ["g13", "g22", "g23"].forEach((p) => dress(p, "guy"));
+      document.getElementById("m7aR-wr").insertAdjacentHTML("afterbegin", `<g id="m7cash" transform="translate(0 70)">${bill(-30, 0, -24, 0.9)}${bill(0, 6, 0, 0.9)}${bill(30, 2, 22, 0.9)}</g>`);
+      document.getElementById("g13aR-wr").insertAdjacentHTML("afterbegin", `<g id="g13wal" transform="translate(0 96) rotate(180)">${wallet("w13", 1.0)}</g>`);
+      document.getElementById("g23aR-wr").insertAdjacentHTML("afterbegin", `<g id="g23wal" transform="translate(0 78) rotate(90)">${wallet("w23", 0.8)}</g>`);
+      document.getElementById("m23aL-wr").insertAdjacentHTML("afterbegin", `<g id="m23wal" opacity="0" transform="translate(0 74) rotate(-90)">${wallet("w23b", 0.62)}</g>`);
+
+      // FLUID CAMERA (glide: every move starts from where the camera is; ease-in-out, no bounce)
+      const EIOc = (x) => { x = cl(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+      const glide = (id, t, keys, dur = 0.5, ease = EIOc) => {
+        const at = (i, tt) => { if (i === 0) return keys[0].slice(1); const from = at(i - 1, keys[i][0]), d = keys[i][4] || dur, e = ease((tt - keys[i][0]) / d); return [0, 1, 2].map((j) => from[j] + (keys[i][j + 1] - from[j]) * e); };
+        let i = 0; for (let j = 0; j < keys.length; j++) if (t >= keys[j][0]) i = j;
+        const [sc, cx, cy] = at(i, t); T(id, `translate(${(540 - cx * sc).toFixed(2)} ${(960 - cy * sc).toFixed(2)}) scale(${sc.toFixed(4)})`); };
+
+      X.life((t) => {
+        const CZ = {
+          s1: [[0, 1.12, 540, 900], [0.0, 1.0, 540, 960, 1.9]],
+          s2: [[C[1], 1.0, 520, 760], [H.freezing + 0.15, 1.18, 330, 560, 0.6], [H.months - 0.1, 1.06, 560, 860, 0.7]],
+          s3: [[C[2], 1.12, 540, 1000], [H.happiest - 0.15, 1.22, 540, 940, 0.6]],
+          s4: [[C[3], 1.0, 540, 1100], [C[3] + 0.05, 1.0, 540, 900, 1.6]],
+          s5: [[C[4], 1.05, 540, 760], [H.nine - 0.25, 1.0, 540, 1050, 0.6], [H.straight, 1.04, 540, 1120, 0.6]],
+          s6: [[C[5], 1.0, 560, 980], [C[5] + 0.02, 1.08, 640, 960, 0.95]],
+          s7: [[C[6], 1.0, 520, 1000], [C[6] + 0.1, 1.12, 470, 1080, 0.8]],
+          s8: [[C[7], 1.0, 540, 760], [H.ranks - 0.3, 1.0, 540, 840, 0.6], [H.twenty + 0.25, 1.08, 540, 1250, 0.6]],
+          s9: [[C[8], 1.0, 640, 960], [H.lost - 0.2, 1.0, 640, 960], [H.wallet + 0.1, 1.35, 640, 960, 0.6]],
+          s10: [[C[9], 1.0, 540, 980], [C[9] + 0.05, 1.12, 540, 1000, 0.6]],
+          s11: [[C[10], 1.18, 540, 1350], [C[10] + 0.05, 1.0, 540, 1000, 2.3], [20.8, 1.32, 560, 860, 0.001], [20.82, 1.4, 560, 840, 1.38]],
+          s12: [[C[11], 1.0, 540, 1100], [C[11] + 0.05, 0.94, 540, 1060, 1.4], [23.7, 1.45, 560, 1250, 0.001], [23.72, 1.52, 560, 1260, 1.05]],
+          s13: [[C[12], 1.0, 520, 1000], [C[12] + 0.05, 1.1, 470, 1080, 1.0]],
+          s14: [[C[13], 1.0, 540, 900], [H.back - 0.2, 0.92, 540, 1040, 0.6]],
+          s15: [[C[14], 1.0, 540, 980], [C[14] + 0.05, 1.04, 540, 970, 0.6], [28.2, 1.24, 540, 930, 0.001], [28.22, 1.28, 540, 925, 1.0]],
+          s16: [[C[15], 1.0, 540, 1080], [H.wallet3 - 0.2, 1.0, 540, 900, 0.7]],
+          s17: [[C[16], 1.75, 300, 1000], [C[16] + 0.05, 1.6, 320, 1000, 0.7], [H.doubling - 0.25, 1.12, 540, 960, 0.6], [H.income + 0.2, 1.0, 540, 900, 0.6]],
+          s18: [[C[17], 1.0, 540, 980], [H.double - 0.2, 1.1, 540, 920, 0.5]],
+          s19: [[C[18], 1.05, 560, 1000], [H.seventeen - 0.15, 1.0, 560, 1080, 0.6], [37.5, 2.2, 570, 680, 0.001], [37.52, 2.3, 570, 670, 1.5]],
+          s20: [[C[19], 1.0, 540, 960], [H.guessed - 0.3, 1.1, 540, 860, 0.6]],
+          s21: [[C[20], 1.04, 540, 1000], [H.even - 0.05, 1.0, 540, 960, 0.6], [H.MORE + 0.15, 1.08, 560, 820, 0.6], [42.35, 1.5, 540, 1660, 0.001], [42.37, 1.56, 540, 1650, 1.08]],
+          s22: [[C[21], 1.0, 520, 980], [H.nicer - 0.25, 1.12, 520, 940, 0.6]],
+          s23: [[C[22], 1.12, 560, 1080], [H.nicer2 + 0.25, 1.12, 560, 1080], [H.nicer2 + 0.3, 0.98, 540, 1020, 1.0], [47.65, 0.86, 540, 960, 0.001], [47.67, 0.9, 540, 980, 1.9]],
+        };
+        for (const k in CZ) { const i = +k.slice(1) - 1; if (W(t, C[i], C[i + 1])) glide(`${k}z`, t, CZ[k]); }
+        const live = (i, seed) => X.travel(`s${i + 1}live`, t, [[C[i], 1.0, 540, 960], [C[i + 1], 1.01, 540, 955]], 3, seed);
+        const walkX = (p, t0) => { const u = t - t0; A(p + "w1", "transform", `translate(${(-60 * u).toFixed(1)} 0) scale(.36)`); A(p + "w2", "transform", `translate(${(50 * u).toFixed(1)} 0) scale(.42)`); A(p + "w3", "transform", `translate(${(-70 * u).toFixed(1)} 0) scale(.55)`); };
+
+        // S1: frame 0: board lit, clock at four, snow falling, camera already settling down onto the square
+        if (W(t, C[0], C[1])) { live(0, 2); snowLife("sn1a", t); snowLife("sn1b", t, 1.4);
+          ["t1w1", "t1w2", "t1w3"].forEach((id, i) => X.figLife(id, t, { mode: "walk", speed: 1.0 + i * 0.1, phase: i * 1.3, flip: i === 1, smile: 0.8 })); walkX("t1", 0);
+          A("s1hap", "opacity", 1); }
+        // S2: the temperature sign frosts; Mia shivers, breath steams
+        if (W(t, C[1], C[2])) { live(1, 4); snowLife("sn2a", t); snowLife("sn2b", t, 1.4);
+          A("s2frost", "opacity", sm(H.freezing, H.freezing + 0.5, t).toFixed(2));
+          pLife("m2", t, { lid: 0.3, smile: -0.45, brow: 0.35, open: 0.1 + 0.06 * Math.abs(Math.sin(t * 40)), gaze: [-14, 14], tilt: Math.sin(t * 38) * 1.2 });
+          X.armPose("m2aR", -22, -78, -10); X.armPose("m2aL", 22, 78, 10);
+          breathLife("br2", t, 1, 640, 1010, -1); }
+        // S3: Mia: "And it's the HAPPIEST country on Earth?!"
+        if (W(t, C[2], C[3])) { live(2, 6); snowLife("sn3a", t); snowLife("sn3b", t, 1.4);
+          const g = E3(sm(C[2], C[2] + 0.3, t));
+          pLife("m3", t, { speak: 2, stress: [H.happiest], act: 1.25, open: Math.max(talk(t, 2, 0.85), 0.5 * sm(C[2], C[2] + 0.15, t) * (1 - sm(H.and - 0.05, H.and + 0.1, t))), smile: 0.1, brow: 1.0, pupil: 1.15, gaze: [10 * g, -26 * g], tilt: -4 * g });
+          const up = E3(sm(H.happiest - 0.2, H.happiest + 0.15, t)); X.armPose("m3aR", 12 + 62 * up, 70 * up, 10 * up); X.armPose("m3aL", -12 - 62 * up, -70 * up, -10 * up);
+          breathLife("br3", t, 2, 540, 990, 1); }
+        // S4: the board: #1 HAPPIEST COUNTRY ON EARTH
+        if (W(t, C[3], C[4])) { live(3, 8); snowLife("sn4a", t); snowLife("sn4b", t, 1.4);
+          popAt("s4n", 540, 620, C[3] + 0.05, t, 0.2); fadeAt("s4w", H.country - 0.1, t, 0.2); }
+        // S5: 1 FINLAND; the nine years land one by one
+        if (W(t, C[4], C[5])) { live(4, 10); snowLife("sn5a", t); snowLife("sn5b", t, 1.4);
+          A("b5rb0", "stroke-width", (3 + 4 * sm(H.finland, H.finland + 0.3, t)).toFixed(1));
+          for (let i = 0; i < 9; i++) popAt(`s5y${i}`, 140 + (i % 5) * 200, 1270 + Math.floor(i / 5) * 120, H.nine - 0.2 + i * 0.1, t, 0.25);
+          popAt("s5x", 540, 1700, H.straight - 0.05, t, 0.2); }
+        // S6: sauna guess: steam rolls up from the stones
+        if (W(t, C[5], C[6])) { live(5, 12);
+          for (let i = 0; i < 9; i++) { const u = ((t - C[5]) * 0.55 + i / 9) % 1; A(`s6s${i}`, "cy", (920 - u * 700).toFixed(1)); A(`s6s${i}`, "cx", (860 + Math.sin(i * 2 + u * 3) * 120 - u * 220).toFixed(1)); A(`s6s${i}`, "r", (60 + u * 160).toFixed(1)); A(`s6s${i}`, "opacity", (Math.sin(Math.PI * u) * 0.8).toFixed(2)); }
+          popAt("s6c", 540, 400, H.saunas, t); pLife("p6", t, { lid: 0.85, smile: 0.7, gaze: [0, 0] }); }
+        // S7: money guess: she fans the cash out at the lens
+        if (W(t, C[6], C[7])) { live(6, 14); snowLife("sn7a", t);
+          const g = E3(sm(C[6], C[6] + 0.35, t));
+          pLife("m7", t, { speak: 4, stress: [H.money], act: 1.3, open: talk(t, 4, 0.85), smile: 0.6, brow: 0.8, gaze: [20, 6] });
+          ik("m7aR", 520 - 165 * 1.05, 850 + 395 * 1.05, 1.05, 330 - 60 * g, 1450 - 430 * g, 1, 190 - 20 * g); X.armPose("m7aL", -22, 30, 10);
+          popAt("s7c", 540, 400, H.money - 0.05, t); breathLife("br7", t, 4, 520, 980, 1); }
+        // S8: scroll to #23 UNITED STATES; GDP bars grow (US wider)
+        if (W(t, C[7], C[8])) { live(7, 16); snowLife("sn8a", t);
+          const sc = E3(sm(H.ranks - 0.2, H.twenty + 0.1, t)); T("b8list", `translate(0 ${(-400 * sc).toFixed(1)})`);
+          A("b8rb6", "stroke", sc > 0.8 ? CORAL : "#2a4a5a"); A("b8rb6", "stroke-width", (3 + 4 * sm(H.twenty - 0.1, H.twenty + 0.2, t)).toFixed(1));
+          const gu = E3(sm(H.richer - 0.2, H.richer + 0.4, t)); A("s8bu", "width", (560 * gu).toFixed(1)); A("s8bf", "width", (349 * E3(sm(H.richer, H.richer + 0.4, t))).toFixed(1));
+          A("s8tu", "opacity", sm(H.richer + 0.3, H.richer + 0.45, t).toFixed(2)); A("s8tf", "opacity", sm(H.richer + 0.4, H.richer + 0.55, t).toFixed(2)); }
+        // S9: the wallet falls from the lens into the snow; puff; mint outline
+        if (W(t, C[8], C[9])) { live(8, 18); snowLife("sn9a", t, 0.7); snowLife("sn9b", t, 0.9);
+          const u = cl((t - C[8]) / (H.wallet - 0.05 - C[8]), 0, 1), fall = 0.4 * u + 0.6 * u * u, s = 3.2 - 2.2 * fall, rot = 40 * (1 - fall);
+          A("s9w", "opacity", 1); T("s9w", `translate(${(560 + 80 * fall).toFixed(1)} ${(700 + 260 * fall).toFixed(1)})`); T("s9wr", `scale(${s.toFixed(3)}) rotate(${rot.toFixed(1)})`);
+          A("s9sh", "opacity", (0.2 + 0.8 * fall).toFixed(2));
+          for (let i = 0; i < 14; i++) { const a = i / 14 * 6.28, v = sm(H.wallet - 0.05, H.wallet + 0.45, t); A(`s9p${i}`, "cx", (640 + Math.cos(a) * (60 + 170 * v)).toFixed(1)); A(`s9p${i}`, "cy", (1000 + Math.sin(a) * (30 + 80 * v) - 60 * v).toFixed(1)); A(`s9p${i}`, "opacity", (v > 0 && v < 1 ? 0.9 * (1 - v) : 0).toFixed(2)); A(`s9p${i}`, "r", (6 + 10 * v).toFixed(1)); }
+          A("s9xr", "opacity", sm(H.wallet + 0.15, H.wallet + 0.35, t).toFixed(2)); popAt("s9c", 540, 400, H.wallet + 0.1, t); }
+        // S10: A WALLET?!
+        if (W(t, C[9], C[10])) { live(9, 20); snowLife("sn10a", t); snowLife("sn10b", t, 1.4);
+          pLife("m10", t, { speak: 7, stress: [H.wallet2], act: 1.4, open: Math.max(talk(t, 7, 1.0), 0.3), smile: -0.1, brow: 1.0, pupil: 1.2, gaze: [0, 0] });
+          const up = E3(sm(H.wallet2 - 0.15, H.wallet2 + 0.15, t)); X.armPose("m10aR", 10 + 15 * up, 125 * up, 10 * up); X.armPose("m10aL", -10 - 15 * up, -125 * up, -10 * up);
+          breathLife("br10", t, 7, 540, 1010, 1); }
+        // S11: crane over the square (sting on top)
+        if (W(t, C[10], C[11])) { live(10, 22); snowLife("sn11a", t); snowLife("sn11b", t, 1.4);
+          ["t11w1", "t11w2", "t11w3"].forEach((id, i) => X.figLife(id, t, { mode: "walk", speed: 1.0 + i * 0.1, phase: i * 1.3, flip: i === 1, smile: 0.8 })); walkX("t11", C[10]); }
+        // S12: twelve wallets drop around the city
+        if (W(t, C[11], C[12])) { live(11, 24); snowLife("sn12a", t, 0.6);
+          let n = 0; for (let i = 0; i < 12; i++) { const t0 = H.twelve - 0.35 + i * 0.11, u = sm(t0, t0 + 0.3, t); if (t >= t0 + 0.15) n++;
+            A(`s12p${i}`, "opacity", sm(t0, t0 + 0.08, t).toFixed(2)); const [x, y] = WPTS[i]; T(`s12w${i}`, `translate(${x} ${(y - 120 * (1 - E3(u))).toFixed(1)}) scale(${(1.6 - 0.6 * E3(u)).toFixed(3)})`);
+            const ru = sm(t0 + 0.25, t0 + 0.9, t); A(`s12r${i}`, "r", (30 + 70 * ru).toFixed(1)); A(`s12r${i}`, "opacity", (ru > 0 ? 1 - ru : 0).toFixed(2)); }
+          fadeAt("s12n", H.reporters + 0.2, t); setN("s12num", n); }
+        // S13: the stranger jogs up: "Hey! You dropped this!"
+        if (W(t, C[12], C[13])) { live(12, 26); snowLife("sn13a", t); snowLife("sn13b", t, 1.4);
+          const run = 1 - sm(H.thisw - 0.2, H.thisw + 0.3, t), bob = Math.abs(Math.sin(t * 9.5)) * 14 * run;
+          T("s13fg", `translate(0 ${(-bob).toFixed(1)})`);
+          pLife("g13", t, { speak: 10, stress: [H.hey, H.thisw], act: 1.2, open: talk(t, 10, 0.9), smile: 0.75, brow: 0.6, gaze: [10, 6] });
+          const g = E3(sm(H.dropped - 0.4, H.thisw, t)); ik("g13aR", 450 - 165 * 1.05, 820 + 395 * 1.05, 1.3, 400 + 170 * g, 1640 - 330 * g, 1, 200 - 20 * g);
+          X.armPose("g13aL", -10 - Math.sin(t * 9.5) * 18 * run, -30, 6); breathLife("br13", t, 10, 470, 960, 1); }
+        // S14: eleven wallets slide back; slot twelve stays empty
+        if (W(t, C[13], C[14])) { live(13, 28);
+          for (let i = 0; i < 11; i++) { const [x, y] = SLOT(i), t0 = C[13] - 0.35 + i * 0.025, u = E3(sm(t0, t0 + 0.22, t)); T(`s14w${i}`, `translate(${x} ${(y + 1300 * (1 - u)).toFixed(1)}) rotate(${(14 * (1 - u) * (i % 2 ? 1 : -1)).toFixed(1)})`); }
+          popAt("s14n", 540, 440, H.eleven + 0.05, t, 0.25); }
+        // S15: Mia shrugs in the café
+        if (W(t, C[14], C[15])) { live(14, 30);
+          pLife("m15", t, { speak: 12, stress: [H.sowhat], act: 1.1, open: talk(t, 12, 0.75), smile: 0.35, brow: -0.2, gaze: [6, 4], tilt: 5 * sm(H.sowhat - 0.2, H.sowhat + 0.1, t) });
+          const sh = E3(sm(H.sowhat - 0.25, H.sowhat + 0.05, t)); X.armPose("m15aR", 10 + 34 * sh, 84 * sh, 20 * sh); X.armPose("m15aL", -10 - 34 * sh, -84 * sh, -20 * sh);
+          for (let i = 0; i < 3; i++) { const u = ((t - C[14]) * 0.6 + i / 3) % 1; A(`s15s${i}`, "cy", (1300 - 220 * u).toFixed(1)); A(`s15s${i}`, "cx", (780 + Math.sin(u * 5 + i) * 26).toFixed(1)); A(`s15s${i}`, "r", (26 + 50 * u).toFixed(1)); A(`s15s${i}`, "opacity", (Math.sin(Math.PI * u) * 0.7).toFixed(2)); } }
+        // S16: table top: X-ray scan, balance appears over wallet and paycheck
+        if (W(t, C[15], C[16])) { live(15, 32);
+          const xr = sm(C[15] + 0.15, C[15] + 0.45, t); A("s16dark", "opacity", (0.66 * xr).toFixed(2));
+          ["w16", "e16"].forEach((id) => A(id, "filter", xr > 0.5 ? "url(#xrf)" : ""));
+          A("s16beam", "opacity", sm(H.wallet3 - 0.1, H.wallet3 + 0.2, t).toFixed(2));
+          const lift = E3(sm(H.wallet3, H.predicts, t)); T("s16wal", `translate(${(300 - 60 * lift).toFixed(1)} ${(1180 - 495 * lift).toFixed(1)}) scale(${(1 - 0.35 * lift).toFixed(3)})`); T("s16env", `translate(${(780 + 60 * lift).toFixed(1)} ${(1180 - 480 * lift).toFixed(1)}) scale(${(1 - 0.35 * lift).toFixed(3)})`);
+          popAt("s16a", 300, 1410, H.wallet3 + 0.1, t); popAt("s16b", 780, 1410, H.happiness - 0.1, t); }
+        // S17: the beam tips: expecting your wallet back outweighs a doubled income
+        if (W(t, C[16], C[17])) { live(16, 34);
+          A("s17beam", "opacity", 1); const tip = E3(sm(H.income - 0.2, H.income + 0.35, t)), a = -9 * tip; T("s17arm", `translate(540 520) rotate(${a.toFixed(2)})`);
+          T("s17pl", `translate(-300 0) rotate(${(-a).toFixed(2)})`); T("s17pr", `translate(300 0) rotate(${(-a).toFixed(2)})`);
+          popAt("s17a", 270, 1240, C[16] + 0.05, t, 0.15); popAt("s17b", 810, 1240, C[16] + 0.1, t, 0.15); popAt("s17m", 540, 360, H.income + 0.15, t);
+          A("s17envB", "opacity", sm(H.doubling, H.doubling + 0.15, t).toFixed(2)); }
+        // S18: More than DOUBLE my pay?!
+        if (W(t, C[17], C[18])) { live(17, 36);
+          pLife("m18", t, { speak: 14, stress: [H.double, H.pay], act: 1.35, open: Math.max(talk(t, 14, 0.95), 0.25), smile: 0.2, brow: 1.0, pupil: 1.2, gaze: [0, 0] });
+          const g = E3(sm(C[17], C[17] + 0.35, t)); ik("m18aR", 540 - 165 * 1.3, 800 + 395 * 1.3, 1.3, 470 + 30 * g, 1560 - 180 * g, 1, 160 + 20 * g); X.armPose("m18aL", -10, -8, 4); }
+        // S19: the world: dots bloom, 17,000, 40 countries
+        if (W(t, C[18], C[19])) { live(18, 38);
+          let shown = 0; PTS.forEach((p, i) => { const t0 = H.seventeen - 0.3 + p[2] * 1.6, u = sm(t0, t0 + 0.25, t); if (u > 0.5) shown++; A(`s19d${i}`, "r", (7 * BK(u)).toFixed(2)); });
+          fadeAt("s19a", H.seventeen - 0.15, t); setN("s19num", Math.round(17000 * E3(sm(H.seventeen - 0.1, H.wallets2, t))).toLocaleString("en-US"));
+          fadeAt("s19wl", H.wallets2 - 0.1, t); popAt("s19b", 540, 1340, H.forty - 0.05, t); }
+        // S20: wallets keep landing in the bin; the bar overtakes the ghost line
+        if (W(t, C[19], C[20])) { live(19, 40);
+          for (let i = 0; i < 14; i++) { const t0 = C[19] + 0.05 + i * 0.13, u = E3(sm(t0, t0 + 0.3, t)), r = X.rand(i + 70), x = -180 + r() * 360, y = 120 - Math.floor(i / 5) * 46 - r() * 20;
+            A(`s20w${i}`, "opacity", sm(t0, t0 + 0.05, t).toFixed(2)); A(`s20w${i}`, "transform", `translate(${x.toFixed(1)} ${(y - 260 * (1 - u)).toFixed(1)}) rotate(${(r() * 50 - 25).toFixed(1)})`); }
+          fadeAt("s20gh", C[19] + 0.1, t); fadeAt("s20ght", C[19] + 0.15, t); const b = E3(sm(H.way - 0.05, H.guessed + 0.1, t)); A("s20bar", "y", (540 - 430 * b).toFixed(1)); A("s20bar", "height", (430 * b).toFixed(1)); fadeAt("s20bt", H.guessed - 0.2, t);
+          pLife("k20", t, { smile: 0.6, gaze: [0, 20], lid: 0.1 }); }
+        // S21: the wallet opens: cash; WITH CASH beats EMPTY
+        if (W(t, C[20], C[21])) { live(20, 42);
+          const op = E3(sm(C[20] + 0.05, H.even + 0.1, t)); T("s21L", `translate(${(-30 * op).toFixed(1)} 0) scale(${(1 - 0.0 * op)} 1)`); T("s21R", `translate(${(30 * op).toFixed(1)} 0)`);
+          T("s21cash", `translate(0 ${(80 - 40 * op).toFixed(1)})`); A("s21cash", "opacity", sm(C[20] + 0.1, C[20] + 0.3, t).toFixed(2));
+          const be = E3(sm(H.even - 0.1, H.even + 0.25, t)), bc = E3(sm(H.MORE - 0.1, H.MORE + 0.35, t)); A("s21be", "y", (600 - 320 * be).toFixed(1)); A("s21be", "height", (320 * be).toFixed(1)); A("s21bc", "y", (600 - 408 * bc).toFixed(1)); A("s21bc", "height", (408 * bc).toFixed(1));
+          A("s21te", "y", (560 - 320 * be).toFixed(1)); A("s21te", "opacity", sm(H.even, H.even + 0.15, t).toFixed(2)); A("s21tc", "y", (560 - 408 * bc).toFixed(1)); A("s21tc", "opacity", sm(H.MORE + 0.1, H.MORE + 0.25, t).toFixed(2)); }
+        // S22: night: Mia pats her empty coat pocket; the stranger comes up behind her
+        if (W(t, C[21], C[22])) { live(21, 44); snowLife("sn22a", t); snowLife("sn22b", t, 1.4);
+          pLife("m22", t, { speak: 17, stress: [H.nicer], act: 1.1, open: talk(t, 17, 0.8), smile: 0.25 + 0.4 * sm(H.nicer - 0.2, H.think, t), brow: 0.6, gaze: [8, 6], tilt: -4 });
+          const pat = sm(C[21], C[21] + 0.3, t) * (1 - sm(H.strangers + 0.2, H.strangers + 0.5, t)); X.armPose("m22aR", -4 + 5 * Math.sin(t * 15) * pat, -12 - 10 * pat, -10);
+          X.armPose("m22aL", -8, -10, 4); const u = sm(C[21], C[22], t); T("s22g", `translate(${(-160 * u).toFixed(1)} ${(30 * u).toFixed(1)})`); pLife("g22", t, { smile: 0.7, gaze: [-20, 0] });
+          breathLife("br22", t, 17, 470, 975, 1); }
+        // S23: the handoff: wallet travels from his hand to hers; she lights up; pull back to the square
+        if (t >= C[22] - 0.05) { live(22, 46); snowLife("sn23a", t); snowLife("sn23b", t, 1.4);
+          const TX = 46.72, h = E3(sm(C[22], TX - 0.05, t)), back = E3(sm(TX + 0.1, TX + 0.55, t)), hold = E3(sm(TX + 0.05, TX + 0.6, t));
+          ik("g23aR", 800 - 165 * 0.82, 880 + 395 * 0.82, 0.82, 690 - 140 * h * (1 - back), 1470 - 170 * h * (1 - back), -1, 130 - 30 * h);
+          ik("m23aL", 290 + 165 * 0.85, 900 + 395 * 0.85, 0.85, 460 + 70 * h - 150 * hold, 1440 - 150 * h - 10 * hold, 1, 230 + 30 * hold);
+          A("g23wal", "opacity", t < TX ? 1 : 0); A("m23wal", "opacity", t < TX ? 0 : 1);
+          pLife("g23", t, { smile: 0.8, brow: 0.3, gaze: [-24, 8], open: 0.08, phase: 1.4 }); pLife("m23", t, { smile: 0.4 + 0.6 * sm(H.nicer2 - 0.2, H.nicer2 + 0.3, t), brow: 0.6, gaze: [24, 10], open: 0.15 * sm(H.nicer2, H.nicer2 + 0.3, t), lid: 0.1 });
+          X.armPose("m23aR", 9, 10, -6); X.armPose("g23aL", -9, -10, 6);
+          A("s23trail", "opacity", sm(H.expect - 0.2, H.expect + 0.1, t).toFixed(2)); A("s23trail", "stroke-dashoffset", (-t * 70).toFixed(1));
+          ["t23w1", "t23w2", "t23w3"].forEach((id) => A(id, "opacity", 0)); }
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
+      tl.set("#c1a", { scale: 1, opacity: 1 }, 0);
+      tl.fromTo("#c23a", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 47.7);
+      for (const at of [C[15], C[18]]) { tl.fromTo("#scan", { y: -20, opacity: 1 }, { y: 1940, opacity: 1, duration: 0.42, ease: "power1.in", immediateRender: false }, at - 0.2); tl.set("#scan", { opacity: 0 }, at + 0.23); }
+      const gr = { k: 0 };
+      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); document.getElementById("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
+      window.__timelines["main"] = tl;
+      X.tick(0);
+      tl.seek(0);
+    </script>
+  </body>
+</html>

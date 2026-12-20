@@ -1,0 +1,67 @@
+{
+  "content_id": "xr-058",
+  "repo_id": "xr058-lost-wallet-happiness",
+  "sha256": "d82244ecc5f44ce05b03aec7b116ea9c797b5e1164119721602be61bf15d275e",
+  "file_size_bytes": 76360553,
+  "duration_seconds": 49.571,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 59.974,
+  "video_bit_rate": 12185444,
+  "faststart": true,
+  "title_youtube": "Dark by 4 PM and freezing. How is Finland the happiest country?",
+  "description_youtube": "11 out of 12. That's how many wallets came back when reporters dropped them around Helsinki, and it might be the real reason Finland is the happiest country in the world, nine years running in the World Happiness Report. Not the saunas. Not the money either: the US is a lot richer and sits 23rd.\n\nThe report's researchers asked people a strange question: if you lost your wallet, would a neighbor, a stranger or the police give it back? People who say yes report a bigger boost in life satisfaction than doubling their income would predict. And in a study with 17,000 wallets in 40 countries, more came back than people expected, even more when there was cash inside.\n\nSo most of us are wrong about strangers, in the nice direction.\n\nSources:\nhttps://worldhappiness.report/ed/2025/caring-and-sharing-global-analysis-of-happiness-and-kindness/\nhttps://www.ksl.com/article/news/goodnews/a-nordic-nation-is-the-worlds-happiest-country-for-the-ninth-year-in-a-row/51590871\nhttps://pubmed.ncbi.nlm.nih.gov/31221770\nhttps://www.scientificamerican.com/article/missing-wallets-with-more-cash-are-more-likely-to-be-returned/\nhttps://newsfeed.time.com/?p=226407\nhttps://www.timeanddate.com/astronomy/finland/helsinki\nhttps://georank.org/economy/finland/united-states\n\n#happiness #finland #psychology #trust",
+  "caption_instagram": "Dark by 4 PM. Happiest country on Earth. The secret is a lost wallet. #happiness #finland",
+  "tags": [
+    "why is Finland the happiest country",
+    "happiest country in the world",
+    "World Happiness Report 2026",
+    "lost wallet experiment",
+    "social trust and happiness",
+    "Finland happiness",
+    "civic honesty study",
+    "psychology of happiness",
+    "X-Ray Everyday",
+    "animated science short"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "World Happiness Report 2025, ch. 2 'Caring and sharing': believing a lost wallet would be returned predicts a larger rise in life satisfaction than a doubling of income; actual return far above expected (40-country study ~1.8x); Nordic countries top expected and actual return",
+      "url": "https://worldhappiness.report/ed/2025/caring-and-sharing-global-analysis-of-happiness-and-kindness/"
+    },
+    {
+      "title": "KSL / AP (March 2026): World Happiness Report 2026, Finland happiest for the ninth year in a row; top 5 Finland, Iceland, Denmark, Costa Rica, Sweden; US 23rd",
+      "url": "https://www.ksl.com/article/news/goodnews/a-nordic-nation-is-the-worlds-happiest-country-for-the-ninth-year-in-a-row/51590871"
+    },
+    {
+      "title": "Cohn, Marechal, Tannenbaum & Zund (2019), Science 365:70-73, 'Civic honesty around the globe': 17,303 wallets in 355 cities of 40 countries; wallets with money returned more often (about 51% vs 40%); people and experts predicted the opposite",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31221770"
+    },
+    {
+      "title": "Scientific American (2019) on Cohn et al.: more than 17,000 wallets, 40 countries, return rose from about 40% to 51% with money",
+      "url": "https://www.scientificamerican.com/article/missing-wallets-with-more-cash-are-more-likely-to-be-returned/"
+    },
+    {
+      "title": "TIME (2013) on the Reader's Digest lost wallet test: 12 wallets per city in 16 cities; Helsinki returned 11 of 12",
+      "url": "https://newsfeed.time.com/?p=226407"
+    },
+    {
+      "title": "timeanddate.com, Helsinki: around the winter solstice sunset is about 3:12 PM (day under 6 hours) and civil twilight ends about 4:09 PM",
+      "url": "https://www.timeanddate.com/astronomy/finland/helsinki"
+    },
+    {
+      "title": "GeoRank (World Bank data), Finland vs United States: GDP per capita about $56,000 vs $90,000",
+      "url": "https://georank.org/economy/finland/united-states"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "13:12",
+  "checks_failed": []
+}
