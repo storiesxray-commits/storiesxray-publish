@@ -374,65 +374,95 @@
   // Style: sentence case, Archivo Black, white, thin black outline + soft drop shadow (no caps, no bounce).
   // Big animated key words/phrases are separate titles in Anton (class .cap .ln in the scene file).
   // window.TIMING_FULL = timing.json (written by tools/hf_build.py); window.SHOTS = [{id,start,end}].
-  // ---------- CAPTIONS v2 (owner 20/12/2026): white + celeste only, always centered, top OR bottom per shot (safe zone),
-  // important words sometimes bigger with their own entrance, numbers as digits that count up, and always legible:
-  // a soft dark halo behind the words (not a box) so text reads on bright or busy backgrounds.
-  // opt: v2:true, pos:(t)=>"top"|"bottom", keys:[words in celeste], big:[very important words, bigger], show:{word:display},
-  //      moments:[{t0, t1, value, count, prefix, suffix, label, src, extra, extra_t}] (a centered figure replaces the caption meanwhile), halo:(t)=>0..1
+  // ---------- CAPTIONS v2/v3 (owner 20/12/2026): white + celeste only, always centered, top OR bottom per shot.
+  // No halo, no data cards, no on-screen sources (sources live in the description). Legibility the way editors do it:
+  // a thin dark outline + a short tight shadow on the letters. Numbers live inside the sentence as hero words.
+  // ANTI-TEMPLATE: a repertoire of motion presets; each video gets its own mix (opt.seed = video id), so no two look alike.
+  //   line:  rise | mask | cascade | scale          (how ordinary words enter, on the exact voice timing)
+  //   key:   sweep | tracking | lift | pop          (how celeste key words light up)
+  //   big:   grow | slam | letters                  (1-2 very important words per video, bigger)
+  //   num:   roll | count | drop                    (numbers: odometer roll, count-up, digits dropping in)
+  // opt: pos:(t)=>"top"|"bottom", keys:[], big:[], show:{word:display}, seed:"xr059-...", look:{line,key,big,num}, fx:{word:{key|big|num:preset}}
   L.captions2 = (opt = {}) => {
     const tm = window.TIMING_FULL; if (!tm) return; const host = document.getElementById("subs"); if (!host) return;
-    host.removeAttribute("style"); host.id = "subs"; host.style.cssText = "position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:32;pointer-events:none";
+    host.removeAttribute("style"); host.style.cssText = "position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:32;pointer-events:none";
+    let h = 0; for (const ch of String(opt.seed || "x")) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const R = L.rand(h || 7), pick = (a) => a[Math.floor(R() * a.length)];
+    const look = Object.assign({ line: pick(["rise", "mask", "cascade", "scale"]), key: pick(["sweep", "tracking", "lift", "pop"]), big: pick(["grow", "slam", "letters"]), num: pick(["roll", "count", "drop"]) }, opt.look || {});
+    L.CAPLOOK = look;
     { const st = document.createElement("style"); st.textContent = `@font-face{font-family:"C2";src:url("assets/fonts/SpaceGrotesk-500.ttf");font-weight:500}@font-face{font-family:"C2";src:url("assets/fonts/SpaceGrotesk-700.ttf");font-weight:700}
-      .c2l{position:absolute;left:90px;width:900px;text-align:center;font-family:"C2";font-weight:500;font-size:${opt.size || 76}px;line-height:1.08;letter-spacing:-1.2px;color:#fff;opacity:0;
-        text-shadow:0 2px 2px rgba(0,0,0,.4),0 0 18px rgba(0,0,0,.45),0 6px 30px rgba(0,0,0,.5)}
-      .c2l .w{display:inline-block;white-space:pre;will-change:transform,opacity,filter}.c2l .k{font-weight:700;color:#86E8DB}.c2l .b{font-weight:700;font-size:1.42em;letter-spacing:-3px}
-      .c2h{position:absolute;border-radius:50%;background:radial-gradient(ellipse at center,rgba(3,8,16,.7) 0%,rgba(3,8,16,.45) 45%,rgba(3,8,16,0) 72%);opacity:0;pointer-events:none}
-      .c2m{position:absolute;left:0;width:1080px;text-align:center;font-family:"C2";color:#fff;opacity:0;text-shadow:0 2px 2px rgba(0,0,0,.4),0 0 18px rgba(0,0,0,.45),0 8px 34px rgba(0,0,0,.55)}`; document.head.appendChild(st); }
+      .c2l{position:absolute;left:90px;width:900px;text-align:center;font-family:"C2";font-weight:500;font-size:${opt.size || 76}px;line-height:1.1;letter-spacing:-1.2px;color:#fff;opacity:0}
+      .c2l .w,.c2l .ch{display:inline-block;white-space:pre;-webkit-text-stroke:3px rgba(8,12,20,.55);paint-order:stroke fill;text-shadow:0 3px 5px rgba(0,0,0,.45),0 1px 1px rgba(0,0,0,.5)}
+      .c2l .k,.c2l .k .ch{font-weight:700}.c2l .kc{color:#86E8DB}.c2l .b{font-weight:700;font-size:1.45em;letter-spacing:-3px}
+      .c2l .mk{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 4px 8px;margin:0 -4px -8px}
+      .c2l .sw{position:relative}.c2l .sw .ov{position:absolute;left:0;top:0;color:#86E8DB;white-space:pre}
+      .c2l .dg{display:inline-block;height:1.1em;overflow:hidden;vertical-align:top}.c2l .dg>span{display:block;line-height:1.1em}.c2l .dg .ch{display:block;height:1.1em;line-height:1.1em;-webkit-text-stroke:3px rgba(8,12,20,.55);paint-order:stroke fill;text-shadow:0 3px 5px rgba(0,0,0,.45)}`; document.head.appendChild(st); }
     const cl = (x) => Math.min(1, Math.max(0, x)), eo = (x) => 1 - Math.pow(1 - cl(x), 3), ex = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * cl(x)));
-    const keys = new Set((opt.keys || []).map((w) => w.toLowerCase().replace(/[.,!?]/g, ""))), big = new Set((opt.big || []).map((w) => w.toLowerCase().replace(/[.,!?]/g, ""))), show = opt.show || {};
+    const nset = (a) => new Set((a || []).map((w) => w.toLowerCase().replace(/[.,!?]/g, "")));
+    const keys = nset(opt.keys), big = nset(opt.big), show = opt.show || {}, fx = opt.fx || {};
     const norm = (w) => w.toLowerCase().replace(/[.,!?…:"]/g, "");
-    const chunks = [];
+    const chunks = [], seenNum = new Set();
     for (const S of tm.sentences) { let cur = [];
       const flush = () => { if (cur.length) chunks.push({ sp: S.speaker || "narrator", ws: cur }); cur = []; };
       for (const w of S.words) { let d = show[w.w] ?? show[norm(w.w)] ?? w.w; if (d === "") { if (cur.length) cur[cur.length - 1].e = w.e; continue; }
         const caps = /[A-Z]{2,}/.test(d) && d === d.toUpperCase(); if (caps) d = d.toLowerCase();
-        const n = norm(d), isBig = big.has(n) || big.has(norm(w.w)), isKey = isBig || keys.has(n) || keys.has(norm(w.w)) || caps || /\d/.test(d);
+        const n = norm(d), num = /\d/.test(d), isBig = big.has(n) || big.has(norm(w.w)), isKey = isBig || num || keys.has(n) || keys.has(norm(w.w)) || caps;
         const len = cur.map((x) => x.d).join(" ").length + d.length;
         if (cur.length && (len > (opt.chars || 26) || cur.length >= 4 || isBig)) flush();
-        cur.push({ d, s: w.s, e: w.e, k: isKey, b: isBig }); if (/[.,!?]$/.test(d) || isBig) flush(); }
+        const f = fx[w.w] || fx[n] || {};
+        const nd = num ? d.replace(/[^\d]/g, "") : null, again = num && seenNum.has(nd); if (num) seenNum.add(nd);   // a number animates only the first time it is said
+        cur.push({ d, s: w.s, e: w.e, k: isKey, b: isBig, num: num && !again, kfx: again ? "pop" : (f.key || look.key), bfx: f.big || look.big, nfx: f.num || look.num, lfx: f.line || look.line }); if (/[.,!?]$/.test(d) || isBig) flush(); }
       flush(); }
+    // build: every word is a span; the preset decides its inner structure
+    const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
     chunks.forEach((c, i) => { c.s = c.ws[0].s; c.next = chunks[i + 1] ? chunks[i + 1].ws[0].s : tm.total + 0.2;
-      const h = document.createElement("div"); h.className = "c2h"; host.appendChild(h); c.h = h;
-      const d = document.createElement("div"); d.className = "c2l";
-      c.ws.forEach((w, j) => { const sp = document.createElement("span"); sp.className = "w" + (w.k ? " k" : "") + (w.b ? " b" : ""); sp.textContent = (j ? " " : "") + w.d; d.appendChild(sp); w.el = sp; });
+      const d = mk("div", "c2l"); c.ws.forEach((w, j) => { if (j) d.appendChild(document.createTextNode(" "));
+        let el = mk("span", "w" + (w.k ? " k" : "") + (w.b ? " b" : "") + (w.k && !(w.k && w.kfx === "sweep" && !w.b && !w.num) ? " kc" : ""));
+        if (w.num && (w.nfx === "roll" || w.nfx === "drop")) { el.style.webkitTextStroke = "0"; el.style.textShadow = "none";   // digits built from per-character cells
+          w.cells = []; for (const ch of w.d) { if (/\d/.test(ch) && w.nfx === "roll") { const col = mk("span", "dg"); const inner = mk("span"); inner.style.display = "block";
+              for (let k = 0; k <= 9; k++) inner.appendChild(mk("span", "ch", String(k))); col.appendChild(inner); el.appendChild(col); w.cells.push({ inner, target: +ch }); }
+            else { const c1 = mk("span", "ch", ch); el.appendChild(c1); w.cells.push({ el: c1 }); } } }
+        else if (w.b && w.bfx === "letters" || w.lfx === "cascade" && !w.k) { w.chars = [...w.d].map((ch) => { const c1 = mk("span", "ch", ch); el.appendChild(c1); return c1; }); el.style.webkitTextStroke = "0"; el.style.textShadow = "none"; }
+        else el.textContent = w.d;
+        if (w.k && w.kfx === "sweep" && !w.b && !w.num) { el.classList.add("sw"); const ov = mk("span", "ov", w.d); el.appendChild(ov); w.ov = ov; }
+        if (w.lfx === "mask" && !w.b) { const m = mk("span", "mk"); m.appendChild(el); d.appendChild(m); } else d.appendChild(el);
+        w.el = el; });
       host.appendChild(d); c.el = d; });
-    const M = (opt.moments || []).map((m) => { const d = document.createElement("div"); d.className = "c2m";
-      d.innerHTML = `<div class="v" style="font-weight:700;font-size:${m.size || 170}px;letter-spacing:-6px;line-height:.95;color:${m.white ? "#fff" : "#86E8DB"};font-variant-numeric:tabular-nums">${m.value}</div>` +
-        (m.label ? `<div style="font-weight:500;font-size:46px;margin-top:8px">${m.label}</div>` : "") + (m.extra ? `<div class="x" style="font-weight:700;font-size:46px;color:#86E8DB;opacity:0">${m.extra}</div>` : "") +
-        (m.src ? `<div style="font-weight:500;font-size:24px;opacity:.6;margin-top:10px">${m.src}</div>` : "");
-      const h = document.createElement("div"); h.className = "c2h"; host.appendChild(h); host.appendChild(d); return Object.assign({ el: d, h, v: d.querySelector(".v"), x: d.querySelector(".x") }, m); });
-    const place = (el, h, pos, ht) => { const top = pos === "bottom" ? 1470 - ht : (typeof pos === "number" ? pos : 300); el.style.top = top + "px";
-      h.style.left = "40px"; h.style.width = "1000px"; h.style.top = (top - 90) + "px"; h.style.height = (ht + 180) + "px"; };
-    const fmt = (n) => n.toLocaleString("en-US");
+    const place = (el, pos, ht) => { el.style.top = (pos === "bottom" ? 1470 - ht : typeof pos === "number" ? pos : 300) + "px"; };
     L.CHUNKS = chunks;
     L.life((t) => {
       if (window.XR_REAL_T != null) t = window.XR_REAL_T;
       if (window.XR_CLEAN) { host.style.opacity = 0; return; }
-      const pos = opt.pos ? opt.pos(t) : "bottom", hk = opt.halo ? opt.halo(t) : 1;
-      const mOn = M.find((m) => t >= m.t0 - 0.12 && t < m.t1);
-      for (const c of chunks) { const z = c.next - 0.08, vis = !mOn && t >= c.s - 0.09 && t < z;
-        if (!vis) { c.el.style.opacity = 0; c.h.style.opacity = 0; continue; }
-        const out = t >= z - 0.1 ? cl((z - t) / 0.1) : 1; place(c.el, c.h, pos, c.el.offsetHeight || 90);
-        c.el.style.opacity = out; c.el.style.transform = `translateY(${(-8 * (1 - out)).toFixed(1)}px)`; c.h.style.opacity = (out * hk).toFixed(3);
-        for (const w of c.ws) { const p = (t - (w.s - 0.08)) / 0.26, k = eo(p); let tf = `translateY(${(16 * (1 - k)).toFixed(1)}px)`, op = cl(p * 1.7), bl = 5 * (1 - k);
-          if (w.k && !w.b) { const q = ex((t - w.s + 0.05) / 0.45); tf = `translateY(${(10 * (1 - q)).toFixed(1)}px) scale(${(0.92 + 0.08 * q).toFixed(4)})`; op = cl(q * 2); bl = 4 * (1 - q); }
-          if (w.b) { const q = ex((t - w.s + 0.06) / 0.6); tf = `scale(${(0.72 + 0.28 * q).toFixed(4)})`; op = cl(q * 2.2); bl = 9 * (1 - q); w.el.style.letterSpacing = (0.12 * (1 - q) - 0.03).toFixed(3) + "em"; }
-          w.el.style.opacity = op.toFixed(3); w.el.style.transform = tf; w.el.style.filter = bl > 0.05 ? `blur(${bl.toFixed(2)}px)` : "none"; } }
-      for (const m of M) { const on = t >= m.t0 - 0.12 && t < m.t1; if (!on) { m.el.style.opacity = 0; m.h.style.opacity = 0; continue; }
-        const u = (t - m.t0 + 0.12) / 0.45, out = cl((m.t1 - t) / 0.15), o = cl(u * 1.6) * out; place(m.el, m.h, m.pos || pos, m.el.offsetHeight || 260);
-        m.el.style.opacity = o.toFixed(3); m.h.style.opacity = (o * hk).toFixed(3); m.el.style.transform = `translateY(${(18 * (1 - eo(u))).toFixed(1)}px) scale(${(0.94 + 0.06 * ex(u)).toFixed(4)})`; m.el.style.filter = `blur(${(6 * (1 - eo(u))).toFixed(2)}px)`;
-        if (m.count != null) { const n = m.count * eo((t - m.t0 + 0.05) / (m.count > 100 ? 1.1 : 0.7)); m.v.textContent = (m.prefix || "") + fmt(m.count > 100 ? Math.round(n / 10) * 10 : Math.round(n)) + (m.suffix || ""); }
-        if (m.x && m.extra_t != null) { const q = eo((t - m.extra_t + 0.05) / 0.4); m.x.style.opacity = q.toFixed(3); m.x.style.transform = `translateY(${(10 * (1 - q)).toFixed(1)}px)`; } }
+      const pos = opt.pos ? opt.pos(t) : "bottom";
+      for (const c of chunks) { const z = c.next - 0.08, vis = t >= c.s - 0.1 && t < z;
+        if (!vis) { c.el.style.opacity = 0; continue; }
+        const out = t >= z - 0.1 ? cl((z - t) / 0.1) : 1; place(c.el, pos, c.el.offsetHeight || 90);
+        c.el.style.opacity = out; c.el.style.transform = `translateY(${(-8 * (1 - out)).toFixed(1)}px)`;
+        const bigOn = c.ws.find((w) => w.b && w.bfx === "slam" && t >= w.s - 0.06 && t < w.s + 0.5);
+        for (const w of c.ws) { const a = t - (w.s - 0.08), el = w.el; let tf = "none", op = 1, bl = 0;
+          // ordinary entrance
+          if (w.lfx === "rise") { const k = eo(a / 0.26); tf = `translateY(${(16 * (1 - k)).toFixed(1)}px)`; op = cl(a / 0.16); bl = 4 * (1 - k); }
+          if (w.lfx === "mask") { const k = eo(a / 0.32); tf = `translateY(${(105 * (1 - k)).toFixed(1)}%)`; op = a > -0.02 ? 1 : 0; }
+          if (w.lfx === "scale") { const k = eo(a / 0.3); tf = `scale(${(1.18 - 0.18 * k).toFixed(4)})`; op = cl(a / 0.18); }
+          if (w.lfx === "cascade" && !w.chars) { const k = eo(a / 0.26); tf = `translateY(${(14 * (1 - k)).toFixed(1)}px)`; op = cl(a / 0.16); }
+          if (w.lfx === "cascade" && w.chars) { op = a > -0.02 ? 1 : 0; if (w.chars) w.chars.forEach((ch, q) => { const kk = eo((a - q * 0.028) / 0.2); ch.style.opacity = cl((a - q * 0.028) / 0.12).toFixed(3); ch.style.transform = `translateY(${(14 * (1 - kk)).toFixed(1)}px)`; }); }
+          // celeste key words
+          if (w.k && !w.b && !w.num) { const q = ex((a - 0.02) / 0.5);
+            if (w.kfx === "sweep" && w.ov) { const sq = eo((a - 0.06) / 0.35); w.ov.style.clipPath = `inset(0 ${(100 * (1 - sq)).toFixed(1)}% 0 0)`; }
+            if (w.kfx === "tracking") el.style.letterSpacing = (0.25 * (1 - q) - 0.02).toFixed(3) + "em";
+            if (w.kfx === "lift") { tf = `translateY(${(-6 * Math.sin(Math.PI * cl(a / 0.45))).toFixed(1)}px)`; }
+            if (w.kfx === "pop") { tf = `scale(${(0.88 + 0.12 * q).toFixed(4)})`; op = cl(q * 2); } }
+          // the hero word
+          if (w.b && !w.num) { const q = ex((a - 0.02) / 0.6);
+            if (w.bfx === "grow") { tf = `scale(${(0.72 + 0.28 * q).toFixed(4)})`; op = cl(q * 2.2); bl = 8 * (1 - q); el.style.letterSpacing = (0.1 * (1 - q) - 0.03).toFixed(3) + "em"; }
+            if (w.bfx === "slam") { const k = ex((a - 0.02) / 0.4); tf = `scale(${(1.7 - 0.7 * k).toFixed(4)})`; op = cl(a / 0.1); bl = 10 * (1 - k); }
+            if (w.bfx === "letters" && w.chars) { op = a > -0.02 ? 1 : 0; w.chars.forEach((ch, q2) => { const kk = ex((a - q2 * 0.045) / 0.4); ch.style.opacity = cl((a - q2 * 0.045) / 0.12).toFixed(3); ch.style.transform = `translateY(${(-60 * (1 - kk)).toFixed(1)}px)`; }); } }
+          // numbers
+          if (w.num) { const big2 = w.b; if (big2 && !el.style.fontSize) el.style.fontSize = "1.45em";
+            if (w.nfx === "roll" && w.cells) { op = cl(a / 0.12); let di = 0; w.cells.forEach((cc) => { if (cc.inner) { const k = eo((a - di * 0.08) / 0.7); cc.inner.style.transform = `translateY(${(-cc.target * 1.1 * k).toFixed(3)}em)`; di++; } else cc.el.style.opacity = cl((a - 0.3) / 0.2).toFixed(3); }); }
+            if (w.nfx === "drop" && w.cells) { op = 1; w.cells.forEach((cc, q2) => { const kk = ex((a - q2 * 0.07) / 0.4), e2 = cc.el; e2.style.opacity = cl((a - q2 * 0.07) / 0.1).toFixed(3); e2.style.transform = `translateY(${(-50 * (1 - kk)).toFixed(1)}px)`; }); }
+            if (w.nfx === "count") { op = cl(a / 0.12); const m = w.d.match(/^([^\d]*)([\d,]+)(.*)$/); if (m) { const n = +m[2].replace(/,/g, ""), k = eo(a / (n > 100 ? 0.9 : 0.6)); el.firstChild.nodeValue = m[1] + Math.round(n * k).toLocaleString("en-US") + m[3]; } tf = `scale(${(0.9 + 0.1 * eo(a / 0.4)).toFixed(4)})`; } }
+          if (bigOn && !w.b) op *= 0.55;   // while a hero word slams in, the rest of the line steps back
+          el.style.opacity = op.toFixed(3); el.style.transform = tf; el.style.filter = bl > 0.05 ? `blur(${bl.toFixed(2)}px)` : "none"; } }
     });
   };
   L.captions = (opt = {}) => {

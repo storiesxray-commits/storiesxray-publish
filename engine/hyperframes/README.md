@@ -62,21 +62,22 @@ El personaje de la marca va en 3D real con `assets/x01.bundle.js` (lo copia `hf_
 - Revisar con `--stills` en `at+0.25`, `at+0.7` y `at+1.1`.
 
 ## Subtítulos v2 (20/12/2026) — `X.captions2` en `lib.js` (obligatorio en videos nuevos)
-Elegido por el dueño después de ver 6 estilos. Reemplaza a `X.captions` y al kit `XR.gfx` (descartado).
+Elegido y ajustado por el dueño el 20/12: solo blanco y celeste `#86E8DB`, Space Grotesk 500/700, siempre centrado, arriba o abajo según el plano. Sin halo, sin cajas, sin tarjetas de dato, sin fuentes en pantalla (van en la descripción). Legibilidad: contorno fino + sombra corta en la letra.
 ```js
 X.captions2({
+  seed: "xr059-mi-tema",                             // arma la combinación de animaciones de ESTE video (anti-plantilla)
   pos: (t) => (t < 7 ? "top" : "bottom"),            // por plano: arriba (y 300) o abajo (hasta y 1470), según lo que se vea
   show: { thirty: "30%", percent: "", seventeen: "17,000", thousand: "" },   // números en cifras ("" = se une a la palabra anterior)
   keys: ["salt", "weaker"],                          // en celeste (MAYÚSCULAS del guion y cifras ya van solas)
-  big: ["WEIRD!"],                                   // 1 o 2 por video: más grande, con entrada propia
-  moments: [{ t0: 9.6, t1: 11.9, value: "-30%", count: 30, prefix: "-", suffix: "%", label: "salt taste, up in the air", src: "Fraunhofer IBP", pos: "top" }],
-  halo: (t) => 1,                                    // subir en fondos claros o cargados
+  big: ["WEIRD!", "30%"],                            // 1 a 3 por video: más grandes, con entrada propia
+  look: { line: "mask", key: "sweep", big: "slam", num: "roll" },          // opcional: elegir a mano en vez de la semilla
+  fx: { "30%": { num: "drop" } },                    // opcional: una palabra con otro gesto
 });
 ```
-- Solo blanco y celeste `#86E8DB`, Space Grotesk 500/700, siempre centrado. Sin cajas, píldoras, paneles ni bordes gruesos.
-- Las palabras entran al ritmo de la voz (sube 16 px y se aclara el desenfoque); la clave entra con una escala corta; la "big" crece y aprieta el espaciado; las cifras de `moments` suben contando y reemplazan al subtítulo mientras están.
-- El halo es una sombra elíptica suave detrás del texto, no una caja. Revisar en cuadros sueltos que cada texto se lea sobre su fondo.
-- Demo: `videos/zz-captions-v2/index.html` (fragmentos de xr055–xr058).
+- **Repertorio:** entrada de palabras `rise | mask | cascade | scale` · palabra clave `sweep | tracking | lift | pop` · palabra grande `grow | slam | letters` · números `roll | count | drop`. Cada video usa una combinación distinta (no repetir la del video anterior; anotarla en `meta.json` → `experiment.caption_look`; `XR.CAPLOOK` la muestra).
+- Las palabras entran al ritmo exacto de la voz; un número se anima solo la primera vez que se dice; mientras una palabra grande entra con "slam", el resto de la línea baja un poco.
+- Revisar en cuadros sueltos que cada texto se lea sobre su fondo; si no, cambiar de lado en ese plano.
+- Demo: `videos/zz-captions-v2/` (fragmentos de xr055–xr058).
 
 ## Gráficos de estudio (20/12/2026, DESCARTADO por el dueño el mismo día; no usar) — `XR.gfx` en `lib.js`
 Pedido del dueño: "que nada delate plantilla de IA… ultra perfecto… identidad de canal". Lenguaje de noticiero/documental de alta gama. Referencia completa: `videos/zz-gfx-demo/hyperframes/index.html` (bloque "GFX v2").
