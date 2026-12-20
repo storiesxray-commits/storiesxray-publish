@@ -61,7 +61,24 @@ El personaje de la marca va en 3D real con `assets/x01.bundle.js` (lo copia `hf_
 - Momento: si el guion tiene una frase con "Stories X-Ray", la placa va sobre esa frase (dur = largo de la frase + 0,55 s, mínimo 1,8). Si no, automático desde `xr3.json` (termina cuando arranca la frase donde cierra el macroloop) o `meta.json` `"brand_sting": {"at": 31.2}`; `false` la apaga. Plan escrito en `out/<id>/sting.json`; `mix.py` le suma whoosh, golpe, zap del escaneo y blip del punto rojo.
 - Revisar con `--stills` en `at+0.25`, `at+0.7` y `at+1.1`.
 
-## Gráficos de estudio (20/12/2026) — `XR.gfx` en `lib.js`
+## Subtítulos v2 (20/12/2026) — `X.captions2` en `lib.js` (obligatorio en videos nuevos)
+Elegido por el dueño después de ver 6 estilos. Reemplaza a `X.captions` y al kit `XR.gfx` (descartado).
+```js
+X.captions2({
+  pos: (t) => (t < 7 ? "top" : "bottom"),            // por plano: arriba (y 300) o abajo (hasta y 1470), según lo que se vea
+  show: { thirty: "30%", percent: "", seventeen: "17,000", thousand: "" },   // números en cifras ("" = se une a la palabra anterior)
+  keys: ["salt", "weaker"],                          // en celeste (MAYÚSCULAS del guion y cifras ya van solas)
+  big: ["WEIRD!"],                                   // 1 o 2 por video: más grande, con entrada propia
+  moments: [{ t0: 9.6, t1: 11.9, value: "-30%", count: 30, prefix: "-", suffix: "%", label: "salt taste, up in the air", src: "Fraunhofer IBP", pos: "top" }],
+  halo: (t) => 1,                                    // subir en fondos claros o cargados
+});
+```
+- Solo blanco y celeste `#86E8DB`, Space Grotesk 500/700, siempre centrado. Sin cajas, píldoras, paneles ni bordes gruesos.
+- Las palabras entran al ritmo de la voz (sube 16 px y se aclara el desenfoque); la clave entra con una escala corta; la "big" crece y aprieta el espaciado; las cifras de `moments` suben contando y reemplazan al subtítulo mientras están.
+- El halo es una sombra elíptica suave detrás del texto, no una caja. Revisar en cuadros sueltos que cada texto se lea sobre su fondo.
+- Demo: `videos/zz-captions-v2/index.html` (fragmentos de xr055–xr058).
+
+## Gráficos de estudio (20/12/2026, DESCARTADO por el dueño el mismo día; no usar) — `XR.gfx` en `lib.js`
 Pedido del dueño: "que nada delate plantilla de IA… ultra perfecto… identidad de canal". Lenguaje de noticiero/documental de alta gama. Referencia completa: `videos/zz-gfx-demo/hyperframes/index.html` (bloque "GFX v2").
 - **Jerarquía tipográfica:** cifra en Space Grotesk 700 (`GSG`), unidad y etiqueta en Space Grotesk 500 (`GSM`), kicker y fuente en IBM Plex Mono con espaciado (`GPX`). Una sola cifra protagonista por plano.
 - **Firma del canal:** cada `stat` y `bars` lleva la regla X-Ray Mint de 72 px que termina en el punto rojo del logo (`#ff3434`); los `callout` marcan el objeto con anillo blanco y punto rojo; los `brackets` llevan el punto rojo en la esquina.
