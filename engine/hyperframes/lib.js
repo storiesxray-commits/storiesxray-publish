@@ -404,6 +404,78 @@
       el.style.transform = `scale(${(0.94 + 0.06 * k).toFixed(3)})`;
     });
   };
+
+  // ---------- GFX: designer-grade on-screen graphics (owner 20/12/2026: "que nada delate plantilla de IA… ultra perfecto… identidad de canal") ----------
+  // Broadcast / documentary language: no neon-outlined pills, no glow boxes, no bouncing pop-ins, no centered-everything.
+  // Hierarchy: figure (Space Grotesk 700) + unit/label (Space Grotesk 500) + kicker/source (IBM Plex Mono, tracked caps).
+  // Channel signature on every graphic: the X-Ray Mint rule ending in the logo's red dot. Callouts point at the real object.
+  // Text is measured after the fonts load, so wipes and panels always fit the real text (nothing gets clipped).
+  const G = (L.gfx = {});
+  G.INK = "#0b1426"; G.PAPER = "#F5F6F2"; G.MUTED = "#B4BFCC"; G.MINT = "#86E8DB"; G.RED = "#ff3434"; G.AMBER = "#ffb84d";
+  { const st = document.createElement("style"); st.textContent = `@font-face{font-family:"GSG";src:url("assets/fonts/SpaceGrotesk-700.ttf");font-weight:700}@font-face{font-family:"GSM";src:url("assets/fonts/SpaceGrotesk-500.ttf");font-weight:500}@font-face{font-family:"GPX";src:url("assets/fonts/IBMPlexMono-Bold.woff2")}`; document.head.appendChild(st); }
+  const eo = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  G.defs = () => `<filter id="gfxDrop" x="-20%" y="-40%" width="140%" height="190%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#02060c" flood-opacity=".8" result="a"/><feDropShadow in="SourceGraphic" dx="0" dy="6" stdDeviation="14" flood-color="#02060c" flood-opacity=".55" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="a"/></feMerge></filter>`;
+  { const _d = L.defs; L.defs = () => _d().replace("</defs>", G.defs() + "</defs>"); }
+  const T = (x, y, txt, o) => `<text x="${x}" y="${y}" text-anchor="${o.anchor || "start"}" font-family="${o.f || "GSG"}" font-weight="${o.w || 700}" font-size="${o.s}" fill="${o.c || G.PAPER}" letter-spacing="${o.ls ?? 0}" ${o.id ? `id="${o.id}"` : ""} ${o.panel ? "" : 'filter="url(#gfxDrop)"'}>${txt}</text>`;
+  // signature: mint rule + the logo's red dot
+  const sig = (id, x, y, a) => `<g id="${id}-sig" transform="translate(${a === "end" ? x - 92 : a === "middle" ? x - 46 : x} ${y})"><rect id="${id}-rule" width="0" height="6" fill="${G.MINT}"/><circle id="${id}-rd" cx="86" cy="3" r="0" fill="${G.RED}"/></g>`;
+  // every graphic: <g id> > [panel] + clip(wipe) > content(#id-c); G.life measures #id-c once the fonts are loaded
+  const wrap = (id, kind, o, inner, extra = "") => { G._reg[id] = Object.assign({ kind }, o);
+    return `<g id="${id}" opacity="0">${o.panel ? `<rect id="${id}-pn" x="0" y="0" width="0" height="0" rx="6" fill="${G.INK}" opacity="${o.panelOp ?? 0.9}"/>` : ""}${extra}
+      <clipPath id="${id}-cp"><rect id="${id}-cr" x="-2000" y="-2000" width="0" height="0"/></clipPath><g clip-path="url(#${id}-cp)"><g id="${id}-c">${inner}</g></g></g>`; };
+  G._reg = {};
+  // CALLOUT: ring+red dot on the object, hairline leader with one elbow, kicker + label. o: x,y (object), tx,ty (label baseline), kicker, text, s
+  G.callout = (id, o) => { const s = o.s || 54, right = o.tx >= o.x, a = right ? "start" : "end", ex = o.tx + (right ? -20 : 20), ly = o.ty - s * 0.36;
+    const len = Math.hypot(ex - o.x, ly - o.y) + Math.abs(o.tx - ex) + 10;
+    return wrap(id, "callout", { len, from: right ? "left" : "right", panel: o.panel, pad: 30 },
+      (o.kicker ? T(o.tx, o.ty - s * 1.02, o.kicker, { f: "GPX", s: 30, c: G.MINT, ls: 4, anchor: a, panel: o.panel }) : "") + T(o.tx, o.ty, o.text, { s, anchor: a, panel: o.panel }),
+      `<path id="${id}-ln" d="M${o.x} ${o.y} L${ex} ${ly} L${o.tx + (right ? -6 : 6)} ${ly}" fill="none" stroke="${G.PAPER}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${len.toFixed(0)}" stroke-dashoffset="${len.toFixed(0)}" filter="url(#gfxDrop)"/>
+       <circle id="${id}-ring" cx="${o.x}" cy="${o.y}" r="0" fill="none" stroke="${G.PAPER}" stroke-width="3" filter="url(#gfxDrop)"/><circle id="${id}-dot" cx="${o.x}" cy="${o.y}" r="0" fill="${G.RED}"/>`); };
+  // STAT: signature rule, big figure + unit on one baseline, label, source. o: x,y (figure baseline), value, unit, label, source, s, anchor, panel
+  G.stat = (id, o) => { const s = o.s || 160, a = o.anchor || "start";
+    return wrap(id, "stat", { from: a === "end" ? "right" : "left", panel: o.panel, pad: 40, a, x: o.x },
+      `<text x="${o.x}" y="${o.y}" text-anchor="${a}" ${o.panel ? "" : 'filter="url(#gfxDrop)"'}><tspan id="${id}-v" font-family="GSG" font-weight="700" font-size="${s}" fill="${G.PAPER}" letter-spacing="-3">${o.value}</tspan>${o.unit ? `<tspan font-family="GSM" font-weight="500" font-size="${Math.round(s * 0.34)}" fill="${o.uc || G.MINT}" dx="14" letter-spacing="0">${o.unit}</tspan>` : ""}</text>` +
+      (o.label ? T(o.x, o.y + 62, o.label, { f: "GSM", w: 500, s: 48, anchor: a, panel: o.panel }) : "") +
+      (o.source ? T(o.x, o.y + (o.label ? 112 : 60), o.source, { f: "GPX", s: 27, c: G.MUTED, ls: 3, anchor: a, panel: o.panel }) : ""),
+      sig(id, o.x, o.y - s * 0.86 - 24, a)); };
+  // TAG: lower-third kicker on a flat ink bar with a mint edge (or o.c for a compared value). o: x,y (baseline), text, s, anchor
+  G.tag = (id, o) => { const s = o.s || 44;
+    return wrap(id, "tag", { from: "left", panel: true, panelOp: 0.92, pad: 26, padL: 40, edge: o.c || G.MINT },
+      T(o.x, o.y, o.text, { s, anchor: o.anchor || "start", panel: true, ls: 0.5 })); };
+  // BARS: flat horizontal bars, hairline tracks, label above, value riding the bar end, source below. o: x,y,w,gap,bh,items[{label,v,text,c}],src,panel
+  G.bars = (id, o) => { const w = o.w || 760, gap = o.gap || 150, bh = o.bh || 42; let s = "";
+    o.items.forEach((it, i) => { const y = o.y + i * gap;
+      s += T(o.x, y - 20, it.label, { f: "GSM", w: 500, s: 42, panel: o.panel }) + `<rect x="${o.x}" y="${y}" width="${w}" height="${bh}" fill="#ffffff" opacity=".12"/>` +
+        `<rect id="${id}-b${i}" x="${o.x}" y="${y}" width="0" data-w="${(w * it.v).toFixed(1)}" height="${bh}" fill="${it.c || G.MINT}"/>` +
+        `<text id="${id}-t${i}" x="${o.x}" y="${y + bh - 7}" dx="16" font-family="GSG" font-weight="700" font-size="48" fill="${it.c || G.MINT}" opacity="0">${it.text}</text>`; });
+    if (o.src) s += T(o.x, o.y + gap * (o.items.length - 1) + bh + 58, o.src, { f: "GPX", s: 27, c: G.MUTED, ls: 3, panel: o.panel });
+    return wrap(id, "bars", { from: "left", panel: o.panel, pad: 44, n: o.items.length, x: o.x, w }, s, sig(id, o.x, o.y - 120, "start")); };
+  // BRACKETS: viewfinder corners around an object (replaces glowing rectangles and rings). o: x,y,w,h,k
+  G.brackets = (id, o) => { const k = o.k || 36, { x, y, w, h } = o; G._reg[id] = { kind: "brackets", cx: x + w / 2, cy: y + h / 2 };
+    return `<g id="${id}" opacity="0"><g id="${id}-in" stroke="${G.PAPER}" stroke-width="4" fill="none" stroke-linecap="square" filter="url(#gfxDrop)">
+      <path d="M${x} ${y + k} V${y} H${x + k}"/><path d="M${x + w - k} ${y} H${x + w} V${y + k}"/><path d="M${x + w} ${y + h - k} V${y + h} H${x + w - k}"/><path d="M${x + k} ${y + h} H${x} V${y + h - k}"/></g>
+      <circle cx="${x + w}" cy="${y}" r="7" fill="${G.RED}"/></g>`; };
+  // LIFE: reveal from t0 (0.45 s, ease-out, no overshoot); optional exit at t1 (0.2 s). Measures the real text once fonts are ready.
+  G.life = (id, t, t0, t1 = null, o = {}) => { const r = G._reg[id]; if (!r) return; const el = document.getElementById(id); if (!el) return;
+    const u = (t - t0) / (o.dur || 0.45), out = t1 == null ? 1 : 1 - Math.min(1, Math.max(0, (t - t1) / 0.2));
+    L.attr(id, "opacity", (t < t0 - 0.01 ? 0 : out).toFixed(3));
+    if (r.kind === "brackets") { const k = 1 + 0.1 * (1 - eo(u)); L.attr(`${id}-in`, "transform", `translate(${r.cx} ${r.cy}) scale(${k.toFixed(4)}) translate(${-r.cx} ${-r.cy})`); return; }
+    if (!document.fonts || document.fonts.status === "loaded") { const c = document.getElementById(`${id}-c`); if (c) { const bx = c.getBBox(); if (bx.width > 0) {   // re-measured every frame (counters grow): keep the widest box
+      let nb = { x: bx.x - 8, y: bx.y - 12, w: bx.width + 16, h: bx.height + 24 }; if (r.kind === "bars") nb.w = Math.max(nb.w, r.w + 190);
+      if (r.bb) { const x0 = Math.min(r.bb.x, nb.x), x1 = Math.max(r.bb.x + r.bb.w, nb.x + nb.w), y0 = Math.min(r.bb.y, nb.y), y1 = Math.max(r.bb.y + r.bb.h, nb.y + nb.h); nb = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; }
+      r.bb = nb; } } }
+    const bb = r.bb; if (!bb) return;
+    const k = eo(r.kind === "callout" ? (u - 0.4) / 0.6 : u), cr = document.getElementById(`${id}-cr`);
+    cr.setAttribute("y", bb.y); cr.setAttribute("height", bb.h); cr.setAttribute("width", (bb.w * k).toFixed(1)); cr.setAttribute("x", (r.from === "right" ? bb.x + bb.w * (1 - k) : bb.x).toFixed(1));
+    if (r.panel) { const p = r.pad, pl = r.padL || p, pn = document.getElementById(`${id}-pn`), kp = eo(u / 0.8);
+      pn.setAttribute("x", (bb.x - pl).toFixed(1)); pn.setAttribute("y", (bb.y - p * 0.6).toFixed(1)); pn.setAttribute("height", (bb.h + p * 1.2).toFixed(1)); pn.setAttribute("width", ((bb.w + pl + p) * kp).toFixed(1));
+      if (r.edge && !document.getElementById(`${id}-edge`)) pn.insertAdjacentHTML("afterend", `<rect id="${id}-edge" width="8" fill="${r.edge}"/>`);
+      if (r.edge) { const e = document.getElementById(`${id}-edge`); e.setAttribute("x", bb.x - pl); e.setAttribute("y", bb.y - p * 0.6); e.setAttribute("height", ((bb.h + p * 1.2) * eo(u / 0.3)).toFixed(1)); } }
+    const ru = document.getElementById(`${id}-rule`); if (ru) { ru.setAttribute("width", (72 * eo(u / 0.5)).toFixed(1)); L.attr(`${id}-rd`, "r", (7 * eo((u - 0.35) / 0.3)).toFixed(2)); }
+    if (r.kind === "callout") { L.attr(`${id}-ln`, "stroke-dashoffset", (r.len * (1 - eo(u / 0.5))).toFixed(1)); L.attr(`${id}-ring`, "r", (16 * eo(u / 0.3)).toFixed(2)); L.attr(`${id}-dot`, "r", (7 * eo((u - 0.1) / 0.3)).toFixed(2)); }
+    if (r.kind === "bars") for (let i = 0; i < r.n; i++) { const b = document.getElementById(`${id}-b${i}`), kk = eo((t - t0 - 0.2 - i * (o.stagger ?? 0.35)) / 0.6); const Wd = +b.dataset.w * kk;
+      b.setAttribute("width", Wd.toFixed(1)); L.attr(`${id}-t${i}`, "x", (r.x + Wd).toFixed(1)); L.attr(`${id}-t${i}`, "opacity", Math.min(1, Math.max(0, kk * 3 - 2)).toFixed(2)); }
+  };
   L.CAP_CSS = `#subs{position:absolute;left:90px;width:900px;top:1290px;z-index:32;text-align:center;font-family:"Archivo Black",sans-serif;font-size:72px;line-height:1.1;color:#fff;
     -webkit-text-stroke:9px #000;paint-order:stroke fill;text-shadow:0 6px 0 rgba(0,0,0,.55),0 0 18px rgba(0,0,0,.35);letter-spacing:.5px;white-space:nowrap}`;
 })();

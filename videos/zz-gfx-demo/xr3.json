@@ -1,0 +1,801 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md. Fill every field honestly; xr3.py check audits it.",
+ "idea_id": "",
+ "topic": "Dark by 4 PM and freezing. How is Finland the happiest country?",
+ "central_question": "How can a country that is dark by 4 PM and freezing for months be the happiest on Earth?",
+ "duration_estimated_s": 48,
+ "duration_real_s": 49.55,
+ "hook_lab": {
+  "chosen": "Pitch dark by four PM. Freezing for months.",
+  "why": "Frame 0 already shows the contradiction without sound (4 PM clock, black sky, snow, #1 HAPPIEST board, smiling passers-by); the spoken line sets up the gloom and Mia's 'HAPPIEST country on Earth?!' lands the paradox by 3 s. Architecture 'paradox' differs from xr057 (false_intuition) and xr056 (social_dilemma).",
+  "hooks": [
+   {
+    "text": "Pitch dark by four PM. Freezing for months.",
+    "architecture": "paradox"
+   },
+   {
+    "text": "The happiest country on Earth gets six hours of daylight.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "Would your lost wallet come back? Your answer predicts your happiness.",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "Reporters dropped 12 wallets in Helsinki. 11 came back.",
+    "architecture": "true_story"
+   },
+   {
+    "text": "Expecting your wallet back beats doubling your pay.",
+    "architecture": "economic_contradiction"
+   },
+   {
+    "text": "Strangers are kinder than you think. Scientists counted.",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "The richest country isn't the happiest. Not even close.",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "Drop your wallet in Helsinki and watch what happens.",
+    "architecture": "instant_experiment"
+   },
+   {
+    "text": "Wallets with cash come back MORE often. Why?",
+    "architecture": "surprising_probability"
+   },
+   {
+    "text": "Imagine a city where you never worry about losing your wallet.",
+    "architecture": "impossible_scenario"
+   },
+   {
+    "text": "The secret to happiness isn't money. It's a lost wallet.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "Finland's happiness secret was measured with 17,000 wallets.",
+    "architecture": "documented_mystery"
+   },
+   {
+    "text": "You think strangers would keep your wallet. You're wrong.",
+    "architecture": "perspective_shift"
+   },
+   {
+    "text": "America is richer and ranks 23rd. Finland ranks first.",
+    "architecture": "extreme_comparison"
+   },
+   {
+    "text": "Nine years in a row, the darkest winters win.",
+    "architecture": "emotional_inversion"
+   },
+   {
+    "text": "Remember the panic of patting an empty pocket?",
+    "architecture": "childhood_identification"
+   },
+   {
+    "text": "One question about your wallet tells scientists how happy you are.",
+    "architecture": "unsettling_reveal"
+   },
+   {
+    "text": "Saunas? Money? Neither explains the happiest country.",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "Lose your wallet in 40 countries: here's who gives it back.",
+    "architecture": "humanity_unknown"
+   },
+   {
+    "text": "The happiest people trust strangers. And strangers deserve it.",
+    "architecture": "unexpected_consequence"
+   },
+   {
+    "text": "Cold, dark, expensive coffee. And everybody's smiling. How?",
+    "architecture": "sensory_experience"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "blue-hour square, street clock at 4:00, black sky and falling snow, warm windows, the facade board with #1 HAPPIEST COUNTRY, smiling passers-by in beanies, title 4 PM. PITCH DARK.",
+  "verbal": "Narrator: Pitch dark by four PM.",
+  "audio": "sub hit on frame 0, winter wind, a distant clock bell",
+  "emotional": "gloom vs smiles: something doesn't add up",
+  "cognitive": "contradiction: dark and cold, yet #1 happiest",
+  "motion": "camera already settling down onto the square, snow falling, people walking"
+ },
+ "windows": {
+  "0-0.3": "dark square + #1 HAPPIEST board + 4 PM title read without sound",
+  "0.3-1": "'Pitch dark by four PM'",
+  "1-2": "clock at four, snow, the board",
+  "2-3": "cut to the -9°C sign and Mia shivering: 'Freezing for months'",
+  "3-5": "Mia: 'And it's the HAPPIEST country on Earth?!' (the paradox is the promise)",
+  "first_reward_s": 4.4
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "How can a dark, freezing country be the happiest on Earth?",
+   "open_s": 0.0,
+   "close_s": 46.05,
+   "promise": "the measurable secret",
+   "reward": "they expect strangers to give back a lost wallet, a belief worth more than doubling income, and strangers everywhere are kinder than we guess"
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "Which country, and is it a fluke?",
+   "open_s": 4.41,
+   "close_s": 10.4,
+   "promise": "the ranking",
+   "reward": "Finland, number one nine years straight"
+  },
+  {
+   "id": "L2",
+   "type": "conceptual",
+   "question": "Is it the saunas or the money?",
+   "open_s": 10.73,
+   "close_s": 17.1,
+   "promise": "rule out the usual answers",
+   "reward": "the US is richer and ranks 23rd: the secret is a lost wallet"
+  },
+  {
+   "id": "L3",
+   "type": "consequence",
+   "question": "What does a wallet have to do with happiness?",
+   "open_s": 17.23,
+   "close_s": 33.6,
+   "promise": "the experiment and the link",
+   "reward": "11 of 12 wallets came back in Helsinki, and expecting your wallet back predicts more happiness than doubling your income"
+  },
+  {
+   "id": "L4",
+   "type": "perspective",
+   "question": "Is that just Finland, or everyone?",
+   "open_s": 35.51,
+   "close_s": 43.3,
+   "promise": "a 40-country test",
+   "reward": "17,000 wallets: far more came back than people guessed, even more with cash"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": 0,
+   "claim": "Pitch dark by four (4) PM. Freezing for months.",
+   "source_url": "https://www.timeanddate.com/astronomy/finland/helsinki",
+   "evidence": "Helsinki around the solstice: sunset about 3:12 PM, civil twilight ends about 4:09 PM, under 6 hours of daylight; winter months below freezing",
+   "study_type": "astronomical tables",
+   "quality": "high",
+   "limitations": "'pitch dark by four' is loose: at 4 PM it is late twilight turning dark; the far north has polar night",
+   "interpretation": "winter afternoons are dark in Finland",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": 1,
+   "claim": "And it's the HAPPIEST country on Earth?!",
+   "source_url": "https://www.ksl.com/article/news/goodnews/a-nordic-nation-is-the-worlds-happiest-country-for-the-ninth-year-in-a-row/51590871",
+   "evidence": "World Happiness Report 2026 ranks Finland first",
+   "study_type": "annual survey ranking (Gallup World Poll life evaluations)",
+   "quality": "high",
+   "limitations": "'happiest' = highest average life evaluation, not mood",
+   "interpretation": "top average life satisfaction",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": 2,
+   "claim": "Finland. Number one (1), nine (9) years straight.",
+   "source_url": "https://www.ksl.com/article/news/goodnews/a-nordic-nation-is-the-worlds-happiest-country-for-the-ninth-year-in-a-row/51590871",
+   "evidence": "AP via KSL, March 2026: Finland happiest country for the ninth year in a row (2018-2026 reports)",
+   "study_type": "annual survey ranking",
+   "quality": "high",
+   "limitations": "ranks use 3-year averages",
+   "interpretation": "#1 in every report since 2018",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": 4,
+   "claim": "America's richer, and ranks twenty-third (23).",
+   "source_url": "https://georank.org/economy/finland/united-states",
+   "evidence": "GDP per capita about $90,000 (US) vs $56,000 (Finland), World Bank data via GeoRank; WHR 2026 puts the US 23rd (AP via KSL)",
+   "study_type": "national accounts + survey ranking",
+   "quality": "high",
+   "limitations": "GDP per person is an average; rank source is the 2026 report coverage",
+   "interpretation": "more money per person does not buy the top spot",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "line": 5,
+   "claim": "The secret? A lost wallet.",
+   "source_url": "https://worldhappiness.report/ed/2025/caring-and-sharing-global-analysis-of-happiness-and-kindness/",
+   "evidence": "WHR 2025 ch.2: expected wallet return is one of the strongest social predictors of life satisfaction; Nordic countries top expected and actual return",
+   "study_type": "cross-country survey analysis",
+   "quality": "good",
+   "limitations": "'the secret' is rhetorical: trust is one of several factors (income, health, support, freedom, low corruption); the wallet is the report's measure of trust",
+   "interpretation": "social trust, measured by the lost-wallet question, is a key ingredient",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium-high",
+   "status": "verified"
+  },
+  {
+   "id": "C9",
+   "line": 8,
+   "claim": "Reporters dropped twelve (12) wallets in Helsinki.",
+   "source_url": "https://newsfeed.time.com/?p=226407",
+   "evidence": "Reader's Digest 2013 lost wallet test: 12 wallets per city in 16 cities",
+   "study_type": "field test by a magazine",
+   "quality": "moderate",
+   "limitations": "small sample, one city, not peer reviewed",
+   "interpretation": "an illustration, backed by the large studies that follow",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C11",
+   "line": 10,
+   "claim": "Eleven (11) came back.",
+   "source_url": "https://newsfeed.time.com/?p=226407",
+   "evidence": "Helsinki returned 11 of 12, the best of the 16 cities",
+   "study_type": "field test by a magazine",
+   "quality": "moderate",
+   "limitations": "small sample",
+   "interpretation": "in Helsinki almost every wallet came back",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C13",
+   "line": 12,
+   "claim": "Expecting your wallet back predicts more happiness than doubling your income.",
+   "source_url": "https://worldhappiness.report/ed/2025/caring-and-sharing-global-analysis-of-happiness-and-kindness/",
+   "evidence": "WHR 2025: believing a lost wallet would be returned predicts a larger rise in life satisfaction than a doubling of income (over 0.75 points on 0-10)",
+   "study_type": "cross-sectional regression on Gallup World Poll",
+   "quality": "good",
+   "limitations": "association across people, not an experiment; said with 'predicts' on purpose",
+   "interpretation": "people who trust others are much happier, more than income differences would suggest",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium-high",
+   "status": "verified"
+  },
+  {
+   "id": "C14",
+   "line": 13,
+   "claim": "More than DOUBLE my pay?!",
+   "source_url": "https://worldhappiness.report/ed/2025/caring-and-sharing-global-analysis-of-happiness-and-kindness/",
+   "evidence": "reaction restating C13 (doubling of income)",
+   "study_type": "same as C13",
+   "quality": "good",
+   "limitations": "same as C13",
+   "interpretation": "echo of the comparison",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium-high",
+   "status": "verified"
+  },
+  {
+   "id": "C15",
+   "line": 14,
+   "claim": "Then: seventeen thousand (17,000) wallets, forty (40) countries.",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/31221770",
+   "evidence": "Cohn et al. 2019, Science: 17,303 wallets in 355 cities of 40 countries",
+   "study_type": "field experiment",
+   "quality": "high",
+   "limitations": "wallets handed to receptionists in public institutions",
+   "interpretation": "a global, controlled version of the wallet test",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C16",
+   "line": 15,
+   "claim": "Way more came back than people guessed. Even MORE with cash inside.",
+   "source_url": "https://www.scientificamerican.com/article/missing-wallets-with-more-cash-are-more-likely-to-be-returned/",
+   "evidence": "return about 40% without money vs 51% with money (Cohn 2019 via Scientific American); people and economists predicted fewer returns with money; WHR 2025: actual return about 1.8x expected in the 40-country study",
+   "study_type": "field experiment + surveys of predictions",
+   "quality": "high",
+   "limitations": "'way more' = roughly double what people expect; varies by country",
+   "interpretation": "we underestimate strangers' honesty",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C18",
+   "line": 17,
+   "claim": "Way nicer. Finns just expect it.",
+   "source_url": "https://worldhappiness.report/ed/2025/caring-and-sharing-global-analysis-of-happiness-and-kindness/",
+   "evidence": "Nordic countries rank at the top for expected wallet return (Finland 2nd-5th across neighbor, stranger and police questions)",
+   "study_type": "survey",
+   "quality": "good",
+   "limitations": "expectation levels vary by question",
+   "interpretation": "in Finland people expect honesty from others",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "medium-high",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0,
+   "t1": 2.0,
+   "sees": "square at 4 PM, #1 board, snow",
+   "hears": "'Pitch dark by four PM'",
+   "understands": "square at 4 PM, #1 board, snow",
+   "open_question": "why dark AND happiest?",
+   "new_info": "the gloom",
+   "emotion": "recognition",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "the gloom"
+  },
+  {
+   "t0": 2.0,
+   "t1": 4.3,
+   "sees": "-9°C sign frosting, Mia shivering",
+   "hears": "'Freezing for months'",
+   "understands": "-9°C sign frosting, Mia shivering",
+   "open_question": "why is everyone smiling?",
+   "new_info": "the cold",
+   "emotion": "gloom",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "the cold"
+  },
+  {
+   "t0": 4.3,
+   "t1": 5.95,
+   "sees": "Mia gasps up at the board",
+   "hears": "'HAPPIEST country on Earth?!'",
+   "understands": "Mia gasps up at the board",
+   "open_question": "which country?",
+   "new_info": "the paradox stated",
+   "emotion": "surprise",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "the paradox stated"
+  },
+  {
+   "t0": 5.95,
+   "t1": 7.68,
+   "sees": "facade board: #1 HAPPIEST COUNTRY ON EARTH",
+   "hears": "Mia finishes",
+   "understands": "facade board: #1 HAPPIEST COUNTRY ON EARTH",
+   "open_question": "which country?",
+   "new_info": "it's official",
+   "emotion": "surprise",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "it's official"
+  },
+  {
+   "t0": 7.68,
+   "t1": 10.62,
+   "sees": "1 FINLAND, years 2018-2026 pop in",
+   "hears": "'Finland. Number one, nine years straight'",
+   "understands": "1 FINLAND, years 2018-2026 pop in",
+   "open_question": "why?",
+   "new_info": "Finland, 9 years",
+   "emotion": "awe",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "Finland, 9 years"
+  },
+  {
+   "t0": 10.62,
+   "t1": 11.6,
+   "sees": "sauna, steam, a bather",
+   "hears": "'Saunas?'",
+   "understands": "sauna, steam, a bather",
+   "open_question": "is it the sauna?",
+   "new_info": "guess 1",
+   "emotion": "humor",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "guess 1"
+  },
+  {
+   "t0": 11.6,
+   "t1": 12.9,
+   "sees": "Mia fanning cash",
+   "hears": "'Money?!'",
+   "understands": "Mia fanning cash",
+   "open_question": "is it money?",
+   "new_info": "guess 2",
+   "emotion": "humor",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "guess 2"
+  },
+  {
+   "t0": 12.9,
+   "t1": 15.05,
+   "sees": "board scrolls to 23 UNITED STATES, GDP bars",
+   "hears": "'America's richer, ranks twenty-third'",
+   "understands": "board scrolls to 23 UNITED STATES, GDP bars",
+   "open_question": "then what?",
+   "new_info": "money ruled out",
+   "emotion": "surprise",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "money ruled out"
+  },
+  {
+   "t0": 15.05,
+   "t1": 17.12,
+   "sees": "wallet falls into the snow, mint outline",
+   "hears": "'The secret? A lost wallet.'",
+   "understands": "wallet falls into the snow, mint outline",
+   "open_question": "a wallet?",
+   "new_info": "the secret named",
+   "emotion": "curiosity",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "the secret named"
+  },
+  {
+   "t0": 17.12,
+   "t1": 18.45,
+   "sees": "Mia: A WALLET?!",
+   "hears": "shout",
+   "understands": "Mia: A WALLET?!",
+   "open_question": "how?",
+   "new_info": "reaction",
+   "emotion": "shock",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "reaction"
+  },
+  {
+   "t0": 18.45,
+   "t1": 20.3,
+   "sees": "crane over the square, brand sting",
+   "hears": "'This is Stories X-Ray'",
+   "understands": "crane over the square, brand sting",
+   "open_question": "how does a wallet explain it?",
+   "new_info": "brand beat",
+   "emotion": "anticipation",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "medium (brand beat; kept short and over a moving crane shot)",
+   "reward": "brand beat"
+  },
+  {
+   "t0": 20.3,
+   "t1": 22.2,
+   "sees": "sting exits over the square",
+   "hears": "'Here's what nobody tells you'",
+   "understands": "sting exits over the square",
+   "open_question": "the experiment",
+   "new_info": "promise",
+   "emotion": "anticipation",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "medium (brand beat; kept short and over a moving crane shot)",
+   "reward": "promise"
+  },
+  {
+   "t0": 22.2,
+   "t1": 24.78,
+   "sees": "bird's-eye city, 12 wallets drop with mint rings",
+   "hears": "'Reporters dropped twelve wallets in Helsinki'",
+   "understands": "bird's-eye city, 12 wallets drop with mint rings",
+   "open_question": "how many came back?",
+   "new_info": "the test",
+   "emotion": "curiosity",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "the test"
+  },
+  {
+   "t0": 24.78,
+   "t1": 26.1,
+   "sees": "stranger jogs up holding the wallet",
+   "hears": "'Hey! You dropped this!'",
+   "understands": "stranger jogs up holding the wallet",
+   "open_question": "how many?",
+   "new_info": "a return, acted",
+   "emotion": "warmth",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "a return, acted"
+  },
+  {
+   "t0": 26.1,
+   "t1": 27.55,
+   "sees": "desk: 11 slots fill, 1 empty, 11/12",
+   "hears": "'Eleven came back'",
+   "understands": "desk: 11 slots fill, 1 empty, 11/12",
+   "open_question": "so what?",
+   "new_info": "11 of 12",
+   "emotion": "surprise",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "11 of 12"
+  },
+  {
+   "t0": 27.55,
+   "t1": 29.25,
+   "sees": "café: Mia shrugs",
+   "hears": "'Cute. So what?'",
+   "understands": "café: Mia shrugs",
+   "open_question": "why does it matter?",
+   "new_info": "the skeptic's question",
+   "emotion": "doubt",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "the skeptic's question"
+  },
+  {
+   "t0": 29.25,
+   "t1": 31.3,
+   "sees": "X-ray scan of the table, balance rises",
+   "hears": "'Expecting your wallet back predicts…'",
+   "understands": "X-ray scan of the table, balance rises",
+   "open_question": "more than what?",
+   "new_info": "the link",
+   "emotion": "curiosity",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "the link"
+  },
+  {
+   "t0": 31.3,
+   "t1": 33.48,
+   "sees": "beam tips: wallet outweighs INCOME ×2",
+   "hears": "'…than doubling your income'",
+   "understands": "beam tips: wallet outweighs INCOME ×2",
+   "open_question": "really?",
+   "new_info": "the key number",
+   "emotion": "shock",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "the key number"
+  },
+  {
+   "t0": 33.48,
+   "t1": 35.4,
+   "sees": "Mia: hand to chest",
+   "hears": "'More than DOUBLE my pay?!'",
+   "understands": "Mia: hand to chest",
+   "open_question": "is it just Finland?",
+   "new_info": "reaction",
+   "emotion": "shock",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "reaction"
+  },
+  {
+   "t0": 35.4,
+   "t1": 37.4,
+   "sees": "world map, mint dots bloom, 17,000",
+   "hears": "'Then: seventeen thousand wallets'",
+   "understands": "world map, mint dots bloom, 17,000",
+   "open_question": "what happened?",
+   "new_info": "global test",
+   "emotion": "awe",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "global test"
+  },
+  {
+   "t0": 37.4,
+   "t1": 39.02,
+   "sees": "40 COUNTRIES chip, zoom to Europe",
+   "hears": "'forty countries'",
+   "understands": "40 COUNTRIES chip, zoom to Europe",
+   "open_question": "what happened?",
+   "new_info": "scale",
+   "emotion": "awe",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "scale"
+  },
+  {
+   "t0": 39.02,
+   "t1": 41.12,
+   "sees": "lost & found bin fills, bar beats PEOPLE GUESSED",
+   "hears": "'Way more came back than people guessed'",
+   "understands": "lost & found bin fills, bar beats PEOPLE GUESSED",
+   "open_question": "and with cash?",
+   "new_info": "we underestimate",
+   "emotion": "surprise",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "we underestimate"
+  },
+  {
+   "t0": 41.12,
+   "t1": 43.45,
+   "sees": "wallet opens with cash, 40% vs 51%",
+   "hears": "'Even MORE with cash inside'",
+   "understands": "wallet opens with cash, 40% vs 51%",
+   "open_question": "so people are nice?",
+   "new_info": "cash raises returns",
+   "emotion": "surprise",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "cash raises returns"
+  },
+  {
+   "t0": 43.45,
+   "t1": 45.95,
+   "sees": "night: Mia pats an empty pocket, stranger behind",
+   "hears": "'So strangers are nicer than I think?'",
+   "understands": "night: Mia pats an empty pocket, stranger behind",
+   "open_question": "will hers come back?",
+   "new_info": "the turn to her",
+   "emotion": "hope",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "the turn to her"
+  },
+  {
+   "t0": 45.95,
+   "t1": 47.7,
+   "sees": "he hands her the wallet",
+   "hears": "'Way nicer.'",
+   "understands": "he hands her the wallet",
+   "open_question": "",
+   "new_info": "payoff acted",
+   "emotion": "warmth",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "payoff acted"
+  },
+  {
+   "t0": 47.7,
+   "t1": 49.55,
+   "sees": "mint trail, title KINDER THAN YOU THINK",
+   "hears": "'Finns just expect it.'",
+   "understands": "mint trail, title KINDER THAN YOU THINK",
+   "open_question": "",
+   "new_info": "answer: they expect it",
+   "emotion": "warmth",
+   "visual_aid": "scene",
+   "device": "cut/insert",
+   "exit_risk": "low",
+   "reward": "answer: they expect it"
+  }
+ ],
+ "payoff": {
+  "type": "explanation + acted resolution",
+  "answers_macroloop": "yes: the happiest country is the one where people expect strangers to return a lost wallet, a belief that predicts more happiness than doubling income, and strangers everywhere are kinder than we guess",
+  "text": "Way nicer. Finns just expect it."
+ },
+ "rewatch": {
+  "used": false,
+  "how": ""
+ },
+ "share_reason": "It flips a cynical belief (strangers would keep your wallet) with real numbers, and the 'would yours come back?' question is fun to send to friends.",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 13,
+   "verbal_hook": 13,
+   "curiosity": 14,
+   "universal_identification": 9,
+   "originality": 8,
+   "microhook_capacity": 9,
+   "payoff": 9,
+   "educational_depth": 4,
+   "audiovisual_potential": 4,
+   "emotional_shareable": 5
+  },
+  "penalties": [
+   {
+    "reason": "'Finland is the happiest country' is widely reported every March",
+    "points": 2
+   }
+  ],
+  "total": 86
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "A ranking story can feel like news recap.",
+   "change": "Built around one concrete object (the wallet) and an experiment the viewer can picture, not the ranking."
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "The LAB item cited the BMJ 2006 'smug Danes' Christmas paper and Denmark as #1.",
+   "change": "Dropped BMJ (joke paper, overlaps xr040's expectations idea); used Finland (#1 in WHR 2026) and the report's own wallet-trust analysis; 'predicts' kept because it's a correlation."
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "First draft was 59 s with slow pauses.",
+   "change": "Cut lines and pauses, merged the global study into one line, light formant-preserving time stretch to 49.5 s; new shot every ~2 s."
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "'Bad food' in the original hook is mean and unprovable.",
+   "change": "Hook uses measurable gloom (dark by 4 PM, freezing) and lets Mia voice the contradiction."
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "'Doubling your income' comparison is abstract.",
+   "change": "X-ray balance with the wallet vs INCOME ×2 envelopes, and the beam tips on 'income'."
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "Board shots risked looking like slides.",
+   "change": "Every board sits on a real facade in the snowy square with lamps, windows and passers-by; inserts are motivated by the line."
+  },
+  {
+   "role": "identity_editor",
+   "objection": "Needs the channel's X-ray moment.",
+   "change": "Mint scan into the X-ray balance, mint rings on the city map, mint bloom on the world map and the mint trust trail at the end; brand line mid-video."
+  },
+  {
+   "role": "originality_editor",
+   "objection": "xr040 (vacation expectations) is adjacent.",
+   "change": "Different mechanism (social trust measured by wallets), different setting and ending; ideas.py check 'original'."
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "brand beat at 18-22 s (kept over a moving crane shot, 3.6 s)",
+  "dense numbers at 35-43 s (each one gets its own visual)"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "04_first_frame": "pass",
+  "05_first_second": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "17_audiovisual": "pass",
+  "18_sound": "pass",
+  "19_sync": "pass",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "22_technical": "pass",
+  "23_identity": "pass",
+  "24_final_editorial": "pass"
+ }
+}
