@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/lib.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #050506; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: #050506; }
+      .scene svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #grain { position: absolute; inset: 0; z-index: 30; opacity: .06; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 52%, rgba(0,0,0,.55) 100%); }
+      html.clean #subs, html.clean .ttl { opacity: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <svg id="gdefs" width="0" height="0" style="position:absolute"><g id="defsHost"></g>
+      <defs>
+        <filter id="mglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="b6" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="6"/></filter>
+        <filter id="spinblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.6"/></filter>
+        <filter id="fp1" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="fpb1" stdDeviation="0"/></filter>
+        <filter id="fp2" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="fpb2" stdDeviation="0"/></filter>
+        <filter id="fp3" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="fpb3" stdDeviation="0"/></filter>
+        <filter id="fp4" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="fpb4" stdDeviation="0"/></filter>
+        <filter id="fp5" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="fpb5" stdDeviation="0"/></filter>
+        <filter id="fp6" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="fpb6" stdDeviation="0"/></filter>
+        <filter id="fp7" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="fpb7" stdDeviation="0"/></filter>
+        <filter id="fp8" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="fpb8" stdDeviation="0"/></filter>
+        <filter id="fp9" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="fpb9" stdDeviation="0"/></filter>
+        <filter id="fp10" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="fpb10" stdDeviation="0"/></filter>
+        <filter id="fp11" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="fpb11" stdDeviation="0"/></filter>
+        <filter id="fp12" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="fpb12" stdDeviation="0"/></filter>
+        <filter id="fp13" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="fpb13" stdDeviation="0"/></filter>
+        <filter id="fp14" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="fpb14" stdDeviation="0"/></filter>
+        <filter id="fp15" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="fpb15" stdDeviation="0"/></filter>
+        <filter id="fp16" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur id="fpb16" stdDeviation="0"/></filter>
+        <radialGradient id="mintG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#86E8DB" stop-opacity=".55"/><stop offset="1" stop-color="#86E8DB" stop-opacity="0"/></radialGradient>
+      </defs>
+    </svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="45.95" data-width="1080" data-height="1920">
+      <div id="scenes"></div>
+      <audio id="mix" class="clip" data-start="0" data-duration="45.95" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="subs"></div>
+      <div id="vig"></div>
+      <div id="grain"></div>
+    </div>
+
+    <script>
+      const X = window.XR, T = X.tf, A = X.attr;
+      const C = [0, 2.12, 4.75, 5.85, 10.05, 13.5, 16.4, 18.0, 20.7, 23.8, 24.85, 28.8, 30.85, 34.95, 36.2, 39.25, 45.95];
+      const D = 45.95, NS = C.length - 1;
+      { let h = ""; for (let i = 0; i < NS; i++) { const n = i + 1;
+          h += `<div id="s${n}" class="clip scene" data-start="${C[i]}" data-duration="${(C[i + 1] - C[i]).toFixed(2)}" data-track-index="0"><svg viewBox="0 0 1080 1920"><g id="s${n}live"><g id="s${n}z"></g></g><g id="s${n}ui" class="ttl"></g></svg></div>`; }
+        document.getElementById("scenes").outerHTML = h; }
+      document.getElementById("defsHost").outerHTML = X.defs();
+      const H = { beat: 0.96, three: 2.17, luck: 3.57, physics: 4.17, random: 5.13, paper: 6.04, green: 6.83, zero: 7.16, n27: 8.17, forever: 9.39,
+        n1800: 10.27, engineer: 11.06, monte: 11.81, month: 13.1, balance: 14.11, numbers: 15.04, more: 15.7, those: 17.12, two: 18.07, francs: 18.52, wheels: 19.05, movable: 19.53,
+        n1961: 20.77, scientists: 21.95, computer: 22.7, shoe: 23.98, tap: 24.91, toe: 25.29, passes: 25.9, called: 26.55, zone: 27.24, n44: 27.65, edge: 28.4,
+        earpiece: 29.29, snapped: 29.97, n2004: 30.91, london: 31.46, players: 32.09, n13: 32.64, pounds: 33.61, kept: 34.4, so: 35.03, too: 35.78,
+        stories: 36.9, casinos: 39.28, ban: 39.62, rotate: 40.31, close: 41.05, nothing: 42.09, predict: 43.28, house: 44.1, wins: 44.35 };
+      // frame 0 has to read without sound: the first word is already in when the video starts
+      if (window.TIMING_FULL) TIMING_FULL.sentences[0].words[0].s = -0.3;
+      X.captions2({ seed: "xr060-beat-roulette",
+        pos: (t) => { const i = C.findIndex((c, k) => t >= c && t < C[k + 1]); return ["top", "top", "top", "top", "top", "top", "top", "top", "top", "top", "top", "top", "top", "top", "top", t < H.nothing - 0.05 ? "bottom" : "top"][Math.max(0, i)] || "top"; },
+        show: { "2.7": "2.7", percent: "%", "44": "44", "1.3": "£1.3", "1961:": "1961", "2004,": "2004" },
+        keys: ["physics", "zero", "engineer", "balance", "computer", "shoe", "snapped", "kept", "measure", "house"],
+        big: ["beat", "wins"],
+        prev: { line: "focus", key: "pop", big: "stack", num: "growcount" },
+        fx: { "1800s": { num: "drop" }, "1961": { num: "drop" }, "2004": { num: "drop" } } });
+      const MINT = "#86E8DB", SW = "#F3F5F2", RED = "#ff3434";
+      const sm = X.sm, cl = X.clamp, E3 = (x) => 1 - Math.pow(1 - cl(x, 0, 1), 3);
+      const W = (t, a, b) => t >= a - 0.05 && t < b + 0.05;
+      const img = (href, id = "", extra = "") => `<image ${id ? `id="${id}"` : ""} href="assets/${href}.png" x="0" y="0" width="1080" height="1920" preserveAspectRatio="none" ${extra}/>`;
+      // top-down wheel geometry (ortho camera: 1.95 m over 1920 px -> 984.6 px/m), centre of the frame
+      const PXM = 1920 / 1.95, CX = 540, CY = 960, R_TRACK = 0.38 * PXM, R_POCK = 0.24 * PXM, R_IN = 0.205 * PXM, R_OUT = 0.275 * PXM, R_NUM = 0.3 * PXM, POCK = 360 / 37;
+      const wedge = (r0, r1, a0, a1) => { const p = (r, a) => `${(CX + r * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(CY + r * Math.sin(a * Math.PI / 180)).toFixed(1)}`;
+        return `M${p(r0, a0)} L${p(r1, a0)} A${r1} ${r1} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${p(r1, a1)} L${p(r0, a1)} A${r0} ${r0} 0 ${a1 - a0 > 180 ? 1 : 0} 0 ${p(r0, a0)}Z`; };
+      // the top wheel built from the three Blender layers + an X-ray group that turns with the rotor
+      const topWheel = (p, base = "top_bowl", rotor = "top_rotor", ball = "top_ball") => `${img(base)}
+          <g id="${p}rot">${rotor ? img(rotor) : ""}<g id="${p}rx" opacity="0">
+            <circle cx="${CX}" cy="${CY}" r="${R_IN}" fill="none" stroke="${MINT}" stroke-width="3" filter="url(#mglow)"/><circle cx="${CX}" cy="${CY}" r="${R_OUT}" fill="none" stroke="${MINT}" stroke-width="3" filter="url(#mglow)"/>
+            ${[...Array(37)].map((_, i) => { const a = -i * POCK - POCK / 2; return `<path d="M${(CX + R_IN * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(CY + R_IN * Math.sin(a * Math.PI / 180)).toFixed(1)} L${(CX + R_NUM * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(CY + R_NUM * Math.sin(a * Math.PI / 180)).toFixed(1)}" stroke="${MINT}" stroke-width="1.6" opacity=".7"/>`; }).join("")}
+            <path id="${p}zw" d="${wedge(R_IN, R_NUM, -POCK / 2, POCK / 2)}" fill="${MINT}" fill-opacity="0" stroke="${MINT}" stroke-width="4" filter="url(#mglow)"/></g></g>
+          <g id="${p}ballg">${ball ? img(ball) : ""}</g>`;
+      // ball: rendered at angle 0 on the track; rotate + move inward to place it
+      const placeBall = (p, deg, r) => T(`${p}ballg`, `rotate(${deg.toFixed(2)} ${CX} ${CY}) translate(${(r - R_TRACK).toFixed(1)} 0)`);
+      const rotor = (p, deg) => T(`${p}rot`, `rotate(${deg.toFixed(2)} ${CX} ${CY})`);
+      // smooth spin-down: angle after t seconds starting at w0 deg/s, decaying with tau
+      const spinA = (t, w0, tau) => w0 * tau * (1 - Math.exp(-t / tau));
+
+      // FLUID CAMERA (glide on the image layer)
+      const EIOc = (x) => { x = cl(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+      const glide = (id, t, keys, dur = 0.5, ease = EIOc) => {
+        const at = (i, tt) => { if (i === 0) return keys[0].slice(1); const from = at(i - 1, keys[i][0]), d = keys[i][4] || dur, e = ease((tt - keys[i][0]) / d); return [0, 1, 2].map((j) => from[j] + (keys[i][j + 1] - from[j]) * e); };
+        let i = 0; for (let j = 0; j < keys.length; j++) if (t >= keys[j][0]) i = j;
+        const [sc, cx, cy] = at(i, t); T(id, `translate(${(540 - cx * sc).toFixed(2)} ${(960 - cy * sc).toFixed(2)}) scale(${sc.toFixed(4)})`); };
+
+      // ================= BUILD (every picture is a Blender plate) =================
+      X.put("s1z", topWheel("t1"));
+      X.put("s2z", img("hero"));
+      X.put("s3z", topWheel("t3"));
+      X.put("s4z", topWheel("t4") + `<g id="s4arc" opacity="0"><circle cx="${CX}" cy="${CY}" r="${R_NUM + 26}" fill="none" stroke="${MINT}" stroke-width="10" stroke-linecap="round" pathLength="37" stroke-dasharray="1 36" transform="rotate(-95 ${CX} ${CY})" filter="url(#mglow)"/></g>`);
+      X.put("s5z", img("mc_wide"));
+      // S6: the Monte Carlo wheel from above, the bias: a tilt line and one sector that keeps glowing
+      X.put("s6z", img("mc_top") + `<g id="s6x" opacity="0"><line x1="${CX - 470}" y1="${CY + 40}" x2="${CX + 470}" y2="${CY - 40}" stroke="${MINT}" stroke-width="3" stroke-dasharray="14 10" filter="url(#mglow)"/>
+          <path id="s6hot" d="${wedge(R_IN, R_NUM, 200, 255)}" fill="${MINT}" fill-opacity=".0" stroke="${MINT}" stroke-width="5" filter="url(#mglow)"/>
+          <ellipse id="s6path" cx="${CX - 14}" cy="${CY + 10}" rx="${R_TRACK}" ry="${R_TRACK - 22}" fill="none" stroke="${MINT}" stroke-width="2" stroke-dasharray="6 8" opacity=".8"/></g>`);
+      X.put("s7z", img("mc_coins"));
+      X.put("s8z", img("mc_coins"));
+      X.put("s8ui", `<g id="s8b" opacity="0"><g id="s8bz">${img("mc_top")}<g id="s8ring"><circle cx="${CX}" cy="${CY}" r="${(R_OUT + R_NUM) / 2}" fill="none" stroke="${MINT}" stroke-width="${R_NUM - R_OUT + 8}" stroke-opacity=".18"/>
+          ${[...Array(37)].map((_, i) => { const a = -i * POCK - POCK / 2; return `<path d="M${(CX + (R_IN - 6) * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(CY + (R_IN - 6) * Math.sin(a * Math.PI / 180)).toFixed(1)} L${(CX + (R_NUM + 6) * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(CY + (R_NUM + 6) * Math.sin(a * Math.PI / 180)).toFixed(1)}" stroke="${MINT}" stroke-width="3" filter="url(#mglow)"/>`; }).join("")}</g></g></g>`);
+      X.put("s9z", img("shoe_x"));
+      X.put("s10z", img("shoe_tap0"));
+      X.put("s11z", img("shoe_tap0"));
+      X.put("s11ui", `<g id="s11b" opacity="0"><g id="s11bz">${topWheel("t11")}<path id="s11oct" d="${wedge(R_IN - 10, R_TRACK + 40, 300, 345)}" fill="${MINT}" fill-opacity=".0" stroke="${MINT}" stroke-width="5" filter="url(#mglow)" opacity="0"/></g></g>`);
+      X.put("s12z", img("ear0") + img("ear1", "s12b", 'opacity="0"'));
+      X.put("s13z", img("ldn"));
+      X.put("s14z", img("ldn"));
+      X.put("s15z", img("hero"));
+      X.put("s16z", img("dome2"));
+      // motivated cut-ins on the spinning wheel (1961 timing, 2004 laser, casinos rotate the wheel)
+      X.put("s9ui", `<g id="s9i" opacity="0"><g id="s9iz">${img("v61")}<g id="s9ret" opacity="0"><circle cx="601" cy="709" r="46" fill="none" stroke="${MINT}" stroke-width="4" filter="url(#mglow)"/><path d="M601 643 V675 M601 743 V775 M535 709 H567 M635 709 H667" stroke="${MINT}" stroke-width="4"/></g>${[0, 1, 2, 3].map((k) => `<rect id="s9tk${k}" x="${520 + k * 44}" y="790" width="26" height="8" rx="4" fill="${MINT}" opacity="0" filter="url(#mglow)"/>`).join("")}</g></g>`);
+      X.put("s13ui", `<g id="s13i" opacity="0"><g id="s13iz">${img("laser")}<line id="s13las" x1="841" y1="1454" x2="597" y2="801" stroke="${MINT}" stroke-width="5" stroke-dasharray="26 14" filter="url(#mglow)" opacity="0"/><circle id="s13ret" cx="597" cy="801" r="38" fill="none" stroke="${MINT}" stroke-width="4" filter="url(#mglow)" opacity="0"/></g></g>`);
+      X.put("s16ui", `<g id="s16r" opacity="0"><g id="s16rz">${img("top_bowl")}<clipPath id="s16clip"><circle cx="${CX}" cy="${CY}" r="432"/></clipPath><g clip-path="url(#s16clip)"><g id="s16rw">${topWheel("t16r")}</g></g></g></g><g id="s16b" opacity="0"><g id="s16bz">${topWheel("t16")}</g></g>`);
+
+      const FPL = { 2: [0.55, "hero"], 5: [0.6, "mc_wide"], 6: [0.45, "mc_top"], 7: [0.5, "mc_coins"], 8: [0.4, "mc_coins"], 9: [0.6, "shoe_x"], 10: [0.45, "shoe_tap0"], 12: [0.5, "ear0"], 13: [0.55, "ldn"], 14: [0.4, "ldn"], 16: [0.6, "dome2"] };
+      // rack focus: a defocused copy of the same Blender plate dissolves into the sharp one as the shot opens
+      for (const n in FPL) document.getElementById(`s${n}z`).insertAdjacentHTML("beforeend", img(FPL[n][1] + "_soft", `fps${n}`, 'opacity="0"'));
+      X.life((t) => {
+        // rack focus onto the subject as each of these shots opens (the lens finds what the voice names)
+        for (const n in FPL) { const i = +n - 1; if (W(t, C[i], C[i + 1])) { const d0 = FPL[n][0], k = 1 - E3((t - C[i]) / d0); A(`fps${n}`, "opacity", (k).toFixed(3)); } }
+        const CZ = {
+          s1: [[0, 1.12, 540, 900], [0.0, 1.0, 540, 960, 2.1]],
+          s2: [[C[1], 1.0, 540, 1000], [C[1] + 0.02, 1.15, 560, 960, 1.0], [H.luck - 0.15, 1.5, 700, 1180, 0.4], [H.physics - 0.1, 1.08, 560, 980, 0.45]],
+          s3: [[C[2], 2.3, CX + R_TRACK * 0.85, CY], [C[2] + 0.02, 2.5, CX + R_TRACK * 0.8, CY + 10, 1.1]],
+          s4: [[C[3], 1.0, 540, 960], [H.green - 0.25, 1.7, CX, CY - R_POCK, 0.6], [H.n27 - 0.3, 1.05, 540, 960, 1.15], [H.forever - 0.1, 1.3, 540, 860, 0.8]],
+          s5: [[C[4], 1.0, 540, 1000], [C[4] + 0.02, 1.08, 560, 980, 0.9], [H.engineer - 0.1, 1.4, 420, 900, 0.45], [H.monte - 0.05, 1.5, 760, 1330, 1.2], [H.month - 0.1, 1.62, 780, 1360, 0.4]],
+          s6: [[C[5], 1.12, 540, 960], [C[5] + 0.02, 1.0, 540, 960, 0.5], [H.balance - 0.1, 1.5, CX - 180, CY + 160, 0.45], [H.numbers - 0.04, 1.85, CX - 200, CY + 170, 0.001], [H.numbers, 1.9, CX - 200, CY + 175, 0.5], [H.more - 0.1, 1.05, 540, 960, 0.45]],
+          s7: [[C[6], 1.12, 500, 900], [C[6] + 0.02, 1.22, 625, 1010, 0.66], [H.those - 0.04, 1.6, 560, 1060, 0.001], [H.those, 1.86, 560, 1100, 0.95]],
+          s8: [[C[7], 1.3, 600, 1000], [C[7] + 0.02, 1.0, 540, 960, 0.6], [H.francs - 0.04, 1.55, 520, 1060, 0.001], [H.francs, 1.6, 520, 1065, 0.5]],
+          s9: [[C[8], 1.0, 540, 980], [C[8] + 0.02, 1.1, 540, 1000, 0.8], [H.scientists - 0.1, 1.3, 600, 1000, 0.45], [H.computer - 0.04, 1.75, 640, 1040, 0.001], [H.computer, 1.82, 640, 1050, 0.6]],
+          s10: [[C[9], 1.35, 520, 1020], [C[9] + 0.02, 1.08, 540, 1000, 0.6]],
+          s11: [[C[10], 1.05, 540, 1000], [H.toe - 0.3, 1.3, 420, 1040, 0.4], [H.toe - 0.02, 1.75, 380, 1080, 0.001], [H.toe, 1.8, 380, 1085, 0.5]],
+          s12: [[C[11], 1.12, 482, 1063], [C[11] + 0.02, 1.5, 700, 700, 2.0]],
+          s13: [[C[12], 1.0, 540, 980], [H.london - 0.1, 1.3, 420, 720, 0.45], [H.n13 - 0.15, 1.42, 640, 1160, 0.45], [H.kept - 0.1, 1.1, 560, 1000, 0.45]],
+          s14: [[C[13], 1.6, 640, 1220], [C[13] + 0.02, 1.32, 600, 1150, 0.6]],
+          s15: [[C[14], 1.25, 560, 1000], [C[14] + 0.02, 1.0, 540, 960, 3.0]],
+          s16: [[C[15], 1.0, 540, 900], [H.ban - 0.1, 1.35, 540, 760, 0.45], [H.rotate - 0.04, 1.2, 540, 1150, 0.001], [H.rotate, 1.26, 540, 1140, 0.6], [H.close - 0.1, 1.4, 600, 1050, 1.05]],
+        };
+        for (const k in CZ) { const i = +k.slice(1) - 1; if (W(t, C[i], C[i + 1])) glide(`${k}z`, t, CZ[k]); }
+        const live = (i, seed, dr = 3) => X.travel(`s${i + 1}live`, t, [[C[i], 1.0, 540, 960], [C[i + 1], 1.01, 540, 955]], dr, seed);
+
+        // S1: frame 0: the wheel already spinning, the ball racing the other way
+        if (W(t, C[0], C[1])) { live(0, 2, 10); rotor("t1", 30 + 140 * t); placeBall("t1", 200 - 520 * t + 40 * t * t, R_TRACK); }
+        if (W(t, C[1], C[2])) { live(1, 4, 10); }
+        // S3: "It's RANDOM!": close on the pockets, the ball skipping over the frets
+        if (W(t, C[2], C[3])) { live(2, 6, 10); const u = t - C[2]; rotor("t3", 80 + 120 * u); placeBall("t3", -8 - 90 * u, R_TRACK - 90 * E3(u / 0.6) + 14 * Math.abs(Math.sin(u * 18)) * (1 - u)); }
+        // S4: the X-ray: the rotor coasts to a stop with zero at the top; zero's wedge lights; 1/37 on "2.7"
+        if (W(t, C[3], C[4])) { live(3, 8, 10); const u = t - C[3], a = -350 + 260 * (1 - Math.pow(1 - cl(u / 1.25, 0, 1), 3)) + 14 * Math.max(0, u - 1.25); rotor("t4", a); placeBall("t4", a, R_POCK + 6);
+          A("t4rx", "opacity", sm(C[3] + 0.1, C[3] + 0.5, t).toFixed(3)); A("t4zw", "fill-opacity", (0.55 * sm(H.green - 0.1, H.zero + 0.2, t)).toFixed(3));
+          A("s4arc", "opacity", sm(H.n27 - 0.1, H.n27 + 0.2, t).toFixed(3)); }
+        if (W(t, C[4], C[5])) { live(4, 10, 10); }
+        // S6: the bias: tilt line, the ball's path drifting, one sector glowing hotter and hotter
+        if (W(t, C[5], C[6])) { live(5, 12, 10); A("s6x", "opacity", sm(C[5] + 0.1, C[5] + 0.45, t).toFixed(3));
+          A("s6hot", "fill-opacity", (0.45 * sm(H.numbers - 0.2, H.more + 0.2, t)).toFixed(3)); A("s6path", "stroke-dashoffset", (-t * 60).toFixed(1)); }
+        if (W(t, C[6], C[7])) { live(6, 14, 10); }
+        // S8: francs, then the cut-in: the number ring becomes movable (the overlay slides one notch at a time)
+        if (W(t, C[7], C[8])) { live(7, 16, 10); const on = t >= H.wheels - 0.02; A("s8b", "opacity", on ? 1 : 0);
+          if (on) { glide("s8bz", t, [[H.wheels - 0.02, 1.25, 540, 960], [H.wheels, 1.12, 540, 960, 1.2]]); const k = Math.floor((t - H.movable) / 0.22); T("s8ring", `rotate(${(t < H.movable ? 0 : -POCK * Math.min(4, k + E3(((t - H.movable) % 0.22) / 0.18))).toFixed(2)} ${CX} ${CY})`); } }
+        // S9: 1961, Las Vegas: the ball is timed lap by lap (a reticle locks on, one tick per lap), then the cut to the shoe on "computer"
+        if (W(t, C[8], C[9])) { live(8, 18, 10); const on = t < H.computer - 0.02; A("s9i", "opacity", on ? 1 : 0);
+          if (on) { glide("s9iz", t, [[C[8], 1.0, 560, 900], [C[8] + 0.02, 1.12, 590, 820, 1.9]]); A("s9ret", "opacity", sm(C[8] + 0.2, C[8] + 0.4, t).toFixed(3));
+            for (let k = 0; k < 4; k++) A(`s9tk${k}`, "opacity", t >= C[8] + 0.45 + k * 0.38 ? 1 : 0); } }
+        if (W(t, C[9], C[10])) { live(9, 20, 10); }
+        // S11: the toe taps twice, then the cut-in on the table: the predicted zone lights and the ball lands in it
+        if (W(t, C[10], C[11])) { live(10, 22, 10);
+          const on = t >= H.passes - 0.02; A("s11b", "opacity", on ? 1 : 0);
+          if (on) { const u = t - H.passes; glide("s11bz", t, [[H.passes - 0.02, 1.0, 540, 960], [H.passes, 1.08, 560, 930, 1.6], [H.n44 - 0.04, 1.75, 700, 760, 0.001], [H.n44, 1.82, 700, 760, 0.8]]);
+            const ra = 60 * u * (1 - Math.min(1, u / 2.6) * 0.6); rotor("t11", 40 + ra);
+            const land = sm(H.zone - 0.6, H.zone + 0.1, t); const bA = (-140 + (-470) * Math.min(u, 1.2) + 60 * Math.max(0, u - 1.2)) * (1 - land) + (322) * land;
+            placeBall("t11", bA, R_TRACK - (R_TRACK - R_POCK - 6) * land);
+            A("s11oct", "opacity", sm(H.called - 0.1, H.called + 0.2, t).toFixed(3)); A("s11oct", "fill-opacity", (0.28 * sm(H.zone, H.zone + 0.3, t)).toFixed(3)); } }
+        // S12: the wire snaps
+        if (W(t, C[11], C[12])) { live(11, 24, 10); A("s12b", "opacity", t >= H.snapped ? 1 : 0); }
+        // S13: 2004, London: cut-in behind the phone; its laser locks on the ball
+        if (W(t, C[12], C[13])) { live(12, 26, 10); const on = t >= H.players - 0.02 && t < H.kept - 0.02; A("s13i", "opacity", on ? 1 : 0);
+          if (on) { glide("s13iz", t, [[H.players - 0.02, 1.0, 540, 960], [H.players, 1.1, 600, 1000, 2.0]]);
+            A("s13las", "opacity", sm(H.players + 0.15, H.players + 0.35, t).toFixed(3)); A("s13las", "stroke-dashoffset", (-t * 220).toFixed(1));
+            A("s13ret", "opacity", sm(H.n13 - 0.2, H.n13, t).toFixed(3)); A("s13ret", "r", (38 + 30 * (1 - sm(H.n13 - 0.2, H.n13 + 0.2, t))).toFixed(1)); } }
+        if (W(t, C[13], C[14])) { live(13, 28, 10); }
+        if (W(t, C[14], C[15])) { live(14, 30, 10); }
+        // S16: the dome watching; then the Echo Frame: the opening top view, the ball drops into zero on "wins"
+        if (t >= C[15] - 0.05) { live(15, 32, 10); const on = t >= H.nothing - 0.02; A("s16b", "opacity", on ? 1 : 0);
+          // "rotate wheels": the whole wheel turns on the table so a tilt never stays in one place
+          const ron = t >= H.rotate - 0.02 && t < H.close - 0.02; A("s16r", "opacity", ron ? 1 : 0);
+          if (ron) { const u = t - H.rotate; glide("s16rz", t, [[H.rotate - 0.02, 1.05, 540, 960], [H.rotate, 1.0, 540, 960, 0.7]]); T("s16rw", `rotate(${(-70 * E3(u / 0.72)).toFixed(2)} ${CX} ${CY})`); rotor("t16r", 10 + 40 * u); placeBall("t16r", 75 + 40 * u, R_POCK + 6); }
+          if (on) { const u = t - H.nothing; glide("s16bz", t, [[H.nothing - 0.02, 1.0, 540, 960], [H.nothing, 1.12, 540, 920, 1.9], [H.house - 0.04, 1.9, CX - R_POCK * 0.95, CY - 40, 0.001], [H.house, 2.0, CX - R_POCK, CY - 40, 1.4]]);
+            const ra = 30 + 150 * 1.1 * (1 - Math.exp(-u / 1.1)); rotor("t16", ra);
+            const land = sm(H.house - 0.55, H.wins - 0.05, t), free = 200 - 480 * u + 70 * u * u;
+            placeBall("t16", free * (1 - land) + ra * land, R_TRACK - (R_TRACK - R_POCK - 6) * land); } }
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
+      const gr = { k: 0 };
+      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); document.getElementById("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
+      window.__timelines["main"] = tl;
+      X.tick(0);
+      tl.seek(0);
+    </script>
+  </body>
+</html>

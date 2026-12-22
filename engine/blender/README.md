@@ -1,0 +1,49 @@
+# Blender-first production (dueño, 22/12/2026)
+
+> "Quiero calidad cine… usar la mayoría Blender, que sea impecable, tremendo, y hay algunas cosas puedes hacer con HyperFrames, si necesitas, pero principalmente Blender… tomate el tiempo que sea."
+
+Desde **xr060** todo video nuevo se hace así: **cada imagen del video es un render de Blender (Cycles)**. HyperFrames queda para animar esas imágenes en 2.5D, dibujar la capa X-Ray Mint, los subtítulos, la placa del logo y el armado/encode (que ya cumple QUALITY 2.0 y qa.py).
+
+## Por qué así (medido el 22/12/2026 en la máquina de las corridas: 2 CPU, 7 GB, sin GPU)
+| | segundos por cuadro 1080x1920 |
+|---|---|
+| Cycles 32–40 spp + denoise, escena completa | 200–800 |
+| EEVEE (GL por software) | ~85 |
+| Plano de Blender animado en 2.5D en HyperFrames | 0,3 |
+
+Un video entero renderizado cuadro por cuadro en Blender serían días. Por eso: **las escenas se renderizan una vez, como placas de alta calidad, separadas en capas**, y el movimiento se hace en HyperFrames (cámara con `glide`, paralaje entre capas, capas que giran o se desplazan) más inserciones de cortes. Un video con 12–16 placas lleva 2–3 h de render en total: se lanza en segundo plano (`setsid nohup`, un solo Blender a la vez) y se espera con pausas largas.
+
+## Archivos
+- `xrb.py`: kit común (materiales procedurales: `mat`, `fabric`, `wood` (tablas), `wood_grain` (veta), `xray_mat`, `haze_mat`; geometría: `box`, `sphere`, `cyl`, `drape`; luces: `area`, `point`, `spot`, `haze`; `camera` con DOF; `only()` para capas; `render(out, samples, scale, transparent, exposure, region)`). Sin assets bajados: todo por código.
+- `roulette.py` (xr060): ejemplo completo de un video. Rueda de ruleta por torno (`revolve`), mesas, fichas, monedas, zapato, auricular, salones de distintas épocas, cámara ortográfica cenital en capas (`bowl` / `rotor` / `ball`) para que HyperFrames haga girar el rotor y mover la bola en 2D sin perder el realismo.
+- `room_door.py`: piloto del cuarto con la puerta (xr059).
+- `Character` en `xrb.py`: prototipo de personaje 3D (cuerpo con skin modifier, cabeza con ojos reales). **Todavía no está a nivel de producción**: mientras tanto, elegir puestas en escena donde la historia se cuente con objetos, lugares, manos o siluetas, y si hace falta una persona, de espaldas, en contraluz o en plano detalle.
+
+## Cómo se hace un video Blender-first
+1. Guion, voz, `meta.json`, `xr3.json`, `sound.py` como siempre (NEW_VIDEO.md, SYSTEM_3). `meta.json → experiment.blender: true` y `engine_note`.
+2. **Plan de planos pensado para 2.5D**: cámara cenital ortográfica cuando algo gira o se desplaza en el plano (ruedas, mesas, mapas); planos 3/4 con DOF para "retratos" de objetos con empuje de cámara; capas `fg` / `bg` cuando hay primer plano (paralaje real); un objeto que cambia de estado = dos placas iguales con el cambio (por ejemplo el cable sano y cortado) y corte o fundido en el momento exacto de la voz.
+3. Escribir `engine/blender/<tema>.py` con una función por plano (copiar la estructura de `roulette.py`). Iterar con **previas a escala 0.4 y 12 spp** (10–40 s cada una), mirando cada una antes de la definitiva: luz motivada, exposición (AgX, empezar en −0.5), nada lavado, materiales que se lean (sin patrones repetidos de ladrillo en la madera), nada flotando (sombras de contacto, objetos apoyados).
+4. Render definitivo a `videos/<id>/hyperframes/<placa>.png` (escala 1.0–1.5 según cuánto zoom de cámara lleve, 24–40 spp + OpenImageDenoise). `hf_build.py` copia las imágenes a `assets/`.
+5. `index.html`: cada escena es `<image href="assets/<placa>.png">` dentro de `sNz` con `glide`; capas animadas con `transform`; la capa X-Ray Mint (mediciones, contornos, zonas) en SVG encima, alineada a la geometría conocida de la cámara (en cenital ortográfica: px por metro = 1920 / ortho_scale).
+6. Igual que siempre: `--stills`, un render completo, `qa.py` (dinamismo incluido), revisor independiente, `--visual-ok`, `handoff.py`, push y programación.
+
+## Trampas que ya pasaron
+- Exposición: los primeros renders salieron lavados (luz de 1000 W + AgX). Bajar luces y usar `exposure` negativa; preferir un spot que haga una "pileta" de luz sobre la acción.
+- `only()` tiene que ocultar también textos (`FONT`), metaballs y curvas, si no aparecen en las capas transparentes.
+- Metaballs: `size_x/y/z` son relativos al radio; mejor deformar una malla (el zapato salió bien desde una esfera reformada).
+- Objetos chicos sobre superficies (cordones, papeles): calcular la altura real de la superficie para que no floten.
+- La capa que gira lleva sus brillos "pegados": funciona con giro rápido o lento; evitar luces muy puntuales sobre partes metálicas de la capa que gira.
+
+## Placa de marca 3D (dueño, 22/12/2026)
+
+- `engine/blender/sting.py <A|B|C> [escala] [spp]`: la X del logo en Blender (dos cápsulas plateadas que chocan, la línea menta radiografía la mitad derecha, punto rojo, anillo del avatar, "STORIES" + "X-RAY" escaneados) y la cámara atraviesa la X. 78 cuadros a 30 fps en `out/sting/<v>/`.
+- Medido: escala 0.75 y 16 spp, 35–100 s por cuadro (≈ 1 h la variante entera). Se renderiza una vez y queda para todos los videos.
+- Codificar: renderizar también los intermedios con `--half` (f + 0,5) e intercalar 0008, 0008_5, 0009… en una secuencia a 60 fps (`ffmpeg -framerate 60 … -crf 12 -r 60 engine/blender/sting/sting_A.mp4`, empezando en el cuadro 8: los primeros 7 están vacíos). A 30 fps tartamudea dentro del video de 60 fps y además sube el umbral de cortes de `dynamics.py`; poner `dur` = duración del clip (2,35 s) para que se reproduzca a velocidad 1.
+- Uso: `meta.json` → `"brand_sting": {"blender": "A", "dur": 2.6}`. `hf_build.py` monta el clip como `<video>` a pantalla completa debajo de los subtítulos (z 31) y ajusta la velocidad a `dur`. Si el mp4 no existe, vuelve a la placa SVG. Durante la placa, los subtítulos van arriba (el logotipo ocupa el centro y abajo).
+- Rotar variantes A/B/C entre videos (anotar `experiment.brand_sting_variant`). Hoy está renderizada la A.
+
+## Trampas nuevas (22/12)
+- **Hijos de un objeto que después se mueve:** crear el padre en el origen, emparentar los hijos con su `location` local y recién al final poner `location`/`rotation` del padre. Si el padre ya estaba rotado/ubicado, los hijos pueden quedar en el origen del mundo (pasó con la pantalla del teléfono).
+- Cables: `xrb.tube(name, puntos, radio, material)` (curva bezier con bisel), nunca cilindros por tramos.
+- `roulette.py` imprime `PX <objeto> x y` (coordenadas 1080x1920) después de cada render: usarlas para alinear la capa X-Ray de HyperFrames.
+- Ruleta europea: el orden 0-32-15-19… va en sentido horario visto desde arriba (ángulos negativos en Blender).

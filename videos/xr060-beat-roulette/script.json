@@ -1,0 +1,28 @@
+{
+ "lang": "en-us",
+ "tone": "insider",
+ "voice": "xr12",
+ "seed": 6011,
+ "sentences": [
+  ["[gasps] Someone actually BEAT roulette?!", 0.08, "rae"],
+  ["Three times. Because roulette isn't luck. It's physics.", 0.08],
+  ["It's RANDOM!", 0.08, "rae"],
+  ["On paper. One green zero gives the house 2.7 percent, forever.", 0.08],
+  ["In the 1800s, an engineer studied Monte Carlo's wheels for a month.", 0.06],
+  ["One was off balance. Some numbers came up more often.", 0.08],
+  ["[shouting] And he bet on THOSE?!", 0.08, "rae"],
+  ["Two million francs. Wheels got movable parts after that.", 0.08],
+  ["1961: two scientists hid a computer in a shoe.", 0.06],
+  ["A SHOE?!", 0.08, "rae"],
+  ["Tap your toe as the ball passes, and it called the landing zone with a 44 percent edge.", 0.08],
+  ["Then the earpiece wire snapped.", 0.08],
+  ["2004, London: three players took 1.3 million pounds. And kept it.", 0.08],
+  ["[excited] So I can do it too?!", 0.08, "rae"],
+  ["You're watching Stories X-Ray. Let's X-ray the wheel.", 0.06],
+  ["Casinos ban devices, rotate wheels, close bets early. Nothing to measure, nothing to predict. The house wins. [pause]", 0.05]
+ ],
+ "cast": {"rae": "xr2"},
+ "max_gap": 0.24,
+ "max_pause": 0.26,
+ "tempo": 1.06
+}

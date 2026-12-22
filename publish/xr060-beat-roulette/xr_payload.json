@@ -1,0 +1,71 @@
+{
+  "content_id": "xr-060",
+  "repo_id": "xr060-beat-roulette",
+  "sha256": "7987a6b2a753e860fa95fc4075611f3f36ebde11d11904150db3caceaf62f3c6",
+  "file_size_bytes": 70898750,
+  "duration_seconds": 45.971,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 59.972,
+  "video_bit_rate": 12199770,
+  "faststart": true,
+  "title_youtube": "Roulette lost 3 times. Casinos had to CHANGE the wheel",
+  "description_youtube": "Can you beat roulette? On a perfect wheel, no. One green zero quietly takes 2.7 percent of everything bet on a single-zero wheel, and no betting system changes that math. But a wheel isn't math, it's wood, metal and a ball, and three times that mattered.\n\nIn the 1800s a Yorkshire mill engineer, Joseph Jagger, watched the Monte Carlo wheels for about a month, found one that wasn't spinning true and is said to have won over two million francs. Wheel makers answered with movable parts so no flaw stays in one place. In 1961 Edward Thorp and Claude Shannon built what's called the first wearable computer: a toe switch in a shoe timed the ball and the rotor, and in their tests it picked the right part of the wheel with a 44 percent edge. In Las Vegas the thin earpiece wires kept snapping. And in 2004 three players took 1.3 million pounds from a London casino and kept it, because police couldn't show they'd broken any law. How they did it is still argued about.\n\nEvery one of those wins came from measuring the wheel. That's exactly what casinos shut down now: devices are illegal in places like Nevada, wheels get checked and moved around, and bets close before the ball slows down. So the honest answer stays the same. The house wins.\n\nSources:\nhttps://en.wikipedia.org/wiki/Joseph_Jagger\nhttps://new.calderdale.gov.uk/leisure/local-history/glimpse-past/people/joseph-hobson-jagger\nhttps://www.cs.virginia.edu/~evans/thorp.pdf\nhttps://lib.uci.edu/online-exhibits/finding-edge-work-and-insights-edward-o-thorp/spin-wheel\nhttps://londonist.com/2004/12/the_ritz_casino\nhttps://bloomberg.com/features/2023-how-to-beat-roulette-gambler-figures-it-out\nhttps://wizardofodds.com/games/roulette/basics/\nhttps://www.leg.state.nv.us/nrs/nrs-465.html\n\n#roulette #physics #history #casino",
+  "caption_instagram": "Roulette lost three times. Then casinos changed the wheel. #roulette #physics",
+  "tags": [
+    "can you beat roulette",
+    "how to beat roulette",
+    "Joseph Jagger Monte Carlo",
+    "Edward Thorp Claude Shannon roulette computer",
+    "first wearable computer",
+    "roulette house edge",
+    "Ritz casino 2004",
+    "roulette physics",
+    "X-Ray Everyday",
+    "3D animated science short"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Joseph Jagger (Wikipedia): an engineer from Yorkshire studied the Monte Carlo wheels, found a biased one, and is reputed to have won over 2 million francs; the casino then changed the wheels (movable partitions)",
+      "url": "https://en.wikipedia.org/wiki/Joseph_Jagger"
+    },
+    {
+      "title": "Calderdale Council, local history: Joseph Hobson Jagger, the mill engineer who broke the bank at Monte Carlo by spotting a biased wheel",
+      "url": "https://new.calderdale.gov.uk/leisure/local-history/glimpse-past/people/joseph-hobson-jagger"
+    },
+    {
+      "title": "Edward O. Thorp, 'The Invention of the First Wearable Computer' (1998): with Claude Shannon, 1960-61; toe switch in the shoe timed ball and rotor; tones to an earpiece; expected gain +44% on the favoured octant; in Las Vegas the earpiece wires kept breaking",
+      "url": "https://www.cs.virginia.edu/~evans/thorp.pdf"
+    },
+    {
+      "title": "UC Irvine Libraries exhibit 'Finding the Edge: Edward O. Thorp', Spin the wheel: the roulette computer built with Claude Shannon",
+      "url": "https://lib.uci.edu/online-exhibits/finding-edge-work-and-insights-edward-o-thorp/spin-wheel"
+    },
+    {
+      "title": "Londonist (Dec 2004): three gamblers took £1.3m from the Ritz casino; police said there was no case and they kept the money (a laser scanner in a phone was alleged)",
+      "url": "https://londonist.com/2004/12/the_ritz_casino"
+    },
+    {
+      "title": "Bloomberg Businessweek (2023): the 2004 Ritz winners most likely predicted the ball by eye; the laser-phone story was never proven",
+      "url": "https://bloomberg.com/features/2023-how-to-beat-roulette-gambler-figures-it-out"
+    },
+    {
+      "title": "Wizard of Odds, roulette house edge: single-zero wheel 1/37 = 2.70%",
+      "url": "https://wizardofodds.com/games/roulette/basics/"
+    },
+    {
+      "title": "Nevada Revised Statutes 465.075: illegal to use or possess a device to predict outcomes or analyse probabilities in a game",
+      "url": "https://www.leg.state.nv.us/nrs/nrs-465.html"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "20:43",
+  "checks_failed": []
+}

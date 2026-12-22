@@ -28,6 +28,15 @@ def assemble(dst, clean=False):
     if not a.no_blur and 'id="root"' in html and "data-motion-blur=" not in html.split('id="root"', 1)[1].split(">", 1)[0]:
         html = html.replace('id="root"', 'id="root" data-motion-blur="on" data-motion-blur-shutter="180" data-motion-blur-events="on"', 1)
     st = None if clean or not os.path.exists(f"{OUT}/sting.json") else json.load(open(f"{OUT}/sting.json"))
+    s3d = st and st.get("blender") and f"{ROOT}/engine/blender/sting/sting_{st['blender']}.mp4"
+    if s3d and os.path.exists(s3d):   # Blender brand sting (owner 22/12/2026): a rendered clip, full frame, under the subtitles
+        rate = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", s3d], capture_output=True, text=True).stdout) / float(st["dur"])
+        vid = (f'<video id="xrsting3d" class="clip" src="assets/sting3d.mp4" muted playsinline data-start="{st["at"]}" data-duration="{st["dur"]}" '
+               f'data-playback-rate="{rate:.4f}" data-track-index="9" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:31"></video>')
+        head, tail = html.split('id="root"', 1); tag_end = tail.index(">") + 1
+        html = head + 'id="root"' + tail[:tag_end] + vid + tail[tag_end:]
+        st = None
+    elif s3d: print("WARNING: Blender sting", s3d, "missing: falling back to the SVG sting")
     if st:   # brand sting (owner 18/12/2026), drawn above the scenes and below the subtitles (#subs z-index 32)
         inj = ('<style>@font-face{font-family:"XRSG";src:url("assets/fonts/SpaceGrotesk-700.ttf");font-weight:700}'
                '@font-face{font-family:"XRAN";src:url("assets/fonts/Anton-Regular.ttf")}#xrsting{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:31;pointer-events:none;visibility:hidden}</style>'
@@ -40,6 +49,7 @@ def assemble(dst, clean=False):
             (shutil.copytree if os.path.isdir(s) else shutil.copy)(s, f"{dst}/assets/{extra}")
     shutil.copy(f"{ENG}/lib.js", f"{dst}/assets/lib.js"); shutil.copy(f"{ENG}/sting.js", f"{dst}/assets/sting.js"); shutil.copy(f"{ENG}/grain.png", f"{dst}/assets/grain.png")
     shutil.copy(f"{ENG}/hyperframes.json", f"{dst}/hyperframes.json")
+    if s3d and os.path.exists(s3d): shutil.copy(s3d, f"{dst}/assets/sting3d.mp4")
     shutil.copy(f"{ROOT}/node_modules/gsap/dist/gsap.min.js", f"{dst}/assets/gsap.min.js")
     shutil.copy(f"{ROOT}/assets/fonts/Anton-Regular.ttf", f"{dst}/assets/fonts/Anton-Regular.ttf")
     # Brand Bible (4/12/2026): X-01 3D character + brand typography

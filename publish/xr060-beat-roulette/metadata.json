@@ -1,0 +1,227 @@
+{
+  "render_style": "hyperframes",
+  "language": "en-US",
+  "category": "Education",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
+  ],
+  "series": "X-Ray Everyday",
+  "title": "Roulette lost 3 times. Casinos had to CHANGE the wheel",
+  "experiment": {
+    "engine": "hyperframes",
+    "engine_note": "Blender-first (owner 22/12/2026): every set, prop and light is a Cycles path-traced Blender plate (engine/blender/roulette.py); HyperFrames only animates the plates in 2.5D (camera, spinning rotor layer, ball layer), draws the X-ray Mint layer, captions and the sting",
+    "blender": true,
+    "universe": "X-Ray Everyday",
+    "format": "lab",
+    "lab_id": "H04",
+    "topic_type": "money-gambling-physics",
+    "duration_bucket": "long",
+    "duration_s": 45.95,
+    "x01": "none",
+    "hook_type": "impossible_win_question",
+    "technique": "Blender: top-down wheel in layers (bowl / rotor / ball) spun in 2D, 3/4 hero wheel with real motion blur, 1800s Monte Carlo salon (gaslight, ledger, gold coins), X-ray shoe with the hidden computer, snapped earpiece wire macro, 2004 London table, security dome; X-ray Mint overlays: the green zero's 1/37, the biased sector, the predicted octant; Echo Frame: the opening top view, ball lands in zero",
+    "loop": true,
+    "cta": "none",
+    "voice": "xr12",
+    "tone": "insider",
+    "opening": "topdown_wheel_spinning_ball",
+    "ending": "echo_topdown_ball_in_zero",
+    "voices": [
+      "xr12",
+      "xr2"
+    ],
+    "multi_voice": true,
+    "brand_line": "You're watching Stories X-Ray. Let's X-ray the wheel.",
+    "brand_line_family": "promesa",
+    "brand_position": "pre_payoff",
+    "voice_tempo": 1.06,
+    "brand_sting_variant": "A"
+  },
+  "description": "Can you beat roulette? On a perfect wheel, no. One green zero quietly takes 2.7 percent of everything bet on a single-zero wheel, and no betting system changes that math. But a wheel isn't math, it's wood, metal and a ball, and three times that mattered.\n\nIn the 1800s a Yorkshire mill engineer, Joseph Jagger, watched the Monte Carlo wheels for about a month, found one that wasn't spinning true and is said to have won over two million francs. Wheel makers answered with movable parts so no flaw stays in one place. In 1961 Edward Thorp and Claude Shannon built what's called the first wearable computer: a toe switch in a shoe timed the ball and the rotor, and in their tests it picked the right part of the wheel with a 44 percent edge. In Las Vegas the thin earpiece wires kept snapping. And in 2004 three players took 1.3 million pounds from a London casino and kept it, because police couldn't show they'd broken any law. How they did it is still argued about.\n\nEvery one of those wins came from measuring the wheel. That's exactly what casinos shut down now: devices are illegal in places like Nevada, wheels get checked and moved around, and bets close before the ball slows down. So the honest answer stays the same. The house wins.\n\nSources:\nhttps://en.wikipedia.org/wiki/Joseph_Jagger\nhttps://new.calderdale.gov.uk/leisure/local-history/glimpse-past/people/joseph-hobson-jagger\nhttps://www.cs.virginia.edu/~evans/thorp.pdf\nhttps://lib.uci.edu/online-exhibits/finding-edge-work-and-insights-edward-o-thorp/spin-wheel\nhttps://londonist.com/2004/12/the_ritz_casino\nhttps://bloomberg.com/features/2023-how-to-beat-roulette-gambler-figures-it-out\nhttps://wizardofodds.com/games/roulette/basics/\nhttps://www.leg.state.nv.us/nrs/nrs-465.html\n\n#roulette #physics #history #casino",
+  "tags": [
+    "can you beat roulette",
+    "how to beat roulette",
+    "Joseph Jagger Monte Carlo",
+    "Edward Thorp Claude Shannon roulette computer",
+    "first wearable computer",
+    "roulette house edge",
+    "Ritz casino 2004",
+    "roulette physics",
+    "X-Ray Everyday",
+    "3D animated science short"
+  ],
+  "pinned_comment": "My take: that shoe computer is peak 1961. Brilliant math, beaten by one loose wire.",
+  "caption_instagram": "Roulette lost three times. Then casinos changed the wheel. #roulette #physics",
+  "human_angle": "Instead of a 'betting system' video, it shows why roulette is physics, not luck: the 2.7% edge assumes a perfect wheel, and the only documented wins (a biased Monte Carlo wheel, Thorp and Shannon's shoe computer with a 44% edge in tests, the unproven 2004 London win) all came from measuring the wheel, which is exactly what casinos now stop.",
+  "promise_check": "0:00 the spinning wheel + 'Someone actually BEAT roulette?!' (title: roulette lost 3 times, casinos changed the wheel); 0:06-0:10 why it should be unbeatable (green zero, 2.7%); 0:10-0:21 case 1, the off-balance Monte Carlo wheel, 2 million francs, wheels got movable parts; 0:21-0:30 case 2, the computer in a shoe, 44% edge, the snapped wire; 0:31-0:35 case 3, London 2004, £1.3m kept; 0:39-0:45 what casinos changed, the house wins.",
+  "sources": [
+    {
+      "title": "Joseph Jagger (Wikipedia): an engineer from Yorkshire studied the Monte Carlo wheels, found a biased one, and is reputed to have won over 2 million francs; the casino then changed the wheels (movable partitions)",
+      "url": "https://en.wikipedia.org/wiki/Joseph_Jagger"
+    },
+    {
+      "title": "Calderdale Council, local history: Joseph Hobson Jagger, the mill engineer who broke the bank at Monte Carlo by spotting a biased wheel",
+      "url": "https://new.calderdale.gov.uk/leisure/local-history/glimpse-past/people/joseph-hobson-jagger"
+    },
+    {
+      "title": "Edward O. Thorp, 'The Invention of the First Wearable Computer' (1998): with Claude Shannon, 1960-61; toe switch in the shoe timed ball and rotor; tones to an earpiece; expected gain +44% on the favoured octant; in Las Vegas the earpiece wires kept breaking",
+      "url": "https://www.cs.virginia.edu/~evans/thorp.pdf"
+    },
+    {
+      "title": "UC Irvine Libraries exhibit 'Finding the Edge: Edward O. Thorp', Spin the wheel: the roulette computer built with Claude Shannon",
+      "url": "https://lib.uci.edu/online-exhibits/finding-edge-work-and-insights-edward-o-thorp/spin-wheel"
+    },
+    {
+      "title": "Londonist (Dec 2004): three gamblers took £1.3m from the Ritz casino; police said there was no case and they kept the money (a laser scanner in a phone was alleged)",
+      "url": "https://londonist.com/2004/12/the_ritz_casino"
+    },
+    {
+      "title": "Bloomberg Businessweek (2023): the 2004 Ritz winners most likely predicted the ball by eye; the laser-phone story was never proven",
+      "url": "https://bloomberg.com/features/2023-how-to-beat-roulette-gambler-figures-it-out"
+    },
+    {
+      "title": "Wizard of Odds, roulette house edge: single-zero wheel 1/37 = 2.70%",
+      "url": "https://wizardofodds.com/games/roulette/basics/"
+    },
+    {
+      "title": "Nevada Revised Statutes 465.075: illegal to use or possess a device to predict outcomes or analyse probabilities in a game",
+      "url": "https://www.leg.state.nv.us/nrs/nrs-465.html"
+    }
+  ],
+  "sensitive_review": "Gambling: the video never encourages betting. It explains why roulette has a fixed house edge (2.7% on a single-zero wheel), shows the three historical exceptions as physics stories (a biased wheel, a measured prediction, an unproven 2004 case), and ends with what casinos do today (devices banned, wheels rotated and checked, bets closed earlier) and 'the house wins'. No system, tip or call to play.",
+  "qa_words_ok": [
+    "rae",
+    "jagger",
+    "thorp",
+    "shannon",
+    "ritz",
+    "calderdale",
+    "londonist",
+    "francs",
+    "las"
+  ],
+  "writing": {
+    "title_form": "MAYÚSCULA",
+    "desc_form": "(d) explicación charlada en 3 párrafos",
+    "desc_len": "larga",
+    "pinned_type": "opinión"
+  },
+  "brand": {
+    "score": 91,
+    "x01": "none",
+    "narrator": "xr12",
+    "voices": {
+      "narrator": "xr12",
+      "rae": "xr2"
+    },
+    "palette": "casino night: deep felt green, mahogany, chrome, red and black pockets under a warm key light; 1800s amber gaslight; X-Ray Mint for the measurements",
+    "score_detail": {
+      "novelty": 4
+    }
+  },
+  "everyday": {
+    "concept": "Roulette's 2.7% house edge assumes a perfect random wheel. Three times the wheel wasn't: a biased wheel at Monte Carlo (Jagger), a shoe computer that timed the ball (Thorp & Shannon, +44% expected), and a 2004 London win nobody could prove was cheating. Casinos answered by changing wheels, banning devices and closing bets earlier.",
+    "question": "Can you actually beat roulette?",
+    "phenomenon": "Roulette physics, wheel bias and ball prediction vs the house edge",
+    "evidence": [
+      "https://en.wikipedia.org/wiki/Joseph_Jagger",
+      "https://new.calderdale.gov.uk/leisure/local-history/glimpse-past/people/joseph-hobson-jagger",
+      "https://www.cs.virginia.edu/~evans/thorp.pdf"
+    ],
+    "closing_line": "The house wins.",
+    "human_angle": "Roulette isn't luck, it's physics; casinos win by making sure nobody can measure it."
+  },
+  "seo": {
+    "keyword": "can you beat roulette",
+    "playlist": "X-Ray Everyday: your brain vs everyday life",
+    "questions": [
+      {
+        "q": "Can you beat roulette?",
+        "a": "Not on a fair wheel: the single zero gives the house a 2.7% edge on every bet. The documented exceptions exploited physics (a biased wheel, predicting the ball), and casinos now prevent that."
+      },
+      {
+        "q": "Who beat roulette at Monte Carlo?",
+        "a": "Joseph Jagger, a Yorkshire mill engineer, is said to have won over 2 million francs from a biased wheel in the 1800s."
+      },
+      {
+        "q": "What was Thorp and Shannon's roulette computer?",
+        "a": "A wearable computer (1961) with a toe switch that timed the ball and rotor; in tests it gave a +44% expected gain on the predicted octant."
+      }
+    ],
+    "title_alts": [
+      "Can you actually beat roulette? 3 people did",
+      "How a shoe computer beat roulette in 1961"
+    ]
+  },
+  "brand_sting": {
+    "dur": 1.88,
+    "blender": "A"
+  },
+  "thumbnail": {
+    "time": 3.0,
+    "zoom": 1.08,
+    "focus": [
+      0.5,
+      0.55
+    ],
+    "protect": [
+      200,
+      760,
+      900,
+      1500
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "glow": false,
+    "font": "anton",
+    "tilt": -3,
+    "text_y": 260,
+    "band": 0,
+    "lines": [
+      {
+        "text": "IT LOST"
+      },
+      {
+        "text": "3 TIMES",
+        "color": "#86E8DB"
+      }
+    ],
+    "variants": [
+      {},
+      {
+        "lines": [
+          {
+            "text": "BEAT"
+          },
+          {
+            "text": "ROULETTE?",
+            "color": "#86E8DB"
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "text": "NOT"
+          },
+          {
+            "text": "LUCK",
+            "color": "#86E8DB"
+          }
+        ]
+      }
+    ],
+    "pick": 0,
+    "saturation": 1.05,
+    "contrast": 1.06,
+    "design_note": "Family: real frame + thick text + one accent. Element for this topic: the Blender hero wheel spinning with motion blur and the green zero, text on top in Anton tilted -3 (xr059 Anton low -2, xr058 Space Grotesk low +3). No glow."
+  },
+  "id": "xr060-beat-roulette",
+  "duration_s": 45.97,
+  "status": "ready",
+  "publish_time_local": "20:43"
+}
