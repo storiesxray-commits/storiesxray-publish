@@ -1,0 +1,119 @@
+{
+ "voice": "xr10",
+ "tone": "awe",
+ "cast": {
+  "you": "xr2"
+ },
+ "max_gap": 0.45,
+ "sentences": [
+  [
+   "Fifty thousand years ago. Mountains, in what's now Iraq. There's a fire in that cave, and people around it.",
+   0.35
+  ],
+  [
+   "[relieved] Finally. People.",
+   0.35,
+   "you"
+  ],
+  [
+   "Almost. They're Neanderthals. Another kind of human. So here's the question: are you in danger?",
+   0.35
+  ],
+  [
+   "[whispers] Obviously!",
+   0.35,
+   "you"
+  ],
+  [
+   "Then watch the man by the wall. He can barely see out of one eye. He probably can't hear you. And the lower part of his right arm is gone.",
+   0.4
+  ],
+  [
+   "We know, because we have his bones. And those injuries had healed. He lived like that for years.",
+   0.4
+  ],
+  [
+   "Out here? How?",
+   0.35,
+   "you"
+  ],
+  [
+   "Many scientists think he couldn't have done it alone. Somebody brought him food. Somebody walked slower, so he could keep up.",
+   0.5
+  ],
+  [
+   "[moved] They took care of him.",
+   0.6,
+   "you"
+  ],
+  [
+   "This is Stories X-Ray, where we X-ray everything. Even time.",
+   0.6
+  ],
+  [
+   "Now hold on to something. The next blink... is sixty-six million years.",
+   0.9
+  ],
+  [
+   "North Dakota. Sixty-six million years ago. It's spring. The river is full of fish, and something the size of a bus is having breakfast right next to you.",
+   0.4
+  ],
+  [
+   "[in awe] It's beautiful.",
+   0.4,
+   "you"
+  ],
+  [
+   "It's the last day. Look at the sky, and find the asteroid.",
+   0.6
+  ],
+  [
+   "I don't see it.",
+   0.35,
+   "you"
+  ],
+  [
+   "That's the trick. You missed it. It already hit. Twenty-two hundred miles from here, in Mexico. A rock more than seven miles wide. And not one animal in this valley knows.",
+   0.5
+  ],
+  [
+   "[building tension] You have minutes. First, the ground shakes. Then the river stops. ... And runs backward.",
+   0.4
+  ],
+  [
+   "[scared] Is that rain?",
+   0.3,
+   "you"
+  ],
+  [
+   "That isn't water. It's glass. Rock that melted in the impact, flew up into space, and is falling back down as tiny beads.",
+   0.4
+  ],
+  [
+   "How do we know? The fish. They were breathing it in. And those beads are still stuck in their gills today.",
+   0.4
+  ],
+  [
+   "[urgent] Then a wall of water comes up the river, and buries everything. All of it, in about half an hour. Three out of every four species on Earth are finished.",
+   0.35
+  ],
+  [
+   "[shouting] Get me out of here!",
+   0.3,
+   "you"
+  ],
+  [
+   "Wait. Look down. In that hole.",
+   0.5
+  ],
+  [
+   "It's just... a little furry thing.",
+   0.4,
+   "you"
+  ],
+  [
+   "[tender] A mammal. Some of them are going to make it. And a very, very long time from now, one of their descendants will be lying in bed, in the dark... about to blink.",
+   1.0
+  ]
+ ]
+}

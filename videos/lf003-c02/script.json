@@ -1,0 +1,28 @@
+{
+ "voice": "xr10",
+ "tone": "awe",
+ "cast": {},
+ "max_gap": 0.35,
+ "sentences": [
+  [
+   "Nineteen twenty-six. An ordinary American street.",
+   0.6
+  ],
+  [
+   "Giza, Egypt. Forty-five hundred years ago. Cover your eyes.",
+   0.6
+  ],
+  [
+   "North Dakota. Sixty-six million years ago.",
+   0.6
+  ],
+  [
+   "A swamp, close to the equator. Three hundred million years ago.",
+   0.6
+  ],
+  [
+   "Planet Earth, seven hundred million years ago. And all of it... is ice.",
+   0.6
+  ]
+ ]
+}

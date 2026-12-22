@@ -1,0 +1,149 @@
+{
+ "voice": "xr10",
+ "tone": "awe",
+ "cast": {
+  "you": "xr2"
+ },
+ "max_gap": 0.45,
+ "sentences": [
+  [
+   "London, England. Thirteen forty-nine. It's night. Stay in the middle of the street.",
+   0.35
+  ],
+  [
+   "[nervous] Why the middle?",
+   0.3,
+   "you"
+  ],
+  [
+   "Because of what's behind those doors. It's the plague.",
+   0.5
+  ],
+  [
+   "Quick question. The doctor with the bird mask. You know the one. Where is he?",
+   0.4
+  ],
+  [
+   "[whispers] Right behind me?",
+   0.4,
+   "you"
+  ],
+  [
+   "Nowhere. That costume won't exist for almost three hundred years.",
+   0.4
+  ],
+  [
+   "The truth is scarier. Nobody here has a mask, because nobody knows what's killing them. It's this. A bacterium, far too small to see. And the microscope is more than two centuries away.",
+   0.4
+  ],
+  [
+   "So people die without ever knowing why. The cemeteries fill up so fast that London opens new ground. Archaeologists dug one up. More than seven hundred people. Some of them in layers.",
+   0.45
+  ],
+  [
+   "In about four years, this kills thirty to fifty percent of Europe.",
+   0.5
+  ],
+  [
+   "[scared] Can I blink now?",
+   0.25,
+   "you"
+  ],
+  [
+   "[urgent] Hurry.",
+   0.9
+  ],
+  [
+   "[soft] Fog. A beach in England, around the year eight seventy-six. You're all alone. ... You think.",
+   0.4
+  ],
+  [
+   "Is that a sail?",
+   0.3,
+   "you"
+  ],
+  [
+   "Count them.",
+   0.4
+  ],
+  [
+   "Two. Four. [gasps] Oh, no.",
+   0.3,
+   "you"
+  ],
+  [
+   "Vikings. And here's your question. One of those men has something hanging from his belt, and it isn't a weapon. What is it?",
+   0.4
+  ],
+  [
+   "[guessing] A horn?",
+   0.3,
+   "you"
+  ],
+  [
+   "Look closer.",
+   0.5
+  ],
+  [
+   "[laughs] That's a comb!",
+   0.35,
+   "you"
+  ],
+  [
+   "A comb. They turn up in Viking graves again and again. So do tweezers. And tiny spoons for cleaning your ears.",
+   0.4
+  ],
+  [
+   "[amused] An English chronicler, writing centuries later, was still angry about it. He complained that the Danes combed their hair every day, took a bath every Saturday... and that English women liked them way too much.",
+   0.35
+  ],
+  [
+   "[laughing] So the scary guys are cleaner than my ex?",
+   0.35,
+   "you"
+  ],
+  [
+   "They also have axes. [shouting] And they've seen you! Blink!",
+   0.9
+  ],
+  [
+   "[calm] Jerusalem. Two thousand years ago. It's a festival, the city is packed, and everyone is climbing toward the Temple. Somewhere in a crowd like this one walked a man named Jesus.",
+   0.45
+  ],
+  [
+   "But the secret isn't in the crowd. It's under your feet. Question: who built this street?",
+   0.35
+  ],
+  [
+   "How would I know that?",
+   0.3,
+   "you"
+  ],
+  [
+   "There's a clue. When archaeologists dug it up, they found more than a hundred coins trapped underneath. The newest ones were from around the year thirty-one.",
+   0.4
+  ],
+  [
+   "So who was in charge in thirty-one?",
+   0.4,
+   "you"
+  ],
+  [
+   "The Roman governor. ... Pontius Pilate.",
+   0.45
+  ],
+  [
+   "[whispers] Wait. That Pilate?",
+   0.4,
+   "you"
+  ],
+  [
+   "The one who sent Jesus to the cross. Not every archaeologist agrees. But if the coins are right, he paved the road the pilgrims walked on.",
+   0.5
+  ],
+  [
+   "Keep going. Blink.",
+   0.9
+  ]
+ ]
+}

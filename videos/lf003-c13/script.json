@@ -1,0 +1,106 @@
+{
+ "voice": "xr10",
+ "tone": "awe",
+ "cast": {
+  "you": "xr2"
+ },
+ "max_gap": 0.45,
+ "sentences": [
+  [
+   "Giza, Egypt. Forty-five hundred years ago. Cover your eyes!",
+   0.5
+  ],
+  [
+   "[gasps] It's white!",
+   0.3,
+   "you"
+  ],
+  [
+   "That's how it really looked. Polished white limestone, all the way to the tip. And nothing humans build will be taller for thirty-eight hundred years.",
+   0.4
+  ],
+  [
+   "Now, your question. While these men pull that block... which of these is still alive somewhere on Earth? Dinosaurs? Or woolly mammoths?",
+   0.5
+  ],
+  [
+   "Neither! Mammoths are ice age.",
+   0.3,
+   "you"
+  ],
+  [
+   "There's an island up in the Arctic. ... Look.",
+   0.6
+  ],
+  [
+   "[amazed] No way.",
+   0.4,
+   "you"
+  ],
+  [
+   "Woolly mammoths. Alive, while the pyramid goes up. They'll outlive the pharaoh who ordered it by centuries.",
+   0.4
+  ],
+  [
+   "Same planet. Same sunrise. Blink.",
+   0.9
+  ],
+  [
+   "New Mexico, in the ice age. More than ten thousand years ago. Don't move. Just look at the ground, and tell me what happened here.",
+   0.4
+  ],
+  [
+   "Footprints. Somebody was in a hurry.",
+   0.3,
+   "you"
+  ],
+  [
+   "Good. Probably a young woman, walking fast on slippery mud. What else?",
+   0.4
+  ],
+  [
+   "There's... a second set. They're tiny.",
+   0.4,
+   "you"
+  ],
+  [
+   "A toddler. She was carrying the child on her hip. Here, she slipped. Here, she put the child down for a second. And then she kept going, for almost a mile.",
+   0.4
+  ],
+  [
+   "Why the hurry?",
+   0.4,
+   "you"
+  ],
+  [
+   "[whispers] Turn around. ... Slowly.",
+   0.7
+  ],
+  [
+   "[tense] A giant ground sloth. It crossed her trail. It stopped. It stood up on its back legs, and it turned... like it had caught her smell. The mud recorded all of it.",
+   0.4
+  ],
+  [
+   "[scared] Did she make it?",
+   0.4,
+   "you"
+  ],
+  [
+   "She did. Her footprints come back the same way. ... Alone.",
+   0.5
+  ],
+  [
+   "[quiet] Where's the child?",
+   0.4,
+   "you"
+  ],
+  [
+   "Nobody knows. Maybe she was taking the child to someone. The mud doesn't say.",
+   0.5
+  ],
+  [
+   "[whispers] Blink.",
+   0.9
+  ]
+ ]
+}

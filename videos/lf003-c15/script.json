@@ -1,0 +1,199 @@
+{
+ "voice": "xr10",
+ "tone": "awe",
+ "cast": {
+  "you": "xr2"
+ },
+ "max_gap": 0.45,
+ "sentences": [
+  [
+   "A swamp, close to the equator. Three hundred million years ago. No birds. Not one flower, anywhere on the planet. [low] And something just landed on your arm.",
+   0.4
+  ],
+  [
+   "[frozen] What is it?",
+   0.35,
+   "you"
+  ],
+  [
+   "It looks like a dragonfly. Its wings are more than two feet across.",
+   0.3
+  ],
+  [
+   "[screams] Get it off!",
+   0.4,
+   "you"
+  ],
+  [
+   "That's not the one I'd worry about. Something else in this picture is alive, and you haven't noticed it yet. You have three seconds.",
+   2.4
+  ],
+  [
+   "The... log?",
+   0.4,
+   "you"
+  ],
+  [
+   "The log is walking.",
+   0.6
+  ],
+  [
+   "It's a giant millipede. It could grow as long as a small car.",
+   0.3
+  ],
+  [
+   "[panicking] Why is everything so big?",
+   0.35,
+   "you"
+  ],
+  [
+   "One theory is the air. It had more oxygen than yours. Scientists still argue about it.",
+   0.3
+  ],
+  [
+   "[shouting] Great! I'm blinking!",
+   0.9,
+   "you"
+  ],
+  [
+   "Hello? ... Hello?",
+   0.6,
+   "you"
+  ],
+  [
+   "Nobody's coming. Planet Earth, seven hundred million years ago. You're close to the equator, and it's frozen all the way to the horizon. It stays like this for about fifty-six million years. Maybe with a few thaws.",
+   0.45
+  ],
+  [
+   "So, question. Is anything here alive?",
+   0.5
+  ],
+  [
+   "No. Nothing could be.",
+   0.4,
+   "you"
+  ],
+  [
+   "Look inside the ice. In a crack, in a little pool of meltwater... something microscopic is holding on.",
+   0.45
+  ],
+  [
+   "How do you know it survived?",
+   0.5,
+   "you"
+  ],
+  [
+   "[softly] Because you're here.",
+   1.0
+  ],
+  [
+   "Four and a half billion years ago. Planet Earth, brand new. Don't breathe.",
+   0.35
+  ],
+  [
+   "[shouting] The ground's melted!",
+   0.35,
+   "you"
+  ],
+  [
+   "Something about the size of Mars just crashed into it. Now look up. What is that?",
+   0.5
+  ],
+  [
+   "Is that... the Moon?",
+   0.4,
+   "you"
+  ],
+  [
+   "It's what's left of the crash. And it's about twenty times closer than you've ever seen it. It's been drifting away from you ever since. About an inch and a half a year. It's still leaving tonight.",
+   0.5
+  ],
+  [
+   "One more stop. The one I promised you. Blink.",
+   1.0
+  ],
+  [
+   "Thirteen point eight billion years ago. There's no Earth. No Sun. Not a single star.",
+   0.4
+  ],
+  [
+   "Then why is it so bright?",
+   0.4,
+   "you"
+  ],
+  [
+   "Because the whole universe is a glowing fog. Light is trapped inside it, bouncing around, for three hundred and eighty thousand years. Then it cools down. The fog clears. And for the first time ever... light gets out.",
+   0.7
+  ],
+  [
+   "That light is still traveling. It's everywhere. And you've already seen it.",
+   0.5
+  ],
+  [
+   "Remember what I asked you? Something in your bedroom. ... Did you find it?",
+   0.7
+  ],
+  [
+   "[gasps] The TV.",
+   0.4,
+   "you"
+  ],
+  [
+   "The static. On an old TV, about one percent of that snow is the first light in the universe, landing on your antenna.",
+   0.5
+  ],
+  [
+   "It was there the whole time.",
+   0.6,
+   "you"
+  ],
+  [
+   "There's one blink left.",
+   0.4
+  ],
+  [
+   "What's behind it?",
+   0.4,
+   "you"
+  ],
+  [
+   "I don't know. Nobody does. Maybe there was something before this. Maybe the word before doesn't even mean anything here.",
+   0.5
+  ],
+  [
+   "And if I blink?",
+   0.5,
+   "you"
+  ],
+  [
+   "[whispers] Let's find out.",
+   3.4
+  ],
+  [
+   "Open your eyes.",
+   0.5
+  ],
+  [
+   "[exhales] I'm home.",
+   0.5,
+   "you"
+  ],
+  [
+   "Put a hand on your chest. Most of the atoms in there are hydrogen. And that hydrogen was made in the first minutes after the Big Bang.",
+   0.5
+  ],
+  [
+   "You didn't need to go back to the beginning. Part of you was already there.",
+   0.8
+  ],
+  [
+   "[quiet] I don't want to blink.",
+   0.6,
+   "you"
+  ],
+  [
+   "[whispers] Go ahead.",
+   1.0
+  ]
+ ]
+}

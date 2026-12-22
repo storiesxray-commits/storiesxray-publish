@@ -1,0 +1,100 @@
+{
+ "voice": "xr10",
+ "tone": "awe",
+ "cast": {
+  "you": "xr2"
+ },
+ "max_gap": 0.45,
+ "sentences": [
+  [
+   "Let's play a game. Look at this eye. Imagine it's yours.",
+   0.45
+  ],
+  [
+   "[intense] There's only one rule. Every time it blinks... you fall further back in time.",
+   0.4
+  ],
+  [
+   "[startled] Wait, what?",
+   0.3,
+   "you"
+  ],
+  [
+   "Right now, you're here. Your bedroom. Tonight, eleven fifty-eight p.m. You're in bed, and you left the old TV on.",
+   0.5
+  ],
+  [
+   "In a second you'll blink, and wake up a hundred years ago. Blink again, and it's almost seven hundred. Then thousands. Then millions.",
+   0.5
+  ],
+  [
+   "At every stop I'll tell you exactly where you are and what year it is. And I'll ask you one question. [playful] They're trickier than they sound.",
+   0.4
+  ],
+  [
+   "And the last blink?",
+   0.3,
+   "you"
+  ],
+  [
+   "[low, mysterious] The last one is the beginning of everything. And here's the strange part. The proof that it happened... is already in this room. You're looking at it.",
+   0.5
+  ],
+  [
+   "See if you can find it before I tell you.",
+   0.6
+  ],
+  [
+   "[whispers] Ready? ... Blink.",
+   1.0
+  ],
+  [
+   "You're on an ordinary American street. It's nineteen twenty-six. No phones. No screens. Just listen.",
+   0.5
+  ],
+  [
+   "[relaxed] Okay. This one's kind of nice.",
+   0.4,
+   "you"
+  ],
+  [
+   "First question. What's more dangerous here? One of those cars... or a new pair of shoes?",
+   0.4
+  ],
+  [
+   "[confident] The cars. Obviously.",
+   0.4,
+   "you"
+  ],
+  [
+   "Two summers ago, the president's son played tennis at the White House. Calvin Coolidge Junior. He was sixteen. And he got a blister on his toe.",
+   0.35
+  ],
+  [
+   "A blister?",
+   0.4,
+   "you"
+  ],
+  [
+   "[quiet] About a week later, he was dead.",
+   0.7
+  ],
+  [
+   "Bacteria got in through that tiny wound, and into his blood. He had some of the best doctors in the country, and not one of them could stop it. Because penicillin hasn't been discovered yet. It's two years away.",
+   0.4
+  ],
+  [
+   "The most powerful man in America couldn't buy what your pharmacy sells today.",
+   0.4
+  ],
+  [
+   "[stunned] So... the shoes.",
+   0.35,
+   "you"
+  ],
+  [
+   "The shoes. And don't get comfortable. The next one is much worse. Blink.",
+   0.9
+  ]
+ ]
+}
