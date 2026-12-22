@@ -1,10 +1,39 @@
 {
   "_doc": "Reescritura humana de metadatos de videos YA PÚBLICOS (dueño, 14/12/2026: 'sí, de a uno por semana… ser ultra inteligente antes de publicar, ver cómo venía todo para que parezca que lo sube un humano'). Una tarea programada distinta por semana toma el primero 'todo'. Solo descripción (y tags si están rotos); el título SOLO si suena a molde y no se cambió en 30 días. Nunca más de 1 video por corrida. Guía: topics/IDENTIDAD.md §5-6. Mecanismo: escenario Make XR-17-YT-META-REWRITE (7448449): reemplazar su blueprint por PUT part=snippet de ESE video (title, description, tags sin comas, categoryId 27, defaultLanguage en, defaultAudioLanguage en-US) + GET + bridge_last; activar, correr, desactivar; leer global.bridge_last (la primera lectura puede venir atrasada: correr de nuevo para confirmar).",
   "items": [
-    {"id": "xr050-coin-toss-bias", "yt": "URdJfC82d38", "why": "3 señales de IA: lista de autores, aviso 'are illustrations', muletilla 'Not quite'", "status": "done", "date": "2026-12-18", "note": "descripción corta (435), forma (a)+(f); título y fijado sin cambios"},
-    {"id": "xr048-bus-bunching", "yt": "1A_hbocTJY8", "why": "abre con 'Why', tono de informe; fijado 'Tomorrow:' promete otro video (el fijado lo corrige el dueño a mano)", "status": "todo"},
-    {"id": "xr049-gym-always-packed", "yt": "cvUoRG7_Q6g", "why": "abre con 'Why', larga y académica (cita Stony Brook 1974 con autores)", "status": "todo"},
-    {"id": "xr045-kitchen-forgot", "yt": "bclnfnm9wFI", "why": "estructura de molde: escena + 'In experiments at…' + 'The idea:'", "status": "todo"},
-    {"id": "xr043-lane-switch", "yt": "d9-MRebFNRc", "why": "revisar con la misma vara; si ya suena humana, marcar 'skip'", "status": "todo"}
+    {
+      "id": "xr050-coin-toss-bias",
+      "yt": "URdJfC82d38",
+      "why": "3 señales de IA: lista de autores, aviso 'are illustrations', muletilla 'Not quite'",
+      "status": "done",
+      "date": "2026-12-18",
+      "note": "descripción corta (435), forma (a)+(f); título y fijado sin cambios"
+    },
+    {
+      "id": "xr048-bus-bunching",
+      "yt": "1A_hbocTJY8",
+      "why": "abre con 'Why', tono de informe; fijado 'Tomorrow:' promete otro video (el fijado lo corrige el dueño a mano)",
+      "status": "done",
+      "date": "2026-12-22",
+      "note": "descripción media (783), forma (e) pasos numerados en minúscula, abre con 'Twenty' (vecinos: 79,999 / Lying / Why / Heads); fijado del repo reescrito (dato, sin 'Tomorrow'); título y tags sin cambios"
+    },
+    {
+      "id": "xr049-gym-always-packed",
+      "yt": "cvUoRG7_Q6g",
+      "why": "abre con 'Why', larga y académica (cita Stony Brook 1974 con autores)",
+      "status": "todo"
+    },
+    {
+      "id": "xr045-kitchen-forgot",
+      "yt": "bclnfnm9wFI",
+      "why": "estructura de molde: escena + 'In experiments at…' + 'The idea:'",
+      "status": "todo"
+    },
+    {
+      "id": "xr043-lane-switch",
+      "yt": "d9-MRebFNRc",
+      "why": "revisar con la misma vara; si ya suena humana, marcar 'skip'",
+      "status": "todo"
+    }
   ]
 }
