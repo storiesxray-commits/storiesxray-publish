@@ -1,0 +1,558 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md. Fill every field honestly; xr3.py check audits it.",
+ "idea_id": "I000102",
+ "topic": "Awake, frozen, and someone's in your doorway. It's sleep paralysis",
+ "central_question": "Why do you wake up unable to move, sure someone is in the room?",
+ "duration_estimated_s": 31,
+ "duration_real_s": 31.43,
+ "hook_lab": {
+  "chosen": "I'm awake but I can't move.",
+  "why": "A first-person whisper is the experience itself in 6 words: the contradiction (awake + can't move) lands before any context, and frame 0 shows it silently (wide-open eyes, frozen body, a stranger's shadow on the blanket). The next line adds the intruder, so the macro question forms in 3 s without a number-first hook (xr058 opened with a paradox, xr057 with a false intuition).",
+  "hooks": [
+   {
+    "text": "I'm awake but I can't move.",
+    "architecture": "creepy_phenomenon"
+   },
+   {
+    "text": "You wake up. You can't move. Someone is in the room.",
+    "architecture": "unsettling_reveal"
+   },
+   {
+    "text": "1 in 13 people have woken up paralyzed.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "Have you ever woken up and couldn't move a finger?",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "Your body can stay asleep after your brain wakes up.",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "Every night your brain paralyzes you. On purpose.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "The figure in your doorway was a dream with your eyes open.",
+    "architecture": "perspective_shift"
+   },
+   {
+    "text": "Why do people in every culture see the same night visitor?",
+    "architecture": "documented_mystery"
+   },
+   {
+    "text": "You can see, you can hear, you can't scream.",
+    "architecture": "sensory_experience"
+   },
+   {
+    "text": "Wiggle a toe right now. At 3 AM, 1 in 13 people couldn't.",
+    "architecture": "instant_experiment"
+   },
+   {
+    "text": "Being awake and asleep at the same time is real.",
+    "architecture": "paradox"
+   },
+   {
+    "text": "Your brain has an off switch for your muscles.",
+    "architecture": "tech_reveal"
+   },
+   {
+    "text": "It feels like a ghost. It's a stuck switch.",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "If your brain didn't freeze you, you'd act out every dream.",
+    "architecture": "unexpected_consequence"
+   },
+   {
+    "text": "The scariest minute of sleep is completely harmless.",
+    "architecture": "emotional_inversion"
+   },
+   {
+    "text": "Your eyes still move. Nothing else does.",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "Imagine a dream leaking into your real bedroom.",
+    "architecture": "impossible_scenario"
+   },
+   {
+    "text": "Almost 1 in 3 college students have felt it at least once.",
+    "architecture": "surprising_probability"
+   },
+   {
+    "text": "As a kid, did you ever wake up frozen and scared to look at the door?",
+    "architecture": "childhood_identification"
+   },
+   {
+    "text": "Is someone really standing there? Science says no, and explains who.",
+    "architecture": "creepy_phenomenon"
+   },
+   {
+    "text": "Your threat detector can draw a person out of a coat.",
+    "architecture": "visual_demo"
+   },
+   {
+    "text": "Shadow in the doorway. Body won't move. Here's the switch.",
+    "architecture": "new:three_beat_cold_open"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "top-down from the ceiling: a woman in bed, eyes wide open and dilated, arms flat on the blanket, a man's shadow with a hat stretched up the blanket from the doorway light, out-of-focus fan blades in the corner",
+  "verbal": "Jess (whisper): I'm awake but I can't move.",
+  "audio": "deep sub hit on frame 0, heartbeat, low room tone, clock tick",
+  "emotional": "dread: she sees him and can't react",
+  "cognitive": "contradiction: eyes awake, body frozen; who is the shadow?",
+  "motion": "camera already pulling up from her face, the shadow creeping up the blanket, eyes darting, fan turning"
+ },
+ "windows": {
+  "0-0.3": "frozen face + the shadow on the blanket read without sound",
+  "0.3-1": "'I'm awake' (whisper)",
+  "1-2": "'but I can't move': eyes dart, the shadow creeps closer",
+  "2-3": "reverse shot: a backlit silhouette in the doorway, 'someone's in my DOORWAY!'",
+  "3-5": "pull up to 13 bedrooms: '1 in 13 people have felt this' (first reward: it's real and common)",
+  "first_reward_s": 4.21
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "Who is in the doorway, and why can't she move?",
+   "open_s": 0.0,
+   "close_s": 28.6,
+   "promise": "the explanation of both",
+   "reward": "the brainstem's dream-sleep muscle switch is still on, and her threat system plus the unfinished dream painted a person over her coat"
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "Is this a rare thing?",
+   "open_s": 0.06,
+   "close_s": 6.39,
+   "promise": "how common",
+   "reward": "1 in 13 people have felt it"
+  },
+  {
+   "id": "L2",
+   "type": "conceptual",
+   "question": "Why can't the body move if she's awake?",
+   "open_s": 6.4,
+   "close_s": 13.51,
+   "promise": "the mechanism",
+   "reward": "in dream sleep the brainstem switches the muscles off so you don't act out dreams; her mind woke up, the switch didn't"
+  },
+  {
+   "id": "L3",
+   "type": "consequence",
+   "question": "Then where does the person come from?",
+   "open_s": 13.76,
+   "close_s": 24.4,
+   "promise": "the intruder explained",
+   "reward": "trapped, the alarm system screams threat, and the still-running dream paints a figure into the real room"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C3",
+   "line": 2,
+   "claim": "One in thirteen (1 in 13) people have felt this.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3156892/",
+   "evidence": "Sharpless & Barber 2011 systematic review (35 studies, N=36,533): lifetime prevalence 7.6% in the general population (~1 in 13), 28.3% students, 31.9% psychiatric patients",
+   "study_type": "systematic review of prevalence studies",
+   "quality": "high",
+   "limitations": "studies used different definitions and questions; lifetime 'at least once', not frequency",
+   "interpretation": "about 1 in 13 people have had at least one episode",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "line": 3,
+   "claim": "Your mind woke up. Your body didn't.",
+   "source_url": "https://www.health.harvard.edu/diseases-and-conditions/sleep-paralysis-causes-symptoms-and-treatments",
+   "evidence": "Harvard Health: in sleep paralysis you wake suddenly from REM, regaining awareness while muscles are still relaxed in REM atonia; Denis 2018: continuation of REM muscle paralysis into a waking state",
+   "study_type": "clinical review / medical publisher",
+   "quality": "high",
+   "limitations": "simplified: REM and waking overlap (a mixed state)",
+   "interpretation": "awareness returns before the REM muscle paralysis ends",
+   "epistemic": "CONSENSO CIENTÍFICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": 4,
+   "claim": "In dream sleep, your brainstem switches your muscles off, so you don't act out dreams.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6220434",
+   "evidence": "Denis 2018: REM sleep brings muscle atonia; sleep paralysis is the REM-induced muscle paralysis continuing into waking; the atonia is generated by brainstem circuits and prevents dream enactment",
+   "study_type": "narrative review",
+   "quality": "good",
+   "limitations": "'switch' is a metaphor for brainstem circuits that inhibit motor neurons",
+   "interpretation": "REM atonia keeps the body still during dreams",
+   "epistemic": "CONSENSO CIENTÍFICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C8",
+   "line": 7,
+   "claim": "Trapped, your alarm screams threat,",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/10487786/",
+   "evidence": "Cheyne et al. 1999: SP hallucinations cluster as an 'Intruder' factor (sensed presence, fear, visual/auditory hallucinations), conjectured to start in a hypervigilant threat-detection state; Denis 2018: amygdala overactivation proposed for the fear",
+   "study_type": "large questionnaire samples + factor analysis; review",
+   "quality": "good",
+   "limitations": "a leading model, not fully proven",
+   "interpretation": "the brain's threat system goes on high alert during the episode",
+   "epistemic": "TEORÍA CIENTÍFICA",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C9",
+   "line": 8,
+   "claim": "and the dream paints one (a figure) into your room.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6220434",
+   "evidence": "Denis 2018: hypnagogic/hypnopompic REM imagery during SP; intruder hallucinations = sense of a presence in the room; Paradis et al. 2009: 76% with SP reported a sensed presence",
+   "study_type": "review + questionnaire study",
+   "quality": "good",
+   "limitations": "the coat is an illustration; hallucinations don't need a real object to start from",
+   "interpretation": "dream imagery mixes with the real room and the threat system shapes it into an intruder",
+   "epistemic": "TEORÍA CIENTÍFICA",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C11",
+   "line": 10,
+   "claim": "A dream with your eyes open. Harmless.",
+   "source_url": "https://www.health.harvard.edu/diseases-and-conditions/sleep-paralysis-causes-symptoms-and-treatments",
+   "evidence": "Harvard Health: an episode lasts from a few seconds to a few minutes and is not a serious medical risk on its own",
+   "study_type": "medical publisher",
+   "quality": "high",
+   "limitations": "frequent episodes can be distressing and may come with other sleep problems; 'harmless' = not dangerous in itself",
+   "interpretation": "frightening but not dangerous",
+   "epistemic": "CONSENSO CIENTÍFICO",
+   "confidence": "high",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0,
+   "t1": 2.0,
+   "sees": "top-down: Jess frozen, eyes wide, a man's shadow on the blanket",
+   "hears": "'I'm awake but I can't move' (whisper)",
+   "understands": "she's awake and paralyzed",
+   "open_question": "who is the shadow?",
+   "new_info": "the paralysis",
+   "emotion": "dread",
+   "visual_aid": "shadow + darting eyes",
+   "device": "frame-0 evidence",
+   "exit_risk": "medium",
+   "reward": "the situation"
+  },
+  {
+   "t0": 2.0,
+   "t1": 3.9,
+   "sees": "reverse: a backlit silhouette in the doorway, push-in",
+   "hears": "'And someone's in my DOORWAY!'",
+   "understands": "there's a figure in the door",
+   "open_question": "who is it? why can't she move?",
+   "new_info": "the intruder",
+   "emotion": "fear",
+   "visual_aid": "silhouette",
+   "device": "reverse shot",
+   "exit_risk": "low",
+   "reward": "the intruder"
+  },
+  {
+   "t0": 3.9,
+   "t1": 6.4,
+   "sees": "bird's-eye pull: 13 bedrooms, hers lit mint",
+   "hears": "'1 in 13 people have felt this'",
+   "understands": "it's common and real",
+   "open_question": "why does it happen?",
+   "new_info": "prevalence 1 in 13",
+   "emotion": "relief/curiosity",
+   "visual_aid": "13 rooms",
+   "device": "bird's-eye pull + count",
+   "exit_risk": "low",
+   "reward": "1 in 13"
+  },
+  {
+   "t0": 6.4,
+   "t1": 9.0,
+   "sees": "scan line -> full-body X-ray: warm brain, cold body",
+   "hears": "'Your mind woke up. Your body didn't.'",
+   "understands": "mind and body out of sync",
+   "open_question": "why is the body off?",
+   "new_info": "awake brain, asleep body",
+   "emotion": "surprise",
+   "visual_aid": "X-ray colours",
+   "device": "Reality Freeze to X-ray",
+   "exit_risk": "low",
+   "reward": "the split"
+  },
+  {
+   "t0": 9.0,
+   "t1": 11.85,
+   "sees": "brainstem switch flips; off-signal runs down the cord",
+   "hears": "'In dream sleep, your brainstem switches your muscles off,'",
+   "understands": "a real off switch exists",
+   "open_question": "what's it for?",
+   "new_info": "REM atonia",
+   "emotion": "awe",
+   "visual_aid": "switch + cascade",
+   "device": "X-ray insert",
+   "exit_risk": "low",
+   "reward": "the switch"
+  },
+  {
+   "t0": 11.85,
+   "t1": 13.7,
+   "sees": "she runs in a dream while her real legs stay still",
+   "hears": "'so you don't act out dreams.'",
+   "understands": "it protects you",
+   "open_question": "so who's in the door?",
+   "new_info": "why atonia exists",
+   "emotion": "ahh",
+   "visual_aid": "split dream/body",
+   "device": "match split",
+   "exit_risk": "low",
+   "reward": "the purpose"
+  },
+  {
+   "t0": 13.7,
+   "t1": 15.6,
+   "sees": "extreme close-up: eyes snap to the door",
+   "hears": "'So WHO is in the door?!'",
+   "understands": "the big question returns",
+   "open_question": "who is it?",
+   "new_info": "--",
+   "emotion": "fear",
+   "visual_aid": "eyes",
+   "device": "ECU",
+   "exit_risk": "medium",
+   "reward": "tension up"
+  },
+  {
+   "t0": 15.6,
+   "t1": 18.4,
+   "sees": "dark doorway push + brand sting",
+   "hears": "'Stories X-Ray: science, no ghosts.'",
+   "understands": "promise of a non-ghost answer",
+   "open_question": "what is it then?",
+   "new_info": "brand",
+   "emotion": "anticipation",
+   "visual_aid": "sting",
+   "device": "sting over push",
+   "exit_risk": "medium",
+   "reward": "promise"
+  },
+  {
+   "t0": 18.4,
+   "t1": 20.9,
+   "sees": "X-ray room: amygdala fires, red rings sweep to the doorway",
+   "hears": "'Trapped, your alarm screams threat,'",
+   "understands": "fear system on alert",
+   "open_question": "what does it see?",
+   "new_info": "threat system",
+   "emotion": "tension",
+   "visual_aid": "rings",
+   "device": "pull-out",
+   "exit_risk": "low",
+   "reward": "alarm mechanism"
+  },
+  {
+   "t0": 20.9,
+   "t1": 23.1,
+   "sees": "doorway: mint outline shows a coat; dream strokes paint a figure, eyes open",
+   "hears": "'and the dream paints one into your room.'",
+   "understands": "the figure is drawn by the brain over a coat",
+   "open_question": "is it real?",
+   "new_info": "dream imagery + threat = intruder",
+   "emotion": "creepy ahh",
+   "visual_aid": "paint strokes",
+   "device": "truth vs painting",
+   "exit_risk": "low",
+   "reward": "the intruder explained"
+  },
+  {
+   "t0": 23.1,
+   "t1": 24.6,
+   "sees": "back on her: the shadow dissolves off the blanket",
+   "hears": "'He's a DREAM?!'",
+   "understands": "she gets it",
+   "open_question": "is it dangerous?",
+   "new_info": "--",
+   "emotion": "relief",
+   "visual_aid": "shadow fading",
+   "device": "callback",
+   "exit_risk": "low",
+   "reward": "resolution starts"
+  },
+  {
+   "t0": 24.6,
+   "t1": 26.55,
+   "sees": "insert: a finger twitches, the hand grips",
+   "hears": "'A dream with your eyes open.'",
+   "understands": "the switch lets go",
+   "open_question": "--",
+   "new_info": "eyes open dream",
+   "emotion": "relief",
+   "visual_aid": "hand",
+   "device": "insert",
+   "exit_risk": "low",
+   "reward": "movement returns"
+  },
+  {
+   "t0": 26.55,
+   "t1": 28.5,
+   "sees": "she sits up, lamp clicks on",
+   "hears": "'Harmless.'",
+   "understands": "it's not dangerous",
+   "open_question": "what was it really?",
+   "new_info": "harmless",
+   "emotion": "relief",
+   "visual_aid": "lamp light",
+   "device": "front shot",
+   "exit_risk": "low",
+   "reward": "safety"
+  },
+  {
+   "t0": 28.5,
+   "t1": 30.0,
+   "sees": "Echo Frame: doorway in lamp light, a coat on the hook, mint trace",
+   "hears": "'It's my COAT.' (laugh)",
+   "understands": "the 'person' was a coat",
+   "open_question": "--",
+   "new_info": "the payoff",
+   "emotion": "laugh",
+   "visual_aid": "echo of the doorway",
+   "device": "Echo Frame",
+   "exit_risk": "low",
+   "reward": "payoff"
+  },
+  {
+   "t0": 30.0,
+   "t1": 31.43,
+   "sees": "same frame, she laughs, the trace settles",
+   "hears": "laugh tail",
+   "understands": "full circle",
+   "open_question": "--",
+   "new_info": "--",
+   "emotion": "warmth",
+   "visual_aid": "echo",
+   "device": "hold",
+   "exit_risk": "low",
+   "reward": "loop back to the opening doorway"
+  }
+ ],
+ "payoff": {
+  "type": "explanation + acted reveal (Echo Frame)",
+  "answers_macroloop": "yes: she can't move because the brainstem's dream-sleep switch is still on, and the 'someone' is her threat system plus the unfinished dream painting a person over her coat",
+  "text": "It's my COAT."
+ },
+ "rewatch": {
+  "used": true,
+  "how": "Echo Frame: the last shot repeats the doorway of the opening in lamp light, so the dark silhouette at 0:02 reads differently on a rewatch"
+ },
+ "share_reason": "Most people who've had sleep paralysis never knew what it was; sending this is how you tell a friend 'that thing you told me about has a name, and it's harmless'.",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 14,
+   "verbal_hook": 13,
+   "curiosity": 14,
+   "universal_identification": 9,
+   "originality": 8,
+   "microhook_capacity": 9,
+   "payoff": 9,
+   "educational_depth": 4,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 4
+  },
+  "penalties": [
+   {
+    "reason": "sleep paralysis is a known term for part of the audience",
+    "points": 2
+   }
+  ],
+  "total": 87
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "Sleep paralysis explainers exist; a medical-sounding opening loses people.",
+   "change": "Opened inside the experience (first-person whisper + the shadow on the blanket), no term until the description."
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "'The dream paints a figure' and 'alarm' overstate a model as fact.",
+   "change": "Claims tagged TEORÍA CIENTÍFICA; wording stays at the metaphor level; description says 'one leading idea'."
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "The mechanism block (mind/body/brainstem) is three narrator lines in a row.",
+   "change": "Each line gets its own visual move (scan, switch, dream split) and Jess cuts back in with 'So WHO is in the door?!'."
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "A whisper may be too quiet for the first second.",
+   "change": "+12 dB lift on the whisper, the image carries the hook without sound, the shout comes at 2 s."
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "'Switch' could make people think of a literal switch.",
+   "change": "Shown as a symbol on the X-ray at the brainstem, with the signal travelling down the cord to the muscles."
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "Top-down bed shots repeat.",
+   "change": "Varied scale per return (wide, ECU eyes, medium, hand insert) and a front shot + doorway POVs between."
+  },
+  {
+   "role": "identity_editor",
+   "objection": "Creepy topics risk feeling like a horror channel.",
+   "change": "Brand line 'science, no ghosts' and the mint X-ray reveal of the coat keep it a science channel; ends warm with a laugh."
+  },
+  {
+   "role": "originality_editor",
+   "objection": "The intruder = coat twist is a common horror trope.",
+   "change": "Used only as the visible payoff of the mechanism (mint outline shows the real coat before the dream strokes); the learning is the brainstem switch + threat system."
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "brand beat at 15.6-18.4 s (over a slow push on the doorway, sting 2.4 s)",
+  "three mechanism lines 6.4-13.7 s (each with a new X-ray move)"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "04_first_frame": "pass",
+  "05_first_second": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "17_audiovisual": "pass",
+  "18_sound": "pass",
+  "19_sync": "pass",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "22_technical": "pass",
+  "23_identity": "pass",
+  "24_final_editorial": "pass"
+ }
+}

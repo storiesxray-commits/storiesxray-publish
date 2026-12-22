@@ -858,12 +858,13 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Tono creepy pero tranquilizador al final (es inofensivo); nada de terror gráfico.",
-   "status": "claimed",
+   "status": "done",
    "novelty": 4,
    "added_by": "dueño 18/12/2026",
    "idea_id": "I000102",
    "claimed_by": "xr059",
-   "claimed_at": "2026-12-21T22:40:00Z"
+   "claimed_at": "2026-12-21T22:40:00Z",
+   "id": "xr059-frozen-awake"
   },
   {
    "rank": 6.08,

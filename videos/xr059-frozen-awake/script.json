@@ -1,0 +1,74 @@
+{
+ "lang": "en-us",
+ "tone": "mystery",
+ "voice": "xr1",
+ "seed": 5907,
+ "sentences": [
+  [
+   "[whispers] I'm awake but I can't move.",
+   0.06,
+   "jess"
+  ],
+  [
+   "[shouting] And someone's in my DOORWAY!",
+   0.1,
+   "jess"
+  ],
+  [
+   "One in thirteen people have felt this.",
+   0.06
+  ],
+  [
+   "Your mind woke up. Your body didn't.",
+   0.06
+  ],
+  [
+   "In dream sleep, your brainstem switches your muscles off, so you don't act out dreams.",
+   0.08
+  ],
+  [
+   "[gasps] So WHO is in the door?!",
+   0.1,
+   "jess"
+  ],
+  [
+   "Stories X-Ray: science, no ghosts.",
+   0.06
+  ],
+  [
+   "Trapped, your alarm screams threat,",
+   0.04
+  ],
+  [
+   "and the dream paints one into your room.",
+   0.08
+  ],
+  [
+   "[gasps] He's a DREAM?!",
+   0.1,
+   "jess"
+  ],
+  [
+   "A dream with your eyes open. Harmless.",
+   0.08
+  ],
+  [
+   "[laughs] It's my COAT. [pause]",
+   0.05,
+   "jess"
+  ]
+ ],
+ "cast": {
+  "jess": "xr9"
+ },
+ "max_gap": 0.2,
+ "max_pause": 0.2,
+ "tempo": 1.17,
+ "keep_pause": [
+  1
+ ],
+ "gain_db": {
+  "1": 16,
+  "6": -4
+ }
+}

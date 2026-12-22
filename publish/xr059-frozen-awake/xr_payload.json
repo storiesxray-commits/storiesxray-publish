@@ -1,0 +1,59 @@
+{
+  "content_id": "xr-059",
+  "repo_id": "xr059-frozen-awake",
+  "sha256": "e36d36ed44fae97742c41a21200e1b3e51c4c322b6b0139fc56ae71a96e4c48c",
+  "file_size_bytes": 48873931,
+  "duration_seconds": 31.455,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 59.959,
+  "video_bit_rate": 12291630,
+  "faststart": true,
+  "title_youtube": "Awake, frozen, and someone's in your doorway. It's sleep paralysis",
+  "description_youtube": "Sleep paralysis is your mind waking up before your body does. In dream sleep your brainstem keeps your muscles switched off, and for a few seconds (sometimes minutes) that switch stays on while you're already awake and looking around. About 1 in 13 people have had it. And the someone in the doorway is most likely your threat system on high alert while the unfinished dream fills in a person.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3156892/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC6220434\nhttps://www.health.harvard.edu/diseases-and-conditions/sleep-paralysis-causes-symptoms-and-treatments\nhttps://pubmed.ncbi.nlm.nih.gov/10487786/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC6494059\n\n#sleepparalysis #sleep #brain #psychology",
+  "caption_instagram": "Awake. Can't move. Someone in the doorway. #sleepparalysis #sleep",
+  "tags": [
+    "sleep paralysis",
+    "why do I see someone during sleep paralysis",
+    "sleep paralysis demon explained",
+    "can't move when I wake up",
+    "REM atonia",
+    "intruder hallucination",
+    "why can't I move when I wake up",
+    "sleep science",
+    "X-Ray Everyday",
+    "animated science short"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Sharpless & Barber (2011), Sleep Medicine Reviews 15:311-315, 'Lifetime prevalence rates of sleep paralysis: a systematic review': 35 studies, 36,533 people; 7.6% of the general population, 28.3% of students, 31.9% of psychiatric patients",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3156892/"
+    },
+    {
+      "title": "Denis (2018), Nature and Science of Sleep 10:355-367, 'Relationships between sleep paralysis and sleep quality: current insights': REM muscle paralysis continuing into wakefulness; eye and breathing movements unaltered; intruder hallucinations (sense of a presence in the room); amygdala overactivation proposed for the fear",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6220434"
+    },
+    {
+      "title": "Harvard Health Publishing, 'Sleep paralysis: causes, symptoms, and treatments': you wake from REM while muscles are still in REM atonia; an episode lasts from a few seconds to a few minutes; not a serious medical risk on its own",
+      "url": "https://www.health.harvard.edu/diseases-and-conditions/sleep-paralysis-causes-symptoms-and-treatments"
+    },
+    {
+      "title": "Cheyne, Rueffer & Newby-Clark (1999), Consciousness and Cognition 8:319-337: hallucinations in sleep paralysis cluster in an 'Intruder' factor (sensed presence, fear, auditory and visual hallucinations), proposed to start in a hypervigilant threat-detection state",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10487786/"
+    },
+    {
+      "title": "Paradis et al. (2009), CNS Neuroscience & Therapeutics 15:220-226 (Unusual Sleep Experiences Questionnaire): 76% of people with sleep paralysis reported a sensed presence",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494059"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "16:40",
+  "checks_failed": []
+}
