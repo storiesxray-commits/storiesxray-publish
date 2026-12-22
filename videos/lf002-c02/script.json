@@ -1,0 +1,96 @@
+{
+ "voice": "xr10",
+ "tone": "awe",
+ "cast": {
+  "you": "xr2"
+ },
+ "max_gap": 0.35,
+ "sentences": [
+  [
+   "Fog. An English beach, about eleven hundred and fifty years ago.",
+   0.6
+  ],
+  [
+   "Is that a sail?",
+   0.3,
+   "you"
+  ],
+  [
+   "Count them.",
+   0.5
+  ],
+  [
+   "Two. Four. [gasps] Oh, no.",
+   0.5,
+   "you"
+  ],
+  [
+   "You know who's coming. Filthy, screaming, wild men with axes. Right?",
+   0.5
+  ],
+  [
+   "Now look at what that one's carrying on his belt.",
+   0.6
+  ],
+  [
+   "Is that a comb?",
+   0.4,
+   "you"
+  ],
+  [
+   "Combs turn up in Viking graves again and again. So do tweezers. And tiny spoons for cleaning your ears.",
+   0.5
+  ],
+  [
+   "Centuries later, an English chronicler was still mad about it. He wrote that the Danes combed their hair every day, took a bath every Saturday, and that English women liked them way too much.",
+   0.5
+  ],
+  [
+   "[laughs] So the scary guys are cleaner than my ex?",
+   0.4,
+   "you"
+  ],
+  [
+   "They still have the axes. Blink.",
+   2.6
+  ],
+  [
+   "Two thousand years. Jerusalem, during a festival. The city's packed with pilgrims, and they're all walking uphill.",
+   0.5
+  ],
+  [
+   "Somewhere in a crowd like this one, a man named Jesus walked.",
+   0.9
+  ],
+  [
+   "But look down. At the street.",
+   0.5
+  ],
+  [
+   "These slabs weigh around two and a half tons each. For centuries, nobody knew this road was here. When archaeologists dug it out, they found more than a hundred coins trapped underneath. The newest ones were from about the year thirty-one.",
+   0.5
+  ],
+  [
+   "So who built it?",
+   0.4,
+   "you"
+  ],
+  [
+   "The coins point to the Roman governor. Pontius Pilate.",
+   0.7
+  ],
+  [
+   "[whispers] Wait. That Pilate?",
+   0.4,
+   "you"
+  ],
+  [
+   "The one who sent Jesus to the cross. Not every archaeologist agrees. But if the coins are right, he paved the road the pilgrims walked on. And parts of it are still there, right under a modern neighborhood.",
+   0.6
+  ],
+  [
+   "Blink.",
+   2.6
+  ]
+ ]
+}

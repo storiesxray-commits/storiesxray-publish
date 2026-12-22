@@ -1,0 +1,123 @@
+{
+ "voice": "xr10",
+ "tone": "awe",
+ "cast": {
+  "you": "xr2"
+ },
+ "max_gap": 0.35,
+ "sentences": [
+  [
+   "Don't blink.",
+   0.5
+  ],
+  [
+   "[gasps] I blinked.",
+   0.35,
+   "you"
+  ],
+  [
+   "And your room just changed.",
+   0.7
+  ],
+  [
+   "Tonight, every time you blink, you fall further back in time. A hundred years. Two thousand. Then millions.",
+   0.4
+  ],
+  [
+   "How far does it go?",
+   0.25,
+   "you"
+  ],
+  [
+   "Thirteen blinks. And nobody on Earth can tell you what's behind the last one.",
+   0.6
+  ],
+  [
+   "Before we go, look at that old TV in the corner. See the static? Remember it. It's the most important thing in this room.",
+   0.4
+  ],
+  [
+   "The static?",
+   0.3,
+   "you"
+  ],
+  [
+   "[whispers] Blink.",
+   2.6
+  ],
+  [
+   "A hundred years. Your phone's gone. Calvin Coolidge is president.",
+   0.5
+  ],
+  [
+   "[chuckles] Okay, this one's kind of nice.",
+   0.3,
+   "you"
+  ],
+  [
+   "Is that a blister on your foot?",
+   0.3
+  ],
+  [
+   "New shoes. It's nothing.",
+   0.5,
+   "you"
+  ],
+  [
+   "Two summers ago, the president's son played tennis at the White House and got a blister on his toe. He was sixteen. He had some of the best doctors in the country. In about a week, he was dead.",
+   0.6
+  ],
+  [
+   "From a blister?",
+   0.3,
+   "you"
+  ],
+  [
+   "From the infection. Penicillin hasn't been discovered yet. It's two years away. The most powerful man in America couldn't buy a pill your pharmacy has today.",
+   0.5
+  ],
+  [
+   "I want to go home.",
+   0.4,
+   "you"
+  ],
+  [
+   "Then blink.",
+   2.6
+  ],
+  [
+   "London. Thirteen forty-nine. Stay in the middle of the street.",
+   0.5
+  ],
+  [
+   "I know this one. Where's the guy with the bird mask?",
+   0.4,
+   "you"
+  ],
+  [
+   "He's not coming. That costume shows up almost three hundred years from now. Here, nobody has a mask. Nobody even knows what's killing them.",
+   0.5
+  ],
+  [
+   "It's a bacterium. To see it you'd need a microscope, and those are more than two centuries away.",
+   0.5
+  ],
+  [
+   "The cemeteries filled up so fast that London opened new ground. When archaeologists dug it up, they found more than seven hundred people. Some of them in layers.",
+   0.6
+  ],
+  [
+   "In about four years, the plague killed thirty to fifty percent of Europe.",
+   0.6
+  ],
+  [
+   "[whispers] Can I blink now?",
+   0.3,
+   "you"
+  ],
+  [
+   "Please do.",
+   2.6
+  ]
+ ]
+}

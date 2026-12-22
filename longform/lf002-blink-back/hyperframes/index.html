@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=2560, height=1440" />
+<script src="assets/gsap.min.js"></script><script src="assets/timing.js"></script>
+<style>@font-face{font-family:"SG";src:url("assets/fonts/SpaceGrotesk-700.ttf");font-weight:700}@font-face{font-family:"SG";src:url("assets/fonts/SpaceGrotesk-500.ttf");font-weight:500}@font-face{font-family:"AN";src:url("assets/fonts/Anton-Regular.ttf")}
+*{margin:0;padding:0}html,body{width:2560px;height:1440px;overflow:hidden;background:#000}#root{position:relative;width:2560px;height:1440px}canvas{position:absolute;inset:0;width:2560px;height:1440px}.f{font:700 20px SG;position:absolute;opacity:0}</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__" data-width="2560" data-height="1440"><span class="f">x<b style="font-family:AN">x</b><i style="font-weight:500;font-style:normal">x</i></span><canvas id="c" width="2560" height="1440"></canvas></div>
+<script src="assets/cine.js"></script>
+<script>
+// words and sentence times of the real narration: part c, sentence s (from 1), word w (from 0)
+(function(){const TM=window.LF_TIMING||{chapters:[],total:10},S=(c,s)=>TM.chapters[c-1].sentences[s-1];K.TOTAL=TM.total;
+K.T=(c,s,o=0)=>S(c,s).start+o;K.E=(c,s,o=0)=>S(c,s).end+o;K.Wd=(c,s,w,o=0)=>{const q=S(c,s).words;return q[w<0?q.length+w:Math.min(w,q.length-1)].s+o;};})();
+</script>
+<script src="assets/s1.js"></script><script src="assets/s2.js"></script><script src="assets/s3.js"></script><script src="assets/s4.js"></script><script src="assets/shots.js"></script>
+<script>
+(function(){const c=document.getElementById("c"),g=c.getContext("2d",{alpha:false});
+K.size=(w,h)=>{c.width=w;c.height=h;K.RS=w/1920;};K.size(2560,1440);
+K.shots.sort((a,b)=>a.at-b.at);K.shots.forEach((s,i)=>{s.t0=s.at;s.t1=i+1<K.shots.length?K.shots[i+1].at:K.TOTAL;});
+window.seek=(t)=>K.draw(g,t);
+window.ready=Promise.all([document.fonts.load("700 20px SG"),document.fonts.load("500 20px SG"),document.fonts.load("20px AN")]).then(()=>{seek(0);return true;});
+if(window.gsap){const tl=gsap.timeline({paused:true}),o={t:0};tl.to(o,{t:K.TOTAL,duration:K.TOTAL,ease:"none",onUpdate:()=>seek(o.t)});window.__timelines=window.__timelines||{};window.__timelines.main=tl;}
+})();
+</script></body></html>

@@ -1,0 +1,102 @@
+{
+ "voice": "xr10",
+ "tone": "awe",
+ "cast": {
+  "you": "xr2"
+ },
+ "max_gap": 0.35,
+ "sentences": [
+  [
+   "Thirteen point eight billion years. There's no Earth. There's no Sun. There isn't a single star.",
+   0.5
+  ],
+  [
+   "Then why is it so bright?",
+   0.4,
+   "you"
+  ],
+  [
+   "Because this is the first light there ever was. For three hundred and eighty thousand years, the universe was a glowing fog. Light couldn't get through it. Then it cooled down, the fog cleared, and the light got out.",
+   0.6
+  ],
+  [
+   "It's still traveling. It's faint now, and it's cold. But it's everywhere. And you've already seen it.",
+   0.6
+  ],
+  [
+   "When?",
+   0.5,
+   "you"
+  ],
+  [
+   "Tonight. In your room.",
+   1.2
+  ],
+  [
+   "[gasps] The TV.",
+   0.6,
+   "you"
+  ],
+  [
+   "The static. On an old TV, about one percent of that snow comes from right here. The oldest light in the universe, landing on your antenna.",
+   0.7
+  ],
+  [
+   "It was there the whole time.",
+   0.8,
+   "you"
+  ],
+  [
+   "One more blink.",
+   0.4
+  ],
+  [
+   "What's behind it?",
+   0.4,
+   "you"
+  ],
+  [
+   "I don't know. Nobody does. Maybe there was something before this. Maybe the word before doesn't even mean anything here.",
+   0.6
+  ],
+  [
+   "And if I blink?",
+   0.4,
+   "you"
+  ],
+  [
+   "[whispers] Let's find out.",
+   5.0
+  ],
+  [
+   "Open your eyes.",
+   1.0
+  ],
+  [
+   "[sighs] I'm home.",
+   0.6,
+   "you"
+  ],
+  [
+   "Put a hand on your chest.",
+   0.6
+  ],
+  [
+   "Most of the atoms in there are hydrogen. And that hydrogen was made in the first minutes after the Big Bang.",
+   0.6
+  ],
+  [
+   "You didn't need to go back to the beginning. Part of you was already there.",
+   1.0
+  ],
+  [
+   "I don't want to blink.",
+   0.6,
+   "you"
+  ],
+  [
+   "[whispers] Go ahead.",
+   0.6
+  ]
+ ]
+}

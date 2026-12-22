@@ -1,0 +1,110 @@
+{
+ "voice": "xr10",
+ "tone": "awe",
+ "cast": {
+  "you": "xr2"
+ },
+ "max_gap": 0.35,
+ "sentences": [
+  [
+   "Four and a half thousand years. Cover your eyes.",
+   0.6
+  ],
+  [
+   "[gasps] Why is it white?",
+   0.4,
+   "you"
+  ],
+  [
+   "Because that's how it looked. Polished white limestone, all the way to the tip. In the sun, you could see it shine from across the valley.",
+   0.5
+  ],
+  [
+   "We even have a diary from the job. A man named Merer and his crew moved that white stone along the Nile, boat after boat.",
+   0.5
+  ],
+  [
+   "And nothing humans build will be taller for more than thirty-eight hundred years.",
+   0.6
+  ],
+  [
+   "But here's what nobody pictures. While these men are working, there's an island up in the Arctic. And something's walking on it.",
+   0.5
+  ],
+  [
+   "No way.",
+   0.3,
+   "you"
+  ],
+  [
+   "Woolly mammoths. Alive. Right now. They'll outlive the pharaoh who ordered this by centuries.",
+   0.5
+  ],
+  [
+   "At the same time as the pyramids?",
+   0.3,
+   "you"
+  ],
+  [
+   "Same planet. Same sunrise. Blink.",
+   2.6
+  ],
+  [
+   "More than ten thousand years. This is New Mexico, in the ice age. That's a lake. And these are footprints.",
+   0.5
+  ],
+  [
+   "Somebody was running.",
+   0.3,
+   "you"
+  ],
+  [
+   "Walking fast, on slippery mud. Probably a young woman. Now look closer.",
+   0.5
+  ],
+  [
+   "There's a second set. They're tiny.",
+   0.4,
+   "you"
+  ],
+  [
+   "A toddler. She's carrying the kid on her hip. She slips. She sets the kid down for a second, picks the kid back up, and keeps going. For almost a mile.",
+   0.5
+  ],
+  [
+   "Why's she in such a hurry?",
+   0.4,
+   "you"
+  ],
+  [
+   "[whispers] Turn around. Slowly.",
+   1.1
+  ],
+  [
+   "After she passed, two animals crossed her tracks. A mammoth, that didn't care. And a giant ground sloth. The sloth stopped. It reared up on its back legs, and it turned. Like it had caught her smell.",
+   0.6
+  ],
+  [
+   "Did she make it?",
+   0.4,
+   "you"
+  ],
+  [
+   "She did. The tracks come back the same way. But only hers.",
+   0.8
+  ],
+  [
+   "Where's the kid?",
+   0.6,
+   "you"
+  ],
+  [
+   "Nobody knows. Maybe she was taking the child to someone. The mud doesn't say.",
+   0.7
+  ],
+  [
+   "[whispers] Blink.",
+   2.6
+  ]
+ ]
+}

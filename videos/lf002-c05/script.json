@@ -1,0 +1,144 @@
+{
+ "voice": "xr10",
+ "tone": "awe",
+ "cast": {
+  "you": "xr2"
+ },
+ "max_gap": 0.35,
+ "sentences": [
+  [
+   "Three hundred million years. No birds. And not one flower, anywhere on the planet.",
+   0.5
+  ],
+  [
+   "What's that buzzing?",
+   0.4,
+   "you"
+  ],
+  [
+   "Hold still.",
+   0.7
+  ],
+  [
+   "It looks like a dragonfly. Its wings are more than two feet across.",
+   0.4
+  ],
+  [
+   "[screams] It's on my arm!",
+   0.4,
+   "you"
+  ],
+  [
+   "That's not the one I'd worry about. Look at the log.",
+   0.4
+  ],
+  [
+   "What about the log?",
+   0.5,
+   "you"
+  ],
+  [
+   "It's walking.",
+   0.6
+  ],
+  [
+   "A giant millipede. It could grow as long as a small car, and weigh about a hundred pounds.",
+   0.4
+  ],
+  [
+   "Why is everything so big?",
+   0.3,
+   "you"
+  ],
+  [
+   "One theory is the air. It had more oxygen than the air you're breathing. Scientists still argue about it.",
+   0.3
+  ],
+  [
+   "[shouting] Great! I'm blinking!",
+   2.6,
+   "you"
+  ],
+  [
+   "Seven hundred million.",
+   2.0
+  ],
+  [
+   "Hello?",
+   1.2,
+   "you"
+  ],
+  [
+   "There's nobody. No trees. No bugs. No fish.",
+   0.5
+  ],
+  [
+   "You're standing close to the equator. And it's frozen, all the way to the horizon.",
+   0.5
+  ],
+  [
+   "How long does this last?",
+   0.4,
+   "you"
+  ],
+  [
+   "About fifty-six million years. Maybe with a few thaws. For comparison, the dinosaurs have only been gone for sixty-six.",
+   0.6
+  ],
+  [
+   "But somewhere in here, in a crack, in a little pool of meltwater, something microscopic is still alive.",
+   0.5
+  ],
+  [
+   "How do you know?",
+   0.4,
+   "you"
+  ],
+  [
+   "Because you're here.",
+   0.8
+  ],
+  [
+   "[whispers] Blink.",
+   2.6
+  ],
+  [
+   "Four and a half billion. Don't breathe.",
+   0.5
+  ],
+  [
+   "The ground's melted!",
+   0.3,
+   "you"
+  ],
+  [
+   "Earth is brand new. And something about the size of Mars just crashed into it.",
+   0.5
+  ],
+  [
+   "Now look up.",
+   0.9
+  ],
+  [
+   "Is that the Moon?",
+   0.4,
+   "you"
+  ],
+  [
+   "It's what's left of the crash. And it's about twenty times closer than you've ever seen it.",
+   0.5
+  ],
+  [
+   "Enjoy the sunset. There's another one coming soon. By one estimate, a whole day lasts four hours.",
+   0.5
+  ],
+  [
+   "That Moon has been drifting away from us ever since. About an inch and a half a year. It's still leaving tonight.",
+   0.7
+  ],
+  [
+   "[whispers] Blink.",
+   2.6
+  ]
+ ]
+}

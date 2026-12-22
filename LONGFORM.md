@@ -96,3 +96,10 @@ Regla de la dueña (18/11/2026): **un video largo por semana**, a nivel extremo 
 | 2 | Voz y tiempos; escenas 3D |
 | 3 | Render por planos, revisión de cuadros, correcciones |
 | 4 | Sonido, miniaturas, control de calidad completo, paquete de publicación |
+
+## 13. Cómo se hizo y se sube lf002 (22/12/2026)
+- `longform/lf002-blink-back/`: motor propio en Canvas 2.5D (`hyperframes/`), filmado cuadro por cuadro (`film.py`, `render.sh`), sonido generado por código (`mix.py`), subtítulos y metadatos (`package.py`). 2560×1440, 30 fps, 13:46.
+- **Subida:** escenario de Make **XR-18-YT-LONGFORM** (7548040, a pedido, apagado cuando no se usa). Recibe la URL del archivo, su SHA-256, miniatura, título, descripción, etiquetas y fecha; sube solo si el archivo coincide, privado y con fecha, y deja el resultado en `bridge_last` (202381).
+- **Límite: 100 MB por archivo** (Make y GitHub). Por eso el video final va en AV1; el máster queda fuera del repo.
+- Los archivos van en `longform/<id>/`, nunca en `publish/` (XR-00 los tomaría como Short). Un video largo no pasa por el ledger 202379.
+- **Calendario: el 26/12/2026 está ocupado por lf002.** No programar un Short ese día.
