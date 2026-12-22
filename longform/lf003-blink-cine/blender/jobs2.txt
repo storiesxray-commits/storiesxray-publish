@@ -1,0 +1,45 @@
+pl s1.germs 1600 22
+pl s1.germs 1600 22 plague plague
+pl s1.pills 1600 36
+pl s1.sick 1600 28
+pl s2.beak 1600 30
+pl s2.beak 1600 30 beak0 0
+pl s2.trench 1600 22
+pl s2.candles 1600 22
+pl s2.grave 1600 22
+pl s2.monk 1600 32
+pl s2.bath 1600 30
+pl s2.under 1600 22
+pl s2.coin 1600 28
+pl s2.pilate 1600 24
+pl s3.tracks 1600 18
+pl s3.tracks 1600 18 slip slip
+pl s3.tracks 1600 18 ghost ghost
+pl s3.plain 1600 18 alone alone
+pl s3.cave 1600 28 out out
+pl s3.cave 1600 34 wide wide
+pl s3.cave 1600 34 man man
+pl s3.cave 1600 34 feed feed
+pl s4.bones 1600 24
+pl s4.valley 1600 20 rain rain
+pl s4.valley 1600 20 wave wave
+pl s4.fish 1600 24
+pl s4.burrow 1600 30
+pl s4.space 1600 20 impact impact
+pl s4.space 1600 20 ice ice
+pl s4.space 1600 20 crash crash
+pl s4.space 1600 20 moon moon
+pl s4.icefield 1600 20 icew wide
+pl s4.icefield 1600 24 crack crack
+pl s4.icefield 1600 26 cell cell
+pl s4.roof 1600 22
+pl s4.chest 1600 28
+pl s4.chest 1600 20 hyd 1
+an s3.plain 3.8 1440 10 walk walk
+an s3.plain 3.4 1440 10 sloth sloth
+an s2.warriors 3.4 1440 10
+an s4.swamp 2.8 1440 11 fly fly
+an s4.swamp 5.0 1440 10 log log
+an s1.street 4.6 1440 10
+an s2.temple 4.2 1440 10
+an s3.arctic 3.8 1440 9

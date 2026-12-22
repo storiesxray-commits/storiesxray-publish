@@ -1,0 +1,25 @@
+pl s2.candles 1600 22 candles2 1
+pl s4.fish 1600 24
+pl s4.burrow 1600 30
+pl s4.space 1600 20 impact impact
+pl s4.space 1600 20 ice ice
+pl s4.space 1600 20 crash crash
+pl s4.space 1600 20 moon moon
+pl s4.icefield 1600 20 icew wide
+pl s4.icefield 1600 24 crack crack
+pl s4.icefield 1600 26 cell cell
+pl s4.roof 1600 22
+pl s4.chest 1600 28
+pl s4.chest 1600 20 hyd 1
+an s3.plain 3.0 1440 8 walk walk
+an s3.plain 3.0 1440 8 sloth sloth
+an s2.warriors 3.0 1440 8
+an s4.swamp 2.4 1440 8 fly fly
+an s4.swamp 4.2 1440 8 log log
+an s1.street 4.0 1440 7
+an s2.temple 3.4 1440 7
+an s3.arctic 3.0 1440 7
+pl s3.cave 1600 34 man man
+pl s3.cave 1600 34 feed feed
+pl s3.cave 1600 34 wide wide
+pl s4.fish 1600 24 fish 

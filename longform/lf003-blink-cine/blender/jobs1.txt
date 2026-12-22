@@ -1,0 +1,19 @@
+pl s1.foot 1600 24
+pl s1.tennis 1600 20
+pl s1.sick 1600 32
+pl s1.germs 1600 24
+pl s1.germs 1600 24 plague plague
+pl s1.pills 1600 40
+pl s2.trench 1600 24
+pl s2.candles 1600 24
+pl s2.grave 1600 24
+pl s2.monk 1600 36
+pl s2.bath 1600 32
+pl s2.under 1600 24
+pl s2.coin 1600 32
+pl s2.pilate 1600 28
+pl s2.beak 1600 36
+pl s2.beak 1600 36 beak0 0
+an s1.street 3.6 1440 11
+an s2.warriors 3.4 1440 11
+an s2.temple 4.2 1440 11

@@ -58,3 +58,11 @@ def sprites(c,pts,rad,col,z=None,depth=None):
         g=np.arange(2*R,dtype=np.float32); k=np.exp(-((g-R-(x%1))**2)/(r*r)); k2=np.exp(-((g-R-(y%1))**2)/(r*r)); c[y0:y0+2*R,x0:x0+2*R]+=(k2[:,None]*k[None])[...,None]*col[i]
     return c
 def save(p,x): cv2.imwrite(p,x[...,::-1],[cv2.IMWRITE_JPEG_QUALITY,93])
+import ctypes
+_lib=ctypes.CDLL('/tmp/b/fin.so'); _fp=np.ctypeslib.ndpointer(np.float32,flags='C'); _lib.fin.argtypes=[_fp,_fp,_fp,np.ctypeslib.ndpointer(np.uint8,flags='C'),ctypes.c_int,_fp]; finish_py=finish; _vg={}; _gn=[]
+def finish(c,exp=1.,con=1.12,sat=1.05,vig=.42,shadow=(1,1,1),high=(1,1,1),grain=.018,seed=0,black=.0):
+    c=np.ascontiguousarray(c,np.float32); H,W=c.shape[:2]
+    if (H,W) not in _vg: yy,xx=np.mgrid[0:H,0:W].astype(np.float32); _vg[H,W]=np.ascontiguousarray(np.clip(((xx/W-.5)/.72)**2+((yy/H-.5)/.62)**2,0,1.2)**1.3,np.float32)
+    if not _gn:
+        for s in range(16): _gn.append(np.ascontiguousarray(cv2.resize(cv2.GaussianBlur(np.random.RandomState(s).randn(H//2,W//2).astype(np.float32),(0,0),.6),(W,H))))
+    r=np.random.RandomState(seed); g=_gn[r.randint(16)]; g=np.ascontiguousarray(np.roll(g,int(r.randint(H)),0)); o=np.empty((H,W,3),np.uint8); _lib.fin(c,g,_vg[H,W],o,H*W,np.float32([exp,con,sat,vig,*shadow,*high,grain,black])); return o

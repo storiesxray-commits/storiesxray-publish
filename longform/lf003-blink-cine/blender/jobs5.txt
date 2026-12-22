@@ -1,0 +1,4 @@
+pl s3.cave 1600 34 man man
+pl s3.cave 1600 34 feed feed
+pl s3.cave 1600 34 wide wide
+pl s4.fish 1600 24 fish 

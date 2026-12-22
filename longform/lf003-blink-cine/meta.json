@@ -1,0 +1,124 @@
+{
+  "id": "lf003-blink-cine",
+  "format": "longform",
+  "title": "Every time you BLINK, you go further back in time",
+  "title_variants": [
+    "every blink takes you further back in time",
+    "12 blinks back to the beginning of time"
+  ],
+  "description": "Twelve places, twelve questions, and one rule: when your eyes close, you fall further back.\n\nYou start in your own bed, late at night, with an old TV hissing in the corner. A few blinks later you're standing in plague London, then on a beach with longships coming in, then next to the Great Pyramid when it was still white. After that there are no people left to ask for directions.\n\nThe places and the finds are real: the comb from the Viking graves, the footprints of someone carrying a toddler across the mud, the fish that died with glass in their gills. The pictures are our own 3D reconstructions, so faces, clothes and weather are our best guess. Where scientists still disagree, you'll hear it in the video.\n\nKeep score as you go.\n\n0:00 The rule\n0:49 1926: cars or shoes?\n1:41 London, 1349\n2:33 Who's on the beach?\n3:23 Jerusalem, 2,000 years ago\n4:06 The white pyramid\n4:47 Ice age footprints\n5:42 The people in the cave\n6:40 66 million years: the last day\n8:05 300 million years: find what's alive\n8:50 700 million years: ice to the horizon\n9:25 4.5 billion years: what's that in the sky?\n9:58 13.8 billion years: the first light\n10:44 One blink left\n\nWhere it comes from:\nhttps://coolidgefoundation.org/blog/the-medical-context-of-calvin-jr-s-untimely-death\nhttps://www.livescience.com/plague-doctors.html\nhttps://www.npr.org/sections/goatsandsoda/2022/10/19/1129965424/how-black-death-survivors-gave-their-descendants-an-edge-during-pandemics\nhttps://www.igb.illinois.edu/node/3844\nhttps://www.worldhistory.org/article/1840/viking-hygiene-clothing--jewelry/\nhttps://www.nationalgeographic.com/history/2019/10/road-built-biblical-villain-uncovered-jerusalem/\nhttps://www.nationalgeographic.com/premium/article/red-sea-scrolls-pyramids-egypt\nhttps://earthsky.org/earth/woolly-mammoths-extinction-not-inbreeding\nhttps://www.nationalgeographic.com/science/article/incredible-details-of-10-000-year-old-trek-revealed-in-fossil-footprints\nhttps://eprints.whiterose.ac.uk/126290/8/2_27_2018_Calculated.pdf\nhttps://www.cbc.ca/news/science/dinosaurs-doom-1.6362645\nhttps://www.nhm.ac.uk/discover/giant-dragonflies.html\nhttps://www.cam.ac.uk/stories/giantmillipede\nhttps://seas.harvard.edu/news/new-explanation-snowball-earth\nhttps://www.iea.usp.br/en/news/when-a-day-lasted-only-four-hours\nhttps://news.uchicago.edu/explainer/cosmic-microwave-background-explained\nhttps://physics.nus.edu.sg/cosmic-microwave-background\nhttps://science.nasa.gov/image-article/apod-2016-january-25-where-your-elements-came-from/\n\n#history #earth #science",
+  "tags": [
+    "going back in time",
+    "what was earth like millions of years ago",
+    "history of earth",
+    "time travel simulation",
+    "black death london 1349",
+    "viking combs",
+    "great pyramid white limestone",
+    "mammoths and pyramids",
+    "white sands footprints",
+    "shanidar neanderthal",
+    "day the dinosaurs died",
+    "arthropleura giant millipede",
+    "snowball earth",
+    "moon formation",
+    "cosmic microwave background tv static"
+  ],
+  "pinned_comment": "How many did you get before the answer? Cars or shoes, the thing on the Viking's belt, the log, and the one hiding in the bedroom. Post your score, no cheating.",
+  "playlist": "X-Ray Deep Dives",
+  "series": "X-Ray Deep Dives",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "language": "en",
+  "chapters": "0:00 The rule\n0:49 1926: cars or shoes?\n1:41 London, 1349\n2:33 Who's on the beach?\n3:23 Jerusalem, 2,000 years ago\n4:06 The white pyramid\n4:47 Ice age footprints\n5:42 The people in the cave\n6:40 66 million years: the last day\n8:05 300 million years: find what's alive\n8:50 700 million years: ice to the horizon\n9:25 4.5 billion years: what's that in the sky?\n9:58 13.8 billion years: the first light\n10:44 One blink left",
+  "voice": "xr10 (narrator) + xr2 (you), eleven_v3",
+  "render": "Blender Cycles 3D + own film pass, 1920x1080, 24 fps",
+  "duration": 678.9,
+  "human_angle": "A guessing game played with your own eyelids: every stop asks one question, and the last answer has been on screen since the first minute.",
+  "sources": [
+    {
+      "url": "https://coolidgefoundation.org/blog/the-medical-context-of-calvin-jr-s-untimely-death",
+      "title": "Coolidge Foundation: Calvin Jr., 16, tennis blister, 1924; antibiotics did not exist yet"
+    },
+    {
+      "url": "https://www.livescience.com/plague-doctors.html",
+      "title": "Live Science: the beak mask appears in the 17th century, not in the Black Death"
+    },
+    {
+      "url": "https://www.npr.org/sections/goatsandsoda/2022/10/19/1129965424/how-black-death-survivors-gave-their-descendants-an-edge-during-pandemics",
+      "title": "NPR: East Smithfield, more than 700 people, layers"
+    },
+    {
+      "url": "https://www.igb.illinois.edu/node/3844",
+      "title": "IGB Illinois: 30-50% of Europe in about 4 years"
+    },
+    {
+      "url": "https://www.worldhistory.org/article/1840/viking-hygiene-clothing--jewelry/",
+      "title": "World History Encyclopedia: Viking grooming and the English chronicler"
+    },
+    {
+      "url": "https://www.nationalgeographic.com/history/2019/10/road-built-biblical-villain-uncovered-jerusalem/",
+      "title": "National Geographic: the stepped street, 100+ coins, c. 31 AD, Pilate, and the doubts"
+    },
+    {
+      "url": "https://www.nationalgeographic.com/premium/article/red-sea-scrolls-pyramids-egypt",
+      "title": "National Geographic: Merer's diary"
+    },
+    {
+      "url": "https://earthsky.org/earth/woolly-mammoths-extinction-not-inbreeding",
+      "title": "EarthSky: the last mammoths outlived the pyramid builders"
+    },
+    {
+      "url": "https://www.nationalgeographic.com/science/article/incredible-details-of-10-000-year-old-trek-revealed-in-fossil-footprints",
+      "title": "National Geographic: the White Sands trackway"
+    },
+    {
+      "url": "https://eprints.whiterose.ac.uk/126290/8/2_27_2018_Calculated.pdf",
+      "title": "Spikins et al. 2018: Shanidar 1 and Neanderthal care"
+    },
+    {
+      "url": "https://www.cbc.ca/news/science/dinosaurs-doom-1.6362645",
+      "title": "CBC/Reuters: spring, Tanis, glass in the gills, about 30 minutes"
+    },
+    {
+      "url": "https://www.nhm.ac.uk/discover/giant-dragonflies.html",
+      "title": "Natural History Museum: griffinflies up to 71 cm, oxygen as one theory"
+    },
+    {
+      "url": "https://www.cam.ac.uk/stories/giantmillipede",
+      "title": "University of Cambridge: Arthropleura, about 2.7 m and 50 kg"
+    },
+    {
+      "url": "https://seas.harvard.edu/news/new-explanation-snowball-earth",
+      "title": "Harvard SEAS: a 56-million-year freeze, maybe with thaws"
+    },
+    {
+      "url": "https://www.iea.usp.br/en/news/when-a-day-lasted-only-four-hours",
+      "title": "IEA-USP: a 4-hour day, the Moon at 3 Earth radii, 3.8 cm a year"
+    },
+    {
+      "url": "https://news.uchicago.edu/explainer/cosmic-microwave-background-explained",
+      "title": "University of Chicago: the first light, 380,000 years"
+    },
+    {
+      "url": "https://physics.nus.edu.sg/cosmic-microwave-background",
+      "title": "NUS Physics: about 1% of TV static"
+    },
+    {
+      "url": "https://science.nasa.gov/image-article/apod-2016-january-25-where-your-elements-came-from/",
+      "title": "NASA: the hydrogen in your body came from the Big Bang"
+    }
+  ],
+  "experiment": {
+    "brand_line": "This is Stories X-Ray, where we X-ray everything. Even time.",
+    "brand_line_family": "promesa",
+    "brand_position": "mid",
+    "cta": "none"
+  },
+  "writing": {
+    "title_form": "MAYÚSCULA",
+    "desc_form": "reglas del juego + capítulos",
+    "desc_len": "larga",
+    "pinned_type": "reto"
+  }
+}

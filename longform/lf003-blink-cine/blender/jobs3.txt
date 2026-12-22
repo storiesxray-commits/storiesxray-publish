@@ -1,0 +1,1 @@
+pl s2.candles 1600 22 candles2 1

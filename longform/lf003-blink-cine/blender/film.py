@@ -99,8 +99,8 @@ def glyph(txt,size,col,font=FB,track=0):
     k=(txt,size,col,font,track)
     if k not in _t:
         f=ImageFont.truetype(font,size); ws=[f.getlength(c)+track for c in txt]; w_=int(sum(ws)+60); im=Image.new('RGBA',(w_,int(size*1.6)),(0,0,0,0)); sh=Image.new('L',im.size,0); x=30; d=ImageDraw.Draw(im); ds=ImageDraw.Draw(sh)
-        for c,q in zip(txt,ws): ds.text((x,size*.18+3),c,font=f,fill=255); d.text((x,size*.18),c,font=f,fill=(*col,255)); x+=q
-        s=np.array(sh.filter(ImageFilter.GaussianBlur(max(2,size*.05)))).astype(np.float32)/255; a=np.array(im).astype(np.float32); _t[k]=(a[...,:3],a[...,3]/255,s*.75)
+        for c,q in zip(txt,ws): ds.text((x,size*.18+3),c,font=f,fill=255,stroke_width=max(2,size//22),stroke_fill=255); d.text((x,size*.18),c,font=f,fill=(*col,255),stroke_width=max(1,size//60),stroke_fill=(10,16,20,150)); d.text((x,size*.18),c,font=f,fill=(*col,255)); x+=q
+        s=np.array(sh.filter(ImageFilter.GaussianBlur(max(2,size*.07)))).astype(np.float32)/255; a=np.array(im).astype(np.float32); _t[k]=(a[...,:3],a[...,3]/255,np.clip(s*1.0,0,.82))
     return _t[k]
 def paste(x,g,cx,cy,al=1.,sc=1.,clip=1.):
     rgb,a,s=g; h,w_=a.shape
