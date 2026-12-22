@@ -1,0 +1,64 @@
+{
+ "voice": "xr10",
+ "tone": "awe",
+ "cast": {
+  "you": "xr2"
+ },
+ "max_gap": 0.35,
+ "sentences": [
+  [
+   "Don't blink.",
+   0.75
+  ],
+  [
+   "[intense] Because every time you do... you fall further back in time.",
+   0.7
+  ],
+  [
+   "[breathing fast] Where am I?",
+   0.3,
+   "you"
+  ],
+  [
+   "Your bedroom. Tonight. Eleven fifty-eight p.m. The last normal minute you're going to have.",
+   0.5
+  ],
+  [
+   "Here's how it works. One blink, one jump. The first is a hundred years. Then almost seven hundred. Then thousands. Then millions.",
+   0.45
+  ],
+  [
+   "At every stop, you'll know exactly where you are, what year it is, and the one thing nobody warned you about.",
+   0.5
+  ],
+  [
+   "Vikings, with combs on their belts.",
+   0.35
+  ],
+  [
+   "A pyramid so white it hurts to look at.",
+   0.35
+  ],
+  [
+   "An asteroid that already hit... and not one animal knows.",
+   0.35
+  ],
+  [
+   "A Moon twenty times closer than yours.",
+   0.5
+  ],
+  [
+   "And the last blink?",
+   0.3,
+   "you"
+  ],
+  [
+   "The last one is the beginning of everything. And the proof it happened... is already in this room.",
+   0.6
+  ],
+  [
+   "[whispers] Now. Blink.",
+   1.0
+  ]
+ ]
+}

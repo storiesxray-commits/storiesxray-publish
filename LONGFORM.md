@@ -102,5 +102,4 @@ Regla de la dueña (18/11/2026): **un video largo por semana**, a nivel extremo 
 - **Subida:** escenario de Make **XR-18-YT-LONGFORM** (7548040, a pedido, apagado cuando no se usa). Recibe la URL del archivo, su SHA-256, miniatura, título, descripción, etiquetas y fecha; sube solo si el archivo coincide, privado y con fecha, y deja el resultado en `bridge_last` (202381).
 - **Límite: 100 MB por archivo** (Make y GitHub). Por eso el video final va en AV1; el máster queda fuera del repo.
 - Los archivos van en `longform/<id>/`, nunca en `publish/` (XR-00 los tomaría como Short). Un video largo no pasa por el ledger 202379.
-- **Calendario: el 26/12/2026 está ocupado por lf002.** No programar un Short ese día.
-- **Estado:** subido el 22/12/2026, id `eVoiHsj352E`, privado, se publica solo el 26/12/2026 19:37 UTC (14:37 Nueva York). YouTube lo procesó bien (13:46, HD). **No volver a correr XR-18 con lf002: lo subiría dos veces.** Para leer el estado de un video sin tocarlo: XR-19-YT-STATUS-READ (7549235).
+- **Estado:** `eVoiHsj352E`, privado y SIN fecha desde el 22/12/2026: el dueño lo rechazó y se rehace como lf003. No publicarlo ni volver a subirlo.
