@@ -971,10 +971,11 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "",
-   "status": "todo",
+   "status": "dropped",
    "novelty": 4,
    "added_by": "dueño 18/12/2026",
-   "idea_id": "I000145"
+   "idea_id": "I000145",
+   "drop_reason": "dueño 23/12/2026: no lo quiere"
   },
   {
    "rank": 6.14,
@@ -1030,6 +1031,23 @@
    "idea_id": "I000142",
    "claimed_by": "xr062",
    "claimed_at": "2026-12-23T20:05:00Z"
+  },
+  {
+   "rank": 6.0,
+   "lab_id": "H12",
+   "title_es": "Te clavaron el visto y tu cerebro inventa historias",
+   "hook": "They saw your message. They didn't reply.",
+   "first_frame": "Celular en la oscuridad con el mensaje leído y sin respuesta",
+   "mechanism": "La incertidumbre social dispara interpretaciones negativas (verificar estudios antes del guion)",
+   "visual": "",
+   "score": 95,
+   "verification": "pendiente",
+   "sources_checked": [],
+   "note": "Elegido por el dueño 23/12/2026 (E04 de queue_v3). Línea que pide: situaciones del día a día que tocan un miedo o angustia muy de adentro, y explicar algo que la gente no sabe.",
+   "status": "todo",
+   "novelty": 4,
+   "added_by": "dueño 23/12/2026",
+   "idea_id": "I000191"
   }
  ]
 }

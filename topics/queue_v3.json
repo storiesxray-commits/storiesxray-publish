@@ -320,7 +320,7 @@
    "id": "R05",
    "title_es": "Los dientes ocultos dentro del cráneo de un niño",
    "hook": "This is what's hiding inside a child's skull.",
-   "status": "todo",
+   "status": "dropped",
    "video_id": null,
    "planned_date": "2026-12-13",
    "note": "Stylized X-ray only; no real child photo; calm, educational framing. Merged with owner idea #79.",
@@ -328,7 +328,8 @@
    "hook_power": 10,
    "score": 95,
    "cat": "body",
-   "rank": 22
+   "rank": 22,
+   "drop_reason": "dueño 23/12/2026: no lo quiere"
   },
   {
    "id": "R20",
@@ -745,9 +746,10 @@
    "score": 95,
    "cat": "body_you",
    "note": "Mismo patrón que el de 1 millón de @asifue.tv (vos + alguien que querés). Cierre: 'Send this to your grandma.' Precisar que es el óvulo, no el espermatozoide.",
-   "status": "todo",
+   "status": "dropped",
    "source": "competencia @asifue.tv (IG), pedido de la dueña 18/11/2026: sumar los mejores para usar a futuro",
-   "rank": 52
+   "rank": 52,
+   "drop_reason": "dueño 23/12/2026: no lo quiere"
   },
   {
    "id": "I03",
@@ -1521,10 +1523,11 @@
    "cat": "mind",
    "format": "everyday",
    "topic_type": "evergreen",
-   "status": "todo",
+   "status": "dropped",
    "source": "dueña 19/11/2026: documento maestro EVERYDAY X-RAY (topics/EVERYDAY_MASTER.txt, idea 09)",
    "note": "Seguir topics/EVERYDAY.md. Escena del doc maestro, idea 09. Las fuentes del reveal son pistas: verificar el fenómeno con ≥2 fuentes serias antes del guion; las cifras de la escena son dramatización. | Reordenado por la dueña 23/11/2026: subido (el EVERYDAY más fuerte).",
-   "rank": 100
+   "rank": 100,
+   "drop_reason": "dueño 23/12/2026: no lo quiere"
   },
   {
    "id": "E06",
