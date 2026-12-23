@@ -23,9 +23,10 @@ def audit(step, seconds, fps=12, max_people=14):
         if k in boxes: add("TWIN_SURFACES","major",0,f"same mesh in the same place as {boxes[k]} (z-fighting)",o.name)
         boxes[k]=o.name
     cams=[]; feet={}
-    people=[e for e in bpy.data.objects if e.type=="EMPTY" and e.matrix_world.translation.y>-90 and any(c.name.startswith("body") for c in e.children)][:max_people]
+    find=lambda:[e for e in bpy.data.objects if e.type=="EMPTY" and e.matrix_world.translation.y>-90 and any(c.name.startswith("body") for c in e.children)][:max_people]
+    people=find()
     for i in range(n+1):
-        if callable(step): step(i/fps)
+        if callable(step): step(i/fps); bpy.context.view_layer.update(); people=find()     # some scenes rebuild their people in every frame
         bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); c=sc.camera.evaluated_get(dg); M=c.matrix_world.copy(); cams.append(([*M.translation],[*M.to_quaternion()],M))
         bad=[o.name for o in bpy.data.objects if not all(math.isfinite(x) for r in o.matrix_world for x in r)]
         if bad: add("BAD_TRANSFORM","critical",i,"transform is not finite",bad[0])
@@ -47,7 +48,9 @@ def audit(step, seconds, fps=12, max_people=14):
         if coc>14: add("OUT_OF_FOCUS","major",n,f"centre of frame is {coc:.0f} px out of focus (focus {fd:.2f} m, subject {z:.2f} m)",ob.name)
     # feet: ground is the surface under each person, found without hitting the person
     for nm,L in feet.items():
-        e=bpy.data.objects[nm]; own={c.name for c in e.children}; gap=[]
+        e=bpy.data.objects.get(nm)
+        if e is None: continue
+        own={c.name for c in e.children}; gap=[]
         for i,(lo,_) in enumerate(L[:1]+L[-1:]):
             s=Vector((lo[0],lo[1],lo[2]+.60)); z=None   # from knee height, ignoring the person: finds the floor even when a foot is sunk in it
             for _ in range(40):

@@ -27,7 +27,7 @@ _rng=np.random.RandomState(3)
 _N=[cv2.resize(_rng.rand(2**k,2**k).astype(np.float32),(1024,1024),interpolation=cv2.INTER_CUBIC) for k in(3,4,5,6,7)]
 NT=sum(n*.5**i for i,n in enumerate(_N)); NT=(NT-NT.min())/(NT.max()-NT.min())
 def noise(W,H,sx,ox,oy,sy=None):
-    sy=sy or sx; m=np.float32([[sx*1024/W,0,ox*1024],[0,sy*1024/W,oy*1024]]); return cv2.warpAffine(NT,m,(W,H),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REFLECT)
+    sy=sy or sx; m=np.float32([[sx*1024/W,0,ox%2.*1024],[0,sy*1024/W,oy%2.*1024]]); return cv2.warpAffine(NT,m,(W,H),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REFLECT)
 def fog(c,z,D,col,t=0,amt=1.,wisp=.5,ground=None,start=0,sky=None):
     H,W=z.shape; f=1-np.exp(-np.maximum(z-start,0)/D); n=.6*noise(W,H,.55,t*.012,.1,1.6)+.4*noise(W,H,1.4,-t*.02+.3,.5,3.2); f=f*(1-wisp+wisp*2*n)
     if ground is not None: y=np.linspace(0,1,H,dtype=np.float32)[:,None]; g=np.exp(-((y-ground[0])/ground[1])**2); f=np.maximum(f*(.25+.75*g),0) if sky is None else np.where(z>9e4,f*g*sky,f)

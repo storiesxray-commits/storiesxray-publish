@@ -82,10 +82,11 @@ q=_short()
 while q:
     i,d=q; print('merge',C[i][1],round(C[i][0],1),round(d,2),file=sys.stderr); C[i+1]=(C[i][0],)+C[i+1][1:] if C[i-1][1]!=C[i+1][1] and C[i][1]!='sloth' else C[i+1]; C.pop(i); q=_short()
 LENS=dict(foot=58,tennis=30,sick=33,germs=38,plague=38,pills=50,trench=26,candles=30,grave=52,monk=44,bath=34,under=30,coin=52,pilate=36,beak=30,beak0=30,tracks=33,slip=36,ghost=28,alone=40,out=30,wide=27,man=44,feed=38,bones=40,rain=30,wave=27,fish=32,burrow=50,impact=40,ice=38,crash=34,moon=50,icew=25,crack=26,cell=30,roof=27,chest=52,hyd=30)
-EXP=dict(sick=1.8,trench=1.9,monk=1.5,bath=1.3,beak=2.,beak0=2.,out=1.5,roof=1.5,chest=1.25,pills=.8,feed=1.25,burrow=1.25,street=1.,warriors=1.,temple=.9,walk=1.05,sloth=1.15,alone=1.05,arctic=.92,log=1.05,fly=1.05)
-ANIM={'viking','giza','london','dino','street','warriors','temple','arctic','walk','sloth','log','fly','under','tennis','wave','monk','rain','fish','germs','plague','cell'}
+EXP=dict(sick=1.8,trench=1.9,monk=1.5,bath=1.3,beak=2.,beak0=2.,out=1.5,roof=1.5,chest=1.25,pills=.8,feed=1.25,burrow=1.25,street=1.,warriors=1.,temple=.9,walk=1.05,sloth=1.15,alone=1.05,arctic=.92,log=1.05,wave=1.4,fly=1.05)
+ANIM={'viking','giza','london','dino','street','warriors','temple','arctic','walk','sloth','log','fly','under','tennis','wave','monk','rain','fish','germs','plague','cell','impact','crash','moon','ice'}
+ONCE={'impact','crash','moon','ice'}   # one event, played once over the whole take
 LOOP=dict(monk=.80,rain=.62,fish=.55,germs=.42,plague=.42,cell=.42)   # seamless 3 s loops and the speed they play at
-SCL=dict(coin=.004,grave=.05,comb=.05,burrow=.03,foot=.12,pills=.10,tracks=.25,slip=.25,ghost=.3,man=.13,feed=.16,bones=.2,monk=.14,chest=.25,fish=.35,cell=.4,germs=1.,plague=1.,hyd=1.2,impact=3.,ice=3.,crash=4.,moon=2.,candles=.22,under=.4,crack=.6,sick=.4,bath=.35,wide=.22,beak=.4,beak0=.6)
+SCL=dict(coin=.004,grave=.05,comb=.02,burrow=.009,foot=.12,pills=.10,tracks=.25,slip=.25,ghost=.3,man=.13,feed=.16,bones=.2,monk=.14,chest=.25,fish=.35,cell=.4,germs=1.,plague=1.,hyd=1.2,impact=3.,ice=3.,crash=4.,moon=2.,candles=.22,under=.4,crack=.6,sick=.4,bath=.35,wide=.22,beak=.4,beak0=.6)
 RP=lambda n:'P/'+n
 FIRE={'wide','man','feed','out','monk','bath','trench','beak','beak0','candles'}
 SP2=Dust(300,(11,7,12),11); SN=Dust(500,(16,9,16),12)
@@ -127,6 +128,8 @@ def frame_raw(n,k,lt,t):
         if n=='rain': c=rainfx(c,t,.25)
         if n in('fish','cell','germs','plague'): SP2.draw(c,t,(.12,.10 if n!='fish' else -.35,-.25),30,(.6,.35,.18) if n!='cell' else (.25,.55,.55),.006,.4)
         return crop(c,.5+px,.5+py,max(z,1.02))
+    if n in ONCE:
+        Ln=nfr(n)/12-.09; d_=max(k.get('dur',lt),.1); c=seq(n,min(Ln,lt*min(1.,Ln/d_))); z=k.get('z',1.)*(1+k.get('v',.010)*lt); return crop(c,.5+px,.5+py,z)
     if n in ANIM:
         d_=k.get('dur',lt); Ln=nfr(n)/12-.09; ra=min(speed(n),Ln/max(d_,.1)); tt=min(Ln,min(o,max(0,Ln-d_*ra))+lt*ra)   # one speed per place: nothing races, nothing drags
         if n=='fly' and o>0: q=(o+lt)%2.3; tt=1.2+(q if q<1.15 else 2.3-q)   # it stays on the arm, wings moving
@@ -285,7 +288,7 @@ def lidk(t):
             if t>=b: q=max(0,1-(t-b)/.30)
             k=max(k,q)
     return k
-STILL_=lambda n:(n not in ANIM or n in LOOP) and not n.startswith('eye') and n not in('black','beakout','three','split','fog','clear','stars','burst','snow')
+STILL_=lambda n:(n not in ANIM or n in LOOP or n in ONCE) and not n.startswith('eye') and n not in('black','beakout','three','split','fog','clear','stars','burst','snow')
 JS=[e(c,s)+JD-.25 for c,s in JUMP]
 def isjump(t0): return min(abs(t0-j) for j in JS)<.05 or round(t0,3) in _bk
 GR=[]          # groups: consecutive shots of one place are one continuous take

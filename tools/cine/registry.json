@@ -120,6 +120,14 @@
    "cause": "prop never modelled",
    "fix": "period racket built and held in a closed hand",
    "test": "independent review (technical)"
+  },
+  {
+   "id": "E016",
+   "film": "lf003",
+   "defect": "Black strip at the right edge of the newborn Earth",
+   "cause": "the frame was panned past the edge of the render",
+   "fix": "tighter framing",
+   "test": "film_audit EDGE_BAND"
   }
  ]
 }

@@ -1,5 +1,5 @@
 """Inspects the EXPORTED film, every frame. Findings carry frame, time and shot, so one shot can be repaired and re-rendered alone.
-Codes: FRAMES_MISSING BLACK_UNEXPECTED FROZEN DUPLICATES EXPOSURE_JUMP FLICKER CUT_UNPLANNED CUT_MISSING CAMERA_JERK SOFT_FRAME DECODE_ERROR"""
+Codes: FRAMES_MISSING BLACK_UNEXPECTED FROZEN DUPLICATES EXPOSURE_JUMP FLICKER CUT_UNPLANNED CUT_MISSING CAMERA_JERK EDGE_BAND SOFT_FRAME DECODE_ERROR"""
 import subprocess, json, math
 import numpy as np, cv2
 
@@ -15,11 +15,11 @@ def audit(path, shots, black_ok=(), w=384, h=216):
     starts = [s["start_f"] for s in shots]
     def shot(f): i = int(np.searchsorted(starts, f, "right"))-1; return shots[i] if 0<=i<len(shots) else None
     p = subprocess.Popen(["ffmpeg","-v","error","-i",path,"-vf",f"scale={w}:{h}:flags=area","-f","rawvideo","-pix_fmt","gray","-"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    lum=[]; dif=[]; sh=[]; mv=[]; prev=None; pf=None; cor=[]; win=cv2.createHanningWindow((w,h),cv2.CV_32F)
+    edge=[]; lum=[]; dif=[]; sh=[]; mv=[]; prev=None; pf=None; cor=[]; win=cv2.createHanningWindow((w,h),cv2.CV_32F)
     while True:
         b = p.stdout.read(w*h)
         if len(b)<w*h: break
-        g = np.frombuffer(b,np.uint8).reshape(h,w); gf = g.astype(np.float32); lum.append(gf.mean()); sh.append(cv2.Laplacian(gf,cv2.CV_32F).var())
+        g = np.frombuffer(b,np.uint8).reshape(h,w); gf = g.astype(np.float32); lum.append(gf.mean()); edge.append(max((float(np.median(gf[:,a]-gf[:,b])) if (gf[:,a]>14).mean()>.7 and gf[:,b].mean()<.3*gf[:,a].mean() else 0.) for a,b in((8,0),(-9,-1)))); sh.append(cv2.Laplacian(gf,cv2.CV_32F).var())
         if prev is None: dif.append(0.); mv.append((0,0,1)); cor.append(1.)
         else:
             dif.append(cv2.absdiff(g,prev).mean()); (dx,dy),r = cv2.phaseCorrelate(pf,gf,win); mv.append((dx,dy,r))
@@ -51,6 +51,7 @@ def audit(path, shots, black_ok=(), w=384, h=216):
     for a,b in runs((dif<.02)&(lum>=4)&~okb,int(.5*fps)): add("FROZEN","critical",a,f"picture frozen for {(b-a)/fps:.2f} s")
     dup=(dif<.005)&(lum>=4)&~okb
     if dup.sum()>n*.02: add("DUPLICATES","major",int(np.argmax(dup)),f"{int(dup.sum())} exact duplicates")
+    for a,b in runs((np.array(edge)>9)&~okb,4): add("EDGE_BAND","critical",a,f"black band at the side of the frame for {(b-a)/fps:.1f} s")
     d1=np.abs(np.diff(lum,prepend=lum[0])); blink=np.zeros(n,bool)
     for i in range(n): # lids opening and closing are drawn on purpose
         s=shot(i); blink[i]=bool(s and any(a-2<=i<=b+2 for a,b in s.get("lids",[])))

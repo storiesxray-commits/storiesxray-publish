@@ -893,13 +893,18 @@
      0
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "dissolve",
    "dissolve_f": 8,
    "lids": [],
    "title": [],
-   "beat": false
+   "beat": false,
+   "speed": 0.43381642512077406,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 29,
@@ -916,15 +921,20 @@
      0.04
     ]
    },
-   "camera": "slow push",
-   "curve": "quintic ease between framings",
-   "transition": "continuous",
-   "dissolve_f": 0,
+   "camera": "camera moves inside the 3D scene",
+   "curve": "constant slow drift",
+   "transition": "dissolve",
+   "dissolve_f": 11,
    "lids": [],
    "title": [
     "16 years old"
    ],
-   "beat": false
+   "beat": false,
+   "speed": 0.43381642512077406,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 30,
@@ -1012,13 +1022,18 @@
      0
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "dissolve",
    "dissolve_f": 8,
    "lids": [],
    "title": [],
-   "beat": false
+   "beat": false,
+   "speed": 0.42,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 34,
@@ -1399,7 +1414,7 @@
      0
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "dissolve",
    "dissolve_f": 8,
@@ -1407,7 +1422,12 @@
    "title": [
     "Yersinia pestis"
    ],
-   "beat": false
+   "beat": false,
+   "speed": 0.42,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 49,
@@ -1424,7 +1444,7 @@
      0.03
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "quintic ease between framings",
    "transition": "continuous",
    "dissolve_f": 0,
@@ -1432,7 +1452,12 @@
    "title": [
     "Yersinia pestis"
    ],
-   "beat": false
+   "beat": false,
+   "speed": 0.42,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 50,
@@ -1835,13 +1860,18 @@
      0
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "dissolve",
    "dissolve_f": 8,
    "lids": [],
    "title": [],
-   "beat": false
+   "beat": false,
+   "speed": 0.8,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 65,
@@ -2083,7 +2113,7 @@
      0
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "dissolve",
    "dissolve_f": 8,
@@ -2091,7 +2121,12 @@
    "title": [
     "Who built this?"
    ],
-   "beat": false
+   "beat": false,
+   "speed": 0.5099325159205367,
+   "render": {
+    "have": 44,
+    "want": 44
+   }
   },
   {
    "id": 74,
@@ -2108,15 +2143,20 @@
      0.1
     ]
    },
-   "camera": "slow push",
-   "curve": "quintic ease between framings",
-   "transition": "continuous",
-   "dissolve_f": 0,
+   "camera": "camera moves inside the 3D scene",
+   "curve": "constant slow drift",
+   "transition": "dissolve",
+   "dissolve_f": 11,
    "lids": [],
    "title": [
     "100+ coins"
    ],
-   "beat": false
+   "beat": false,
+   "speed": 0.5099325159205367,
+   "render": {
+    "have": 44,
+    "want": 44
+   }
   },
   {
    "id": 75,
@@ -2252,13 +2292,18 @@
      -0.06
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "dissolve",
    "dissolve_f": 8,
    "lids": [],
    "title": [],
-   "beat": false
+   "beat": false,
+   "speed": 0.5099325159205367,
+   "render": {
+    "have": 44,
+    "want": 44
+   }
   },
   {
    "id": 81,
@@ -3559,7 +3604,7 @@
      0
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "cut",
    "dissolve_f": 0,
@@ -3567,7 +3612,12 @@
    "title": [
     "2,200 miles away"
    ],
-   "beat": false
+   "beat": false,
+   "speed": 1.0,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 130,
@@ -3584,13 +3634,18 @@
      0.0
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "quintic ease between framings",
    "transition": "continuous",
    "dissolve_f": 0,
    "lids": [],
    "title": [],
-   "beat": false
+   "beat": false,
+   "speed": 1.0,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 131,
@@ -3691,7 +3746,7 @@
      0
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "dissolve",
    "dissolve_f": 8,
@@ -3699,7 +3754,12 @@
    "title": [
     "Glass"
    ],
-   "beat": false
+   "beat": false,
+   "speed": 0.62,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 135,
@@ -3716,13 +3776,18 @@
      0.02
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "cut",
    "dissolve_f": 0,
    "lids": [],
    "title": [],
-   "beat": false
+   "beat": false,
+   "speed": 1.0,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 136,
@@ -3739,13 +3804,18 @@
      -0.05
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "dissolve",
    "dissolve_f": 8,
    "lids": [],
    "title": [],
-   "beat": false
+   "beat": false,
+   "speed": 0.62,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 137,
@@ -3762,13 +3832,18 @@
      0
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "dissolve",
    "dissolve_f": 8,
    "lids": [],
    "title": [],
-   "beat": false
+   "beat": false,
+   "speed": 0.55,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 138,
@@ -3785,13 +3860,18 @@
      0.03
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "quintic ease between framings",
    "transition": "continuous",
    "dissolve_f": 0,
    "lids": [],
    "title": [],
-   "beat": false
+   "beat": false,
+   "speed": 0.55,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 139,
@@ -3808,7 +3888,7 @@
      0
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "dissolve",
    "dissolve_f": 8,
@@ -3816,7 +3896,12 @@
    "title": [
     "30 minutes"
    ],
-   "beat": false
+   "beat": false,
+   "speed": 0.4047780031552874,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 140,
@@ -3858,13 +3943,18 @@
      0
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "dissolve",
    "dissolve_f": 8,
    "lids": [],
    "title": [],
-   "beat": false
+   "beat": false,
+   "speed": 0.4047780031552874,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 142,
@@ -3881,13 +3971,18 @@
      0.2
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "dissolve",
    "dissolve_f": 8,
    "lids": [],
    "title": [],
-   "beat": false
+   "beat": false,
+   "speed": 0.62,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 143,
@@ -4364,7 +4459,7 @@
      0
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "dissolve",
    "dissolve_f": 8,
@@ -4373,7 +4468,12 @@
     "PLANET EARTH 700 MILLION YEARS AGO"
    ],
    "beat": false,
-   "region": "ice"
+   "region": "ice",
+   "speed": 1.0,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 160,
@@ -4416,7 +4516,7 @@
      0
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "dissolve",
    "dissolve_f": 8,
@@ -4425,7 +4525,12 @@
     "56 million years of ice"
    ],
    "beat": false,
-   "region": "ice"
+   "region": "ice",
+   "speed": 1.0,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 162,
@@ -4492,14 +4597,19 @@
      0
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "dissolve",
    "dissolve_f": 8,
    "lids": [],
    "title": [],
    "beat": false,
-   "region": "ice"
+   "region": "ice",
+   "speed": 0.42,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 165,
@@ -4516,14 +4626,19 @@
      0
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "quintic ease between framings",
    "transition": "continuous",
    "dissolve_f": 0,
    "lids": [],
    "title": [],
    "beat": false,
-   "region": "ice"
+   "region": "ice",
+   "speed": 0.42,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 166,
@@ -4621,13 +4736,18 @@
      0
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "cut",
    "dissolve_f": 0,
    "lids": [],
    "title": [],
-   "beat": false
+   "beat": false,
+   "speed": 1.0,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 170,
@@ -4690,13 +4810,18 @@
      -0.05
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "cut",
    "dissolve_f": 0,
    "lids": [],
    "title": [],
-   "beat": false
+   "beat": false,
+   "speed": 1.0,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 173,
@@ -4738,7 +4863,7 @@
      0
     ]
    },
-   "camera": "slow push",
+   "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "dissolve",
    "dissolve_f": 8,
@@ -4746,7 +4871,12 @@
    "title": [
     "1.5 inches a year"
    ],
-   "beat": false
+   "beat": false,
+   "speed": 1.0,
+   "render": {
+    "have": 37,
+    "want": 37
+   }
   },
   {
    "id": 175,
@@ -7292,8 +7422,10 @@
   {
    "name": "tennis",
    "fn": "s1.tennis",
-   "seconds": 0,
-   "args": []
+   "seconds": 3.0,
+   "args": [
+    "1"
+   ]
   },
   {
    "name": "sick",
@@ -7322,8 +7454,18 @@
   {
    "name": "monk",
    "fn": "s2.monk",
-   "seconds": 0,
-   "args": []
+   "seconds": 3.0,
+   "args": [
+    "1"
+   ]
+  },
+  {
+   "name": "under",
+   "fn": "s2.under",
+   "seconds": 3.6,
+   "args": [
+    "1"
+   ]
   },
   {
    "name": "bath",
@@ -7398,8 +7540,80 @@
   {
    "name": "fish",
    "fn": "s4.fish",
-   "seconds": 0,
-   "args": []
+   "seconds": 3.0,
+   "args": [
+    "1"
+   ]
+  },
+  {
+   "name": "rain",
+   "fn": "s4.valley",
+   "seconds": 3.0,
+   "args": [
+    "rain",
+    "1"
+   ]
+  },
+  {
+   "name": "wave",
+   "fn": "s4.valley",
+   "seconds": 3.0,
+   "args": [
+    "wave",
+    "1"
+   ]
+  },
+  {
+   "name": "impact",
+   "fn": "s7.go",
+   "seconds": 3.0,
+   "args": [
+    "impact"
+   ]
+  },
+  {
+   "name": "crash",
+   "fn": "s7.go",
+   "seconds": 3.0,
+   "args": [
+    "crash"
+   ]
+  },
+  {
+   "name": "moon",
+   "fn": "s7.go",
+   "seconds": 3.0,
+   "args": [
+    "moon"
+   ]
+  },
+  {
+   "name": "ice",
+   "fn": "s7.go",
+   "seconds": 3.0,
+   "args": [
+    "ice"
+   ]
+  },
+  {
+   "name": "germs",
+   "fn": "s6.drift",
+   "seconds": 3.0,
+   "args": [
+    "s1.germs",
+    ".05"
+   ]
+  },
+  {
+   "name": "cell",
+   "fn": "s6.drift",
+   "seconds": 3.0,
+   "args": [
+    "s4.icefield",
+    ".02",
+    "0",
+    "cell"
+   ]
   },
   {
    "name": "fly",

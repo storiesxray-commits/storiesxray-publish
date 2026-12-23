@@ -1,11 +1,11 @@
 {
  "findings": [],
  "stats": {
-  "frames": 2,
-  "objects": 246,
+  "frames": 37,
+  "objects": 324,
   "people_checked": 2,
-  "camera_path_m": 0.0,
-  "camera_speed_max": 0.0,
+  "camera_path_m": 0.35,
+  "camera_speed_max": 0.117,
   "not_checked": [
    "cloth against body",
    "fingers against objects",

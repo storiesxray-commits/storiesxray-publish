@@ -3,7 +3,7 @@ import sys,os,subprocess,time,math,gc; sys.argv=['x']; sys.path.insert(0,'/tmp/b
 import full as U, film as F, cv2
 cv2.setNumThreads(1)
 N=int(round(U.TOTAL*24)); ST=[min(N,max(0,math.ceil(c[0]*24-1e-6))) for c in U.C]+[N]; ST[0]=0
-NEED=dict(tennis=37,under=44,monk=37,rain=37,wave=37,fish=37,germs=37,plague=37,cell=37)
+NEED=dict(tennis=37,under=44,monk=37,rain=37,wave=37,fish=37,germs=37,plague=37,cell=37,impact=37,crash=37,moon=37,ice=37)
 def ready(names):
     names={('rain' if q=='three' else q) for q in names}
     dn=open('/tmp/b/done_jobs4.txt').read()+(open('/tmp/b/done_jobs6.txt').read() if os.path.exists('/tmp/b/done_jobs6.txt') else '')
