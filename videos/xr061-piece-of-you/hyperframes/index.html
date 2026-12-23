@@ -63,25 +63,25 @@
       const PX = window.XR061_PX || { k1_sneaker: [700, 1120], k5_tube: [540, 1050], k11_sneaker: [640, 1180] };
       const MINT = "#86E8DB", AMBER = "#FFB877";
       X.put("xr", `
-        <g id="scan1" opacity="0"><rect id="scan1r" x="0" y="0" width="1080" height="0" fill="url(#scanG)"/><line id="scan1l" x1="0" x2="1080" y1="0" y2="0" stroke="${MINT}" stroke-width="3" filter="url(#mglow)"/></g>
-        <g id="cell1" opacity="0"><circle cx="${PX.k1_sneaker[0]}" cy="${PX.k1_sneaker[1]}" r="46" fill="${MINT}" opacity=".35" filter="url(#soft)"/><circle id="cell1c" cx="${PX.k1_sneaker[0]}" cy="${PX.k1_sneaker[1]}" r="11" fill="${MINT}" filter="url(#mglow)"/></g>
+        <g id="scan1" opacity="0"><rect id="scan1r" x="0" y="0" width="1080" height="170" fill="url(#scanG)"/><rect id="scan1l" x="0" y="0" width="1080" height="4" fill="${MINT}" filter="url(#mglow)"/></g>
+        <g id="cell1" opacity="0"><circle cx="${PX.k1_sneaker[0]}" cy="${PX.k1_sneaker[1]}" r="70" fill="${MINT}" opacity=".45" filter="url(#soft)"/><circle id="cell1c" cx="${PX.k1_sneaker[0]}" cy="${PX.k1_sneaker[1]}" r="11" fill="${MINT}" filter="url(#mglow)"/></g>
         <g id="tube" opacity="0"><circle id="tuber" cx="${PX.k5_tube[0]}" cy="${PX.k5_tube[1]}" r="40" fill="none" stroke="${MINT}" stroke-width="3" filter="url(#mglow)"/><circle cx="${PX.k5_tube[0]}" cy="${PX.k5_tube[1]}" r="7" fill="${MINT}" filter="url(#mglow)"/></g>
-        <g id="scan2" opacity="0"><line id="scan2l" x1="0" x2="1080" y1="0" y2="0" stroke="${MINT}" stroke-width="3" filter="url(#mglow)"/></g>
-        <g id="cell2" opacity="0"><circle cx="${PX.k11_sneaker[0]}" cy="${PX.k11_sneaker[1]}" r="40" fill="${AMBER}" opacity=".35" filter="url(#soft)"/><circle id="cell2c" cx="${PX.k11_sneaker[0]}" cy="${PX.k11_sneaker[1]}" r="9" fill="${AMBER}" filter="url(#mglow)"/></g>`);
+        <g id="scan2" opacity="0"><rect id="scan2r" x="0" y="0" width="1080" height="170" fill="url(#scanG)"/><rect id="scan2l" x="0" y="0" width="1080" height="4" fill="${MINT}" filter="url(#mglow)"/></g>
+        <g id="cell2" opacity="0"><circle cx="${PX.k11_sneaker[0]}" cy="${PX.k11_sneaker[1]}" r="64" fill="${AMBER}" opacity=".45" filter="url(#soft)"/><circle id="cell2c" cx="${PX.k11_sneaker[0]}" cy="${PX.k11_sneaker[1]}" r="9" fill="${AMBER}" filter="url(#mglow)"/></g>`);
 
       X.life((t) => {
         // dissolves: each clip fades in over its own head; the one under it keeps playing (clips carry a 0.3 s tail)
         S.forEach(([id, st, len, fade], i) => { const el = document.getElementById("v" + id); if (!el) return;
           el.style.opacity = fade ? sm(st, st + fade, t).toFixed(3) : (t >= st ? 1 : 0); });
         // S1 -> S2: the X-ray scan runs down the table and finds a Mint cell in his sneaker; cut inside her blood on 'My son'
-        const s1 = sm(2.55, 3.85, t); A("scan1", "opacity", (t > 2.5 && t < 4.0 ? 1 : 0)); A("scan1l", "y1", (1920 * s1).toFixed(1)); A("scan1l", "y2", (1920 * s1).toFixed(1));
-        A("scan1r", "height", (1920 * s1).toFixed(1)); A("scan1r", "opacity", (0.9 * (1 - sm(3.6, 3.95, t))).toFixed(3));
-        const c1 = sm(3.05, 3.5, t) * (t < 4.0 ? 1 : 0); A("cell1", "opacity", c1.toFixed(3)); A("cell1c", "r", (8 + 4 * Math.sin(t * 7)).toFixed(2));
+        const s1 = sm(2.55, 3.85, t); A("scan1", "opacity", (t > 2.5 && t < 4.0 ? 1 : 0)); A("scan1l", "y", (1920 * s1 - 2).toFixed(1));
+        A("scan1r", "y", (1920 * s1 - 170).toFixed(1));
+        const c1 = sm(3.05, 3.5, t) * (t < 4.0 ? 1 : 0); A("cell1", "opacity", c1.toFixed(3)); A("cell1c", "r", (13 + 3 * Math.sin(t * 7)).toFixed(2));
         // S5: on '27', the X-ray ring finds one Mint cell in the blood sample
         const tb = sm(H.n27 - 0.15, H.n27 + 0.25, t) * (1 - sm(19.0, 19.25, t)); A("tube", "opacity", tb.toFixed(3)); A("tuber", "r", (40 + 26 * (1 - sm(H.n27 - 0.15, H.n27 + 0.5, t))).toFixed(1));
         // S11 (Echo Frame): a scan passes over the table again and finds a warm cell of the mother in his sneaker on 'you'
-        const s2 = sm(H.still - 0.3, H.you + 0.1, t); A("scan2", "opacity", (t > H.still - 0.35 && t < H.you + 0.2 ? 1 : 0)); A("scan2l", "y1", (1920 * s2).toFixed(1)); A("scan2l", "y2", (1920 * s2).toFixed(1));
-        A("cell2", "opacity", sm(H.you - 0.15, H.you + 0.2, t).toFixed(3)); A("cell2c", "r", (8 + 3 * Math.sin(t * 6)).toFixed(2));
+        const s2 = sm(H.still - 0.3, H.you + 0.1, t); A("scan2", "opacity", (t > H.still - 0.35 && t < H.you + 0.2 ? 1 : 0)); A("scan2l", "y", (1920 * s2 - 2).toFixed(1)); A("scan2r", "y", (1920 * s2 - 170).toFixed(1));
+        A("cell2", "opacity", sm(H.you - 0.15, H.you + 0.2, t).toFixed(3)); A("cell2c", "r", (12 + 3 * Math.sin(t * 6)).toFixed(2));
       });
 
       const tl = gsap.timeline({ paused: true });
