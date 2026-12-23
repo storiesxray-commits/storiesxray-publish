@@ -44,7 +44,7 @@ def leg(a,s,fwd,knee=0):
     if knee: rot(a,f'lowerleg01.{s}','x',knee); rot(a,f'foot.{s}','x',(fwd-knee)*.6)
 def strands(V,NV,rest,mem,F,col,n,beard,seed,parts,hl=.19):
     """real strands: they leave the scalp, fall with gravity and keep off the skull and the shoulders"""
-    rg=np.random.RandomState(seed+7); L=list(mem['helper-l-eye']); Q=list(mem['helper-r-eye']); ez=rest[L][:,2].mean(); fy=rest[L][:,1].min(); sc=list(mem['scalp']); C=V[sc].mean(0); eyes=(V[L].mean(0)+V[Q].mean(0))/2; fw=eyes-C; up=np.array([0,0,1.]); f0=fw; sd=V[L].mean(0)-V[Q].mean(0); print('skew',(C-eyes)@(sd/np.linalg.norm(sd)),sd,fw); sd=sd-up*(sd@up); sd/=np.linalg.norm(sd); fw=np.cross(up,sd); fw*=np.sign(fw@f0); C=C-sd*((C-eyes)@sd); ez2=eyes[2]; C=C-up*.055+fw*.0; R0=np.linalg.norm(V[sc]-C,axis=1).mean()
+    rg=np.random.RandomState(seed+7); L=list(mem['helper-l-eye']); Q=list(mem['helper-r-eye']); ez=rest[L][:,2].mean(); fy=rest[L][:,1].min(); sc=list(mem['scalp']); C=V[sc].mean(0); eyes=(V[L].mean(0)+V[Q].mean(0))/2; fw=eyes-C; up=np.array([0,0,1.]); f0=fw; sd=V[L].mean(0)-V[Q].mean(0); print('skew',(C-eyes)@(sd/np.linalg.norm(sd)),sd,fw); sd=sd-up*(sd@up); sd/=np.linalg.norm(sd); fw=np.cross(up,sd); fw*=np.sign(fw@f0); C=C-sd*((C-eyes)@sd); ez2=eyes[2]; C=C-up*.055+fw*.0; R0=np.linalg.norm(V[sc]-C,axis=1).mean(); FF=((V[sc]-C)@fw).max()
     hm=mat('strand',col,.42); hm2=mat('strand2',tuple(q*.55 for q in col),.5); bd=mem['body']
     def grow(ids,n_,ln,th,nm,mode):
         ids=set(ids); fs=[f for f in F if all(i in ids for i in f)]
@@ -63,6 +63,8 @@ def strands(V,NV,rest,mem,F,col,n,beard,seed,parts,hl=.19):
                     if mode=='hair':
                         v=q-C; r=np.linalg.norm(v); lo=R0*1.05+.004*(i%3)
                         if q[2]>C[2]-.07 and r<lo: q=C+v/r*lo
+                        f0_=(q-C)@fw-(FF+.004+.003*(i%3))     # hair lies on the forehead, it does not stand out like a visor
+                        if f0_>0: q=q-fw*f0_
                         if q[2]<ez2+.040 and (q-C)@fw>-.05: # leave the face open
                             s1=(q-C)@sd; s2=np.sign(s1) or 1.; w2=.080+.004*(i%4)
                             if abs(s1)<w2: q=q+sd*(s2*w2-s1)

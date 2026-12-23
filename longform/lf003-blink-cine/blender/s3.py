@@ -151,7 +151,7 @@ def cave(mode='wide'):
     for k in range(9):
         x,y=fx+random.gauss(0,.11),fy+random.gauss(0,.11); h=random.uniform(.25,.62); v,f=loft([(x,y,.10),(x+random.uniform(-.05,.05),y,.10+h*.45),(x+random.uniform(-.07,.07),y,.10+h)],[.075,.055,.003],10); mesh('f',v,f,fire)
     FL=[light((fx,fy,.62),190,(1,.42,.12),.16)]; FL[0].visible_camera=False; neck=lambda a,k:rot(a,'neck01','x',k)
-    sit=lambda f1,f2,bd=60:(lambda a:(rot(a,'spine05','x',14),limb(a,'L',46,f1*.62,bd*.55),rot(a,'lowerarm01.L','z',-26),limb(a,'R',46,f2*.62,bd*.55),rot(a,'lowerarm01.R','z',26),leg(a,'L',84,96),leg(a,'R',80,92)))
+    sit=lambda f1,f2,bd=60,cut=0:(lambda a:(rot(a,'spine05','x',14),limb(a,'L',46,f1*.62,bd*.55),rot(a,'lowerarm01.L','z',-26),*((limb(a,'R',34,f2,bd),) if cut else (limb(a,'R',46,f2*.62,bd*.55),rot(a,'lowerarm01.R','z',26))),leg(a,'L',84,96),leg(a,'R',80,92)))
     skn=(.46,.27,.18); T=[(.16,.095,.05),(.22,.15,.09),(.11,.07,.045)]
     def man(pose): return person(pose,top=T[0],skirt=T[0],skirtlen=.34,wild=8200,beard=3200,hair=(.13,.10,.075),gaze=-.0030,seed=301,age=.80,skin=skn,sub=2,weight=.62,sleeve=.55)
     def cut_arm(e):   # the healed stump below the right elbow
@@ -160,16 +160,36 @@ def cave(mode='wide'):
             if o.type!='MESH': continue
             bm=bmesh.new(); bm.from_mesh(o.data); 
             bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.x<-.20 and v.co.y<cut_arm.y],context='VERTS'); es=[q for q in bm.edges if q.is_boundary]; 
-            if o.name.startswith('body') and es: bmesh.ops.holes_fill(bm,edges=es,sides=200)
+            if o.name.startswith('body') and es:      # a healed, rounded end
+                rv=[q for q in {v for ed in es for v in ed.verts} if q.co.x<-.19 and abs(q.co.y-cut_arm.y)<.035]; hi=min([q for q in rv if q.co.z>1.02],key=lambda q:q.co.z)
+                rv=[q for q in rv if (q.co-hi.co).length<.068]; c0=sum((q.co for q in rv),Vector())/len(rv); rr=min(.05,sum((q.co-c0).length for q in rv)/len(rv)); print('STUMP',len(rv),c0[:],rr)
+                bmesh.ops.holes_fill(bm,edges=es,sides=200)
+                ax_=Vector((0,-.82,.57)); lth=rock('wrap',[(.3,(.030,.016,.008)),(.7,(.085,.045,.022))],9,.5,.9,.003); PT=[(-.105,1.16),(-.085,1.34),(-.05,1.30),(-.015,1.36),(.012,1.30),(.032,1.0),(.043,.45),(.046,.06)]
+                v_,f_=loft([tuple(c0+ax_*a_) for a_,_r in PT],[rr*_r for a_,_r in PT],28); q_=mesh('wrap',v_,f_,lth); q_.parent=e      # a hide wrap, tied twice
+                for a_ in(-.068,-.030): v_,f_=loft([tuple(c0+ax_*(a_+d_)) for d_ in(-.005,-.002,.002,.005)],[rr*1.30,rr*1.43,rr*1.43,rr*1.30],28); q_=mesh('tie',v_,f_,mat('tie',(.20,.12,.06),.8)); q_.parent=e
+
+            if o.name.startswith('body'):      # loose fingertips left on the far side of the cut
+                seen=set(); dead=[]
+                for v0 in bm.verts:
+                    if v0 in seen: continue
+                    st=[v0]; seen.add(v0); isl=[]
+                    while st:
+                        q=st.pop(); isl.append(q)
+                        for ed in q.link_edges:
+                            z_=ed.other_vert(q)
+                            if z_ not in seen: seen.add(z_); st.append(z_)
+                    c_=sum((q.co for q in isl),Vector())/len(isl)
+                    if len(isl)<len(bm.verts)*.06 and c_.y<-.30: dead+=isl
+                bmesh.ops.delete(bm,geom=dead,context='VERTS')
             bm.to_mesh(o.data); bm.free()
     cut_arm.y=-.36
-    M=man(sit(26,22,64)); cut_arm(M)
+    M=man(sit(26,22,64,1)); cut_arm(M)
     if mode=='man':
         irs=[o for o in M.children if o.name.startswith('iris')]; blind=min(irs,key=lambda o:sum(v.co.x for v in o.data.vertices)); blind.data=blind.data.copy(); blind.data.materials.clear(); blind.data.materials.append(mat('cloud',(.55,.56,.54),.35,Subsurface_Weight=.4))
-        c_=sum((v.co for v in blind.data.vertices),Vector())/len(blind.data.vertices); sc_=mat('scar',(.62,.30,.22),.5,Subsurface_Weight=.5)
+        c_=sum((v.co for v in blind.data.vertices),Vector())/len(blind.data.vertices); sc_=mat('scar',(.60,.34,.25),.5,Subsurface_Weight=.5)
         import mathutils
         b_=next(o for o in M.children if o.name.startswith('body')); kd=mathutils.kdtree.KDTree(len(b_.data.vertices)); [kd.insert(v.co,v.index) for v in b_.data.vertices]; kd.balance()
-        for dx,z0,z1,r_ in((.004,.044,.013,.0016),(-.007,-.012,-.040,.0018),(.012,-.014,-.030,.0013)):
+        for dx,z0,z1,r_ in((.004,.040,.014,.0010),(-.007,-.012,-.036,.0011),(.012,-.014,-.028,.0008)):
             pts=[]
             for q in range(7): u_=q/6; p_=c_+Vector((dx+.007*u_,-.012,z0+(z1-z0)*u_)); co,ix,_d=kd.find(p_); pts.append(tuple(co+b_.data.vertices[ix].normal*.0006))
             v_,f_=loft(pts,[r_*.5]+[r_]*5+[r_*.4],8); q_=mesh('scar',v_,f_,sc_); q_.parent=M

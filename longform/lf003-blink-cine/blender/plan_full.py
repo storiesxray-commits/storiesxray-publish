@@ -9,7 +9,7 @@ for (c,s),(p,sp) in U.POS.items():
     for i,q in enumerate(U.TM[c][s-1]['words']):
         if not q['w'].startswith('['): WL.append((U.w(c,s,i),q['w']))
 LID=[(b-.25,b+.30) for b in U.BLK]+[(U.MONT[0]-.2,U.MONT[0]+.35)]+[(U.e(*k)-.25,U.e(*k)+U.JD+.45) for k in U.JUMP]+[(c[2]['bk']-.1,c[2]['bk']+.4) for c in U.C if 'bk' in c[2]]+[(U.BT-.05,U.e(14,10)+.5)]+[(U.w(15,38)-.8,U.w(15,38)+.1)]
-FULL={'walk':37,'sloth':37,'warriors':37,'fly':30,'log':51,'street':49,'temple':42,'arctic':37,'viking':52,'giza':52,'dino':64,'london':37,'tennis':37,'under':44,'monk':37,'rain':37,'wave':37,'fish':37,'germs':37,'plague':37,'cell':37,'impact':37,'crash':37,'moon':37,'ice':37}
+FULL={'river':37,'walk':37,'sloth':37,'warriors':37,'fly':30,'log':51,'street':49,'temple':42,'arctic':37,'viking':52,'giza':52,'dino':64,'london':37,'tennis':37,'under':44,'monk':37,'rain':37,'wave':37,'fish':37,'germs':37,'plague':37,'cell':37,'impact':37,'crash':37,'moon':37,'ice':37}
 S=[]
 for i,(a,n,k) in enumerate(U.C):
     if ST[i+1]<=ST[i]: continue
