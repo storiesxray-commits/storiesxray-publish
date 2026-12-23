@@ -1,12 +1,12 @@
 {
  "film": "lf003-blink-cine",
  "fps": 24,
- "duration": 772.49,
+ "duration": 802.62,
  "shots": [
   {
    "id": 0,
    "start_f": 0,
-   "end_f": 116,
+   "end_f": 121,
    "place": "eye",
    "narration": "Let's play a game. Look at this eye. Imagine it's yours.",
    "purpose": "reveal",
@@ -28,8 +28,8 @@
   },
   {
    "id": 1,
-   "start_f": 116,
-   "end_f": 184,
+   "start_f": 121,
+   "end_f": 191,
    "place": "eye",
    "narration": "There's only one rule. Every time it blinks...",
    "purpose": "reveal",
@@ -47,16 +47,16 @@
    "dissolve_f": 11,
    "lids": [
     [
-     198,
-     211
+     206,
+     219
     ],
     [
-     178,
+     186,
+     199
+    ],
+    [
+     179,
      191
-    ],
-    [
-     172,
-     184
     ]
    ],
    "title": [
@@ -66,10 +66,10 @@
   },
   {
    "id": 2,
-   "start_f": 184,
-   "end_f": 205,
+   "start_f": 191,
+   "end_f": 213,
    "place": "viking",
-   "narration": "you fall",
+   "narration": "you",
    "purpose": "reveal",
    "lens_mm": null,
    "framing": {
@@ -85,25 +85,25 @@
    "dissolve_f": 0,
    "lids": [
     [
-     198,
-     211
+     206,
+     219
     ],
     [
-     219,
-     232
+     227,
+     240
     ],
     [
-     178,
+     186,
+     199
+    ],
+    [
+     179,
      191
-    ],
-    [
-     172,
-     184
     ]
    ],
    "title": [],
    "beat": true,
-   "speed": 0.495708238069014,
+   "speed": 0.47876941592387956,
    "render": {
     "have": 52,
     "want": 52
@@ -111,10 +111,10 @@
   },
   {
    "id": 3,
-   "start_f": 205,
-   "end_f": 226,
+   "start_f": 213,
+   "end_f": 234,
    "place": "giza",
-   "narration": "further back",
+   "narration": "fall further",
    "purpose": "reveal",
    "lens_mm": null,
    "framing": {
@@ -130,29 +130,29 @@
    "dissolve_f": 0,
    "lids": [
     [
-     198,
-     211
+     206,
+     219
     ],
     [
-     219,
-     232
+     227,
+     240
     ],
     [
-     240,
-     253
+     248,
+     261
     ],
     [
-     178,
+     186,
+     199
+    ],
+    [
+     179,
      191
-    ],
-    [
-     172,
-     184
     ]
    ],
    "title": [],
    "beat": true,
-   "speed": 0.5710642006639279,
+   "speed": 0.552373513841886,
    "render": {
     "have": 52,
     "want": 52
@@ -160,10 +160,10 @@
   },
   {
    "id": 4,
-   "start_f": 226,
-   "end_f": 247,
+   "start_f": 234,
+   "end_f": 255,
    "place": "london",
-   "narration": "in time.",
+   "narration": "back in time.",
    "purpose": "reveal",
    "lens_mm": null,
    "framing": {
@@ -179,25 +179,25 @@
    "dissolve_f": 0,
    "lids": [
     [
-     198,
-     211
+     206,
+     219
     ],
     [
-     219,
-     232
+     227,
+     240
     ],
     [
-     240,
-     253
+     248,
+     261
     ],
     [
-     261,
-     274
+     269,
+     282
     ]
    ],
    "title": [],
    "beat": true,
-   "speed": 0.43362938691040814,
+   "speed": 0.41617425559031396,
    "render": {
     "have": 37,
     "want": 37
@@ -205,8 +205,8 @@
   },
   {
    "id": 5,
-   "start_f": 247,
-   "end_f": 268,
+   "start_f": 255,
+   "end_f": 276,
    "place": "dino",
    "narration": "",
    "purpose": "reveal",
@@ -224,21 +224,21 @@
    "dissolve_f": 0,
    "lids": [
     [
-     219,
-     232
+     227,
+     240
     ],
     [
-     240,
-     253
+     248,
+     261
     ],
     [
-     261,
-     274
+     269,
+     282
     ]
    ],
    "title": [],
    "beat": true,
-   "speed": 0.5853956777160498,
+   "speed": 0.5599458920689159,
    "render": {
     "have": 64,
     "want": 64
@@ -246,8 +246,8 @@
   },
   {
    "id": 6,
-   "start_f": 268,
-   "end_f": 300,
+   "start_f": 276,
+   "end_f": 312,
    "place": "molten",
    "narration": "",
    "purpose": "reveal",
@@ -265,16 +265,16 @@
    "dissolve_f": 0,
    "lids": [
     [
-     240,
-     253
+     248,
+     261
     ],
     [
-     261,
-     274
+     269,
+     282
     ],
     [
-     293,
-     307
+     305,
+     318
     ]
    ],
    "title": [],
@@ -282,8 +282,8 @@
   },
   {
    "id": 7,
-   "start_f": 300,
-   "end_f": 403,
+   "start_f": 312,
+   "end_f": 418,
    "place": "bed",
    "narration": "Wait, what? Right now, you're here. Your bedroom.",
    "purpose": "reveal",
@@ -301,8 +301,8 @@
    "dissolve_f": 0,
    "lids": [
     [
-     293,
-     307
+     305,
+     318
     ]
    ],
    "title": [
@@ -312,8 +312,8 @@
   },
   {
    "id": 8,
-   "start_f": 403,
-   "end_f": 489,
+   "start_f": 418,
+   "end_f": 509,
    "place": "bed",
    "narration": "Tonight, eleven fifty-eight p.m. You're in bed, and",
    "purpose": "reveal",
@@ -337,8 +337,8 @@
   },
   {
    "id": 9,
-   "start_f": 489,
-   "end_f": 537,
+   "start_f": 509,
+   "end_f": 558,
    "place": "tv",
    "narration": "you left the old TV on.",
    "purpose": "reveal",
@@ -356,8 +356,8 @@
    "dissolve_f": 8,
    "lids": [
     [
-     557,
-     569
+     580,
+     592
     ]
    ],
    "title": [],
@@ -365,8 +365,8 @@
   },
   {
    "id": 10,
-   "start_f": 537,
-   "end_f": 578,
+   "start_f": 558,
+   "end_f": 601,
    "place": "eye",
    "narration": "In a second you'll blink, and",
    "purpose": "reveal",
@@ -384,8 +384,8 @@
    "dissolve_f": 8,
    "lids": [
     [
-     557,
-     569
+     580,
+     592
     ]
    ],
    "title": [],
@@ -393,8 +393,8 @@
   },
   {
    "id": 11,
-   "start_f": 578,
-   "end_f": 648,
+   "start_f": 601,
+   "end_f": 675,
    "place": "street",
    "narration": "wake up a hundred years ago. Blink again, and it's",
    "purpose": "reveal",
@@ -412,13 +412,15 @@
    "dissolve_f": 0,
    "lids": [
     [
-     557,
-     569
+     580,
+     592
     ]
    ],
-   "title": [],
+   "title": [
+    "100 years"
+   ],
    "beat": false,
-   "speed": 0.5234053176881788,
+   "speed": 0.5042087542087547,
    "render": {
     "have": 49,
     "want": 49
@@ -426,8 +428,8 @@
   },
   {
    "id": 12,
-   "start_f": 648,
-   "end_f": 692,
+   "start_f": 675,
+   "end_f": 722,
    "place": "london",
    "narration": "almost seven hundred. Then",
    "purpose": "reveal",
@@ -448,7 +450,7 @@
     "677 years"
    ],
    "beat": false,
-   "speed": 0.43362938691040814,
+   "speed": 0.41617425559031396,
    "render": {
     "have": 37,
     "want": 37
@@ -456,8 +458,8 @@
   },
   {
    "id": 13,
-   "start_f": 692,
-   "end_f": 724,
+   "start_f": 722,
+   "end_f": 754,
    "place": "giza",
    "narration": "thousands. Then",
    "purpose": "reveal",
@@ -478,7 +480,7 @@
     "Thousands"
    ],
    "beat": false,
-   "speed": 0.5710642006639279,
+   "speed": 0.552373513841886,
    "render": {
     "have": 52,
     "want": 52
@@ -486,8 +488,8 @@
   },
   {
    "id": 14,
-   "start_f": 724,
-   "end_f": 751,
+   "start_f": 754,
+   "end_f": 783,
    "place": "dino",
    "narration": "millions.",
    "purpose": "reveal",
@@ -508,7 +510,7 @@
     "Millions"
    ],
    "beat": false,
-   "speed": 0.5853956777160498,
+   "speed": 0.5599458920689159,
    "render": {
     "have": 64,
     "want": 64
@@ -516,8 +518,8 @@
   },
   {
    "id": 15,
-   "start_f": 751,
-   "end_f": 822,
+   "start_f": 783,
+   "end_f": 858,
    "place": "viking",
    "narration": "At every stop I'll tell you exactly where you are",
    "purpose": "reveal",
@@ -538,7 +540,7 @@
     "COAST OF ENGLAND AD 876"
    ],
    "beat": false,
-   "speed": 0.495708238069014,
+   "speed": 0.47876941592387956,
    "render": {
     "have": 52,
     "want": 52
@@ -546,8 +548,8 @@
   },
   {
    "id": 16,
-   "start_f": 822,
-   "end_f": 866,
+   "start_f": 858,
+   "end_f": 904,
    "place": "london",
    "narration": "and what year it is. And I'll ask",
    "purpose": "reveal",
@@ -568,7 +570,7 @@
     "LONDON, ENGLAND AD 1349"
    ],
    "beat": false,
-   "speed": 0.43362938691040814,
+   "speed": 0.41617425559031396,
    "render": {
     "have": 37,
     "want": 37
@@ -576,8 +578,8 @@
   },
   {
    "id": 17,
-   "start_f": 866,
-   "end_f": 952,
+   "start_f": 904,
+   "end_f": 993,
    "place": "eye",
    "narration": "you one question. They're trickier than they sound.",
    "purpose": "reveal",
@@ -601,8 +603,8 @@
   },
   {
    "id": 18,
-   "start_f": 952,
-   "end_f": 1004,
+   "start_f": 993,
+   "end_f": 1045,
    "place": "eye",
    "narration": "And the last blink?",
    "purpose": "reveal",
@@ -624,8 +626,8 @@
   },
   {
    "id": 19,
-   "start_f": 1004,
-   "end_f": 1132,
+   "start_f": 1045,
+   "end_f": 1180,
    "place": "burst",
    "narration": "The last one is the beginning of everything. And here's the strange part.",
    "purpose": "reveal",
@@ -647,8 +649,8 @@
   },
   {
    "id": 20,
-   "start_f": 1132,
-   "end_f": 1248,
+   "start_f": 1180,
+   "end_f": 1300,
    "place": "bed",
    "narration": "The proof that it happened... is already in this room. You're looking at it.",
    "purpose": "reveal",
@@ -670,8 +672,8 @@
   },
   {
    "id": 21,
-   "start_f": 1248,
-   "end_f": 1315,
+   "start_f": 1300,
+   "end_f": 1371,
    "place": "bed",
    "narration": "See if you can find it before I tell you.",
    "purpose": "reveal",
@@ -687,12 +689,7 @@
    "curve": "quintic ease between framings",
    "transition": "continuous",
    "dissolve_f": 0,
-   "lids": [
-    [
-     1338,
-     1350
-    ]
-   ],
+   "lids": [],
    "title": [
     "Find it"
    ],
@@ -700,8 +697,8 @@
   },
   {
    "id": 22,
-   "start_f": 1315,
-   "end_f": 1389,
+   "start_f": 1371,
+   "end_f": 1446,
    "place": "eye",
    "narration": "Ready? ... Blink.",
    "purpose": "reveal",
@@ -719,12 +716,12 @@
    "dissolve_f": 8,
    "lids": [
     [
-     1349,
-     1404
+     1406,
+     1462
     ],
     [
-     1338,
-     1350
+     1394,
+     1406
     ]
    ],
    "title": [],
@@ -732,8 +729,8 @@
   },
   {
    "id": 23,
-   "start_f": 1389,
-   "end_f": 1511,
+   "start_f": 1446,
+   "end_f": 1574,
    "place": "street",
    "narration": "You're on an ordinary American street. It's nineteen twenty-six.",
    "purpose": "reveal",
@@ -751,15 +748,15 @@
    "dissolve_f": 0,
    "lids": [
     [
-     1349,
-     1404
+     1406,
+     1462
     ]
    ],
    "title": [
     "AN AMERICAN STREET 1926"
    ],
    "beat": false,
-   "speed": 0.5234053176881788,
+   "speed": 0.5042087542087547,
    "render": {
     "have": 49,
     "want": 49
@@ -767,8 +764,8 @@
   },
   {
    "id": 24,
-   "start_f": 1511,
-   "end_f": 1594,
+   "start_f": 1574,
+   "end_f": 1660,
    "place": "street",
    "narration": "No phones. No screens. Just listen.",
    "purpose": "reveal",
@@ -787,7 +784,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.5234053176881788,
+   "speed": 0.5042087542087547,
    "render": {
     "have": 49,
     "want": 49
@@ -795,8 +792,8 @@
   },
   {
    "id": 25,
-   "start_f": 1594,
-   "end_f": 1650,
+   "start_f": 1660,
+   "end_f": 1717,
    "place": "street",
    "narration": "Okay. This one's kind of nice.",
    "purpose": "reveal",
@@ -815,7 +812,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.5234053176881788,
+   "speed": 0.5042087542087547,
    "render": {
     "have": 49,
     "want": 49
@@ -823,8 +820,8 @@
   },
   {
    "id": 26,
-   "start_f": 1650,
-   "end_f": 1803,
+   "start_f": 1717,
+   "end_f": 1877,
    "place": "street",
    "narration": "First question. What's more dangerous here? One of those cars... or a new pair of shoes?",
    "purpose": "reveal",
@@ -845,7 +842,7 @@
     "Cars or shoes?"
    ],
    "beat": false,
-   "speed": 0.5234053176881788,
+   "speed": 0.5042087542087547,
    "render": {
     "have": 49,
     "want": 49
@@ -853,8 +850,8 @@
   },
   {
    "id": 27,
-   "start_f": 1803,
-   "end_f": 1850,
+   "start_f": 1877,
+   "end_f": 1924,
    "place": "street",
    "narration": "The cars. Obviously.",
    "purpose": "reveal",
@@ -875,7 +872,7 @@
     "Cars or shoes?"
    ],
    "beat": false,
-   "speed": 0.5234053176881788,
+   "speed": 0.5042087542087547,
    "render": {
     "have": 49,
     "want": 49
@@ -883,8 +880,8 @@
   },
   {
    "id": 28,
-   "start_f": 1850,
-   "end_f": 2000,
+   "start_f": 1924,
+   "end_f": 2081,
    "place": "tennis",
    "narration": "Two summers ago, the president's son played tennis at the White House. Calvin Coolidge Junior.",
    "purpose": "reveal",
@@ -906,8 +903,8 @@
   },
   {
    "id": 29,
-   "start_f": 2000,
-   "end_f": 2029,
+   "start_f": 2081,
+   "end_f": 2113,
    "place": "tennis",
    "narration": "He was sixteen.",
    "purpose": "reveal",
@@ -931,8 +928,8 @@
   },
   {
    "id": 30,
-   "start_f": 2029,
-   "end_f": 2076,
+   "start_f": 2113,
+   "end_f": 2161,
    "place": "foot",
    "narration": "And he got a blister on his toe.",
    "purpose": "reveal",
@@ -954,8 +951,8 @@
   },
   {
    "id": 31,
-   "start_f": 2076,
-   "end_f": 2106,
+   "start_f": 2161,
+   "end_f": 2190,
    "place": "foot",
    "narration": "A blister?",
    "purpose": "reveal",
@@ -977,8 +974,8 @@
   },
   {
    "id": 32,
-   "start_f": 2106,
-   "end_f": 2176,
+   "start_f": 2190,
+   "end_f": 2263,
    "place": "sick",
    "narration": "About a week later, he was dead.",
    "purpose": "reveal",
@@ -1002,8 +999,8 @@
   },
   {
    "id": 33,
-   "start_f": 2176,
-   "end_f": 2269,
+   "start_f": 2263,
+   "end_f": 2361,
    "place": "germs",
    "narration": "Bacteria got in through that tiny wound, and into his blood. He",
    "purpose": "reveal",
@@ -1025,8 +1022,8 @@
   },
   {
    "id": 34,
-   "start_f": 2269,
-   "end_f": 2367,
+   "start_f": 2361,
+   "end_f": 2464,
    "place": "sick",
    "narration": "had some of the best doctors in the country, and not one of them could stop it.",
    "purpose": "reveal",
@@ -1048,8 +1045,8 @@
   },
   {
    "id": 35,
-   "start_f": 2367,
-   "end_f": 2465,
+   "start_f": 2464,
+   "end_f": 2566,
    "place": "sick",
    "narration": "Because penicillin hasn't been discovered yet. It's two years away.",
    "purpose": "reveal",
@@ -1073,8 +1070,8 @@
   },
   {
    "id": 36,
-   "start_f": 2465,
-   "end_f": 2532,
+   "start_f": 2566,
+   "end_f": 2636,
    "place": "sick",
    "narration": "The most powerful man in America couldn't buy what",
    "purpose": "reveal",
@@ -1096,8 +1093,8 @@
   },
   {
    "id": 37,
-   "start_f": 2532,
-   "end_f": 2579,
+   "start_f": 2636,
+   "end_f": 2685,
    "place": "pills",
    "narration": "your pharmacy sells today.",
    "purpose": "reveal",
@@ -1119,8 +1116,8 @@
   },
   {
    "id": 38,
-   "start_f": 2579,
-   "end_f": 2629,
+   "start_f": 2685,
+   "end_f": 2736,
    "place": "foot",
    "narration": "So... the shoes.",
    "purpose": "reveal",
@@ -1142,8 +1139,8 @@
   },
   {
    "id": 39,
-   "start_f": 2629,
-   "end_f": 2804,
+   "start_f": 2736,
+   "end_f": 2917,
    "place": "street",
    "narration": "The shoes. And don't get comfortable. The next one is much worse. Blink.",
    "purpose": "reveal",
@@ -1161,13 +1158,13 @@
    "dissolve_f": 8,
    "lids": [
     [
-     2764,
-     2820
+     2877,
+     2933
     ]
    ],
    "title": [],
    "beat": false,
-   "speed": 0.5234053176881788,
+   "speed": 0.5042087542087547,
    "render": {
     "have": 49,
     "want": 49
@@ -1175,8 +1172,8 @@
   },
   {
    "id": 40,
-   "start_f": 2804,
-   "end_f": 2961,
+   "start_f": 2917,
+   "end_f": 3081,
    "place": "london",
    "narration": "London, England. Thirteen forty-nine. It's night. Stay in the middle of the street.",
    "purpose": "reveal",
@@ -1194,15 +1191,15 @@
    "dissolve_f": 0,
    "lids": [
     [
-     2764,
-     2820
+     2877,
+     2933
     ]
    ],
    "title": [
     "LONDON, ENGLAND AD 1349"
    ],
    "beat": false,
-   "speed": 0.43362938691040814,
+   "speed": 0.41617425559031396,
    "render": {
     "have": 37,
     "want": 37
@@ -1210,8 +1207,8 @@
   },
   {
    "id": 41,
-   "start_f": 2961,
-   "end_f": 3058,
+   "start_f": 3081,
+   "end_f": 3182,
    "place": "beak0",
    "narration": "Why the middle? Because of what's behind those doors. It's",
    "purpose": "reveal",
@@ -1233,8 +1230,8 @@
   },
   {
    "id": 42,
-   "start_f": 3058,
-   "end_f": 3097,
+   "start_f": 3182,
+   "end_f": 3221,
    "place": "beak0",
    "narration": "the plague.",
    "purpose": "reveal",
@@ -1258,8 +1255,8 @@
   },
   {
    "id": 43,
-   "start_f": 3097,
-   "end_f": 3193,
+   "start_f": 3221,
+   "end_f": 3322,
    "place": "london",
    "narration": "Quick question. The doctor with the bird mask. You know the one.",
    "purpose": "reveal",
@@ -1278,7 +1275,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.43362938691040814,
+   "speed": 0.41617425559031396,
    "render": {
     "have": 37,
     "want": 37
@@ -1286,8 +1283,8 @@
   },
   {
    "id": 44,
-   "start_f": 3193,
-   "end_f": 3227,
+   "start_f": 3322,
+   "end_f": 3357,
    "place": "beak0",
    "narration": "Where is he?",
    "purpose": "reveal",
@@ -1311,8 +1308,8 @@
   },
   {
    "id": 45,
-   "start_f": 3227,
-   "end_f": 3279,
+   "start_f": 3357,
+   "end_f": 3410,
    "place": "beak",
    "narration": "Right behind me?",
    "purpose": "reveal",
@@ -1336,8 +1333,8 @@
   },
   {
    "id": 46,
-   "start_f": 3279,
-   "end_f": 3381,
+   "start_f": 3410,
+   "end_f": 3516,
    "place": "beakout",
    "narration": "Nowhere. That costume won't exist for almost three hundred years.",
    "purpose": "reveal",
@@ -1361,8 +1358,8 @@
   },
   {
    "id": 47,
-   "start_f": 3381,
-   "end_f": 3535,
+   "start_f": 3516,
+   "end_f": 3679,
    "place": "london",
    "narration": "The truth is scarier. Nobody here has a mask, because nobody knows what's killing them. It's",
    "purpose": "reveal",
@@ -1381,7 +1378,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.43362938691040814,
+   "speed": 0.41617425559031396,
    "render": {
     "have": 37,
     "want": 37
@@ -1389,8 +1386,8 @@
   },
   {
    "id": 48,
-   "start_f": 3535,
-   "end_f": 3613,
+   "start_f": 3679,
+   "end_f": 3760,
    "place": "plague",
    "narration": "this. A bacterium, far too small to see.",
    "purpose": "reveal",
@@ -1414,8 +1411,8 @@
   },
   {
    "id": 49,
-   "start_f": 3613,
-   "end_f": 3689,
+   "start_f": 3760,
+   "end_f": 3840,
    "place": "plague",
    "narration": "And the microscope is more than two centuries away.",
    "purpose": "reveal",
@@ -1439,8 +1436,8 @@
   },
   {
    "id": 50,
-   "start_f": 3689,
-   "end_f": 3765,
+   "start_f": 3840,
+   "end_f": 3920,
    "place": "london",
    "narration": "So people die without ever knowing why. The",
    "purpose": "reveal",
@@ -1459,7 +1456,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.43362938691040814,
+   "speed": 0.41617425559031396,
    "render": {
     "have": 37,
     "want": 37
@@ -1467,8 +1464,8 @@
   },
   {
    "id": 51,
-   "start_f": 3765,
-   "end_f": 3909,
+   "start_f": 3920,
+   "end_f": 4070,
    "place": "trench",
    "narration": "cemeteries fill up so fast that London opens new ground. Archaeologists dug one up.",
    "purpose": "reveal",
@@ -1490,8 +1487,8 @@
   },
   {
    "id": 52,
-   "start_f": 3909,
-   "end_f": 4000,
+   "start_f": 4070,
+   "end_f": 4165,
    "place": "trench",
    "narration": "More than seven hundred people. Some of them in layers.",
    "purpose": "reveal",
@@ -1515,8 +1512,8 @@
   },
   {
    "id": 53,
-   "start_f": 4000,
-   "end_f": 4156,
+   "start_f": 4165,
+   "end_f": 4326,
    "place": "candles",
    "narration": "In about four years, this kills thirty to fifty percent of Europe. Can I blink now?",
    "purpose": "reveal",
@@ -1534,8 +1531,8 @@
    "dissolve_f": 8,
    "lids": [
     [
-     4167,
-     4222
+     4338,
+     4394
     ]
    ],
    "title": [
@@ -1545,8 +1542,8 @@
   },
   {
    "id": 54,
-   "start_f": 4156,
-   "end_f": 4206,
+   "start_f": 4326,
+   "end_f": 4378,
    "place": "london",
    "narration": "Hurry.",
    "purpose": "reveal",
@@ -1564,13 +1561,13 @@
    "dissolve_f": 8,
    "lids": [
     [
-     4167,
-     4222
+     4338,
+     4394
     ]
    ],
    "title": [],
    "beat": false,
-   "speed": 0.43362938691040814,
+   "speed": 0.41617425559031396,
    "render": {
     "have": 37,
     "want": 37
@@ -1578,8 +1575,8 @@
   },
   {
    "id": 55,
-   "start_f": 4206,
-   "end_f": 4403,
+   "start_f": 4378,
+   "end_f": 4582,
    "place": "viking",
    "narration": "Fog. A beach in England, around the year eight seventy-six. You're all alone. ... You think. Is that a sail?",
    "purpose": "reveal",
@@ -1597,15 +1594,15 @@
    "dissolve_f": 0,
    "lids": [
     [
-     4167,
-     4222
+     4338,
+     4394
     ]
    ],
    "title": [
     "COAST OF ENGLAND AD 876"
    ],
    "beat": false,
-   "speed": 0.495708238069014,
+   "speed": 0.47876941592387956,
    "render": {
     "have": 52,
     "want": 52
@@ -1613,8 +1610,8 @@
   },
   {
    "id": 56,
-   "start_f": 4403,
-   "end_f": 4444,
+   "start_f": 4582,
+   "end_f": 4624,
    "place": "viking",
    "narration": "Count them.",
    "purpose": "reveal",
@@ -1633,7 +1630,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.495708238069014,
+   "speed": 0.47876941592387956,
    "render": {
     "have": 52,
     "want": 52
@@ -1641,8 +1638,8 @@
   },
   {
    "id": 57,
-   "start_f": 4444,
-   "end_f": 4558,
+   "start_f": 4624,
+   "end_f": 4739,
    "place": "viking",
    "narration": "Two. Four. Oh, no.",
    "purpose": "reveal",
@@ -1661,7 +1658,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.495708238069014,
+   "speed": 0.47876941592387956,
    "render": {
     "have": 52,
     "want": 52
@@ -1669,8 +1666,8 @@
   },
   {
    "id": 58,
-   "start_f": 4558,
-   "end_f": 4648,
+   "start_f": 4739,
+   "end_f": 4832,
    "place": "warriors",
    "narration": "Vikings. And here's your question. One of those men has",
    "purpose": "reveal",
@@ -1691,7 +1688,7 @@
     "Vikings"
    ],
    "beat": false,
-   "speed": 0.4995033573046195,
+   "speed": 0.4833414069648515,
    "render": {
     "have": 37,
     "want": 37
@@ -1699,8 +1696,8 @@
   },
   {
    "id": 59,
-   "start_f": 4648,
-   "end_f": 4783,
+   "start_f": 4832,
+   "end_f": 4973,
    "place": "warriors",
    "narration": "something hanging from his belt, and it isn't a weapon. What is it? A horn?",
    "purpose": "reveal",
@@ -1721,7 +1718,7 @@
     "What is it?"
    ],
    "beat": false,
-   "speed": 0.4995033573046195,
+   "speed": 0.4833414069648515,
    "render": {
     "have": 37,
     "want": 37
@@ -1729,8 +1726,8 @@
   },
   {
    "id": 60,
-   "start_f": 4783,
-   "end_f": 4860,
+   "start_f": 4973,
+   "end_f": 5051,
    "place": "comb",
    "narration": "Look closer. That's a comb!",
    "purpose": "reveal",
@@ -1747,13 +1744,15 @@
    "transition": "dissolve",
    "dissolve_f": 8,
    "lids": [],
-   "title": [],
+   "title": [
+    "A comb"
+   ],
    "beat": false
   },
   {
    "id": 61,
-   "start_f": 4860,
-   "end_f": 4961,
+   "start_f": 5051,
+   "end_f": 5157,
    "place": "comb",
    "narration": "A comb. They turn up in Viking graves again and again.",
    "purpose": "reveal",
@@ -1777,8 +1776,8 @@
   },
   {
    "id": 62,
-   "start_f": 4961,
-   "end_f": 5003,
+   "start_f": 5157,
+   "end_f": 5201,
    "place": "grave",
    "narration": "So do tweezers.",
    "purpose": "reveal",
@@ -1800,8 +1799,8 @@
   },
   {
    "id": 63,
-   "start_f": 5003,
-   "end_f": 5065,
+   "start_f": 5201,
+   "end_f": 5266,
    "place": "grave",
    "narration": "And tiny spoons for cleaning your ears.",
    "purpose": "reveal",
@@ -1823,8 +1822,8 @@
   },
   {
    "id": 64,
-   "start_f": 5065,
-   "end_f": 5202,
+   "start_f": 5266,
+   "end_f": 5410,
    "place": "monk",
    "narration": "An English chronicler, writing centuries later, was still angry about it. He complained that the Danes",
    "purpose": "reveal",
@@ -1846,8 +1845,8 @@
   },
   {
    "id": 65,
-   "start_f": 5202,
-   "end_f": 5248,
+   "start_f": 5410,
+   "end_f": 5458,
    "place": "comb",
    "narration": "combed their hair every day,",
    "purpose": "reveal",
@@ -1869,8 +1868,8 @@
   },
   {
    "id": 66,
-   "start_f": 5248,
-   "end_f": 5294,
+   "start_f": 5458,
+   "end_f": 5506,
    "place": "bath",
    "narration": "took a bath every Saturday...",
    "purpose": "reveal",
@@ -1894,8 +1893,8 @@
   },
   {
    "id": 67,
-   "start_f": 5294,
-   "end_f": 5360,
+   "start_f": 5506,
+   "end_f": 5575,
    "place": "bath",
    "narration": "and that English women liked them way too much.",
    "purpose": "reveal",
@@ -1919,8 +1918,8 @@
   },
   {
    "id": 68,
-   "start_f": 5360,
-   "end_f": 5435,
+   "start_f": 5575,
+   "end_f": 5650,
    "place": "warriors",
    "narration": "So the scary guys are cleaner than my ex?",
    "purpose": "reveal",
@@ -1939,7 +1938,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.4995033573046195,
+   "speed": 0.4833414069648515,
    "render": {
     "have": 37,
     "want": 37
@@ -1947,8 +1946,8 @@
   },
   {
    "id": 69,
-   "start_f": 5435,
-   "end_f": 5564,
+   "start_f": 5650,
+   "end_f": 5784,
    "place": "warriors",
    "narration": "They also have axes. And they've seen you! Blink!",
    "purpose": "reveal",
@@ -1966,13 +1965,13 @@
    "dissolve_f": 11,
    "lids": [
     [
-     5524,
-     5580
+     5744,
+     5800
     ]
    ],
    "title": [],
    "beat": false,
-   "speed": 0.4995033573046195,
+   "speed": 0.4833414069648515,
    "render": {
     "have": 37,
     "want": 37
@@ -1980,8 +1979,8 @@
   },
   {
    "id": 70,
-   "start_f": 5564,
-   "end_f": 5744,
+   "start_f": 5784,
+   "end_f": 5972,
    "place": "temple",
    "narration": "Jerusalem. Two thousand years ago. It's a festival, the city is packed, and everyone is climbing toward the Temple.",
    "purpose": "reveal",
@@ -1999,15 +1998,15 @@
    "dissolve_f": 0,
    "lids": [
     [
-     5524,
-     5580
+     5744,
+     5800
     ]
    ],
    "title": [
     "JERUSALEM 2,000 YEARS AGO"
    ],
    "beat": false,
-   "speed": 0.43565019011407075,
+   "speed": 0.4170233581998304,
    "render": {
     "have": 42,
     "want": 42
@@ -2015,8 +2014,8 @@
   },
   {
    "id": 71,
-   "start_f": 5744,
-   "end_f": 5842,
+   "start_f": 5972,
+   "end_f": 6075,
    "place": "temple",
    "narration": "Somewhere in a crowd like this one walked a man named Jesus.",
    "purpose": "reveal",
@@ -2035,7 +2034,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.43565019011407075,
+   "speed": 0.4170233581998304,
    "render": {
     "have": 42,
     "want": 42
@@ -2043,8 +2042,8 @@
   },
   {
    "id": 72,
-   "start_f": 5842,
-   "end_f": 5896,
+   "start_f": 6075,
+   "end_f": 6132,
    "place": "temple",
    "narration": "But the secret isn't in the crowd. It's",
    "purpose": "reveal",
@@ -2063,7 +2062,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.43565019011407075,
+   "speed": 0.4170233581998304,
    "render": {
     "have": 42,
     "want": 42
@@ -2071,8 +2070,8 @@
   },
   {
    "id": 73,
-   "start_f": 5896,
-   "end_f": 6019,
+   "start_f": 6132,
+   "end_f": 6259,
    "place": "under",
    "narration": "under your feet. Question: who built this street? How would I know that?",
    "purpose": "reveal",
@@ -2096,8 +2095,8 @@
   },
   {
    "id": 74,
-   "start_f": 6019,
-   "end_f": 6172,
+   "start_f": 6259,
+   "end_f": 6419,
    "place": "under",
    "narration": "There's a clue. When archaeologists dug it up, they found more than a hundred coins trapped underneath. The",
    "purpose": "reveal",
@@ -2121,8 +2120,8 @@
   },
   {
    "id": 75,
-   "start_f": 6172,
-   "end_f": 6317,
+   "start_f": 6419,
+   "end_f": 6567,
    "place": "coin",
    "narration": "newest ones were from around the year thirty-one. So who was in charge in thirty-one?",
    "purpose": "reveal",
@@ -2146,8 +2145,8 @@
   },
   {
    "id": 76,
-   "start_f": 6317,
-   "end_f": 6391,
+   "start_f": 6567,
+   "end_f": 6644,
    "place": "pilate",
    "narration": "The Roman governor. ... Pontius Pilate.",
    "purpose": "reveal",
@@ -2171,8 +2170,8 @@
   },
   {
    "id": 77,
-   "start_f": 6391,
-   "end_f": 6449,
+   "start_f": 6644,
+   "end_f": 6702,
    "place": "pilate",
    "narration": "Wait. That Pilate?",
    "purpose": "reveal",
@@ -2194,8 +2193,8 @@
   },
   {
    "id": 78,
-   "start_f": 6449,
-   "end_f": 6507,
+   "start_f": 6702,
+   "end_f": 6764,
    "place": "pilate",
    "narration": "The one who sent Jesus to the cross.",
    "purpose": "reveal",
@@ -2217,8 +2216,8 @@
   },
   {
    "id": 79,
-   "start_f": 6507,
-   "end_f": 6594,
+   "start_f": 6764,
+   "end_f": 6855,
    "place": "coin",
    "narration": "Not every archaeologist agrees. But if the coins are right,",
    "purpose": "reveal",
@@ -2240,8 +2239,8 @@
   },
   {
    "id": 80,
-   "start_f": 6594,
-   "end_f": 6657,
+   "start_f": 6855,
+   "end_f": 6920,
    "place": "under",
    "narration": "he paved the road the pilgrims walked on.",
    "purpose": "reveal",
@@ -2263,8 +2262,8 @@
   },
   {
    "id": 81,
-   "start_f": 6657,
-   "end_f": 6737,
+   "start_f": 6920,
+   "end_f": 7003,
    "place": "temple",
    "narration": "Keep going. Blink.",
    "purpose": "reveal",
@@ -2282,13 +2281,13 @@
    "dissolve_f": 8,
    "lids": [
     [
-     6697,
-     6753
+     6963,
+     7018
     ]
    ],
    "title": [],
    "beat": false,
-   "speed": 0.43565019011407075,
+   "speed": 0.4170233581998304,
    "render": {
     "have": 42,
     "want": 42
@@ -2296,8 +2295,8 @@
   },
   {
    "id": 82,
-   "start_f": 6737,
-   "end_f": 6907,
+   "start_f": 7003,
+   "end_f": 7179,
    "place": "giza",
    "narration": "Giza, Egypt. Forty-five hundred years ago. Cover your eyes! It's white!",
    "purpose": "reveal",
@@ -2315,15 +2314,15 @@
    "dissolve_f": 0,
    "lids": [
     [
-     6697,
-     6753
+     6963,
+     7018
     ]
    ],
    "title": [
     "GIZA, EGYPT 4,500 YEARS AGO"
    ],
    "beat": false,
-   "speed": 0.5710642006639279,
+   "speed": 0.552373513841886,
    "render": {
     "have": 52,
     "want": 52
@@ -2331,8 +2330,8 @@
   },
   {
    "id": 83,
-   "start_f": 6907,
-   "end_f": 7051,
+   "start_f": 7179,
+   "end_f": 7331,
    "place": "giza",
    "narration": "That's how it really looked. Polished white limestone, all the way to the tip. And nothing humans",
    "purpose": "reveal",
@@ -2351,7 +2350,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.5710642006639279,
+   "speed": 0.552373513841886,
    "render": {
     "have": 52,
     "want": 52
@@ -2359,8 +2358,8 @@
   },
   {
    "id": 84,
-   "start_f": 7051,
-   "end_f": 7135,
+   "start_f": 7331,
+   "end_f": 7418,
    "place": "giza",
    "narration": "build will be taller for thirty-eight hundred years.",
    "purpose": "reveal",
@@ -2381,7 +2380,7 @@
     "3,800 years"
    ],
    "beat": false,
-   "speed": 0.5710642006639279,
+   "speed": 0.552373513841886,
    "render": {
     "have": 52,
     "want": 52
@@ -2389,8 +2388,8 @@
   },
   {
    "id": 85,
-   "start_f": 7135,
-   "end_f": 7222,
+   "start_f": 7418,
+   "end_f": 7510,
    "place": "giza",
    "narration": "Now, your question. While these men pull that block...",
    "purpose": "reveal",
@@ -2411,7 +2410,7 @@
     "3,800 years"
    ],
    "beat": false,
-   "speed": 0.5710642006639279,
+   "speed": 0.552373513841886,
    "render": {
     "have": 52,
     "want": 52
@@ -2419,8 +2418,8 @@
   },
   {
    "id": 86,
-   "start_f": 7222,
-   "end_f": 7449,
+   "start_f": 7510,
+   "end_f": 7743,
    "place": "eye",
    "narration": "which of these is still alive somewhere on Earth? Dinosaurs? Or woolly mammoths? Neither! Mammoths are ice age.",
    "purpose": "reveal",
@@ -2444,8 +2443,8 @@
   },
   {
    "id": 87,
-   "start_f": 7449,
-   "end_f": 7506,
+   "start_f": 7743,
+   "end_f": 7802,
    "place": "eye",
    "narration": "There's an island up in the Arctic.",
    "purpose": "reveal",
@@ -2467,8 +2466,8 @@
   },
   {
    "id": 88,
-   "start_f": 7506,
-   "end_f": 7566,
+   "start_f": 7802,
+   "end_f": 7862,
    "place": "arctic",
    "narration": "... Look. No way.",
    "purpose": "reveal",
@@ -2487,7 +2486,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.6951232997898891,
+   "speed": 0.6631221385319765,
    "render": {
     "have": 37,
     "want": 37
@@ -2495,8 +2494,8 @@
   },
   {
    "id": 89,
-   "start_f": 7566,
-   "end_f": 7661,
+   "start_f": 7862,
+   "end_f": 7962,
    "place": "arctic",
    "narration": "Woolly mammoths. Alive, while the pyramid goes up. They'll",
    "purpose": "reveal",
@@ -2517,7 +2516,7 @@
     "Alive"
    ],
    "beat": false,
-   "speed": 0.6951232997898891,
+   "speed": 0.6631221385319765,
    "render": {
     "have": 37,
     "want": 37
@@ -2525,8 +2524,8 @@
   },
   {
    "id": 90,
-   "start_f": 7661,
-   "end_f": 7735,
+   "start_f": 7962,
+   "end_f": 8039,
    "place": "arctic",
    "narration": "outlive the pharaoh who ordered it by centuries.",
    "purpose": "reveal",
@@ -2545,7 +2544,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.6951232997898891,
+   "speed": 0.6631221385319765,
    "render": {
     "have": 37,
     "want": 37
@@ -2553,8 +2552,8 @@
   },
   {
    "id": 91,
-   "start_f": 7735,
-   "end_f": 7851,
+   "start_f": 8039,
+   "end_f": 8159,
    "place": "split",
    "narration": "Same planet. Same sunrise. Blink.",
    "purpose": "reveal",
@@ -2572,8 +2571,8 @@
    "dissolve_f": 8,
    "lids": [
     [
-     7811,
-     7866
+     8119,
+     8175
     ]
    ],
    "title": [],
@@ -2581,8 +2580,8 @@
   },
   {
    "id": 92,
-   "start_f": 7851,
-   "end_f": 8066,
+   "start_f": 8159,
+   "end_f": 8384,
    "place": "tracks",
    "narration": "New Mexico, in the ice age. More than ten thousand years ago. Don't move. Just look at the ground, and tell me what happened here.",
    "purpose": "reveal",
@@ -2600,8 +2599,8 @@
    "dissolve_f": 0,
    "lids": [
     [
-     7811,
-     7866
+     8119,
+     8175
     ]
    ],
    "title": [
@@ -2611,8 +2610,8 @@
   },
   {
    "id": 93,
-   "start_f": 8066,
-   "end_f": 8144,
+   "start_f": 8384,
+   "end_f": 8462,
    "place": "tracks",
    "narration": "Footprints. Somebody was in a hurry.",
    "purpose": "reveal",
@@ -2634,8 +2633,8 @@
   },
   {
    "id": 94,
-   "start_f": 8144,
-   "end_f": 8255,
+   "start_f": 8462,
+   "end_f": 8578,
    "place": "walk",
    "narration": "Good. Probably a young woman, walking fast on slippery mud.",
    "purpose": "reveal",
@@ -2654,7 +2653,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.602049612106112,
+   "speed": 0.5754197103678038,
    "render": {
     "have": 37,
     "want": 37
@@ -2662,8 +2661,8 @@
   },
   {
    "id": 95,
-   "start_f": 8255,
-   "end_f": 8285,
+   "start_f": 8578,
+   "end_f": 8610,
    "place": "tracks",
    "narration": "What else?",
    "purpose": "reveal",
@@ -2685,8 +2684,8 @@
   },
   {
    "id": 96,
-   "start_f": 8285,
-   "end_f": 8395,
+   "start_f": 8610,
+   "end_f": 8720,
    "place": "tracks",
    "narration": "There's... a second set. They're tiny.",
    "purpose": "reveal",
@@ -2708,8 +2707,8 @@
   },
   {
    "id": 97,
-   "start_f": 8395,
-   "end_f": 8472,
+   "start_f": 8720,
+   "end_f": 8800,
    "place": "walk",
    "narration": "A toddler. She was carrying the child on her hip.",
    "purpose": "reveal",
@@ -2728,7 +2727,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.602049612106112,
+   "speed": 0.5754197103678038,
    "render": {
     "have": 37,
     "want": 37
@@ -2736,8 +2735,8 @@
   },
   {
    "id": 98,
-   "start_f": 8472,
-   "end_f": 8512,
+   "start_f": 8800,
+   "end_f": 8843,
    "place": "slip",
    "narration": "Here, she slipped.",
    "purpose": "reveal",
@@ -2759,8 +2758,8 @@
   },
   {
    "id": 99,
-   "start_f": 8512,
-   "end_f": 8575,
+   "start_f": 8843,
+   "end_f": 8909,
    "place": "tracks",
    "narration": "Here, she put the child down for a second. And",
    "purpose": "reveal",
@@ -2782,8 +2781,8 @@
   },
   {
    "id": 100,
-   "start_f": 8575,
-   "end_f": 8639,
+   "start_f": 8909,
+   "end_f": 8975,
    "place": "walk",
    "narration": "then she kept going, for almost a mile.",
    "purpose": "reveal",
@@ -2804,7 +2803,7 @@
     "Almost 1 mile"
    ],
    "beat": false,
-   "speed": 0.602049612106112,
+   "speed": 0.5754197103678038,
    "render": {
     "have": 37,
     "want": 37
@@ -2812,8 +2811,8 @@
   },
   {
    "id": 101,
-   "start_f": 8639,
-   "end_f": 8681,
+   "start_f": 8975,
+   "end_f": 9018,
    "place": "walk",
    "narration": "Why the hurry?",
    "purpose": "reveal",
@@ -2832,7 +2831,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.602049612106112,
+   "speed": 0.5754197103678038,
    "render": {
     "have": 37,
     "want": 37
@@ -2840,8 +2839,8 @@
   },
   {
    "id": 102,
-   "start_f": 8681,
-   "end_f": 8737,
+   "start_f": 9018,
+   "end_f": 9076,
    "place": "sloth",
    "narration": "Turn around. ... Slowly.",
    "purpose": "reveal",
@@ -2860,7 +2859,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.42202081235313926,
+   "speed": 0.40287124270973623,
    "render": {
     "have": 37,
     "want": 37
@@ -2868,8 +2867,8 @@
   },
   {
    "id": 103,
-   "start_f": 8737,
-   "end_f": 8899,
+   "start_f": 9076,
+   "end_f": 9246,
    "place": "sloth",
    "narration": "A giant ground sloth. It crossed her trail. It stopped. It stood up on its back legs, and it turned...",
    "purpose": "reveal",
@@ -2888,7 +2887,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.42202081235313926,
+   "speed": 0.40287124270973623,
    "render": {
     "have": 37,
     "want": 37
@@ -2896,8 +2895,8 @@
   },
   {
    "id": 104,
-   "start_f": 8899,
-   "end_f": 8941,
+   "start_f": 9246,
+   "end_f": 9290,
    "place": "sloth",
    "narration": "like it had caught her smell.",
    "purpose": "reveal",
@@ -2916,7 +2915,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.42202081235313926,
+   "speed": 0.40287124270973623,
    "render": {
     "have": 37,
     "want": 37
@@ -2924,8 +2923,8 @@
   },
   {
    "id": 105,
-   "start_f": 8941,
-   "end_f": 9010,
+   "start_f": 9290,
+   "end_f": 9360,
    "place": "slip",
    "narration": "The mud recorded all of it. Did she make it?",
    "purpose": "reveal",
@@ -2947,8 +2946,8 @@
   },
   {
    "id": 106,
-   "start_f": 9010,
-   "end_f": 9092,
+   "start_f": 9360,
+   "end_f": 9447,
    "place": "alone",
    "narration": "She did. Her footprints come back the same way.",
    "purpose": "reveal",
@@ -2970,8 +2969,8 @@
   },
   {
    "id": 107,
-   "start_f": 9092,
-   "end_f": 9127,
+   "start_f": 9447,
+   "end_f": 9482,
    "place": "ghost",
    "narration": "... Alone.",
    "purpose": "reveal",
@@ -2993,8 +2992,8 @@
   },
   {
    "id": 108,
-   "start_f": 9127,
-   "end_f": 9171,
+   "start_f": 9482,
+   "end_f": 9526,
    "place": "ghost",
    "narration": "Where's the child?",
    "purpose": "reveal",
@@ -3016,8 +3015,8 @@
   },
   {
    "id": 109,
-   "start_f": 9171,
-   "end_f": 9344,
+   "start_f": 9526,
+   "end_f": 9705,
    "place": "alone",
    "narration": "Nobody knows. Maybe she was taking the child to someone. The mud doesn't say. Blink.",
    "purpose": "reveal",
@@ -3035,8 +3034,8 @@
    "dissolve_f": 8,
    "lids": [
     [
-     9304,
-     9359
+     9665,
+     9721
     ]
    ],
    "title": [],
@@ -3044,8 +3043,8 @@
   },
   {
    "id": 110,
-   "start_f": 9344,
-   "end_f": 9554,
+   "start_f": 9705,
+   "end_f": 9925,
    "place": "out",
    "narration": "Fifty thousand years ago. Mountains, in what's now Iraq. There's a fire in that cave, and people around it.",
    "purpose": "reveal",
@@ -3063,8 +3062,8 @@
    "dissolve_f": 0,
    "lids": [
     [
-     9304,
-     9359
+     9665,
+     9721
     ]
    ],
    "title": [
@@ -3074,8 +3073,8 @@
   },
   {
    "id": 111,
-   "start_f": 9554,
-   "end_f": 9708,
+   "start_f": 9925,
+   "end_f": 10086,
    "place": "wide",
    "narration": "Finally. People. Almost. They're Neanderthals. Another kind of human.",
    "purpose": "reveal",
@@ -3099,8 +3098,8 @@
   },
   {
    "id": 112,
-   "start_f": 9708,
-   "end_f": 9837,
+   "start_f": 10086,
+   "end_f": 10219,
    "place": "wide",
    "narration": "So here's the question: are you in danger? Obviously! Then watch",
    "purpose": "reveal",
@@ -3124,8 +3123,8 @@
   },
   {
    "id": 113,
-   "start_f": 9837,
-   "end_f": 9918,
+   "start_f": 10219,
+   "end_f": 10304,
    "place": "man",
    "narration": "the man by the wall. He can barely see out",
    "purpose": "reveal",
@@ -3147,8 +3146,8 @@
   },
   {
    "id": 114,
-   "start_f": 9918,
-   "end_f": 9997,
+   "start_f": 10304,
+   "end_f": 10387,
    "place": "man",
    "narration": "of one eye. He probably can't hear you. And",
    "purpose": "reveal",
@@ -3170,8 +3169,8 @@
   },
   {
    "id": 115,
-   "start_f": 9997,
-   "end_f": 10070,
+   "start_f": 10387,
+   "end_f": 10463,
    "place": "man",
    "narration": "the lower part of his right arm is gone.",
    "purpose": "reveal",
@@ -3193,8 +3192,8 @@
   },
   {
    "id": 116,
-   "start_f": 10070,
-   "end_f": 10162,
+   "start_f": 10463,
+   "end_f": 10560,
    "place": "bones",
    "narration": "We know, because we have his bones. And",
    "purpose": "reveal",
@@ -3216,8 +3215,8 @@
   },
   {
    "id": 117,
-   "start_f": 10162,
-   "end_f": 10216,
+   "start_f": 10560,
+   "end_f": 10617,
    "place": "bones",
    "narration": "those injuries had healed.",
    "purpose": "reveal",
@@ -3239,8 +3238,8 @@
   },
   {
    "id": 118,
-   "start_f": 10216,
-   "end_f": 10338,
+   "start_f": 10617,
+   "end_f": 10742,
    "place": "man",
    "narration": "He lived like that for years. Out here? How?",
    "purpose": "reveal",
@@ -3262,8 +3261,8 @@
   },
   {
    "id": 119,
-   "start_f": 10338,
-   "end_f": 10437,
+   "start_f": 10742,
+   "end_f": 10845,
    "place": "wide",
    "narration": "Many scientists think he couldn't have done it alone. Somebody",
    "purpose": "reveal",
@@ -3285,8 +3284,8 @@
   },
   {
    "id": 120,
-   "start_f": 10437,
-   "end_f": 10562,
+   "start_f": 10845,
+   "end_f": 10976,
    "place": "feed",
    "narration": "brought him food. Somebody walked slower, so he could keep up.",
    "purpose": "reveal",
@@ -3308,8 +3307,8 @@
   },
   {
    "id": 121,
-   "start_f": 10562,
-   "end_f": 10599,
+   "start_f": 10976,
+   "end_f": 11013,
    "place": "feed",
    "narration": "They took care of him.",
    "purpose": "reveal",
@@ -3327,8 +3326,8 @@
    "dissolve_f": 0,
    "lids": [
     [
-     10596,
-     10748
+     11009,
+     11168
     ]
    ],
    "title": [],
@@ -3336,8 +3335,8 @@
   },
   {
    "id": 122,
-   "start_f": 10599,
-   "end_f": 10747,
+   "start_f": 11013,
+   "end_f": 11167,
    "place": "wide",
    "narration": "This is Stories X-Ray, where we X-ray everything. Even time.",
    "purpose": "reveal",
@@ -3355,8 +3354,8 @@
    "dissolve_f": 8,
    "lids": [
     [
-     10596,
-     10748
+     11009,
+     11168
     ]
    ],
    "title": [],
@@ -3364,8 +3363,8 @@
   },
   {
    "id": 123,
-   "start_f": 10747,
-   "end_f": 10921,
+   "start_f": 11167,
+   "end_f": 11349,
    "place": "eye",
    "narration": "Now hold on to something. The next blink... is sixty-six million years.",
    "purpose": "reveal",
@@ -3383,12 +3382,12 @@
    "dissolve_f": 8,
    "lids": [
     [
-     10881,
-     10937
+     11309,
+     11365
     ],
     [
-     10596,
-     10748
+     11009,
+     11168
     ]
    ],
    "title": [],
@@ -3396,8 +3395,8 @@
   },
   {
    "id": 124,
-   "start_f": 10921,
-   "end_f": 11128,
+   "start_f": 11349,
+   "end_f": 11565,
    "place": "dino",
    "narration": "North Dakota. Sixty-six million years ago. It's spring. The river is full of fish, and",
    "purpose": "reveal",
@@ -3415,15 +3414,15 @@
    "dissolve_f": 0,
    "lids": [
     [
-     10881,
-     10937
+     11309,
+     11365
     ]
    ],
    "title": [
     "NORTH DAKOTA 66 MILLION YEARS AGO"
    ],
    "beat": false,
-   "speed": 0.5853956777160498,
+   "speed": 0.5599458920689159,
    "render": {
     "have": 64,
     "want": 64
@@ -3431,8 +3430,8 @@
   },
   {
    "id": 125,
-   "start_f": 11128,
-   "end_f": 11269,
+   "start_f": 11565,
+   "end_f": 11711,
    "place": "dino",
    "narration": "something the size of a bus is having breakfast right next to you. It's beautiful.",
    "purpose": "reveal",
@@ -3451,7 +3450,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.5853956777160498,
+   "speed": 0.5599458920689159,
    "render": {
     "have": 64,
     "want": 64
@@ -3459,8 +3458,8 @@
   },
   {
    "id": 126,
-   "start_f": 11269,
-   "end_f": 11317,
+   "start_f": 11711,
+   "end_f": 11761,
    "place": "dino",
    "narration": "It's the last day.",
    "purpose": "reveal",
@@ -3479,7 +3478,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.5853956777160498,
+   "speed": 0.5599458920689159,
    "render": {
     "have": 64,
     "want": 64
@@ -3487,8 +3486,8 @@
   },
   {
    "id": 127,
-   "start_f": 11317,
-   "end_f": 11395,
+   "start_f": 11761,
+   "end_f": 11842,
    "place": "dino",
    "narration": "Look at the sky, and find the asteroid.",
    "purpose": "reveal",
@@ -3509,7 +3508,7 @@
     "Where is the asteroid?"
    ],
    "beat": false,
-   "speed": 0.5853956777160498,
+   "speed": 0.5599458920689159,
    "render": {
     "have": 64,
     "want": 64
@@ -3517,8 +3516,8 @@
   },
   {
    "id": 128,
-   "start_f": 11395,
-   "end_f": 11507,
+   "start_f": 11842,
+   "end_f": 11958,
    "place": "dino",
    "narration": "I don't see it. That's the trick. You missed it.",
    "purpose": "reveal",
@@ -3539,7 +3538,7 @@
     "Where is the asteroid?"
    ],
    "beat": false,
-   "speed": 0.5853956777160498,
+   "speed": 0.5599458920689159,
    "render": {
     "have": 64,
     "want": 64
@@ -3547,8 +3546,8 @@
   },
   {
    "id": 129,
-   "start_f": 11507,
-   "end_f": 11637,
+   "start_f": 11958,
+   "end_f": 12095,
    "place": "impact",
    "narration": "It already hit. Twenty-two hundred miles from here, in Mexico.",
    "purpose": "reveal",
@@ -3572,8 +3571,8 @@
   },
   {
    "id": 130,
-   "start_f": 11637,
-   "end_f": 11702,
+   "start_f": 12095,
+   "end_f": 12163,
    "place": "impact",
    "narration": "A rock more than seven miles wide. And",
    "purpose": "reveal",
@@ -3595,8 +3594,8 @@
   },
   {
    "id": 131,
-   "start_f": 11702,
-   "end_f": 11784,
+   "start_f": 12163,
+   "end_f": 12248,
    "place": "dino",
    "narration": "not one animal in this valley knows.",
    "purpose": "reveal",
@@ -3615,7 +3614,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.5853956777160498,
+   "speed": 0.5599458920689159,
    "render": {
     "have": 64,
     "want": 64
@@ -3623,8 +3622,8 @@
   },
   {
    "id": 132,
-   "start_f": 11784,
-   "end_f": 11879,
+   "start_f": 12248,
+   "end_f": 12348,
    "place": "dino",
    "narration": "You have minutes. First, the ground shakes. Then",
    "purpose": "reveal",
@@ -3643,7 +3642,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.5853956777160498,
+   "speed": 0.5599458920689159,
    "render": {
     "have": 64,
     "want": 64
@@ -3651,8 +3650,8 @@
   },
   {
    "id": 133,
-   "start_f": 11879,
-   "end_f": 11956,
+   "start_f": 12348,
+   "end_f": 12428,
    "place": "dino",
    "narration": "the river stops. ... And runs backward.",
    "purpose": "reveal",
@@ -3671,7 +3670,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.5853956777160498,
+   "speed": 0.5599458920689159,
    "render": {
     "have": 64,
     "want": 64
@@ -3679,8 +3678,8 @@
   },
   {
    "id": 134,
-   "start_f": 11956,
-   "end_f": 12053,
+   "start_f": 12428,
+   "end_f": 12529,
    "place": "rain",
    "narration": "Is that rain? That isn't water. It's glass.",
    "purpose": "reveal",
@@ -3704,8 +3703,8 @@
   },
   {
    "id": 135,
-   "start_f": 12053,
-   "end_f": 12157,
+   "start_f": 12529,
+   "end_f": 12639,
    "place": "impact",
    "narration": "Rock that melted in the impact, flew up into space, and",
    "purpose": "reveal",
@@ -3727,8 +3726,8 @@
   },
   {
    "id": 136,
-   "start_f": 12157,
-   "end_f": 12234,
+   "start_f": 12639,
+   "end_f": 12719,
    "place": "rain",
    "narration": "is falling back down as tiny beads.",
    "purpose": "reveal",
@@ -3750,8 +3749,8 @@
   },
   {
    "id": 137,
-   "start_f": 12234,
-   "end_f": 12379,
+   "start_f": 12719,
+   "end_f": 12871,
    "place": "fish",
    "narration": "How do we know? The fish. They were breathing it in. And those beads are",
    "purpose": "reveal",
@@ -3773,8 +3772,8 @@
   },
   {
    "id": 138,
-   "start_f": 12379,
-   "end_f": 12444,
+   "start_f": 12871,
+   "end_f": 12940,
    "place": "fish",
    "narration": "still stuck in their gills today.",
    "purpose": "reveal",
@@ -3796,8 +3795,8 @@
   },
   {
    "id": 139,
-   "start_f": 12444,
-   "end_f": 12605,
+   "start_f": 12940,
+   "end_f": 13109,
    "place": "wave",
    "narration": "Then a wall of water comes up the river, and buries everything. All of it, in about half an hour.",
    "purpose": "reveal",
@@ -3821,8 +3820,8 @@
   },
   {
    "id": 140,
-   "start_f": 12605,
-   "end_f": 12717,
+   "start_f": 13109,
+   "end_f": 13225,
    "place": "three",
    "narration": "Three out of every four species on Earth are finished.",
    "purpose": "reveal",
@@ -3846,8 +3845,8 @@
   },
   {
    "id": 141,
-   "start_f": 12717,
-   "end_f": 12747,
+   "start_f": 13225,
+   "end_f": 13255,
    "place": "wave",
    "narration": "Get me out of here!",
    "purpose": "reveal",
@@ -3869,8 +3868,8 @@
   },
   {
    "id": 142,
-   "start_f": 12747,
-   "end_f": 12810,
+   "start_f": 13255,
+   "end_f": 13322,
    "place": "rain",
    "narration": "Wait. Look down. In",
    "purpose": "reveal",
@@ -3892,8 +3891,8 @@
   },
   {
    "id": 143,
-   "start_f": 12810,
-   "end_f": 12921,
+   "start_f": 13322,
+   "end_f": 13433,
    "place": "burrow",
    "narration": "that hole. It's just... a little furry thing.",
    "purpose": "reveal",
@@ -3915,8 +3914,8 @@
   },
   {
    "id": 144,
-   "start_f": 12921,
-   "end_f": 13096,
+   "start_f": 13433,
+   "end_f": 13617,
    "place": "burrow",
    "narration": "A mammal. Some of them are going to make it. And a very, very long time from now, one of their descendants",
    "purpose": "reveal",
@@ -3938,8 +3937,8 @@
   },
   {
    "id": 145,
-   "start_f": 13096,
-   "end_f": 13162,
+   "start_f": 13617,
+   "end_f": 13686,
    "place": "bed",
    "narration": "will be lying in bed, in the dark...",
    "purpose": "reveal",
@@ -3957,8 +3956,8 @@
    "dissolve_f": 8,
    "lids": [
     [
-     13181,
-     13193
+     13706,
+     13718
     ]
    ],
    "title": [],
@@ -3966,8 +3965,8 @@
   },
   {
    "id": 146,
-   "start_f": 13162,
-   "end_f": 13229,
+   "start_f": 13686,
+   "end_f": 13755,
    "place": "eye",
    "narration": "about to blink.",
    "purpose": "reveal",
@@ -3985,12 +3984,12 @@
    "dissolve_f": 8,
    "lids": [
     [
-     13189,
-     13245
+     13715,
+     13771
     ],
     [
-     13181,
-     13193
+     13706,
+     13718
     ]
    ],
    "title": [],
@@ -3998,8 +3997,8 @@
   },
   {
    "id": 147,
-   "start_f": 13229,
-   "end_f": 13392,
+   "start_f": 13755,
+   "end_f": 13925,
    "place": "log",
    "narration": "A swamp, close to the equator. Three hundred million years ago. No birds.",
    "purpose": "reveal",
@@ -4017,8 +4016,8 @@
    "dissolve_f": 0,
    "lids": [
     [
-     13189,
-     13245
+     13715,
+     13771
     ]
    ],
    "title": [
@@ -4032,8 +4031,8 @@
   },
   {
    "id": 148,
-   "start_f": 13392,
-   "end_f": 13481,
+   "start_f": 13925,
+   "end_f": 14019,
    "place": "log",
    "narration": "Not one flower, anywhere on the planet.",
    "purpose": "reveal",
@@ -4059,8 +4058,8 @@
   },
   {
    "id": 149,
-   "start_f": 13481,
-   "end_f": 13581,
+   "start_f": 14019,
+   "end_f": 14122,
    "place": "fly",
    "narration": "And something just landed on your arm. What is it?",
    "purpose": "reveal",
@@ -4087,8 +4086,8 @@
   },
   {
    "id": 150,
-   "start_f": 13581,
-   "end_f": 13687,
+   "start_f": 14122,
+   "end_f": 14233,
    "place": "fly",
    "narration": "It looks like a dragonfly. Its wings are more than two feet across.",
    "purpose": "reveal",
@@ -4118,8 +4117,8 @@
   },
   {
    "id": 151,
-   "start_f": 13687,
-   "end_f": 13712,
+   "start_f": 14233,
+   "end_f": 14259,
    "place": "fly",
    "narration": "Get it off!",
    "purpose": "reveal",
@@ -4147,8 +4146,8 @@
   },
   {
    "id": 152,
-   "start_f": 13712,
-   "end_f": 13895,
+   "start_f": 14259,
+   "end_f": 14451,
    "place": "log",
    "narration": "That's not the one I'd worry about. Something else in this picture is alive, and you haven't noticed it yet.",
    "purpose": "reveal",
@@ -4174,8 +4173,8 @@
   },
   {
    "id": 153,
-   "start_f": 13895,
-   "end_f": 14016,
+   "start_f": 14451,
+   "end_f": 14573,
    "place": "log",
    "narration": "You have three seconds. The... log?",
    "purpose": "reveal",
@@ -4205,8 +4204,8 @@
   },
   {
    "id": 154,
-   "start_f": 14016,
-   "end_f": 14176,
+   "start_f": 14573,
+   "end_f": 14741,
    "place": "log",
    "narration": "The log is walking. It's a giant millipede. It could grow as long as a small car.",
    "purpose": "reveal",
@@ -4225,7 +4224,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.5920504218765883,
+   "speed": 0.5681507784758278,
    "render": {
     "have": 51,
     "want": 51
@@ -4233,8 +4232,8 @@
   },
   {
    "id": 155,
-   "start_f": 14176,
-   "end_f": 14278,
+   "start_f": 14741,
+   "end_f": 14846,
    "place": "log",
    "narration": "Why is everything so big? One theory is the air. It",
    "purpose": "reveal",
@@ -4253,7 +4252,7 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.5920504218765883,
+   "speed": 0.5681507784758278,
    "render": {
     "have": 51,
     "want": 51
@@ -4261,8 +4260,8 @@
   },
   {
    "id": 156,
-   "start_f": 14278,
-   "end_f": 14385,
+   "start_f": 14846,
+   "end_f": 14957,
    "place": "fly",
    "narration": "had more oxygen than yours. Scientists still argue about it.",
    "purpose": "reveal",
@@ -4290,8 +4289,8 @@
   },
   {
    "id": 157,
-   "start_f": 14385,
-   "end_f": 14455,
+   "start_f": 14957,
+   "end_f": 15027,
    "place": "log",
    "narration": "Great! I'm blinking!",
    "purpose": "reveal",
@@ -4309,13 +4308,13 @@
    "dissolve_f": 8,
    "lids": [
     [
-     14415,
-     14471
+     14987,
+     15043
     ]
    ],
    "title": [],
    "beat": false,
-   "speed": 0.5920504218765883,
+   "speed": 0.5681507784758278,
    "render": {
     "have": 51,
     "want": 51
@@ -4323,8 +4322,8 @@
   },
   {
    "id": 158,
-   "start_f": 14455,
-   "end_f": 14572,
+   "start_f": 15027,
+   "end_f": 15147,
    "place": "icew",
    "narration": "Hello? ... Hello? Nobody's coming.",
    "purpose": "reveal",
@@ -4342,8 +4341,8 @@
    "dissolve_f": 0,
    "lids": [
     [
-     14415,
-     14471
+     14987,
+     15043
     ]
    ],
    "title": [],
@@ -4352,8 +4351,8 @@
   },
   {
    "id": 159,
-   "start_f": 14572,
-   "end_f": 14656,
+   "start_f": 15147,
+   "end_f": 15235,
    "place": "ice",
    "narration": "Planet Earth, seven hundred million years ago. You're",
    "purpose": "reveal",
@@ -4378,8 +4377,8 @@
   },
   {
    "id": 160,
-   "start_f": 14656,
-   "end_f": 14787,
+   "start_f": 15235,
+   "end_f": 15374,
    "place": "icew",
    "narration": "close to the equator, and it's frozen all the way to the horizon. It stays like",
    "purpose": "reveal",
@@ -4404,8 +4403,8 @@
   },
   {
    "id": 161,
-   "start_f": 14787,
-   "end_f": 14897,
+   "start_f": 15374,
+   "end_f": 15487,
    "place": "ice",
    "narration": "this for about fifty-six million years. Maybe with a few thaws.",
    "purpose": "reveal",
@@ -4430,8 +4429,8 @@
   },
   {
    "id": 162,
-   "start_f": 14897,
-   "end_f": 15073,
+   "start_f": 15487,
+   "end_f": 15668,
    "place": "icew",
    "narration": "So, question. Is anything here alive? No. Nothing could be.",
    "purpose": "reveal",
@@ -4456,8 +4455,8 @@
   },
   {
    "id": 163,
-   "start_f": 15073,
-   "end_f": 15199,
+   "start_f": 15668,
+   "end_f": 15800,
    "place": "crack",
    "narration": "Look inside the ice. In a crack, in a little pool of meltwater...",
    "purpose": "reveal",
@@ -4480,8 +4479,8 @@
   },
   {
    "id": 164,
-   "start_f": 15199,
-   "end_f": 15280,
+   "start_f": 15800,
+   "end_f": 15885,
    "place": "cell",
    "narration": "something microscopic is holding on.",
    "purpose": "reveal",
@@ -4504,8 +4503,8 @@
   },
   {
    "id": 165,
-   "start_f": 15280,
-   "end_f": 15337,
+   "start_f": 15885,
+   "end_f": 15941,
    "place": "cell",
    "narration": "How do you know it survived?",
    "purpose": "reveal",
@@ -4528,8 +4527,8 @@
   },
   {
    "id": 166,
-   "start_f": 15337,
-   "end_f": 15406,
+   "start_f": 15941,
+   "end_f": 16012,
    "place": "eye",
    "narration": "Because you're here.",
    "purpose": "reveal",
@@ -4547,8 +4546,8 @@
    "dissolve_f": 8,
    "lids": [
     [
-     15366,
-     15422
+     15973,
+     16028
     ]
    ],
    "title": [],
@@ -4556,8 +4555,8 @@
   },
   {
    "id": 167,
-   "start_f": 15406,
-   "end_f": 15587,
+   "start_f": 16012,
+   "end_f": 16201,
    "place": "molten",
    "narration": "Four and a half billion years ago. Planet Earth, brand new. Don't breathe.",
    "purpose": "reveal",
@@ -4575,8 +4574,8 @@
    "dissolve_f": 0,
    "lids": [
     [
-     15366,
-     15422
+     15973,
+     16028
     ]
    ],
    "title": [
@@ -4586,8 +4585,8 @@
   },
   {
    "id": 168,
-   "start_f": 15587,
-   "end_f": 15629,
+   "start_f": 16201,
+   "end_f": 16243,
    "place": "molten",
    "narration": "The ground's melted!",
    "purpose": "reveal",
@@ -4609,8 +4608,8 @@
   },
   {
    "id": 169,
-   "start_f": 15629,
-   "end_f": 15715,
+   "start_f": 16243,
+   "end_f": 16333,
    "place": "crash",
    "narration": "Something about the size of Mars just crashed into it.",
    "purpose": "reveal",
@@ -4632,8 +4631,8 @@
   },
   {
    "id": 170,
-   "start_f": 15715,
-   "end_f": 15784,
+   "start_f": 16333,
+   "end_f": 16406,
    "place": "molten",
    "narration": "Now look up. What is that?",
    "purpose": "reveal",
@@ -4655,8 +4654,8 @@
   },
   {
    "id": 171,
-   "start_f": 15784,
-   "end_f": 15855,
+   "start_f": 16406,
+   "end_f": 16477,
    "place": "molten",
    "narration": "Is that... the Moon?",
    "purpose": "reveal",
@@ -4678,8 +4677,8 @@
   },
   {
    "id": 172,
-   "start_f": 15855,
-   "end_f": 15916,
+   "start_f": 16477,
+   "end_f": 16542,
    "place": "crash",
    "narration": "It's what's left of the crash. And",
    "purpose": "reveal",
@@ -4701,8 +4700,8 @@
   },
   {
    "id": 173,
-   "start_f": 15916,
-   "end_f": 15995,
+   "start_f": 16542,
+   "end_f": 16624,
    "place": "molten",
    "narration": "it's about twenty times closer than you've ever seen it. It's",
    "purpose": "reveal",
@@ -4726,8 +4725,8 @@
   },
   {
    "id": 174,
-   "start_f": 15995,
-   "end_f": 16155,
+   "start_f": 16624,
+   "end_f": 16791,
    "place": "moon",
    "narration": "been drifting away from you ever since. About an inch and a half a year. It's still leaving tonight.",
    "purpose": "reveal",
@@ -4751,8 +4750,8 @@
   },
   {
    "id": 175,
-   "start_f": 16155,
-   "end_f": 16300,
+   "start_f": 16791,
+   "end_f": 16942,
    "place": "molten",
    "narration": "One more stop. The one I promised you. Blink.",
    "purpose": "reveal",
@@ -4770,8 +4769,8 @@
    "dissolve_f": 8,
    "lids": [
     [
-     16261,
-     16316
+     16902,
+     16958
     ]
    ],
    "title": [],
@@ -4779,8 +4778,8 @@
   },
   {
    "id": 176,
-   "start_f": 16300,
-   "end_f": 16496,
+   "start_f": 16942,
+   "end_f": 17146,
    "place": "fog",
    "narration": "Thirteen point eight billion years ago. There's no Earth. No Sun. Not a single star.",
    "purpose": "reveal",
@@ -4798,8 +4797,8 @@
    "dissolve_f": 0,
    "lids": [
     [
-     16261,
-     16316
+     16902,
+     16958
     ]
    ],
    "title": [
@@ -4809,8 +4808,8 @@
   },
   {
    "id": 177,
-   "start_f": 16496,
-   "end_f": 16635,
+   "start_f": 17146,
+   "end_f": 17289,
    "place": "fog",
    "narration": "Then why is it so bright? Because the whole universe is a glowing fog.",
    "purpose": "reveal",
@@ -4832,8 +4831,8 @@
   },
   {
    "id": 178,
-   "start_f": 16635,
-   "end_f": 16718,
+   "start_f": 17289,
+   "end_f": 17375,
    "place": "fog",
    "narration": "Light is trapped inside it, bouncing around, for",
    "purpose": "reveal",
@@ -4857,8 +4856,8 @@
   },
   {
    "id": 179,
-   "start_f": 16718,
-   "end_f": 16786,
+   "start_f": 17375,
+   "end_f": 17447,
    "place": "fog",
    "narration": "three hundred and eighty thousand years. Then",
    "purpose": "reveal",
@@ -4882,8 +4881,8 @@
   },
   {
    "id": 180,
-   "start_f": 16786,
-   "end_f": 16959,
+   "start_f": 17447,
+   "end_f": 17628,
    "place": "clear",
    "narration": "it cools down. The fog clears. And for the first time ever... light gets out.",
    "purpose": "reveal",
@@ -4905,8 +4904,8 @@
   },
   {
    "id": 181,
-   "start_f": 16959,
-   "end_f": 17021,
+   "start_f": 17628,
+   "end_f": 17693,
    "place": "stars",
    "narration": "That light is still traveling.",
    "purpose": "reveal",
@@ -4928,8 +4927,8 @@
   },
   {
    "id": 182,
-   "start_f": 17021,
-   "end_f": 17089,
+   "start_f": 17693,
+   "end_f": 17764,
    "place": "roof",
    "narration": "It's everywhere. And you've already seen it.",
    "purpose": "reveal",
@@ -4951,8 +4950,8 @@
   },
   {
    "id": 183,
-   "start_f": 17089,
-   "end_f": 17188,
+   "start_f": 17764,
+   "end_f": 17868,
    "place": "bed",
    "narration": "Remember what I asked you? Something in your bedroom.",
    "purpose": "reveal",
@@ -4974,8 +4973,8 @@
   },
   {
    "id": 184,
-   "start_f": 17188,
-   "end_f": 17262,
+   "start_f": 17868,
+   "end_f": 17943,
    "place": "bed",
    "narration": "... Did you find it? The TV.",
    "purpose": "reveal",
@@ -4999,8 +4998,8 @@
   },
   {
    "id": 185,
-   "start_f": 17262,
-   "end_f": 17347,
+   "start_f": 17943,
+   "end_f": 18033,
    "place": "tv",
    "narration": "The static. On an old TV,",
    "purpose": "reveal",
@@ -5022,8 +5021,8 @@
   },
   {
    "id": 186,
-   "start_f": 17347,
-   "end_f": 17446,
+   "start_f": 18033,
+   "end_f": 18136,
    "place": "snow",
    "narration": "about one percent of that snow is the first light in the universe,",
    "purpose": "reveal",
@@ -5047,8 +5046,8 @@
   },
   {
    "id": 187,
-   "start_f": 17446,
-   "end_f": 17498,
+   "start_f": 18136,
+   "end_f": 18190,
    "place": "roof",
    "narration": "landing on your antenna.",
    "purpose": "reveal",
@@ -5070,8 +5069,8 @@
   },
   {
    "id": 188,
-   "start_f": 17498,
-   "end_f": 17555,
+   "start_f": 18190,
+   "end_f": 18248,
    "place": "tv",
    "narration": "It was there the whole time.",
    "purpose": "reveal",
@@ -5093,10 +5092,10 @@
   },
   {
    "id": 189,
-   "start_f": 17555,
-   "end_f": 17874,
+   "start_f": 18248,
+   "end_f": 18422,
    "place": "stars",
-   "narration": "There's one blink left. What's behind it? I don't know. Nobody does. Maybe there was something before this. Maybe the word before doesn't even mean anything here.",
+   "narration": "There's one blink left. What's behind it? I don't know. Nobody does.",
    "purpose": "reveal",
    "lens_mm": null,
    "framing": {
@@ -5116,8 +5115,31 @@
   },
   {
    "id": 190,
-   "start_f": 17874,
-   "end_f": 17919,
+   "start_f": 18422,
+   "end_f": 18578,
+   "place": "fog",
+   "narration": "Maybe there was something before this. Maybe the word before doesn't even mean anything here.",
+   "purpose": "reveal",
+   "lens_mm": null,
+   "framing": {
+    "zoom": 1.25,
+    "centre": [
+     0,
+     0
+    ]
+   },
+   "camera": "slow push",
+   "curve": "constant slow drift",
+   "transition": "dissolve",
+   "dissolve_f": 8,
+   "lids": [],
+   "title": [],
+   "beat": false
+  },
+  {
+   "id": 191,
+   "start_f": 18578,
+   "end_f": 18623,
    "place": "eye",
    "narration": "And if I blink?",
    "purpose": "reveal",
@@ -5135,17 +5157,17 @@
    "dissolve_f": 8,
    "lids": [
     [
-     17938,
-     17950
+     18643,
+     18655
     ]
    ],
    "title": [],
    "beat": false
   },
   {
-   "id": 191,
-   "start_f": 17919,
-   "end_f": 17954,
+   "id": 192,
+   "start_f": 18623,
+   "end_f": 18659,
    "place": "eye",
    "narration": "Let's find out.",
    "purpose": "reveal",
@@ -5163,17 +5185,17 @@
    "dissolve_f": 11,
    "lids": [
     [
-     17938,
-     17950
+     18643,
+     18655
     ]
    ],
    "title": [],
    "beat": false
   },
   {
-   "id": 192,
-   "start_f": 17954,
-   "end_f": 17992,
+   "id": 193,
+   "start_f": 18659,
+   "end_f": 18697,
    "place": "black",
    "narration": "",
    "purpose": "silence before the answer",
@@ -5191,21 +5213,21 @@
    "dissolve_f": 0,
    "lids": [
     [
-     17938,
-     17950
+     18643,
+     18655
     ],
     [
-     17990,
-     18011
+     18695,
+     18716
     ]
    ],
    "title": [],
    "beat": true
   },
   {
-   "id": 193,
-   "start_f": 17992,
-   "end_f": 18064,
+   "id": 194,
+   "start_f": 18697,
+   "end_f": 18772,
    "place": "eyeopen",
    "narration": "Open your eyes.",
    "purpose": "reveal",
@@ -5223,17 +5245,17 @@
    "dissolve_f": 0,
    "lids": [
     [
-     17990,
-     18011
+     18695,
+     18716
     ]
    ],
    "title": [],
    "beat": true
   },
   {
-   "id": 194,
-   "start_f": 18064,
-   "end_f": 18113,
+   "id": 195,
+   "start_f": 18772,
+   "end_f": 18821,
    "place": "bed",
    "narration": "I'm home.",
    "purpose": "reveal",
@@ -5254,9 +5276,9 @@
    "beat": false
   },
   {
-   "id": 195,
-   "start_f": 18113,
-   "end_f": 18152,
+   "id": 196,
+   "start_f": 18821,
+   "end_f": 18862,
    "place": "chest",
    "narration": "Put a hand on your chest.",
    "purpose": "reveal",
@@ -5277,9 +5299,9 @@
    "beat": false
   },
   {
-   "id": 196,
-   "start_f": 18152,
-   "end_f": 18193,
+   "id": 197,
+   "start_f": 18862,
+   "end_f": 18905,
    "place": "chest",
    "narration": "Most of the atoms in there",
    "purpose": "reveal",
@@ -5300,9 +5322,9 @@
    "beat": false
   },
   {
-   "id": 197,
-   "start_f": 18193,
-   "end_f": 18290,
+   "id": 198,
+   "start_f": 18905,
+   "end_f": 19007,
    "place": "hyd",
    "narration": "are hydrogen. And that hydrogen was made in the first minutes",
    "purpose": "reveal",
@@ -5325,9 +5347,9 @@
    "beat": false
   },
   {
-   "id": 198,
-   "start_f": 18290,
-   "end_f": 18325,
+   "id": 199,
+   "start_f": 19007,
+   "end_f": 19042,
    "place": "stars",
    "narration": "after the Big Bang.",
    "purpose": "reveal",
@@ -5348,9 +5370,9 @@
    "beat": false
   },
   {
-   "id": 199,
-   "start_f": 18325,
-   "end_f": 18369,
+   "id": 200,
+   "start_f": 19042,
+   "end_f": 19089,
    "place": "hyd",
    "narration": "You didn't need to go back to the beginning.",
    "purpose": "reveal",
@@ -5371,9 +5393,9 @@
    "beat": false
   },
   {
-   "id": 200,
-   "start_f": 18369,
-   "end_f": 18441,
+   "id": 201,
+   "start_f": 19089,
+   "end_f": 19163,
    "place": "chest",
    "narration": "Part of you was already there.",
    "purpose": "reveal",
@@ -5394,9 +5416,9 @@
    "beat": false
   },
   {
-   "id": 201,
-   "start_f": 18441,
-   "end_f": 18484,
+   "id": 202,
+   "start_f": 19163,
+   "end_f": 19206,
    "place": "eye",
    "narration": "I don't want to blink.",
    "purpose": "reveal",
@@ -5414,17 +5436,17 @@
    "dissolve_f": 8,
    "lids": [
     [
-     18488,
-     18500
+     19210,
+     19222
     ]
    ],
    "title": [],
    "beat": false
   },
   {
-   "id": 202,
-   "start_f": 18484,
-   "end_f": 18524,
+   "id": 203,
+   "start_f": 19206,
+   "end_f": 19247,
    "place": "eye",
    "narration": "Go ahead.",
    "purpose": "reveal",
@@ -5442,17 +5464,17 @@
    "dissolve_f": 11,
    "lids": [
     [
-     18488,
-     18500
+     19210,
+     19222
     ]
    ],
    "title": [],
    "beat": false
   },
   {
-   "id": 203,
-   "start_f": 18524,
-   "end_f": 18540,
+   "id": 204,
+   "start_f": 19247,
+   "end_f": 19263,
    "place": "black",
    "narration": "",
    "purpose": "silence before the answer",
@@ -5470,8 +5492,8 @@
    "dissolve_f": 0,
    "lids": [
     [
-     18488,
-     18500
+     19210,
+     19222
     ]
    ],
    "title": [],
@@ -5480,8 +5502,8 @@
  ],
  "titles": [
   {
-   "t0": 14.884309523809524,
-   "t1": 19.084309523809523,
+   "t0": 15.4245,
+   "t1": 19.6245,
    "text": "TONIGHT, 11:58 PM",
    "box": [
     0.24635416666666665,
@@ -5492,8 +5514,8 @@
    "card": true
   },
   {
-   "t0": 5.02297619047619,
-   "t1": 6.007738095238096,
+   "t0": 5.2325,
+   "t1": 6.276500000000001,
    "text": "One rule",
    "box": [
     0.35260416666666666,
@@ -5505,8 +5527,8 @@
    "beat": false
   },
   {
-   "t0": 24.231214285714284,
-   "t1": 23.27835714285714,
+   "t0": 25.232499999999998,
+   "t1": 26.879499999999997,
    "text": "100 years",
    "box": [
     0.31875,
@@ -5518,8 +5540,8 @@
    "beat": false
   },
   {
-   "t0": 27.451214285714286,
-   "t1": 28.593595238095237,
+   "t0": 28.6025,
+   "t1": 29.800499999999996,
    "text": "677 years",
    "box": [
     0.31953125,
@@ -5531,8 +5553,8 @@
    "beat": false
   },
   {
-   "t0": 28.830261904761905,
-   "t1": 29.888833333333334,
+   "t0": 30.0505,
+   "t1": 31.1605,
    "text": "Thousands",
    "box": [
     0.3046875,
@@ -5544,8 +5566,8 @@
    "beat": false
   },
   {
-   "t0": 30.126452380952383,
-   "t1": 31.059785714285717,
+   "t0": 31.4115,
+   "t1": 32.3825,
    "text": "Millions",
    "box": [
     0.359375,
@@ -5557,8 +5579,8 @@
    "beat": false
   },
   {
-   "t0": 32.439071428571424,
-   "t1": 34.21240476190476,
+   "t0": 33.814499999999995,
+   "t1": 35.714499999999994,
    "text": "AD 876",
    "box": [
     0.39453125,
@@ -5569,8 +5591,8 @@
    "card": true
   },
   {
-   "t0": 34.33240476190476,
-   "t1": 35.93240476190476,
+   "t0": 35.8225,
+   "t1": 37.4225,
    "text": "AD 1349",
    "box": [
     0.3796875,
@@ -5581,8 +5603,8 @@
    "card": true
   },
   {
-   "t0": 36.359071428571426,
-   "t1": 39.41049999999999,
+   "t0": 37.9345,
+   "t1": 41.13449999999999,
    "text": "1 question",
    "box": [
     0.3080729166666667,
@@ -5594,8 +5616,8 @@
    "beat": false
   },
   {
-   "t0": 52.36335714285713,
-   "t1": 54.66811904761904,
+   "t0": 54.556499999999986,
+   "t1": 56.97649999999999,
    "text": "Find it",
    "box": [
     0.3822916666666667,
@@ -5607,8 +5629,8 @@
    "beat": false
   },
   {
-   "t0": 58.06573809523809,
-   "t1": 61.46573809523809,
+   "t0": 60.453499999999984,
+   "t1": 63.85349999999998,
    "text": "1926",
    "box": [
     0.42265625,
@@ -5619,8 +5641,8 @@
    "card": true
   },
   {
-   "t0": 72.54388095238097,
-   "t1": 76.83411904761905,
+   "t0": 75.49950000000001,
+   "t1": 79.9025,
    "text": "Cars or shoes?",
    "box": [
     0.23046875,
@@ -5632,8 +5654,8 @@
    "beat": false
   },
   {
-   "t0": 83.71316666666667,
-   "t1": 84.51602380952383,
+   "t0": 86.9525,
+   "t1": 87.98250000000002,
    "text": "16 years old",
    "box": [
     0.2817708333333333,
@@ -5645,8 +5667,8 @@
    "beat": false
   },
   {
-   "t0": 87.80114285714288,
-   "t1": 89.9697142857143,
+   "t0": 91.33500000000001,
+   "t1": 93.587,
    "text": "1 week",
    "box": [
     0.3690104166666667,
@@ -5658,8 +5680,8 @@
    "beat": false
   },
   {
-   "t0": 98.93233333333335,
-   "t1": 102.44090476190478,
+   "t0": 102.962,
+   "t1": 106.642,
    "text": "Penicillin: 1928",
    "box": [
     0.2713541666666667,
@@ -5671,8 +5693,8 @@
    "beat": false
   },
   {
-   "t0": 117.0504523809524,
-   "t1": 120.65045238095239,
+   "t0": 121.7625,
+   "t1": 125.3625,
    "text": "AD 1349",
    "box": [
     0.3796875,
@@ -5683,8 +5705,8 @@
    "card": true
   },
   {
-   "t0": 127.71890476190475,
-   "t1": 128.92509523809522,
+   "t0": 132.86999999999998,
+   "t1": 134.12,
    "text": "The plague",
    "box": [
     0.29661458333333335,
@@ -5696,8 +5718,8 @@
    "beat": false
   },
   {
-   "t0": 133.0010476190476,
-   "t1": 136.22233333333332,
+   "t0": 138.395,
+   "t1": 141.66900000000004,
    "text": "Where is he?",
    "box": [
     0.2700520833333333,
@@ -5709,8 +5731,8 @@
    "beat": false
   },
   {
-   "t0": 138.98423809523808,
-   "t1": 140.82995238095236,
+   "t0": 144.556,
+   "t1": 146.479,
    "text": "300 years too early",
    "box": [
     0.20494791666666667,
@@ -5722,8 +5744,8 @@
    "beat": false
   },
   {
-   "t0": 148.06995238095234,
-   "t1": 150.65090476190474,
+   "t0": 154.079,
+   "t1": 156.78900000000002,
    "text": "Yersinia pestis",
    "box": [
     0.3,
@@ -5735,8 +5757,8 @@
    "beat": false
   },
   {
-   "t0": 163.1785238095238,
-   "t1": 166.54995238095236,
+   "t0": 169.93200000000002,
+   "t1": 173.452,
    "text": "700+ people",
    "box": [
     0.27317708333333335,
@@ -5748,8 +5770,8 @@
    "beat": false
   },
   {
-   "t0": 168.82388095238093,
-   "t1": 171.2724523809524,
+   "t0": 175.8355,
+   "t1": 178.38150000000002,
    "text": "30 to 50% of Europe",
    "box": [
     0.17109375,
@@ -5761,8 +5783,8 @@
    "beat": false
   },
   {
-   "t0": 175.47507142857143,
-   "t1": 179.27507142857144,
+   "t0": 182.6165,
+   "t1": 186.4165,
    "text": "AD 876",
    "box": [
     0.39453125,
@@ -5773,8 +5795,8 @@
    "card": true
   },
   {
-   "t0": 190.01592857142856,
-   "t1": 190.7835476190476,
+   "t0": 197.52749999999997,
+   "t1": 198.33749999999995,
    "text": "Vikings",
    "box": [
     0.3572916666666667,
@@ -5786,8 +5808,8 @@
    "beat": false
   },
   {
-   "t0": 196.8940238095238,
-   "t1": 199.12069047619048,
+   "t0": 204.75349999999995,
+   "t1": 207.01749999999998,
    "text": "What is it?",
    "box": [
     0.30338541666666663,
@@ -5799,8 +5821,8 @@
    "beat": false
   },
   {
-   "t0": 202.90352380952382,
-   "t1": 203.4025714285714,
+   "t0": 210.40299999999996,
+   "t1": 211.40299999999993,
    "text": "A comb",
    "box": [
     0.37265625,
@@ -5812,8 +5834,8 @@
    "beat": false
   },
   {
-   "t0": 219.8225714285714,
-   "t1": 221.51114285714286,
+   "t0": 228.62699999999992,
+   "t1": 230.47599999999997,
    "text": "Every Saturday",
    "box": [
     0.26328125,
@@ -5825,8 +5847,8 @@
    "beat": false
   },
   {
-   "t0": 232.04933333333332,
-   "t1": 236.04933333333332,
+   "t0": 241.20999999999995,
+   "t1": 245.20999999999995,
    "text": "2,000 YEARS AGO",
    "box": [
     0.25807291666666665,
@@ -5837,8 +5859,8 @@
    "card": true
   },
   {
-   "t0": 247.79349999999997,
-   "t1": 250.6238571428571,
+   "t0": 257.7095,
+   "t1": 260.61699999999996,
    "text": "Who built this?",
    "box": [
     0.25755208333333335,
@@ -5850,8 +5872,8 @@
    "beat": false
   },
   {
-   "t0": 254.5379047619047,
-   "t1": 250.7988571428571,
+   "t0": 264.729,
+   "t1": 267.21599999999995,
    "text": "100+ coins",
    "box": [
     0.32005208333333335,
@@ -5863,8 +5885,8 @@
    "beat": false
   },
   {
-   "t0": 258.68266666666665,
-   "t1": 262.92804761904756,
+   "t0": 269.07599999999996,
+   "t1": 273.37199999999996,
    "text": "AD 31",
    "box": [
     0.3890625,
@@ -5876,8 +5898,8 @@
    "beat": false
   },
   {
-   "t0": 264.71185714285707,
-   "t1": 265.8823333333333,
+   "t0": 275.2319999999999,
+   "t1": 276.44199999999995,
    "text": "Pontius Pilate",
    "box": [
     0.259375,
@@ -5889,8 +5911,8 @@
    "beat": false
   },
   {
-   "t0": 280.915738095238,
-   "t1": 285.115738095238,
+   "t0": 291.9815,
+   "t1": 296.18149999999997,
    "text": "4,500 YEARS AGO",
    "box": [
     0.25807291666666665,
@@ -5901,21 +5923,21 @@
    "card": true
   },
   {
-   "t0": 295.21773809523796,
-   "t1": 297.33964285714274,
+   "t0": 306.9124999999999,
+   "t1": 309.11549999999994,
    "text": "3,800 years",
    "box": [
-    0.29765625,
-    0.8022222222222223,
-    0.70234375,
-    0.9577777777777777
+    0.3046875,
+    0.03046296296296297,
+    0.6953125,
+    0.17953703703703702
    ],
    "card": false,
    "beat": false
   },
   {
-   "t0": 303.64249999999987,
-   "t1": 310.2108333333332,
+   "t0": 315.73549999999994,
+   "t1": 322.43049999999994,
    "text": "Dinosaurs or mammoths?",
    "box": [
     0.1328125,
@@ -5927,8 +5949,8 @@
    "beat": false
   },
   {
-   "t0": 315.6224999999999,
-   "t1": 318.88440476190465,
+   "t0": 327.96849999999995,
+   "t1": 331.41249999999997,
    "text": "Alive",
    "box": [
     0.40703125,
@@ -5940,8 +5962,8 @@
    "beat": false
   },
   {
-   "t0": 327.32059523809517,
-   "t1": 331.52059523809515,
+   "t0": 340.16949999999997,
+   "t1": 344.36949999999996,
    "text": "10,000+ YEARS AGO",
    "box": [
     0.22760416666666666,
@@ -5952,8 +5974,8 @@
    "card": true
   },
   {
-   "t0": 358.58321428571423,
-   "t1": 359.8917857142856,
+   "t0": 372.55649999999997,
+   "t1": 373.9165,
    "text": "Almost 1 mile",
    "box": [
     0.2890625,
@@ -5965,8 +5987,8 @@
    "beat": false
   },
   {
-   "t0": 389.52654761904756,
-   "t1": 393.72654761904755,
+   "t0": 404.59849999999994,
+   "t1": 408.79849999999993,
    "text": "50,000 YEARS AGO",
    "box": [
     0.24036458333333333,
@@ -5977,8 +5999,8 @@
    "card": true
   },
   {
-   "t0": 401.5482619047619,
-   "t1": 404.49492857142855,
+   "t0": 417.12449999999995,
+   "t1": 420.21849999999995,
    "text": "Neanderthals",
    "box": [
     0.28151041666666665,
@@ -5990,8 +6012,8 @@
    "beat": false
   },
   {
-   "t0": 405.9549285714285,
-   "t1": 408.77623809523806,
+   "t0": 421.75149999999996,
+   "t1": 424.64899999999994,
    "text": "In danger?",
    "box": [
     0.3158854166666667,
@@ -6003,8 +6025,8 @@
    "beat": false
   },
   {
-   "t0": 455.26547619047614,
-   "t1": 459.6654761904761,
+   "t0": 473.07899999999995,
+   "t1": 477.4789999999999,
    "text": "66 MILLION YEARS AGO",
    "box": [
     0.19036458333333334,
@@ -6015,8 +6037,8 @@
    "card": true
   },
   {
-   "t0": 473.58204761904756,
-   "t1": 475.9377619047618,
+   "t0": 492.19999999999993,
+   "t1": 494.5899999999999,
    "text": "Where is the asteroid?",
    "box": [
     0.17812499999999998,
@@ -6028,8 +6050,8 @@
    "beat": false
   },
   {
-   "t0": 481.54002380952375,
-   "t1": 479.6504999999999,
+   "t0": 500.4574999999999,
+   "t1": 503.8474999999999,
    "text": "2,200 miles away",
    "box": [
     0.23776041666666664,
@@ -6041,8 +6063,8 @@
    "beat": false
   },
   {
-   "t0": 501.2977857142857,
-   "t1": 502.17683333333326,
+   "t0": 521.1074999999998,
+   "t1": 522.0304999999998,
    "text": "Glass",
    "box": [
     0.39140625,
@@ -6054,8 +6076,8 @@
    "beat": false
   },
   {
-   "t0": 524.1777857142856,
-   "t1": 525.1873095238095,
+   "t0": 545.1034999999998,
+   "t1": 546.1594999999999,
    "text": "30 minutes",
    "box": [
     0.3143229166666667,
@@ -6067,8 +6089,8 @@
    "beat": false
   },
   {
-   "t0": 525.2273095238095,
-   "t1": 529.4692142857143,
+   "t0": 546.1994999999998,
+   "t1": 550.6395,
    "text": "3 out of 4 species",
    "box": [
     0.12864583333333335,
@@ -6080,8 +6102,8 @@
    "beat": false
   },
   {
-   "t0": 551.4129047619048,
-   "t1": 555.4129047619048,
+   "t0": 573.3269999999999,
+   "t1": 577.3269999999999,
    "text": "300 MILLION YEARS AGO",
    "box": [
     0.17239583333333336,
@@ -6092,8 +6114,8 @@
    "card": true
   },
   {
-   "t0": 568.6088809523807,
-   "t1": 570.1660238095236,
+   "t0": 591.3094999999998,
+   "t1": 592.9294999999998,
    "text": "2+ feet across",
    "box": [
     0.2671875,
@@ -6105,8 +6127,8 @@
    "beat": false
   },
   {
-   "t0": 580.5876904761903,
-   "t1": 581.1876904761904,
+   "t0": 603.8044999999998,
+   "t1": 604.4044999999999,
    "text": "3",
    "box": [
     0.4544270833333333,
@@ -6118,8 +6140,8 @@
    "beat": true
   },
   {
-   "t0": 581.2076904761904,
-   "t1": 581.8076904761904,
+   "t0": 604.4244999999999,
+   "t1": 605.0244999999999,
    "text": "2",
    "box": [
     0.4552083333333333,
@@ -6131,8 +6153,8 @@
    "beat": true
   },
   {
-   "t0": 581.8276904761904,
-   "t1": 582.4276904761904,
+   "t0": 605.0444999999999,
+   "t1": 605.6444999999999,
    "text": "1",
    "box": [
     0.4622395833333333,
@@ -6144,8 +6166,8 @@
    "beat": true
   },
   {
-   "t0": 607.2584285714283,
-   "t1": 611.6584285714283,
+   "t0": 631.1949999999997,
+   "t1": 635.5949999999997,
    "text": "700 MILLION YEARS AGO",
    "box": [
     0.17369791666666667,
@@ -6156,8 +6178,8 @@
    "card": true
   },
   {
-   "t0": 616.920333333333,
-   "t1": 620.385095238095,
+   "t0": 641.3449999999997,
+   "t1": 644.9779999999997,
    "text": "56 million years of ice",
    "box": [
     0.18776041666666665,
@@ -6169,8 +6191,8 @@
    "beat": false
   },
   {
-   "t0": 621.2675952380949,
-   "t1": 627.7919761904759,
+   "t0": 645.8604999999998,
+   "t1": 652.5854999999998,
    "text": "Anything alive?",
    "box": [
     0.25130208333333337,
@@ -6182,8 +6204,8 @@
    "beat": false
   },
   {
-   "t0": 642.1175714285712,
-   "t1": 645.7175714285712,
+   "t0": 667.3929999999999,
+   "t1": 670.9929999999999,
    "text": "4.5 BILLION YEARS AGO",
    "box": [
     0.18828125,
@@ -6194,8 +6216,8 @@
    "card": true
   },
   {
-   "t0": 663.6648571428568,
-   "t1": 666.2972380952377,
+   "t0": 689.7099999999999,
+   "t1": 692.4729999999998,
    "text": "20× closer",
    "box": [
     0.3119791666666667,
@@ -6207,8 +6229,8 @@
    "beat": false
   },
   {
-   "t0": 669.3753333333331,
-   "t1": 672.7772380952377,
+   "t0": 695.7209999999999,
+   "t1": 699.2729999999999,
    "text": "1.5 inches a year",
    "box": [
     0.24609375,
@@ -6220,8 +6242,8 @@
    "beat": false
   },
   {
-   "t0": 679.3927142857141,
-   "t1": 683.3927142857141,
+   "t0": 706.1179999999999,
+   "t1": 710.1179999999999,
    "text": "13.8 BILLION YEARS AGO",
    "box": [
     0.17682291666666666,
@@ -6232,8 +6254,8 @@
    "card": true
   },
   {
-   "t0": 696.5273809523807,
-   "t1": 698.9807142857139,
+   "t0": 723.9369999999998,
+   "t1": 726.5119999999997,
    "text": "380,000 years of fog",
    "box": [
     0.19505208333333335,
@@ -6245,8 +6267,8 @@
    "beat": false
   },
   {
-   "t0": 716.1473809523806,
-   "t1": 718.1795238095235,
+   "t0": 744.4859999999996,
+   "t1": 746.5509999999998,
    "text": "Did you find it?",
    "box": [
     0.25416666666666665,
@@ -6258,8 +6280,8 @@
    "beat": false
   },
   {
-   "t0": 722.9909523809521,
-   "t1": 726.895714285714,
+   "t0": 751.5509999999998,
+   "t1": 755.6609999999998,
    "text": "1% of the snow",
    "box": [
     0.19739583333333333,
@@ -6271,8 +6293,8 @@
    "beat": false
   },
   {
-   "t0": 758.2765714285711,
-   "t1": 759.1051428571425,
+   "t0": 787.9379999999998,
+   "t1": 788.8069999999997,
    "text": "Hydrogen",
    "box": [
     0.3299479166666667,
@@ -6287,969 +6309,969 @@
  "sentences": [
   {
    "t0": 0.35,
-   "t1": 4.54047619047619,
+   "t1": 4.75,
    "words": "Let's play a game. Look at this eye. Imagine it's yours.",
    "who": "narrator"
   },
   {
-   "t0": 4.922976190476191,
-   "t1": 10.526785714285714,
+   "t0": 5.1325,
+   "t1": 11.0165,
    "words": "There's only one rule. Every time it blinks... you fall further back in time.",
    "who": "narrator"
   },
   {
-   "t0": 12.616785714285713,
-   "t1": 13.619785714285713,
+   "t0": 13.1065,
+   "t1": 14.1095,
    "words": "Wait, what?",
    "who": "you"
   },
   {
-   "t0": 13.874785714285714,
-   "t1": 22.027166666666666,
+   "t0": 14.3645,
+   "t1": 22.924500000000002,
    "words": "Right now, you're here. Your bedroom. Tonight, eleven fifty-eight p.m. You're in bed, and you left the old TV on.",
    "who": "narrator"
   },
   {
-   "t0": 22.452166666666667,
-   "t1": 30.959785714285715,
+   "t0": 23.3495,
+   "t1": 32.2825,
    "words": "In a second you'll blink, and wake up a hundred years ago. Blink again, and it's almost seven hundred. Then thousands. Then millions.",
    "who": "narrator"
   },
   {
-   "t0": 31.384785714285712,
-   "t1": 39.41049999999999,
+   "t0": 32.707499999999996,
+   "t1": 41.13449999999999,
    "words": "At every stop I'll tell you exactly where you are and what year it is. And I'll ask you one question.  They're trickier than they sound.",
    "who": "narrator"
   },
   {
-   "t0": 39.750499999999995,
-   "t1": 41.650499999999994,
+   "t0": 41.47449999999999,
+   "t1": 43.37449999999999,
    "words": "And the last blink?",
    "who": "you"
   },
   {
-   "t0": 41.905499999999996,
-   "t1": 51.28835714285714,
+   "t0": 43.62949999999999,
+   "t1": 53.48149999999999,
    "words": "The last one is the beginning of everything. And here's the strange part. The proof that it happened... is already in this room. You're looking at it.",
    "who": "narrator"
   },
   {
-   "t0": 52.063357142857136,
-   "t1": 54.36811904761904,
+   "t0": 54.25649999999999,
+   "t1": 56.67649999999999,
    "words": "See if you can find it before I tell you.",
    "who": "narrator"
   },
   {
-   "t0": 54.878119047619045,
-   "t1": 56.465738095238095,
+   "t0": 57.18649999999999,
+   "t1": 58.85349999999999,
    "words": "Ready? ... Blink.",
    "who": "narrator"
   },
   {
-   "t0": 58.4857380952381,
-   "t1": 66.06669047619049,
+   "t0": 60.87349999999999,
+   "t1": 68.8335,
    "words": "You're on an ordinary American street. It's nineteen twenty-six. No phones. No screens. Just listen.",
    "who": "narrator"
   },
   {
-   "t0": 66.49169047619048,
-   "t1": 68.50769047619049,
+   "t0": 69.2585,
+   "t1": 71.2745,
    "words": "Okay. This one's kind of nice.",
    "who": "you"
   },
   {
-   "t0": 68.8476904761905,
-   "t1": 74.87911904761906,
+   "t0": 71.6145,
+   "t1": 77.9475,
    "words": "First question. What's more dangerous here? One of those cars... or a new pair of shoes?",
    "who": "narrator"
   },
   {
-   "t0": 75.21911904761906,
-   "t1": 76.83411904761905,
+   "t0": 78.28750000000001,
+   "t1": 79.9025,
    "words": "The cars. Obviously.",
    "who": "you"
   },
   {
-   "t0": 77.17411904761906,
-   "t1": 86.29792857142859,
+   "t0": 80.2425,
+   "t1": 89.8225,
    "words": "Two summers ago, the president's son played tennis at the White House. Calvin Coolidge Junior. He was sixteen. And he got a blister on his toe.",
    "who": "narrator"
   },
   {
-   "t0": 86.59542857142858,
-   "t1": 87.47542857142858,
+   "t0": 90.12,
+   "t1": 91.0,
    "words": "A blister?",
    "who": "you"
   },
   {
-   "t0": 87.81542857142858,
-   "t1": 89.6697142857143,
+   "t0": 91.34,
+   "t1": 93.287,
    "words": "About a week later, he was dead.",
    "who": "narrator"
   },
   {
-   "t0": 90.7647142857143,
-   "t1": 102.44090476190478,
+   "t0": 94.382,
+   "t1": 106.642,
    "words": "Bacteria got in through that tiny wound, and into his blood. He had some of the best doctors in the country, and not one of them could stop it. Because penicillin hasn't been discovered yet. It's two years away.",
    "who": "narrator"
   },
   {
-   "t0": 102.78090476190476,
-   "t1": 107.19042857142857,
+   "t0": 106.982,
+   "t1": 111.612,
    "words": "The most powerful man in America couldn't buy what your pharmacy sells today.",
    "who": "narrator"
   },
   {
-   "t0": 107.53042857142857,
-   "t1": 109.34342857142857,
+   "t0": 111.952,
+   "t1": 113.765,
    "words": "So... the shoes.",
    "who": "you"
   },
   {
-   "t0": 109.64092857142857,
-   "t1": 115.45045238095238,
+   "t0": 114.0625,
+   "t1": 120.1625,
    "words": "The shoes. And don't get comfortable. The next one is much worse. Blink.",
    "who": "narrator"
   },
   {
-   "t0": 117.38545238095237,
-   "t1": 123.17592857142856,
+   "t0": 122.0975,
+   "t1": 128.1775,
    "words": "London, England. Thirteen forty-nine. It's night. Stay in the middle of the street.",
    "who": "narrator"
   },
   {
-   "t0": 123.47342857142857,
-   "t1": 124.55342857142857,
+   "t0": 128.475,
+   "t1": 129.555,
    "words": "Why the middle?",
    "who": "you"
   },
   {
-   "t0": 124.80842857142856,
-   "t1": 128.67509523809522,
+   "t0": 129.81,
+   "t1": 133.87,
    "words": "Because of what's behind those doors. It's the plague.",
    "who": "narrator"
   },
   {
-   "t0": 129.10009523809524,
-   "t1": 134.13533333333334,
+   "t0": 134.29500000000002,
+   "t1": 139.58200000000002,
    "words": "Quick question. The doctor with the bird mask. You know the one. Where is he?",
    "who": "narrator"
   },
   {
-   "t0": 134.47533333333334,
-   "t1": 136.22233333333332,
+   "t0": 139.92200000000003,
+   "t1": 141.66900000000004,
    "words": "Right behind me?",
    "who": "you"
   },
   {
-   "t0": 136.56233333333333,
-   "t1": 140.60995238095236,
+   "t0": 142.00900000000001,
+   "t1": 146.25900000000001,
    "words": "Nowhere. That costume won't exist for almost three hundred years.",
    "who": "narrator"
   },
   {
-   "t0": 140.94995238095237,
-   "t1": 153.46423809523807,
+   "t0": 146.59900000000002,
+   "t1": 159.73900000000003,
    "words": "The truth is scarier. Nobody here has a mask, because nobody knows what's killing them. It's this. A bacterium, far too small to see. And the microscope is more than two centuries away.",
    "who": "narrator"
   },
   {
-   "t0": 153.80423809523808,
-   "t1": 166.34995238095237,
+   "t0": 160.079,
+   "t1": 173.252,
    "words": "So people die without ever knowing why. The cemeteries fill up so fast that London opens new ground. Archaeologists dug one up. More than seven hundred people. Some of them in layers.",
    "who": "narrator"
   },
   {
-   "t0": 166.73245238095237,
-   "t1": 170.87245238095238,
+   "t0": 173.6345,
+   "t1": 177.9815,
    "words": "In about four years, this kills thirty to fifty percent of Europe.",
    "who": "narrator"
   },
   {
-   "t0": 171.69745238095237,
-   "t1": 173.00745238095237,
+   "t0": 178.8065,
+   "t1": 180.1165,
    "words": "Can I blink now?",
    "who": "you"
   },
   {
-   "t0": 173.22745238095237,
-   "t1": 173.87507142857143,
+   "t0": 180.3365,
+   "t1": 181.0165,
    "words": "Hurry.",
    "who": "narrator"
   },
   {
-   "t0": 175.8100714285714,
-   "t1": 181.86721428571425,
+   "t0": 182.95149999999998,
+   "t1": 189.31149999999997,
    "words": "Fog. A beach in England, around the year eight seventy-six. You're all alone. ... You think.",
    "who": "narrator"
   },
   {
-   "t0": 182.20721428571426,
-   "t1": 183.30021428571428,
+   "t0": 189.65149999999997,
+   "t1": 190.74449999999996,
    "words": "Is that a sail?",
    "who": "you"
   },
   {
-   "t0": 183.55521428571427,
-   "t1": 184.90092857142855,
+   "t0": 190.99949999999998,
+   "t1": 192.41249999999997,
    "words": "Count them.",
    "who": "narrator"
   },
   {
-   "t0": 185.24092857142855,
-   "t1": 189.76092857142856,
+   "t0": 192.75249999999997,
+   "t1": 197.27249999999998,
    "words": "Two. Four.  Oh, no.",
    "who": "you"
   },
   {
-   "t0": 190.01592857142856,
-   "t1": 197.72069047619047,
+   "t0": 197.52749999999997,
+   "t1": 205.61749999999998,
    "words": "Vikings. And here's your question. One of those men has something hanging from his belt, and it isn't a weapon. What is it?",
    "who": "narrator"
   },
   {
-   "t0": 198.06069047619047,
-   "t1": 199.12069047619048,
+   "t0": 205.95749999999998,
+   "t1": 207.01749999999998,
    "words": "A horn?",
    "who": "you"
   },
   {
-   "t0": 199.37569047619047,
-   "t1": 200.5337857142857,
+   "t0": 207.27249999999998,
+   "t1": 208.4885,
    "words": "Look closer.",
    "who": "narrator"
   },
   {
-   "t0": 200.9587857142857,
-   "t1": 202.2707857142857,
+   "t0": 208.91349999999997,
+   "t1": 210.22549999999995,
    "words": "That's a comb!",
    "who": "you"
   },
   {
-   "t0": 202.5682857142857,
-   "t1": 210.79685714285714,
+   "t0": 210.52299999999997,
+   "t1": 219.16299999999995,
    "words": "A comb. They turn up in Viking graves again and again. So do tweezers. And tiny spoons for cleaning your ears.",
    "who": "narrator"
   },
   {
-   "t0": 211.13685714285714,
-   "t1": 223.11114285714285,
+   "t0": 219.50299999999996,
+   "t1": 232.07599999999996,
    "words": "An English chronicler, writing centuries later, was still angry about it. He complained that the Danes combed their hair every day, took a bath every Saturday... and that English women liked them way too much.",
    "who": "narrator"
   },
   {
-   "t0": 223.40864285714284,
-   "t1": 226.23564285714286,
+   "t0": 232.37349999999995,
+   "t1": 235.20049999999998,
    "words": "So the scary guys are cleaner than my ex?",
    "who": "you"
   },
   {
-   "t0": 226.53314285714285,
-   "t1": 230.44933333333333,
+   "t0": 235.49799999999996,
+   "t1": 239.60999999999996,
    "words": "They also have axes.  And they've seen you! Blink!",
    "who": "narrator"
   },
   {
-   "t0": 232.3843333333333,
-   "t1": 243.1290952380952,
+   "t0": 241.54499999999993,
+   "t1": 252.82699999999994,
    "words": "Jerusalem. Two thousand years ago. It's a festival, the city is packed, and everyone is climbing toward the Temple. Somewhere in a crowd like this one walked a man named Jesus.",
    "who": "narrator"
   },
   {
-   "t0": 243.5115952380952,
-   "t1": 249.41635714285712,
+   "t0": 253.20949999999993,
+   "t1": 259.4095,
    "words": "But the secret isn't in the crowd. It's under your feet. Question: who built this street?",
    "who": "narrator"
   },
   {
-   "t0": 249.7138571428571,
-   "t1": 250.6238571428571,
+   "t0": 259.70699999999994,
+   "t1": 260.61699999999996,
    "words": "How would I know that?",
    "who": "you"
   },
   {
-   "t0": 250.8788571428571,
-   "t1": 259.8950476190476,
+   "t0": 260.87199999999996,
+   "t1": 270.33899999999994,
    "words": "There's a clue. When archaeologists dug it up, they found more than a hundred coins trapped underneath. The newest ones were from around the year thirty-one.",
    "who": "narrator"
   },
   {
-   "t0": 260.2350476190476,
-   "t1": 262.92804761904756,
+   "t0": 270.679,
+   "t1": 273.37199999999996,
    "words": "So who was in charge in thirty-one?",
    "who": "you"
   },
   {
-   "t0": 263.26804761904754,
-   "t1": 265.5823333333333,
+   "t0": 273.71199999999993,
+   "t1": 276.14199999999994,
    "words": "The Roman governor. ... Pontius Pilate.",
    "who": "narrator"
   },
   {
-   "t0": 266.36483333333325,
-   "t1": 268.4288333333333,
+   "t0": 276.92449999999997,
+   "t1": 278.98849999999993,
    "words": "Wait. That Pilate?",
    "who": "you"
   },
   {
-   "t0": 268.76883333333325,
-   "t1": 277.0164523809523,
+   "t0": 279.32849999999996,
+   "t1": 287.98849999999993,
    "words": "The one who sent Jesus to the cross. Not every archaeologist agrees. But if the coins are right, he paved the road the pilgrims walked on.",
    "who": "narrator"
   },
   {
-   "t0": 277.4414523809523,
-   "t1": 279.315738095238,
+   "t0": 288.41349999999994,
+   "t1": 290.38149999999996,
    "words": "Keep going. Blink.",
    "who": "narrator"
   },
   {
-   "t0": 281.250738095238,
-   "t1": 286.2793095238094,
+   "t0": 292.31649999999996,
+   "t1": 297.59649999999993,
    "words": "Giza, Egypt. Forty-five hundred years ago. Cover your eyes!",
    "who": "narrator"
   },
   {
-   "t0": 286.7043095238094,
-   "t1": 287.6113095238094,
+   "t0": 298.02149999999995,
+   "t1": 298.92849999999993,
    "words": "It's white!",
    "who": "you"
   },
   {
-   "t0": 287.8663095238094,
-   "t1": 297.0396428571427,
+   "t0": 299.1834999999999,
+   "t1": 308.81549999999993,
    "words": "That's how it really looked. Polished white limestone, all the way to the tip. And nothing humans build will be taller for thirty-eight hundred years.",
    "who": "narrator"
   },
   {
-   "t0": 297.3796428571427,
-   "t1": 306.25583333333316,
+   "t0": 309.1554999999999,
+   "t1": 318.4754999999999,
    "words": "Now, your question. While these men pull that block... which of these is still alive somewhere on Earth? Dinosaurs? Or woolly mammoths?",
    "who": "narrator"
   },
   {
-   "t0": 306.68083333333317,
-   "t1": 310.2108333333332,
+   "t0": 318.9004999999999,
+   "t1": 322.43049999999994,
    "words": "Neither! Mammoths are ice age.",
    "who": "you"
   },
   {
-   "t0": 310.4658333333332,
-   "t1": 312.99249999999984,
+   "t0": 322.68549999999993,
+   "t1": 325.33849999999995,
    "words": "There's an island up in the Arctic. ... Look.",
    "who": "narrator"
   },
   {
-   "t0": 313.5024999999999,
-   "t1": 314.58249999999987,
+   "t0": 325.84849999999994,
+   "t1": 326.92849999999993,
    "words": "No way.",
    "who": "you"
   },
   {
-   "t0": 315.3224999999999,
-   "t1": 322.01202380952367,
+   "t0": 327.66849999999994,
+   "t1": 334.69249999999994,
    "words": "Woolly mammoths. Alive, while the pyramid goes up. They'll outlive the pharaoh who ordered it by centuries.",
    "who": "narrator"
   },
   {
-   "t0": 322.3520238095237,
-   "t1": 325.72059523809514,
+   "t0": 335.0324999999999,
+   "t1": 338.56949999999995,
    "words": "Same planet. Same sunrise. Blink.",
    "who": "narrator"
   },
   {
-   "t0": 327.65559523809515,
-   "t1": 335.8079761904761,
+   "t0": 340.50449999999995,
+   "t1": 349.06449999999995,
    "words": "New Mexico, in the ice age. More than ten thousand years ago. Don't move. Just look at the ground, and tell me what happened here.",
    "who": "narrator"
   },
   {
-   "t0": 336.1479761904761,
-   "t1": 339.1399761904761,
+   "t0": 349.4044999999999,
+   "t1": 352.39649999999995,
    "words": "Footprints. Somebody was in a hurry.",
    "who": "you"
   },
   {
-   "t0": 339.3949761904761,
-   "t1": 344.9492619047618,
+   "t0": 352.65149999999994,
+   "t1": 358.48349999999994,
    "words": "Good. Probably a young woman, walking fast on slippery mud. What else?",
    "who": "narrator"
   },
   {
-   "t0": 345.2892619047618,
-   "t1": 349.5422619047618,
+   "t0": 358.82349999999997,
+   "t1": 363.07649999999995,
    "words": "There's... a second set. They're tiny.",
    "who": "you"
   },
   {
-   "t0": 349.88226190476183,
-   "t1": 359.69178571428563,
+   "t0": 363.4165,
+   "t1": 373.7165,
    "words": "A toddler. She was carrying the child on her hip. Here, she slipped. Here, she put the child down for a second. And then she kept going, for almost a mile.",
    "who": "narrator"
   },
   {
-   "t0": 360.03178571428566,
-   "t1": 361.4517857142857,
+   "t0": 374.05649999999997,
+   "t1": 375.4765,
    "words": "Why the hurry?",
    "who": "you"
   },
   {
-   "t0": 361.79178571428565,
-   "t1": 363.5289285714285,
+   "t0": 375.81649999999996,
+   "t1": 377.6405,
    "words": "Turn around. ... Slowly.",
    "who": "narrator"
   },
   {
-   "t0": 364.1239285714285,
-   "t1": 373.96011904761895,
+   "t0": 378.23549999999994,
+   "t1": 388.5634999999999,
    "words": "A giant ground sloth. It crossed her trail. It stopped. It stood up on its back legs, and it turned... like it had caught her smell. The mud recorded all of it.",
    "who": "narrator"
   },
   {
-   "t0": 374.300119047619,
-   "t1": 375.145119047619,
+   "t0": 388.90349999999995,
+   "t1": 389.7484999999999,
    "words": "Did she make it?",
    "who": "you"
   },
   {
-   "t0": 375.485119047619,
-   "t1": 379.5422619047618,
+   "t0": 390.08849999999995,
+   "t1": 394.34849999999994,
    "words": "She did. Her footprints come back the same way. ... Alone.",
    "who": "narrator"
   },
   {
-   "t0": 380.36726190476185,
-   "t1": 381.84726190476187,
+   "t0": 395.17349999999993,
+   "t1": 396.65349999999995,
    "words": "Where's the child?",
    "who": "you"
   },
   {
-   "t0": 382.18726190476184,
-   "t1": 387.27011904761895,
+   "t0": 396.9934999999999,
+   "t1": 402.3304999999999,
    "words": "Nobody knows. Maybe she was taking the child to someone. The mud doesn't say.",
    "who": "narrator"
   },
   {
-   "t0": 387.69511904761896,
-   "t1": 387.92654761904754,
+   "t0": 402.7554999999999,
+   "t1": 402.9984999999999,
    "words": "Blink.",
    "who": "narrator"
   },
   {
-   "t0": 389.86154761904754,
-   "t1": 397.86154761904754,
+   "t0": 404.9334999999999,
+   "t1": 413.3334999999999,
    "words": "Fifty thousand years ago. Mountains, in what's now Iraq. There's a fire in that cave, and people around it.",
    "who": "narrator"
   },
   {
-   "t0": 398.15904761904756,
-   "t1": 399.24504761904757,
+   "t0": 413.6309999999999,
+   "t1": 414.7169999999999,
    "words": "Finally. People.",
    "who": "you"
   },
   {
-   "t0": 399.5425476190476,
-   "t1": 407.5587380952381,
+   "t0": 415.01449999999994,
+   "t1": 423.4314999999999,
    "words": "Almost. They're Neanderthals. Another kind of human. So here's the question: are you in danger?",
    "who": "narrator"
   },
   {
-   "t0": 407.85623809523804,
-   "t1": 408.77623809523806,
+   "t0": 423.7289999999999,
+   "t1": 424.64899999999994,
    "words": "Obviously!",
    "who": "you"
   },
   {
-   "t0": 409.07373809523807,
-   "t1": 419.3137380952381,
+   "t0": 424.94649999999996,
+   "t1": 435.69849999999997,
    "words": "Then watch the man by the wall. He can barely see out of one eye. He probably can't hear you. And the lower part of his right arm is gone.",
    "who": "narrator"
   },
   {
-   "t0": 419.65373809523805,
-   "t1": 427.88230952380945,
+   "t0": 436.03849999999994,
+   "t1": 444.67849999999993,
    "words": "We know, because we have his bones. And those injuries had healed. He lived like that for years.",
    "who": "narrator"
   },
   {
-   "t0": 428.5223095238095,
-   "t1": 430.5523095238095,
+   "t0": 445.3184999999999,
+   "t1": 447.34849999999994,
    "words": "Out here? How?",
    "who": "you"
   },
   {
-   "t0": 430.8498095238095,
-   "t1": 439.7488571428571,
+   "t0": 447.6459999999999,
+   "t1": 456.9899999999999,
    "words": "Many scientists think he couldn't have done it alone. Somebody brought him food. Somebody walked slower, so he could keep up.",
    "who": "narrator"
   },
   {
-   "t0": 440.1738571428571,
-   "t1": 441.1978571428571,
+   "t0": 457.4149999999999,
+   "t1": 458.4389999999999,
    "words": "They took care of him.",
    "who": "you"
   },
   {
-   "t0": 441.7078571428571,
-   "t1": 447.3459523809523,
+   "t0": 458.9489999999999,
+   "t1": 464.8689999999999,
    "words": "This is Stories X-Ray, where we X-ray everything. Even time.",
    "who": "narrator"
   },
   {
-   "t0": 447.8559523809523,
-   "t1": 453.6654761904761,
+   "t0": 465.3789999999999,
+   "t1": 471.4789999999999,
    "words": "Now hold on to something. The next blink... is sixty-six million years.",
    "who": "narrator"
   },
   {
-   "t0": 455.6004761904761,
-   "t1": 467.65095238095233,
+   "t0": 473.41399999999993,
+   "t1": 486.06699999999995,
    "words": "North Dakota. Sixty-six million years ago. It's spring. The river is full of fish, and something the size of a bus is having breakfast right next to you.",
    "who": "narrator"
   },
   {
-   "t0": 467.9909523809523,
-   "t1": 469.2839523809523,
+   "t0": 486.4069999999999,
+   "t1": 487.69999999999993,
    "words": "It's beautiful.",
    "who": "you"
   },
   {
-   "t0": 469.6239523809523,
-   "t1": 474.3477619047618,
+   "t0": 488.0399999999999,
+   "t1": 492.9999999999999,
    "words": "It's the last day. Look at the sky, and find the asteroid.",
    "who": "narrator"
   },
   {
-   "t0": 474.85776190476184,
-   "t1": 475.9377619047618,
+   "t0": 493.50999999999993,
+   "t1": 494.5899999999999,
    "words": "I don't see it.",
    "who": "you"
   },
   {
-   "t0": 476.6352619047618,
-   "t1": 490.65430952380945,
+   "t0": 495.2874999999999,
+   "t1": 510.00749999999994,
    "words": "That's the trick. You missed it. It already hit. Twenty-two hundred miles from here, in Mexico. A rock more than seven miles wide. And not one animal in this valley knows.",
    "who": "narrator"
   },
   {
-   "t0": 491.07930952380946,
-   "t1": 497.88883333333325,
+   "t0": 510.4324999999999,
+   "t1": 517.5824999999999,
    "words": "You have minutes. First, the ground shakes. Then the river stops. ... And runs backward.",
    "who": "narrator"
   },
   {
-   "t0": 498.2288333333333,
-   "t1": 498.80183333333326,
+   "t0": 517.9224999999999,
+   "t1": 518.4954999999999,
    "words": "Is that rain?",
    "who": "you"
   },
   {
-   "t0": 499.05683333333326,
-   "t1": 509.4796904761904,
+   "t0": 518.7504999999999,
+   "t1": 529.6944999999998,
    "words": "That isn't water. It's glass. Rock that melted in the impact, flew up into space, and is falling back down as tiny beads.",
    "who": "narrator"
   },
   {
-   "t0": 509.81969047619043,
-   "t1": 518.2577857142857,
+   "t0": 530.0344999999999,
+   "t1": 538.8944999999999,
    "words": "How do we know? The fish. They were breathing it in. And those beads are still stuck in their gills today.",
    "who": "narrator"
   },
   {
-   "t0": 518.5977857142857,
-   "t1": 529.2692142857143,
+   "t0": 539.2344999999999,
+   "t1": 550.4395,
    "words": "Then a wall of water comes up the river, and buries everything. All of it, in about half an hour. Three out of every four species on Earth are finished.",
    "who": "narrator"
   },
   {
-   "t0": 529.9667142857143,
-   "t1": 530.9567142857143,
+   "t0": 551.137,
+   "t1": 552.127,
    "words": "Get me out of here!",
    "who": "you"
   },
   {
-   "t0": 531.2117142857143,
-   "t1": 534.7164761904761,
+   "t0": 552.382,
+   "t1": 556.0619999999999,
    "words": "Wait. Look down. In that hole.",
    "who": "narrator"
   },
   {
-   "t0": 535.1414761904762,
-   "t1": 538.1014761904762,
+   "t0": 556.487,
+   "t1": 559.447,
    "words": "It's just... a little furry thing.",
    "who": "you"
   },
   {
-   "t0": 538.4414761904761,
-   "t1": 549.8129047619047,
+   "t0": 559.7869999999999,
+   "t1": 571.7269999999999,
    "words": "A mammal. Some of them are going to make it. And a very, very long time from now, one of their descendants will be lying in bed, in the dark... about to blink.",
    "who": "narrator"
   },
   {
-   "t0": 551.8329047619046,
-   "t1": 564.6900476190475,
+   "t0": 573.7469999999998,
+   "t1": 587.2469999999998,
    "words": "A swamp, close to the equator. Three hundred million years ago. No birds. Not one flower, anywhere on the planet.  And something just landed on your arm.",
    "who": "narrator"
   },
   {
-   "t0": 565.0300476190474,
-   "t1": 565.6380476190474,
+   "t0": 587.5869999999999,
+   "t1": 588.1949999999998,
    "words": "What is it?",
    "who": "you"
   },
   {
-   "t0": 565.9355476190474,
-   "t1": 570.0660238095236,
+   "t0": 588.4924999999998,
+   "t1": 592.8294999999998,
    "words": "It looks like a dragonfly. Its wings are more than two feet across.",
    "who": "narrator"
   },
   {
-   "t0": 570.3210238095236,
-   "t1": 571.0810238095236,
+   "t0": 593.0844999999998,
+   "t1": 593.8444999999998,
    "words": "Get it off!",
    "who": "you"
   },
   {
-   "t0": 571.4210238095236,
-   "t1": 580.4876904761903,
+   "t0": 594.1844999999998,
+   "t1": 603.7044999999998,
    "words": "That's not the one I'd worry about. Something else in this picture is alive, and you haven't noticed it yet. You have three seconds.",
    "who": "narrator"
   },
   {
-   "t0": 582.5276904761903,
-   "t1": 583.7476904761903,
+   "t0": 605.7444999999998,
+   "t1": 606.9644999999998,
    "words": "The... log?",
    "who": "you"
   },
   {
-   "t0": 584.0876904761902,
-   "t1": 585.4019761904759,
+   "t0": 607.3044999999997,
+   "t1": 608.6844999999997,
    "words": "The log is walking.",
    "who": "narrator"
   },
   {
-   "t0": 585.9119761904759,
-   "t1": 590.5091190476188,
+   "t0": 609.1944999999997,
+   "t1": 614.0214999999997,
    "words": "It's a giant millipede. It could grow as long as a small car.",
    "who": "narrator"
   },
   {
-   "t0": 590.7641190476188,
-   "t1": 592.3841190476188,
+   "t0": 614.2764999999997,
+   "t1": 615.8964999999997,
    "words": "Why is everything so big?",
    "who": "you"
   },
   {
-   "t0": 592.6816190476188,
-   "t1": 599.1959047619046,
+   "t0": 616.1939999999997,
+   "t1": 623.0339999999998,
    "words": "One theory is the air. It had more oxygen than yours. Scientists still argue about it.",
    "who": "narrator"
   },
   {
-   "t0": 599.4509047619046,
-   "t1": 600.9109047619046,
+   "t0": 623.2889999999998,
+   "t1": 624.7489999999998,
    "words": "Great! I'm blinking!",
    "who": "you"
   },
   {
-   "t0": 602.8459047619045,
-   "t1": 604.7789047619045,
+   "t0": 626.6839999999997,
+   "t1": 628.6169999999997,
    "words": "Hello? ... Hello?",
    "who": "you"
   },
   {
-   "t0": 605.2889047619045,
-   "t1": 620.385095238095,
+   "t0": 629.1269999999997,
+   "t1": 644.9779999999997,
    "words": "Nobody's coming. Planet Earth, seven hundred million years ago. You're close to the equator, and it's frozen all the way to the horizon. It stays like this for about fifty-six million years. Maybe with a few thaws.",
    "who": "narrator"
   },
   {
-   "t0": 620.7675952380949,
-   "t1": 624.7799761904758,
+   "t0": 645.3604999999998,
+   "t1": 649.5734999999997,
    "words": "So, question. Is anything here alive?",
    "who": "narrator"
   },
   {
-   "t0": 625.2049761904759,
-   "t1": 627.7919761904759,
+   "t0": 649.9984999999998,
+   "t1": 652.5854999999998,
    "words": "No. Nothing could be.",
    "who": "you"
   },
   {
-   "t0": 628.1319761904759,
-   "t1": 636.3529285714283,
+   "t0": 652.9254999999998,
+   "t1": 661.5574999999998,
    "words": "Look inside the ice. In a crack, in a little pool of meltwater... something microscopic is holding on.",
    "who": "narrator"
   },
   {
-   "t0": 636.7354285714283,
-   "t1": 638.6754285714283,
+   "t0": 661.9399999999998,
+   "t1": 663.8799999999999,
    "words": "How do you know it survived?",
    "who": "you"
   },
   {
-   "t0": 639.1004285714283,
-   "t1": 640.5175714285712,
+   "t0": 664.3049999999998,
+   "t1": 665.7929999999999,
    "words": "Because you're here.",
    "who": "narrator"
   },
   {
-   "t0": 642.9375714285711,
-   "t1": 649.2309047619044,
+   "t0": 668.2129999999999,
+   "t1": 674.8209999999999,
    "words": "Four and a half billion years ago. Planet Earth, brand new. Don't breathe.",
    "who": "narrator"
   },
   {
-   "t0": 649.5284047619044,
-   "t1": 650.9884047619045,
+   "t0": 675.1184999999998,
+   "t1": 676.5784999999998,
    "words": "The ground's melted!",
    "who": "you"
   },
   {
-   "t0": 651.2859047619045,
-   "t1": 657.3354285714283,
+   "t0": 676.8759999999999,
+   "t1": 683.2279999999998,
    "words": "Something about the size of Mars just crashed into it. Now look up. What is that?",
    "who": "narrator"
   },
   {
-   "t0": 657.7604285714283,
-   "t1": 660.3734285714283,
+   "t0": 683.6529999999999,
+   "t1": 686.2659999999998,
    "words": "Is that... the Moon?",
    "who": "you"
   },
   {
-   "t0": 660.7134285714283,
-   "t1": 672.7772380952377,
+   "t0": 686.6059999999999,
+   "t1": 699.2729999999999,
    "words": "It's what's left of the crash. And it's about twenty times closer than you've ever seen it. It's been drifting away from you ever since. About an inch and a half a year. It's still leaving tonight.",
    "who": "narrator"
   },
   {
-   "t0": 673.2022380952378,
-   "t1": 677.792714285714,
+   "t0": 699.6979999999999,
+   "t1": 704.5179999999999,
    "words": "One more stop. The one I promised you. Blink.",
    "who": "narrator"
   },
   {
-   "t0": 679.8127142857139,
-   "t1": 687.0631904761901,
+   "t0": 706.5379999999998,
+   "t1": 714.1509999999998,
    "words": "Thirteen point eight billion years ago. There's no Earth. No Sun. Not a single star.",
    "who": "narrator"
   },
   {
-   "t0": 687.4031904761902,
-   "t1": 689.8511904761901,
+   "t0": 714.4909999999998,
+   "t1": 716.9389999999997,
    "words": "Then why is it so bright?",
    "who": "you"
   },
   {
-   "t0": 690.1911904761902,
-   "t1": 706.100714285714,
+   "t0": 717.2789999999998,
+   "t1": 733.9839999999998,
    "words": "Because the whole universe is a glowing fog. Light is trapped inside it, bouncing around, for three hundred and eighty thousand years. Then it cools down. The fog clears. And for the first time ever... light gets out.",
    "who": "narrator"
   },
   {
-   "t0": 706.695714285714,
-   "t1": 711.6938095238093,
+   "t0": 734.5789999999997,
+   "t1": 739.8269999999998,
    "words": "That light is still traveling. It's everywhere. And you've already seen it.",
    "who": "narrator"
   },
   {
-   "t0": 712.1188095238092,
-   "t1": 716.8845238095234,
+   "t0": 740.2519999999997,
+   "t1": 745.2559999999997,
    "words": "Remember what I asked you? Something in your bedroom. ... Did you find it?",
    "who": "narrator"
   },
   {
-   "t0": 717.4795238095235,
-   "t1": 718.4795238095235,
+   "t0": 745.8509999999998,
+   "t1": 746.8509999999998,
    "words": "The TV.",
    "who": "you"
   },
   {
-   "t0": 719.3195238095235,
-   "t1": 728.7290476190473,
+   "t0": 747.6909999999998,
+   "t1": 757.5709999999998,
    "words": "The static. On an old TV, about one percent of that snow is the first light in the universe, landing on your antenna.",
    "who": "narrator"
   },
   {
-   "t0": 729.1540476190473,
-   "t1": 731.0470476190474,
+   "t0": 757.9959999999998,
+   "t1": 759.8889999999998,
    "words": "It was there the whole time.",
    "who": "you"
   },
   {
-   "t0": 731.5570476190474,
-   "t1": 733.8808571428569,
+   "t0": 760.3989999999998,
+   "t1": 762.8389999999998,
    "words": "There's one blink left.",
    "who": "narrator"
   },
   {
-   "t0": 734.2208571428569,
-   "t1": 735.8208571428569,
+   "t0": 763.1789999999997,
+   "t1": 764.7789999999998,
    "words": "What's behind it?",
    "who": "you"
   },
   {
-   "t0": 736.1608571428569,
-   "t1": 743.8941904761903,
+   "t0": 765.1189999999998,
+   "t1": 773.2389999999998,
    "words": "I don't know. Nobody does. Maybe there was something before this. Maybe the word before doesn't even mean anything here.",
    "who": "narrator"
   },
   {
-   "t0": 744.8191904761902,
-   "t1": 746.2791904761903,
+   "t0": 774.1639999999998,
+   "t1": 775.6239999999998,
    "words": "And if I blink?",
    "who": "you"
   },
   {
-   "t0": 746.7041904761902,
-   "t1": 747.4946666666664,
+   "t0": 776.0489999999998,
+   "t1": 776.8789999999997,
    "words": "Let's find out.",
    "who": "narrator"
   },
   {
-   "t0": 750.3846666666664,
-   "t1": 752.3351428571425,
+   "t0": 779.7689999999998,
+   "t1": 781.8169999999998,
    "words": "Open your eyes.",
    "who": "narrator"
   },
   {
-   "t0": 752.7601428571426,
-   "t1": 754.3601428571426,
+   "t0": 782.2419999999997,
+   "t1": 783.8419999999998,
    "words": "I'm home.",
    "who": "you"
   },
   {
-   "t0": 754.7851428571425,
-   "t1": 763.1851428571425,
+   "t0": 784.2669999999997,
+   "t1": 793.0869999999998,
    "words": "Put a hand on your chest. Most of the atoms in there are hydrogen. And that hydrogen was made in the first minutes after the Big Bang.",
    "who": "narrator"
   },
   {
-   "t0": 763.6101428571426,
-   "t1": 767.2577619047617,
+   "t0": 793.5119999999997,
+   "t1": 797.3419999999996,
    "words": "You didn't need to go back to the beginning. Part of you was already there.",
    "who": "narrator"
   },
   {
-   "t0": 768.4377619047616,
-   "t1": 769.7207619047616,
+   "t0": 798.5219999999997,
+   "t1": 799.8049999999997,
    "words": "I don't want to blink.",
    "who": "you"
   },
   {
-   "t0": 770.2307619047616,
-   "t1": 771.0431428571426,
+   "t0": 800.3149999999997,
+   "t1": 801.1679999999997,
    "words": "Go ahead.",
    "who": "narrator"
   }
  ],
  "black_ok": [
   [
-   56.1657380952381,
-   58.58573809523809
+   58.55349999999999,
+   60.97349999999999
   ],
   [
-   115.15045238095239,
-   117.57045238095239
+   119.8625,
+   122.2825
   ],
   [
-   173.57507142857142,
-   175.99507142857144
+   180.7165,
+   183.1365
   ],
   [
-   230.14933333333332,
-   232.56933333333333
+   239.30999999999995,
+   241.72999999999996
   ],
   [
-   279.01573809523796,
-   281.435738095238
+   290.08149999999995,
+   292.50149999999996
   ],
   [
-   325.42059523809513,
-   327.84059523809515
+   338.26949999999994,
+   340.68949999999995
   ],
   [
-   387.6265476190475,
-   390.04654761904754
+   402.6984999999999,
+   405.1184999999999
   ],
   [
-   453.3654761904761,
-   455.7854761904761
+   471.1789999999999,
+   473.59899999999993
   ],
   [
-   549.5129047619048,
-   551.9329047619048
+   571.4269999999999,
+   573.8469999999999
   ],
   [
-   600.6109047619046,
-   603.0309047619046
+   624.4489999999998,
+   626.8689999999998
   ],
   [
-   640.2175714285712,
-   642.6375714285712
+   665.4929999999999,
+   667.9129999999999
   ],
   [
-   677.4927142857141,
-   679.9127142857141
+   704.218,
+   706.6379999999999
   ],
   [
-   8.210595238095237,
-   8.860595238095238
+   8.5365,
+   9.1865
   ],
   [
-   9.090595238095238,
-   9.740595238095239
+   9.4165,
+   10.0665
   ],
   [
-   9.970595238095237,
-   10.620595238095238
+   10.2965,
+   10.9465
   ],
   [
-   10.850595238095238,
-   11.500595238095238
+   11.176499999999999,
+   11.8265
   ],
   [
-   12.196785714285713,
-   12.846785714285714
+   12.6865,
+   13.336500000000001
   ],
   [
-   441.4578571428571,
-   447.94595238095235
+   458.6989999999999,
+   465.46899999999994
   ],
   [
-   747.2946666666663,
-   750.7846666666663
+   776.6789999999996,
+   780.1689999999998
   ],
   [
-   771.0431428571426,
-   773.49
+   801.1679999999997,
+   803.62
   ],
   [
-   7.330595238095238,
-   8.030595238095238
+   7.6565,
+   8.3565
   ],
   [
-   41.705499999999994,
-   47.56454761904761
+   43.42949999999999,
+   49.56149999999999
   ],
   [
-   361.5917857142856,
-   364.42392857142846
+   375.6164999999999,
+   378.5354999999999
   ],
   [
-   525.1073095238095,
-   530.2667142857142
+   546.0794999999998,
+   551.4369999999999
   ]
  ],
  "silence_ok": [
   [
-   747.4946666666664,
-   750.8846666666664
+   776.8789999999997,
+   780.2689999999998
   ],
   [
-   771.0431428571426,
-   772.49
+   801.1679999999997,
+   802.62
   ]
  ],
  "voice": "/tmp/b/stem_voice.wav",

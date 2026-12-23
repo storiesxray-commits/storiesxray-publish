@@ -104,6 +104,22 @@
    "cause": "the end word was searched by its first letters and matched an earlier word",
    "fix": "correct word, and the plan is measured",
    "test": "text_audit TEXT_TOO_SHORT"
+  },
+  {
+   "id": "E014",
+   "film": "lf003",
+   "defect": "People, fish and the wave were frozen mid-action in single-frame plates",
+   "cause": "plates were rendered once and only the camera moved",
+   "fix": "real 3D animation for nine places, breathing and living flames in the rest",
+   "test": "independent review (animation); plan render count"
+  },
+  {
+   "id": "E015",
+   "film": "lf003",
+   "defect": "A tennis player without a racket",
+   "cause": "prop never modelled",
+   "fix": "period racket built and held in a closed hand",
+   "test": "independent review (technical)"
   }
  ]
 }

@@ -64,7 +64,15 @@ def audit(path, shots, black_ok=(), w=384, h=216):
     # camera: velocity between frames must not spike inside a take
     v=mv[:,:2]*(1920/w); ok=(mv[:,2]>.35)&~trans&~blink&~okb
     med=np.stack([np.array([np.median(v[max(0,i-3):i+4,k]) for i in range(n)]) for k in(0,1)],1); j=np.linalg.norm(v-med,axis=1); J=(j>9)&ok
-    for a,b in runs(J,1): add("CAMERA_JERK","major",a,f"camera jumps {j[a]:.0f} px in one frame")
+    def confirmed(f):
+        """repeated patterns (nets, windows, lashes) fool the correlation: the jump is real only if it explains the picture better than the smooth motion does"""
+        b=subprocess.run(["ffmpeg","-v","error","-ss",f"{max(0,(f-1)/fps):.4f}","-i",path,"-frames:v","2","-vf",f"scale={w}:{h}:flags=area","-f","rawvideo","-pix_fmt","gray","-"],capture_output=True).stdout
+        if len(b)<2*w*h: return True
+        A,B=np.frombuffer(b,np.uint8)[:2*w*h].reshape(2,h,w).astype(np.float32); q=w/1920
+        def err(m): W=cv2.warpAffine(A,np.float32([[1,0,m[0]*q],[0,1,m[1]*q]]),(w,h)); return np.abs(W-B)[12:-12,12:-12].mean()
+        return err(v[f])<.85*err(med[f])
+    for a,b in runs(J,1):
+        if confirmed(a): add("CAMERA_JERK","major",a,f"camera jumps {j[a]:.0f} px in one frame")
     for s in shots:
         a,b=s["start_f"]+int(.5*fps),s["end_f"]-3
         if b-a<10: continue

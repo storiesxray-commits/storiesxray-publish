@@ -93,16 +93,20 @@ hit(U.BT+.45,.8,50); put(glass(),U.BT+.95,.05); hit(w(15,1)+0*1,.01); put(boom(2
 for i in range(3): put(heartbeat(),e(15,37)+1.0+i*.85,.34)
 for i in range(3): put(heartbeat(),w(15,40)+1.+i*.9,.28)
 hit(e(15,43)+.12,.9,38)
-v,sr=sf.read('/tmp/b/voice_full.wav'); v=signal.resample_poly(v,SR,sr)[:N]; v=np.pad(v,(0,N-len(v))).astype(np.float64); v=hp(v,75); v=v+.18*bp(v,2500,5500)
+v,sr=sf.read('/tmp/b/voice_full.wav'); v=signal.resample_poly(v,SR,sr)[:N]; v=np.pad(v,(0,N-len(v))).astype(np.float64); v=hp(v,75); v=v+.10*bp(v,2500,5500)
 # even out the takes sentence by sentence
 g=np.ones(N); lv=[]; seg=[]
 for (c,s) in U.POS: a,b=int(U.w(c,s)*SR),int(U.e(c,s)*SR); x=v[a:b]; x=x[np.abs(x)>.01*np.abs(v).max()] if len(x) else x; lv.append(np.sqrt((x**2).mean()) if len(x) else 1e-3); seg.append((a,b))
 md=np.median(lv)
 for l,(a,b) in zip(lv,seg): g[max(0,a-2400):b+4800]=np.clip((md/l)**.75,.6,3.2)
-g=signal.sosfiltfilt(signal.butter(1,8,'low',fs=SR,output='sos'),g); v=v*g; v=np.tanh(v/np.percentile(np.abs(v),99.9)*1.35)*.60
-k_=np.hanning(int(.12*SR)); en=np.sqrt(signal.fftconvolve(v**2,k_/k_.sum(),'same').clip(0)); du=1-.60*np.clip(en/.06,0,1); du=signal.sosfiltfilt(signal.butter(2,5,'low',fs=SR,output='sos'),du); L,R_=A()
+g=signal.sosfiltfilt(signal.butter(1,8,'low',fs=SR,output='sos'),g); v=v*g; v=v/np.percentile(np.abs(v),99.97)*.66   # the take as recorded: levelled sentence by sentence, no saturation
+k_=np.hanning(int(.12*SR)); en=np.sqrt(signal.fftconvolve(v**2,k_/k_.sum(),'same').clip(0)); du=1-.74*np.clip(en/.05,0,1); du=signal.sosfiltfilt(signal.butter(2,5,'low',fs=SR,output='sos'),du); L,R_=A()
+# owner rule 22/12/2026: the voice always at least 10 dB over everything else, sentence by sentence
 ir=np.random.default_rng(4).standard_normal((int(1.5*SR),2))*np.exp(-t_(1.5)*4.4)[:,None]; ir/=np.sqrt((ir**2).sum(0)); wet=np.stack([signal.oaconvolve(v,ir[:,k])[:N] for k in(0,1)],1)*.04
-m=np.stack([L[:N],R_[:N]],1).astype(np.float64); m/=np.percentile(np.abs(m),99.95); m=np.tanh(m*.85)*.72; mix=m*du[:,None]+v[:,None]+wet; mix[-int(.4*SR):]*=np.linspace(1,0,int(.4*SR))[:,None]; sf.write('/tmp/b/raw_full.wav',(mix/np.abs(mix).max()*.9).astype(np.float32),SR)
+m=np.stack([L[:N],R_[:N]],1).astype(np.float64); m/=np.percentile(np.abs(m),99.95); m=np.tanh(m*.85)*.72; gb=np.ones(N)
+for (a_,b_) in seg:
+    q_=(m[a_:b_]*du[a_:b_,None]).mean(1); r_=20*np.log10((np.sqrt((v[a_:b_]**2).mean())+1e-9)/(np.sqrt((q_**2).mean())+1e-9)); gb[max(0,a_-1200):b_+2400]=np.minimum(gb[max(0,a_-1200):b_+2400],min(1.,10**((r_-11.5)/20)))
+du=du*signal.sosfiltfilt(signal.butter(2,4,'low',fs=SR,output='sos'),gb).clip(0,1); mix=m*du[:,None]+v[:,None]+wet; mix[-int(.4*SR):]*=np.linspace(1,0,int(.4*SR))[:,None]; sf.write('/tmp/b/raw_full.wav',(mix/np.abs(mix).max()*.9).astype(np.float32),SR)
 sf.write('/tmp/b/stem_voice.wav',v.astype(np.float32),SR); sf.write('/tmp/b/stem_bed.wav',(m*du[:,None]).astype(np.float32),SR); sp=en>.05; mg=20*np.log10(np.sqrt((v[sp]**2).mean())/np.sqrt(((m*du[:,None])[sp]**2).mean())); worst=[]
 for (c,s),(a,b) in zip(U.POS,seg): q=(m[a:b]*du[a:b,None]); worst.append((round(20*np.log10(np.sqrt((v[a:b]**2).mean())/np.sqrt((q**2).mean()+1e-12)),1),c,s))
 print('voice over bed dB',round(mg,1),'worst',sorted(worst)[:6])

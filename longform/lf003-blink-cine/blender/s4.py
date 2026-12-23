@@ -1,8 +1,8 @@
 """The last day, the swamp, the ice, the crash, the first light, home"""
 from s3 import *
-def valley(mode='rain'):
+def valley(mode='rain',anim=''):
     """the same North Dakota valley minutes after: red sky, glass falling, the river running back"""
-    src=open('/tmp/b/a_dino.py').read(); src=src[:src.index('fogify(')]; src=src.replace("from creature import *","").replace("NG=26","NG=1").replace("0,1,17","0,1,2")
+    src=open('/tmp/b/a_dino.py').read(); src=src[:src.index('fogify(')]; src=src.replace("from creature import *","").replace("NG=26","NG=1").replace("0,1,17","0,1,2" if not anim else "0,1,13")
     red=mode!='quake'
     src=src.split("world([(0,(.10,.07,.04))")[0]; g_=dict(globals()); exec(src,g_); s=bpy.context.scene
     for o in bpy.data.objects:
@@ -11,18 +11,33 @@ def valley(mode='rain'):
     gm=mat('bead',(1.,.55,.2),.05,Emission_Color=(1,.42,.10,1),Emission_Strength=.9); r=random.Random(9); V=[];F=[]   # streaks of falling glass
     for i in range(2000 if mode!='wave' else 900):
         y=r.uniform(1.6,40); x=r.uniform(-.62,.62)*y; z=r.uniform(-.3,.45)*y+1.7; l=.045*y**.35*r.uniform(.6,1.4); w_=.0009*y**.8; b=len(V); V+=[(x-w_,y,z),(x+w_,y,z),(x+w_+l*.10,y,z+l),(x-w_+l*.10,y,z+l)]; F.append((b,b+1,b+2,b+3))
-    mesh('rain',V,F,gm,False)
+    RN=mesh('rain',V,F,gm,False); RV=np.array(V,np.float32)
     if mode=='wave':
         wm=mat('wave',(.045,.026,.016),.12,Specular_IOR_Level=.7); t=wm.node_tree; tc=N(t,'ShaderNodeTexCoord'); n=N(t,'ShaderNodeTexNoise',Scale=.9,Detail=10.); t.links.new(tc.outputs['Object'],n.inputs[0]); bp=N(t,'ShaderNodeBump',Strength=.9,Distance=.5); t.links.new(n.outputs[0],bp.inputs['Height']); t.links.new(bp.outputs[0],t.nodes['Principled BSDF'].inputs['Normal'])
         def wf(u,v): return 0
-        n1,n2=300,90; X,U=np.meshgrid(np.linspace(-70,80,n1),np.linspace(0,1,n2)); a=U*2.2; H_=(10.5+3.*fbm(X*.05,U*0+2,4)); Y=46-np.sin(a*1.25)*6.*U**1.4+3*fbm(X*.12,U*2,5)-U*3; Z=-1+H_*np.sin(np.minimum(a,1.75)/1.75*math.pi/2)-np.maximum(0,a-1.75)*4+.9*fbm(X*.4,U*5,5); V=np.stack([X,Y,Z],-1).reshape(-1,3); i=np.arange(n1*n2).reshape(n2,n1); mesh('wv',V,np.stack([i[:-1,:-1],i[:-1,1:],i[1:,1:],i[1:,:-1]],-1).reshape(-1,4).tolist(),wm); foam=mat('foam',(.55,.38,.28),.9); 
-        FO=sph(1.,(0,-90,0),foam)
-        for k in range(1100):
-            x=r.uniform(-66,76); u=1-r.random()**2*.45; a=u*2.2; h=10.5+3.*float(fbm(np.array([x*.05]),np.array([2.]),4)[0]); y=46-math.sin(a*1.25)*6.*u**1.4+3*float(fbm(np.array([x*.12]),np.array([u*2]),5)[0])-u*3-r.random()*1.2; z=-1+h*math.sin(min(a,1.75)/1.75*math.pi/2)-max(0,a-1.75)*4+r.uniform(-.3,1.); q=FO.copy(); link(q); q.location=(x,y,z); q.scale=(r.uniform(.08,.42),)*3
+        n1,n2=300,90; X,U=np.meshgrid(np.linspace(-70,80,n1),np.linspace(0,1,n2)); a=U*2.2; H_=(10.5+3.*fbm(X*.05,U*0+2,4)); Y=46-np.sin(a*1.25)*6.*U**1.4+3*fbm(X*.12,U*2,5)-U*3; Z=-1+H_*np.sin(np.minimum(a,1.75)/1.75*math.pi/2)-np.maximum(0,a-1.75)*4+.9*fbm(X*.4,U*5,5); V=np.stack([X,Y,Z],-1).reshape(-1,3); i=np.arange(n1*n2).reshape(n2,n1); WV=mesh('wv',V,np.stack([i[:-1,:-1],i[:-1,1:],i[1:,1:],i[1:,:-1]],-1).reshape(-1,4).tolist(),wm); foam=mat('foam',(.55,.38,.28),.9); 
+        FO=sph(1.,(0,-90,0),foam); FM=[]
+        for k in range(1900):
+            x=r.uniform(-66,76); u=1-r.random()**2*.45; a=u*2.2; h=10.5+3.*float(fbm(np.array([x*.05]),np.array([2.]),4)[0]); y=46-math.sin(a*1.25)*6.*u**1.4+3*float(fbm(np.array([x*.12]),np.array([u*2]),5)[0])-u*3-r.random()*1.2; z=-1+h*math.sin(min(a,1.75)/1.75*math.pi/2)-max(0,a-1.75)*4+r.uniform(-.3,1.); q=FO.copy(); link(q); q.location=(x,y,z); q.scale=(.05+.24*r.random()**2,)*3; q.parent=WV; FM.append((q,x,y,z,r.uniform(0,6.28),r.uniform(3,7)))
     fogify(70 if mode!='wave' else 190,(.70,.20,.06) if mode!='wave' else (.52,.15,.05),7,.95,('bead',)); C=cam((0,0,1.7),(1.4,30,3.9 if mode!='wave' else 5.5),30 if mode!='wave' else 27)
-def fish():
+    if anim:
+        P=3.; GR=g_['GR']; H=g_['HERO']; LO=[o for o in bpy.data.objects if o.type=='MESH' and o.data in [e.data for e in g_['E']] and o.location.y>0]; base={o.name:o.rotation_euler.copy() for o in LO}; yy=RV[::4,1].repeat(4); lo=RV[:,2].reshape(-1,4).min(1).repeat(4); rel=RV[:,2]-lo; span=.78*yy; z0=-.32*yy+1.7; q0=(lo-z0)/span
+        def fr(t):
+            v=RV.copy(); k=np.round(np.clip(26./span,1,None)).clip(1,40)     # whole falls per loop, so the loop has no seam
+            v[:,2]=z0+((q0-k*t/P)%1.)*span+rel; RN.data.vertices.foreach_set('co',v.ravel()); RN.data.update()
+            u=.5-.5*math.cos(2*math.pi*t/P); u=u*u*(3-2*u); H.data=GR[int(round(u*(len(GR)-1)))].data
+            for i,o in enumerate(LO):
+                b=base[o.name]; w=2*math.pi*t/P+i*1.7; o.rotation_euler=(b[0],b[1]+.018*math.sin(w),b[2]+.05*math.sin(w+1.))
+            if mode=='wave':
+                WV.location=(0,-4.2*t,0); WV.scale=(1,1,1+.13*t)
+                for q,x,y,z,ph,sp in FM: q.location=(x+.3*math.sin(ph+t*sp*.5),y-.5*abs(math.sin(ph+t*sp*.4)),z+.45*math.sin(ph+t*sp))
+                C.location=(0,-.25*t,1.7+.05*t)
+            else: C.location=(.10*math.sin(2*math.pi*t/P),0,1.7)
+        return fr
+def fish(anim=''):
     boot(); s=scene(bounces=4); sc=mat('fish',(.20,.22,.20),.26,Metallic=.35,Coat_Weight=.6); t=sc.node_tree; L=t.links.new; tc=N(t,'ShaderNodeTexCoord'); v=N(t,'ShaderNodeTexVoronoi',Scale=70.); mp=N(t,'ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.6,1,1.1); L(tc.outputs['Object'],mp.inputs[0]); L(mp.outputs[0],v.inputs['Vector']); bp=N(t,'ShaderNodeBump',Strength=.45,Distance=.005); L(v.outputs['Distance'],bp.inputs['Height']); L(bp.outputs[0],t.nodes['Principled BSDF'].inputs['Normal']); sp=N(t,'ShaderNodeSeparateXYZ'); L(tc.outputs['Object'],sp.inputs[0]); r=ramp(t,None,[(.32,(.34,.33,.28)),(.62,(.045,.055,.05))]); mr=N(t,'ShaderNodeMapRange'); mr.inputs['From Min'].default_value=-.22; mr.inputs['From Max'].default_value=.22; L(sp.outputs['Z'],mr.inputs['Value']); L(mr.outputs[0],r.inputs['Fac']); L(r.outputs[0],t.nodes['Principled BSDF'].inputs['Base Color'])
     gl=mat('bead',(1.,.55,.18),.03,Transmission_Weight=.5,Emission_Color=(1,.45,.12,1),Emission_Strength=1.6); gill=mat('gill',(.34,.03,.025),.35,Subsurface_Weight=.5)
+    PD=[]
     def pad(loc,rz,sc_):   # paddlefish: long flat snout, open mouth
         P=[loft([(-1.5,0,.02),(-1.1,0,.02),(-.6,0,0),(0,0,0),(.42,0,.02),(.72,0,.05)],[(.03,.05),(.08,.11),(.13,.18),(.17,.22),(.17,.20),(.12,.11)]),loft([(.66,0,.09),(1.,0,.11),(1.4,0,.13),(1.62,0,.13)],[(.10,.05),(.085,.022),(.095,.016),(.05,.012)]),loft([(.35,0,-.10),(.62,0,-.15),(.80,0,-.13)],[(.13,.08),(.11,.035),(.07,.02)])]; o=fuse(P,'fish',sc,.018,5)
         for sd in(-1,1):
@@ -30,15 +45,31 @@ def fish():
             q=mesh('fin',[(-.0,.15*sd,-.10),(-.12,.16*sd,-.12),(-.30,.40*sd,-.24)],[(0,1,2)],sc,False); q.parent=o
         for a,b,c in(((-1.45,0,.04),(-1.35,0,.10),(-1.85,0,.38)),((-1.45,0,0),(-1.35,0,-.06),(-1.72,0,-.25)),((-.85,0,.13),(-.55,0,.17),(-.95,0,.38))): q=mesh('fin',[a,b,c],[(0,1,2)],sc,False); q.parent=o
         q=sph(.022,(.62,.128,.075),mat('ey',(.01,.01,.01),.05)); q.parent=o; q=sph(.022,(.62,-.128,.075),mat('ey',(.01,.01,.01),.05)); q.parent=o
-        o.location=loc; o.rotation_euler=(0,0,rz); o.scale=(sc_,)*3
+        o.location=loc; o.rotation_euler=(0,0,rz); o.scale=(sc_,)*3; PD.append((o,loc,rz))
     pad((-.15,1.75,.0),.12,1.); pad((1.5,3.6,.35),.3,.9); pad((-2.4,4.4,-.3),-.1,1.); pad((-.4,5.6,.7),.2,.9); r=random.Random(3)
+    BD=[]
     for i in range(1500):
         y=r.uniform(.55,7); x=r.uniform(-.75,.75)*y; z=r.uniform(-.45,.45)*y; q=BB.copy() if i else None
         if i==0: BB=sph(.0065,(x,y,z),gl); continue
-        link(q); q.location=(x,y,z); q.scale=(r.uniform(.6,1.5),)*3
+        link(q); q.location=(x,y,z); q.scale=(r.uniform(.6,1.5),)*3; BD.append((q,x,y,z))
     for i in range(70): q=BB.copy(); link(q); q.location=(-.15+r.uniform(-.06,.10),1.75-.20+r.uniform(-.02,.02),r.uniform(-.13,.10)); q.scale=(r.uniform(.9,1.6),)*3
     bed=rock('bed',[(.3,(.04,.025,.015)),(.7,(.12,.08,.05))],1.,1.,.95,.1); terrain('b',-14,14,0,18,200,lambda x,y:-1.5+.5*fbm(x*.5,y*.5,6),bed)
-    world([(0,(.03,.014,.008)),(.5,(.16,.065,.028)),(.75,(.50,.20,.07)),(1,(.95,.45,.16))],.8); a=light((0,2.2,3.),160,(1,.62,.32),1.2,(0,2,0),'AREA'); light((-1.8,-.3,.6),18,(.7,.8,1),.5,(-.1,1.7,0),'AREA'); fogify(3.6,(.17,.070,.030),1.4,.95,('bead',)); cam((.62,-.45,.16),(.34,1.75,.03),32,4.,2.0)
+    world([(0,(.03,.014,.008)),(.5,(.16,.065,.028)),(.75,(.50,.20,.07)),(1,(.95,.45,.16))],.8); a=light((0,2.2,3.),160,(1,.62,.32),1.2,(0,2,0),'AREA'); light((-1.8,-.3,.6),18,(.7,.8,1),.5,(-.1,1.7,0),'AREA'); fogify(3.6,(.17,.070,.030),1.4,.95,('bead',)); C=cam((.62,-.45,.16),(.34,1.75,.03),32,4.,2.0)
+    if anim:
+        P=3.; me={}
+        for o,loc,rz in PD:
+            for c in [o]+list(o.children_recursive):
+                co=np.empty(len(c.data.vertices)*3,np.float32); c.data.vertices.foreach_get('co',co); me[c.name]=(c,co.reshape(-1,3).copy(),c.location.x)
+        GB=[(q,q.location.copy()) for q in bpy.data.objects if q.data==BB.data and q.name!=BB.name and q.name not in {b[0].name for b in BD}]
+        def fr(t):
+            w=2*math.pi*t/P
+            for i,(o,loc,rz) in enumerate(PD):
+                for c in [o]+list(o.children_recursive):
+                    _,V0,x0=me[c.name]; V=V0.copy(); X=V[:,0]+(x0 if c is not o else 0); k=np.clip((.55-X)/2.,0,1)**1.6; V[:,1]+=.16*k*np.sin(2*w+X*3.2+i*1.3); c.data.vertices.foreach_set('co',V.ravel()); c.data.update()
+                o.location=(loc[0]+.03*math.sin(w+i),loc[1],loc[2]+.025*math.sin(w+i*2)); o.rotation_euler[2]=rz+.025*math.sin(2*w+i*1.3)
+            for q,x,y,z in BD: s_=.9*y; q.location.z=-.45*y+((z+.45*y)/s_-round(max(1,.9/s_*1.2))*t/P)%1.*s_
+            for q,l in GB: q.location=l+Vector((.03*math.sin(w),0,.025*math.sin(w)))
+        return fr
 def burrow():
     boot(); s=scene(bounces=5); so=rock('so',[(.3,(.05,.028,.015)),(.7,(.16,.095,.055))],9,1.,.95,.02); ft=mat('ft',(.12,.065,.032),.8); hm=mat('hm',(.15,.082,.042),.75); 
     n=150; V=[];F=[]

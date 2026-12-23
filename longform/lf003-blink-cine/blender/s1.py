@@ -74,7 +74,7 @@ def foot():
     fl=rock('fl',[(.3,(.10,.045,.02)),(.7,(.24,.12,.055))],6,.3,.35,.004)
     for i in range(12): box((-.55+i*.1,-.2,-.012),(.098,3,.02),fl,0,.002)
     world([(0,(.1,.08,.06)),(.5,(.5,.4,.3)),(1,(.2,.25,.35))],.35); light((-.35,-.55,.42),7,(1,.78,.52),.12,P,'AREA'); light((.5,.1,.5),4,(.5,.68,1),.3,P,'AREA'); cam((P.x-.15,P.y-.24,.175),(P.x+.02,P.y+.045,.022),58,4.,None)
-def tennis():
+def tennis(anim=''):
     boot(); s=scene(); gr=rock('gr',[(.3,(.035,.085,.018)),(.7,(.08,.17,.04))],2.,.7,.9,.03); wh=mat('wh',(.82,.80,.74),.6); gl=mat('gl',(.03,.035,.04),.1); line=mat('ln',(.85,.85,.82),.9)
     mesh('g',[(-300,-20,0),(300,-20,0),(300,400,0),(-300,400,0)],[(0,1,2,3)],gr,False)
     for a,b,c,d in((-5.5,0,.05,24),(5.5,0,.05,24),(-4.1,0,.05,24),(4.1,0,.05,24),(0,-0.,.05,12.8)): box((a,14+b,.004),(c,d,.006),line)
@@ -99,13 +99,43 @@ def tennis():
         x=random.uniform(-150,150); y=random.uniform(60,190)
         if abs(x-X)<36: continue
         r=random.uniform(5,9); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=5,radius=r,location=(x,y,r*1.15)); o=bpy.context.object; o.data.materials.append(lf); q=o.modifiers.new('d','DISPLACE'); tx=bpy.data.textures.new('t','CLOUDS'); tx.noise_scale=2.2; q.texture=tx; q.strength=3.5; q=o.modifiers.new('d2','DISPLACE'); t2=bpy.data.textures.new('t','CLOUDS'); t2.noise_scale=.6; q.texture=t2; q.strength=1.6; q=o.modifiers.new('d3','DISPLACE'); t3=bpy.data.textures.new('t','CLOUDS'); t3.noise_scale=.22; q.texture=t3; q.strength=.7
-    def srv(a): limb(a,'L',20,40,20); limb(a,'R',-70,20,30); leg(a,'L',22,10); leg(a,'R',-18,14)
-    def rdy(a): rot(a,'spine05','x',16); limb(a,'L',30,50,50); limb(a,'R',26,46,40); leg(a,'L',16,34); leg(a,'R',-8,30)
+    ez=lambda x:(lambda q:q*q*(3-2*q))(min(1,max(0,x)))
+    def srv(a,t=None):
+        if t is None: limb(a,'L',20,40,20); limb(a,'R',-70,20,30); fist(a,'R'); leg(a,'L',22,10); leg(a,'R',-18,14); return
+        w=ez(t/1.0); h=ez((t-1.05)/.42); f=ez((t-1.45)/.9)   # reach back, hit, follow through
+        rot(a,'spine05','x',-9*w+20*h+8*f); limb(a,'L',20-30*w+34*h,40+30*w-50*h,20); limb(a,'R',-20-55*w+8*h+62*f,-14*w+48*h+40*f,30+58*w-80*h+14*f); fist(a,'R'); leg(a,'L',10+14*w,10+8*w-8*h); leg(a,'R',-10-10*w+26*f,14+12*w+10*f)
+    def rdy(a): rot(a,'spine05','x',16); limb(a,'L',30,50,50); limb(a,'R',26,46,40); fist(a,'R'); leg(a,'L',16,34); leg(a,'R',-8,30)
     w=(.80,.77,.70)
-    A=person(srv,top=w,pants=w,seed=8,skin=(.62,.40,.30),shoes=(.7,.68,.62),hair=(.16,.08,.03),age=.42); A.location=(1.5,4.4,0); A.rotation_euler[2]=math.pi-.25
-    Bp=person(rdy,top=w,pants=w,seed=9,skin=(.62,.40,.30),shoes=(.7,.68,.62),hair=(.05,.03,.02),age=.45); Bp.location=(-1.2,24,0); Bp.rotation_euler[2]=.1
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=.034,location=(1.0,6.6,2.25)); bpy.context.object.data.materials.append(line)
-    world([(0,(.3,.35,.2)),(.5,(.75,.80,.80)),(.56,(.42,.60,.78)),(1,(.10,.26,.55))],.85); sun((48,0,-52),4.6,(1,.92,.78),.01); fogify(420,(.70,.78,.84),20,.7); cam((3.6,-.4,1.35),(0,30,2.9),30,5.6,5.)
+    mkA=lambda t=None:person((lambda a:srv(a,t)),top=w,pants=w,seed=8,skin=(.62,.40,.30),shoes=(.7,.68,.62),hair=(.16,.08,.03),wild=6500,hl=.05,age=.42)
+    A=mkA(None if not anim else 0.); A.location=(1.5,4.4,0); A.rotation_euler[2]=math.pi-.25
+    Bp=person(rdy,top=w,pants=w,seed=9,skin=(.62,.40,.30),shoes=(.7,.68,.62),hair=(.05,.03,.02),wild=2500,hl=.05,age=.45); Bp.location=(-1.2,24,0); Bp.rotation_euler[2]=.1
+    ash=rock('ash',[(.3,(.22,.12,.05)),(.7,(.45,.28,.13))],9,.4,.45,.004); gut=mat('gut',(.75,.68,.5),.4); grip=mat('grip',(.10,.05,.03),.7)
+    def racket(e,up):
+        """a wooden racket of the time, held in the right hand"""
+        b=next(o for o in e.children if o.name.startswith('body')); P=np.array([v.co[:] for v in b.data.vertices]); tip=P[P[:,0].argmin()]; d=np.linalg.norm(P-tip,axis=1); palm=P[d<.10].mean(0); wr=P[(d>.17)&(d<.23)].mean(0); u=Vector(palm-wr).normalized(); u=(u+Vector(up)).normalized(); n=u.cross(Vector((1,0,0))).normalized(); s_=u.cross(n).normalized(); o=Vector(palm)-u*.10
+        def tb(pts,r,m,cyc=False): cu=bpy.data.curves.new('rk','CURVE'); cu.dimensions='3D'; cu.bevel_depth=r; cu.bevel_resolution=3; sp=cu.splines.new('POLY'); sp.points.add(len(pts)-1); [setattr(a,'co',(*q,1)) for a,q in zip(sp.points,pts)]; sp.use_cyclic_u=cyc; cu.materials.append(m); k=link(bpy.data.objects.new('rk',cu)); k.parent=e
+        c=o+u*.53; ell=[c+u*(.165*math.cos(a))+s_*(.115*math.sin(a)) for a in np.linspace(0,2*math.pi,48,endpoint=False)]; tb(ell,.009,ash,True); tb([o,o+u*.20],.016,grip); tb([o+u*.18,o+u*.37],.011,ash); tb([o+u*.30,c-u*.12+s_*.08],.007,ash); tb([o+u*.30,c-u*.12-s_*.08],.007,ash)
+        for i in range(-6,7): x=i*.0165; h=.165*math.sqrt(max(0,1-(x/.115)**2)); tb([c+s_*x-u*h,c+s_*x+u*h],.0009,gut)
+        for i in range(-9,10): x=i*.0165; h=.115*math.sqrt(max(0,1-(x/.165)**2)); tb([c+u*x-s_*h,c+u*x+s_*h],.0009,gut)
+        bpy.context.view_layer.update(); return e.matrix_world@c
+    racket(A,(0,0,.9)); racket(Bp,(0,0,.6))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.034,location=(1.0,6.6,2.25)); bpy.context.object.data.materials.append(line); BL_=bpy.context.object
+    world([(0,(.3,.35,.2)),(.5,(.75,.80,.80)),(.56,(.42,.60,.78)),(1,(.10,.26,.55))],.85); sun((48,0,-52),4.6,(1,.92,.78),.01); fogify(420,(.70,.78,.84),20,.7); C=cam((3.6,-.4,1.35),(0,30,2.9),30,5.6,5.)
+    if anim:
+        st_=[A]
+        def pose(t):
+            old=st_[0]; ds=[c.data for c in old.children]
+            for c in list(old.children): bpy.data.objects.remove(c)
+            bpy.data.objects.remove(old); [(bpy.data.meshes if isinstance(d,bpy.types.Mesh) else bpy.data.curves).remove(d) for d in ds if d.users==0]
+            st_[0]=mkA(t); st_[0].location=(1.5,4.4,0); st_[0].rotation_euler[2]=math.pi-.25; return racket(st_[0],(0,0,.9*(1-ez((t-1.3)/.6))))
+        P1=pose(1.30); P0=Vector((1.22,4.85,1.55)); P2=Vector((-1.0,23.5,1.3))
+        def fr(t):
+            pose(t)
+            if t<.45: BL_.location=P0
+            elif t<1.30: v=(t-.45)/.85; BL_.location=P0.lerp(P1,v)+Vector((0,0,1.9*v*(1-v)))
+            else: v=min(1.25,(t-1.30)/1.15); BL_.location=P1.lerp(P2,v)+Vector((0,0,1.6*v*(1-v)))
+            C.location=(3.6-.06*t,-.4+.10*t,1.35)
+        return fr
 def sick():
     boot(); s=scene(bounces=5); wall=rock('w',[(.3,(.15,.16,.13)),(.7,(.22,.235,.19))],1.2,.06,.9,.01); fl=rock('fl',[(.3,(.06,.028,.013)),(.7,(.15,.075,.035))],5,.3,.4,.004); brass=mat('br',(.75,.50,.20),.25,Metallic=1.); lin=mat('lin',(.70,.68,.62),.9,Sheen_Weight=.3); dkw=rock('dw',[(.3,(.05,.02,.01)),(.7,(.11,.05,.025))],5,.3,.35,.004)
     box((0,0,-.02),(9,9,.04),fl); box((0,3.0,1.6),(9,.1,3.2),wall); box((-3.2,0,1.6),(.1,9,3.2),wall)

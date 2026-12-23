@@ -1,0 +1,9 @@
+an s1.tennis 3.0 1600 9 tennis 1
+an s2.under 3.6 1600 9 under 1
+an s2.monk 3.0 1600 12 monk 1
+an s4.valley 3.0 1600 9 rain rain 1
+an s4.valley 3.0 1600 9 wave wave 1
+an s4.fish 3.0 1600 12 fish 1
+an s6.drift 3.0 1600 10 germs s1.germs .05
+an s6.drift 3.0 1600 10 plague s1.germs .05 0 plague
+an s6.drift 3.0 1600 12 cell s4.icefield .02 0 cell

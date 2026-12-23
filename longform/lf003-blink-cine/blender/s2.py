@@ -140,19 +140,28 @@ def grave():
     for i in range(9): a=-.6+i*.33; sph(.0052,(-.02+.075*math.cos(a+3.4),-.03+.05*math.sin(a+3.4),.010),bead[i%4],(1,1,.85))
     # a paintbrush enters the frame
     world([(0,(.2,.2,.2)),(1,(.4,.5,.65))],.45); light((-.35,.35,.32),3.4,(1,.86,.68),.07,(0,.02,0),'AREA'); cam((.03,-.20,.20),(.022,.034,.006),52,4.,None)
-def monk():
+def monk(anim=''):
     boot(); s=scene(bounces=5); st=rock('st',[(.3,(.06,.05,.042)),(.7,(.15,.13,.11))],2.2,.5,.9,.03); wd=rock('wd',[(.3,(.05,.026,.013)),(.7,(.13,.07,.036))],5,.4,.45,.006); pg=rock('pg',[(.3,(.50,.41,.27)),(.7,(.68,.58,.41))],8,.1,.8,.002); ink=mat('ink',(.03,.018,.01),.6)
     box((0,2.6,1.6),(7,.2,4),st); box((0,.75,.74),(1.9,.95,.06),wd,0,.01)
     for x in(-.8,.8): box((x,.75,.36),(.09,.7,.72),wd)
-    M=person(lambda a:(rot(a,'spine05','x',22),rot(a,'neck01','x',20),limb(a,'L',28,30,40),limb(a,'R',28,34,44),rot(a,'lowerarm01.L','z',-42),rot(a,'lowerarm01.R','z',46),rot(a,'wrist.R','x',30),rot(a,'wrist.L','x',30),leg(a,'L',82,82),leg(a,'R',82,82)),top=(.060,.040,.026),skirt=(.060,.040,.026),skirtlen=.55,hood=(.055,.036,.023),seed=33,skin=(.58,.38,.28),age=.68); M.location=(0,1.52,-.36)
+    def mk(q=0.): return person(lambda a:(rot(a,'spine05','x',22),rot(a,'neck01','x',20+1.6*math.sin(q)),limb(a,'L',28,30,40),limb(a,'R',28,34,44),rot(a,'lowerarm01.L','z',-42),rot(a,'lowerarm01.R','z',46+5.5*math.sin(q)+1.1*math.sin(q*9)),rot(a,'wrist.R','x',30),rot(a,'wrist.L','x',30),leg(a,'L',82,82),leg(a,'R',82,82)),top=(.060,.040,.026),skirt=(.060,.040,.026),skirtlen=.55,hood=(.055,.036,.023),seed=33,skin=(.58,.38,.28),age=.68)
+    M=mk(); M.location=(0,1.52,-.36)
     b=box((0,.72,.785),(.62,.42,.028),pg,0,.004); box((0,.72,.80),(.004,.42,.004),ink); random.seed(1)
     for pgx in(-.155,.155):
         for r in range(13):
             x=pgx-.12; 
             while x<pgx+.12: w=random.uniform(.012,.034); box((x+w/2,.555+r*.026,.8005),(w,.007,.0006),ink); x+=w+.007
     red=mat('red',(.45,.04,.02),.5); gd=mat('gd',(.9,.6,.2),.3,Metallic=1.); box((-.262,.87,.801),(.034,.036,.001),red); box((-.262,.87,.802),(.018,.020,.001),gd)
-    tube([(-.09,.86,.95),(.03,.79,.87),(.075,.755,.806)],.003,mat('qu',(.75,.72,.66),.6)); cyl(.03,.05,(.40,.84,.795),mat('pot',(.04,.03,.025),.4)); cyl(.022,.17,(-.48,.80,.86),mat('wax',(.8,.7,.5),.5,Subsurface_Weight=1.,Subsurface_Scale=.02)); sph(.011,(-.48,.80,.972),mat('fl',(0,0,0),1.,Emission_Color=(1,.5,.13,1),Emission_Strength=60.),(1,1,2.4)); light((-.46,.76,1.0),7.5,(1,.52,.20),.02)
-    world([(0,(.01,.01,.012)),(1,(.02,.03,.05))],1.); a=light((2.2,.4,2.6),26,(.42,.58,1),.7,(0,1.2,.9),'AREA'); cam((.62,-.62,1.22),(-.03,1.0,.95),44,2.8,1.65)
+    Q_=tube([(-.09,.86,.95),(.03,.79,.87),(.075,.755,.806)],.003,mat('qu',(.75,.72,.66),.6)); cyl(.03,.05,(.40,.84,.795),mat('pot',(.04,.03,.025),.4)); cyl(.022,.17,(-.48,.80,.86),mat('wax',(.8,.7,.5),.5,Subsurface_Weight=1.,Subsurface_Scale=.02)); sph(.011,(-.48,.80,.972),mat('fl',(0,0,0),1.,Emission_Color=(1,.5,.13,1),Emission_Strength=60.),(1,1,2.4)); light((-.46,.76,1.0),7.5,(1,.52,.20),.02)
+    world([(0,(.01,.01,.012)),(1,(.02,.03,.05))],1.); a=light((2.2,.4,2.6),26,(.42,.58,1),.7,(0,1.2,.9),'AREA'); C=cam((.62,-.62,1.22),(-.03,1.0,.95),44,2.8,1.65)
+    if anim:
+        st_=[M]
+        def fr(t):
+            q=2*math.pi*t/3.; old=st_[0]; ds=[c.data for c in old.children]
+            for c in list(old.children): bpy.data.objects.remove(c)
+            bpy.data.objects.remove(old); [bpy.data.meshes.remove(d) for d in ds if d.users==0 and isinstance(d,bpy.types.Mesh)]
+            st_[0]=mk(q); st_[0].location=(0,1.52,-.36); Q_.location=(-.034*math.sin(q)-.006*math.sin(q*9),.0,.0015*(1+math.sin(q*9)))
+        return fr
 def bath():
     boot(); s=scene(bounces=5); wd=rock('wd',[(.3,(.06,.03,.015)),(.7,(.17,.09,.045))],3,.5,.6,.012); wt=mat('wt',(.12,.15,.14),.03,Transmission_Weight=.0,Specular_IOR_Level=.8); iron=mat('ir',(.25,.24,.22),.4,Metallic=1.); 
     for i in range(34): box((-3.6+i*.22,2.3,1.5),(.21,.09+.03*(i%2),3.2),wd,0,.012)
@@ -202,7 +211,7 @@ def temple():
             y2=y+sp*t; q=(y2-3)/1.35; k=math.floor(q); u=q-k; e.location.y=y2; e.location.z=max(0,k)*.17+(.17*min(1,max(0,(u-.72)/.28)) if k>=0 else 0)
         C.location=(.2,-.8+.5*t,2.05+.05*t)
     return fr
-def under(xr='0'):
+def under(anim=''):
     """cross-section of the street: feet above, coins trapped in the soil below"""
     boot(); s=scene(bounces=4); slab=rock('slab',[(.3,(.36,.29,.20)),(.7,(.56,.47,.34))],2.2,.5,.6,.02); soil=rock('soil',[(.3,(.06,.036,.02)),(.7,(.17,.105,.06))],3,1.,.95,.05); gold=mat('coin',(.75,.42,.16),.30,Metallic=1.); random.seed(6)
     for i in range(5): box((-3.6+i*1.75+.0,1.2,-.13),(1.73,2.6,.26),slab,0,.018)
@@ -212,8 +221,22 @@ def under(xr='0'):
     for k in range(64):
         x=random.gauss(0,1.05); z=-.36-abs(random.gauss(0,.24)); c=cyl(.026,.006,(x,-.055,z),gold,(math.pi/2+random.uniform(-.9,.9),random.uniform(-.6,.6),0),.0015,32)
     cols=[(.52,.44,.32),(.34,.14,.08),(.15,.20,.26),(.42,.36,.20)]
-    for j,(x,y,p) in enumerate(((-1.7,.55,.8),(-.55,1.0,2.4),(.5,.45,3.9),(1.55,.9,5.2),(2.5,.6,1.4),(-2.7,1.1,4.4))): e=person(walk(p,33,18),male=j%2,top=cols[j%4],skirt=cols[j%4],skirtlen=.50,seed=170+j,skin=(.42,.25,.16),shoes=(.13,.07,.035),sub=1); e.location=(x,y,0); e.rotation_euler[2]=math.pi/2
-    world([(0,(.2,.15,.1)),(.5,(.9,.72,.5)),(1,(.4,.5,.6))],.7); sun((44,0,-30),4.,(1,.82,.58),.02); light((-1.2,-1.6,-.2),46,(1,.75,.45),.3,(0,0,-.5),'AREA'); light((1.6,-1.4,-.9),18,(1,.62,.3),.4,(0,0,-.6),'AREA'); cam((0,-2.75,-.18),(0,0,-.12),30,8.,2.7)
+    if not anim:
+        for j,(x,y,p) in enumerate(((-1.7,.55,.8),(-.55,1.0,2.4),(.5,.45,3.9),(1.55,.9,5.2),(2.5,.6,1.4),(-2.7,1.1,4.4))): e=person(walk(p,33,18),male=j%2,top=cols[j%4],skirt=cols[j%4],skirtlen=.50,seed=170+j,skin=(.42,.25,.16),shoes=(.13,.07,.035),sub=1); e.location=(x,y,0); e.rotation_euler[2]=math.pi/2
+    else:
+        NP=16; WK=[[person(walk(2*math.pi*k/NP,33,18),male=v%2,top=cols[v],skirt=cols[v],skirtlen=.50,seed=170+v,skin=(.42,.25,.16),shoes=(.13,.07,.035),sub=0 if v==3 else 1) for k in range(NP)] for v in range(4)]
+        for q in WK:
+            for e in q: ground_lock(e,True); e.location=(0,-700,0)
+        W=[]
+        for j,(x,y,p) in enumerate(((-1.7,.55,3),(-.55,1.0,7),(.5,.45,11),(1.55,.9,1),(2.5,.6,5),(-2.7,1.1,13),(-3.7,.5,9),(-4.8,.95,2),(-5.8,.55,6),(3.5,1.05,12))): v=j%4; W.append((copies(WK[v][0],(x,y,0),math.pi/2),v,p,x))
+    world([(0,(.2,.15,.1)),(.5,(.9,.72,.5)),(1,(.4,.5,.6))],.7); sun((44,0,-30),4.,(1,.82,.58),.02); light((-1.2,-1.6,-.2),46,(1,.75,.45),.3,(0,0,-.5),'AREA'); light((1.6,-1.4,-.9),18,(1,.62,.3),.4,(0,0,-.6),'AREA'); C=cam((0,-2.75,-.18),(0,0,-.12),30,8.,2.7)
+    if anim:
+        def fr(t):
+            for e,v,p,x in W:
+                for c,sc in zip(sorted(e.children,key=lambda o:o['i']),sorted(WK[v][(p+int(round(t*12)))%NP].children,key=lambda o:o['i'])): c.data=sc.data
+                e.location.x=x+.95*t
+            C.location=(-.10+.07*t,-2.75+.03*t,-.18)
+        return fr
 def coin():
     """a small bronze coin of the governor's years: plant motif, worn (own relief, not a copy)"""
     boot(); s=scene(bounces=4); brz=rock('cu',[(.35,(.20,.10,.045)),(.6,(.62,.36,.15)),(.75,(.10,.22,.16))],70,.35,.38,.0004); brz.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=.9; soil=rock('soil',[(.3,(.035,.022,.013)),(.7,(.11,.07,.042))],60,1.,.95,.002)

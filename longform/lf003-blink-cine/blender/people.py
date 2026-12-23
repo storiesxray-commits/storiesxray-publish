@@ -32,10 +32,17 @@ def limb(a,s,up,fwd=0,bend=0):
     """arm: up = degrees the arm drops from the rest pose toward the body, fwd swing, elbow bend"""
     k=1 if s=='L' else -1; rot(a,f'upperarm01.{s}','y',k*up); rot(a,f'upperarm01.{s}','x',-fwd)
     if bend: rot(a,f'lowerarm01.{s}','x',-bend)
+def fist(a,s,deg=62):
+    """curl the fingers around something"""
+    for f in range(1,6):
+        for j in range(1,4):
+            pb=a.pose.bones.get(f'finger{f}-{j}.{s}')
+            if pb: pb.matrix_basis=pb.matrix_basis@Matrix.Rotation(math.radians(deg*(.5 if f==1 else 1.)),4,'X')
+    bpy.context.view_layer.update()
 def leg(a,s,fwd,knee=0):
     rot(a,f'upperleg01.{s}','x',-fwd); 
     if knee: rot(a,f'lowerleg01.{s}','x',knee); rot(a,f'foot.{s}','x',(fwd-knee)*.6)
-def strands(V,NV,rest,mem,F,col,n,beard,seed,parts):
+def strands(V,NV,rest,mem,F,col,n,beard,seed,parts,hl=.19):
     """real strands: they leave the scalp, fall with gravity and keep off the skull and the shoulders"""
     rg=np.random.RandomState(seed+7); L=list(mem['helper-l-eye']); Q=list(mem['helper-r-eye']); ez=rest[L][:,2].mean(); fy=rest[L][:,1].min(); sc=list(mem['scalp']); C=V[sc].mean(0); eyes=(V[L].mean(0)+V[Q].mean(0))/2; fw=eyes-C; up=np.array([0,0,1.]); f0=fw; sd=V[L].mean(0)-V[Q].mean(0); print('skew',(C-eyes)@(sd/np.linalg.norm(sd)),sd,fw); sd=sd-up*(sd@up); sd/=np.linalg.norm(sd); fw=np.cross(up,sd); fw*=np.sign(fw@f0); C=C-sd*((C-eyes)@sd); ez2=eyes[2]; C=C-up*.055+fw*.0; R0=np.linalg.norm(V[sc]-C,axis=1).mean()
     hm=mat('strand',col,.42); hm2=mat('strand2',tuple(q*.55 for q in col),.5); bd=mem['body']
@@ -67,11 +74,11 @@ def strands(V,NV,rest,mem,F,col,n,beard,seed,parts):
                 sp=cu.splines.new('POLY'); sp.points.add(len(P)-1)
                 for i,(a_,q) in enumerate(zip(sp.points,P)): a_.co=(*q,1); a_.radius=1-.75*i/seg
             o=link(bpy.data.objects.new(nm,cu)); parts.append(o)
-    if n: grow(sc,n,.19,.0009,'hr','hair')
+    if n: grow(sc,n,hl,.0009,'hr','hair')
     if beard:
         x=np.abs(rest[:,0]); z=rest[:,2]-ez; y=rest[:,1]-fy
         grow([i for i in bd if y[i]<.085 and ((x[i]<.032 and -.128<z[i]<-.074) or (.032<=x[i]<.075 and -.125<z[i]<-.045+.5*(max(0,y[i]-.03))) or (x[i]<.030 and -.064<z[i]<-.050))],beard,.05,.0008,'bh','beard')
-def person(pose=None,top=None,skirt=None,skirtlen=.45,pants=None,hair=(.02,.012,.008),long=False,male=1.,skin=(.36,.19,.11),seed=0,age=.5,sleeve=1.,hood=None,sub=1,weight=.45,asset='person',shoes=None,wild=0,beard=0,gaze=0.):
+def person(pose=None,top=None,skirt=None,skirtlen=.45,pants=None,hair=(.02,.012,.008),long=False,male=1.,skin=(.36,.19,.11),seed=0,age=.5,sleeve=1.,hood=None,sub=1,weight=.45,asset='person',shoes=None,wild=0,beard=0,gaze=0.,hl=.19):
     H=di("mpfb.services.humanservice","HumanService"); r=random.Random(seed)
     h=human(gender=male,age=min(1,max(0,age+r.uniform(-.04,.10))),weight=weight+r.uniform(-.08,.12),muscle=.6+r.uniform(-.1,.2),proportions=.6,african=.33,asian=.33,caucasian=.34); a=H.add_builtin_rig(h,"default")
     bpy.context.view_layer.update(); rest=np.array([v.co[:] for v in h.data.vertices]) if not h.data.shape_keys else None
@@ -102,7 +109,7 @@ def person(pose=None,top=None,skirt=None,skirtlen=.45,pants=None,hair=(.02,.012,
     if shoes: part({i for i in mem['body'] if rest[i,2]<Ht*.062},.011,cloth(shoes),'shoe',.006)
     if skirt: part({i for i in mem['helper-skirt'] if rest[i,2]>Ht*(.60-skirtlen)},.01,cloth(skirt),'skirt',.005)
     hm=mat('hair',hair,.55); 
-    if wild or beard: strands(V,NV,rest,mem,F,hair,wild,beard,seed,parts)
+    if wild or beard: strands(V,NV,rest,mem,F,hair,wild,beard,seed,parts,hl)
     if wild: part(mem['scalp'],.004,hm,'cap',.003)
     elif hood:
         hc=rest[list(mem['scalp'])]; yf=np.quantile(hc[:,1],.30); part({i for i in mem['helper-hair'] if rest[i,2]>Ht*.72 and not(rest[i,1]<yf and hx[i]<.075 and rest[i,2]<Ht*.972)},.02,cloth(hood),'hood',.03); o=parts[-1]; o.modifiers.clear(); q=o.modifiers.new('t','SOLIDIFY'); q.thickness=.035; q=o.modifiers.new('r','REMESH'); q.mode='VOXEL'; q.voxel_size=.014; q=o.modifiers.new('s','SMOOTH'); q.iterations=14; q.factor=.7
