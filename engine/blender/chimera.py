@@ -19,8 +19,14 @@ import xrb
 
 MINT = (0.525, 0.91, 0.86)
 
+SHUT = float(os.environ.get("XRB_SHUTTER", "0.5"))
+
 def ease(u):
     u = max(0.0, min(1.0, u)); return u * u * u * (u * (u * 6 - 15) + 10)
+
+def eo(u, a=0.3):
+    """Ease that is already moving at u=0 (frame 0 in motion / shots that enter on a cut), settles at u=1."""
+    u = max(0.0, min(1.0, u)); e0 = ease(a); return (ease(a + (1 - a) * u) - e0) / (1 - e0)
 
 def lerp(a, b, u): return Vector(a).lerp(Vector(b), u)
 
@@ -183,14 +189,15 @@ def cake_set(top_z):
     f2, l2 = number_candle("2", (-0.03, 0.0, top_z + 0.121)); f7, l7 = number_candle("7", (0.03, 0.0, top_z + 0.121))
     return {"cake": sponge, "flame2": f2, "flame7": f7, "cl2": l2, "cl7": l7}
 
-def flicker(objs, lights, n, seed=5):
+def flicker(objs, lights, n, seed=5, fps=30):
     random.seed(seed)
     for f in range(1, n + 2):
+        tt = (f - 1) * 30.0 / fps + 1
         for k, o in enumerate(objs):
-            s = 1.0 + 0.10 * math.sin(f * 0.9 + k * 2.1) + 0.05 * math.sin(f * 2.3 + k)
+            s = 1.0 + 0.10 * math.sin(tt * 0.9 + k * 2.1) + 0.05 * math.sin(tt * 2.3 + k)
             key_obj(o, f, scale=(0.7, 0.7, 1.9 * s))
         for k, L in enumerate(lights):
-            L.data.energy = 2.5 * (1 + 0.12 * math.sin(f * 0.9 + k * 2.1)); L.data.keyframe_insert("energy", frame=f)
+            L.data.energy = 2.5 * (1 + 0.12 * math.sin(tt * 0.9 + k * 2.1)); L.data.keyframe_insert("energy", frame=f)
 
 def anim_k1(fps, n):
     """Opening (0-4 s): low dolly along the table from the knitted bootie to the son's sneaker; focus pulls bootie -> sneaker."""
@@ -200,16 +207,16 @@ def anim_k1(fps, n):
     for f in range(1, n + 2):
         u = ease((f - 1) / max(1, n - 1))
         focus.location = lerp((-0.16, 0.10, z + 0.03), (0.12, 0.24, z + 0.05), ease(min(1, max(0, (u - 0.2) / 0.6)))); focus.keyframe_insert("location", frame=f)
-    key_cam(cam, tgt, n, lambda u: (lerp((-0.44, -0.34, z + 0.15), (-0.26, -0.50, z + 0.19), ease(u)), lerp((-0.10, 0.08, z + 0.05), (0.0, 0.14, z + 0.06), ease(u))))
-    return dict(exposure=-0.3)
+    key_cam(cam, tgt, n, lambda u: (lerp((-0.44, -0.34, z + 0.15), (-0.26, -0.50, z + 0.19), eo(u)), lerp((-0.10, 0.08, z + 0.05), (0.0, 0.14, z + 0.06), eo(u))))
+    return dict(exposure=-0.3, shutter=SHUT)
 
 def anim_k6(fps, n):
     """'Twenty-seven YEARS?!' (19.3-21.1 s): his 27th birthday cake on the same table, candles 2 and 7 burning; slow push-in."""
     P, z = kitchen(cake=True)
     tgt = xrb.empty("cam_t", (0, 0, 0)); cam = xrb.camera((0, -0.7, z + 0.2), tgt, lens=50, fstop=2.2, focus=P["flame2"])
-    flicker([P["flame2"], P["flame7"]], [P["cl2"], P["cl7"]], n)
-    key_cam(cam, tgt, n, lambda u: (lerp((0.10, -0.78, z + 0.20), (0.04, -0.56, z + 0.17), ease(u)), lerp((0.0, 0.0, z + 0.16), (0.0, 0.0, z + 0.17), ease(u))))
-    return dict(exposure=-0.2)
+    flicker([P["flame2"], P["flame7"]], [P["cl2"], P["cl7"]], n, fps=fps)
+    key_cam(cam, tgt, n, lambda u: (lerp((0.10, -0.78, z + 0.20), (0.04, -0.56, z + 0.17), eo(u)), lerp((0.0, 0.0, z + 0.16), (0.0, 0.0, z + 0.17), eo(u))))
+    return dict(exposure=-0.2, shutter=SHUT)
 
 def anim_k11(fps, n):
     """Echo (37-40.8 s): back on the table, the camera rises and pulls back to hold the bootie and the sneaker together."""
@@ -217,7 +224,7 @@ def anim_k11(fps, n):
     focus = xrb.empty("focus_pt", (0.0, 0.18, z + 0.04))
     tgt = xrb.empty("cam_t", (0, 0, 0)); cam = xrb.camera((0.3, -0.4, z + 0.12), tgt, lens=50, fstop=2.4, focus=focus)
     key_cam(cam, tgt, n, lambda u: (lerp((-0.02, -0.66, z + 0.15), (-0.12, -0.86, z + 0.29), ease(u)), lerp((0.01, 0.14, z + 0.06), (0.01, 0.14, z + 0.05), ease(u))))
-    return dict(exposure=-0.3)
+    return dict(exposure=-0.3, shutter=SHUT)
 
 # ------------------------------------------------------------------ cells
 def rbc_mesh():
@@ -422,7 +429,7 @@ def anim_k5(fps, n):
     xrb.area((0, 0.35, z + 0.25), (math.radians(-60), 0, 0), 2.5, (0.7, 0.85, 1.0), 0.4, name="rim")
     tgt = xrb.empty("cam_t", (0, 0, 0)); cam = xrb.camera((0.3, -0.5, z + 0.2), tgt, lens=60, fstop=2.8, focus=hero)
     key_cam(cam, tgt, n, lambda u: (lerp((0.22, -0.62, z + 0.16), (0.05, -0.28, z + 0.10), ease(u)), lerp((0.0, 0.02, z + 0.08), (0.0, 0.02, z + 0.075), ease(u))))
-    return dict(exposure=-0.3)
+    return dict(exposure=-0.3, shutter=SHUT)
 
 # ------------------------------------------------------------------ brain
 def brain(loc=(0, 0, 0), scale=1.0):
@@ -541,4 +548,4 @@ def anim_k789(fps, n):
     key_cam(cam, tgt, n, path)
     for f in range(1, n + 2):
         u = (f - 1) / max(1, n - 1); focus.location = path(min(1.0, u))[1] + Vector((0.0, -0.03 * ease(min(1.0, u / 0.62)), 0.01)); focus.keyframe_insert("location", frame=f)
-    return dict(exposure=-0.3)
+    return dict(exposure=-0.3, shutter=SHUT)

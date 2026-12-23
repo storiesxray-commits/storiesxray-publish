@@ -50,7 +50,7 @@
         stay: 14.08, one: 14.56, n27: 16.68, later: 18.27, twenty: 19.31, years: 20.02, this: 21.24, science: 23.83, scientists: 26.01, brains: 27.77,
         brain: 28.93, dna: 31.04, sons: 32.37, n63: 33.31, percent: 34.27, ways: 36.22, moms: 37.23, still: 38.43, you: 39.4 };
       if (window.TIMING_FULL) TIMING_FULL.sentences[0].words[0].s = -0.3;   // frame 0 reads without sound
-      const POS = [[0, "top"], [4.0, "bottom"], [7.85, "bottom"], [11.45, "bottom"], [15.0, "bottom"], [19.25, "bottom"], [21.0, "top"], [22.9, "top"], [35.45, "bottom"], [37.0, "top"]];
+      const POS = [[0, "top"], [4.0, "bottom"], [7.85, "bottom"], [11.45, "top"], [15.0, "bottom"], [19.25, "bottom"], [21.0, "top"], [22.9, "top"], [35.45, "bottom"], [37.0, "top"]];
       X.captions2({ seed: "xr061-piece-of-you",
         pos: (t) => { let p = "top"; for (const [a, v] of POS) if (t >= a) p = v; return p; },
         show: { "63": "63", percent: "%" },

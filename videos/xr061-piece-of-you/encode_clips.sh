@@ -3,7 +3,7 @@
 # 15 fps renders are completed to 30 fps with motion-compensated interpolation (minterpolate mci/aobmc, bidirectional).
 cd "$(dirname "$0")/../.."
 H=videos/xr061-piece-of-you/hyperframes
-sed -n '/^Q=/,/"$/p' videos/xr061-piece-of-you/render_queue.sh | tr -d '"' | sed 's/^Q=//' | while read k d fps; do
+sed -n '/^Q=/,/"$/p' videos/xr061-piece-of-you/render_queue.sh | tr -d '"' | sed 's/^Q=//' | while read k d fps sh; do
   n=$(python3 -c "print(int(round($fps*$d)))"); have=$(ls out/anim/$k 2>/dev/null | grep -c png)
   last=out/anim/$k/$(printf %04d $n).png
   if [ "$have" -ge "$n" ] && { [ ! -f $H/$k.mp4 ] || [ $last -nt $H/$k.mp4 ]; }; then
