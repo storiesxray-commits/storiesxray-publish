@@ -213,5 +213,5 @@
   "contrast": 1.05,
   "design_note": "Element for this topic: the motorcycle inside the pupil; straight text (xr060 tilted -3, xr061 +2)"
  },
- "hold_reason": "23/12: assigned to its own one-time task (render + edit + review + schedule). No other run should touch it. Ready: script, voices, scenes audited, index.html, sound.py, meta, xr3, shotplan. Also set XR062 frames: eye1/eye2 read out/anim/k1 and out/anim/refl, so k1 and refl must finish before them (the queue order already does it). Steps: engine/blender/README.md \"Terminar un video en cola\"."
+ "hold_reason": "23/12: only the final render, assembly, review and scheduling are missing. Ready: script, voices, audited scenes, index.html, sound.py, meta, xr3, shotplan. Steps: engine/blender/README.md \"Terminar un video en cola\". Nothing is rendering right now."
 }

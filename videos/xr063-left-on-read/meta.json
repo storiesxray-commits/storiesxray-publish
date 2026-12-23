@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "23/12: assigned to its own one-time task (render + edit + review + schedule). No other run should touch it. Ready: script, voices, scenes audited, index.html, sound.py, meta, xr3, shotplan. Steps: engine/blender/README.md \"Terminar un video en cola\".",
+ "hold_reason": "23/12: only the final render, assembly, review and scheduling are missing. Ready: script, voices, audited scenes, index.html, sound.py, meta, xr3, shotplan. Steps: engine/blender/README.md \"Terminar un video en cola\". Nothing is rendering right now.",
  "title": "Being left on read can stress you more than a no",
  "thumb_time": 44.6,
  "experiment": {
