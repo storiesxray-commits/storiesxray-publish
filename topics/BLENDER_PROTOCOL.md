@@ -48,3 +48,4 @@ lanzar las horas de render definitivo, en este orden:
 5. **Revisor independiente de preflight** (un subagente nuevo) sobre 2-3 cuadros por plano de las previas: los mismos 10 roles y
    la misma rúbrica, puntaje proyectado. Recién con ≥ 980 proyectado se lanza el render definitivo; después, la revisión final
    sobre el mp4 exportado sigue siendo obligatoria.
+- **Sonido (dueño, 23/12/2026: "no importa lo del sonido, eso seguro sale bien, lo importante es que selecciones y pongas perfectamente voces, sonidos, efectos, música de fondo"):** no hace falta escucha humana. El rol audio puntúa con evidencia: `mix_report.json` (cada efecto con momento, largo y pico), sincronía de cada efecto con su evento visual, margen de voz ≥ 10 dB, LUFS/pico, ppm. El trabajo es de diseño: cada evento visual con su sonido motivado, música que acompaña el arco (tensión → silencio antes del dato → resolución), nada que tape la voz.

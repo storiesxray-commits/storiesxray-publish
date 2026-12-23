@@ -75,9 +75,11 @@ exec(code, ns); MUSIC = ns["MUSIC"]
 # brand sting (owner 18/12/2026, written by hf_build.py): bars fly in, crash, scan zap, red-dot blip, exit whoosh
 if os.path.exists(f"{OUT}/sting.json"):
     _s = json.load(open(f"{OUT}/sting.json")); _a = _s["at"]; _k = min(1.45, max(1.0, _s["dur"] / 1.3))   # same pace as sting.js
+    _sg = MUSIC.get("sting_gain", 1.0); _put0 = put; put = lambda x, t0, g=1.0, pan=0.0: _put0(x, t0, g * _sg, pan)   # per-video level of the sting sounds
     put(whoosh(0.3 * _k), _a - 0.06, 0.045, pan=-0.35); put(whoosh(0.3 * _k), _a - 0.02, 0.035, pan=0.35)
     put(thump(58, 0.45), _a + 0.24 * _k, 0.09); put(glass(), _a + 0.25 * _k, 0.010); put(zap(0.38 * _k), _a + 0.30 * _k, 0.022)
     put(thump(74, 0.3), _a + 0.62 * _k, 0.05); put(blip(1900, 0.08), _a + 0.59 * _k, 0.014); put(whoosh(0.35), _a + _s["dur"] - 0.34 * _k, 0.04)
+    put = _put0
 sfxL, sfxR = L.copy() * 0.42, R.copy() * 0.42
 t = np.arange(N) / SR
 def pad(freqs, det=0.3):
@@ -92,6 +94,18 @@ xm = np.clip((t - MUSIC["resolve"]) / 0.8, 0, 1) if MUSIC["resolve"] else np.zer
 mus = (dark * (1 - xm) + hi * (1 - xm) + warm * xm * 1.1) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.11 * t))
 puls = (np.sin(2 * np.pi * 55 * t) * (np.maximum(0, np.sin(2 * np.pi * 1.0 * t)) ** 6)) * 0.5 * np.clip((t - 11.5) / 3, 0, 1) * (1 - xm)
 mus = lp(mus + puls, 1800)
+# optional melodic motif per video (owner 23/12: "música de fondo… todo perfecto"): soft piano / music-box arpeggio at a
+# heartbeat tempo, minor while the question is open, major after MUSIC["resolve"]. MUSIC["motif"] = {"start", "bpm",
+# "minor": [Hz...], "major": [Hz...], "gain"}; MUSIC["gain"] scales the whole music bed (default 1).
+_mo = MUSIC.get("motif")
+if _mo:
+    beat = 60.0 / _mo.get("bpm", 66); mt = np.zeros(N); k = 0; tt = _mo.get("start", 0.0)
+    while tt < TOT - 0.3:
+        notes = _mo["major"] if (MUSIC["resolve"] and tt >= MUSIC["resolve"]) else _mo["minor"]
+        f0 = notes[k % len(notes)]; d = min(2.4, TOT - tt); i0 = int(tt * SR); n_ = int(d * SR); tn = np.arange(n_) / SR
+        pl = (np.sin(2 * np.pi * f0 * tn) + 0.35 * np.sin(2 * np.pi * 2 * f0 * tn) + 0.12 * np.sin(2 * np.pi * 3.01 * f0 * tn)) * np.exp(-tn * 2.6) * np.clip(tn / 0.006, 0, 1)
+        mt[i0:i0 + n_] += pl[:max(0, N - i0)] * (0.75 if k % 4 else 1.0); k += 1; tt += beat / 2
+    mus = mus + lp(mt, 4200) * _mo.get("gain", 0.35)
 menv = np.clip(t / 0.4, 0, 1)
 if MUSIC["dip"]: menv = menv * (1 - 0.92 * np.clip(1 - np.abs(t - MUSIC["dip"]) / MUSIC["dip_w"], 0, 1))
 menv = menv * (np.clip((TOT - t) / 0.25, 0, 1) * 0.6 + 0.4); mus = mus * menv
@@ -107,8 +121,9 @@ for _k in _scr.get("phone_filter_sentences", []):
     v[_a:_b] = v[_a:_b] * (1 - _x) + _seg * _x
 v = v / np.abs(v).max() * 0.89
 ve = lp(np.abs(v), 6); duck = 1 - 0.62 * np.clip(ve / 0.08, 0, 1)   # owner 22/12/2026: clean, clear voice -> deeper ducking, quieter bed
-MG = 0.06
-bedL = mus * MG * duck + sfxL * duck ** 0.5; bedR = np.roll(mus, 137) * MG * duck + sfxR * duck ** 0.5
+MG = 0.06 * MUSIC.get("gain", 1.0)
+_sd = MUSIC.get("sfx_duck", 0.5)   # how much effects step back under the voice (1.0 = as much as the music)
+bedL = mus * MG * duck + sfxL * duck ** _sd; bedR = np.roll(mus, 137) * MG * duck + sfxR * duck ** _sd
 # optional hard cut of the whole bed (THE MIRROR: "audio cuts dead when the options appear")
 if MUSIC.get("bed_cut"):
     _c = int(SR * MUSIC["bed_cut"]); bedL[_c:] = 0; bedR[_c:] = 0
@@ -133,5 +148,17 @@ if abs(-14.0 - _I) > 0.3 and _g > 0.05:
     os.replace(f"{OUT}/mix.wav", f"{OUT}/mix_ln.wav")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{OUT}/mix_ln.wav", "-af", f"volume={_g:.2f}dB", f"{OUT}/mix.wav"], check=True); os.remove(f"{OUT}/mix_ln.wav")
     print(f"loudness trim: {_I} LUFS -> +{_g:.2f} dB")
-json.dump({"smallest_voice_margin_db": round(float(worst), 2), "cues": sorted(CUES, key=lambda c: c["t"])}, open(f"{OUT}/mix_report.json", "w"), indent=1)
+# per-word check: in every 100 ms window of every spoken word, how far the music + effects sit under the voice
+_vb = bp(v / pk * 0.95, 250, 4000); _bm = bp((bed[:, 0] + bed[:, 1]) / 2, 250, 4000); _W = int(0.1 * SR); _words = []   # speech-intelligibility band
+for _s in tm["sentences"]:
+    for _w in _s["words"]:
+        _a, _b = int(_w["s"] * SR), int(_w["e"] * SR); _ms = []
+        _wins = [(np.sqrt(np.mean(_vb[_i:_i + _W] ** 2)), np.sqrt(np.mean(_bm[_i:_i + _W] ** 2)) + 1e-9) for _i in range(_a, max(_a + 1, _b - _W + 1), _W)]
+        _vmax = max([x[0] for x in _wins] or [0])
+        for _vv, _bb in _wins:   # only the body of the word (>= 1/4 of its loudest window): soft onsets and tails are not masking
+            if _vv > 0.01 and _vv >= 0.25 * _vmax: _ms.append(20 * np.log10(_vv / _bb))
+        if _ms: _words.append({"t": round(_w["s"], 2), "w": _w["w"], "min_margin_db": round(min(_ms), 1)})
+_low = sorted(_words, key=lambda x: x["min_margin_db"])[:8]
+print("lowest per-word margins:", [(x["w"], x["t"], x["min_margin_db"]) for x in _low])
+json.dump({"smallest_voice_margin_db": round(float(worst), 2), "lowest_word_margins": _low, "cues": sorted(CUES, key=lambda c: c["t"])}, open(f"{OUT}/mix_report.json", "w"), indent=1)
 print("mix.wav written; smallest voice margin", round(worst, 1), "dB")
