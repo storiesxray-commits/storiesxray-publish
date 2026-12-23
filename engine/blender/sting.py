@@ -170,10 +170,10 @@ def build(variant="A"):
     for f, v in ((DOT - 1, 0), (DOT + 1, 16), (DOT + 4, 7), (DOT + 12, 12), (DOT + 20, 7), (DOT + 28, 12)): sockey(es, f, v)
     # halo opens on the impact; the shockwave expands and fades
     hs = m_halo.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-    for f, v in ((IMP, 0), (IMP + 8, 1.4), (HOLD, 1.0)): sockey(hs, f, v)
+    for f, v in ((IMP, 0), (IMP + 14, 1.2), (HOLD, 1.0)): sockey(hs, f, v)
     halo.scale = (0.7, 0.7, 0.7); halo.keyframe_insert("scale", frame=IMP); halo.scale = (1, 1, 1); halo.keyframe_insert("scale", frame=IMP + 10)
     ss = m_shock.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-    for f, v in ((IMP, 0), (IMP + 1, 6), (IMP + 8, 0)): sockey(ss, f, v)
+    for f, v in ((IMP, 0), (IMP + 8, 0)): sockey(ss, f, v)   # no impact ring: even soft, it read as a flash (frame_audit exposure_jump)   # a soft ring, never a flash (CERO DESTELLOS; frame_audit exposure_jump)
     shock.scale = (0.3, 0.3, 0.3); shock.keyframe_insert("scale", frame=IMP); shock.scale = (4.6, 4.6, 4.6); shock.keyframe_insert("scale", frame=IMP + 8); shock.scale = (0, 0, 0); shock.keyframe_insert("scale", frame=IMP + 9)
     # wordmark scanned in left -> right (STORIES first, X-RAY follows), rising slightly
     sockey(scan2, T0, -4.2); sockey(scan2, T1, 4.2); sockey(scan3, T0 + 3, -4.2); sockey(scan3, T1 + 3, 4.2)

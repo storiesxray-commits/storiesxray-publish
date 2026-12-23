@@ -30,6 +30,7 @@ def lap(x):
 def audit(src, cuts=()):
     fr, miss, fps = load(src); n = len(fr); fails = []
     if miss: fails.append(f"missing_frames: {miss[:10]}{'…' if len(miss) > 10 else ''}")
+    p99 = np.percentile(fr.reshape(len(fr), -1), 99, axis=1) / 255   # a real black frame has no bright content at all
     lum = fr.mean(axis=(1, 2)) / 255; d = np.abs(np.diff(fr, axis=0)).mean(axis=(1, 2))
     loc = np.array([np.median(d[max(0, i - 6):i + 7]) for i in range(len(d))])
     cut = set(int(round(c * fps)) for c in cuts) | set(int(i + 1) for i in np.where((d > max(18.0, np.percentile(d, 99.5))) | ((d > 8) & (d > 6 * loc)))[0])
@@ -37,7 +38,7 @@ def audit(src, cuts=()):
     near = lambda i: any(abs(i - c) <= 2 for c in cut)
     for i in range(n):
         t = i / fps
-        if lum[i] < 0.02 and not near(i): fails.append(f"black_frame at {t:.2f}s")
+        if lum[i] < 0.02 and p99[i] < 0.1 and not near(i): fails.append(f"black_frame at {t:.2f}s")
         if 0 < i < n - 1 and not near(i):
             nb = (sharp[i - 1] + sharp[i + 1]) / 2
             if nb > 20 and sharp[i] < 0.45 * nb: fails.append(f"soft_frame at {t:.2f}s (sharpness {sharp[i]:.0f} vs {nb:.0f})")
