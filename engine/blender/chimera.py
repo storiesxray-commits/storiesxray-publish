@@ -240,7 +240,11 @@ def rbc(me, name, loc, r):
 def cell(name, loc, r, col=MINT, es=4.0, light=0.6):
     """A glowing nucleated cell: soft translucent membrane + brighter nucleus (+ a tiny light so it lights the blood around it)."""
     root = xrb.empty(name, loc)
-    deep = (col[0] * 0.25, col[1] * 0.75, col[2] * 0.68)
+    # membrane tone: the tuned Mint recipe for the son's cells, a uniform darkening for any other colour (the mother's amber
+    # cells came out green when the Mint recipe was applied to them: DEFECTS.jsonl 2026-12-23 cell_colour)
+    deep = (col[0] * 0.25, col[1] * 0.75, col[2] * 0.68) if tuple(col) == MINT else tuple(c * 0.72 for c in col)
+    import colorsys
+    assert abs(colorsys.rgb_to_hsv(*deep)[0] - colorsys.rgb_to_hsv(*col)[0]) < 0.06, f"cell {name}: membrane hue drifted from {col}"
     mem = xrb.sphere(name + "_mem", (0, 0, 0), r, xrb.mat(name + "_m", deep, 0.25, emit=deep, es=es * 0.06, trans=0.45, coat=0.6, bump=0.6, bscale=18), seg=64)
     tx = bpy.data.textures.get("cellshape") or bpy.data.textures.new("cellshape", "CLOUDS")
     tx.noise_scale = 0.6; dm = mem.modifiers.new("shape", "DISPLACE"); dm.texture = tx; dm.strength = r * 0.18; dm.texture_coords = "LOCAL"
@@ -371,7 +375,7 @@ def anim_k10(fps, n):
     cells, tips = placenta_set(3); drift(cells, n, fps, -0.18, axis=0, tumble=0.4)
     rng = random.Random(12); T = n / fps; chosen = sorted(tips, key=lambda p: (p[0].y, -p[0].x))[:5]; movers = []
     for k, (p, r) in enumerate(chosen):
-        start = p + Vector((rng.uniform(-0.3, 0.3), -1.1, -0.6)); c = cell(f"momcell{k}", tuple(start), 0.12, col=(1.0, 0.72, 0.45), es=3.0, light=0.35)
+        start = p + Vector((rng.uniform(-0.3, 0.3), -1.1, -0.6)); c = cell(f"momcell{k}", tuple(start), 0.12, col=(1.0, 0.52, 0.16), es=2.4, light=0.35)
         movers.append((c, start, p))
     for f in range(1, n + 2):
         t = (f - 1) / fps
