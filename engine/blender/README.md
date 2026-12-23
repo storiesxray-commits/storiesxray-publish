@@ -53,3 +53,14 @@ Un video entero renderizado cuadro por cuadro en Blender serían días. Por eso:
 - Medido: 0,6 de escala + 8 spp + OIDN y `XRB_NOHAZE=1` (sin volumen) ≈ 21 s por cuadro; con niebla volumétrica ≈ 100 s (no usarla en animación: la atmósfera va en la composición).
 - Codificar cada clip: `ffmpeg -framerate 30 -i <carpeta>/%04d.png -vf "scale=1080:1920:flags=lanczos,format=yuv420p" -c:v libx264 -crf 12 <clip>.mp4` y montarlo en HyperFrames como `<video class="clip" muted data-start data-duration>` en la escena.
 - Reanuda solo: si se corta, vuelve a correr el mismo comando y saltea los cuadros que ya existen.
+
+## Terminar un video en cola (23/12/2026, xr062 y xr063)
+Todo está hecho menos el render. En una sesión nueva:
+1. `bash tools/setup.sh`. **MPFB** (solo si el video usa `look.py`: ojo humano): `git clone --depth 1 https://github.com/makehumancommunity/mpfb2 /tmp/mpfb2 && mkdir -p /root/.config/blender/5.3/extensions/user_default && cp -r /tmp/mpfb2/src/mpfb /root/.config/blender/5.3/extensions/user_default/mpfb`.
+2. `python3 tools/voice.py <id>` (las tomas ya están en `tts/`, no regenerar voces).
+3. `setsid nohup videos/<id>/render_queue.sh > /tmp/q.log 2>&1 < /dev/null &` y esperar con pausas de 9-10 minutos SIN salida larga (reanuda solo si se corta). Mirar 1 cuadro por plano cuando termina cada uno; si hay un defecto, arreglar la escena y borrar solo esos cuadros.
+4. `videos/<id>/encode_clips.sh` (acepta nombres de planos), `python3 tools/hf_build.py <id> --skip-voice --stills ...` para revisar textos, después `python3 tools/hf_build.py <id> --skip-voice`.
+5. `tools/shotplan.py audit <id>` + `check`, `tools/qa.py <id>`, revisión independiente (BLENDER_PROTOCOL §8), poner en `pass` los gates 18, 19, 22 y 24 de `xr3.json` solo cuando estén verificados de verdad, `--visual-ok`, `handoff.py`, push y programar.
+- Render: `use_light_tree` apagado (con muchas luces chicas es ~2x más rápido, misma imagen después del denoiser); `use_persistent_data` prendido.
+- `join()` de `crossing.py`: los materiales de una malla evaluada mueren con el depsgraph; usar siempre `bpy.data.materials[m.name]` (si no, segfault).
+- Kits nuevos reutilizables: `crossing.py` (ciudad de noche, moto con motociclista, autos con ruedas que giran, semáforo, trampilla), `look.py` + `eye_kit.py` (ojo humano con reflejo nítido en la córnea), `seen.py` (celular con chat, máquina de escribir, sobre, sello, medidores, moneda que gira). No repetir las mismas escenas entre videos.
