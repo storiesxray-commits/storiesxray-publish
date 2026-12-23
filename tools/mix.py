@@ -16,8 +16,13 @@ def hp(x,f,o=2): b,a=signal.butter(o,f/(SR/2),'high'); return signal.lfilter(b,a
 def bp(x,f1,f2): b,a=signal.butter(2,[f1/(SR/2),f2/(SR/2)],'band'); return signal.lfilter(b,a,x)
 def env(d,a=0.01,r=0.1): n=int(SR*d); e=np.ones(n); na=max(1,int(SR*a)); nr=max(1,int(SR*r)); e[:na]=np.linspace(0,1,na); e[-nr:]*=np.linspace(1,0,nr); return e
 L=np.zeros(N); R=np.zeros(N)
+CUES = []   # every sound effect placed: time, length, peak level (evidence for the audio reviewer, who cannot listen)
 def put(x,t0,g=1.0,pan=0.0):
     i=int(SR*t0); 
+    try:
+        import inspect as _in; _src = _in.stack()[1].code_context; _src = (_src[0].strip() if _src else "")[:90]
+    except Exception: _src = ""
+    CUES.append({"t": round(float(t0), 3), "dur": round(len(x) / SR, 3), "peak_dbfs": round(float(20 * np.log10(max(1e-9, np.max(np.abs(x)) * g))), 1), "src": _src})
     if i>=N: return
     x=x[:N-i]; L[i:i+len(x)]+=x*g*(1-max(0,pan)); R[i:i+len(x)]+=x*g*(1+min(0,pan))
 def thump(f=55,d=0.35,drop=0.5):
@@ -128,5 +133,5 @@ if abs(-14.0 - _I) > 0.3 and _g > 0.05:
     os.replace(f"{OUT}/mix.wav", f"{OUT}/mix_ln.wav")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{OUT}/mix_ln.wav", "-af", f"volume={_g:.2f}dB", f"{OUT}/mix.wav"], check=True); os.remove(f"{OUT}/mix_ln.wav")
     print(f"loudness trim: {_I} LUFS -> +{_g:.2f} dB")
-json.dump({"smallest_voice_margin_db": round(float(worst), 2)}, open(f"{OUT}/mix_report.json", "w"))
+json.dump({"smallest_voice_margin_db": round(float(worst), 2), "cues": sorted(CUES, key=lambda c: c["t"])}, open(f"{OUT}/mix_report.json", "w"), indent=1)
 print("mix.wav written; smallest voice margin", round(worst, 1), "dB")
