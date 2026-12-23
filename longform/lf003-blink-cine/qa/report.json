@@ -1,0 +1,949 @@
+{
+ "file": "master.mp4",
+ "sha256": "92685772ec91dbdc67cb066e11baf4845511bf22903047a9719d677fa336b62e",
+ "when": "2026-12-23 01:52",
+ "seconds": 239,
+ "frames_inspected": 18540,
+ "stats": {
+  "plan": {
+   "shots": 204,
+   "mean_shot_s": 3.79,
+   "titles": 63,
+   "claims": 29
+  },
+  "frames": {
+   "cam_speed_px_per_frame_p95": 4.99,
+   "camera_measurable_share": 0.824,
+   "mean_luma": 86.8,
+   "planned_cuts": 11,
+   "dissolves": 144,
+   "continuous": 31,
+   "blinks": 18
+  },
+  "probe": {
+   "fps": 24.0,
+   "w": 1920,
+   "h": 1080,
+   "n": 18540,
+   "dur": 772.5,
+   "size": 2307561159,
+   "codec": "h264",
+   "audio": true
+  },
+  "sound": {
+   "lufs": -13.9,
+   "lra": 3.8,
+   "true_peak": -1.9,
+   "voice_over_bed_median_db": 10.0,
+   "voice_over_bed_min_db": 2.4,
+   "words_per_second_max": 4.34,
+   "words_per_second_mean": 2.62
+  },
+  "titles": {
+   "titles": 63,
+   "ocr_ok": 58
+  }
+ },
+ "findings": [
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11797,
+   "t": 491.54,
+   "shot": 132,
+   "place": "dino",
+   "msg": "camera jumps 10 px in one frame",
+   "source": "frames",
+   "n": 0
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11802,
+   "t": 491.75,
+   "shot": 132,
+   "place": "dino",
+   "msg": "camera jumps 27 px in one frame",
+   "source": "frames",
+   "n": 1
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11809,
+   "t": 492.04,
+   "shot": 132,
+   "place": "dino",
+   "msg": "camera jumps 31 px in one frame",
+   "source": "frames",
+   "n": 2
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11812,
+   "t": 492.17,
+   "shot": 132,
+   "place": "dino",
+   "msg": "camera jumps 18 px in one frame",
+   "source": "frames",
+   "n": 3
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11819,
+   "t": 492.46,
+   "shot": 132,
+   "place": "dino",
+   "msg": "camera jumps 17 px in one frame",
+   "source": "frames",
+   "n": 4
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11825,
+   "t": 492.71,
+   "shot": 132,
+   "place": "dino",
+   "msg": "camera jumps 19 px in one frame",
+   "source": "frames",
+   "n": 5
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11831,
+   "t": 492.96,
+   "shot": 132,
+   "place": "dino",
+   "msg": "camera jumps 38 px in one frame",
+   "source": "frames",
+   "n": 6
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11834,
+   "t": 493.08,
+   "shot": 132,
+   "place": "dino",
+   "msg": "camera jumps 26 px in one frame",
+   "source": "frames",
+   "n": 7
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11842,
+   "t": 493.42,
+   "shot": 132,
+   "place": "dino",
+   "msg": "camera jumps 30 px in one frame",
+   "source": "frames",
+   "n": 8
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11848,
+   "t": 493.67,
+   "shot": 132,
+   "place": "dino",
+   "msg": "camera jumps 14 px in one frame",
+   "source": "frames",
+   "n": 9
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11851,
+   "t": 493.79,
+   "shot": 132,
+   "place": "dino",
+   "msg": "camera jumps 22 px in one frame",
+   "source": "frames",
+   "n": 10
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11855,
+   "t": 493.96,
+   "shot": 132,
+   "place": "dino",
+   "msg": "camera jumps 36 px in one frame",
+   "source": "frames",
+   "n": 11
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11859,
+   "t": 494.12,
+   "shot": 132,
+   "place": "dino",
+   "msg": "camera jumps 18 px in one frame",
+   "source": "frames",
+   "n": 12
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11862,
+   "t": 494.25,
+   "shot": 132,
+   "place": "dino",
+   "msg": "camera jumps 37 px in one frame",
+   "source": "frames",
+   "n": 13
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11866,
+   "t": 494.42,
+   "shot": 132,
+   "place": "dino",
+   "msg": "camera jumps 42 px in one frame",
+   "source": "frames",
+   "n": 14
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11869,
+   "t": 494.54,
+   "shot": 132,
+   "place": "dino",
+   "msg": "camera jumps 26 px in one frame",
+   "source": "frames",
+   "n": 15
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11872,
+   "t": 494.67,
+   "shot": 132,
+   "place": "dino",
+   "msg": "camera jumps 16 px in one frame",
+   "source": "frames",
+   "n": 16
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11876,
+   "t": 494.83,
+   "shot": 132,
+   "place": "dino",
+   "msg": "camera jumps 20 px in one frame",
+   "source": "frames",
+   "n": 17
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11892,
+   "t": 495.5,
+   "shot": 133,
+   "place": "dino",
+   "msg": "camera jumps 12 px in one frame",
+   "source": "frames",
+   "n": 18
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11906,
+   "t": 496.08,
+   "shot": 133,
+   "place": "dino",
+   "msg": "camera jumps 40 px in one frame",
+   "source": "frames",
+   "n": 19
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11912,
+   "t": 496.33,
+   "shot": 133,
+   "place": "dino",
+   "msg": "camera jumps 57 px in one frame",
+   "source": "frames",
+   "n": 20
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11922,
+   "t": 496.75,
+   "shot": 133,
+   "place": "dino",
+   "msg": "camera jumps 19 px in one frame",
+   "source": "frames",
+   "n": 21
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11936,
+   "t": 497.33,
+   "shot": 133,
+   "place": "dino",
+   "msg": "camera jumps 59 px in one frame",
+   "source": "frames",
+   "n": 22
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11940,
+   "t": 497.5,
+   "shot": 133,
+   "place": "dino",
+   "msg": "camera jumps 38 px in one frame",
+   "source": "frames",
+   "n": 23
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11943,
+   "t": 497.62,
+   "shot": 133,
+   "place": "dino",
+   "msg": "camera jumps 66 px in one frame",
+   "source": "frames",
+   "n": 24
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11946,
+   "t": 497.75,
+   "shot": 133,
+   "place": "dino",
+   "msg": "camera jumps 11 px in one frame",
+   "source": "frames",
+   "n": 25
+  },
+  {
+   "code": "CAMERA_JERK",
+   "severity": "major",
+   "frame": 11950,
+   "t": 497.92,
+   "shot": 133,
+   "place": "dino",
+   "msg": "camera jumps 54 px in one frame",
+   "source": "frames",
+   "n": 26
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 763,
+   "t": 31.79,
+   "shot": 15,
+   "place": "viking",
+   "msg": "20 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 27
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 860,
+   "t": 35.83,
+   "shot": 16,
+   "place": "london",
+   "msg": "3 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 28
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 944,
+   "t": 39.33,
+   "shot": 17,
+   "place": "eye",
+   "msg": "5 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 29
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 2457,
+   "t": 102.38,
+   "shot": 35,
+   "place": "sick",
+   "msg": "5 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 30
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 3269,
+   "t": 136.21,
+   "shot": 45,
+   "place": "beak",
+   "msg": "4 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 31
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 3547,
+   "t": 147.79,
+   "shot": 48,
+   "place": "plague",
+   "msg": "9 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 32
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 4299,
+   "t": 179.12,
+   "shot": 55,
+   "place": "viking",
+   "msg": "20 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 33
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 6888,
+   "t": 287.0,
+   "shot": 82,
+   "place": "giza",
+   "msg": "6 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 34
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 6895,
+   "t": 287.29,
+   "shot": 82,
+   "place": "giza",
+   "msg": "9 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 35
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 7064,
+   "t": 294.33,
+   "shot": 84,
+   "place": "giza",
+   "msg": "26 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 36
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 7243,
+   "t": 301.79,
+   "shot": 86,
+   "place": "eye",
+   "msg": "47 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 37
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 7443,
+   "t": 310.12,
+   "shot": 86,
+   "place": "eye",
+   "msg": "3 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 38
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 12705,
+   "t": 529.38,
+   "shot": 140,
+   "place": "three",
+   "msg": "9 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 39
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 13327,
+   "t": 555.29,
+   "shot": 147,
+   "place": "log",
+   "msg": "62 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 40
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 14799,
+   "t": 616.62,
+   "shot": 161,
+   "place": "ice",
+   "msg": "12 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 41
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 14887,
+   "t": 620.29,
+   "shot": 161,
+   "place": "ice",
+   "msg": "7 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 42
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 14909,
+   "t": 621.21,
+   "shot": 162,
+   "place": "icew",
+   "msg": "5 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 43
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 15065,
+   "t": 627.71,
+   "shot": 162,
+   "place": "icew",
+   "msg": "5 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 44
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 16007,
+   "t": 666.96,
+   "shot": 174,
+   "place": "moon",
+   "msg": "61 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 45
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 16145,
+   "t": 672.71,
+   "shot": 174,
+   "place": "moon",
+   "msg": "7 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 46
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 16773,
+   "t": 698.88,
+   "shot": 179,
+   "place": "fog",
+   "msg": "10 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 47
+  },
+  {
+   "code": "SOFT_FRAME",
+   "severity": "minor",
+   "frame": 16798,
+   "t": 699.92,
+   "shot": 180,
+   "place": "clear",
+   "msg": "34 frames much softer than the rest of the shot",
+   "source": "frames",
+   "n": 48
+  },
+  {
+   "code": "CLIPPING",
+   "severity": "critical",
+   "t": 125.61,
+   "msg": "127 clipped samples",
+   "source": "sound",
+   "n": 49
+  },
+  {
+   "code": "VOICE_MASKED",
+   "severity": "major",
+   "t": 4.92,
+   "msg": "voice only 2.4 dB over the rest: There's only one rule. Every time it blinks... you",
+   "source": "sound",
+   "n": 50
+  },
+  {
+   "code": "VOICE_MASKED",
+   "severity": "major",
+   "t": 54.88,
+   "msg": "voice only 2.7 dB over the rest: Ready? ... Blink.",
+   "source": "sound",
+   "n": 51
+  },
+  {
+   "code": "VOICE_MASKED",
+   "severity": "major",
+   "t": 87.82,
+   "msg": "voice only 2.8 dB over the rest: About a week later, he was dead.",
+   "source": "sound",
+   "n": 52
+  },
+  {
+   "code": "VOICE_MASKED",
+   "severity": "major",
+   "t": 441.71,
+   "msg": "voice only 2.9 dB over the rest: This is Stories X-Ray, where we X-ray everything. ",
+   "source": "sound",
+   "n": 53
+  },
+  {
+   "code": "VOICE_MASKED",
+   "severity": "major",
+   "t": 717.48,
+   "msg": "voice only 2.6 dB over the rest: The TV.",
+   "source": "sound",
+   "n": 54
+  },
+  {
+   "code": "FAST_SPEECH",
+   "severity": "major",
+   "t": 52.06,
+   "msg": "4.3 words per second: See if you can find it before I tell you.",
+   "source": "sound",
+   "n": 55
+  },
+  {
+   "code": "FAST_SPEECH",
+   "severity": "major",
+   "t": 87.82,
+   "msg": "3.8 words per second: About a week later, he was dead.",
+   "source": "sound",
+   "n": 56
+  },
+  {
+   "code": "FAST_SPEECH",
+   "severity": "major",
+   "t": 763.61,
+   "msg": "4.1 words per second: You didn't need to go back to the beginning. Part ",
+   "source": "sound",
+   "n": 57
+  },
+  {
+   "code": "TEXT_TOO_SHORT",
+   "severity": "major",
+   "t": 24.23,
+   "msg": "100 years: on screen -0.95 s, needs 0.79",
+   "source": "titles",
+   "n": 58
+  },
+  {
+   "code": "TEXT_UNREADABLE",
+   "severity": "major",
+   "t": 24.23,
+   "msg": "100 years: OCR at phone size only matches 40% (look at it)",
+   "source": "titles",
+   "n": 59
+  },
+  {
+   "code": "TEXT_TOO_SHORT",
+   "severity": "major",
+   "t": 83.71,
+   "msg": "16 years old: on screen 0.80 s, needs 0.90",
+   "source": "titles",
+   "n": 60
+  },
+  {
+   "code": "TEXT_TOO_SHORT",
+   "severity": "major",
+   "t": 202.9,
+   "msg": "A comb: on screen 0.50 s, needs 0.62",
+   "source": "titles",
+   "n": 61
+  },
+  {
+   "code": "TEXT_TOO_SHORT",
+   "severity": "major",
+   "t": 254.54,
+   "msg": "100+ coins: on screen -3.74 s, needs 0.84",
+   "source": "titles",
+   "n": 62
+  },
+  {
+   "code": "TEXT_UNREADABLE",
+   "severity": "major",
+   "t": 254.54,
+   "msg": "100+ coins: OCR at phone size only matches 22% (look at it)",
+   "source": "titles",
+   "n": 63
+  },
+  {
+   "code": "TEXT_UNREADABLE",
+   "severity": "major",
+   "t": 295.22,
+   "msg": "3,800 years: OCR at phone size only matches 53% (look at it)",
+   "source": "titles",
+   "n": 64
+  },
+  {
+   "code": "TEXT_TOO_SHORT",
+   "severity": "major",
+   "t": 481.54,
+   "msg": "2,200 miles away: on screen -1.89 s, needs 1.12",
+   "source": "titles",
+   "n": 65
+  },
+  {
+   "code": "TEXT_UNREADABLE",
+   "severity": "major",
+   "t": 481.54,
+   "msg": "2,200 miles away: OCR at phone size only matches 32% (look at it)",
+   "source": "titles",
+   "n": 66
+  },
+  {
+   "code": "TEXT_UNREADABLE",
+   "severity": "major",
+   "t": 581.83,
+   "msg": "1: OCR at phone size only matches 0% (look at it)",
+   "source": "titles",
+   "n": 67
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "street",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 68
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "foot",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 69
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "tennis",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 70
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "sick",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 71
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "beak",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 72
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "trench",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 73
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "warriors",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 74
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "monk",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 75
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "bath",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 76
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "temple",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 77
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "pilate",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 78
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "arctic",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 79
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "walk",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 80
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "sloth",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 81
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "wide",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 82
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "man",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 83
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "feed",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 84
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "burrow",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 85
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "fish",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 86
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "fly",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 87
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "log",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 88
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "icew",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 89
+  },
+  {
+   "code": "SCENE_NOT_INSPECTED",
+   "severity": "critical",
+   "t": 0,
+   "place": "chest",
+   "msg": "no Blender audit for this scene",
+   "source": "scene",
+   "n": 90
+  }
+ ],
+ "waived": {},
+ "fixed_since_last": []
+}

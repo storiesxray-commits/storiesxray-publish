@@ -1,0 +1,15 @@
+{
+ "findings": [],
+ "stats": {
+  "frames": 49,
+  "objects": 2920,
+  "people_checked": 14,
+  "camera_path_m": 2.0,
+  "camera_speed_max": 0.5,
+  "not_checked": [
+   "cloth against body",
+   "fingers against objects",
+   "foot slide on moving ground"
+  ]
+ }
+}

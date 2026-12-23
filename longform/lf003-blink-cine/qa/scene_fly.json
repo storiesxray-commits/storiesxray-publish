@@ -1,0 +1,24 @@
+{
+ "findings": [
+  {
+   "code": "FLOATING_FEET",
+   "severity": "critical",
+   "frame": 0,
+   "t": 0.0,
+   "object": "person",
+   "msg": "feet 132 cm above the ground at (-0.5, 0.2, 1.3)"
+  }
+ ],
+ "stats": {
+  "frames": 30,
+  "objects": 266,
+  "people_checked": 1,
+  "camera_path_m": 0.073,
+  "camera_speed_max": 0.044,
+  "not_checked": [
+   "cloth against body",
+   "fingers against objects",
+   "foot slide on moving ground"
+  ]
+ }
+}

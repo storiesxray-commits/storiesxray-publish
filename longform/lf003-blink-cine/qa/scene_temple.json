@@ -1,0 +1,40 @@
+{
+ "findings": [
+  {
+   "code": "FLOATING_FEET",
+   "severity": "critical",
+   "frame": 0,
+   "t": 0.0,
+   "object": "i.001",
+   "msg": "feet 15 cm above the ground at (0.7, 5.6, 0.3)"
+  },
+  {
+   "code": "FLOATING_FEET",
+   "severity": "critical",
+   "frame": 0,
+   "t": 0.0,
+   "object": "i.009",
+   "msg": "feet 18 cm above the ground at (2.9, 7.0, 0.5)"
+  },
+  {
+   "code": "FLOATING_FEET",
+   "severity": "critical",
+   "frame": 0,
+   "t": 0.0,
+   "object": "i.011",
+   "msg": "feet 17 cm above the ground at (-1.5, 23.3, 2.6)"
+  }
+ ],
+ "stats": {
+  "frames": 42,
+  "objects": 2179,
+  "people_checked": 14,
+  "camera_path_m": 1.717,
+  "camera_speed_max": 0.502,
+  "not_checked": [
+   "cloth against body",
+   "fingers against objects",
+   "foot slide on moving ground"
+  ]
+ }
+}

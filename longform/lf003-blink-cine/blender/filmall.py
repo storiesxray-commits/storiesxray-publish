@@ -18,7 +18,7 @@ def need(c):
     return s
 def trim():
     ks=[k for k,v in F._p.items() if isinstance(v,F.Plate) and k not in('bed','tv')]
-    if len(ks)>5: [F._p.pop(k) for k in ks]; F._p.pop('cnd',None); F._t.clear(); gc.collect()
+    if len(ks)>5: [F._p.pop(k) for k in ks]; F._p.pop('cnd',None); F._p.pop('manfix',None); F._t.clear(); gc.collect()
 while True:
     left=0; did=0
     for i,c in enumerate(U.C):

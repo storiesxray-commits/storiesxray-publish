@@ -72,9 +72,15 @@ def candles(dead=0):
                 o.data=cold.data; continue
             q=f.copy(); link(q); q.location=(x,y,h+.05)
     world([(0,(0,0,0)),(1,(.004,.006,.012))],1.); [light((x,y,1.4),60 if not dead else 32,(1,.5,.18),1.) for x,y in((-3,5),(3,5),(0,11),(-6,13),(6,13))]; cam((0,-.6,1.12),(0,6,.05),30,2.2,3.2)
+def ground_lock(e,data=False):
+    """the lowest foot of every phase of a walk touches the floor (the body rises and falls instead of the feet hovering)"""
+    b=[o for o in e.children if o.name.startswith(('body','shoe'))]; dz=-min(min(v.co.z for v in o.data.vertices) for o in b)
+    for o in e.children:
+        if data: o.data.transform(Matrix.Translation((0,0,dz)))
+        else: o.location.z+=dz
 def warriors():
     boot(); s=scene(bounces=3); sand=rock('sand',[(.3,(.11,.095,.075)),(.7,(.23,.20,.16))],.8,.4,.35,.05); sea=mat('sea',(.02,.035,.04),.08,Specular_IOR_Level=.7); iron=mat('iron',(.42,.42,.42),.28,Metallic=1.); wd=rock('wd',[(.3,(.06,.03,.015)),(.7,(.17,.10,.05))],6,.4,.6,.01); lea=mat('lea',(.06,.03,.015),.6); wool=[(.17,.05,.03),(.06,.085,.10),(.20,.15,.08),(.09,.10,.05)]
-    terrain('g',-60,60,-6,90,300,lambda x,y:.18*fbm(x*.2,y*.2,5)-.03*np.maximum(0,y-14)**.9,sand); mesh('w',[(-600,22,-.25),(600,22,-.25),(600,900,-.25),(-600,900,-.25)],[(0,1,2,3)],sea,False)
+    gf=lambda x,y:.18*fbm(x*.2,y*.2,5)-.03*np.maximum(0,y-14)**.9; gz=lambda x,y:float(gf(np.array([[x]]),np.array([[y]]))[0,0]); terrain('g',-60,60,-6,90,300,gf,sand); mesh('w',[(-600,22,-.25),(600,22,-.25),(600,900,-.25),(-600,900,-.25)],[(0,1,2,3)],sea,False)
     NP=14; hairs=[(.36,.17,.05),(.12,.06,.03),(.50,.30,.13)]
     def gait(k):
         def f(a): q=2*math.pi*k/NP; s_=math.sin(q); limb(a,'L',28,20,70); limb(a,'R',26,30-10*s_,60); leg(a,'L',30*s_,max(0,-math.cos(q))*42); leg(a,'R',-30*s_,max(0,math.cos(q))*42); rot(a,'spine05','x',6)
@@ -91,10 +97,10 @@ def warriors():
             # axe on the right, round shield on the left
             hx,hy,hz=-.27,-.36-sw,1.12; P.append(tube([(hx,hy+.10,hz-.45),(hx,hy-.08,hz+.55)],.016,wd,'POLY')); 
             V=[(0,.0,-.045),(0,.0,.045),(0,-.13,.05),(0,-.20,.13),(0,-.205,-.12),(0,-.13,-.045)]; w=[.018,.018,.012,.0015,.0015,.012]; VV=[(sx*q_,p[1],p[2]) for p,q_ in zip(V,w) for sx in(-1,1)]; ax=mesh('ax',VV,[(0,2,4,6,8,10),(11,9,7,5,3,1)]+[(2*i,(2*i+2)%12,(2*i+3)%12,2*i+1) for i in range(6)],iron,False); ax.location=(hx,hy-.075,hz+.48); P.append(ax)
-            sh=mat('sh%d'%v,((.32,.035,.02),(.45,.33,.10),(.05,.10,.14))[v],.6); c=cyl(.42,.03,(.33,-.40+sw,1.08),sh,(math.pi/2,0,.55)); P.append(c); P.append(sph(.085,(.33+.02,-.43+sw,1.08),iron,(1,.7,1))); bpy.ops.mesh.primitive_torus_add(major_radius=.42,minor_radius=.014,location=(.33,-.40+sw,1.08),rotation=(math.pi/2,0,.55)); c=bpy.context.object; c.data.materials.append(iron); P.append(c)
+            sh=mat('sh%d'%v,((.32,.035,.02),(.45,.33,.10),(.05,.10,.14))[v],.6); c=cyl(.42,.03,(.33,-.49+sw,1.08),sh,(math.pi/2,0,.55)); P.append(c); P.append(sph(.085,(.33+.02,-.52+sw,1.08),iron,(1,.7,1))); bpy.ops.mesh.primitive_torus_add(major_radius=.42,minor_radius=.014,location=(.33,-.49+sw,1.08),rotation=(math.pi/2,0,.55)); c=bpy.context.object; c.data.materials.append(iron); P.append(c)
             bpy.context.view_layer.update()
             for i,o in enumerate(P): o.parent=e; o['i']=40+i
-            e.location=(0,-700,0); ph.append(e)
+            ground_lock(e); e.location=(0,-700,0); ph.append(e)
         WK.append(ph)
     random.seed(4); W=[]
     for i,(x,y) in enumerate(((-.7,5.6),(1.0,7.2),(-2.3,8.4),(2.8,9.6),(.2,11),(-3.8,12.4),(4.6,13),(-1.4,14.5),(2.0,15.6),(-5.6,16.5),(6.6,17),(.6,18.5))): v=i%3; W.append((copies(WK[v][0],(x,y,.1),random.uniform(-.1,.1)),v,random.randrange(NP),y))
@@ -105,7 +111,7 @@ def warriors():
     def fr(t):
         for e,v,p,y in W:
             for c,sc in zip(sorted(e.children,key=lambda o:o['i']),sorted(WK[v][(p+int(round(t*12)))%NP].children,key=lambda o:o['i'])): c.data=sc.data; c.matrix_local=sc.matrix_local.copy()
-            e.location.y=y-1.15*t
+            e.location.y=y-1.15*t; e.location.z=gz(e.location.x,e.location.y)-.012
         C.location.y=.4-.35*t
     return fr
 def grave():
@@ -183,7 +189,7 @@ def temple():
     for v in range(4):
         WK.append([person(walk(2*math.pi*k/NP,33,18),male=0. if v%2 else 1.,top=cols[v],skirt=cols[v],skirtlen=.52,hood=cols[(v+3)%6] if v!=2 else None,long=(v==2),seed=160+v,skin=(.42,.25,.16),shoes=(.10,.06,.03),sub=0) for k in range(NP)])
     for q in WK:
-        for e in q: e.location=(0,-700,0)
+        for e in q: ground_lock(e,True); e.location=(0,-700,0)
     W=[]
     for i in range(105):
         y=random.uniform(3.6,34)**1.0; x=random.uniform(-3.5,3.5)

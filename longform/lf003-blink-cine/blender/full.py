@@ -23,12 +23,13 @@ def wd(c,s,word,n=1,o=-.08):
         if x['w'].lower().strip('.,?!…"').startswith(word.lower()): k+=1
         if k==n and x['w'].lower().strip('.,?!…"').startswith(word.lower()): return w(c,s,i,o)
     raise KeyError((c,s,word))
+EASE_={(11,9):.90,(11,17):.90,(15,41):.88}   # these three were spoken fast in the take
 def voice():
     sr=24000; out=np.zeros(int(sr*TOTAL)+sr); cache={}
     for c in CH:
         a,r0=sf.read(f'{R}/out/lf003-c{c}/voice.wav'); a=a.mean(1) if a.ndim>1 else a; assert r0==sr
         for q in TM[c]:
-            p,sp=POS[c,q['i']]; s=a[max(0,int((q['start']-.03)*sr)):int((q['end']+.20)*sr)].copy(); n=int(.02*sr); s[:n]*=np.linspace(0,1,n); s[-n*4:]*=np.linspace(1,0,n*4); sf.write('/tmp/b/_s.wav',s,sr); subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/b/_s.wav','-af',f'atempo={sp}','/tmp/b/_t.wav'],check=True); s,_=sf.read('/tmp/b/_t.wav'); i=int((p-.03/sp)*sr); out[i:i+len(s)]+=s
+            p,sp=POS[c,q['i']]; s=a[max(0,int((q['start']-.03)*sr)):int((q['end']+.20)*sr)].copy(); n=int(.02*sr); s[:n]*=np.linspace(0,1,n); s[-n*4:]*=np.linspace(1,0,n*4); sf.write('/tmp/b/_s.wav',s,sr); subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/b/_s.wav','-af',f'atempo={sp*EASE_.get((c,q["i"]),1.):.4f}','/tmp/b/_t.wav'],check=True); s,_=sf.read('/tmp/b/_t.wav'); i=int((p-.03/sp)*sr); out[i:i+len(s)]+=s
     sf.write('/tmp/b/voice_full.wav',out[:int(sr*TOTAL)],sr)
 # ---------------- the cut
 C=[]
@@ -83,7 +84,7 @@ while q:
 LENS=dict(foot=58,tennis=30,sick=33,germs=38,plague=38,pills=50,trench=26,candles=30,grave=52,monk=44,bath=34,under=30,coin=52,pilate=36,beak=30,beak0=30,tracks=33,slip=36,ghost=28,alone=40,out=30,wide=27,man=44,feed=38,bones=40,rain=30,wave=27,fish=32,burrow=50,impact=40,ice=38,crash=34,moon=50,icew=25,crack=26,cell=30,roof=27,chest=52,hyd=30)
 EXP=dict(sick=1.8,trench=1.9,monk=1.5,bath=1.3,beak=2.,beak0=2.,out=1.5,roof=1.5,chest=1.25,pills=.8,feed=1.25,burrow=1.25,street=1.,warriors=1.,temple=.9,walk=1.05,sloth=1.15,alone=1.05,arctic=.92,log=1.05,fly=1.05)
 ANIM={'viking','giza','london','dino','street','warriors','temple','arctic','walk','sloth','log','fly'}
-SCL=dict(coin=.004,grave=.05,comb=.05,burrow=.03,foot=.12,pills=.10,tracks=.25,slip=.25,ghost=.3,man=.13,feed=.16,bones=.2,monk=.3,chest=.25,fish=.35,cell=.4,germs=1.,plague=1.,hyd=1.2,impact=3.,ice=3.,crash=4.,moon=2.,candles=.22,under=.4,crack=.6,sick=.4,bath=.35,wide=.22,beak=.4,beak0=.6)
+SCL=dict(coin=.004,grave=.05,comb=.05,burrow=.03,foot=.12,pills=.10,tracks=.25,slip=.25,ghost=.3,man=.13,feed=.16,bones=.2,monk=.14,chest=.25,fish=.35,cell=.4,germs=1.,plague=1.,hyd=1.2,impact=3.,ice=3.,crash=4.,moon=2.,candles=.22,under=.4,crack=.6,sick=.4,bath=.35,wide=.22,beak=.4,beak0=.6)
 RP=lambda n:'P/'+n
 FIRE={'wide','man','feed','out','monk','bath','trench','beak','beak0','candles'}
 SP2=Dust(300,(11,7,12),11); SN=Dust(500,(16,9,16),12)
@@ -112,7 +113,7 @@ def frame_raw(n,k,lt,t):
             if n in('street','temple'): DU.draw(c,t,(.10,.05,-.1),27,(.55,.42,.26),.005)
             if n=='arctic': SN.draw(c,t,(-1.6,-.55,-.3),31,(.55,.55,.60),.007,.5)
             if n in('log','fly'): DU.draw(c,t,(.06,.05,0),30,(.42,.42,.20),.004,.35)
-        if k.get('quake'): px+=.006*math.sin(t*41)+.004*math.sin(t*67); py+=.007*math.sin(t*53+1)
+        if k.get('quake'): q_=sm(0,1.2,lt); px+=q_*(.0011*math.sin(t*23)+.0007*math.sin(t*31+2)); py+=q_*(.0015*math.sin(t*27+1)+.0006*math.sin(t*37))
         if z!=1. or px or py: c=crop(c,.5+px,.5+py,z)
         return c
     if n=='molten': c=world('molten',min(tt,2.6)+.0); return crop(c,.5+px,.5+py,z) if z!=1. or px or py else c
@@ -120,6 +121,8 @@ def frame_raw(n,k,lt,t):
         c=tv(n,23 if n=='bed' else 35,t,(0,0,0),1.03*z*(1+.02*o),(px*.9,py*.9)); return c
     if n in LENS or n=='comb':
         lens=LENS.get(n,70); P_=plate(RP(n) if n!='comb' else 'comb',lens)
+        if n=='man' and 'manfix' not in _p:   # a speck of skin through the sleeve, covered with the cloth just below it
+            yy,xx=np.mgrid[478:510,646:676].astype(np.float32); m=np.clip(1.6-np.sqrt(((xx-661)/8)**2+((yy-494)/11)**2),0,1)[...,None]; P_.c[478:510,646:676]=P_.c[478:510,646:676]*(1-m)+P_.c[504:536,646:676]*m; _p['manfix']=1
         if n=='candles':   # one flame after another goes out: two renders of the same field, mixed flame by flame
             if 'cnd' not in _p:
                 B_=load('/tmp/b/P/candles2')[0]; A_=P_.c.copy(); q_,lb,st,_=cv2.connectedComponentsWithStats((A_.max(-1)>2.2).astype(np.uint8),connectivity=8); r_=np.random.RandomState(4).rand(q_).astype(np.float32); r_[0]=0; k7=cv2.dilate(r_[lb],np.ones((9,9))); _p['cnd']=(A_,B_,k7,cv2.GaussianBlur((k7>0).astype(np.float32),(0,0),1.5))
@@ -193,17 +196,17 @@ def X_(kind,a,b,*r): TX.append((kind,a,b,r))
 card_=lambda a,d,p,y,cy=.80: X_('card',a,a+d,p,y,cy); big_=lambda a,b,parts,cy=.80,size=130: X_('big',a,b,parts,cy,size)
 card_(w(11,4,2,.0),4.2,'YOUR BEDROOM','TONIGHT, 11:58 PM',.135)
 big_(w(11,2)+.1,wd(11,2,'Every',1,-.1),[('One',0),('rule',1)],.84,120)
-big_(wd(11,5,'hundred',1,-.3),wd(11,5,'Blink',1,-.05),[('100',1),('years',0)]); big_(wd(11,5,'seven'),wd(11,5,'Then',1,-.05),[('677',1),('years',0)]); big_(wd(11,5,'thousands'),wd(11,5,'Then',2,-.05),[('Thousands',1)],.115); big_(wd(11,5,'millions'),e(11,5,.1),[('Millions',1)],.15)
+big_(wd(11,5,'hundred',1,-.3),wd(11,5,'Blink',2,-.05),[('100',1),('years',0)]); big_(wd(11,5,'seven'),wd(11,5,'Then',1,-.05),[('677',1),('years',0)]); big_(wd(11,5,'thousands'),wd(11,5,'Then',2,-.05),[('Thousands',1)],.115); big_(wd(11,5,'millions'),e(11,5,.1),[('Millions',1)],.15)
 card_(w(11,6,3),1.9,'COAST OF ENGLAND','AD 876',.80); card_(wd(11,6,'year',1,-.4),1.6,'LONDON, ENGLAND','AD 1349',.17); big_(wd(11,6,'one'),e(11,6),[('1',1),('question',0)],.84); big_(w(11,9)+.3,e(11,9,.3),[('Find',0),('it',1)],.14,120)
 A0=lambda c,s:e(c,s)+JD-.02
-card_(A0(11,10),3.4,'AN AMERICAN STREET','1926',.84); big_(wd(11,13,'cars'),e(11,14),[('Cars',1),('or',0),('shoes?',1)],.84); big_(wd(11,15,'sixteen'),wd(11,15,'And'),[('16',1),('years old',0)],.14); big_(wd(11,17,'week',1,-.2),e(11,17,.3),[('1',1),('week',0)],.86); big_(wd(11,18,'penicillin'),e(11,18),[('Penicillin:',0),('1928',1)],.14,110)
+card_(A0(11,10),3.4,'AN AMERICAN STREET','1926',.84); big_(wd(11,13,'cars'),e(11,14),[('Cars',1),('or',0),('shoes?',1)],.84); big_(wd(11,15,'sixteen',1,-.24),wd(11,15,'And'),[('16',1),('years old',0)],.14); big_(wd(11,17,'week',1,-.2),e(11,17,.3),[('1',1),('week',0)],.86); big_(wd(11,18,'penicillin'),e(11,18),[('Penicillin:',0),('1928',1)],.14,110)
 card_(A0(11,21),3.6,'LONDON, ENGLAND','AD 1349',.15); big_(wd(12,3,'plague'),e(12,3,.25),[('The',0),('plague',1)],.14); big_(wd(12,4,'Where'),e(12,5),[('Where',0),('is he?',1)],.14); big_(wd(12,6,'almost'),e(12,6,.3),[('300',1),('years too early',0)],.14,110); big_(wd(12,7,'bacterium'),wd(12,7,'And'),[('Yersinia pestis',1)],.86,100); big_(wd(12,8,'seven',1,-.2),e(12,8,.2),[('700+',1),('people',0)],.14); big_(wd(12,9,'thirty',1,-.1),e(12,9,.4),[('30 to 50%',1),('of Europe',0)],.14,120)
-card_(A0(12,11),3.8,'COAST OF ENGLAND','AD 876',.80); big_(wd(12,16,'Vikings',1,0),wd(12,16,'And'),[('Vikings',1)],.14,140); big_(wd(12,16,'What'),e(12,17),[('What',0),('is it?',1)],.14); big_(w(12,20,1),wd(12,20,'They'),[('A comb',1)],.87,120); big_(wd(12,21,'Saturday'),e(12,21,-1.6),[('Every',0),('Saturday',1)],.14,110)
-card_(A0(12,23),4.,'JERUSALEM','2,000 YEARS AGO',.15); big_(wd(12,25,'who'),e(12,26),[('Who',0),('built this?',1)],.88,115); big_(wd(12,27,'hundred',1,-.3),wd(12,27,'The'),[('100+',1),('coins',0)],.88,115); big_(wd(12,27,'thirty',1,-.2),e(12,28),[('AD',0),('31',1)],.13,130); big_(wd(12,29,'Pontius'),e(12,29,.3),[('Pontius',0),('Pilate',1)],.88,125)
-card_(A0(12,32),4.2,'GIZA, EGYPT','4,500 YEARS AGO',.125); big_(wd(13,3,'thirty',1,-.2),e(13,3,.3),[('3,800',1),('years',0)],.88,120); big_(wd(13,4,'Dinosaurs'),e(13,5),[('Dinosaurs',0),('or',0),('mammoths?',1)],.86,105); big_(w(13,8)+.3,wd(13,8,'They'),[('Alive',1)],.13,130)
+card_(A0(12,11),3.8,'COAST OF ENGLAND','AD 876',.80); big_(wd(12,16,'Vikings',1,0),wd(12,16,'And'),[('Vikings',1)],.14,140); big_(wd(12,16,'What'),e(12,17),[('What',0),('is it?',1)],.14); big_(w(12,20,0,-.12),wd(12,20,'They'),[('A comb',1)],.87,120); big_(wd(12,21,'Saturday'),e(12,21,-1.6),[('Every',0),('Saturday',1)],.14,110)
+card_(A0(12,23),4.,'JERUSALEM','2,000 YEARS AGO',.15); big_(wd(12,25,'who'),e(12,26),[('Who',0),('built this?',1)],.88,115); big_(wd(12,27,'hundred',1,-.3),wd(12,27,'newest',1,-.3),[('100+',1),('coins',0)],.88,115); big_(wd(12,27,'thirty',1,-.2),e(12,28),[('AD',0),('31',1)],.13,130); big_(wd(12,29,'Pontius'),e(12,29,.3),[('Pontius',0),('Pilate',1)],.88,125)
+card_(A0(12,32),4.2,'GIZA, EGYPT','4,500 YEARS AGO',.125); big_(wd(13,3,'thirty',1,-.2),e(13,3,.3),[('3,800',1),('years',0)],.105,115); big_(wd(13,4,'Dinosaurs'),e(13,5),[('Dinosaurs',0),('or',0),('mammoths?',1)],.86,105); big_(w(13,8)+.3,wd(13,8,'They'),[('Alive',1)],.13,130)
 card_(A0(13,9),4.2,'NEW MEXICO','10,000+ YEARS AGO',.15); big_(wd(13,14,'almost'),e(13,14,.2),[('Almost',0),('1 mile',1)],.14,115)
 card_(A0(13,22),4.2,'MOUNTAINS OF IRAQ','50,000 YEARS AGO',.14); big_(wd(14,3,'Neanderthals'),wd(14,3,'So'),[('Neanderthals',1)],.14,120); big_(wd(14,3,'are'),e(14,4),[('In',0),('danger?',1)],.14,120)
-card_(A0(14,11),4.4,'NORTH DAKOTA','66 MILLION YEARS AGO',.14); big_(wd(14,14,'asteroid'),e(14,15),[('Where is',0),('the asteroid?',1)],.88,105); big_(wd(14,16,'hundred',1,-.4),wd(14,16,'A'),[('2,200',1),('miles away',0)],.88,110); big_(wd(14,19,'glass'),wd(14,19,'Rock'),[('Glass',1)],.14,140); big_(wd(14,21,'half',1,-.2),wd(14,21,'Three'),[('30',1),('minutes',0)],.14,115); big_(wd(14,21,'Three'),e(14,21,.2),[('3',1),('out of',0),('4',1),('species',0)],.5,150)
+card_(A0(14,11),4.4,'NORTH DAKOTA','66 MILLION YEARS AGO',.14); big_(wd(14,14,'asteroid'),e(14,15),[('Where is',0),('the asteroid?',1)],.88,105); big_(wd(14,16,'hundred',1,-.4),wd(14,16,'rock',1,-.3),[('2,200',1),('miles away',0)],.88,110); big_(wd(14,19,'glass'),wd(14,19,'Rock'),[('Glass',1)],.14,140); big_(wd(14,21,'half',1,-.2),wd(14,21,'Three'),[('30',1),('minutes',0)],.14,115); big_(wd(14,21,'Three'),e(14,21,.2),[('3',1),('out of',0),('4',1),('species',0)],.5,150)
 card_(A0(14,25),4.,'A SWAMP NEAR THE EQUATOR','300 MILLION YEARS AGO',.14); big_(wd(15,3,'two',1,-.2),e(15,3,.1),[('2+ feet',1),('across',0)],.88,115)
 for i,n in enumerate('321'): big_(e(15,5,.10+i*.62),e(15,5,.10+i*.62+.60),[(n,1)],.16,190)
 card_(w(15,13,2),4.4,'PLANET EARTH','700 MILLION YEARS AGO',.84); big_(wd(15,13,'fifty',1,-.1),e(15,13),[('56 million',1),('years of ice',0)],.86,105); big_(w(15,14)+.5,e(15,15),[('Anything',0),('alive?',1)],.86,115)

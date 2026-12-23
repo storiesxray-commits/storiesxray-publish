@@ -11,6 +11,8 @@ def audit(step, seconds, fps=12, max_people=14):
     for im in bpy.data.images:
         if im.source=="FILE" and not im.packed_file and im.users and not os.path.exists(bpy.path.abspath(im.filepath)): add("MISSING_IMAGE","critical",0,im.filepath,im.name)
     if not any(o.type=="LIGHT" for o in bpy.data.objects) and not sc.world: add("NO_LIGHT","critical",0,"no lights and no world")
+    if callable(step): step(0.)
+    bpy.context.view_layer.update()
     vis=lambda o:o.type=="MESH" and not o.hide_render and o.matrix_world.translation.y>-90
     for o in bpy.data.objects:
         if vis(o) and o.data and len(o.data.polygons) and not any(m for m in o.data.materials): add("NO_MATERIAL","major",0,"default grey surface",o.name)
@@ -47,14 +49,15 @@ def audit(step, seconds, fps=12, max_people=14):
     for nm,L in feet.items():
         e=bpy.data.objects[nm]; own={c.name for c in e.children}; gap=[]
         for i,(lo,_) in enumerate(L[:1]+L[-1:]):
-            s=Vector((lo[0],lo[1],lo[2]+.02)); z=None
-            for _ in range(12):
-                h,l,_,_,ob,_=sc.ray_cast(dg,s,Vector((0,0,-1)))
+            s=Vector((lo[0],lo[1],lo[2]+.60)); z=None   # from knee height, ignoring the person: finds the floor even when a foot is sunk in it
+            for _ in range(40):
+                h,l,nn,_,ob,_=sc.ray_cast(dg,s,Vector((0,0,-1)))
                 if not h: break
-                if ob.name not in own and not ob.name.startswith(("body","top","skirt","pants","shoe","hood")): z=l.z; break
-                s=l-Vector((0,0,.001))
+                if ob.name not in own and nn.z>.35 and not ob.name.startswith(("body","top","skirt","pants","shoe","hood","hair","cap","hr","bh","i.")): z=l.z; break
+                s=l-Vector((0,0,.002))
             if z is not None: gap.append(lo[2]-z)
-        if gap and max(gap)>.09: add("FLOATING_FEET","critical",0,f"feet {max(gap)*100:.0f} cm above the ground",nm)
+        if gap and max(gap)>.09: add("FLOATING_FEET","critical",0,f"feet {max(gap)*100:.0f} cm above the ground at {tuple(round(float(q),1) for q in L[0][0])}",nm)
+        if gap and min(gap)<-.09: add("FOOT_SUNK","major",0,f"feet {-min(gap)*100:.0f} cm under the ground at {tuple(round(float(q),1) for q in L[0][0])}",nm)
     return dict(findings=F,stats=dict(frames=n+1,objects=len(bpy.data.objects),people_checked=len(people),camera_path_m=round(float(np.linalg.norm(v,axis=1).sum()/fps),3) if len(v) else 0,camera_speed_max=round(float(np.linalg.norm(v,axis=1).max()),3) if len(v) else 0,not_checked=["cloth against body","fingers against objects","foot slide on moving ground"]))
 if __name__=="__main__":
     sys.path.insert(0,sys.argv[1]); mod,fn=sys.argv[2].split("."); m=importlib.import_module(mod); f=getattr(m,fn)(*sys.argv[5:]); r=audit(f,float(sys.argv[3])); json.dump(r,open(sys.argv[4],"w"),indent=1); print(sys.argv[2],sys.argv[5:],"|",len(r["findings"]),"findings",r["stats"]); [print("  ",q["severity"],q["code"],q["object"],q["msg"]) for q in r["findings"][:12]]

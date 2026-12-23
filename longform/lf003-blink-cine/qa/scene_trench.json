@@ -1,0 +1,24 @@
+{
+ "findings": [
+  {
+   "code": "FOOT_SUNK",
+   "severity": "major",
+   "frame": 0,
+   "t": 0.0,
+   "object": "person.001",
+   "msg": "feet 10 cm under the ground at (3.8, 15.2, 0.3)"
+  }
+ ],
+ "stats": {
+  "frames": 2,
+  "objects": 526,
+  "people_checked": 3,
+  "camera_path_m": 0.0,
+  "camera_speed_max": 0.0,
+  "not_checked": [
+   "cloth against body",
+   "fingers against objects",
+   "foot slide on moving ground"
+  ]
+ }
+}

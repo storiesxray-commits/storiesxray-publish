@@ -1,13 +1,109 @@
-{"_": "Every defect ever found in a Blender film, its cause and the test that now catches it. Add one entry per new kind of defect (cine.py learn).",
+{
+ "_": "Every defect ever found in a Blender film, its cause and the test that now catches it. Add one entry per new kind of defect (cine.py learn).",
  "errors": [
-  {"id": "E001", "film": "lf003", "defect": "The Giza crew floated above the sand", "cause": "the ray that looks for the ground hit the person itself", "fix": "analytic ground height", "test": "scene_audit FLOATING_FEET"},
-  {"id": "E002", "film": "lf003", "defect": "Black blobs where candles went out", "cause": "a dark mask painted over the flames", "fix": "second render with those flames off, mixed flame by flame", "test": "independent review (art)"},
-  {"id": "E003", "film": "lf003", "defect": "A title from one place stayed on screen over the next place", "cause": "fixed title length", "fix": "titles end at the cut", "test": "film plan TITLE_OVER_CUT"},
-  {"id": "E004", "film": "lf003", "defect": "The same action played at different speeds from shot to shot", "cause": "each shot stretched its animation to its own length", "fix": "one speed per place", "test": "film plan SPEED_MISMATCH"},
-  {"id": "E005", "film": "lf003", "defect": "The insect landed again in every shot", "cause": "offset reset to zero when a shot was longer than the animation", "fix": "later shots start after the landing", "test": "film plan ACTION_RESTART"},
-  {"id": "E006", "film": "lf003", "defect": "Renders missing after the machine ran out of memory", "cause": "three heavy programs at once; the queue marked the killed job as done", "fix": "queue checks the frames, off-screen copies are hidden", "test": "film plan RENDER_INCOMPLETE"},
-  {"id": "E007", "film": "lf003", "defect": "Hair looked like moulded plastic", "cause": "hair was one solid mesh", "fix": "thousands of strands with gravity", "test": "independent review (character)"},
-  {"id": "E008", "film": "lf002", "defect": "The encoder clipped the sound (+3.6 dBFS)", "cause": "AAC noise shaping at 160 kbps", "fix": "256 kbps, TNS and PNS off", "test": "audio_audit TRUE_PEAK"},
-  {"id": "E009", "film": "lf003", "defect": "Two shots of the same place cut together looked like a jump", "cause": "hard cut with a small change of framing", "fix": "the camera moves without cutting", "test": "film plan JUMP_CUT"},
-  {"id": "E010", "film": "lf003", "defect": "Voices and opening felt rushed", "cause": "takes sped up 17 % and shots under one second", "fix": "natural speed with pauses", "test": "audio_audit FAST_SPEECH, film plan SHOT_TOO_SHORT"}
- ]}
+  {
+   "id": "E001",
+   "film": "lf003",
+   "defect": "The Giza crew floated above the sand",
+   "cause": "the ray that looks for the ground hit the person itself",
+   "fix": "analytic ground height",
+   "test": "scene_audit FLOATING_FEET"
+  },
+  {
+   "id": "E002",
+   "film": "lf003",
+   "defect": "Black blobs where candles went out",
+   "cause": "a dark mask painted over the flames",
+   "fix": "second render with those flames off, mixed flame by flame",
+   "test": "independent review (art)"
+  },
+  {
+   "id": "E003",
+   "film": "lf003",
+   "defect": "A title from one place stayed on screen over the next place",
+   "cause": "fixed title length",
+   "fix": "titles end at the cut",
+   "test": "film plan TITLE_OVER_CUT"
+  },
+  {
+   "id": "E004",
+   "film": "lf003",
+   "defect": "The same action played at different speeds from shot to shot",
+   "cause": "each shot stretched its animation to its own length",
+   "fix": "one speed per place",
+   "test": "film plan SPEED_MISMATCH"
+  },
+  {
+   "id": "E005",
+   "film": "lf003",
+   "defect": "The insect landed again in every shot",
+   "cause": "offset reset to zero when a shot was longer than the animation",
+   "fix": "later shots start after the landing",
+   "test": "film plan ACTION_RESTART"
+  },
+  {
+   "id": "E006",
+   "film": "lf003",
+   "defect": "Renders missing after the machine ran out of memory",
+   "cause": "three heavy programs at once; the queue marked the killed job as done",
+   "fix": "queue checks the frames, off-screen copies are hidden",
+   "test": "film plan RENDER_INCOMPLETE"
+  },
+  {
+   "id": "E007",
+   "film": "lf003",
+   "defect": "Hair looked like moulded plastic",
+   "cause": "hair was one solid mesh",
+   "fix": "thousands of strands with gravity",
+   "test": "independent review (character)"
+  },
+  {
+   "id": "E008",
+   "film": "lf002",
+   "defect": "The encoder clipped the sound (+3.6 dBFS)",
+   "cause": "AAC noise shaping at 160 kbps",
+   "fix": "256 kbps, TNS and PNS off",
+   "test": "audio_audit TRUE_PEAK"
+  },
+  {
+   "id": "E009",
+   "film": "lf003",
+   "defect": "Two shots of the same place cut together looked like a jump",
+   "cause": "hard cut with a small change of framing",
+   "fix": "the camera moves without cutting",
+   "test": "film plan JUMP_CUT"
+  },
+  {
+   "id": "E010",
+   "film": "lf003",
+   "defect": "Voices and opening felt rushed",
+   "cause": "takes sped up 17 % and shots under one second",
+   "fix": "natural speed with pauses",
+   "test": "audio_audit FAST_SPEECH, film plan SHOT_TOO_SHORT"
+  },
+  {
+   "id": "E011",
+   "film": "lf003",
+   "defect": "Walkers hovered up to 12 cm at the widest point of each step",
+   "cause": "the walk cycle kept the hips at one height",
+   "fix": "ground_lock: the lowest foot touches the floor in every phase",
+   "test": "scene_audit FLOATING_FEET"
+  },
+  {
+   "id": "E012",
+   "film": "lf003",
+   "defect": "Fingers came through the shields",
+   "cause": "shield placed on top of the hand",
+   "fix": "shield 9 cm in front of the arm",
+   "test": "independent review (animation)"
+  },
+  {
+   "id": "E013",
+   "film": "lf003",
+   "defect": "Three titles never appeared",
+   "cause": "the end word was searched by its first letters and matched an earlier word",
+   "fix": "correct word, and the plan is measured",
+   "test": "text_audit TEXT_TOO_SHORT"
+  }
+ ]
+}
