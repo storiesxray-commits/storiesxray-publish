@@ -128,6 +128,62 @@
    "cause": "the frame was panned past the edge of the render",
    "fix": "tighter framing",
    "test": "film_audit EDGE_BAND"
+  },
+  {
+   "id": "E017",
+   "film": "lf003",
+   "defect": "Mirrored picture at the edge of a pushed-in shot",
+   "cause": "the crop asked for more than the render holds and the border was reflected",
+   "fix": "crop() clamps the framing inside the render",
+   "test": "film.crop clamp + independent review (camera)"
+  },
+  {
+   "id": "E018",
+   "film": "lf003",
+   "defect": "Both hands visible while the voice says one arm is gone",
+   "cause": "a pose change moved the arm out of the amputation box",
+   "fix": "loop found on the arm itself, island test, hide wrap",
+   "test": "close crop of every body part named by the voice, before the render"
+  },
+  {
+   "id": "E019",
+   "film": "lf003",
+   "defect": "Rounded arm stump read as something else from the front",
+   "cause": "bare skin capsule",
+   "fix": "covered with a tied hide wrap",
+   "test": "look at every close-up from the camera, not from the side"
+  },
+  {
+   "id": "E020",
+   "film": "lf003",
+   "defect": "Animals grazing calmly in front of a giant wave, then alive in the next shot",
+   "cause": "loop animation reused for a unique event",
+   "fix": "heads go up and stay up; the wave is never shown again",
+   "test": "continuity review (director)"
+  },
+  {
+   "id": "E021",
+   "film": "lf003",
+   "defect": "Forward strands of hair looked like a visor in profile",
+   "cause": "strands had no limit in front of the forehead",
+   "fix": "strands clamped to the forehead plane",
+   "test": "profile crop of every head"
+  },
+  {
+   "id": "E022",
+   "film": "lf003",
+   "defect": "Stars shown before any star had formed",
+   "cause": "generic star layer reused",
+   "fix": "warm thinning gas",
+   "test": "science review against the narration, sentence by sentence"
+  },
+  {
+   "id": "E023",
+   "film": "lf003",
+   "defect": "Stale shot files reused after the timeline moved",
+   "cause": "files named by start frame",
+   "fix": "remap.py compares every property of a shot before reuse",
+   "test": "remap.py"
   }
  ]
 }
