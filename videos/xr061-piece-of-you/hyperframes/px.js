@@ -1,1 +1,1 @@
-window.XR061_PX={"k1_sneaker": [932, 819], "k5_tube": [540, 1089], "k11_sneaker": [883, 861]};
+window.XR061_PX={"k1_sneaker": [926, 824], "k11_sneaker": [882, 860], "k5_tube": [540, 1089], "k2_you": [557, 937], "k4_stay": [662, 1052], "k789_dna": [564, 873]};

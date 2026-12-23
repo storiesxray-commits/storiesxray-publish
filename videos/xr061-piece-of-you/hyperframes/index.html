@@ -23,6 +23,7 @@
       <defs>
         <filter id="mglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         <filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="14"/></filter>
+        <radialGradient id="lensG" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#86E8DB" stop-opacity="0"/><stop offset=".92" stop-color="#86E8DB" stop-opacity=".22"/><stop offset="1" stop-color="#86E8DB" stop-opacity=".5"/></radialGradient>
         <linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86E8DB" stop-opacity="0"/><stop offset="1" stop-color="#86E8DB" stop-opacity=".22"/></linearGradient>
       </defs>
     </svg>
@@ -62,10 +63,16 @@
       // PX = screen positions measured from the Blender cameras (engine/blender/chimera.py, see videos/xr061-piece-of-you/px.json)
       const PX = window.XR061_PX || { k1_sneaker: [700, 1120], k5_tube: [540, 1050], k11_sneaker: [640, 1180] };
       const MINT = "#86E8DB", AMBER = "#FFB877";
+      // X-ray lock-on: the Mint layer finds the son's cell on the words that name it [id, start, PX key, final radius]
+      const LOCKS = [["lk1", H.inside - 0.05, "k2_you", 100], ["lk2", H.stay - 0.05, "k4_stay", 58], ["lk3", H.n27 - 0.15, "k5_tube", 38], ["lk4", H.dna - 0.1, "k789_dna", 30]];
+      // X-ray scans over the brain: 'looked inside' (down) and '63 percent' (up)  [id, start, duration, direction]
+      const SCANS = [["sc1", 25.15, 1.3, 1], ["sc2", H.n63 - 0.2, 1.2, -1]];
       X.put("xr", `
         <g id="scan1" opacity="0"><rect id="scan1r" x="0" y="0" width="1080" height="170" fill="url(#scanG)"/><rect id="scan1l" x="0" y="0" width="1080" height="4" fill="${MINT}" filter="url(#mglow)"/></g>
         <g id="cell1" opacity="0"><circle cx="${PX.k1_sneaker[0]}" cy="${PX.k1_sneaker[1]}" r="70" fill="${MINT}" opacity=".45" filter="url(#soft)"/><circle id="cell1c" cx="${PX.k1_sneaker[0]}" cy="${PX.k1_sneaker[1]}" r="11" fill="${MINT}" filter="url(#mglow)"/></g>
-        <g id="tube" opacity="0"><circle id="tuber" cx="${PX.k5_tube[0]}" cy="${PX.k5_tube[1]}" r="40" fill="none" stroke="${MINT}" stroke-width="3" filter="url(#mglow)"/><circle cx="${PX.k5_tube[0]}" cy="${PX.k5_tube[1]}" r="7" fill="${MINT}" filter="url(#mglow)"/></g>
+        ${LOCKS.map(([id, t0, key, r1]) => `<g id="${id}" opacity="0"><circle id="${id}f" cx="${PX[key][0]}" cy="${PX[key][1]}" r="500" fill="url(#lensG)"/><circle id="${id}c" cx="${PX[key][0]}" cy="${PX[key][1]}" r="500" fill="none" stroke="${MINT}" stroke-width="3.5" filter="url(#mglow)"/>
+          ${[0, 90, 180, 270].map((a) => `<rect class="${id}t" x="${PX[key][0] - 2}" y="${PX[key][1] - r1 - 30}" width="4" height="18" fill="${MINT}" transform="rotate(${a} ${PX[key][0]} ${PX[key][1]})"/>`).join("")}</g>`).join("")}
+        ${SCANS.map(([id]) => `<g id="${id}" opacity="0"><rect id="${id}r" x="0" y="0" width="1080" height="170" fill="url(#scanG)"/><rect id="${id}l" x="0" y="0" width="1080" height="4" fill="${MINT}" filter="url(#mglow)"/></g>`).join("")}
         <g id="scan2" opacity="0"><rect id="scan2r" x="0" y="0" width="1080" height="170" fill="url(#scanG)"/><rect id="scan2l" x="0" y="0" width="1080" height="4" fill="${MINT}" filter="url(#mglow)"/></g>
         <g id="cell2" opacity="0"><circle cx="${PX.k11_sneaker[0]}" cy="${PX.k11_sneaker[1]}" r="64" fill="${AMBER}" opacity=".45" filter="url(#soft)"/><circle id="cell2c" cx="${PX.k11_sneaker[0]}" cy="${PX.k11_sneaker[1]}" r="9" fill="${AMBER}" filter="url(#mglow)"/></g>`);
 
@@ -73,12 +80,21 @@
         // dissolves: each clip fades in over its own head; the one under it keeps playing (clips carry a 0.3 s tail)
         S.forEach(([id, st, len, fade], i) => { const el = document.getElementById("v" + id); if (!el) return;
           el.style.opacity = fade ? sm(st, st + fade, t).toFixed(3) : (t >= st ? 1 : 0); });
+        // Echo Frame: the Blender camera settles at the end of its move; a slow push that keeps gaining speed carries the
+        // last seconds so the picture never stands still before the loop back to frame 0
+        { const q = cl((t - 38.5) / 2.4, 0, 1); const v11 = document.getElementById("vk11"); if (v11) v11.style.transform = `scale(${(1 + 0.03 * q * q).toFixed(4)})`; }
         // S1 -> S2: the X-ray scan runs down the table and finds a Mint cell in his sneaker; cut inside her blood on 'My son'
         const s1 = sm(2.55, 3.85, t); A("scan1", "opacity", (t > 2.5 && t < 4.0 ? 1 : 0)); A("scan1l", "y", (1920 * s1 - 2).toFixed(1));
         A("scan1r", "y", (1920 * s1 - 170).toFixed(1));
         const c1 = sm(3.05, 3.5, t) * (t < 4.0 ? 1 : 0); A("cell1", "opacity", c1.toFixed(3)); A("cell1c", "r", (13 + 3 * Math.sin(t * 7)).toFixed(2));
-        // S5: on '27', the X-ray ring finds one Mint cell in the blood sample
-        const tb = sm(H.n27 - 0.15, H.n27 + 0.25, t) * (1 - sm(19.0, 19.25, t)); A("tube", "opacity", tb.toFixed(3)); A("tuber", "r", (40 + 26 * (1 - sm(H.n27 - 0.15, H.n27 + 0.5, t))).toFixed(1));
+        // lock-on rings: shrink fast from a wide lens onto the cell, hold as a thin ring with ticks, fade
+        for (const [id, t0, key, r1] of LOCKS) { const u = cl((t - t0) / 0.42, 0, 1), e = 1 - Math.pow(1 - u, 3), r = 500 + (r1 - 500) * e;
+          const op = (t >= t0 ? 1 : 0) * (1 - sm(t0 + 1.5, t0 + 1.85, t)); A(id, "opacity", op.toFixed(3));
+          A(id + "c", "r", r.toFixed(1)); A(id + "f", "r", r.toFixed(1)); A(id + "f", "opacity", (1 - sm(t0 + 0.3, t0 + 0.6, t)).toFixed(3));
+          document.querySelectorAll("." + id + "t").forEach((el) => el.setAttribute("opacity", sm(t0 + 0.3, t0 + 0.5, t).toFixed(3))); }
+        for (const [id, t0, dur, dir] of SCANS) { const u = sm(t0, t0 + dur, t), y = dir > 0 ? 1920 * u : 1920 * (1 - u);
+          A(id, "opacity", (t > t0 && t < t0 + dur + 0.05 ? 1 : 0)); A(id + "l", "y", (y - 2).toFixed(1));
+          A(id + "r", "y", (dir > 0 ? y - 170 : y).toFixed(1)); A(id + "r", "transform", dir > 0 ? "" : `rotate(180 540 ${(y + 85).toFixed(1)})`); }
         // S11 (Echo Frame): a scan passes over the table again and finds a warm cell of the mother in his sneaker on 'you'
         const s2 = sm(H.still - 0.3, H.you + 0.1, t); A("scan2", "opacity", (t > H.still - 0.35 && t < H.you + 0.2 ? 1 : 0)); A("scan2l", "y", (1920 * s2 - 2).toFixed(1)); A("scan2r", "y", (1920 * s2 - 170).toFixed(1));
         A("cell2", "opacity", sm(H.you - 0.15, H.you + 0.2, t).toFixed(3)); A("cell2c", "r", (12 + 3 * Math.sin(t * 6)).toFixed(2));
