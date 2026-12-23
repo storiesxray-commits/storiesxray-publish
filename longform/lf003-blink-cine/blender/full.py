@@ -4,13 +4,13 @@ import film as F
 from film import *
 _p=F._p
 CH=[11,12,13,14,15]; TM={c:json.load(open(f'{R}/out/lf003-c{c}/timing.json'))['sentences'] for c in CH}; SC={c:json.load(open(f'{R}/videos/lf003-c{c}/script.json'))['sentences'] for c in CH}
-SP={'narrator':1.17,'you':1.08}
+SP={'narrator':1.05,'you':1.0}; XG={(11,2):1.75,(11,8):.35,(11,17):.5,(12,9):.4,(12,29):.4,(13,7):.4,(13,19):.4,(14,6):.3,(14,15):.4,(14,21):.4,(15,18):.4,(15,30):.5,(15,35):.5,(15,41):.5}   # breaths
 # a jump (closed eyes, the year counter) follows these sentences: (chunk, sentence): (from years, to years, label)
 JUMP={(11,10):(0,100,1),(11,21):(100,677,2),(12,11):(677,1150,3),(12,23):(1150,2000,4),(12,32):(2000,4500,5),(13,9):(4500,10000,6),(13,22):(10000,50000,7),(14,11):(50000,66e6,8),(14,25):(66e6,300e6,9),(15,11):(300e6,700e6,10),(15,18):(700e6,4.5e9,11),(15,24):(4.5e9,13.8e9,12)}
 JD=1.62; POS={}; t=.35
 for c in CH:
     for q,s in zip(TM[c],SC[c]):
-        i=q['i']; sp=SP['you' if len(s)>2 else 'narrator']; POS[c,i]=(t,sp); t+=(q['end']-q['start'])/sp+max(.14,s[1]*.60)
+        i=q['i']; sp=SP['you' if len(s)>2 else 'narrator']; POS[c,i]=(t,sp); t+=(q['end']-q['start'])/sp+max(.22,s[1]*.85)+XG.get((c,i),0)
         if (c,i) in JUMP: t+=JD-.45
 TOTAL=round(t+.6,2); F.TOTAL=TOTAL
 def w(c,s,k=0,o=0.):
@@ -36,10 +36,10 @@ def S(t,n,**k): C.append((t,n,k))
 def blink_eye(c,s): return dict(bk=w(c,s,-1,.10))
 # 11 opening
 S(0,'eye',r='bed',z=1.0,v=.045); S(w(11,2)-.1,'eye',r='viking',z=1.35,v=.10,bk=wd(11,2,'blinks',1,.02)); _t=wd(11,2,'blinks',1,.02)+.36
-MONT=[_t+i*.62 for i in range(5)]
+MONT=[_t+i*.88 for i in range(5)]
 for a,(n,o) in zip(MONT,(('viking',.3),('giza',.4),('london',.4),('dino',.6),('molten',1.))): S(a,n,o=o)
-S(max(w(11,3)-.12,MONT[-1]+.62),'bed'); BLK=MONT[1:]+[C[-1][0]]
-S(wd(11,4,'Tonight'),'bed',o=2.,z=1.3,p=(.12,.05)); S(wd(11,4,'left'),'tv',o=0); S(w(11,5)-.1,'eye',r='viking',z=1.2,v=.10,bk=wd(11,5,'blink',1,.02)); S(wd(11,5,'almost'),'london',o=0); S(wd(11,5,'thousands'),'giza',o=0); S(wd(11,5,'millions'),'dino',o=.3)
+S(max(w(11,3)-.12,MONT[-1]+.88),'bed'); BLK=MONT[1:]+[C[-1][0]]
+S(wd(11,4,'Tonight'),'bed',o=2.,z=1.3,p=(.12,.05)); S(wd(11,4,'left'),'tv',o=0); S(w(11,5)-.1,'eye',r='viking',z=1.2,v=.10,bk=wd(11,5,'blink',1,.02)); S(wd(11,5,'wake',1,.05),'street',o=.4); S(wd(11,5,'almost'),'london',o=0); S(wd(11,5,'thousands'),'giza',o=0); S(wd(11,5,'millions'),'dino',o=.3)
 S(w(11,6)-.1,'viking',o=0); S(wd(11,6,'year',1,-.5),'london',o=1.); S(wd(11,6,'question',1,-.7),'eye',r='dino',z=1.9,v=.16)
 S(w(11,7)-.1,'eye',r='bed',z=1.3,v=.14); S(w(11,8)-.1,'burst'); S(wd(11,8,'proof',1,-.2),'bed',o=1.); S(w(11,9)-.1,'bed',o=5.,slow=1); S(w(11,10)-.1,'eye',r='bed',z=1.05,v=.05,bk=w(11,10,-1,.05))
 # 1926
@@ -70,7 +70,16 @@ S(e(15,18)+JD-.25,'molten',o=0); S(w(15,20)-.1,'molten',o=1.,z=1.5,p=(-.08,.16))
 # the first light
 S(e(15,24)+JD-.25,'fog'); S(w(15,26)-.1,'fog',o=3.,z=1.15); S(wd(15,27,'Light'),'fog',o=4.5,z=1.55); S(wd(15,27,'three'),'fog',o=7.5,z=1.); S(wd(15,27,'cools',1,-.4),'clear'); S(w(15,28)-.1,'stars'); S(wd(15,28,'everywhere',1,-.3),'roof'); S(w(15,29)-.1,'bed',o=.5); S(wd(15,29,'Did'),'bed',o=4.,z=1.35,p=(.10,.02)); S(w(15,31)-.1,'tv',o=0); S(wd(15,31,'one',1,-.3),'snow'); S(wd(15,31,'landing',1,-.3),'roof',z=1.4,p=(.0,-.12)); S(w(15,32)-.1,'tv',o=1.5); S(w(15,33)-.1,'stars',o=4); S(w(15,36)-.1,'eye',r=None,z=1.3,v=.06); S(w(15,37)-.1,'eye',r=None,z=1.6,v=.05,bk=e(15,37,.05)); S(e(15,37)+.55,'black')
 S(w(15,38)-.75,'eyeopen'); S(w(15,39)-.1,'bed',o=0); S(w(15,40)-.1,'chest'); S(wd(15,40,'Most',1,-.1),'chest',z=1.3,p=(.0,.05)); S(wd(15,40,'hydrogen',1,-.35),'hyd'); S(wd(15,40,'Big',1,-.4),'stars',o=2.); S(w(15,41)-.1,'hyd',o=3); S(wd(15,41,'Part',1,-.1),'chest',z=1.15,o=2); S(w(15,42)-.1,'eye',r='bed',z=1.15,v=.05); S(w(15,43)-.1,'eye',r='bed',z=1.3,v=.05,bk=w(15,43,-1,.12)); S(e(15,43,.75),'black')
-C.sort(key=lambda q:q[0]); C=[c for i,c in enumerate(C) if i+1==len(C) or C[i+1][0]-c[0]>.12]
+C.sort(key=lambda q:q[0])
+HARD={'black','eyeopen','beakout','impact','crash'}
+_bk=set(round(b,3) for b in BLK)|{round(MONT[0],3)}
+def _short():
+    for i in range(1,len(C)-1):
+        d=C[i+1][0]-C[i][0]
+        if d<.95 and round(C[i][0],3) not in _bk and C[i][1] not in HARD and C[i+1][1]!='black': return i,d
+q=_short()
+while q:
+    i,d=q; print('merge',C[i][1],round(C[i][0],1),round(d,2),file=sys.stderr); C[i+1]=(C[i][0],)+C[i+1][1:] if C[i-1][1]!=C[i+1][1] and C[i][1]!='sloth' else C[i+1]; C.pop(i); q=_short()
 LENS=dict(foot=58,tennis=30,sick=33,germs=38,plague=38,pills=50,trench=26,candles=30,grave=52,monk=44,bath=34,under=30,coin=52,pilate=36,beak=30,beak0=30,tracks=33,slip=36,ghost=28,alone=40,out=30,wide=27,man=44,feed=38,bones=40,rain=30,wave=27,fish=32,burrow=50,impact=40,ice=38,crash=34,moon=50,icew=25,crack=26,cell=30,roof=27,chest=52,hyd=30)
 EXP=dict(sick=1.8,trench=1.9,monk=1.5,bath=1.3,beak=2.,beak0=2.,out=1.5,roof=1.5,chest=1.25,pills=.8,feed=1.25,burrow=1.25,street=1.,warriors=1.,temple=.9,walk=1.05,sloth=1.15,alone=1.05,arctic=.92,log=1.05,fly=1.05)
 ANIM={'viking','giza','london','dino','street','warriors','temple','arctic','walk','sloth','log','fly'}
@@ -81,6 +90,11 @@ SP2=Dust(300,(11,7,12),11); SN=Dust(500,(16,9,16),12)
 def nfr(n):
     d='/tmp/b/f/'+n
     return max(2,len([q for q in os.listdir(d) if len(q)==8])) if os.path.isdir(d) else 2
+_sp={}
+def speed(n):
+    if n not in _sp:
+        Ln=nfr(n)/12-.09; d=max([C[i+1][0]-c[0]+.35 for i,c in enumerate(C[:-1]) if c[1]==n and not c[2].get('still')] or [Ln]); _sp[n]=max(.40,min(1.,Ln/d)) if n!='fly' else 1.
+    return _sp[n]
 def aseq(n,t): return seq(n,t) if nfr(n)>2 else plate(RP(n),LENS.get(n,30)).view((0,0,0),1.)[0]
 def rainfx(c,t,k=1.):
     r=np.random.RandomState(5); n=260; x=r.rand(n)*W; d=.4+r.rand(n)*.6; y=((r.rand(n)+t*1.5*d)%1.1)*H; o=np.zeros((H//2,W//2),np.float32)
@@ -89,7 +103,8 @@ def rainfx(c,t,k=1.):
 def frame_raw(n,k,lt,t):
     o=k.get('o',0); z=k.get('z',1.)*(1+k.get('v',.022)*lt); px,py=k.get('p',(0,0)); tt=o+lt
     if n in ANIM:
-        d_=k.get('dur',lt); Ln=nfr(n)/12-.09; ra=min(1.,Ln/max(d_,.1)); tt=min(o,max(0,Ln-d_*ra))+lt*ra
+        d_=k.get('dur',lt); Ln=nfr(n)/12-.09; ra=min(speed(n),Ln/max(d_,.1)); tt=min(Ln,min(o,max(0,Ln-d_*ra))+lt*ra)   # one speed per place: nothing races, nothing drags
+        if n=='fly' and o>0: q=(o+lt)%2.3; tt=1.2+(q if q<1.15 else 2.3-q)   # it stays on the arm, wings moving
         base={'viking':'viking','giza':'giza','london':'london','dino':'dino'}.get(n)
         if base: c=world(n,tt)
         else:
@@ -109,7 +124,7 @@ def frame_raw(n,k,lt,t):
             if 'cnd' not in _p:
                 B_=load('/tmp/b/P/candles2')[0]; A_=P_.c.copy(); q_,lb,st,_=cv2.connectedComponentsWithStats((A_.max(-1)>2.2).astype(np.uint8),connectivity=8); r_=np.random.RandomState(4).rand(q_).astype(np.float32); r_[0]=0; k7=cv2.dilate(r_[lb],np.ones((9,9))); _p['cnd']=(A_,B_,k7,cv2.GaussianBlur((k7>0).astype(np.float32),(0,0),1.5))
             A_,B_,g,fm=_p['cnd']; u=sm(.7,4.6,lt); m=np.clip((u*1.2-g)/.12,0,1); m=(m*fm+u*(1-fm))[...,None]; P_.c=(A_*(1-m)+B_*m).astype(np.float32)
-        s_=SCL.get(n,.35) ; a=math.sin(len(n)*2.+k.get('z',1.)*3)
+        s_=SCL.get(n,.35) ; a=math.sin(len(n)*2.+k.get('z0',k.get('z',1.))*3)
         T=(s_*.10*a*(lt+o*.3-1.2),s_*.02*(lt-1),s_*.085*lt); c=P_.view(T,1.03*k.get('z',1.)*(1+k.get('v',.012)*lt),(px,py*.5625))[0]
         if n in FIRE: f=1+.09*math.sin(t*17)+.06*math.sin(t*29+1)+.05*math.sin(t*43); m=np.clip(c[...,:1]/(c[...,2:]+.02)/3.5,0,1); c=c*(1+(f-1)*m)
         if n in('wide','feed','out','man'): EM.draw(c,t,(.1,.55,-.1),30,(1.3,.40,.08),.0035,.5,6)
@@ -193,6 +208,10 @@ for i,n in enumerate('321'): big_(e(15,5,.10+i*.62),e(15,5,.10+i*.62+.60),[(n,1)
 card_(w(15,13,2),4.4,'PLANET EARTH','700 MILLION YEARS AGO',.84); big_(wd(15,13,'fifty',1,-.1),e(15,13),[('56 million',1),('years of ice',0)],.86,105); big_(w(15,14)+.5,e(15,15),[('Anything',0),('alive?',1)],.86,115)
 card_(A0(15,18),3.6,'NEWBORN EARTH','4.5 BILLION YEARS AGO',.50); big_(wd(15,23,'twenty',1,-.1),wd(15,23,"It's",3),[('20×',1),('closer',0)],.86,125); big_(wd(15,23,'inch',1,-.4),e(15,23),[('1.5 inches',1),('a year',0)],.86,110)
 card_(A0(15,24),4.,'THE BEGINNING','13.8 BILLION YEARS AGO',.84); big_(wd(15,27,'three',1,-.1),wd(15,27,'Then'),[('380,000',1),('years of fog',0)],.88,105); big_(wd(15,29,'Did'),e(15,30,-.3),[('Did you',0),('find it?',1)],.14,115); big_(wd(15,31,'one',1,-.1),wd(15,31,'landing',1,-.3),[('1%',1),('of the snow',0)],.5,150); big_(wd(15,40,'hydrogen',1,-.1),wd(15,40,'And'),[('Hydrogen',1)],.86,125)
+for _i,(kd,a_,b_,r_) in enumerate(TX):   # a title never hangs over the first moments of another place
+    for c0,c1 in zip(C,C[1:]):
+        if a_+.3<c1[0]<b_-.01 and b_-c1[0]<.5 and c1[1]!=c0[1]: TX[_i]=(kd,a_,c1[0]-.02,r_); break
+TINT={'molten':(1,.6,.35),'crash':(1,.6,.35),'rain':(1,.6,.3),'wave':(1,.6,.3),'london':(1,.78,.5),'bed':(.8,.92,1),'crack':(.7,.95,1),'cell':(.7,1,.95)}
 BT=w(14,10)-.15
 def bar_img():
     if 'bars' in _p: return _p['bars']
@@ -220,9 +239,9 @@ def grade(n):
     warm=dict(shadow=(.92,.98,1.08),high=(1.05,1,.94)); b='beak' if n=='beakout' else 'rain' if n=='three' else n; return dict(exp=EXP.get(b,1.),con=1.17,sat=1.06,vig=.48,**warm)
 def lidk(t):
     k=0
-    for b in BLK: d=int(math.floor((t-b)*24+1e-6)); k=max(k,{-3:.45,-2:.85,-1:1.,0:1.,1:.80,2:.42,3:.12}.get(d,0))
+    for b in BLK: d=int(math.floor((t-b)*24+1e-6)); k=max(k,{-5:.10,-4:.32,-3:.62,-2:.88,-1:1.,0:1.,1:.90,2:.68,3:.44,4:.24,5:.10}.get(d,0))
     d=(t-MONT[0])*24
-    if 0<=d<4: k=max(k,[1.,.8,.42,.12][int(d)])
+    if 0<=d<6: k=max(k,[1.,.9,.68,.44,.24,.10][int(d)])
     for (c,s) in JUMP:
         a=e(c,s)+.02; b=e(c,s)+JD-.22
         if a-.17<=t<b+.30:
@@ -231,19 +250,45 @@ def lidk(t):
             if t>=b: q=max(0,1-(t-b)/.30)
             k=max(k,q)
     return k
+STILL_=lambda n:n not in ANIM and not n.startswith('eye') and n not in('black','beakout','three','split','fog','clear','stars','burst','snow')
+JS=[e(c,s)+JD-.25 for c,s in JUMP]
+def isjump(t0): return min(abs(t0-j) for j in JS)<.05 or round(t0,3) in _bk
+GR=[]          # groups: consecutive shots of one place are one continuous take
+for i,c in enumerate(C):
+    if i and C[i-1][1]==c[1] and STILL_(c[1]) and not isjump(c[0]): GR.append(GR[-1])
+    else: GR.append(i)
+ease=lambda x:(lambda q:q*q*q*(q*(q*6-15)+10))(min(1,max(0,x)))
+def picture(i,t):
+    """linear picture of shot i at time t (also a little past its end, for dissolves)"""
+    a,n,k=C[i]; end=C[i+1][0] if i+1<len(C) else TOTAL; g=GR[i]
+    if n=='eye': return eyeshot(k,t-a,t)
+    if n=='eyeopen': lt=t-a; q=int(lt*24); cl=[1,1,1,1,.85,.6,.3][max(0,q)] if q<7 else 0; return eye(t,cl,1.05+.05*lt,refl('bed',t) if cl<.45 else None,.95)*sm(0,.2,lt)
+    if STILL_(n) and (g!=i or (i+1<len(C) and GR[i+1]==g)):
+        a0,_,k0=C[g]; z=k0.get('z',1.); px,py=k0.get('p',(0,0))
+        for j in range(g+1,i+1):
+            aj,_,kj=C[j]; u=ease((t-aj+.15)/min(2.2,max(1.2,.7*((C[j+1][0] if j+1<len(C) else TOTAL)-aj)))); zj=kj.get('z',1.); pj=kj.get('p',(0,0)); z=math.exp(math.log(z)*(1-u)+math.log(zj)*u); px+=(pj[0]-px)*u; py+=(pj[1]-py)*u
+        m=g
+        while m+1<len(C) and GR[m+1]==g: m+=1
+        return frame_raw(n,dict(k0,z=z,p=(px,py),v=.006,dur=(C[m+1][0] if m+1<len(C) else TOTAL)-a0,z0=k0.get('z',1.)),t-a0,t)
+    return frame_raw(n,dict(k,dur=end-a+.35),t-a,t)
+def dis(i):
+    """length of the dissolve into shot i"""
+    if i==0 or GR[i]!=i or isjump(C[i][0]) or C[i][1] in HARD or C[i-1][1] in('black','beakout') or 'bk' in C[i-1][2]: return 0
+    return .42 if C[i][1]==C[i-1][1] else .30
 def frame(t):
     i=max(k for k,c in enumerate(C) if t>=c[0]-1e-6); a,n,k=C[i]; lt=t-a; k=dict(k,dur=(C[i+1][0] if i+1<len(C) else TOTAL)-a); kl=lidk(t); g='eye' if n.startswith('eye') else n
     if n=='black' or kl>=.995: x=np.zeros((H,W,3),np.float32)+np.float32((.020,.008,.006))*(n!='black')
     else:
-        if n=='eye': c=eyeshot(k,lt,t)
-        elif n=='eyeopen': q=int(lt*24); cl=[1,1,1,1,.85,.6,.3][q] if q<7 else 0; c=eye(t,cl,1.05+.05*lt,refl('bed',t) if cl<.45 else None,.95)*sm(0,.2,lt)
-        else: c=frame_raw(n,k,lt,t)
+        c=picture(i,t)
         if k.get('dark'): c=c*sm(0,.7,lt)
         if k.get('fogin'): c=fog(c,np.full((H,W),60,np.float32),60,(.52,.42,.34),t,1.25*(1-sm(1.2,5.2,lt)),.25)
         if k.get('bright'): c=c*(1+1.1*(1-sm(0,1.6,lt)))
-        th={'bed':.7,'tv':.9}.get(n,1.); tint={'molten':(1,.6,.35),'crash':(1,.6,.35),'rain':(1,.6,.3),'wave':(1,.6,.3),'london':(1,.78,.5),'bed':(.8,.92,1),'crack':(.7,.95,1),'cell':(.7,1,.95)}.get(n,(1,.88,.72)); am={'candles':.10,'wide':.10,'feed':.10,'crack':.05,'impact':.07}.get(n,.12)
+        th={'bed':.7,'tv':.9}.get(n,1.); tint=TINT.get(n,(1,.88,.72)); _x={'molten':(1,.6,.35),'crash':(1,.6,.35),'rain':(1,.6,.3),'wave':(1,.6,.3),'london':(1,.78,.5),'bed':(.8,.92,1),'crack':(.7,.95,1),'cell':(.7,1,.95)}.get(n,(1,.88,.72)); am={'candles':.10,'wide':.10,'feed':.10,'crack':.05,'impact':.07}.get(n,.12)
         if n=='molten': c=c
         x=finish(bloom(c,th,am,1.,tint),seed=int(t*24)%997,**grade(g)).astype(np.float32)/255
+        dd=dis(i)
+        if dd and lt<dd:
+            n0=C[i-1][1]; c0=picture(i-1,t); t0={'bed':.7,'tv':.9}.get(n0,1.); x0=finish(bloom(c0,t0,am,1.,TINT.get(n0,(1,.88,.72))),seed=int(t*24)%997,**grade('eye' if n0.startswith('eye') else n0)).astype(np.float32)/255; u=ease((lt+.02)/dd); x=np.sqrt(x*x*u+x0*x0*(1-u))
         if kl>0: x=lids(x,kl,i)
     x=np.ascontiguousarray(x); x=brand(x,t); x=np.ascontiguousarray(x); counter(x,t)
     for kd,a_,b_,r in TX:

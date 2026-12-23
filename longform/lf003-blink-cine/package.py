@@ -20,11 +20,12 @@ N=["1926: cars or shoes?","London, 1349","Who's on the beach?","Jerusalem, 2,000
 mm=lambda x:f"{int(x)//60}:{int(x)%60:02d}"
 chap='0:00 The rule\n'+'\n'.join(f"{mm(U.e(*k)+U.JD-.2)} {n}" for k,n in zip(U.JUMP,N))+f"\n{mm(U.w(15,33)-.1)} One blink left"
 SRC=json.load(open(f'{R}/longform/lf002-blink-back/sources.json'))
+SRCU=list(dict.fromkeys(c['source'] for c in json.load(open(f'{HERE}/claims.json'))))
 desc=("Twelve places, twelve questions, and one rule: when your eyes close, you fall further back.\n\n"
 "You start in your own bed, late at night, with an old TV hissing in the corner. A few blinks later you're standing in plague London, then on a beach with longships coming in, then next to the Great Pyramid when it was still white. After that there are no people left to ask for directions.\n\n"
 "The places and the finds are real: the comb from the Viking graves, the footprints of someone carrying a toddler across the mud, the fish that died with glass in their gills. The pictures are our own 3D reconstructions, so faces, clothes and weather are our best guess. Where scientists still disagree, you'll hear it in the video.\n\n"
 "Keep score. Most people miss the one in the swamp.\n\n"
-+chap+"\n\nWhere it comes from:\n"+'\n'.join(s['url'] for s in SRC)+"\n\n#history #earth #science").replace("Keep score. Most people miss the one in the swamp.\n\n","Keep score as you go.\n\n")
++chap+"\n\nWhere it comes from:\n"+'\n'.join(SRCU)+"\n\n#history #earth #science").replace("Keep score. Most people miss the one in the swamp.\n\n","Keep score as you go.\n\n")
 meta=dict(id='lf003-blink-cine',format='longform',title='Every time you BLINK, you go further back in time',title_variants=['every blink takes you further back in time','12 blinks back to the beginning of time'],description=desc,
  tags=["going back in time","what was earth like millions of years ago","history of earth","time travel simulation","black death london 1349","viking combs","great pyramid white limestone","mammoths and pyramids","white sands footprints","shanidar neanderthal","day the dinosaurs died","arthropleura giant millipede","snowball earth","moon formation","cosmic microwave background tv static"],
  pinned_comment="How many did you get before the answer? Cars or shoes, the thing on the Viking's belt, the log, and the one hiding in the bedroom. Post your score, no cheating.",

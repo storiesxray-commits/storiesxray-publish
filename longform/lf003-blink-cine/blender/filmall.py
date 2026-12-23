@@ -1,0 +1,33 @@
+"""film pass, one file per shot; waits for the 3D renders it needs"""
+import sys,os,subprocess,time,math,gc; sys.argv=['x']; sys.path.insert(0,'/tmp/b')
+import full as U, film as F, cv2
+cv2.setNumThreads(1)
+N=int(round(U.TOTAL*24)); ST=[min(N,max(0,math.ceil(c[0]*24-1e-6))) for c in U.C]+[N]; ST[0]=0
+def ready(names):
+    log=open('/tmp/b/jobs4.log').read(); dn=open('/tmp/b/done_jobs4.txt').read()
+    for n in names:
+        if n in('walk','sloth','warriors','fly','log','street','temple','arctic') and f'DONE {n}\n' not in log: return False
+        if n in('man','feed','wide') and f's3.cave 1600 34 {n} {n}' not in dn: return False
+        if n=='bath' and 's2.bath 1600 32' not in dn: return False
+        if n=='fish' and 's4.fish 1600 24 fish' not in dn: return False
+    return True
+def need(c):
+    s={c[1]}
+    if c[2].get('r'): s.add(c[2]['r'])
+    if c[1]=='split': s.add('arctic')
+    return s
+def trim():
+    ks=[k for k,v in F._p.items() if isinstance(v,F.Plate) and k not in('bed','tv')]
+    if len(ks)>5: [F._p.pop(k) for k in ks]; F._p.pop('cnd',None); F._t.clear(); gc.collect()
+while True:
+    left=0; did=0
+    for i,c in enumerate(U.C):
+        a,b=ST[i],ST[i+1]; p=f'/tmp/b/V/f{a:06d}.mp4'
+        if b<=a or os.path.exists(p): continue
+        left+=1
+        if not ready(need(c)|(need(U.C[i-1]) if i else set())): continue
+        q=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1920x1080','-r','24','-i','-','-c:v','libx264','-crf','13','-preset','veryfast','-threads','2','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709:out_range=tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',p+'.tmp.mp4'],stdin=subprocess.PIPE); t=time.time()
+        for f in range(a,b): q.stdin.write(U.frame(f/24).tobytes())
+        q.stdin.close(); assert q.wait()==0; os.rename(p+'.tmp.mp4',p); did+=1; trim(); print(i,c[1],b-a,round((time.time()-t)/(b-a),2),flush=True)
+    if not left: print('ALLDONE'); break
+    if not did: time.sleep(20)

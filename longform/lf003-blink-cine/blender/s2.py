@@ -154,7 +154,7 @@ def bath():
     n=26
     for i in range(n): a=2*math.pi*i/n; o=box((math.cos(a)*.82,.9+math.sin(a)*.82,.42),(.05,.21,.84),wd,a,.008)
     for z in(.18,.62): bpy.ops.mesh.primitive_torus_add(major_radius=.852,minor_radius=.014,location=(0,.9,z),major_segments=80); bpy.context.object.data.materials.append(iron)
-    o=cyl(.80,.02,(0,.9,.70),wt); B=person(lambda a:(limb(a,'L',2,16,28),limb(a,'R',2,16,28),leg(a,'L',80,80),leg(a,'R',80,80),rot(a,'neck01','x',-12)),long=True,hair=(.40,.19,.06),seed=22,skin=(.64,.40,.30),weight=.55); B.location=(0,1.22,-.42); H_=max(max(q[2] for q in o.bound_box) for o in B.children)
+    o=cyl(.80,.02,(0,.9,.70),wt); B=person(lambda a:(limb(a,'L',2,16,28),limb(a,'R',2,16,28),leg(a,'L',80,80),leg(a,'R',80,80),rot(a,'neck01','x',-12)),wild=5200,beard=2600,hair=(.36,.17,.06),seed=22,skin=(.64,.40,.30),weight=.55); B.location=(0,1.22,-.42); H_=max(max(q[2] for q in o.bound_box) for o in B.children)
     # wall: shields, a lamp, steam in comp
     for i,(x,c) in enumerate(((-1.7,(.32,.035,.02)),(0,(.45,.33,.10)),(1.7,(.05,.10,.14)))): cyl(.40,.04,(x,2.2,1.95),mat('s%d'%i,c,.6),(math.pi/2,0,0)); sph(.09,(x,2.15,1.95),iron,(1,.7,1))
     for x in(-1.55,1.45): sph(.035,(x,1.3,1.35),mat('fl',(0,0,0),1.,Emission_Color=(1,.45,.1,1),Emission_Strength=45.),(1,1,1.9)); cyl(.05,.05,(x,1.3,1.27),iron); tube([(x,1.3,0),(x,1.3,1.25)],.018,iron,'POLY'); light((x*.96,1.2,1.42),42,(1,.48,.16),.05)

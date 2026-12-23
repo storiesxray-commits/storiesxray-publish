@@ -12,7 +12,7 @@ def pad(t0,t1,fs,g,br=700):
     q=t_(d); fi=min(1.2,d*.3); en=np.minimum(1,q/fi)*np.minimum(1,(d-q)/fi)
     for pan,dt in((-.7,.997),(.7,1.003)): y=sum(lp(signal.sawtooth(2*np.pi*f*dt*q+k*1.7)+.6*signal.sawtooth(2*np.pi*f*dt*1.004*q),br+90*k)/(1+.25*k) for k,f in enumerate(fs)); put(y*en*(.85+.15*np.sin(2*np.pi*.11*q)),t0,g,pan)
 def amb(n,a,b,k,g=1.):
-    d=b-a; f=dict(fi=min(.18,d/4),fo=min(.18,d/4)); B=lambda fn,gg,**q:bed(a,b,fn,gg*g,f['fi'],f['fo'],**q); st=lambda fr,dt,gg:[put(step(fr),a+.08+i*dt,gg*g,(-1)**i*.3) for i in range(int(d/dt))]
+    d=b-a; f=dict(fi=min(.45,d/3),fo=min(.55,d/3)); B=lambda fn,gg,**q:bed(max(0,a-.15),min(T0,b+.25),fn,gg*g,f['fi'],f['fo'],**q); st=lambda fr,dt,gg:[put(step(fr),a+.08+i*dt,gg*g,(-1)**i*.3) for i in range(int(d/dt))]
     if n=='viking': B(waves,.12); B(wind(200,700,3),.05); [put(moan(.9,90),a+.5+i*2.7,.03*g) for i in range(int(d/2.7))]
     elif n=='warriors': B(waves,.05); st(190,.27,.13); [put(growl(1.1),a+.3+i*1.5,.05*g,.4) for i in range(int(d/1.5))]; [put(bell(1900,.25) if False else click(900,.05),a+.2+i*.54,.08*g) for i in range(int(d/.54))]
     elif n in('giza',): B(wind(300,1100,5),.07); B(murmur,.07); st(180,.55,.10)
@@ -102,8 +102,8 @@ for l,(a,b) in zip(lv,seg): g[max(0,a-2400):b+4800]=np.clip((md/l)**.75,.6,3.2)
 g=signal.sosfiltfilt(signal.butter(1,8,'low',fs=SR,output='sos'),g); v=v*g; v=np.tanh(v/np.percentile(np.abs(v),99.9)*1.35)*.60
 k_=np.hanning(int(.12*SR)); en=np.sqrt(signal.fftconvolve(v**2,k_/k_.sum(),'same').clip(0)); du=1-.60*np.clip(en/.06,0,1); du=signal.sosfiltfilt(signal.butter(2,5,'low',fs=SR,output='sos'),du); L,R_=A()
 ir=np.random.default_rng(4).standard_normal((int(1.5*SR),2))*np.exp(-t_(1.5)*4.4)[:,None]; ir/=np.sqrt((ir**2).sum(0)); wet=np.stack([signal.oaconvolve(v,ir[:,k])[:N] for k in(0,1)],1)*.04
-m=np.stack([L[:N],R_[:N]],1).astype(np.float64); m/=np.percentile(np.abs(m),99.95); m=np.tanh(m*.85)*.62; mix=m*du[:,None]+v[:,None]+wet; mix[-int(.4*SR):]*=np.linspace(1,0,int(.4*SR))[:,None]; sf.write('/tmp/b/raw_full.wav',(mix/np.abs(mix).max()*.9).astype(np.float32),SR)
-sp=en>.05; mg=20*np.log10(np.sqrt((v[sp]**2).mean())/np.sqrt(((m*du[:,None])[sp]**2).mean())); worst=[]
+m=np.stack([L[:N],R_[:N]],1).astype(np.float64); m/=np.percentile(np.abs(m),99.95); m=np.tanh(m*.85)*.72; mix=m*du[:,None]+v[:,None]+wet; mix[-int(.4*SR):]*=np.linspace(1,0,int(.4*SR))[:,None]; sf.write('/tmp/b/raw_full.wav',(mix/np.abs(mix).max()*.9).astype(np.float32),SR)
+sf.write('/tmp/b/stem_voice.wav',v.astype(np.float32),SR); sf.write('/tmp/b/stem_bed.wav',(m*du[:,None]).astype(np.float32),SR); sp=en>.05; mg=20*np.log10(np.sqrt((v[sp]**2).mean())/np.sqrt(((m*du[:,None])[sp]**2).mean())); worst=[]
 for (c,s),(a,b) in zip(U.POS,seg): q=(m[a:b]*du[a:b,None]); worst.append((round(20*np.log10(np.sqrt((v[a:b]**2).mean())/np.sqrt((q**2).mean()+1e-12)),1),c,s))
 print('voice over bed dB',round(mg,1),'worst',sorted(worst)[:6])
-subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/b/raw_full.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000','/tmp/b/mix_full.wav'],check=True); print(subprocess.run('ffmpeg -hide_banner -nostats -i /tmp/b/mix_full.wav -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak:|LRA:" | tail -3',shell=True,capture_output=True,text=True).stdout)
+I=float([l for l in subprocess.run(['ffmpeg','-hide_banner','-nostats','-i','/tmp/b/raw_full.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr.split('\n') if ' I:' in l][-1].split()[1]); subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/b/raw_full.wav','-af',f'volume={-14-I+.2:.2f}dB,aresample=192000,alimiter=limit=0.80:attack=3:release=80:level=false,aresample=48000','-ar','48000','/tmp/b/mix_full.wav'],check=True); print(subprocess.run('ffmpeg -hide_banner -nostats -i /tmp/b/mix_full.wav -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak:|LRA:" | tail -3',shell=True,capture_output=True,text=True).stdout)
