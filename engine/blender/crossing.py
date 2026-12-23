@@ -1,0 +1,569 @@
+"""xr062 'Look right at it, never see it' (inattentional blindness). Blender-first, real animation (anim.py).
+
+Sets (all procedural):
+  crossing - a wet city crossing at blue hour, seen from the driver's seat (signal, buildings, traffic, the motorcycle).
+  hero     - the same crossing from the kerb, low: the motorcycle comes by.
+  lot      - 100 toy cars on a dark table facing a toy motorcycle / taxi: 65 (then 31) pairs of headlights go dark (Pammer 2018).
+  filter   - a toy road running through a Mint gate toward a brain: what is expected goes through, the motorcycle drops.
+Every shot: python3 engine/blender/anim.py crossing:<shot> out/anim/<id> 30 <secs> 0.6 8
+"""
+import bpy, bmesh, math, random, os, sys
+import numpy as np
+from mathutils import Vector, Matrix
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import xrb
+from xrb import mat, tube, empty, smooth, subsurf
+
+MINT = (0.24, 0.80, 0.70)
+_C = {}
+def M(k, *a, **kw):
+    """material cache (names are unique per scene)"""
+    m = bpy.data.materials.get(k)
+    return m if m else mat(k, *a, **kw)
+
+def ease(u):
+    u = max(0.0, min(1.0, u)); return u * u * u * (u * (u * 6 - 15) + 10)
+
+def ss(a, b, x): return ease((x - a) / (b - a))
+
+def lerp(a, b, u): return Vector(a).lerp(Vector(b), u)
+
+def link(o, col=None): (col or bpy.context.scene.collection).objects.link(o); return o
+
+def mesh(name, V, F, mats=(), mi=None, sm=False):
+    me = bpy.data.meshes.new(name); me.from_pydata([tuple(v) for v in V], [], F)
+    for m in mats: me.materials.append(m)
+    if mi is not None: me.polygons.foreach_set("material_index", mi)
+    if sm: me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    me.update(); return link(bpy.data.objects.new(name, me))
+
+def _bm(name, fn, loc, rot, m, sm=True):
+    bm = bmesh.new(); fn(bm); me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    if m: me.materials.append(m)
+    if sm: me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    o = link(bpy.data.objects.new(name, me)); o.location = loc; o.rotation_euler = rot; return o
+
+def sphere(name, loc, r, m, scale=(1, 1, 1), seg=48):
+    o = _bm(name, lambda b: bmesh.ops.create_uvsphere(b, u_segments=seg, v_segments=seg // 2, radius=r), loc, (0, 0, 0), m); o.scale = scale; return o
+
+def cyl(name, loc, r, depth, m, rot=(0, 0, 0), verts=48):
+    o = _bm(name, lambda b: bmesh.ops.create_cone(b, cap_ends=True, segments=verts, radius1=r, radius2=r, depth=depth), loc, rot, m)
+    for p in o.data.polygons: p.use_smooth = len(p.vertices) == 4
+    return o
+
+def box(name, loc, size, m, bevel=0.01, rot=(0, 0, 0)):
+    o = _bm(name, lambda b: bmesh.ops.create_cube(b, size=1.0, matrix=Matrix.Diagonal((*size, 1))), loc, rot, m, False)
+    if bevel: md = o.modifiers.new("b", "BEVEL"); md.width = min(bevel, min(size) * .45); md.segments = 3; md.limit_method = "ANGLE"
+    return o
+
+def torus(name, loc, R, r, m, rot=(0, 0, 0), seg=48, ms=14):
+    V, F = [], []
+    for i in range(seg):
+        a = 2 * math.pi * i / seg
+        for j in range(ms): b = 2 * math.pi * j / ms; V.append(((R + r * math.cos(b)) * math.cos(a), (R + r * math.cos(b)) * math.sin(a), r * math.sin(b)))
+        for j in range(ms): F.append((i*ms+j, ((i+1) % seg)*ms+j, ((i+1) % seg)*ms+(j+1) % ms, i*ms+(j+1) % ms))
+    o = mesh(name, V, F, [m], sm=True); o.location = loc; o.rotation_euler = rot; return o
+
+def rod(name, a, b, r, m, verts=16):
+    a, b = Vector(a), Vector(b); d = b - a; o = cyl(name, (a + b) / 2, r, d.length, m, verts=verts); o.rotation_euler = d.to_track_quat("Z", "Y").to_euler(); smooth(o); return o
+
+def join(objs, name):
+    """join (applying modifiers, curves -> mesh) into one mesh: cheap to instance and to move"""
+    dg = bpy.context.evaluated_depsgraph_get(); bpy.context.view_layer.update(); mats, V, F, MI, SM = [], [], [], [], []
+    for o in objs:
+        ev = o.evaluated_get(dg); me = ev.to_mesh(); mw = o.matrix_world; b = len(V); V += [mw @ v.co for v in me.vertices]
+        idx = []
+        for m in me.materials:
+            m = bpy.data.materials[m.name]          # evaluated copies die with the depsgraph: keep the original
+            if m not in mats: mats.append(m)
+            idx.append(mats.index(m))
+        flip = mw.determinant() < 0
+        for p in me.polygons:
+            f = [b + i for i in p.vertices]; F.append(f[::-1] if flip else f); MI.append(idx[p.material_index] if idx else 0); SM.append(p.use_smooth)
+        ev.to_mesh_clear()
+    del dg, ev, me; bpy.context.view_layer.objects.active = None
+    for o in objs: bpy.data.objects.remove(o, do_unlink=True)
+    bpy.context.view_layer.update()
+    o = mesh(name, V, F, mats, MI); o.data.polygons.foreach_set("use_smooth", SM); return o
+
+def inst(o, name, loc, rz=0.0, s=1.0):
+    q = bpy.data.objects.new(name, o.data); link(q); q.location = loc; q.rotation_euler = (0, 0, rz); q.scale = (s, s, s); return q
+
+def loft(name, pts, rad, m, n=20, sub=6):
+    """smooth tapered tube through pts with per-point (side, up) radii"""
+    P = np.array(pts, float); R = np.array([(r, r) if np.isscalar(r) else r for r in rad], float)
+    d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; k = (len(P) - 1) * sub + 1; u = np.linspace(0, d[-1], k)
+    def sp(y):
+        g = np.gradient(y, d); i = np.clip(np.searchsorted(d, u, side="right") - 1, 0, len(d) - 2); h = d[i + 1] - d[i]; t = (u - d[i]) / h
+        return (2*t**3-3*t**2+1)*y[i] + (t**3-2*t**2+t)*h*g[i] + (-2*t**3+3*t**2)*y[i+1] + (t**3-t**2)*h*g[i+1]
+    Q = np.stack([sp(P[:, j]) for j in range(3)], 1); W = np.maximum(np.stack([sp(R[:, j]) for j in range(2)], 1), .002); T = np.gradient(Q, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]
+    V, F = [], []; prev = np.array((0, 1.0, 0))
+    for i in range(k):
+        s = prev - T[i] * (prev @ T[i]); s /= np.linalg.norm(s); prev = s; w = np.cross(s, T[i])
+        for j in range(n): a = 2 * math.pi * j / n; V.append(Q[i] + s * math.cos(a) * W[i, 0] + w * math.sin(a) * W[i, 1])
+    for i in range(k - 1):
+        for j in range(n): F.append((i*n+j, i*n+(j+1) % n, (i+1)*n+(j+1) % n, (i+1)*n+j))
+    F.append(tuple(range(n))[::-1]); F.append(tuple((k-1)*n+j for j in range(n)))
+    return mesh(name, V, F, [m], sm=True)
+
+# ------------------------------------------------------------------ motorcycle + rider (faces +X, wheels on z = 0, metres)
+def motorcycle(name="moto", paint=(0.45, 0.03, 0.02), rider=True, lights=True):
+    P = []; A = P.append
+    rub = M("rubber", (0.012, 0.012, 0.013), 0.75, bump=0.2, bscale=60); chrome = M("chrome", (0.75, 0.76, 0.78), 0.12, metal=1.0)
+    steel = M("steel", (0.32, 0.33, 0.35), 0.32, metal=1.0); blk = M("blackpaint", (0.012, 0.012, 0.014), 0.28, coat=0.5); eng = M("engine", (0.12, 0.12, 0.13), 0.42, metal=0.9)
+    col = M(name + "_paint", paint, 0.22, coat=1.0); seatm = M("seat", (0.02, 0.016, 0.014), 0.55, bump=0.15, bscale=300)
+    WB = 1.42; R = 0.315; fx, rx = 0.74, -0.68
+    for x, w in ((fx, 0.055), (rx, 0.075)):
+        A(torus("tyre", (x, 0, R), R - w, w, rub, rot=(math.pi / 2, 0, 0), seg=64)); A(torus("rim", (x, 0, R), R - w * 1.75, 0.016, chrome, rot=(math.pi / 2, 0, 0), seg=64))
+        A(cyl("hub", (x, 0, R), 0.045, 0.15, steel, rot=(math.pi / 2, 0, 0)))
+        for k in range(20):
+            a = 2 * math.pi * k / 20; s = 0.05 if k % 2 else -0.05
+            A(rod("spoke", (x + 0.035 * math.cos(a), s, R + 0.035 * math.sin(a)), (x + (R - w * 1.8) * math.cos(a + .16), s * 0.15, R + (R - w * 1.8) * math.sin(a + .16)), 0.0028, chrome, 6))
+        d = cyl("disc", (x, 0.075, R), 0.135, 0.006, steel, rot=(math.pi / 2, 0, 0), verts=64); A(d)
+    # fork, bars, headlight
+    top = (0.40, 0.98)
+    for s in (-1, 1):
+        A(rod("fork_l", (fx, s * 0.085, R), (fx - 0.17, s * 0.085, R + 0.33), 0.030, steel)); A(rod("fork_u", (fx - 0.16, s * 0.085, R + 0.31), (top[0], s * 0.085, top[1]), 0.021, chrome))
+        A(tube("bar", [(top[0] - 0.01, 0, 1.02), (top[0] - 0.01, s * 0.16, 1.05), (top[0] - 0.06, s * 0.30, 1.10), (top[0] - 0.16, s * 0.42, 1.08)], 0.011, chrome))
+        A(rod("grip", (top[0] - 0.09, s * 0.335, 1.098), (top[0] - 0.17, s * 0.43, 1.078), 0.018, rub))
+        A(rod("mirstem", (top[0] - 0.06, s * 0.30, 1.10), (top[0] - 0.02, s * 0.40, 1.27), 0.006, chrome)); mm = sphere("mirror", (top[0] - 0.02, s * 0.42, 1.29), 0.062, blk, (0.35, 1.15, 0.72)); A(mm)
+        A(sphere("ind", (top[0] + 0.10, s * 0.17, 0.90), 0.028, M("amberoff", (0.7, 0.25, 0.02), 0.3, emit=(1, 0.35, 0.03), es=1.2)))
+    for z in (0.90, 1.0): A(box("yoke", (top[0] + (0.98 - z) * 0.5, 0, z), (0.07, 0.23, 0.03), steel, 0.008))
+    A(sphere("lampshell", (top[0] + 0.10, 0, 0.90), 0.105, blk, (0.95, 1, 1))); A(torus("lampring", (top[0] + 0.155, 0, 0.90), 0.092, 0.011, chrome, rot=(0, math.pi / 2, 0)))
+    lens = sphere("lens", (top[0] + 0.165, 0, 0.90), 0.086, M("moto_lens", (1, 0.95, 0.85), 0.2, emit=(1.0, 0.90, 0.72), es=60 if lights else 1.5), (.50, 1, 1)); A(lens)
+    A(cyl("gauge", (top[0] - 0.01, 0, 1.075), 0.05, 0.05, blk, rot=(0, math.radians(-25), 0)))
+    # fenders
+    for x, w, a0, a1, r in ((fx, 0.075, 20, 150, R + 0.035), (rx, 0.095, 15, 140, R + 0.05)):
+        V, F = [], []; n = 24
+        for i in range(n + 1):
+            a = math.radians(a0 + (a1 - a0) * i / n)
+            for j in range(9):
+                b = math.radians(-78 + 156 * j / 8); rr = r - 0.05 + 0.05 * math.cos(b); V.append((x + rr * math.cos(a), w * math.sin(b), R + rr * math.sin(a)))
+        for i in range(n):
+            for j in range(8): F.append((i*9+j, i*9+j+1, (i+1)*9+j+1, (i+1)*9+j))
+        f = mesh("fender", V, F, [col], sm=True); f.modifiers.new("t", "SOLIDIFY").thickness = 0.004; A(f)
+    # tank, seat, tail
+    A(loft("tank", [(0.36, 0, 0.90), (0.27, 0, 0.915), (0.10, 0, 0.90), (-0.06, 0, 0.855), (-0.14, 0, 0.83)], [(0.05, 0.05), (0.135, 0.105), (0.155, 0.115), (0.10, 0.075), (0.05, 0.035)], col, 32, 8))
+    A(cyl("cap", (0.17, 0, 1.018), 0.035, 0.02, chrome))
+    A(loft("saddle", [(-0.10, 0, 0.835), (-0.22, 0, 0.815), (-0.40, 0, 0.815), (-0.60, 0, 0.855), (-0.74, 0, 0.88)], [(0.07, 0.03), (0.125, 0.045), (0.145, 0.05), (0.125, 0.05), (0.06, 0.025)], seatm, 28, 8))
+    A(cyl("taill", (-0.86, 0, 0.79), 0.045, 0.03, M("moto_tail", (0.5, 0.01, 0.01), 0.3, emit=(1, 0.02, 0.01), es=14), rot=(0, math.pi / 2, 0))); A(rod("tailarm", (-0.66, 0, 0.80), (-0.85, 0, 0.79), 0.022, blk))
+    # frame + engine
+    for s in (-1, 1):
+        A(tube("frame", [(0.36, 0, 0.88), (0.30, s * 0.05, 0.60), (0.22, s * 0.11, 0.27), (-0.18, s * 0.11, 0.25), (-0.32, s * 0.11, 0.45), (-0.30, s * 0.09, 0.78)], 0.017, blk))
+        A(rod("swing", (-0.25, s * 0.10, 0.36), (rx, s * 0.10, R), 0.022, blk)); A(rod("shock", (-0.45, s * 0.12, 0.76), (rx + 0.04, s * 0.12, R + 0.05), 0.026, chrome))
+        A(rod("peg", (-0.02, s * 0.12, 0.31), (-0.02, s * 0.29, 0.31), 0.014, rub))
+    A(box("crank", (0.02, 0, 0.36), (0.42, 0.23, 0.21), eng, 0.05)); A(cyl("cover", (0.08, 0.125, 0.36), 0.085, 0.05, steel, rot=(math.pi / 2, 0, 0))); A(cyl("cover2", (-0.10, -0.125, 0.36), 0.075, 0.05, steel, rot=(math.pi / 2, 0, 0)))
+    for a, x0 in ((24, 0.13), (-24, -0.09)):
+        dx, dz = math.sin(math.radians(a)), math.cos(math.radians(a))
+        for k in range(8): A(cyl("fin", (x0 + dx * (0.04 + k * 0.027), 0, 0.46 + dz * (0.03 + k * 0.027)), 0.082 - 0.002 * k, 0.012, eng, rot=(0, math.radians(a), 0), verts=32))
+        A(cyl("head", (x0 + dx * 0.27, 0, 0.46 + dz * 0.26), 0.07, 0.05, chrome, rot=(0, math.radians(a), 0)))
+    A(tube("exh1", [(0.24, -0.06, 0.62), (0.36, -0.12, 0.50), (0.26, -0.17, 0.26), (-0.15, -0.18, 0.22), (-0.40, -0.18, 0.24)], 0.024, chrome)); A(rod("muffler", (-0.36, -0.18, 0.238), (-0.92, -0.18, 0.30), 0.045, chrome, 32))
+    if rider: P += ride(name)
+    o = join(P, name); return o
+
+def ride(name):
+    """rider: helmet with visor, leather jacket, jeans, gloves, boots, lofted limbs in riding pose"""
+    P = []; A = P.append; jac = M("jacket", (0.055, 0.035, 0.026), 0.42, bump=0.35, bscale=26, coat=0.15); jean = M("jeans", (0.035, 0.055, 0.11), 0.9, bump=0.3, bscale=40, sheen=0.3)
+    glo = M("glove", (0.02, 0.018, 0.017), 0.5, bump=0.3, bscale=90); boot = M("boot", (0.03, 0.02, 0.014), 0.4, bump=0.2, bscale=60, coat=0.2); hel = M(name + "_helmet", (0.80, 0.78, 0.74), 0.18, coat=1.0); vis = M("visor", (0.01, 0.012, 0.016), 0.05, coat=1.0)
+    A(loft("torso", [(-0.30, 0, 0.86), (-0.31, 0, 0.98), (-0.27, 0, 1.13), (-0.20, 0, 1.29), (-0.145, 0, 1.40), (-0.105, 0, 1.46)], [(0.155, 0.12), (0.17, 0.125), (0.19, 0.13), (0.215, 0.135), (0.185, 0.11), (0.08, 0.07)], jac, 32, 8))
+    A(torus("collar", (-0.095, 0, 1.475), 0.07, 0.024, jac, rot=(0, math.radians(18), 0)))
+    for s in (-1, 1):
+        A(loft("arm", [(-0.17, s * 0.15, 1.36), (-0.12, s * 0.225, 1.33), (0.0, s * 0.31, 1.18), (0.05, s * 0.345, 1.12), (0.16, s * 0.365, 1.10), (0.245, s * 0.375, 1.095)], [(0.075, 0.085), (0.085, 0.085), (0.064, 0.066), (0.058, 0.06), (0.048, 0.05), (0.036, 0.038)], jac, 20, 7))
+        A(sphere("hand", (0.275, s * 0.375, 1.092), 0.05, glo, (0.95, 1.05, 0.8))); 
+        for k in range(4): A(loft("fing", [(0.29, s * (0.345 + k * 0.02), 1.115), (0.315, s * (0.345 + k * 0.02), 1.10), (0.312, s * (0.345 + k * 0.02), 1.07), (0.288, s * (0.345 + k * 0.02), 1.06)], [0.011, 0.012, 0.011, 0.009], glo, 10, 4))
+        A(loft("leg", [(-0.31, s * 0.08, 0.90), (-0.20, s * 0.15, 0.885), (0.0, s * 0.215, 0.83), (0.10, s * 0.225, 0.785), (0.085, s * 0.22, 0.70), (0.02, s * 0.215, 0.55), (-0.035, s * 0.21, 0.42)], [(0.10, 0.10), (0.095, 0.10), (0.078, 0.082), (0.068, 0.07), (0.062, 0.066), (0.058, 0.062), (0.05, 0.055)], jean, 22, 7))
+        A(loft("bootl", [(-0.028, s * 0.21, 0.47), (-0.04, s * 0.21, 0.40), (-0.045, s * 0.21, 0.355)], [0.062, 0.058, 0.055], boot, 18, 5)); A(loft("boot", [(-0.115, s * 0.21, 0.365), (-0.06, s * 0.21, 0.375), (0.04, s * 0.212, 0.36), (0.13, s * 0.215, 0.35), (0.165, s * 0.215, 0.345)], [(0.03, 0.025), (0.046, 0.045), (0.048, 0.04), (0.046, 0.032), (0.02, 0.015)], boot, 18, 6))
+    H = Vector((-0.045, 0, 1.600))
+    def shell(az, el, r=.142):
+        """full-face helmet surface: rounder at the back, chin bar pushed forward below the eye port"""
+        fw = max(0.0, math.cos(az)); k = 1 + .20 * fw ** 1.5 * math.exp(-((math.degrees(el) + 38) / 20) ** 2) + .05 * fw * math.exp(-((math.degrees(el) - 5) / 30) ** 2) + .07 * max(0, -math.cos(az)) * math.cos(el)
+        return H + Vector((r * k * math.cos(az) * math.cos(el), .93 * r * (1 + .03 * fw) * math.sin(az) * math.cos(el), r * 1.05 * math.sin(el)))
+    def patch(nm, a0, a1, e0, e1, r, m, na=48, ne=24):
+        V, F = [], []
+        for i in range(na + 1):
+            for j in range(ne + 1): V.append(shell(math.radians(a0 + (a1 - a0) * i / na), math.radians(e0 + (e1 - e0) * j / ne), r))
+        for i in range(na):
+            for j in range(ne): F.append((i*(ne+1)+j, (i+1)*(ne+1)+j, (i+1)*(ne+1)+j+1, i*(ne+1)+j+1))
+        return mesh(nm, V, F, [m], sm=True)
+    A(patch("helmet", -180, 180, -62, 90, .142, hel, 72, 40)); stripe = M(name + "_stripe", (.45, .03, .02), .2, coat=1.0)
+    A(patch("stripe", -7, 7, 34, 89, .1428, stripe, 6, 20)); A(patch("stripe", 173, 187, -40, 89, .1428, stripe, 6, 30)); A(patch("port", -80, 80, -17, 29, .1428, M("rubber", (0.012, 0.012, 0.013), .75), 40, 12)); A(patch("visor", -75, 75, -14, 26, .1448, vis, 40, 14))
+    for sd in (-1, 1): A(cyl("pivot", H + Vector((.012, sd * .137, .008)), .022, .012, M("rubber", (0.012, 0.012, 0.013), .75), rot=(math.pi / 2, 0, 0)))
+    A(patch("vent", -14, 14, -47, -40, .1435, M("rubber", (0.012, 0.012, 0.013), .75), 12, 4)); A(torus("roll", H + Vector((0, 0, -.128)), .078, .02, M("rubber", (0.012, 0.012, 0.013), .75)))
+    A(loft("neck", [(-.10, 0, 1.43), (-.075, 0, 1.49), (-.05, 0, 1.53)], [(.075, .07), (.066, .062), (.06, .06)], jac, 20, 5))
+    return P
+
+# ------------------------------------------------------------------ car (faces +X, 4.4 m)
+def car(name, col=(0.08, 0.10, 0.14), taxi=False, lights=60, tail=10, toy=False, eyes=1.0):
+    P = []; A = P.append; paint = M(name + "_paint", col, 0.2, metal=0.0 if toy or taxi else 0.35, coat=1.0); gl = M("carglass", (0.008, 0.010, 0.013), 0.04, coat=1.0)
+    rub = M("rubber", (0.012, 0.012, 0.013), 0.75, bump=0.2, bscale=60); rimm = M("rimm", (0.55, 0.56, 0.58), 0.25, metal=1.0); blk = M("trim", (0.012, 0.012, 0.014), 0.45); chrome = M("chrome", (0.75, 0.76, 0.78), 0.12, metal=1.0)
+    # lower body: rounded sections along x.  station: x, half width, bottom z, belt z
+    S = [(-2.20, 0.62, 0.44, 0.74), (-2.16, 0.76, 0.34, 0.88), (-2.02, 0.85, 0.27, 0.955), (-1.55, 0.895, 0.22, 0.985), (-0.8, 0.905, 0.20, 0.965), (0.0, 0.905, 0.20, 0.945), (0.75, 0.90, 0.20, 0.925), (1.25, 0.89, 0.21, 0.86), (1.75, 0.86, 0.23, 0.775), (2.05, 0.80, 0.28, 0.69), (2.18, 0.70, 0.36, 0.61), (2.22, 0.56, 0.42, 0.55)]
+    xs = np.array([s[0] for s in S]); X = np.concatenate([np.linspace(-2.2, -2.0, 7)[:-1], np.linspace(-2.0, 2.0, 33), np.linspace(2.0, 2.22, 8)[1:]]); n = 36; V, F = [], []
+    from numpy import interp
+    for x in X:
+        w, zb, zt = (interp(x, xs, [s[j] for s in S]) for j in (1, 2, 3)); cz, hz = (zb + zt) / 2, (zt - zb) / 2
+        for k in range(n):
+            a = 2 * math.pi * k / n; c, s = math.cos(a), math.sin(a); e = 0.42; y = w * math.copysign(abs(c) ** e, c); z = cz + hz * math.copysign(abs(s) ** e, s)
+            y *= 1 - 0.05 * max(0, (z - cz) / hz) ** 2 + 0.012 * math.exp(-((z - (cz + hz * .35)) / .05) ** 2); V.append((x, y, z))
+    for i in range(len(X) - 1):
+        for k in range(n): F.append((i*n+k, i*n+(k+1) % n, (i+1)*n+(k+1) % n, (i+1)*n+k))
+    F.append(tuple(range(n))); F.append(tuple((len(X)-1)*n+k for k in range(n))[::-1]); b = mesh("body", V, F, [paint], sm=True); A(b)
+    # greenhouse: glass block with a painted roof, painted pillars
+    G = [(-1.72, 0.70, 0.97, 0.985), (-1.45, 0.70, 0.97, 1.12), (-1.02, 0.665, 0.96, 1.36), (-0.75, 0.655, 0.955, 1.425), (-0.25, 0.65, 0.95, 1.45), (0.18, 0.645, 0.945, 1.425), (0.52, 0.65, 0.94, 1.30), (0.90, 0.67, 0.925, 1.08), (1.22, 0.69, 0.88, 0.90)]
+    V, F, MI = [], [], []; m = 11
+    for x, wt, zb, zt in G:
+        wb = 0.80; V += [(x, -wb, zb - 0.03), (x, -(wb * .45 + wt * .55), zb + (zt - zb) * .55), (x, -wt * .985, zb + (zt - zb) * .88), (x, -wt * .90, zb + (zt - zb) * .985), (x, -wt * .5, zt + .004), (x, 0, zt + .008), (x, wt * .5, zt + .004), (x, wt * .90, zb + (zt - zb) * .985), (x, wt * .985, zb + (zt - zb) * .88), (x, (wb * .45 + wt * .55), zb + (zt - zb) * .55), (x, wb, zb - 0.03)]
+    for i in range(len(G) - 1):
+        for j in range(m - 1):
+            F.append((i*m+j, (i+1)*m+j, (i+1)*m+j+1, i*m+j+1)); roof = 2 <= i <= 4 and 2 <= j <= 7; MI.append(0 if roof else 1)
+    g = mesh("cabin", V, F, [paint, gl], MI, sm=True); A(g)
+    for s in (-1, 1):
+        A(tube("apillar", [(1.12, s * 0.735, 0.935), (0.55, s * 0.665, 1.285), (0.18, s * 0.625, 1.415)], 0.026, paint)); A(tube("cpillar", [(-1.55, s * 0.735, 1.0), (-1.05, s * 0.655, 1.34), (-0.75, s * 0.63, 1.41)], 0.05, paint)); A(tube("rail", [(0.18, s * 0.625, 1.415), (-0.25, s * 0.63, 1.437), (-0.75, s * 0.63, 1.41)], 0.026, paint)); A(rod("bpillar", (-0.28, s * 0.795, 0.95), (-0.30, s * 0.635, 1.42), 0.03, blk))
+        for x in (1.36, -1.33):
+            A(cyl("arch", (x, s * 0.80, 0.335), 0.385, 0.225, blk, rot=(math.pi / 2, 0, 0), verts=48)); A(cyl("tyre", (x, s * 0.82, 0.325), 0.325, 0.21, rub, rot=(math.pi / 2, 0, 0), verts=48)); A(cyl("rim", (x, s * 0.90, 0.325), 0.215, 0.06, rimm, rot=(math.pi / 2, 0, 0), verts=40)); A(cyl("rimin", (x, s * 0.925, 0.325), 0.17, 0.02, blk, rot=(math.pi / 2, 0, 0), verts=40))
+            for k in range(5): a = 2 * math.pi * k / 5; A(rod("sp", (x, s * 0.93, 0.325), (x + 0.19 * math.cos(a), s * 0.93, 0.325 + 0.19 * math.sin(a)), 0.022, rimm, 8))
+        A(sphere("wing", (0.78, s * 0.98, 1.0), 0.10, paint, (0.6, 1.0, 0.72))); 
+        for x in (0.62, -0.27, -1.10): A(box("seam", (x, s * 0.898, 0.62), (0.008, 0.02, 0.60), blk, 0))
+        for x in (0.0, -0.86): A(box("handle", (x - 0.12, s * 0.915, 0.80), (0.17, 0.02, 0.026), chrome, 0.006))
+        hl = sphere("headl", (2.06, s * 0.60, 0.655), 0.115 * eyes, M(name + "_head", (1, 0.96, 0.9), 0.15, emit=(1.0, 0.92, 0.78), es=lights), (0.55, 1.25, 0.55)); A(hl)
+        A(box("taill", (-2.13, s * 0.62, 0.80), (0.10, 0.30, 0.11), M(name + "_tail", (0.5, 0.01, 0.01), 0.3, emit=(1, 0.02, 0.01), es=tail), 0.02)); A(box("fog", (2.13, s * 0.55, 0.40), (0.08, 0.20, 0.07), blk, 0.02))
+    A(box("grille", (2.185, 0, 0.55), (0.06, 0.72, 0.13), blk, 0.02)); A(box("lowgr", (2.17, 0, 0.36), (0.08, 0.80, 0.10), blk, 0.02)); A(box("plate", (-2.21, 0, 0.62), (0.02, 0.32, 0.15), M("plate", (0.7, 0.7, 0.68), 0.5), 0.004)); A(box("sill", (0.0, 0, 0.215), (2.2, 1.78, 0.06), blk, 0.02))
+    if taxi:
+        A(box("sign", (-0.25, 0, 1.52), (0.16, 0.52, 0.13), M("taxisign", (1, 0.9, 0.6), 0.4, emit=(1, 0.82, 0.45), es=5), 0.03))
+        for s in (-1, 1):
+            for k in range(22): A(box("chk", (1.05 - k * 0.1, s * 0.911, 0.70 + 0.028 * (k % 2)), (0.1, 0.016, 0.028), blk, 0))
+    return join(P, name)
+
+# ------------------------------------------------------------------ the crossing
+def asphalt():
+    m = mat("asphalt", (0.018, 0.019, 0.022), 0.3, spec=0.6); nt = m.node_tree; b = nt.nodes["Principled BSDF"]; tc = nt.nodes.new("ShaderNodeTexCoord")
+    n1 = nt.nodes.new("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = 0.35; n1.inputs["Detail"].default_value = 5; n2 = nt.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 55; n2.inputs["Detail"].default_value = 3
+    r = nt.nodes.new("ShaderNodeMapRange"); r.inputs["From Min"].default_value = 0.42; r.inputs["From Max"].default_value = 0.62; r.inputs["To Min"].default_value = 0.07; r.inputs["To Max"].default_value = 0.34
+    nt.links.new(tc.outputs["Object"], n1.inputs[0]); nt.links.new(tc.outputs["Object"], n2.inputs[0]); nt.links.new(n1.outputs["Fac"], r.inputs[0]); nt.links.new(r.outputs[0], b.inputs["Roughness"])
+    mu = nt.nodes.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; nt.links.new(n2.outputs["Fac"], mu.inputs[0]); nt.links.new(r.outputs[0], mu.inputs[1]); bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.35; bp.inputs["Distance"].default_value = 0.02
+    nt.links.new(mu.outputs[0], bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"]); return m
+
+def shop_mat(name, tint, es, off):
+    m = mat(name, (.05, .05, .05), .25, emit=tint, es=es, coat=.6); nt = m.node_tree; b = nt.nodes["Principled BSDF"]; tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Location"].default_value = (off, off * .7, 0)
+    ge = nt.nodes.new("ShaderNodeSeparateXYZ"); ad = nt.nodes.new("ShaderNodeMath"); ad.operation = "ADD"; cb = nt.nodes.new("ShaderNodeCombineXYZ"); nt.links.new(tc.outputs["Object"], mp.inputs[0]); nt.links.new(mp.outputs[0], ge.inputs[0]); nt.links.new(ge.outputs[0], ad.inputs[0]); nt.links.new(ge.outputs[1], ad.inputs[1]); nt.links.new(ad.outputs[0], cb.inputs[0]); nt.links.new(ge.outputs[2], cb.inputs[1])
+    br = nt.nodes.new("ShaderNodeTexBrick"); br.inputs["Scale"].default_value = 1.0; br.inputs["Brick Width"].default_value = .42; br.inputs["Row Height"].default_value = .64; br.inputs["Mortar Size"].default_value = .045; br.inputs["Mortar"].default_value = (.75, .75, .75, 1); br.inputs["Color1"].default_value = (.30, .22, .17, 1); br.inputs["Color2"].default_value = (1, .86, .66, 1); br.inputs["Bias"].default_value = -.1; nt.links.new(cb.outputs[0], br.inputs["Vector"])
+    gr = nt.nodes.new("ShaderNodeMapRange"); gr.inputs["From Min"].default_value = .4; gr.inputs["From Max"].default_value = 3.0; gr.inputs["To Min"].default_value = .25; gr.inputs["To Max"].default_value = 1.25; nt.links.new(ge.outputs[2], gr.inputs[0])
+    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs["Factor"].default_value = 1; mx.inputs["A"].default_value = (*tint, 1); nt.links.new(br.outputs["Color"], mx.inputs["B"]); nt.links.new(mx.outputs["Result"], b.inputs["Emission Color"])
+    mu = nt.nodes.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; mu.inputs[1].default_value = es; nt.links.new(gr.outputs[0], mu.inputs[0]); nt.links.new(mu.outputs[0], b.inputs["Emission Strength"]); return m
+
+def neon(txt, loc, rz, size, col, es=9, vertical=False):
+    cu = bpy.data.curves.new("neon", "FONT"); cu.body = "\n".join(txt) if vertical else txt; cu.size = size; cu.extrude = .015; cu.bevel_depth = .012; cu.align_x = "CENTER"; cu.space_line = .8
+    o = link(bpy.data.objects.new("neon_" + txt, cu)); cu.materials.append(mat("neon_" + txt, col, .4, emit=col, es=es)); o.location = loc; o.rotation_euler = (math.pi / 2, 0, rz); return o
+
+def building(x, y, w, d, h, face, seed, col, shop=True):
+    """box with real window quads (frames recessed) on the street faces; face = list of ('x'|'y', sign)"""
+    rg = random.Random(seed); wall = mat("wall%d" % seed, col, 0.8, bump=0.25, bscale=9); box("bld%d" % seed, (x, y, h / 2), (w, d, h), wall, 0.05)
+    stone = mat("stone%d" % seed, tuple(min(1, c * 1.7 + .02) for c in col), .75, bump=.2, bscale=20); T = [box("corn", (x, y, h + .1), (w + .7, d + .7, .5), stone, .06), box("corn2", (x, y, h - .5), (w + .3, d + .3, .16), stone, .03), box("band", (x, y, 3.85), (w + .36, d + .36, .42), stone, .04)]
+    z = 7.45
+    while z + 2 < h: T.append(box("sill", (x, y, z), (w + .16, d + .16, .10), stone, 0)); z += 3.1
+    join(T, "trim%d" % seed)
+    mats = [M("win_dark", (0.015, 0.02, 0.03), 0.08, coat=1), M("win_warm", (0.3, 0.2, 0.1), 0.4, emit=(1.0, 0.60, 0.26), es=2.6), M("win_warm2", (0.3, 0.2, 0.1), 0.4, emit=(1.0, 0.72, 0.42), es=1.3), M("win_cool", (0.2, 0.25, 0.3), 0.4, emit=(0.55, 0.75, 1.0), es=1.0), M("frame", (0.05, 0.048, 0.045), 0.6)]
+    V, F, MI = [], [], []
+    def quad(ax, sg, u0, u1, z0, z1, off, mi):
+        b = len(V); p = (x + sg * (w / 2 + off)) if ax == "x" else (y + sg * (d / 2 + off))
+        for u, z in ((u0, z0), (u1, z0), (u1, z1), (u0, z1)): V.append((p, u, z) if ax == "x" else (u, p, z))
+        F.append((b, b + 1, b + 2, b + 3)); MI.append(mi)
+    for ax, sg in face:
+        L, c = (d, y) if ax == "x" else (w, x); n = max(2, int(L / 2.6)); st = L / n
+        for i in range(n):
+            u = c - L / 2 + (i + .5) * st; fl = 0
+            z = 4.6
+            while z + 2.2 < h:
+                k = rg.random(); mi = 1 if k < .20 else 2 if k < .36 else 3 if k < .42 else 0
+                quad(ax, sg, u - .62, u + .62, z - .08, z + 1.72, .012, 4); quad(ax, sg, u - .54, u - .03, z, z + 1.64, .02, mi); quad(ax, sg, u + .03, u + .54, z, z + 1.64, .02, mi); z += 3.1; fl += 1
+        if shop:
+            n2 = max(1, int(L / 5)); s2 = L / n2
+            for i in range(n2):
+                u = c - L / 2 + (i + .5) * s2; tint = rg.choice([(1.0, .70, .40), (1.0, .82, .60), (.65, .85, 1.0), (1.0, .55, .35)]); sm_ = shop_mat(f"shop{seed}_{ax}{sg}{i}", tint, rg.uniform(1.1, 2.0), rg.random() * 50); mats.append(sm_)
+                quad(ax, sg, u - s2 * .43, u + s2 * .43, .45, 3.2, .012, 4)
+                for k in range(3): a = u - s2 * .41 + k * s2 * .275; quad(ax, sg, a, a + s2 * .26, .6, 3.05, .03, len(mats) - 1)
+                aw = mat(f"awn{seed}_{ax}{sg}{i}", rg.choice([(.25, .03, .03), (.03, .10, .07), (.03, .05, .12), (.22, .13, .03)]), .8)
+                q = box("awning", ((x + sg * (w / 2 + .55)), u, 3.35) if ax == "x" else (u, y + sg * (d / 2 + .55), 3.35), ((1.1, s2 * .9, .07) if ax == "x" else (s2 * .9, 1.1, .07)), aw, .01, rot=((0, sg * math.radians(20), 0) if ax == "x" else (-sg * math.radians(20), 0, 0)))
+    mesh("wins%d" % seed, V, F, mats, MI)
+
+def lamp(x, y, sx, sy, e=260):
+    dk = M("pole", (0.02, 0.025, 0.024), 0.45, metal=0.6); rod("lpole", (x, y, 0), (x, y, 6.4), 0.07, dk); tube("larm", [(x, y, 6.3), (x + sx * .4, y + sy * .4, 6.75), (x + sx * 1.6, y + sy * 1.6, 6.85)], 0.04, dk)
+    box("lhead", (x + sx * 1.8, y + sy * 1.8, 6.84), (.62, .30, .10), dk, .03); box("lbulb", (x + sx * 1.8, y + sy * 1.8, 6.775), (.46, .2, .03), M("sodium", (1, .7, .4), .4, emit=(1.0, .62, .28), es=45), .01)
+    L = xrb.spot((x + sx * 1.8, y + sy * 1.8, 6.7), (0, 0, 0), e, (1.0, .62, .30), 125, .7, .2)
+
+def signal(loc, rz=0.0, name="sig", sc=1.0):
+    """three-lens signal head facing -Y; returns its 3 emissive materials (red, amber, green)"""
+    hs = M("sigbox", (0.02, 0.02, 0.018), .5); P = []; x, y, z = 0, 0, 0; ms = []
+    P.append(box("sighead", (0, 0, 0), (.42, .26, 1.18), hs, .04)); P.append(box("sigback", (0, .10, 0), (.66, .03, 1.44), hs, .03))
+    root = empty(name + "_root", (0, 0, 0))
+    for k, (c, zz) in enumerate((((1, .03, .015), .37), ((1, .45, .03), 0), ((.05, 1, .45), -.37))):
+        m = mat(f"{name}_l{k}", tuple(.03 * q for q in c), .3, emit=c, es=.02); ms.append(m); l = sphere(f"{name}_lens{k}", (0, -.125, zz), .15, m, (1, .32, 1)); P.append(l)
+        V, F = [], []; n = 20
+        for i in range(n + 1):
+            a = math.radians(-25 + 230 * i / n); V += [(.175 * math.cos(a), -.12, zz + .175 * math.sin(a)), (.175 * math.cos(a), -.36, zz + .175 * math.sin(a) - .015)]
+        for i in range(n): F.append((2*i, 2*i+1, 2*i+3, 2*i+2))
+        v = mesh("visorL", V, F, [hs], sm=True); v.modifiers.new("t", "SOLIDIFY").thickness = .008; P.append(v)
+    for o in P: o.parent = root
+    root.location = loc; root.rotation_euler = (0, 0, rz); root.scale = (sc,) * 3; return ms
+
+def key_es(m, keys):
+    s = m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+    for f, v in keys: s.default_value = v; s.keyframe_insert("default_value", frame=f)
+
+def crossing_set(parked=True, far=True):
+    """ego road along +Y (x -5..5), cross street along X (y 9..21). Metres."""
+    xrb.world((0.030, 0.055, 0.115), 0.9)
+    a = asphalt(); g = box("ground", (0, 40, -.05), (220, 240, .1), a, 0)
+    ln = M("roadpaint", (.62, .62, .58), .55, bump=.3, bscale=30); yl = M("roadyellow", (.34, .19, .02), .55, bump=.3, bscale=30)
+    P = []
+    for y0 in (6.0, 21.6):
+        for k in range(10): P.append(box("zebra", (-4.6 + k * 1.02, y0 + 1.2, .004), (.52, 2.4, .008), ln, 0))
+    P.append(box("stop", (2.4, 5.0, .004), (4.8, .45, .008), ln, 0))
+    for x0 in (-7.2, 7.2):
+        for k in range(11): P.append(box("zebra", (x0, 9.7 + k * 1.02, .004), (2.4, .52, .008), ln, 0))
+    for k in range(30):
+        for s in (-.12, .12): P.append(box("yl", (s, 27 + k * 6, .004), (.11, 6.0, .008), yl, 0)); P.append(box("yl", (s, -20 + k * .8, .004), (.11, .8, .008), yl, 0)) if k < 30 and -20 + k * .8 < 4 else None
+    for sx in (-1, 1):
+        for k in range(8):
+            for s in (-.12, .12): P.append(box("yl2", (sx * (11 + k * 6), 15 + s, .004), (6, .11, .008), yl, 0))
+    join(P, "paint")
+    sw = mat("sidewalk", (.16, .155, .15), .5, bump=.3, bscale=14); 
+    for sx in (-1, 1):
+        for y0, y1 in ((-30, 8.6), (21.4, 160)): box("walk", (sx * 30.2, (y0 + y1) / 2, .07), (50, y1 - y0, .16), sw, .04)
+    cols = [(.16, .085, .06), (.13, .12, .11), (.19, .15, .11), (.09, .09, .10), (.17, .10, .07), (.12, .13, .14)]
+    k = 0
+    for sx in (-1, 1):
+        y = 25.5
+        for w, h in ((15, 17), (12, 24), (17, 15), (14, 29), (20, 19), (20, 33)):
+            building(sx * 17.6, y + w / 2, 16, w, h, [("x", -sx)] + ([("y", -1)] if y < 26 else []), k, cols[k % 6]); y += w + .4; k += 1
+    for sx in (-1, 1): building(sx * 40, 34, 26, 17, 21, [("y", -1)], 20 + (sx > 0), cols[(k + sx) % 6])
+    for sx in (-1, 1):
+        for q, (w, h) in enumerate(((22, 26), (24, 17), (30, 31))): building(sx * (66 + q * 26), 34, w, 17, h, [("y", -1)], 40 + q * 2 + (sx > 0), cols[(q + 2) % 6])
+        building(sx * 190, 15, 10, 60, 40, [("x", -sx)], 50 + (sx > 0), (.10, .11, .13), shop=False)
+        for q in range(3): lamp(sx * (28 + q * 17), 22.6, 0, -1, 160)
+    if far: building(0, 185, 60, 10, 46, [("y", -1)], 30, (.10, .11, .13), shop=False)
+    for sx, y in ((-1, 24.2), (1, 24.2), (-1, 46), (1, 40), (-1, 70), (1, 64), (1, 92), (-1, 98)): lamp(sx * 6.4, y, -sx * 1.0, 0)
+    lamp(6.4, 6.6, -1, 0, 200); lamp(-15, 22.6, 0, -1, 220); lamp(16, 22.6, 0, -1, 220)
+    # signal on a mast arm over the far side
+    dk = M("pole", (0.02, 0.025, 0.024), 0.45, metal=0.6); rod("mast", (6.0, 22.4, 0), (6.0, 22.4, 6.2), .11, dk); tube("arm", [(6.0, 22.4, 5.9), (3.0, 22.4, 6.15), (-.6, 22.4, 6.25)], .06, dk)
+    sig = signal((0.45, 22.2, 5.25), sc=1.45); signal((5.75, 22.15, 3.1), name="sig2")
+    neon("HOTEL", (-9.2, 25.2, 14.2), 0, 1.5, (1.0, .10, .16), 8, True); neon("BAR", (9.0, 25.2, 6.2), 0, 1.1, (.10, .75, 1.0), 8); neon("OPEN 24H", (-13.4, 25.2, 4.35), 0, .8, (1.0, .45, .10), 7); neon("CAFE", (13.5, 25.2, 4.35), 0, .8, (1.0, .75, .30), 6)
+    glow = xrb.point((0.45, 20.6, 5.0), 0, (1, .05, .02), .15, "sigglow")
+    xrb.area((0, 24, 9), (math.radians(-52), 0, 0), 420, (1.0, .68, .40), 7, name="crossrim")   # street glow that rims whoever crosses
+    if parked:
+        c1 = car("pk_a", (.05, .07, .11), lights=.6, tail=.5); c1.location = (4.0, 33, 0); c1.rotation_euler = (0, 0, math.pi / 2)
+        c2 = car("pk_b", (.20, .20, .21), lights=.6, tail=.5); c2.location = (4.0, 39.5, 0); c2.rotation_euler = (0, 0, math.pi / 2)
+        inst(c1, "pk_c", (-4.0, 35, 0), -math.pi / 2); inst(c2, "pk_d", (-4.0, 42, 0), -math.pi / 2); inst(c1, "pk_e", (4.0, 47, 0), math.pi / 2); inst(c2, "pk_f", (-4.0, 52, 0), -math.pi / 2)
+        # traffic waiting far down the road: tail/head light pairs
+        q = car("wait", (.10, .02, .02), lights=30, tail=10); q.location = (-1.9, 62, 0); q.rotation_euler = (0, 0, -math.pi / 2); inst(q, "wait2", (-1.9, 84, 0), -math.pi / 2); inst(q, "wait3", (1.9, 75, 0), math.pi / 2)
+    return sig, glow
+
+def cockpit(cx=-0.0):
+    """what the driver sees of the car: dash, wheel rim, pillars, mirror, wiper, drops on the glass. Camera at (cx, 0, 1.22)."""
+    dash = M("dash", (.014, .014, .016), .55, bump=.25, bscale=420); trim = M("dashtrim", (.03, .03, .033), .35)
+    loft("dashtop", [(-1.0, .62, .86), (-.45, .60, .90), (cx, .56, .945), (cx + .5, .60, .90), (1.2, .64, .87)], [(.20, .07), (.21, .09), (.20, .105), (.21, .08), (.20, .07)], dash, 28, 8)
+    box("dashlow", (0.1, .72, .74), (2.6, .5, .22), dash, .06)
+    w = torus("wheel", (cx, .40, .865), .185, .0165, M("wheelm", (.018, .017, .017), .42, bump=.2, bscale=500, coat=.15), rot=(math.radians(66), 0, 0), seg=96, ms=20); rod("spokeL", (cx - .16, .405, .855), (cx - .04, .42, .85), .013, trim); rod("spokeR", (cx + .16, .405, .855), (cx + .04, .42, .85), .013, trim); sphere("boss", (cx, .425, .845), .06, trim, (1.1, .5, .8))
+    glow = mat("cluster", (.02, .03, .04), .4, emit=(.35, .75, 1.0), es=1.4); 
+    for s in (-1, 1): torus("dial", (cx + s * .075, .515, .945), .036, .0022, glow, rot=(math.radians(72), 0, 0))
+    pil = M("pillar", (.028, .027, .027), .8, sheen=.3); loft("Apillar", [(cx - .74, .92, .90), (cx - .60, .62, 1.28), (cx - .50, .36, 1.56)], [(.055, .045)] * 3, pil, 18, 8)
+    box("header", (cx + .2, .30, 1.69), (2.0, .34, .07), pil, .03); 
+    box("mirror", (cx + .27, .50, 1.50), (.25, .035, .075), M("mirb", (.012, .012, .012), .35), .02); rod("mstem", (cx + .27, .51, 1.52), (cx + .27, .50, 1.66), .009, trim)
+    rod("wiper", (cx - .30, .885, .965), (cx + .33, .86, 1.0), .006, trim)
+    a1 = xrb.area((cx, .15, 1.50), (math.radians(28), 0, 0), 1.6, (.45, .65, 1.0), .5, name="fill_in"); a1.visible_camera = False; xrb.point((cx, .50, .905), .35, (.35, .75, 1.0), .03, "dialglow"); xrb.point((cx + .45, .42, .80), .6, (1.0, .55, .25), .05, "console")
+    return w
+
+def kf(o, f, **k):
+    for a, v in k.items(): setattr(o, a, v); o.keyframe_insert(a, frame=f)
+
+def hand(t, s=1.0):
+    """tiny breathing drift of a seated person, smooth"""
+    return Vector((.006 * math.sin(t * 1.1 + .4), 0, .004 * math.sin(t * 1.7))) * s
+
+def lightbeam(parent, loc, e, name="beam", col=(1.0, .9, .72), ang=42):
+    L = xrb.spot((0, 0, 0), (math.radians(90 - 5), 0, math.radians(-90)), e, col, ang, .6, .05, name); L.parent = parent; L.location = loc; return L
+
+def drive(o, n, fps, x0, v, t0, y, sx=1, z=0.0, keep=None):
+    """constant speed crossing: position is linear in time by physics (linear keys on purpose)"""
+    for f in range(0, n + 2):
+        t = (f - 1) / fps; kf(o, f, location=(x0 + sx * v * (t - t0), y, z + .004 * math.sin(t * 23)))
+
+def anim_k1(fps, n):
+    """0.0-5.3 POV: red light; two cars and, in plain sight, a motorcycle cross; green; nobody there."""
+    return _pov(fps, n, green=3.82, moto_t0=.55, cars=((1.55, 8.2, .0, -1), (2.95, 7.6, 2.2, -1)))
+
+def _pov(fps, n, green, moto_t0, cars=(), moto_v=6.0, push=.10, echo=False):
+    sig, glow = crossing_set(); cockpit()
+    R, A_, G = sig; f = lambda t: 1 + t * fps
+    key_es(R, [(1, 14), (f(green), 14), (f(green) + 2, .05)]); key_es(G, [(1, .05), (f(green), .05), (f(green) + 2, 9)]); key_es(A_, [(1, .05)])
+    for k, seq in enumerate(([(1, 14), (f(green), 14), (f(green) + 2, .05)], [(1, .05)], [(1, .05), (f(green), .05), (f(green) + 2, 9)])): key_es(bpy.data.materials[f"sig2_l{k}"], seq)
+    for t, e, c in ((0, 330, (1, .05, .02)), (green, 330, (1, .05, .02)), (green + .07, 300, (.05, 1, .45))): glow.data.energy = e; glow.data.keyframe_insert("energy", frame=f(t)); glow.data.color = c; glow.data.keyframe_insert("color", frame=f(t))
+    mo = motorcycle(); lightbeam(mo, (.62, 0, .90), 900); drive(mo, n, fps, -6.3, moto_v, moto_t0, 13.4); mo.rotation_euler = (0, 0, 0)
+    cs = [car("x_a", (.35, .36, .38), lights=70, tail=14), car("x_b", (.02, .06, .16), lights=70, tail=14)]
+    for c, (tt, v, t0, sx) in zip(cs, cars): c.rotation_euler = (0, 0, math.pi); drive(c, n, fps, 8.2, v, t0, 17.6, sx=-1); lightbeam(c, (2.4, .55, .68), 500); lightbeam(c, (2.4, -.55, .68), 500)
+    tgt = empty("aim", (0.10, 16, 2.75)); cam = xrb.camera((0, -.10, 1.225), tgt, lens=28, fstop=None); cam.data.dof.use_dof = True; cam.data.dof.focus_object = None; cam.data.dof.focus_distance = 17; cam.data.dof.aperture_fstop = 5.0; cam.data.clip_start = .02
+    for q in range(0, n + 2):
+        t = (q - 1) / fps; u = t / ((n - 1) / fps); kf(cam, q, location=Vector((0, -.10 + push * u, 1.225)) + hand(t)); kf(tgt, q, location=(0.10 + .10 * math.sin(t * .8), 16, 2.75 - .10 * ease(u)))
+    return dict(exposure=0.40, bounces=3)
+
+def anim_hero(fps, n):
+    """11.05-14.4: low by the kerb: the motorcycle comes toward us and passes, headlight on; the camera pans with it."""
+    crossing_set(); mo = motorcycle(); lightbeam(mo, (.62, 0, .90), 700)
+    x0, x1 = -9.0, 0.7
+    for f in range(0, n + 2):
+        u = (f - 1) / (n - 1); x = x0 + (x1 - x0) * u; kf(mo, f, location=(x, 13.4, .004 * math.sin(f * .9)))
+    xrb.area((4.5, 8.5, 4.5), (math.radians(55), 0, math.radians(35)), 160, (.45, .65, 1.0), 3, name="moon"); xrb.area((-6, 20, 5), (math.radians(-60), 0, math.radians(-20)), 260, (1.0, .62, .32), 3, name="warmrim")
+    tgt = empty("aim", (0, 0, 0)); cam = xrb.camera((4.2, 10.6, .62), tgt, lens=38, fstop=None); cam.data.dof.use_dof = True; fo = empty("fo", (0, 0, 0)); cam.data.dof.focus_object = fo; cam.data.dof.aperture_fstop = .9
+    for f in range(0, n + 2):
+        u = (f - 1) / (n - 1); x = x0 + (x1 - x0) * u; kf(tgt, f, location=(x + .15, 13.4, 1.02 + .25 * (1 - u))); kf(fo, f, location=(x + .3, 13.2, 1.0)); kf(cam, f, location=(4.2 + .5 * u, 10.6 - .5 * u, .62 + .12 * u))
+    return dict(exposure=0.45, bounces=4)
+
+# ------------------------------------------------------------------ the study: 100 pairs of headlights
+def _toy_heads(m, base):
+    """per-instance headlight switch: emission = object colour red channel (keyable on each instance)"""
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]; oi = nt.nodes.new("ShaderNodeObjectInfo"); sp = nt.nodes.new("ShaderNodeSeparateColor"); mu = nt.nodes.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; mu.inputs[1].default_value = base
+    nt.links.new(oi.outputs["Color"], sp.inputs[0]); nt.links.new(sp.outputs[0], mu.inputs[0]); nt.links.new(mu.outputs[0], b.inputs["Emission Strength"])
+
+def _toy_paint(m, cols):
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]; oi = nt.nodes.new("ShaderNodeObjectInfo"); r = nt.nodes.new("ShaderNodeValToRGB"); r.color_ramp.interpolation = "CONSTANT"
+    for i, c in enumerate(cols):
+        e = r.color_ramp.elements[i] if i < 2 else r.color_ramp.elements.new(i / len(cols)); e.position = i / len(cols); e.color = (*c, 1)
+    nt.links.new(oi.outputs["Random"], r.inputs[0])
+    # a car that 'did not see it' goes dark as a whole: paint and its faint self-glow follow the same switch as the headlights
+    sp = nt.nodes.new("ShaderNodeSeparateColor"); nt.links.new(oi.outputs["Color"], sp.inputs[0]); mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = .05; nt.links.new(sp.outputs[0], mr.inputs[0])
+    mx = nt.nodes.new("ShaderNodeVectorMath"); mx.operation = "SCALE"; nt.links.new(r.outputs[0], mx.inputs[0]); nt.links.new(mr.outputs[0], mx.inputs["Scale"]); nt.links.new(mx.outputs[0], b.inputs["Base Color"]); nt.links.new(mx.outputs[0], b.inputs["Emission Color"]); mu = nt.nodes.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; mu.inputs[1].default_value = .55; nt.links.new(sp.outputs[0], mu.inputs[0]); nt.links.new(mu.outputs[0], b.inputs["Emission Strength"])
+
+T7 = 17.70                                   # clip start on the film clock (seconds)
+def anim_lot(fps, n):
+    """17.7-29.0: one hundred little cars look at one motorcycle. 65 go dark. A taxi on the same spot: 31. Then both, side by side."""
+    xrb.world((.006, .010, .020), 1); fl = mat("floor", (.012, .014, .019), .16, spec=.6, bump=.04, bscale=3); box("floor", (0, 30, -.05), (900, 900, .1), fl, 0)
+    c0 = car("toy", (.2, .2, .2), lights=1, tail=.6, toy=True, eyes=1.9); _toy_heads(bpy.data.materials["toy_head"], 30)
+    _toy_paint(bpy.data.materials["toy_paint"], [(.30, .04, .03), (.04, .09, .22), (.42, .42, .42), (.05, .16, .13), (.30, .20, .05), (.10, .10, .12), (.24, .27, .32)])
+    cs = []; rg = random.Random(62)
+    for r in range(10):
+        for c in range(10): q = inst(c0, f"toy{r}_{c}", ((c - 4.5) * 2.42, 11.5 + r * 4.9, 0), -math.pi / 2); cs.append((r, c, q))
+    c0.location = (0, -400, 0); order = cs[:]; rg.shuffle(order); off65 = {q.name for *_, q in order[:65]}; order2 = cs[:]; rg.shuffle(order2); off31 = {q.name for *_, q in order2[:31]}
+    F = lambda T: 1 + (T - T7) * fps
+    for r, c, q in cs:
+        d1 = 20.05 + rg.random() * .95; back = 21.75 + .3 * rg.random(); d2 = 23.35 + rg.random() * .85
+        K = [(1, 1)]; 
+        if q.name in off65: K += [(F(d1), 1), (F(d1) + 5, .0), (F(back), .0), (F(back) + 6, 1)]
+        if q.name in off31: K += [(F(d2), 1), (F(d2) + 5, 0)]
+        for f, v in K: q.color = (v, v, v, 1); q.keyframe_insert("color", frame=f)
+    # one spot, one light: the motorcycle, then a taxi rolls onto the very same spot, then both side by side
+    disc = cyl("disc", (0, 0, .10), 5.2, .20, mat("discm", (.05, .055, .065), .3, metal=.5), verts=128); ring = torus("ringl", (0, 0, .20), 5.12, .03, M("mint", MINT, .4, emit=MINT, es=5), seg=128, ms=8)
+    mo = motorcycle("tmoto", paint=(.75, .42, .02)); mo.scale = (1.7,) * 3; tx = car("taxi", (.75, .42, .02), taxi=True, lights=30, tail=4, toy=True); lightbeam(mo, (.62, 0, .9), 500); lightbeam(tx, (2.4, 0, .7), 700)
+    H0 = math.radians(152)                        # both face left, a little toward the camera
+    for f in range(0, n + 2):
+        T = T7 + (f - 1) / fps
+        go = ((max(0, T - 21.10)) ** 2 * 11) if T < 23 else 40; bk = 1 - ss(25.55, 27.0, T)
+        if T < 24: mx, my, mr = -go * .95, -.05 * go, H0 + math.radians(10) * ss(21.1, 21.9, T)
+        else: mx, my, mr = -2.55 - 17 * bk, -.2 - 1.2 * bk, math.radians(28 + 0 * bk)
+        kf(mo, f, location=(mx, my, .20), rotation_euler=(0, 0, mr))
+        en = 1 - ss(21.35, 22.75, T); sh = ss(25.6, 26.9, T); kf(tx, f, location=(26 * en + 2.0 * sh, 1.6 * en + .1 * sh, .20), rotation_euler=(0, 0, H0 + math.radians(8) * en))
+    xrb.spot((0, -3.2, 13), (math.radians(13), 0, 0), 5200, (1.0, .90, .78), 52, .4, .4, "key"); xrb.area((-9, -8, 7), (math.radians(55), 0, math.radians(-48)), 420, (.5, .68, 1.0), 4, name="cool"); xrb.area((0, 78, 26), (math.radians(-60), 0, 0), 2400, (.42, .62, 1.0), 34, name="back"); xrb.area((0, 34, 30), (0, 0, 0), 900, (.50, .66, 1.0), 40, name="sky")
+    tgt = empty("aim", (0, 0, 0)); cam = xrb.camera((0, 0, 0), tgt, lens=30, fstop=None); cam.data.dof.use_dof = True; fo = empty("fo", (0, 0, 0)); cam.data.dof.focus_object = fo; cam.data.dof.aperture_fstop = .45
+    A_, B_, C_ = ((-3.0, -9.2, 5.2), (0, 4.5, 1.0), (0, 2, 1.0)), ((.4, -13.8, 23.4), (0, 17.4, 0), (0, 19, .5)), ((0, -13.6, 3.6), (0, .4, 1.6), (0, 0, 1.4))
+    for f in range(0, n + 2):
+        T = T7 + (f - 1) / fps; u, w = ease((T - 17.2) / 5.2), ease((T - 23.4) / 5.6)
+        for o, i in ((cam, 0), (tgt, 1), (fo, 2)): kf(o, f, location=Vector(A_[i]).lerp(Vector(B_[i]), u).lerp(Vector(C_[i]), w))
+    return dict(exposure=0.35, bounces=4)
+
+def path(cam, tgt, fo, K, T0, fps, n):
+    """camera through key poses with C1 monotone splines (no stops between poses, no overshoot)"""
+    ts = np.array([k[0] for k in K]); 
+    def spl(Y):
+        Y = np.array(Y, float); m = np.zeros_like(Y); h = np.diff(ts); d = np.diff(Y, axis=0) / h[:, None]
+        for i in range(1, len(ts) - 1):
+            for j in range(3): m[i, j] = 0 if d[i-1, j] * d[i, j] <= 0 else 2 * d[i-1, j] * d[i, j] / (d[i-1, j] + d[i, j])
+        m[0] = d[0] * .45; m[-1] = d[-1] * .6
+        def f(t):
+            i = int(np.clip(np.searchsorted(ts, t, side="right") - 1, 0, len(h) - 1)); u = (t - ts[i]) / h[i]
+            return (2*u**3-3*u**2+1)*Y[i] + (u**3-2*u**2+u)*h[i]*m[i] + (-2*u**3+3*u**2)*Y[i+1] + (u**3-u**2)*h[i]*m[i+1]
+        return f
+    a, b, c = (spl([k[i] for k in K]) for i in (1, 2, 3))
+    for f in range(0, n + 2): t = T0 + (f - 1) / fps; kf(cam, f, location=Vector(a(t))); kf(tgt, f, location=Vector(b(t))); kf(fo, f, location=Vector(c(t)))
+
+# ------------------------------------------------------------------ the filter
+T11 = 32.95
+def _props():
+    cone_o = mat("coneo", (.75, .16, .02), .5); wh = mat("conew", (.75, .75, .72), .5); red = mat("hyd", (.45, .03, .02), .35, coat=.6); st = M("steel", (0.32, 0.33, 0.35), .32, metal=1.0); gr = mat("mailb", (.03, .08, .25), .35, coat=.6)
+    def con(name, r1, r2, z0, z1, m): o = _bm(name, lambda b: bmesh.ops.create_cone(b, cap_ends=True, segments=40, radius1=r1, radius2=r2, depth=z1 - z0), (0, 0, (z0 + z1) / 2), (0, 0, 0), m); return o
+    cone = join([box("cb", (0, 0, .05), (.9, .9, .10), cone_o, .03), con("c1", .34, .24, .1, .55, cone_o), con("c2", .24, .165, .55, .9, wh), con("c3", .165, .07, .9, 1.35, cone_o)], "cone")
+    hyd = join([cyl("h0", (0, 0, .06), .34, .12, red), cyl("h1", (0, 0, .55), .24, 1.0, red), sphere("h2", (0, 0, 1.05), .27, red, (1, 1, .8)), cyl("h3", (0, 0, 1.30), .07, .12, st, verts=6), cyl("h4", (0, 0, .80), .10, .74, red, rot=(0, math.pi / 2, 0)), cyl("h5", (0, 0, .80), .115, .60, st, rot=(0, math.pi / 2, 0), verts=8), cyl("h6", (0, -.22, .72), .14, .20, st, rot=(math.pi / 2, 0, 0))], "hydrant")
+    mail = join([box("m1", (0, 0, .75), (.75, .65, .95), gr, .04), cyl("m2", (0, 0, 1.22), .325, .75, gr, rot=(0, math.pi / 2, 0))] + [box("ml", (sx * .28, sy * .24, .14), (.09, .09, .3), gr, .01) for sx in (-1, 1) for sy in (-1, 1)] + [box("slot", (0, -.33, 1.12), (.5, .02, .05), st, .005)], "mailbox")
+    return cone, hyd, mail
+
+def anim_filter(fps, n):
+    """32.95-39.35: everything the eye sends rolls toward the brain. Cars go through the Mint gate; what is not expected drops."""
+    import chimera
+    xrb.world((.004, .008, .016), 1); rd = mat("belt", (.022, .024, .028), .32, bump=.12, bscale=40, spec=.5); ed = M("mint", MINT, .4, emit=MINT, es=5)
+    V = 5.2; GY = 15.0; HY0, HY1 = 8.4, 12.6; HW = 1.15           # belt speed, gate, trapdoor (centre lane)
+    box("beltA", (0, -14 + (HY0 + 14) / 2 - .0, -.2), (10.6, HY0 + 14, .4), rd, .03); box("beltB", (0, (HY1 + 90) / 2, -.2), (10.6, 90 - HY1, .4), rd, .03)
+    for s in (-1, 1): box("beltS", (s * (5.3 + HW) / 2, (HY0 + HY1) / 2, -.2), (5.3 - HW, HY1 - HY0, .4), rd, 0); box("edge", (s * 5.32, 13, .02), (.05, 54, .05), M("edgel", MINT, .4, emit=MINT, es=2.2), 0)
+    ln = M("roadpaint", (.62, .62, .58), .55, bump=.3, bscale=30); dash = []
+    for s in (-1, 1):
+        for k in range(16):
+            y = -14 + k * 3.4
+            if not (HY0 - 1.8 < y < HY1 + .1): dash.append(box("dl", (s * 1.75, y + .8, .006), (.14, 1.7, .012), ln, 0))
+    join(dash, "dashes")
+    # trapdoor leaves (hinged at the sides)
+    leaves = []
+    for s in (-1, 1): h = empty(f"hinge{s}", (s * HW, 0, 0)); lf = box("leaf", (-s * HW / 2, (HY0 + HY1) / 2, -.10), (HW - .02, HY1 - HY0 - .04, .16), rd, .01); lf.parent = h; e = box("leafedge", (-s * (HW - .03), (HY0 + HY1) / 2, -.0), (.03, HY1 - HY0 - .1, .02), ed, 0); e.parent = h; leaves.append((s, h))
+    # gate
+    fr = mat("gatem", (.05, .055, .065), .28, metal=.7); 
+    for s in (-1, 1): box("post", (s * 5.7, GY, 2.6), (.55, .9, 5.4), fr, .08); box("tubeV", (s * 5.38, GY, 2.5), (.06, .10, 4.9), ed, .02)
+    box("beam", (0, GY, 5.45), (12, .9, .6), fr, .08); box("tubeH", (0, GY, 5.10), (10.7, .10, .06), ed, .02); 
+    for s in (-1, 1): xrb.area((s * 2.6, GY, 5.0), (0, 0, 0), 330, MINT, 1.2, "RECTANGLE", 4.8, "scanl").rotation_euler = (0, 0, math.pi / 2)
+    # the brain at the end of the road
+    root, hemis = chimera.brain((0, 0, 0), 1.0); root.scale = (46,) * 3; root.location = (0, 40, 11.9); root.rotation_euler = (math.radians(-8), 0, 0); cyl("ped", (0, 40, 6.2), 4.2, 1.0, fr, verts=96); torus("pedr", (0, 40, 6.72), 4.25, .06, ed, seg=128)
+    xrb.area((-11, 27, 20), (math.radians(52), 0, math.radians(-38)), 6500, (1.0, .82, .70), 5, name="brainkey"); xrb.area((11, 50, 17), (math.radians(-62), 0, math.radians(148)), 6500, MINT, 6, name="brainrim"); inner = xrb.point((0, 33.0, 8.6), 260, MINT, 1.2, "braing")
+    # traffic: side lanes = expected cars; centre lane = everything else
+    A = [car("f_a", (.05, .10, .22), lights=22, tail=12), car("f_b", (.30, .04, .03), lights=22, tail=12), car("f_c", (.34, .35, .37), lights=22, tail=12), car("f_d", (.75, .42, .02), taxi=True, lights=22, tail=12, toy=True)]; cone, hyd, mail = _props(); mo = motorcycle(rider=False); lightbeam(mo, (.62, 0, .9), 260)
+    rg = random.Random(3); mv = []
+    for s in (-1, 1):
+        for k in range(9): mv.append((inst(A[(k * (2 if s > 0 else 3) + (s > 0)) % 4], f"flow{s}_{k}", (0, 0, 0), math.pi / 2), s * 3.5, 27 - k * 6.4 - (1.6 if s > 0 else 0)))
+    for a in A: a.location = (0, -500, 0)
+    kfr = lambda T: 1 + (T - T11) * fps
+    for f in range(0, n + 2):
+        t = (f - 1) / fps
+        for o, x, y0 in mv: y = y0 + V * t; kf(o, f, location=(x, y, 0))
+    # what drops, and when it reaches the middle of the doors (film clock)
+    D = [(cone, 35.05, .0), (mail, 36.10, .5), (hyd, 37.10, 1.0), (mo, 38.45, 0)]; yc = (HY0 + HY1) / 2; opens = [d[1] for d in D]
+    for i, (o, Td, ph) in enumerate(D):
+        rz = math.pi / 2 if o is mo else 0
+        for f in range(0, n + 2):
+            T = T11 + (f - 1) / fps; dt = T - Td; y = yc + V * min(dt, 0) + (V * .55 * max(dt, 0) if dt > 0 else 0); fall = max(0, dt - .02); z = -.5 * 9.8 * fall ** 2
+            y = min(y, HY1 - (1.0 if o is mo else .5)); kf(o, f, location=(0, y, max(z, -40)), rotation_euler=((-.9 if o is mo else -1.6) * fall * (1 + ph), .5 * ph * fall, rz) if o is not mo else (0, 1.0 * fall, rz))
+    for f in range(0, n + 2):
+        T = T11 + (f - 1) / fps; op = max(ss(q - .16, q + .04, T) * (1 - ss(q + (.48 if q < 38 else 2), q + (.72 if q < 38 else 3), T)) for q in opens)
+        for s, h in leaves: kf(h, f, rotation_euler=(0, -s * math.radians(88) * op, 0))
+    xrb.area((0, -8, 12), (math.radians(28), 0, 0), 1500, (.62, .74, 1.0), 6, name="front"); xrb.point((0, yc, -3), 90, (1.0, .35, .10), .8, "pit")
+    tgt = empty("aim", (0, 0, 0)); cam = xrb.camera((0, 0, 0), tgt, lens=28, fstop=None); cam.data.dof.use_dof = True; fo = empty("fo", (0, 0, 0)); cam.data.dof.focus_object = fo; cam.data.dof.aperture_fstop = .5
+    K = [(32.95, (1.6, -9.0, 3.4), (0, 14, 3.2), (0, 6, 1)), (35.0, (2.1, -6.6, 6.3), (0, 13.5, 2.6), (0, 10, .5)), (37.2, (1.5, -2.2, 7.4), (0, 12.5, 1.4), (0, 10.5, 0)), (39.4, (.7, 2.4, 6.6), (0, 11.0, -.6), (0, 10.5, 0))]
+    path(cam, tgt, fo, K, T11, fps, n); return dict(exposure=0.35, bounces=4)
+
+def anim_fall(fps, n):
+    """39.3-44.75: under the road: the motorcycle falls away, headlight still on, while the square of light above it closes."""
+    xrb.world((.002, .004, .008), 1); wm = mat("shaft", (.030, .034, .042), .38, bump=.2, bscale=1.2, spec=.5); ed = M("mint", MINT, .4, emit=MINT, es=5)
+    W = 4.2
+    for s in (-1, 1): box("shx", (s * (W + .3), 0, -25), (.6, 2 * W + 1.2, 70), wm, 0); box("shy", (0, s * (W + .3), -25), (2 * W, .6, 70), wm, 0)
+    for k in range(9): z = 7 - k * 7.5; [box("ringx", (s * (W - .03), 0, z), (.06, 2 * W, .05), ed, 0) for s in (-1, 1)]; [box("ringy", (0, s * (W - .03), z), (2 * W, .06, .05), ed, 0) for s in (-1, 1)]
+    mo = motorcycle(rider=False); lightbeam(mo, (.62, 0, .9), 900); hs = []
+    sky = box("above", (0, 0, 14), (12, 12, .1), M("above", (1, 1, 1), .5, emit=(.30, .66, .85), es=.55), 0); xrb.area((0, 0, 10.5), (0, 0, 0), 1100, (.70, .85, 1.0), 6, name="skyl")
+    for s in (-1, 1): h = empty(f"dh{s}", (s * W, 0, 10.8)); b = box("door", (-s * W / 2, 0, 0), (W, 2 * W, .2), wm, .02); b.parent = h; hs.append((s, h))
+    p = empty("mp", (0, 0, 0)); mo.parent = p; mo.location = (0, 0, -.55)
+    tot = (n - 1) / fps
+    for f in range(0, n + 2):
+        t = (f - 1) / fps; z = 5.2 - 1.55 * t - .42 * t * t; kf(p, f, location=(.25 * math.sin(t * .7), 0, z), rotation_euler=(.35 + .30 * t, -.55 + .22 * t, .6 + .42 * t))
+        c = ss(1.6, 4.6, t)
+        for s, h in hs: kf(h, f, rotation_euler=(0, -s * math.radians(84) * (1 - c), 0))
+    xrb.area((3, -3, -8), (math.radians(150), 0, math.radians(40)), 260, (1.0, .50, .22), 2.5, name="under"); 
+    tgt = empty("aim", (0, 0, 0)); cam = xrb.camera((0, 0, 0), tgt, lens=26, fstop=None); cam.data.dof.use_dof = True; cam.data.dof.focus_object = p; cam.data.dof.aperture_fstop = .8
+    for f in range(0, n + 2):
+        t = (f - 1) / fps; z = 5.2 - 1.55 * t - .42 * t * t; kf(cam, f, location=(1.9 - .25 * t, -2.3 + .22 * t, z - 5.6 + .35 * t)); kf(tgt, f, location=(0, 0, z + .3))
+    return dict(exposure=0.25, bounces=4)
+
+def anim_echo(fps, n):
+    """44.7-53.1: the same crossing, the same red light; this time the eye is looking FOR it. The motorcycle rides by, then green."""
+    return _pov(fps, n, green=7.55, moto_t0=4.55, cars=((.9, 7.4, -1.0, -1), (3.0, 7.0, 2.6, -1)), moto_v=5.0, push=.13, echo=True)

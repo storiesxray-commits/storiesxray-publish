@@ -168,6 +168,8 @@ def render(out, samples=40, scale=1.25, transparent=False, exposure=0.0, look="A
     sc.view_settings.view_transform = "AgX"; sc.view_settings.look = look; sc.view_settings.exposure = exposure
     sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = samples; sc.cycles.use_denoising = True; sc.cycles.denoiser = "OPENIMAGEDENOISE"
     sc.cycles.max_bounces = bounces; sc.cycles.volume_bounces = 1; sc.cycles.volume_step_rate = vol_step; sc.cycles.use_adaptive_sampling = True
+    sc.cycles.use_light_tree = os.environ.get('XRB_LIGHTTREE', '0') == '1'   # xr062: many small emitters -> plain sampling is ~2x faster, same image after OIDN
+    for k_ in ('denoising_prefilter:FAST', 'denoising_quality:' + os.environ.get('XRB_DNQ', 'HIGH')): setattr(sc.cycles, *k_.split(':'))
     if region:
         sc.render.use_border = True; sc.render.use_crop_to_border = False
         sc.render.border_min_x, sc.render.border_min_y, sc.render.border_max_x, sc.render.border_max_y = region[0], 1 - region[3], region[2], 1 - region[1]

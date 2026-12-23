@@ -1,0 +1,27 @@
+{
+ "lang": "en-us",
+ "tone": "mystery",
+ "voice": "xr11",
+ "seed": 6211,
+ "sentences": [
+  ["Keep your eyes on the red light.", 0.3],
+  ["Okay... it's green. All clear!", 0.15, "driver"],
+  ["Clear? Did you see the motorcycle?", 0.12],
+  ["[gasps] WHAT motorcycle?!", 0.15, "driver"],
+  ["Rewind. Right there. Headlight on.", 0.12],
+  ["I looked RIGHT at it!", 0.12, "driver"],
+  ["Your eyes did. Your brain never told you.", 0.2],
+  ["In one study, 65 percent missed a motorcycle. A taxi, same spot? 31.", 0.12],
+  ["Because it's smaller!", 0.12, "driver"],
+  ["Nope. Both stood out the same.", 0.15],
+  ["This is Stories X-Ray. Here's what really happened.", 0.15],
+  ["Your eyes send too much. So your brain keeps what it expects, and drops the rest.", 0.12],
+  ["[gasps] It DELETES a motorcycle?!", 0.12, "driver"],
+  ["If you don't expect it, it can.", 0.2],
+  ["So at every crossing, don't just look. Look FOR the motorcycle. [pause]", 0.1]
+ ],
+ "cast": {"driver": "xr8"},
+ "max_gap": 0.35,
+ "max_pause": 0.45,
+ "tempo": 1.0
+}

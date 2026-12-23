@@ -22,6 +22,7 @@ if __name__ == "__main__":
     sc = bpy.context.scene; sc.render.fps = fps; sc.frame_start, sc.frame_end = 1, n
     kw = getattr(M, shot)(fps, n) or {}
     sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = kw.pop("shutter", 0.5)
+    sc.render.use_persistent_data = os.environ.get('XRB_PERSIST', '1') == '1'   # static meshes stay in the BVH between frames
     os.makedirs(out, exist_ok=True)
     for f in range(f0, f1 + 1):
         p = f"{out}/{f:04d}.png"
