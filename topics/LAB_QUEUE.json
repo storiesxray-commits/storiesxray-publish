@@ -951,10 +951,12 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "Rubro comida: no ponerlo pegado a F02.",
-   "status": "todo",
+   "status": "claimed",
    "novelty": 4,
    "added_by": "dueño 18/12/2026",
-   "idea_id": "I000205"
+   "idea_id": "I000205",
+   "claimed_by": "xr062",
+   "claimed_at": "2026-12-23T20:00:00Z"
   },
   {
    "rank": 6.13,
