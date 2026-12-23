@@ -478,7 +478,7 @@ def anim_lot(fps, n):
         en = 1 - ss(21.55, 22.85, T); q_ = -d * 26 * en + d * 2.75 * ss(25.2, 26.5, T); kf(tx, f, location=(q_.x, q_.y, .20), rotation_euler=(0, 0, H0)); roll(tx, f, (26 * (1 - en) + 2.75 * ss(25.2, 26.5, T)) / .86)
     xrb.spot((0, -3.2, 13), (math.radians(13), 0, 0), 5200, (1.0, .90, .78), 52, .4, .4, "key"); xrb.area((-9, -8, 7), (math.radians(55), 0, math.radians(-48)), 420, (.5, .68, 1.0), 4, name="cool"); xrb.area((0, 78, 26), (math.radians(-60), 0, 0), 2400, (.42, .62, 1.0), 34, name="back"); xrb.area((0, 34, 30), (0, 0, 0), 900, (.50, .66, 1.0), 40, name="sky")
     tgt = empty("aim", (0, 0, 0)); cam = xrb.camera((0, 0, 0), tgt, lens=30, fstop=None); cam.data.dof.use_dof = True; fo = empty("fo", (0, 0, 0)); cam.data.dof.focus_object = fo; cam.data.dof.aperture_fstop = .45
-    A_, B_, C_ = ((-3.0, -9.2, 5.2), (0, 4.5, 1.0), (0, 2, 1.0)), ((.4, -17.2, 27.0), (0, 16.6, 0), (0, 19, .5)), ((0, -13.6, 3.6), (0, .4, 1.6), (0, 0, 1.4))
+    A_, B_, C_ = ((-3.0, -9.2, 5.2), (0, 4.5, 1.0), (0, 2, 1.0)), ((.4, -19.0, 28.6), (0, 21.5, 0), (0, 19, .5)), ((0, -13.6, 3.6), (0, .4, 1.6), (0, 0, 1.4))
     for f in range(0, n + 2):
         T = T7 + (f - 1) / fps; u, w = ease((T - 17.2) / 5.2), ease((T - 23.4) / 5.6)
         for o, i in ((cam, 0), (tgt, 1), (fo, 2)): kf(o, f, location=Vector(A_[i]).lerp(Vector(B_[i]), u).lerp(Vector(C_[i]), w))
@@ -569,7 +569,7 @@ def anim_filter(fps, n):
         for s, h in leaves: kf(h, f, rotation_euler=(0, -s * math.radians(88) * op, 0))
     xrb.area((0, -8, 12), (math.radians(28), 0, 0), 1500, (.62, .74, 1.0), 6, name="front"); xrb.point((0, yc, -3), 90, (1.0, .35, .10), .8, "pit")
     tgt = empty("aim", (0, 0, 0)); cam = xrb.camera((0, 0, 0), tgt, lens=28, fstop=None); cam.data.dof.use_dof = True; fo = empty("fo", (0, 0, 0)); cam.data.dof.focus_object = fo; cam.data.dof.aperture_fstop = .5
-    A_, B_, C_ = ((.2, -37.5, 3.4), (0, 4, 3.0), (0, -12, 1)), ((1.4, -4.6, 6.4), (0, 13.4, 1.8), (0, 10.5, 0)), ((.7, 2.2, 6.7), (0, 11.0, -.5), (0, 10.5, 0))
+    A_, B_, C_ = ((.2, -37.5, 3.4), (0, 4, 3.0), (0, -12, 1)), ((1.4, -4.6, 6.4), (0, 13.4, 1.8), (0, 10.5, 0)), ((.7, 2.2, 6.7), (0, 12.4, .1), (0, 10.5, 0))
     for f in range(0, n + 2):
         T = T11 + (f - 1) / fps; u, w = ease((T - 31.6) / 6.0), ease((T - 34.8) / 6.6)
         for o, i in ((cam, 0), (tgt, 1), (fo, 2)): kf(o, f, location=Vector(A_[i]).lerp(Vector(B_[i]), u).lerp(Vector(C_[i]), w))

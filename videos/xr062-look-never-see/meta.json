@@ -9,7 +9,7 @@
   "youtube"
  ],
  "series": "X-Ray Everyday",
- "status": "ready",
+ "status": "hold",
  "title": "How can you look right at a motorcycle and not see it?",
  "thumb_time": 16.4,
  "experiment": {
@@ -212,5 +212,6 @@
   "saturation": 1.05,
   "contrast": 1.05,
   "design_note": "Element for this topic: the motorcycle inside the pupil; straight text (xr060 tilted -3, xr061 +2)"
- }
+ },
+ "hold_reason": "Paused by the owner 23/12/2026 while the final render was running (shot k1, 81 of 161 frames). Do NOT resume until he asks. Everything else is ready: script, voices, scenes, edit (index.html), sound.py, metadata. To resume: videos/xr062-look-never-see/render_queue.sh, encode_clips.sh, hf_build.py."
 }
