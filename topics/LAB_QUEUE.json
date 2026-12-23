@@ -917,7 +917,8 @@
    "note": "DELICADO: cero contenido explícito, tono educativo y amable, solo adultos; BLINDAJE_YPP y sensitive_review; si no hay estudio serio citable, se salta.",
    "status": "todo",
    "novelty": 4,
-   "added_by": "dueño 18/12/2026"
+   "added_by": "dueño 18/12/2026",
+   "skip_note": "22/12 xr061: salteado por ahora (Blender-first: necesita caras/manos humanas y xrb.Character sigue en prototipo). Sigue en todo."
   },
   {
    "rank": 6.11,
@@ -931,10 +932,12 @@
    "verification": "conocida",
    "sources_checked": [],
    "note": "",
-   "status": "todo",
+   "status": "claimed",
    "novelty": 4,
    "added_by": "dueño 18/12/2026",
-   "idea_id": "I000099"
+   "idea_id": "I000099",
+   "claimed_by": "xr061",
+   "claimed_at": "2026-12-23T01:45:00Z"
   },
   {
    "rank": 6.12,
@@ -1000,7 +1003,8 @@
    "note": "Pedido del dueño 18/12/2026. Giro honesto: no te transformás en tu perro, lo elegiste parecido a vos (verificar con 2 fuentes; solo perros de raza en el estudio de 2004).",
    "status": "todo",
    "novelty": 4,
-   "added_by": "dueño 18/12/2026"
+   "added_by": "dueño 18/12/2026",
+   "skip_note": "22/12 xr061: salteado por ahora (Blender-first: necesita caras/manos humanas y xrb.Character sigue en prototipo). Sigue en todo."
   }
  ]
 }
