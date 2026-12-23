@@ -428,14 +428,21 @@ def anim_k5(fps, n):
 def brain(loc=(0, 0, 0), scale=1.0):
     """Anatomical brain specimen: two hemispheres with folded cortex (displaced marble ridges), cerebellum, brainstem."""
     root = xrb.empty("brain", loc)
-    tex = bpy.data.textures.new("gyri", "MARBLE"); tex.marble_type = "SHARPER"; tex.noise_basis = "BLENDER_ORIGINAL"; tex.noise_scale = 0.03; tex.turbulence = 12; tex.noise_depth = 3
+    tex = bpy.data.textures.new("gyri", "MARBLE"); tex.marble_type = "SHARPER"; tex.noise_basis = "BLENDER_ORIGINAL"; tex.noise_scale = 0.011; tex.turbulence = 5; tex.noise_depth = 2
     tm = bpy.data.textures.new("gyri2", "STUCCI"); tm.noise_scale = 0.012; tm.turbulence = 6
     cortex = xrb.mat("cortex", (0.72, 0.52, 0.48), 0.45, sss=0.6, coat=0.35)
     nt = cortex.node_tree; b = nt.nodes["Principled BSDF"]
-    wv = nt.nodes.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 18; wv.inputs["Distortion"].default_value = 14; wv.inputs["Detail"].default_value = 3
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.35; nt.links.new(wv.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
-    rp = nt.nodes.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].color = (0.45, 0.26, 0.25, 1); rp.color_ramp.elements[1].color = (0.80, 0.60, 0.55, 1)
-    nt.links.new(wv.outputs["Fac"], rp.inputs["Fac"]); nt.links.new(rp.outputs["Color"], b.inputs["Base Color"])
+    # gyri: thick meandering bands (distorted wave) as bump, darker and less translucent in the grooves
+    tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (9, 9, 9)
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    wv = nt.nodes.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 3.2; wv.inputs["Distortion"].default_value = 7; wv.inputs["Detail"].default_value = 2; wv.inputs["Detail Scale"].default_value = 1.2
+    nt.links.new(mp.outputs["Vector"], wv.inputs["Vector"])
+    gr = nt.nodes.new("ShaderNodeMapRange"); gr.inputs["From Min"].default_value = 0.15; gr.inputs["From Max"].default_value = 0.55
+    nt.links.new(wv.outputs["Fac"], gr.inputs["Value"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.8; bp.inputs["Distance"].default_value = 0.006
+    nt.links.new(gr.outputs["Result"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    rp = nt.nodes.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].color = (0.50, 0.28, 0.26, 1); rp.color_ramp.elements[1].position = 0.28; rp.color_ramp.elements[1].color = (0.80, 0.62, 0.57, 1)
+    nt.links.new(gr.outputs["Result"], rp.inputs["Fac"]); nt.links.new(rp.outputs["Color"], b.inputs["Base Color"])
     hemis = []
     for s in (-1, 1):
         h = xrb.sphere(f"hemi{s}", (0, 0, 0), 0.5, cortex, seg=128)
@@ -448,7 +455,7 @@ def brain(loc=(0, 0, 0), scale=1.0):
             v.co = Vector((xn, yn, zn))
         bm.to_mesh(h.data); bm.free()
         ss = h.modifiers.new("ss0", "SUBSURF"); ss.levels = ss.render_levels = 2
-        d = h.modifiers.new("gyri", "DISPLACE"); d.texture = tex; d.strength = 0.009; d.mid_level = 0.5; d.texture_coords = "LOCAL"
+        d = h.modifiers.new("gyri", "DISPLACE"); d.texture = tex; d.strength = 0.007; d.mid_level = 0.5; d.texture_coords = "LOCAL"
         xrb.smooth(h); h.parent = root; hemis.append(h)
     cb = xrb.sphere("cerebellum", (0, 0.07, -0.05), 0.045, cortex, scale=(1.5, 0.8, 0.7), seg=64)
     d = cb.modifiers.new("folia", "DISPLACE"); d.texture = tm; d.strength = 0.003; cb.parent = root
@@ -464,8 +471,8 @@ def brain_points(root, n=46, seed=5):
         h = rng.choice(hemis); vs = h.data.vertices
         while True:
             v = vs[rng.randrange(len(vs))]
-            if v.normal.z > -0.2 and abs(v.co.x) > 0.02: break
-        p = xrb.sphere("dnapt", tuple(v.co + v.normal * 0.006), 0.0024, m, seg=16); p.parent = root; pts.append(p)
+            if v.normal.z > -0.2 and abs(v.co.x) > 0.02 and v.normal.dot(Vector((0.55, -0.6, 0.45))) > 0.15: break
+        p = xrb.sphere("dnapt", tuple(v.co + v.normal * 0.007), 0.0034, m, seg=16); p.parent = root; pts.append(p)
     return pts
 
 def brain_lab():
@@ -527,7 +534,7 @@ def anim_k789(fps, n):
     tgt = xrb.empty("cam_t", (0, 0, 0)); cam = xrb.camera((0.62, -0.95, 1.3), tgt, lens=45, fstop=3.2, focus=focus)
     r0, a0, z0 = math.hypot(0.62, 0.95), math.atan2(-0.95, 0.62), 1.30
     def path(u):
-        k = ease(min(1.0, u / 0.62)); r = r0 + (0.36 - r0) * k; z = z0 + (1.07 - z0) * k + 0.03 * ease(max(0.0, (u - 0.62) / 0.38))
+        k = ease(min(1.0, u / 0.62)); r = r0 + (0.47 - r0) * k; z = z0 + (1.07 - z0) * k + 0.03 * ease(max(0.0, (u - 0.62) / 0.38))
         a = a0 + math.radians(52) * ease(u)
         f = Vector((0, 0.02, 0.96)).lerp(Vector((0.0, -0.005, 0.978)), k)
         return Vector((r * math.cos(a), r * math.sin(a), z)), f
