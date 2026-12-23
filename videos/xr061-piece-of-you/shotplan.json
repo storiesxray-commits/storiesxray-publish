@@ -8,7 +8,7 @@
    "objective": "Hook: a baby bottle and the grown son's sneaker side by side, the X-ray scan finds a Mint cell in the sneaker",
    "protagonist": "bottle and sneaker",
    "source": "anim:chimera:anim_k1",
-   "fps": 15,
+   "fps": 30,
    "focus": [
     "bottle",
     "sneaker"
@@ -25,15 +25,19 @@
    "sound": "sub hit on frame 0, room tone, fridge hum, clock ticks, scan sweep",
    "transition_in": "frame 0 (already moving)",
    "transition_out": "X-ray scan line + Mint cell -> cut inside the vessel (match on the Mint cell)",
-   "risks": "bottle reading as a generic jar; empty background; rendered at 15 fps and completed to 30 fps with motion-compensated interpolation: check the in-between frames for ghosting",
-   "approval": "bottle and sneaker instantly readable at phone size, both inside the frame, smooth focus pull"
+   "risks": "bottle reading as a generic jar; empty background; real 30 fps Blender frames, completed to the 60 fps edit with one motion-compensated in-between per frame (encode_clips.sh): check in-betweens",
+   "approval": "bottle and sneaker instantly readable at phone size, both inside the frame, smooth focus pull",
+   "frames_used": [
+    1,
+    120
+   ]
   },
   {
    "id": "k2",
    "start": 4.0,
    "end": 8.15,
    "narration": "My son is still INSIDE me?!",
-   "objective": "'My son is still INSIDE me?!': inside her blood vessel, the son's Mint cell rides with the red cells",
+   "objective": "'My son is still INSIDE me?!': inside her blood vessel, the son's Mint cell rides with the red cells + X-ray lock-on ring on the word that names the cell",
    "protagonist": "youcell",
    "source": "anim:chimera:anim_k2",
    "fps": 30,
@@ -52,8 +56,12 @@
    "sound": "X-ray zap on the cut, heartbeat, flow rumble",
    "transition_in": "cut from the scan (Mint cell at the same screen area)",
    "transition_out": "0.3 s dissolve to the placenta",
-   "risks": "red cell crossing the lens, ring highlight on the wall",
-   "approval": "no cell closer than 0.3 to the camera path, no ring highlight, Mint cell always in frame"
+   "risks": "red cell crossing the lens, ring highlight on the wall; real 30 fps Blender frames, completed to the 60 fps edit with one motion-compensated in-between per frame (encode_clips.sh): check in-betweens",
+   "approval": "no cell closer than 0.3 to the camera path, no ring highlight, Mint cell always in frame",
+   "frames_used": [
+    1,
+    116
+   ]
   },
   {
    "id": "k3",
@@ -79,15 +87,19 @@
    "sound": "underwater bed, soft bubbles as cells slip out",
    "transition_in": "0.3 s dissolve",
    "transition_out": "0.3 s dissolve",
-   "risks": "villi reading as fingers/hands",
-   "approval": "reads as branching tissue, cells visibly leave the villus tips"
+   "risks": "villi reading as fingers/hands; real 30 fps Blender frames, completed to the 60 fps edit with one motion-compensated in-between per frame (encode_clips.sh): check in-betweens",
+   "approval": "reads as branching tissue, cells visibly leave the villus tips",
+   "frames_used": [
+    1,
+    108
+   ]
   },
   {
    "id": "k4",
    "start": 11.45,
    "end": 15.3,
    "narration": "And then they left. Right? Some stay. One",
-   "objective": "'And then they left. Right?' / 'Some stay': Mint cells wash downstream, one slows and holds on to the wall",
+   "objective": "'And then they left. Right?' / 'Some stay': Mint cells wash downstream, one slows and holds on to the wall + X-ray lock-on ring on the word that names the cell",
    "protagonist": "staycell",
    "source": "anim:chimera:anim_k4",
    "fps": 30,
@@ -106,18 +118,22 @@
    "sound": "whoosh, heartbeat, a click + soft bell as the cell holds on",
    "transition_in": "0.3 s dissolve",
    "transition_out": "0.3 s dissolve to the lab",
-   "risks": "red cell filling the frame",
-   "approval": "the staying cell clearly separates from the others and stops on the wall"
+   "risks": "red cell filling the frame; real 30 fps Blender frames, completed to the 60 fps edit with one motion-compensated in-between per frame (encode_clips.sh): check in-betweens",
+   "approval": "the staying cell clearly separates from the others and stops on the wall",
+   "frames_used": [
+    1,
+    107
+   ]
   },
   {
    "id": "k5",
    "start": 15.0,
-   "end": 19.55,
+   "end": 19.5,
    "narration": "mom still had them 27 years later.",
-   "objective": "'One mom still had them 27 years later': a single blood sample in a rack under a lab lamp; on '27' an X-ray ring finds one Mint cell",
+   "objective": "'One mom still had them 27 years later': a single blood sample in a rack under a lab lamp; on '27' an X-ray ring finds one Mint cell + X-ray lock-on ring on the word that names the cell",
    "protagonist": "bloodcol",
    "source": "anim:chimera:anim_k5",
-   "fps": 15,
+   "fps": 30,
    "focus": [
     "bloodcol"
    ],
@@ -133,8 +149,12 @@
    "sound": "fluorescent hum, glass tick, beat + near silence on 27",
    "transition_in": "0.3 s dissolve",
    "transition_out": "cut on the mom's shout",
-   "risks": "lab too bright/clinical; rendered at 15 fps and completed to 30 fps with motion-compensated interpolation: check the in-between frames for ghosting",
-   "approval": "tube is the clear subject; ring aligned to the tube"
+   "risks": "lab too bright/clinical; real 30 fps Blender frames, completed to the 60 fps edit with one motion-compensated in-between per frame (encode_clips.sh): check in-betweens",
+   "approval": "tube is the clear subject; ring aligned to the tube",
+   "frames_used": [
+    10,
+    128
+   ]
   },
   {
    "id": "k6",
@@ -144,7 +164,7 @@
    "objective": "'Twenty-seven YEARS?!': his 27th birthday cake on the same kitchen table, candles 2 and 7 burning",
    "protagonist": "flames",
    "source": "anim:chimera:anim_k6",
-   "fps": 15,
+   "fps": 30,
    "focus": [
     "flame2",
     "flame7"
@@ -161,8 +181,12 @@
    "sound": "match strike, flame breath, beat on YEARS",
    "transition_in": "cut on the shout",
    "transition_out": "the 3D brand sting covers the frame",
-   "risks": "cake reading as a bowl; rendered at 15 fps and completed to 30 fps with motion-compensated interpolation: check the in-between frames for ghosting",
-   "approval": "27 candles readable, flames alive"
+   "risks": "cake reading as a bowl; real 30 fps Blender frames, completed to the 60 fps edit with one motion-compensated in-between per frame (encode_clips.sh): check in-betweens",
+   "approval": "27 candles readable, flames alive",
+   "frames_used": [
+    1,
+    54
+   ]
   },
   {
    "id": "sting",
@@ -192,12 +216,12 @@
   {
    "id": "k789",
    "start": 22.8,
-   "end": 35.75,
+   "end": 35.7,
    "narration": "The science of you. Then scientists looked inside women's brains. My BRAIN?! Male DNA, likely from sons, in 63 percent.",
-   "objective": "One continuous take in the brain lab: dolly in to the specimen, the Mint points (male DNA) light up on 'My BRAIN?!', slow orbit for '63 percent'",
+   "objective": "One continuous take in the brain lab: dolly in to the specimen, the Mint points (male DNA) light up on 'My BRAIN?!', slow orbit for '63 percent' + X-ray scans on 'looked inside' and '63', lock-on ring on 'Male DNA'",
    "protagonist": "brain",
    "source": "anim:chimera:anim_k789",
-   "fps": 15,
+   "fps": 30,
    "focus": [
     "brain"
    ],
@@ -213,8 +237,12 @@
    "sound": "cold lab hum, low sweep, a blip per point, beat on 63",
    "transition_in": "cut after the logo",
    "transition_out": "0.3 s dissolve to the placenta",
-   "risks": "brain shape reading as a cushion; points too white; rendered at 15 fps and completed to 30 fps with motion-compensated interpolation: check the in-between frames for ghosting",
-   "approval": "reads as a brain at phone size, points Mint not white, continuous move"
+   "risks": "brain shape reading as a cushion; points too white; real 30 fps Blender frames, completed to the 60 fps edit with one motion-compensated in-between per frame (encode_clips.sh): check in-betweens",
+   "approval": "reads as a brain at phone size, points Mint not white, continuous move",
+   "frames_used": [
+    4,
+    378
+   ]
   },
   {
    "id": "k10",
@@ -240,18 +268,22 @@
    "sound": "heartbeat returns, underwater bed",
    "transition_in": "0.3 s dissolve",
    "transition_out": "0.3 s dissolve to the kitchen",
-   "risks": "amber cells confused with red cells",
-   "approval": "amber clearly differs from red cells and Mint"
+   "risks": "amber cells confused with red cells; real 30 fps Blender frames, completed to the 60 fps edit with one motion-compensated in-between per frame (encode_clips.sh): check in-betweens",
+   "approval": "amber clearly differs from red cells and Mint",
+   "frames_used": [
+    1,
+    47
+   ]
   },
   {
    "id": "k11",
    "start": 37.0,
-   "end": 40.95,
+   "end": 40.9,
    "narration": "mom's cells may still be in you.",
    "objective": "Echo Frame: back to the bottle and the sneaker; the X-ray scan finds a warm cell of the mother in his sneaker on 'you'",
    "protagonist": "bottle and sneaker",
    "source": "anim:chimera:anim_k11",
-   "fps": 15,
+   "fps": 30,
    "focus": [
     "bottle",
     "sneaker"
@@ -268,8 +300,12 @@
    "sound": "room tone, clock, warm bell on 'you'",
    "transition_in": "0.3 s dissolve",
    "transition_out": "end (loops into frame 0)",
-   "risks": "last frame static; rendered at 15 fps and completed to 30 fps with motion-compensated interpolation: check the in-between frames for ghosting",
-   "approval": "matches the opening; amber cell aligned to the sneaker"
+   "risks": "last frame static; real 30 fps Blender frames, completed to the 60 fps edit with one motion-compensated in-between per frame (encode_clips.sh): check in-betweens; the Blender camera settles in the last 0.4 s (frames 105-117): the edit carries it with the closing push, verified by the frame audit of the final mp4",
+   "approval": "matches the opening; amber cell aligned to the sneaker",
+   "frames_used": [
+    10,
+    104
+   ]
   }
  ]
 }

@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "Blender render in progress (owner 22/12: Blender-first, real animation, 6-9 h of render spread over several runs). Run 1 (22/12): topic claimed, facts verified, script, ElevenLabs voices, engine/blender/chimera.py with 11 animated shots (all pass tools/blend_audit.py), render queue started (videos/xr061-piece-of-you/render_queue.sh). Finished shots are stored as clips in videos/xr061-piece-of-you/hyperframes/kN.mp4. Next run: finish the missing shots, composite (index.html), stills, full render, qa.py, 10-role review, handoff, schedule.",
+ "hold_reason": "Run 1 (22-23/12): all 9 Blender shots rendered at real 30 fps (clips in hyperframes/, 60 fps edit), qa.py passes every automatic gate (dynamics, shotplan/blend/frame audits, xr3), but the independent 10-role review FAILED 728/1000 (videos/xr061-piece-of-you/review.json). Next run, in this order: (1) captions: 'DNA' shows as 'dna' (keep caps), show 'Twenty-seven' as 27, centre-built lines; (2) X-ray lock-on rings must track the cell every frame (export per-frame PX from Blender instead of one frame; k2 ring 40 px off at 7.2 s); (3) rebuild the sneaker (real sneaker: gum sole, laces threaded through eyelets, no floating cut tubes) and re-render k1 + k11; (4) brain: real gyri/sulci model and show 63 % honestly as 37 of 59 samples lighting up (e.g. a rack of 59 specimen jars), not one brain covered in beads; re-render k789 with more motion at 33-35 s; (5) candles: real flame shape + light on the cake (k6); (6) placenta k3: fill the empty black lower frame, villi less like twigs, no cell stuck at one screen spot, cells not overlapping branches; (7) frame 0: sharp, milk reads as milk, caption off the bottle teat; then full build, qa.py, a NEW reviewer round until PASS, handoff, schedule.",
  "title": "a piece of you never left your mom. literally",
  "thumb_time": 5.6,
  "experiment": {
@@ -26,7 +26,7 @@
   "duration_note": "Long bucket again after xr060: owner 23/12 allows slightly longer Shorts (CLAUDE.md 'TODO ANIMACIÓN… SHORTS UN POCO MÁS LARGOS'); 69-word dialogue at 106 wpm with natural pauses.",
   "x01": "none",
   "hook_type": "intimate_body_claim_over_evidence",
-  "technique": "Blender real animation: kitchen table at night (his baby bottle next to the grown son's sneaker), a flight down a blood vessel with one Mint cell riding the flow, the placenta's villi with Mint cells slipping into the mother's blood, Mint cells washing away while one holds on to the wall, a single blood tube under a lab lamp, his 27th birthday cake (candles 2 and 7), a brain specimen under a surgical light with Mint points lighting up, the villi again with the mother's warm cells going the other way; Echo Frame: the bottle and the sneaker",
+  "technique": "Blender real animation: kitchen table at night (his baby bottle next to the grown son's sneaker), a flight down a blood vessel with one Mint cell riding the flow, the placenta's villi with Mint cells slipping into the mother's blood, Mint cells washing away while one holds on to the wall, a single blood tube under a lab lamp, his 27th birthday cake (candles 2 and 7), a brain specimen under a surgical light with Mint points lighting up, the villi again with the mother's warm cells going the other way; Echo Frame: the bottle and the sneaker; X-ray lock-on rings find the son's cells on 'INSIDE', 'Some stay', '27' and 'Male DNA'; Mint scan lines sweep the table and the brain",
   "loop": true,
   "cta": "none",
   "voice": "xr1",
@@ -43,7 +43,8 @@
   "brand_line_family": "personal",
   "brand_line_note": "New family 'personal' (the last 3 used misterio, científica, promesa)",
   "brand_position": "mid",
-  "brand_sting_variant": "A"
+  "brand_sting_variant": "A",
+  "frame_note": "Every shot is real 30 fps Cycles frames (the slow shots k5 and k789 first rendered at 15 fps, those frames reused as the odd frames of the 30 fps take); the 60 fps edit adds one motion-compensated in-between per frame (minterpolate mci/aobmc)."
  },
  "description": "27 years after giving birth, one mother still had her son's cells in her blood. That's fetal microchimerism. During pregnancy a few of the baby's cells cross the placenta into the mother, and some of them just stay.\n\nDiana Bianchi's team found male fetal cells in women who'd had sons up to 27 years earlier. Then in 2012 a Fred Hutch team checked the brains of 59 women after they died: 63 percent carried male DNA, most likely from carrying sons. The oldest was 94.\n\nIt runs the other way too. Some of your mom's cells crossed into you before you were born, and they can still be there when you're an adult. What all those cells are doing is still being worked out.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC40117\nhttps://www.fredhutch.org/en/news/releases/2012/09/men-on-the-mind--study-finds-male-dna-in-womens-brains.html\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3458919/\nhttps://fredhutch.org/en/news/releases/2008/04/mothers_cells.html\nhttps://www.scientificamerican.com/article/fetal-cells-microchimerism/\n\n#microchimerism #pregnancy #biology #mom",
  "tags": [
@@ -157,8 +158,8 @@
   "circle": false,
   "rays": false,
   "badge": false,
-  "glow": false,
-  "font": "anton",
+  "glow": "#86E8DB",
+  "font": "space-grotesk",
   "tilt": 2,
   "text_y": 230,
   "band": 0,

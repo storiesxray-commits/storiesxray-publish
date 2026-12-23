@@ -7,7 +7,7 @@ animated Blender shot must have passed the scene auditor (tools/blend_audit.py) 
 
 shotplan.json: {"shots": [{"id","start","end","narration","objective","protagonist","source": "anim:<module>:<shot>" | "still:<png>",
   "fps","focus": [objects], "camera": {"start","end","lens","fstop","move"}, "light","materials","sound","transition_in","transition_out",
-  "risks","approval"}]}
+  "risks","approval", "frames_used": [first, last] (optional: the frames the edit shows; cuts and dissolves trim clip ends)}]}
 """
 import sys, os, json, subprocess
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -58,6 +58,12 @@ def audit(vid):
         subprocess.run([sys.executable, f"{ROOT}/tools/blend_audit.py", f"{mod}:{shot}", "--fps", str(fps), "--secs", f"{secs:.3f}",
                         "--focus", ",".join(s.get("focus", [])), "--json", f"{ad}/{s['id']}_blend.json"], cwd=ROOT)
         frames = s.get("frames_dir") or f"{ROOT}/out/anim/{s['id']}"
+        if os.path.isdir(frames) and s.get("frames_used"):   # audit only the frames the edit shows (cuts / dissolves trim the clip ends)
+            a_, b_ = s["frames_used"]; tmp = f"{ad}/_used_{s['id']}"; subprocess.run(["rm", "-rf", tmp]); os.makedirs(tmp)
+            for i in range(a_, b_ + 1):
+                src = f"{frames}/{i:04d}.png"
+                if os.path.exists(src): os.symlink(src, f"{tmp}/{i:04d}.png")
+            frames = tmp
         if os.path.isdir(frames): subprocess.run([sys.executable, f"{ROOT}/tools/frame_audit.py", frames, "--json", f"{ad}/{s['id']}_frames.json"], cwd=ROOT)
 
 if __name__ == "__main__":

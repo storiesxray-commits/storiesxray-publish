@@ -1,0 +1,223 @@
+{
+ "round": 1,
+ "file_checked": {
+  "path": "out/xr061-piece-of-you/xr061-piece-of-you.mp4",
+  "sha256": "9b4ec11488590336e9360369f06fe5c54377ad589fad6f508fa4a0f8371c0c6d",
+  "duration_s": 40.896,
+  "video": "h264 1080x1920 60fps ~12.2 Mbps",
+  "audio": "aac ~130 kbps"
+ },
+ "reviewers": {
+  "director": {
+   "inspected": true,
+   "evidence": [
+    "0.0-3.9 k1: slow lateral dolly bottle -> shoe, focus pull works; clear, calm opening",
+    "4.0-8.0 k2: follow down the vessel behind the Mint cell, readable and fluid",
+    "7.9-11.4 k3: placenta shot, the lower ~40% of the frame is pure black void (9.5 s full frame), villi read as twigs/bones rather than tissue",
+    "21.0-22.9 sting: cake cut to pure black background for the logo, then cut to the brain lab",
+    "30.0-35.3 k789: brain close-up nearly unchanged for ~5 s while '63%' sits on screen (frame diff mean 0.4-0.6 at 33.5-35.0)",
+    "37.0-40.9 k11: echo frame returns to bottle and shoe; warm cell glow on the shoe on 'you' — loop closes cleanly"
+   ],
+   "notes": "Story order is good and unhurried (≈101-106 wpm). Flows as continuous takes joined by dissolves, not cut stills. Weak spots: the placenta composition (half empty black frame) and the long static tail of the brain shot."
+  },
+  "animation": {
+   "inspected": true,
+   "evidence": [
+    "4.0-8.0 red cells tumble past camera with plausible drift; no popping between consecutive 60 fps frames at 7.30-7.37",
+    "9.0-11.0 k3: one Mint cell sits at the same screen position (~540,1030) for ~2 s while everything else moves — reads as stuck/floating",
+    "13.5-14.5 k4: staying cell slows and holds to the wall — readable, eased",
+    "28.5-30.0 Mint points pop onto the brain surface as beads; they sit on top of the cortex rather than inside it",
+    "20.0 cake: candles static, flames do not flicker visibly in sampled frames"
+   ],
+   "notes": "Motion is smooth (no frozen or duplicated frames found; minterpolate in-betweens clean in sampled sequences). Cells are rigid spheres with no deformation; several elements feel placed rather than alive."
+  },
+  "technical": {
+   "inspected": true,
+   "evidence": [
+    "3.6 & 39.6 shoe laces: tube laces with cut ends float above the upper and poke out at the top right; not threaded through eyelets — geometry floating/intersecting",
+    "0.0 milk inside the bottle is an opaque beige block with rounded top, no liquid surface/meniscus — reads as a cork or sponge",
+    "7.3 X-ray lock-on ring is offset ~40 px right of the Mint cell on 'inside' (four consecutive frames) — overlay does not track the cell",
+    "9.5 Mint cells overlap villus branches (cell at ~730,390 sits through a branch)",
+    "20.2 candle flames are opaque white ellipses, no emission/glow, cast no light on the cake",
+    "34.0 brain surface is a lumpy displaced blob with stripe texture; no sulci depth, no hemispheric fissure",
+    "blackdetect/freezedetect on full mp4: no black or frozen segments"
+   ],
+   "notes": "Per-clip audits (audit/k*_blend.json, k*_frames.json) all report 0 fails. No frame_audit of the FINAL mp4 and no dynamics report were found among the files; qa_report.json lists only review_missing."
+  },
+  "art": {
+   "inspected": true,
+   "evidence": [
+    "captions use white + celeste (#86E8DB-like) only, no boxes, thin shadow — consistent with captions v2",
+    "mint scan lines at 3.5, 24.3, 29.0, 31.6, 38.4 s — identity present and not flashy",
+    "21.6-22.5 Blender sting: glass X with x-ray half, STORIES / X-RAY — strong identity",
+    "orange/warm mother cells at 35.5-36.5 distinct from mint son cells — good colour logic"
+   ],
+   "notes": "Palette is coherent and recognisable. The celeste underline under key words (inside, pregnancy, years, dna) repeats identically and leans template-ish. Props (bottle, shoe, cake, tubes) look like simple CG primitives rather than cinema."
+  },
+  "science": {
+   "inspected": true,
+   "evidence": [
+    "15.0-19.0 '27 years later' matches Bianchi 1996 PNAS (meta sources)",
+    "30.0-35.0 '63 percent' matches Chan 2012 / Fred Hutch (63% of 59 women)",
+    "33.5-35.0 visual: '63%' sits over ONE brain covered with dozens of Mint beads — implies 63% of a brain / a brain studded with male cells; the statistic is a share of women, and the real finding is rare male DNA in tissue",
+    "8.0-11.0 crossing of fetal cells via placental villi: consistent with sources",
+    "35.5-37 maternal cells going to the baby: consistent with Fred Hutch 2008",
+    "0.0-3.9 'white leather sneaker with gum sole' per plan renders as a pointed dress shoe — the 'grown son' reading is weaker"
+   ],
+   "notes": "All spoken claims are sourced and correct. The brain visual overstates quantity and mismatches the meaning of 63 percent."
+  },
+  "retention": {
+   "inspected": true,
+   "evidence": [
+    "0.0 first frame: soft bottle on a table with the single word 'A' — no visible contradiction yet; the hook relies on audio",
+    "4.0 mom's shout 'My son is still INSIDE me?!' — strong turn at 4 s",
+    "19.3 'Twenty-seven YEARS?!' over the 27 cake — good escalation",
+    "28.5 'My BRAIN?!' — escalation",
+    "37-40.9 payoff 'Your mom's cells may still be in you' — personal, closes the loop"
+   ],
+   "notes": "Good escalation structure; first frame is weak and slightly blurry; 30-35 s drags visually."
+  },
+  "mobile": {
+   "inspected": true,
+   "evidence": [
+    "contact sheets at 270x480: all captions readable; all text between y≈300 and y≈1460",
+    "0.0-0.5 caption 'A piece' sits on top of the bottle teat (caption y≈340, teat top y≈270)",
+    "30.5-31.5 'Male dna,' — acronym rendered in lowercase",
+    "19.3-20.5 'Twenty-seven' spelled out instead of '27' (rule: numbers in figures)",
+    "10.1 'They crossed over in' is shown only as a fading ghost before being replaced by 'pregnancy.' — 'in' never fully lit",
+    "9.0-9.5 & 21.6 words build from a left anchor ('They', 'This' at x≈175-350) so partial lines are not centered"
+   ],
+   "notes": "Legible at phone size; casing and number formatting errors."
+  },
+  "audio": {
+   "inspected": false,
+   "evidence": [
+    "qa_report: loudness -13.5 LUFS, true peak -2.6 dBTP (no clipping), voice margin 18.4 dB (≥10 required)",
+    "timing.json: 2 voices (xr1 narrator, xr7 mom), tempo 1.0, ~69 words / 40.8 s ≈ 101 wpm",
+    "mix_report.json contains only smallest_voice_margin_db; no per-cue sound timeline to verify SFX sync"
+   ],
+   "notes": "I cannot hear audio. Clarity, acting, music balance and SFX sync with picture are NOT verified; only the numeric reports were read."
+  },
+  "adversarial": {
+   "inspected": true,
+   "evidence": [
+    "7.3 lock-on ring misaligned with the cell it claims to lock onto",
+    "30.5 'dna' typo",
+    "3.6/39.6 floating laces",
+    "20.2 dead white candle flames",
+    "9.5 half-black frame",
+    "16.5 odometer passes through '13' next to 'them' — transient wrong number readable on a pause",
+    "no final-mp4 frame audit and no dynamics report present"
+   ],
+   "notes": "Enough veto items to fail regardless of score."
+  },
+  "final": {
+   "inspected": true,
+   "evidence": [
+    "duration 40.896 s, 1080x1920, 60 fps, 12.2 Mbps H.264 — compression clean, no banding seen in dark vessel shots",
+    "no black/frozen frames (ffmpeg blackdetect/freezedetect), frame-diff never zero",
+    "sha256 matches qa_report"
+   ],
+   "notes": "(1) Cinema or vector presentation? Real 3D renders with depth of field and camera moves — closer to cinema than vector, but props/brain/villi look like basic CG, so it reads as 'decent 3D explainer', not cinema. (2) Any movement bothering/senseless? No jarring moves; the stuck Mint cell in k3 (9-11 s) and the ring drifting off the cell at 7.3 s look wrong. (3) Any text/graphic like an AI template? The identical celeste underline on every key word and the left-anchored word build feel templated; the sting does not. (4) Every image real animation? Yes, every shot moves; the brain at 33.5-35.3 is nearly static (very slow drift) and the sting background is plain black."
+  }
+ },
+ "scores": {
+  "animation": 84,
+  "camera_direction": 75,
+  "modeling": 45,
+  "materials": 45,
+  "lighting": 60,
+  "composition": 55,
+  "science": 78,
+  "narrative_retention": 75,
+  "av_sync": 55,
+  "sound": 45,
+  "temporal_consistency": 40,
+  "render_quality": 30,
+  "mobile_legibility": 25,
+  "originality": 16
+ },
+ "total": 728,
+ "critical": [
+  "typo: caption 'Male dna,' at 30.5-31.6 s (must be 'DNA')",
+  "contradictory visual / overlay desync: X-ray lock-on ring offset from the Mint cell at 7.2-7.5 s (k2)",
+  "geometry floating/intersecting: shoe laces float above the upper with open tube ends (k1 3.0-3.9 s, k11 37-40.9 s)",
+  "contradictory visual (science): '63%' shown over a single brain studded with dozens of male cells (k789 33.5-35.3 s) implies 63% of the brain, not 63% of women",
+  "could not inspect: audio (cannot hear), final-mp4 frame_audit and dynamics report not found"
+ ],
+ "verdict": "FAIL",
+ "fixes": [
+  {
+   "t": 30.5,
+   "shot": "k789",
+   "what": "Render 'DNA' in capitals (protect acronyms from lowercasing in captions2)",
+   "why": "typo, critical veto"
+  },
+  {
+   "t": 7.3,
+   "shot": "k2",
+   "what": "Make the lock-on ring track the Mint cell's projected screen position each frame (export cell 2D coords from Blender)",
+   "why": "ring sits ~40 px off the cell it locks onto"
+  },
+  {
+   "t": 3.6,
+   "shot": "k1/k11",
+   "what": "Rebuild the sneaker: real sneaker shape with gum sole, laces threaded through eyelets lying on the tongue",
+   "why": "laces float with cut tube ends; shoe reads as a dress shoe, weakening 'grown son'"
+  },
+  {
+   "t": 33.5,
+   "shot": "k789",
+   "what": "Show 63% as 59 women/brains (e.g. row of samples, 37 of them light up) or a few sparse points inside tissue; keep the one brain for 'My BRAIN?!'",
+   "why": "current visual misstates the statistic; also the shot is near-static for ~5 s"
+  },
+  {
+   "t": 20.2,
+   "shot": "k6",
+   "what": "Emissive flickering flames with warm light on the cake top",
+   "why": "flames are flat white ellipses, no light"
+  },
+  {
+   "t": 9.5,
+   "shot": "k3",
+   "what": "Reframe or fill the lower frame (maternal blood space with depth/haze), give villi SSS tissue look, unstick the Mint cell at screen ~540,1030",
+   "why": "lower 40% pure black, villi read as bones, one cell frozen in place"
+  },
+  {
+   "t": 0.0,
+   "shot": "k1",
+   "what": "Liquid milk with meniscus; sharper focus on frame 0 and a visible contradiction in the first frame; move caption off the teat",
+   "why": "first frame soft, milk reads as a solid block, caption covers the bottle"
+  },
+  {
+   "t": 28.5,
+   "shot": "k789",
+   "what": "Better brain model (sulci depth, fissure, wet tissue shading)",
+   "why": "lumpy blob with stripe texture"
+  },
+  {
+   "t": 19.3,
+   "shot": "k6",
+   "what": "Show '27' in figures for 'Twenty-seven YEARS?!'",
+   "why": "rule: numbers in figures"
+  },
+  {
+   "t": 10.1,
+   "shot": "k3",
+   "what": "Let 'They crossed over in pregnancy.' stay as one line long enough; center lines while building",
+   "why": "'in' never lit; left-anchored partial lines"
+  },
+  {
+   "t": 16.5,
+   "shot": "k5",
+   "what": "Shorter count-up or start it near 27",
+   "why": "'them 13' readable on pause"
+  },
+  {
+   "t": 0,
+   "shot": "all",
+   "what": "Run frame_audit on the final mp4 and dynamics.py; add per-cue SFX timeline to mix_report",
+   "why": "missing evidence; audio unverifiable by this reviewer"
+  }
+ ]
+}

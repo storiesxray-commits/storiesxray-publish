@@ -54,9 +54,9 @@
       const POS = [[0, "top"], [4.0, "bottom"], [7.85, "bottom"], [11.45, "top"], [15.0, "bottom"], [19.25, "bottom"], [21.0, "top"], [22.9, "top"], [35.45, "bottom"], [37.0, "top"]];
       X.captions2({ seed: "xr061-piece-of-you",
         pos: (t) => { let p = "top"; for (const [a, v] of POS) if (t >= a) p = v; return p; },
-        show: { "63": "63", percent: "%" },
+        show: { "63": "63%", percent: "" },
         keys: ["piece", "cells", "pregnancy", "stay", "brains", "DNA", "sons", "both"],
-        big: ["INSIDE", "63"],
+        big: ["BRAIN", "63%"],
         prev: { line: "focus", key: "pop", big: "stack", num: "growcount" } });
 
       // ===== X-RAY MINT LAYER (minimal: one scan line into the body, one cell in the tube, one warm cell at the end) =====
@@ -66,7 +66,7 @@
       // X-ray lock-on: the Mint layer finds the son's cell on the words that name it [id, start, PX key, final radius]
       const LOCKS = [["lk1", H.inside - 0.05, "k2_you", 100], ["lk2", H.stay - 0.05, "k4_stay", 58], ["lk3", H.n27 - 0.15, "k5_tube", 38], ["lk4", H.dna - 0.1, "k789_dna", 30]];
       // X-ray scans over the brain: 'looked inside' (down) and '63 percent' (up)  [id, start, duration, direction]
-      const SCANS = [["sc1", 25.15, 1.3, 1], ["sc2", H.n63 - 0.2, 1.2, -1]];
+      const SCANS = [["sc1", 23.7, 1.4, 1], ["sc2", H.brain - 0.1, 1.1, -1], ["sc3", H.sons - 0.85, 1.3, 1]];
       X.put("xr", `
         <g id="scan1" opacity="0"><rect id="scan1r" x="0" y="0" width="1080" height="170" fill="url(#scanG)"/><rect id="scan1l" x="0" y="0" width="1080" height="4" fill="${MINT}" filter="url(#mglow)"/></g>
         <g id="cell1" opacity="0"><circle cx="${PX.k1_sneaker[0]}" cy="${PX.k1_sneaker[1]}" r="70" fill="${MINT}" opacity=".45" filter="url(#soft)"/><circle id="cell1c" cx="${PX.k1_sneaker[0]}" cy="${PX.k1_sneaker[1]}" r="11" fill="${MINT}" filter="url(#mglow)"/></g>
@@ -90,7 +90,7 @@
         // lock-on rings: shrink fast from a wide lens onto the cell, hold as a thin ring with ticks, fade
         for (const [id, t0, key, r1] of LOCKS) { const u = cl((t - t0) / 0.42, 0, 1), e = 1 - Math.pow(1 - u, 3), r = 500 + (r1 - 500) * e;
           const op = (t >= t0 ? 1 : 0) * (1 - sm(t0 + 1.5, t0 + 1.85, t)); A(id, "opacity", op.toFixed(3));
-          A(id + "c", "r", r.toFixed(1)); A(id + "f", "r", r.toFixed(1)); A(id + "f", "opacity", (1 - sm(t0 + 0.3, t0 + 0.6, t)).toFixed(3));
+          A(id + "c", "r", r.toFixed(1)); A(id + "f", "r", r.toFixed(1)); A(id + "f", "opacity", (sm(t0, t0 + 0.15, t) * (1 - sm(t0 + 0.3, t0 + 0.6, t))).toFixed(3)); A(id + "c", "opacity", sm(t0, t0 + 0.12, t).toFixed(3));
           document.querySelectorAll("." + id + "t").forEach((el) => el.setAttribute("opacity", sm(t0 + 0.3, t0 + 0.5, t).toFixed(3))); }
         for (const [id, t0, dur, dir] of SCANS) { const u = sm(t0, t0 + dur, t), y = dir > 0 ? 1920 * u : 1920 * (1 - u);
           A(id, "opacity", (t > t0 && t < t0 + dur + 0.05 ? 1 : 0)); A(id + "l", "y", (y - 2).toFixed(1));

@@ -96,8 +96,11 @@ if _n >= 61:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import shotplan, review_gate, frame_audit
     errs += [f"shotplan:{e}" for e in shotplan.check(VID)]
-    _cuts = [s["start"] for s in json.load(open(f"{V}/hyperframes/shots.json"))] if os.path.exists(f"{V}/hyperframes/shots.json") else []
-    _fa = frame_audit.audit(final, _cuts); errs += [f"frames:{e}" for e in _fa["fails"]]
+    _sh = json.load(open(f"{V}/hyperframes/shots.json")) if os.path.exists(f"{V}/hyperframes/shots.json") else []
+    _cuts = [s["start"] for s in _sh]
+    # planned transitions declared per shot ("transition": seconds of dissolve, or the brand sting clip's length)
+    _win = [(s["start"], s["start"] + float(s["transition"])) for s in _sh if s.get("transition")]
+    _fa = frame_audit.audit(final, _cuts, _win); errs += [f"frames:{e}" for e in _fa["fails"]]
     errs += [f"review:{e}" for e in review_gate.check(VID)]
 fz = run("ffmpeg", "-hide_banner", "-i", final, "-vf", "freezedetect=n=0.0015:d=0.6,blackdetect=d=0.05:pix_th=0.06", "-an", "-f", "null", "-").stderr
 _fz = [x for x in re.findall(r"freeze_start: ([\d.]+)", fz) if not (MIRROR and float(x) >= VOTE_T - 0.05)]
