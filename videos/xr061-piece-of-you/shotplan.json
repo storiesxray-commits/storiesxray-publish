@@ -8,7 +8,7 @@
    "objective": "Hook: a baby bottle and the grown son's sneaker side by side, the X-ray scan finds a Mint cell in the sneaker",
    "protagonist": "bottle and sneaker",
    "source": "anim:chimera:anim_k1",
-   "fps": 30,
+   "fps": 15,
    "focus": [
     "bottle",
     "sneaker"
@@ -25,7 +25,7 @@
    "sound": "sub hit on frame 0, room tone, fridge hum, clock ticks, scan sweep",
    "transition_in": "frame 0 (already moving)",
    "transition_out": "X-ray scan line + Mint cell -> cut inside the vessel (match on the Mint cell)",
-   "risks": "bottle reading as a generic jar; empty background",
+   "risks": "bottle reading as a generic jar; empty background; rendered at 15 fps and completed to 30 fps with motion-compensated interpolation: check the in-between frames for ghosting",
    "approval": "bottle and sneaker instantly readable at phone size, both inside the frame, smooth focus pull"
   },
   {
@@ -117,7 +117,7 @@
    "objective": "'One mom still had them 27 years later': a single blood sample in a rack under a lab lamp; on '27' an X-ray ring finds one Mint cell",
    "protagonist": "bloodcol",
    "source": "anim:chimera:anim_k5",
-   "fps": 30,
+   "fps": 15,
    "focus": [
     "bloodcol"
    ],
@@ -133,7 +133,7 @@
    "sound": "fluorescent hum, glass tick, beat + near silence on 27",
    "transition_in": "0.3 s dissolve",
    "transition_out": "cut on the mom's shout",
-   "risks": "lab too bright/clinical",
+   "risks": "lab too bright/clinical; rendered at 15 fps and completed to 30 fps with motion-compensated interpolation: check the in-between frames for ghosting",
    "approval": "tube is the clear subject; ring aligned to the tube"
   },
   {
@@ -144,7 +144,7 @@
    "objective": "'Twenty-seven YEARS?!': his 27th birthday cake on the same kitchen table, candles 2 and 7 burning",
    "protagonist": "flames",
    "source": "anim:chimera:anim_k6",
-   "fps": 30,
+   "fps": 15,
    "focus": [
     "flame2",
     "flame7"
@@ -161,7 +161,7 @@
    "sound": "match strike, flame breath, beat on YEARS",
    "transition_in": "cut on the shout",
    "transition_out": "the 3D brand sting covers the frame",
-   "risks": "cake reading as a bowl",
+   "risks": "cake reading as a bowl; rendered at 15 fps and completed to 30 fps with motion-compensated interpolation: check the in-between frames for ghosting",
    "approval": "27 candles readable, flames alive"
   },
   {
@@ -197,7 +197,7 @@
    "objective": "One continuous take in the brain lab: dolly in to the specimen, the Mint points (male DNA) light up on 'My BRAIN?!', slow orbit for '63 percent'",
    "protagonist": "brain",
    "source": "anim:chimera:anim_k789",
-   "fps": 30,
+   "fps": 15,
    "focus": [
     "brain"
    ],
@@ -213,7 +213,7 @@
    "sound": "cold lab hum, low sweep, a blip per point, beat on 63",
    "transition_in": "cut after the logo",
    "transition_out": "0.3 s dissolve to the placenta",
-   "risks": "brain shape reading as a cushion; points too white",
+   "risks": "brain shape reading as a cushion; points too white; rendered at 15 fps and completed to 30 fps with motion-compensated interpolation: check the in-between frames for ghosting",
    "approval": "reads as a brain at phone size, points Mint not white, continuous move"
   },
   {
@@ -251,7 +251,7 @@
    "objective": "Echo Frame: back to the bottle and the sneaker; the X-ray scan finds a warm cell of the mother in his sneaker on 'you'",
    "protagonist": "bottle and sneaker",
    "source": "anim:chimera:anim_k11",
-   "fps": 30,
+   "fps": 15,
    "focus": [
     "bottle",
     "sneaker"
@@ -268,7 +268,7 @@
    "sound": "room tone, clock, warm bell on 'you'",
    "transition_in": "0.3 s dissolve",
    "transition_out": "end (loops into frame 0)",
-   "risks": "last frame static",
+   "risks": "last frame static; rendered at 15 fps and completed to 30 fps with motion-compensated interpolation: check the in-between frames for ghosting",
    "approval": "matches the opening; amber cell aligned to the sneaker"
   }
  ]
