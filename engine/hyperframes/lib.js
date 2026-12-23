@@ -419,11 +419,12 @@
     const nset = (a) => new Set((a || []).map((w) => w.toLowerCase().replace(/[.,!?]/g, "")));
     const keys = nset(opt.keys), big = nset(opt.big), show = opt.show || {}, fx = opt.fx || {};
     const norm = (w) => w.toLowerCase().replace(/[.,!?…:"]/g, "");
+    const ACR = new Set(["DNA", "RNA", "CEO", "USA", "NASA", "ADHD", "UV", "TV", "AI", "MIT", "NYU", "UCLA", "FDA", "CDC", "WHO", "MRI", "CT", "ER", "IQ", "GPS", "PNAS", ...(opt.acronyms || [])]);
     const chunks = [], seenNum = new Set(); let kIdx = 0;
     for (const S of tm.sentences) { let cur = [];
       const flush = () => { if (cur.length) chunks.push({ sp: S.speaker || "narrator", sent: S.i, ws: cur }); cur = []; };
       for (const w of S.words) { let d = show[w.w] ?? show[norm(w.w)] ?? w.w; if (d === "") { if (cur.length) cur[cur.length - 1].e = w.e; continue; }
-        const caps = /[A-Z]{2,}/.test(d) && d === d.toUpperCase(); if (caps) d = d.toLowerCase();
+        const caps = /[A-Z]{2,}/.test(d) && d === d.toUpperCase(); if (caps && !ACR.has(d.replace(/[^A-Z0-9]/g, ""))) d = d.toLowerCase();   // shouted words go lower case in celeste; acronyms (DNA, CEO...) keep their capitals
         const n = norm(d), num = /\d/.test(d), isBig = big.has(n) || big.has(norm(w.w)), isKey = isBig || num || keys.has(n) || keys.has(norm(w.w)) || caps;
         const len = cur.map((x) => x.d).join(" ").length + d.length;
         if (cur.length && (len > (opt.chars || 26) || cur.length >= 4 || isBig)) flush();
@@ -470,6 +471,10 @@
         if (look.exit === "up") ctf = `translateY(${(-10 * o1).toFixed(1)}px)`;
         if (look.exit === "left") ctf = `translateX(${(-24 * o1).toFixed(1)}px)`;
         if (look.exit === "blur" && o1 > 0.01) cfl = `blur(${(7 * o1).toFixed(2)}px)`;
+        if (opt.centerBuild !== false) {   // keep the visible words centred while the line builds (owner 20/12: "siempre centrado")
+          const fs = parseFloat(getComputedStyle(c.el).fontSize) || 76, oneLine = (c.el.offsetHeight || 0) < fs * 1.75;
+          if (oneLine) { let hid = 0; for (const w of c.ws) { const k = eo(cl((t - (w.s - 0.08)) / 0.25)); hid += ((w.el.offsetWidth || 0) + fs * 0.27) * (1 - k); }
+            if (hid > 0.5) ctf += ` translateX(${(hid / 2).toFixed(1)}px)`; } }
         if (sc !== 1) ctf += ` scale(${sc.toFixed(4)})`;
         c.el.style.transformOrigin = "50% 0%";
         c.el.style.opacity = (out * (c.stackOn && t >= c.stackOn.s ? 1 - 0.3 * eo((t - c.stackOn.s) / 0.3) : 1)).toFixed(3); c.el.style.transform = ctf || "none"; c.el.style.filter = cfl;

@@ -33,3 +33,18 @@ está en código, qué queda en manos de revisores independientes y qué todaví
 - **Simulación física horneada** (§13): rigid bodies/cloth funcionan en Blender, pero cuestan render; se usan cuando el plano lo pide.
 - **Audio**: Claude no puede escuchar. Se mide (ppm, margen voz/música, LUFS, picos) y se avisa.
 - **Sin GPU**: ~20–25 s por cuadro a 0,6 de escala → 6–9 h por video. Por eso ~3 videos por semana.
+
+## Preflight antes del render largo (23/12/2026, después de xr061: revisión FAIL 728/1000 con todo ya renderizado)
+El dueño pidió "hacer que pase siempre": la vara (980/1000) no se baja; lo que cambia es CUÁNDO se descubren las fallas. Antes de
+lanzar las horas de render definitivo, en este orden:
+1. **Primer plano de cada objeto protagonista** (`--stills` o un render suelto a 0,5 de escala, 16 spp, encuadre cerrado): si el
+   código no llega a un objeto creíble (le pasó a la zapatilla: cordones flotando, forma de zapato de vestir), se cambia el
+   objeto por uno que se modele impecable (xr061: el birrete de graduación), nunca se lo deja "para que no se note".
+2. **La imagen dice lo que dice el dato** (rol ciencia): un porcentaje de personas se muestra como personas/muestras, no
+   sobre un solo objeto (xr061: 63 % de 59 cerebros = estante de 59 frascos, se encienden 37).
+3. **Marcas X-Ray atadas a pistas por cuadro** exportadas de Blender (`videos/xr061-piece-of-you/px.py`: posición y radio
+   aparente en cada cuadro); una marca termina con su plano.
+4. **Subtítulos**: siglas en mayúscula (`captions2` ya las respeta), números en cifras, línea centrada mientras entra.
+5. **Revisor independiente de preflight** (un subagente nuevo) sobre 2-3 cuadros por plano de las previas: los mismos 10 roles y
+   la misma rúbrica, puntaje proyectado. Recién con ≥ 980 proyectado se lanza el render definitivo; después, la revisión final
+   sobre el mp4 exportado sigue siendo obligatoria.
