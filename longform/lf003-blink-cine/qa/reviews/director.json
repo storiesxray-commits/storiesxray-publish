@@ -1,0 +1,39 @@
+{
+ "role": "director",
+ "sha256": "PENDING",
+ "evidence": [
+  "1.0 s: the eye with the bedroom reflected in the iris is a strong, clear first image",
+  "199-206 s: shields cover the belts, so the comb the viewer is told to look for cannot be seen",
+  "513-518 s: 'runs backward' is spoken over a still pond and grazing dinosaurs",
+  "539-547 s: a wall of water covers the dinosaurs, then the next shot shows them standing and grazing",
+  "574-606 s: the millipede, with head and antennae, is centred from the first swamp frame",
+  "745-752 s: return to the TV and the 1% static answer pays off the opening question well",
+  "102-109 s: the same sickroom set-up is held through several reframings",
+  "799-802 s: closing the eye is a satisfying last image"
+ ],
+ "scores": {
+  "composition": 61,
+  "retention": 74
+ },
+ "vetoes": [
+  {
+   "t": 514.0,
+   "what": "'The river stops and runs backward' is spoken over a pond with no visible reversal in the sampled frames",
+   "why": "Wrong picture for one of the key events of the chapter",
+   "resolved": false
+  },
+  {
+   "t": 546.0,
+   "what": "Dinosaurs stand and graze unharmed right after the wave has covered them",
+   "why": "The voice says the water buries everything; the next picture contradicts it",
+   "resolved": false
+  },
+  {
+   "t": 574.0,
+   "what": "The 'hidden' animal is an obvious giant millipede in the centre of the frame for the whole scene",
+   "why": "The game says 'you haven't noticed it yet' and 'the log?'; nothing in the picture reads as a log, so the puzzle fails",
+   "resolved": false
+  }
+ ],
+ "notes": "Premise, guessing game and TV payoff are strong. Weakest stretches: 88-118 s (foot/sickroom reuse), 474-518 s (same grazing loop) and 574-622 s (two set-ups). Sound was not judged."
+}

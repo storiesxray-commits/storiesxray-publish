@@ -1,0 +1,40 @@
+{
+ "role": "technical",
+ "sha256": "PENDING",
+ "evidence": [
+  "66.5 s: mirrored building corner, awning and lamp fragments at the left edge",
+  "92 and 105 s: patient's head is an open shell with a hollow interior",
+  "151 s: glowing lantern hangs in the air below the raised hand, no handle",
+  "177 s: ragged detached piece beside the front right candle",
+  "330 s: second mammoth is a mirror image joined at the left edge",
+  "588 s: lower dragonfly wings torn, warped and semi-transparent",
+  "583 s: mirrored ferns at the left edge",
+  "740 s: antenna mast broken into pieces and cross-bars missing"
+ ],
+ "scores": {
+  "modeling": 45,
+  "materials": 46,
+  "render": 19
+ },
+ "vetoes": [
+  {
+   "t": 92.0,
+   "what": "The patient's head is a broken hollow shell (seen again 98-109 s)",
+   "why": "Broken anatomy at the emotional centre of the 1926 story; looks like a cracked mask",
+   "resolved": false
+  },
+  {
+   "t": 126.0,
+   "what": "The lantern floats below the woman's raised empty hand (all London cart shots, 28-180 s)",
+   "why": "Plainly unsupported and very bright, so the eye goes straight to it",
+   "resolved": false
+  },
+  {
+   "t": 740.0,
+   "what": "Antenna mast breaks up and its cross-bars vanish and return between 737 and 740 s",
+   "why": "Visible glitch in the shot that sets up the final answer",
+   "resolved": false
+  }
+ ],
+ "notes": "Edge fill by mirroring and frame synthesis on thin geometry cause most of the serious faults. I infer those causes from the picture; I did not read the build code."
+}

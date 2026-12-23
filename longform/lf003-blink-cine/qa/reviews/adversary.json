@@ -1,0 +1,26 @@
+{
+ "role": "adversary",
+ "sha256": "PENDING",
+ "evidence": [
+  "66 s: mirrored fill changes shape as the frame moves",
+  "139.5 s burst: empty street stable, no flicker",
+  "506 s burst: impact rays stable over six frames",
+  "584-592 s: wings switch between clean, doubled and torn",
+  "586 s burst: consecutive frames clean, so the fault comes and goes",
+  "625 s burst: counter runs smoothly",
+  "737-740 s: antenna parts vanish and return",
+  "777.5-779.1 s: 1.6 s of black before 'Open your eyes' works as a deliberate pause"
+ ],
+ "scores": {
+  "temporal": 29
+ },
+ "vetoes": [
+  {
+   "t": 588.0,
+   "what": "Dragonfly wings tear, warp and double while flapping (also about 592 and 620 s)",
+   "why": "The insect is the only subject and fills the frame; the damage is plain to see",
+   "resolved": false
+  }
+ ],
+ "notes": "Bursts are otherwise free of flicker. I sampled; I did not watch every frame."
+}

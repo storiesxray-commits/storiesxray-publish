@@ -1,0 +1,19 @@
+{
+ "role": "animation",
+ "sha256": "PENDING",
+ "evidence": [
+  "82-85.5 s: tennis swing changes pose and the ball is present, but it moves slowly",
+  "199-201 s: warriors do advance with changing leg poses",
+  "352-354 s: the mother walks, but the arm carrying the toddler is raised open instead of holding the child",
+  "379-386 s: the sloth's rise is readable and one of the best actions",
+  "452-457 s: feeding pose barely changes for about five seconds",
+  "416-452 s: people around the fire hold raised open hands like mannequins",
+  "510-547 s: dinosaurs keep the same calm head cycle through quake, glass rain and wave",
+  "597-606 s: millipede hardly travels when the voice says it is walking"
+ ],
+ "scores": {
+  "animation": 70
+ },
+ "vetoes": [],
+ "notes": "Motion exists in nearly every shot but acting is thin; hands default to an open, raised pose."
+}

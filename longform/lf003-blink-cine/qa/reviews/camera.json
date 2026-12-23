@@ -1,0 +1,32 @@
+{
+ "role": "camera",
+ "sha256": "PENDING",
+ "evidence": [
+  "28-34 s: gentle push into sets, stable",
+  "64-68 s: reframing to the left goes past the rendered image and exposes mirrored fill",
+  "326-330 s: reframing exposes a mirrored mammoth",
+  "197.5 s: dissolve overlays warriors on the ship and reads as a muddle for a moment",
+  "432-435 s: move to the missing forearm is well motivated but crops the face",
+  "510-518 s: move towards the river does not show any reversed flow",
+  "740 s: low angle on the antenna is a good idea",
+  "plan.json: 147 of 205 transitions are dissolves"
+ ],
+ "scores": {
+  "camera": 71
+ },
+ "vetoes": [
+  {
+   "t": 66.0,
+   "what": "Mirrored building, awning and floating lamp fragments at the left edge until about 69 s",
+   "why": "Impossible kaleidoscope geometry at the first stop of the journey",
+   "resolved": false
+  },
+  {
+   "t": 328.0,
+   "what": "The lead mammoth is joined to its own mirror image at the left edge until about 331 s",
+   "why": "Looks like a two-bodied animal during the biggest reveal of the chapter",
+   "resolved": false
+  }
+ ],
+ "notes": "Movement is smooth, but it is mostly a slow push. Reframing must stay inside rendered pixels."
+}

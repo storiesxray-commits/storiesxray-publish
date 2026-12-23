@@ -1,0 +1,19 @@
+{
+ "role": "mobile",
+ "sha256": "PENDING",
+ "evidence": [
+  "16 s: place and time title is large and clear",
+  "182.5 s: 1,150 counter crosses the opening lids, still readable",
+  "205.5 s: 'What is it?' sits next to the warrior's helmet, no face covered",
+  "229 s: 'Every Saturday' touches the bather's hair but not his face",
+  "547 s: '3 out of 4 species' lies across the lead dinosaur's neck and head",
+  "668 s: small 'NEWBORN EARTH' line is thin on the red background",
+  "752 s: '1% of the snow' stays readable over static",
+  "405-412 s: cave figures are tiny on a phone"
+ ],
+ "scores": {
+  "mobile": 24
+ },
+ "vetoes": [],
+ "notes": "Main titles read well. The small upper lines (BLINK n, place names) are too small on a phone."
+}
