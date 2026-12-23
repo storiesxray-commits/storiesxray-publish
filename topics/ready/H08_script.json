@@ -1,0 +1,25 @@
+{
+ "lang": "en-us",
+ "tone": "mystery",
+ "voice": "xr11",
+ "seed": 6201,
+ "sentences": [
+  ["Toothpaste, then orange juice. Why so gross?", 0.12],
+  ["[gasps] It's BITTER! Who ruined my juice?!", 0.15, "guy"],
+  ["Nobody. The juice didn't change. Your tongue did.", 0.15],
+  ["So... blame the mint?", 0.12, "guy"],
+  ["Blame the foam. Most toothpastes use a detergent called SLS.", 0.12],
+  ["[shouting] I'm brushing with DETERGENT?!", 0.15, "guy"],
+  ["In 1980, seven people rinsed with it. Sugar tasted less sweet.", 0.15],
+  ["So it just kills the sweet.", 0.12, "guy"],
+  ["This is Stories X-Ray, and that's only half of it.", 0.15],
+  ["The acid that makes oranges sour... now tasted bitter, too.", 0.15],
+  ["[gasps] My tongue made that UP?!", 0.15, "guy"],
+  ["The detergent likely disturbs the surface of your taste cells. For a few minutes.", 0.2],
+  ["Then... it's just orange juice again. [pause]", 0.1]
+ ],
+ "cast": {"guy": "xr8"},
+ "max_gap": 0.4,
+ "max_pause": 0.55,
+ "tempo": 1.0
+}

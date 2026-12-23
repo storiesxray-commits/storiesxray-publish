@@ -948,15 +948,16 @@
    "mechanism": "El laurilsulfato de sodio bloquea los receptores de dulce y potencia el amargo",
    "visual": "X-Ray de la lengua con receptores tapados",
    "score": 93,
-   "verification": "conocida",
-   "sources_checked": [],
-   "note": "Rubro comida: no ponerlo pegado a F02.",
-   "status": "claimed",
+   "verification": "confirmada",
+   "sources_checked": [
+    "https://www.scientificamerican.com/article/why-does-orange-juice-taste-bad-after-you-brush-your-teeth/",
+    "https://doi.org/10.1093/chemse/5.4.317"
+   ],
+   "note": "Rubro comida: no ponerlo pegado a F02. 23/12: guion listo en topics/ready/H08_script.json y voces ya generadas (tts/xr062-toothpaste-orange-juice-*). Dato honesto: en el estudio de 1980 (7 personas, SLS 0,05 %) el amargo de la quinina BAJÓ; lo raro es que el ácido cítrico pasó a saber amargo.",
+   "status": "todo",
    "novelty": 4,
    "added_by": "dueño 18/12/2026",
-   "idea_id": "I000205",
-   "claimed_by": "xr062",
-   "claimed_at": "2026-12-23T20:00:00Z"
+   "idea_id": "I000205"
   },
   {
    "rank": 6.13,
@@ -1007,6 +1008,28 @@
    "novelty": 4,
    "added_by": "dueño 18/12/2026",
    "skip_note": "22/12 xr061: salteado por ahora (Blender-first: necesita caras/manos humanas y xrb.Character sigue en prototipo). Sigue en todo."
+  },
+  {
+   "rank": 6.09,
+   "lab_id": "H11",
+   "title_es": "Mirás de frente y no lo ves (la moto)",
+   "hook": "Keep your eyes on the red light.",
+   "first_frame": "Vista del conductor en un cruce de noche; semáforo en rojo; una moto cruza a la vista de todos",
+   "mechanism": "Ceguera por falta de atención: 65 % no vio la moto y 31 % no vio un taxi (Pammer 2018, Human Factors); la mayoría de los radiólogos que no vieron el gorila lo miró directo (Drew 2013)",
+   "visual": "Rewind + capa X-Ray",
+   "score": 95,
+   "verification": "confirmada",
+   "sources_checked": [
+    "https://doi.org/10.1177/0018720817733901",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3964612"
+   ],
+   "note": "Es el H09 de queue_v3 (hook del dueño #09). Pedido del dueño 23/12: tema fácil, que pase mucho y de máxima importancia.",
+   "status": "claimed",
+   "novelty": 4,
+   "added_by": "dueño 23/12/2026",
+   "idea_id": "I000142",
+   "claimed_by": "xr062",
+   "claimed_at": "2026-12-23T20:05:00Z"
   }
  ]
 }
