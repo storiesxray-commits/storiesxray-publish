@@ -1,5 +1,5 @@
 # CINE GATE: protocolo de producción de las películas en Blender
-Pedido del dueño, 22/12/2026. Vale para todo video hecho en Blender (largos `lfNNN` y cualquier Short nuevo en 3D). No reemplaza nada: se suma a CRAFT, SYSTEM_3, HUMAN, IDENTIDAD, BLINDAJE_YPP y `qa.py`.
+Pedido del dueño, 22/12/2026. Vale para los largos (`lfNNN`), que no pasan por `qa.py`. Los Shorts usan `topics/BLENDER_PROTOCOL.md`. No reemplaza nada: se suma a CRAFT, SYSTEM_3, HUMAN, IDENTIDAD, BLINDAJE_YPP y `qa.py`.
 
 ## 1. Cómo se trabaja
 PLANIFICAR → GENERAR → PREVISUALIZAR → INSPECCIONAR → CORREGIR → RENDERIZAR → AUDITAR → VALIDAR. Cada etapa tiene un comando y la siguiente no arranca con críticos abiertos.
@@ -24,7 +24,7 @@ Cada defecto nuevo se anota en `tools/cine/registry.json` (`cine.py learn`), con
 
 ## 4. Reglas de movimiento (las que más pesan)
 - Dentro de un mismo lugar la cámara se mueve sin cortar (curva quíntica, sin arranques secos). Entre lugares, fundido de 0,3 s; corte seco solo para un susto o un impacto.
-- Una sola velocidad de acción por lugar. Voces a velocidad natural (máximo 1,05×) y con pausas.
+- Una sola velocidad de acción por lugar. Voces a velocidad 1,0 exacta, sin acelerar, estirar ni saturar, y con pausas.
 - Ningún plano de menos de 0,8 s, salvo un golpe buscado.
 - La cámara no se frena, no salta y no gira el horizonte.
 
