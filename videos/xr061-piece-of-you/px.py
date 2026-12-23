@@ -11,8 +11,8 @@ from bpy_extras.object_utils import world_to_camera_view
 # key, shot function, clip seconds, object (or prefix* = the matching object nearest the frame centre at frame `pick`), offset, pick
 T = [["k1_cap", "anim_k1", 4.3, "gradcap", (0.0, 0.0, 0.05), None], ["k11_cap", "anim_k11", 3.9, "gradcap", (0.0, 0.0, 0.05), None],
      ["k2_you", "anim_k2", 4.15, "youcell", (0, 0, 0), None, 0.16], ["k4_stay", "anim_k4", 3.85, "staycell", (0, 0, 0), None, 0.15],
-     ["k5_tube", "anim_k5", 4.5, "bloodcol", (0, 0, 0), None], ["k6_f2", "anim_k6", 2.1, "flame2", (0, 0, 0.008), None],
-     ["k6_f7", "anim_k6", 2.1, "flame7", (0, 0, 0.008), None], ["k789_dna", "anim_k789", 12.9, "dnapt*", (0, 0, 0), 245]]
+     ["k5_tube", "anim_k5", 4.5, "bloodcol", (0, 0, 0), None], ["k6_f2", "anim_k6", 3.9, "flame2", (0, 0, 0.008), None],
+     ["k6_f7", "anim_k6", 3.9, "flame7", (0, 0, 0.008), None], ["k789_dna", "anim_k789", 12.9, "dnapt*", (0, 0, 0), 245]]
 out, cache = {}, {}
 for key, shot, secs, obj, off, pick, *rad in T:
     n = int(round(30 * secs))

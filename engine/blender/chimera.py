@@ -132,18 +132,19 @@ def grad_cap(loc, rz=0.0):
     """The son's graduation cap (mortarboard): a fabric skull cap, the stiff square board, the button and a Mint tassel whose cord
     runs from the button over the edge and hangs down: the grown son, next to his baby bottle."""
     root = xrb.empty("gradcap", (0, 0, 0))
-    cloth = xrb.fabric("capcloth", (0.012, 0.012, 0.016), 260, 0.12, 0.25)
+    cloth = xrb.fabric("capcloth", (0.006, 0.006, 0.008), 320, 0.1, 0.12)
     sk = xrb.sphere("cap_skull", (0, 0, 0), 1.0, cloth, seg=64)
     bm = bmesh.new(); bm.from_mesh(sk.data)
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -0.02], context="VERTS")
     for v in bm.verts: v.co = Vector((v.co.x * 0.095, v.co.y * 0.105, v.co.z * 0.075 + 0.002))
-    bm.to_mesh(sk.data); bm.free(); sk.modifiers.new("t", "SOLIDIFY").thickness = 0.004; xrb.subsurf(sk, 1)
+    bm.to_mesh(sk.data); bm.free(); sk.modifiers.new("t", "SOLIDIFY").thickness = 0.004; xrb.subsurf(sk, 2)
+    wr = bpy.data.textures.new("capwrinkle", "CLOUDS"); wr.noise_scale = 0.02; dw = sk.modifiers.new("wrinkle", "DISPLACE"); dw.texture = wr; dw.strength = 0.0025
     sk.parent = root                                             # opening down on the table, crown up under the board
     board = xrb.box("cap_board", (0, 0, 0.083), (0.245, 0.245, 0.006), cloth, 0.002, rot=(0, 0, math.radians(45))); board.parent = root
     btn = xrb.cyl("cap_button", (0, 0, 0.0885), 0.009, 0.005, cloth, verts=32); xrb.subsurf(btn, 1); btn.parent = root
     mint = xrb.mat("tassel", (0.38, 0.78, 0.70), 0.65, sheen=0.9, bump=0.6, bscale=1500)
     edge = Vector((0.0, -0.173, 0.087))                       # board corner on the camera side (board is turned 45 degrees)
-    cord = xrb.tube("tassel_cord", [Vector((0, 0, 0.091)), Vector((0, -0.09, 0.0905)), edge + Vector((0, 0.004, 0.0035)), edge + Vector((0, -0.006, -0.01)), edge + Vector((0.004, -0.008, -0.03))], 0.0016, mint)
+    cord = xrb.tube("tassel_cord", [Vector((0, 0, 0.0902)), Vector((0, -0.05, 0.0879)), Vector((0, -0.12, 0.0878)), edge + Vector((0, 0.006, 0.0018)), edge + Vector((0, -0.004, -0.004)), edge + Vector((0.002, -0.007, -0.018)), edge + Vector((0.004, -0.008, -0.033))], 0.0016, mint)
     cord.parent = root
     head = xrb.cyl("tassel_head", tuple(edge + Vector((0.004, -0.008, -0.034))), 0.0045, 0.008, mint, verts=24); head.parent = root
     for k in range(26):                                         # the fringe: thin strands hanging from the head
@@ -170,7 +171,7 @@ def baby_bottle(loc, rz=0.0, h=0.16):
     plastic = xrb.mat("bottleplastic", (0.97, 0.98, 1.0), 0.04, trans=1.0, spec=0.6)
     body = [(0.0, 0.002), (R * 0.85, 0.0), (R, 0.006), (R * 1.02, h * 0.3), (R * 0.93, h * 0.5), (R * 1.0, h * 0.68), (R * 0.97, h * 0.78), (R * 0.8, h * 0.82), (R * 0.8, h * 0.84)]
     b = lathe("bottle_body", body, plastic); b.modifiers.new("t", "SOLIDIFY").thickness = 0.0016
-    milk = xrb.mat("milk", (0.99, 0.985, 0.96), 0.25, sss=0.15, coat=0.4)
+    milk = xrb.mat("milk", (1.0, 1.0, 0.985), 0.18, sss=0.08, coat=0.7)
     mk = [(0.0, 0.003), (R * 0.82, 0.0025), (R * 0.95, 0.008), (R * 0.97, h * 0.3), (R * 0.89, h * 0.45), (0.0, h * 0.45)]
     lathe("bottle_milk", mk, milk)
     ink = xrb.mat("marks", (0.3, 0.55, 0.6), 0.5)
@@ -273,11 +274,11 @@ def anim_k1(fps, n):
     """Opening (0-4 s): low dolly along the table from the knitted bootie to the son's sneaker; focus pulls bootie -> sneaker."""
     P, z = kitchen()
     focus = xrb.empty("focus_pt", (-0.16, 0.10, z + 0.03))
-    tgt = xrb.empty("cam_t", (0, 0, 0)); cam = xrb.camera((-0.55, -0.55, z + 0.12), tgt, lens=55, fstop=2.0, focus=focus)
+    tgt = xrb.empty("cam_t", (0, 0, 0)); cam = xrb.camera((-0.55, -0.55, z + 0.12), tgt, lens=50, fstop=4.5, focus=focus)
     for f in range(1, n + 2):
         u = ease((f - 1) / max(1, n - 1))
-        focus.location = lerp((-0.16, 0.10, z + 0.03), (0.12, 0.24, z + 0.05), ease(min(1, max(0, (u - 0.2) / 0.6)))); focus.keyframe_insert("location", frame=f)
-    key_cam(cam, tgt, n, lambda u: (lerp((-0.44, -0.34, z + 0.15), (-0.26, -0.50, z + 0.19), eo(u)), lerp((-0.10, 0.08, z + 0.05), (0.0, 0.14, z + 0.06), eo(u))))
+        focus.location = lerp((-0.12, 0.06, z + 0.05), (0.15, 0.24, z + 0.06), ease(min(1, max(0, (u - 0.2) / 0.6)))); focus.keyframe_insert("location", frame=f)
+    key_cam(cam, tgt, n, lambda u: (lerp((-0.30, -0.64, z + 0.16), (-0.22, -0.56, z + 0.19), eo(u)), lerp((0.0, 0.12, z + 0.06), (0.015, 0.14, z + 0.06), eo(u))))
     return dict(exposure=-0.3, shutter=SHUT)
 
 def anim_k6(fps, n):
@@ -383,11 +384,11 @@ def anim_k4(fps, n):
     random.seed(9); T = n / fps; movers = []
     for k in range(5):
         c = cell(f"leaver{k}", (random.uniform(-0.4, 0.4), 1.2 + k * 0.45, random.uniform(-0.4, 0.4)), 0.13, es=3.0, light=0.3); movers.append((c, Vector(c.location), random.uniform(1.0, 1.4)))
-    stay = cell("staycell", (0.55, 1.6, -0.62), 0.15, es=5.0, light=0.7); s0 = Vector(stay.location); wall = Vector((0.66, 3.3, -0.72))
+    stay = cell("staycell", (0.55, 1.6, -0.62), 0.15, es=5.0, light=0.7); s0 = Vector(stay.location); wall = Vector((0.56, 3.3, -0.61))
     for f in range(1, n + 2):
         t = (f - 1) / fps
         for c, p0, v in movers: key_obj(c, f, loc=p0 + Vector((0, v * t * (0.4 + 0.6 * ease(t / T)) * 1.6, 0)))
-        u = ease(min(1, t / (T * 0.72))); key_obj(stay, f, loc=s0.lerp(wall, u), rot=(0.3 * t * (1 - u), 0.4 * t * (1 - u), 0))
+        u = ease(min(1, t / (T * 0.72))); q = ease(max(0.0, (u - 0.85) / 0.15)); key_obj(stay, f, loc=s0.lerp(wall, u), rot=(0.3 * t * (1 - u), 0.4 * t * (1 - u), 0), scale=(1 + 0.08 * q, 1 + 0.08 * q, 1 - 0.12 * q))
     tgt = xrb.empty("cam_t", (0, 0, 0)); cam = xrb.camera((0, -0.5, 0), tgt, lens=28, fstop=3.2, focus=stay); vessel_lights(cam)
     key_cam(cam, tgt, n, lambda u: (Vector((0.0 + 0.2 * ease(u), 0.0 + 1.6 * ease(u), 0.1 - 0.15 * ease(u))), Vector((0.2, 3.0, -0.2)).lerp(wall + Vector((-0.15, 0, 0.12)), ease(u))))
     return dict(exposure=0.5, bounces=4)
@@ -411,11 +412,12 @@ def villus_tree(p0, d, depth, rng, m, length, r, out):
     return out
 
 def placenta_set(seed=3):
-    rng = random.Random(seed); xrb.world((0.0, 0.0, 0.0))
+    rng = random.Random(seed); xrb.world((0.035, 0.003, 0.004), 1.0)
+    plane("bloodback", (0, 9, 0), (30, 16), emit_mat("bloodback", (0.35, 0.02, 0.02), 0.25, (0.05, 0.0, 0.0)), rot=(math.radians(90), 0, 0))
     vm = xrb.mat("villus", (0.70, 0.30, 0.30), 0.45, sss=0.8, coat=0.4)
     nt = vm.node_tree; b = nt.nodes["Principled BSDF"]   # fine fetal capillaries showing through the villus skin
     vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 9
-    rp = nt.nodes.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].color = (0.35, 0.03, 0.06, 1); rp.color_ramp.elements[1].position = 0.08; rp.color_ramp.elements[1].color = (0.78, 0.38, 0.36, 1)
+    rp = nt.nodes.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].color = (0.55, 0.12, 0.13, 1); rp.color_ramp.elements[1].position = 0.04; rp.color_ramp.elements[1].color = (0.80, 0.42, 0.40, 1)
     nt.links.new(vo.outputs["Distance"], rp.inputs["Fac"]); nt.links.new(rp.outputs["Color"], b.inputs["Base Color"])
     tips = []
     for k in range(11):
@@ -442,12 +444,13 @@ def anim_k3(fps, n):
     cells, tips = placenta_set(3); drift(cells, n, fps, 0.18, axis=0, tumble=0.4)
     rng = random.Random(8); T = n / fps; chosen = sorted(tips, key=lambda p: (p[0].y, abs(p[0].x)))[:6]; crossers = []
     for k, (p, r) in enumerate(chosen):
-        d = Vector((rng.uniform(-0.3, 0.3), rng.uniform(-0.9, -0.5), rng.uniform(-0.7, -0.3))); p = p + d.normalized() * (r * 1.25 + 0.13)
+        d = Vector((rng.uniform(-0.3, 0.3), rng.uniform(-0.9, -0.5), rng.uniform(-0.7, -0.3))); p = p + d.normalized() * ((r * 1.25 + 0.13) if k else r * 0.6)   # cell 0 starts inside the villus wall
         c = cell(f"cross{k}", tuple(p), 0.12, es=3.5, light=0.35); crossers.append((c, p, d, k * 0.15))
     for f in range(1, n + 2):
         t = (f - 1) / fps
         for c, p, d, delay in crossers:
-            u = ease(max(0, min(1, (t - delay) / (T * 0.85)))); key_obj(c, f, loc=p + d * (u * 1.0), scale=(1 + 0 * u,) * 3)
+            u = ease(max(0, min(1, (t - delay) / (T * 0.85)))); sq = 1 - ease(min(1.0, u / 0.35)) if c.name == 'cross0' else 0.0
+            key_obj(c, f, loc=p + d * (u * 1.0), scale=(1 - 0.3 * sq, 1 - 0.3 * sq, 1 + 0.45 * sq))   # squeezes out of the wall, then rounds up
     lead, lp, ld, ldel = crossers[0]
     def lead_at(u):
         t = u * T; w = ease(max(0, min(1, (t - ldel) / (T * 0.85)))); return lp + ld * (w * 1.0)
@@ -486,22 +489,24 @@ def anim_k5(fps, n):
     glass = xrb.mat("tubeglass", (0.95, 0.97, 1.0), 0.02, trans=1.0)
     blood = xrb.mat("blood", (0.25, 0.005, 0.01), 0.08, sss=0.3, coat=1.0)
     cap = xrb.mat("cap", (0.35, 0.22, 0.6), 0.45)
-    # rack: two rails + legs
-    for yy in (-0.02, 0.06):
-        xrb.box("rail", (0.0, yy, z + 0.09), (0.5, 0.02, 0.008), steel, 0.002)
-    for xx in (-0.24, 0.24):
-        xrb.box("leg", (xx, 0.02, z + 0.045), (0.01, 0.1, 0.09), steel, 0.002)
+    # rack standing on the bench: base plate, two decks the tubes pass through, end plates (tubes rest on the base)
+    xrb.box("rackbase", (0.0, 0.02, z + 0.003), (0.5, 0.1, 0.006), steel, 0.002)
+    xrb.box("rackdeck", (0.0, 0.02, z + 0.104), (0.5, 0.1, 0.005), steel, 0.002)   # top deck: the tubes stand through it
+    for xx in (-0.245, 0.245):
+        xrb.box("rackend", (xx, 0.02, z + 0.048), (0.008, 0.1, 0.096), steel, 0.002)
+    plasma = xrb.mat("plasma", (0.95, 0.78, 0.35), 0.08, trans=0.6, coat=1.0)
     hero = None
     for k, x in enumerate((-0.18, -0.09, 0.0, 0.09, 0.18)):
-        full = k == 2
-        t = xrb.cyl("tube", (x, 0.02, z + 0.07), 0.008, 0.11, glass, verts=32)
-        if full:
-            hero = xrb.cyl("bloodcol", (x, 0.02, z + 0.055), 0.0072, 0.075, blood, verts=32)
-            xrb.cyl("tubecap", (x, 0.02, z + 0.13), 0.0095, 0.018, cap, verts=32)
-            lab = xrb.cyl("label", (x, 0.02, z + 0.085), 0.0083, 0.04, xrb.mat("paper", (0.92, 0.9, 0.85), 0.8), verts=32)
-            lab.scale = (1, 1, 1)
-        else:
-            xrb.cyl("tubecap", (x, 0.02, z + 0.13), 0.0095, 0.018, xrb.mat("capo", (0.6, 0.6, 0.62), 0.5), verts=32)
+        xrb.cyl("tube", (x, 0.02, z + 0.063), 0.008, 0.11, glass, verts=32)
+        if k == 2:   # her sample: whole blood, lavender (EDTA) cap, label
+            hero = xrb.cyl("bloodcol", (x, 0.02, z + 0.048), 0.0072, 0.075, blood, verts=32)
+            xrb.cyl("tubecap", (x, 0.02, z + 0.124), 0.0095, 0.018, cap, verts=32)
+            xrb.cyl("label", (x, 0.02, z + 0.078), 0.0083, 0.04, xrb.mat("paper", (0.92, 0.9, 0.85), 0.8), verts=32)
+        else:        # other samples already spun down: red cells settled under straw-coloured plasma
+            lvl = 0.03 + 0.01 * (k % 2)
+            xrb.cyl("cells", (x, 0.02, z + 0.012 + lvl / 2), 0.0072, lvl, blood, verts=32)
+            xrb.cyl("plasma", (x, 0.02, z + 0.012 + lvl + 0.022), 0.0072, 0.044, plasma, verts=32)
+            xrb.cyl("tubecap", (x, 0.02, z + 0.124), 0.0095, 0.018, xrb.mat("capo", (0.62, 0.62, 0.64), 0.5), verts=32)
     xrb.spot((0.35, -0.35, z + 0.6), (math.radians(42), 0, math.radians(40)), 90, (1.0, 0.86, 0.7), 35, 0.6, 0.05, name="lamp")
     xrb.area((-0.6, 0.6, z + 0.5), (math.radians(70), 0, math.radians(-130)), 7, (0.5, 0.7, 1.0), 0.8, name="fill")
     xrb.area((0, 0.35, z + 0.25), (math.radians(-60), 0, 0), 2.5, (0.7, 0.85, 1.0), 0.4, name="rim")
@@ -519,12 +524,12 @@ def brain(loc=(0, 0, 0), scale=1.0):
     img = bpy.data.images.load(GYRI)
     tex = bpy.data.textures.new("gyri", "IMAGE"); tex.image = img; tex.extension = "REPEAT"
     tm = bpy.data.textures.new("gyri2", "STUCCI"); tm.noise_scale = 0.012; tm.turbulence = 6
-    cortex = xrb.mat("cortex", (0.74, 0.56, 0.52), 0.42, sss=0.35, coat=0.35)
+    cortex = xrb.mat("cortex", (0.70, 0.58, 0.52), 0.33, sss=0.4, coat=0.75)
     nt = cortex.node_tree; b = nt.nodes["Principled BSDF"]
     it = nt.nodes.new("ShaderNodeTexImage"); it.image = img; uv = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(uv.outputs["UV"], it.inputs["Vector"])
     bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.5; bp.inputs["Distance"].default_value = 0.003
     nt.links.new(it.outputs["Color"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
-    rp = nt.nodes.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].color = (0.40, 0.20, 0.19, 1); rp.color_ramp.elements[1].position = 0.45; rp.color_ramp.elements[1].color = (0.80, 0.63, 0.58, 1)
+    rp = nt.nodes.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].color = (0.30, 0.17, 0.16, 1); rp.color_ramp.elements[1].position = 0.45; rp.color_ramp.elements[1].color = (0.78, 0.66, 0.60, 1)
     nt.links.new(it.outputs["Color"], rp.inputs["Fac"]); nt.links.new(rp.outputs["Color"], b.inputs["Base Color"])
     hemis = []
     for s in (-1, 1):
@@ -532,8 +537,10 @@ def brain(loc=(0, 0, 0), scale=1.0):
         bm = bmesh.new(); bm.from_mesh(h.data)
         for v in bm.verts:
             x, y, z = v.co
-            xn = s * 0.004 + (x * 0.135 if x * s > 0 else x * 0.008)
-            zn = (z * 0.19 if z > 0 else z * 0.11) - 0.025 * max(0.0, -z * 2) * max(0.0, -y * 2)
+            xn = s * 0.007 + (x * 0.135 if x * s > 0 else x * 0.006)
+            tb = 0.018 * math.exp(-((y + 0.08) / 0.18) ** 2) * max(0.0, -z * 2) * (1 if x * s > 0 else 0)   # temporal lobe bulging down and out
+            zn = (z * 0.19 if z > 0 else z * 0.11) - 0.025 * max(0.0, -z * 2) * max(0.0, -y * 2) - tb
+            xn += s * tb * 0.6
             yn = y * 0.34 * (1 - 0.08 * max(0.0, z * 2))
             v.co = Vector((xn, yn, zn))
         bm.to_mesh(h.data); bm.free()
@@ -555,10 +562,10 @@ def brain_points(root, n=46, seed=5):
         while True:
             v = vs[rng.randrange(len(vs))]
             if v.normal.z > -0.2 and abs(v.co.x) > 0.02 and v.normal.dot(Vector((0.55, -0.6, 0.45))) > 0.15: break
-        p = xrb.sphere("dnapt", tuple(v.co + v.normal * 0.007), 0.0034, m, seg=16); p.parent = root; pts.append(p)
+        p = xrb.sphere("dnapt", tuple(v.co + v.normal * 0.002), 0.0026, m, seg=16); p.parent = root; pts.append(p)
     return pts
 
-def sample_shelf(n=59, cols=8):
+def sample_shelf(n=59, cols=10):
     """The study's samples: 59 specimen jars on a steel shelf behind the bench (Chan 2012: brains of 59 women). Each jar: glass,
     pale formalin, a small tissue piece and a Mint core hidden at scale 0 (it lights up when that sample carried male DNA)."""
     steel = xrb.mat("shelfsteel", (0.5, 0.52, 0.55), 0.3, metal=1.0)
@@ -566,23 +573,23 @@ def sample_shelf(n=59, cols=8):
     fluid = xrb.mat("formalin", (0.95, 0.92, 0.78), 0.05, trans=0.85)
     tissue = xrb.mat("tissue", (0.70, 0.55, 0.50), 0.5, sss=0.3)
     lid = xrb.mat("jarlid", (0.08, 0.09, 0.1), 0.4)
-    core_m = emit_mat("dnacore", (0.30, 0.95, 0.80), 1.6, (0.1, 0.6, 0.5))
+    core_m = emit_mat("dnacore", (0.30, 0.95, 0.80), 2.6, (0.1, 0.6, 0.5))
     rows = math.ceil(n / cols); jars = []
     for r in range(rows):
-        z = 0.98 + 0.14 * r
-        xrb.box("shelf", (0, 1.0, z - 0.006), (0.62, 0.14, 0.012), steel, 0.002)
+        z = 1.02 + 0.15 * r
+        xrb.box("shelf", (0, 1.0, z - 0.006), (0.76, 0.14, 0.012), steel, 0.002)
         for c in range(cols):
             i = r * cols + c
             if i >= n: break
-            x = -0.245 + 0.07 * c
+            x = -0.315 + 0.07 * c
             xrb.cyl("jar", (x, 1.0, z + 0.047), 0.026, 0.094, glass, verts=32)
             xrb.cyl("fluid", (x, 1.0, z + 0.041), 0.0235, 0.076, fluid, verts=32)
             xrb.cyl("jarlid", (x, 1.0, z + 0.099), 0.027, 0.01, lid, verts=32)
             xrb.sphere("tissue", (x, 1.0, z + 0.034), 0.014, tissue, scale=(1.2, 0.9, 0.7), seg=24)
-            core = xrb.sphere("dnacore", (x, 0.995, z + 0.038), 0.017, core_m, seg=24); core.scale = (0.001,) * 3
+            core = xrb.sphere("dnacore", (x, 1.0, z + 0.034), 0.0155, core_m, seg=24, scale=(1.25, 0.95, 0.78)); core.scale = (0.001,) * 3
             jars.append(core)
-    for k in (-0.31, 0.31):
-        xrb.box("upright", (k, 1.0, 1.48), (0.018, 0.14, 1.06), steel, 0.002)
+    for k in (-0.385, 0.385):
+        xrb.box("upright", (k, 1.0, 1.44), (0.018, 0.14, 0.92), steel, 0.002)
     return jars
 
 def brain_lab():
@@ -594,7 +601,7 @@ def brain_lab():
     J = sample_shelf()
     xrb.spot((0.0, -0.1, 1.7), (math.radians(4), 0, 0), 160, (0.92, 0.96, 1.0), 30, 0.5, 0.15, name="surgical")
     xrb.area((-0.7, -0.5, 1.2), (math.radians(55), 0, math.radians(-50)), 15, (0.6, 0.75, 1.0), 1.0, name="fill")
-    xrb.area((0.6, 0.7, 1.1), (math.radians(-60), 0, math.radians(150)), 25, (0.5, 0.9, 0.85), 0.8, name="rim")
+    xrb.area((0.6, 0.7, 1.1), (math.radians(-60), 0, math.radians(150)), 12, (0.5, 0.9, 0.85), 2.0, name="rim")
     root, hemis = brain((0, 0, 0.955), 1.0)
     return root, J
 
@@ -636,14 +643,14 @@ def anim_k789(fps, n):
     """One continuous take in the brain lab (22.8-35.7 s): dolly in to the specimen ('looked inside women's brains'), Mint points
     (male DNA) light up in the cortex ('My BRAIN?!'), then the camera eases back and rises to reveal the study's 59 samples on the
     shelf: 37 of them light up one after another ('...in 63 percent': 37 of 59 = 63 %)."""
-    root, jars = brain_lab(); pts = brain_points(root, 30); T = n / fps
+    root, jars = brain_lab(); pts = brain_points(root, 12); T = n / fps
     pop_points(pts, n, fps, 5.35, 7.4)
     rng = random.Random(63); lit = rng.sample(jars, 37)
     pop_points(lit, n, fps, 8.6, 11.8, seed=5)
     focus = xrb.empty("focus_pt", (0, 0, 0.97))
     tgt = xrb.empty("cam_t", (0, 0, 0)); cam = xrb.camera((0.62, -0.95, 1.3), tgt, lens=40, fstop=4.0, focus=focus)
-    P0, P1, P2 = Vector((0.62, -0.95, 1.30)), Vector((0.24, -0.44, 1.08)), Vector((0.14, -1.10, 1.40))
-    A0, A1, A2 = Vector((0, 0.02, 0.96)), Vector((0.01, 0.0, 0.975)), Vector((0.0, 0.55, 1.36))
+    P0, P1, P2 = Vector((0.62, -0.95, 1.30)), Vector((0.24, -0.44, 1.08)), Vector((0.12, -1.15, 1.30))
+    A0, A1, A2 = Vector((0, 0.02, 0.96)), Vector((0.01, 0.0, 0.975)), Vector((0.0, 0.55, 1.30))
     F0, F1, F2 = Vector((0, 0, 0.97)), Vector((0.02, -0.04, 0.99)), Vector((0.0, 0.8, 1.3))
     k1 = 6.8 / T
     def path(u):

@@ -16,6 +16,7 @@
       #grain { position: absolute; inset: 0; z-index: 30; opacity: .05; mix-blend-mode: overlay; background: url(assets/grain.png); }
       #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%); }
       html.clean #subs, html.clean .ttl { opacity: 0 !important; }
+      #xrsting3d { mix-blend-mode: screen; }   /* the 3D sting rides over the dimmed, defocused cake instead of plain black */
     </style>
   </head>
   <body>
@@ -42,7 +43,7 @@
       // every picture is an animated Blender clip (engine/blender/chimera.py); [id, start, clip length, fade-in seconds]
       // fade 0 = cut (motivated: the X-ray scan into the body, the mom's shout on the cake); 0.3 = dissolve between places
       const S = [["k1", 0, 4.3, 0], ["k2", 4.0, 4.15, 0], ["k3", 7.85, 3.9, 0.3], ["k4", 11.45, 3.85, 0.3], ["k5", 15.0, 4.55, 0.3],
-                 ["k6", 19.25, 2.1, 0], ["k789", 22.8, 12.95, 0], ["k10", 35.45, 1.85, 0.3], ["k11", 37.0, 3.95, 0.3]];
+                 ["k6", 19.25, 3.9, 0], ["k789", 22.8, 12.95, 0], ["k10", 35.45, 1.85, 0.3], ["k11", 37.0, 3.95, 0.3]];
       { let h = ""; S.forEach(([id, st, len], i) => {
           h += `<video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${st}" data-duration="${len}" data-track-index="${3 + i}" style="z-index:${1 + i}"></video>`; });
         document.getElementById("clips").outerHTML = h; }
@@ -51,7 +52,7 @@
         stay: 14.08, one: 14.56, n27: 16.68, later: 18.27, twenty: 19.31, years: 20.02, this: 21.24, science: 23.83, scientists: 26.01, brains: 27.77,
         brain: 28.93, dna: 31.04, sons: 32.37, n63: 33.31, percent: 34.27, ways: 36.22, moms: 37.23, still: 38.43, you: 39.4 };
       if (window.TIMING_FULL) TIMING_FULL.sentences[0].words[0].s = -0.3;   // frame 0 reads without sound
-      const POS = [[0, "bottom"], [4.0, "bottom"], [7.85, "bottom"], [11.45, "top"], [15.0, "bottom"], [19.25, "bottom"], [21.0, "top"], [22.9, "top"], [35.45, "bottom"], [37.0, "top"]];
+      const POS = [[0, "bottom"], [4.0, "bottom"], [7.85, "bottom"], [11.45, "top"], [15.0, "top"], [19.25, "bottom"], [21.0, "top"], [22.9, "top"], [35.45, "bottom"], [37.0, "top"]];
       X.captions2({ seed: "xr061-piece-of-you",
         pos: (t) => { let p = "top"; for (const [a, v] of POS) if (t >= a) p = v; return p; },
         show: { "63": "63%", percent: "", "Twenty-seven": "27" },
@@ -87,7 +88,9 @@
       X.life((t) => {
         // dissolves: each clip fades in over its own head; the one under it keeps playing (clips carry a 0.3 s tail)
         S.forEach(([id, st, len, fade], i) => { const el = document.getElementById("v" + id); if (!el) return;
-          el.style.opacity = fade ? sm(st, st + fade, t).toFixed(3) : (t >= st ? 1 : 0); });
+          el.style.opacity = id === "k789" ? (t >= 22.92 ? 1 : 0) : fade ? sm(st, st + fade, t).toFixed(3) : (t >= st ? 1 : 0); });
+        // under the brand sting the cake keeps burning, dimmed and out of focus (21.04-22.92 s)
+        { const v6 = document.getElementById("vk6"), k = sm(20.95, 21.35, t); if (v6) v6.style.filter = k > 0.001 ? `brightness(${(1 - 0.62 * k).toFixed(3)}) blur(${(9 * k).toFixed(2)}px)` : "none"; }
         // Echo Frame: the Blender camera settles at the end of its move; a slow push that keeps gaining speed carries the
         // last seconds so the picture never stands still before the loop back to frame 0
         { const q = cl((t - 38.5) / 2.4, 0, 1); const v11 = document.getElementById("vk11"); if (v11) v11.style.transform = `scale(${(1 + 0.03 * q * q).toFixed(4)})`; }
