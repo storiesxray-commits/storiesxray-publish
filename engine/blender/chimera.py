@@ -136,14 +136,15 @@ def kitchen(cake=False, mood="night"):
         xrb.cyl("jar", (x, 1.6, 1.52), 0.045, 0.11 + 0.03 * (k % 2), glass, verts=32)
     # a pendant lamp above the table (warm pool of light) + cool window fill
     xrb.spot((0.05, 0.15, 1.75), (0, 0, 0), 260 if not cake else 60, (1.0, 0.78, 0.52), 70, 0.8, 0.25, name="pendant")
-    xrb.area((-0.8, 1.4, 1.4), (math.radians(-70), 0, math.radians(180)), 18, (0.45, 0.6, 1.0), 1.0, name="winfill")
+    xrb.area((-0.8, 1.4, 1.4), (math.radians(-70), 0, math.radians(180)), 18 if not cake else 7, (0.45, 0.6, 1.0), 1.0, name="winfill")
     xrb.area((1.4, -1.2, 1.2), (math.radians(60), 0, math.radians(50)), 6, (1.0, 0.85, 0.7), 1.5, name="kick")
     shade = xrb.mat("shade", (0.05, 0.05, 0.05), 0.4, metal=0.6)
     bpy.ops.mesh.primitive_cone_add(radius1=0.22, radius2=0.04, depth=0.2, location=(0.05, 0.15, 1.85)); sh = bpy.context.object; sh.name = "lampshade"; sh.data.materials.append(shade)
     # the two shoes: his first bootie and his sneaker today
     P = {}
-    P["bottle"] = baby_bottle((-0.12, 0.05, top_z), 0.3)
-    P["sneaker"] = sneaker((0.16, 0.24, top_z), math.radians(-78))
+    if not cake:
+        P["bottle"] = baby_bottle((-0.12, 0.05, top_z), 0.3)
+        P["sneaker"] = sneaker((0.16, 0.24, top_z), math.radians(-78))
     # mug and a framed photo behind (the photo is a warm out-of-focus print: no faces)
     cer = xrb.mat("mug", (0.12, 0.22, 0.30), 0.25, coat=0.6)
     mug = xrb.cyl("mug", (0.50, 0.42, top_z + 0.05), 0.042, 0.10, cer, verts=48); xrb.subsurf(mug, 1)
@@ -164,16 +165,22 @@ def number_candle(ch, loc, h=0.07):
     bpy.ops.object.text_add(location=loc, rotation=(math.radians(90), 0, 0)); t = bpy.context.object; t.data.body = ch; t.data.align_x = "CENTER"
     t.data.size = h; t.data.extrude = 0.008; t.data.bevel_depth = 0.002; t.data.materials.append(wax); t.name = "candle" + ch
     wick = xrb.cyl("wick", (loc[0], loc[1], loc[2] + h * 0.74), 0.0012, 0.012, xrb.mat("wickm", (0.02, 0.02, 0.02), 0.8))
-    fl = xrb.sphere("flame" + ch, (loc[0], loc[1], loc[2] + h * 0.74 + 0.016), 0.007, emit_mat("flm", (1.0, 0.62, 0.22), 60), scale=(0.7, 0.7, 1.9))
-    lt = xrb.point((loc[0], loc[1], loc[2] + h * 0.74 + 0.03), 0.9, (1.0, 0.6, 0.3), 0.01, name="candlelight")
+    fl = xrb.sphere("flame" + ch, (loc[0], loc[1], loc[2] + h * 0.74 + 0.016), 0.007, emit_mat("flm", (1.0, 0.55, 0.18), 18), scale=(0.7, 0.7, 1.9))
+    lt = xrb.point((loc[0], loc[1], loc[2] + h * 0.74 + 0.03), 2.5, (1.0, 0.6, 0.3), 0.01, name="candlelight")
     return fl, lt
 
 def cake_set(top_z):
     plate = xrb.cyl("plate", (0.0, 0.0, top_z + 0.006), 0.17, 0.012, xrb.mat("plate", (0.9, 0.9, 0.88), 0.15, coat=0.8), verts=64)
-    sponge = xrb.cyl("cake", (0.0, 0.0, top_z + 0.06), 0.13, 0.1, xrb.mat("frosting", (0.95, 0.88, 0.80), 0.55, sss=0.2, bump=0.2, bscale=60), verts=64); xrb.subsurf(sponge, 1)
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.125, minor_radius=0.012, location=(0, 0, top_z + 0.11)); rim = bpy.context.object; rim.name = "piping"
-    rim.data.materials.append(xrb.mat("pipe", (0.98, 0.94, 0.90), 0.5, sss=0.2, bump=0.4, bscale=200)); xrb.smooth(rim)
-    f2, l2 = number_candle("2", (-0.035, 0.0, top_z + 0.11)); f7, l7 = number_candle("7", (0.035, 0.0, top_z + 0.11))
+    fro = xrb.mat("frosting", (0.96, 0.90, 0.84), 0.5, sss=0.15, bump=0.15, bscale=40)
+    sponge = xrb.cyl("cake", (0.0, 0.0, top_z + 0.066), 0.12, 0.11, fro, verts=96)
+    bv = sponge.modifiers.new("b", "BEVEL"); bv.width = 0.012; bv.segments = 5; xrb.smooth(sponge)
+    for k in range(24):   # piped frosting beads round the top edge
+        a = 2 * math.pi * k / 24
+        xrb.sphere("bead", (0.108 * math.cos(a), 0.108 * math.sin(a), top_z + 0.121), 0.009, fro, seg=16)
+    berry = xrb.mat("berry", (0.45, 0.03, 0.06), 0.25, coat=0.8)
+    for k in range(6):
+        a = 2 * math.pi * k / 6 + 0.3; xrb.sphere("berry", (0.075 * math.cos(a), 0.075 * math.sin(a), top_z + 0.128), 0.011, berry, seg=20)
+    f2, l2 = number_candle("2", (-0.03, 0.0, top_z + 0.121)); f7, l7 = number_candle("7", (0.03, 0.0, top_z + 0.121))
     return {"cake": sponge, "flame2": f2, "flame7": f7, "cl2": l2, "cl7": l7}
 
 def flicker(objs, lights, n, seed=5):
@@ -183,7 +190,7 @@ def flicker(objs, lights, n, seed=5):
             s = 1.0 + 0.10 * math.sin(f * 0.9 + k * 2.1) + 0.05 * math.sin(f * 2.3 + k)
             key_obj(o, f, scale=(0.7, 0.7, 1.9 * s))
         for k, L in enumerate(lights):
-            L.data.energy = 0.9 * (1 + 0.12 * math.sin(f * 0.9 + k * 2.1)); L.data.keyframe_insert("energy", frame=f)
+            L.data.energy = 2.5 * (1 + 0.12 * math.sin(f * 0.9 + k * 2.1)); L.data.keyframe_insert("energy", frame=f)
 
 def anim_k1(fps, n):
     """Opening (0-4 s): low dolly along the table from the knitted bootie to the son's sneaker; focus pulls bootie -> sneaker."""
@@ -377,7 +384,7 @@ def anim_k10(fps, n):
 def lab_bench(cold=True):
     xrb.world((0.003, 0.005, 0.008))
     steel = xrb.mat("steel", (0.55, 0.57, 0.6), 0.28, metal=1.0, bump=0.02, bscale=200)
-    xrb.box("bench", (0, 0.3, 0.88), (2.4, 1.2, 0.04), xrb.mat("benchtop", (0.06, 0.07, 0.08), 0.35, coat=0.4), 0.005)
+    xrb.box("bench", (0, 0.3, 0.88), (2.4, 1.2, 0.04), xrb.mat("benchtop", (0.025, 0.03, 0.035), 0.75), 0.005)
     wall = xrb.mat("labwall", (0.18, 0.22, 0.25), 0.7); plane("labwall", (0, 1.4, 1.5), (5, 2.5), wall, rot=(math.radians(90), 0, 0))
     for k in range(6):   # out-of-focus lab glassware + instrument LEDs on the back shelf
         xrb.cyl("flask", (-0.9 + k * 0.33, 1.15, 0.98 + 0.02 * (k % 3)), 0.04 + 0.01 * (k % 2), 0.18 + 0.04 * (k % 3), xrb.mat("lg", (0.9, 0.95, 1.0), 0.03, trans=1.0), verts=32)
@@ -407,8 +414,8 @@ def anim_k5(fps, n):
         else:
             xrb.cyl("tubecap", (x, 0.02, z + 0.13), 0.0095, 0.018, xrb.mat("capo", (0.6, 0.6, 0.62), 0.5), verts=32)
     xrb.spot((0.35, -0.35, z + 0.6), (math.radians(42), 0, math.radians(40)), 90, (1.0, 0.86, 0.7), 35, 0.6, 0.05, name="lamp")
-    xrb.area((-0.6, 0.6, z + 0.5), (math.radians(70), 0, math.radians(-130)), 20, (0.5, 0.7, 1.0), 0.8, name="fill")
-    xrb.area((0, 0.6, z + 0.15), (math.radians(-90), 0, 0), 8, (0.7, 0.85, 1.0), 0.6, name="rim")
+    xrb.area((-0.6, 0.6, z + 0.5), (math.radians(70), 0, math.radians(-130)), 7, (0.5, 0.7, 1.0), 0.8, name="fill")
+    xrb.area((0, 0.35, z + 0.25), (math.radians(-60), 0, 0), 2.5, (0.7, 0.85, 1.0), 0.4, name="rim")
     tgt = xrb.empty("cam_t", (0, 0, 0)); cam = xrb.camera((0.3, -0.5, z + 0.2), tgt, lens=60, fstop=2.8, focus=hero)
     key_cam(cam, tgt, n, lambda u: (lerp((0.22, -0.62, z + 0.16), (0.05, -0.28, z + 0.10), ease(u)), lerp((0.0, 0.02, z + 0.08), (0.0, 0.02, z + 0.075), ease(u))))
     return dict(exposure=-0.3)
