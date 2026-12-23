@@ -1,0 +1,32 @@
+{
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "status": "hold",
+ "hold_reason": "Owner picked this topic 23/12/2026. Done: script, sources, voices (tts/xr063-left-on-read-*). Next: Blender scenes, render, edit, qa.",
+ "experiment": {
+  "engine": "hyperframes",
+  "blender": true,
+  "lab_id": "H12",
+  "voices": [
+   "xr10",
+   "xr2"
+  ],
+  "brand_line": "This is Stories X-Ray. Now look at that screen again.",
+  "x01": "none",
+  "cta": "none"
+ },
+ "sources": [
+  {
+   "title": "de Berker et al. (2016), Nature Communications: stress tracks uncertainty, which peaks at 50% (45 adults, electric shocks)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4820542"
+  },
+  {
+   "title": "UCL: a 50% chance of a shock was the most stressful; 0% and 100% the least",
+   "url": "https://www.ucl.ac.uk/news/2016/mar/uncertainty-can-cause-more-stress-inevitable-pain"
+  },
+  {
+   "title": "Media Psychology, one-week study, 214 people: unanswered messages linked to lower belonging, self-esteem and control",
+   "url": "https://www.tandfonline.com/doi/abs/10.1080/15213269.2022.2101008"
+  }
+ ]
+}

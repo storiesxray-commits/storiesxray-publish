@@ -1,0 +1,27 @@
+{
+ "lang": "en-us",
+ "tone": "awe",
+ "voice": "xr10",
+ "seed": 6301,
+ "sentences": [
+  ["They saw your message. They didn't reply.", 0.3],
+  ["Okay. They're busy.", 0.25, "maya"],
+  ["[whispers] Or they hate me.", 0.25, "maya"],
+  ["Minutes pass. And your brain starts writing the ending.", 0.15],
+  ["What did I SAY?!", 0.2, "maya"],
+  ["Here's the strange part. A clear no might stress you less.", 0.15],
+  ["No way.", 0.15, "maya"],
+  ["In one study, people waited for an electric shock. Sometimes it was certain. Sometimes, 50-50.", 0.2],
+  ["Guess which one stressed them more.", 0.2],
+  ["The certain one?", 0.2, "maya"],
+  ["The 50-50. Not knowing was worse than knowing it would hurt.", 0.25],
+  ["This is Stories X-Ray. Now look at that screen again.", 0.2],
+  ["Seen, with no answer, is your 50-50. So your brain fills the silence with guesses.", 0.15],
+  ["[gasps] So they DON'T hate me?!", 0.2, "maya"],
+  ["You don't know. And that's what hurts. Not the answer. The blank. [pause]", 0.1]
+ ],
+ "cast": {"maya": "xr2"},
+ "max_gap": 0.35,
+ "max_pause": 0.45,
+ "tempo": 1.0
+}
