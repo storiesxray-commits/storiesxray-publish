@@ -48,7 +48,7 @@ def strands(V,NV,rest,mem,F,col,n,beard,seed,parts):
             clump=rg.randn(60,3)
             for j in pk[k::2]:
                 f=fs[j]; w_=rg.dirichlet(np.ones(len(f))); p=(V[list(f)]*w_[:,None]).sum(0); nv=(NV[list(f)]*w_[:,None]).sum(0); nv/=np.linalg.norm(nv)+1e-9; l=ln*rg.uniform(.6,1.15); seg=8 if mode=='hair' else 5; st=l/seg; cl=clump[int(j)//7%60]
-                if mode=='hair': fr=(p-C)@fw; s_=np.sign((p-C)@sd+rg.randn()*.01); k_=max(0,min(1,(fr+.03)/.07)); d=nv*(.55-.05*k_)+up*.12+(sd*s_*.8-fw*.45)*k_; g_=.40
+                if mode=='hair': fr=(p-C)@fw; s_=np.sign((p-C)@sd+rg.randn()*.01); k_=max(0,min(1,(fr+.03)/.07)); d=nv*(.55-.05*k_)+up*.12+(sd*s_*rg.uniform(.15,.8)-fw*.45)*k_; g_=.40
                 else: d=nv*.7-up*.55+fw*.12; g_=.18
                 P=[p-nv*.002]
                 for i in range(seg):
@@ -67,11 +67,11 @@ def strands(V,NV,rest,mem,F,col,n,beard,seed,parts):
                 sp=cu.splines.new('POLY'); sp.points.add(len(P)-1)
                 for i,(a_,q) in enumerate(zip(sp.points,P)): a_.co=(*q,1); a_.radius=1-.75*i/seg
             o=link(bpy.data.objects.new(nm,cu)); parts.append(o)
-    if n: grow(sc,n,.19,.0011,'hr','hair')
+    if n: grow(sc,n,.19,.0009,'hr','hair')
     if beard:
         x=np.abs(rest[:,0]); z=rest[:,2]-ez; y=rest[:,1]-fy
         grow([i for i in bd if y[i]<.085 and ((x[i]<.032 and -.128<z[i]<-.074) or (.032<=x[i]<.075 and -.125<z[i]<-.045+.5*(max(0,y[i]-.03))) or (x[i]<.030 and -.064<z[i]<-.050))],beard,.05,.0008,'bh','beard')
-def person(pose=None,top=None,skirt=None,skirtlen=.45,pants=None,hair=(.02,.012,.008),long=False,male=1.,skin=(.36,.19,.11),seed=0,age=.5,sleeve=1.,hood=None,sub=1,weight=.45,asset='person',shoes=None,wild=0,beard=0):
+def person(pose=None,top=None,skirt=None,skirtlen=.45,pants=None,hair=(.02,.012,.008),long=False,male=1.,skin=(.36,.19,.11),seed=0,age=.5,sleeve=1.,hood=None,sub=1,weight=.45,asset='person',shoes=None,wild=0,beard=0,gaze=0.):
     H=di("mpfb.services.humanservice","HumanService"); r=random.Random(seed)
     h=human(gender=male,age=min(1,max(0,age+r.uniform(-.04,.10))),weight=weight+r.uniform(-.08,.12),muscle=.6+r.uniform(-.1,.2),proportions=.6,african=.33,asian=.33,caucasian=.34); a=H.add_builtin_rig(h,"default")
     bpy.context.view_layer.update(); rest=np.array([v.co[:] for v in h.data.vertices]) if not h.data.shape_keys else None
@@ -95,7 +95,7 @@ def person(pose=None,top=None,skirt=None,skirtlen=.45,pants=None,hair=(.02,.012,
     part(mem['body'],0,skinm(skin),'body')
     for q in('helper-l-eye','helper-r-eye'):
         if q not in mem: continue
-        part(mem[q],0,_M.setdefault('scl',None) or _M.__setitem__('scl',mat('scl',(.62,.58,.54),.12)) or _M['scl'],'eye'); ids=list(mem[q]); fr_=min(ids,key=lambda i:rest[i,1]); c_=V[ids].mean(0); d_=V[fr_]-c_; bpy.ops.mesh.primitive_uv_sphere_add(radius=.0068,segments=16,ring_count=8,location=tuple(c_+d_*.62)); o=bpy.context.object; o.name='iris'; o.data.shade_smooth(); o.data.materials.append(_M.get('iris') or _M.setdefault('iris',mat('iris',(.018,.010,.006),.08))); o.data.transform(Matrix.Translation(o.location)); o.location=(0,0,0); parts.append(o)
+        part(mem[q],0,_M.setdefault('scl',None) or _M.__setitem__('scl',mat('scl',(.62,.58,.54),.12)) or _M['scl'],'eye'); ids=list(mem[q]); fr_=min(ids,key=lambda i:rest[i,1]); c_=V[ids].mean(0); d_=V[fr_]-c_; bpy.ops.mesh.primitive_uv_sphere_add(radius=.0068 if not gaze else .0079,segments=24,ring_count=12,location=tuple(c_+d_*(.62 if not gaze else .60)+np.array([0,0,gaze]))); o=bpy.context.object; o.name='iris'; o.data.shade_smooth(); o.data.materials.append(_M.get('iris') or _M.setdefault('iris',mat('iris',(.018,.010,.006),.08))); o.data.transform(Matrix.Translation(o.location)); o.location=(0,0,0); parts.append(o)
     ti=mem.get('helper-tights',set()); hx=np.abs(rest[:,0]); hand=hx.max()
     if top: part({i for i in ti if rest[i,2]>Ht*.50 and hx[i]<.17+sleeve*(hand*.80-.17)},.012,cloth(top),'top',.004)
     if pants: part({i for i in ti if rest[i,2]<Ht*.58 and rest[i,2]>Ht*.05},.012,cloth(pants),'pants',.004)

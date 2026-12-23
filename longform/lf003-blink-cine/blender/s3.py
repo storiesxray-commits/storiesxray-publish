@@ -152,7 +152,7 @@ def cave(mode='wide'):
     FL=[light((fx,fy,.62),190,(1,.42,.12),.16)]; FL[0].visible_camera=False; neck=lambda a,k:rot(a,'neck01','x',k)
     sit=lambda f1,f2,bd=60:(lambda a:(rot(a,'spine05','x',14),limb(a,'L',30,f1,bd),limb(a,'R',30,f2,bd),leg(a,'L',84,96),leg(a,'R',80,92)))
     skn=(.46,.27,.18); T=[(.16,.095,.05),(.22,.15,.09),(.11,.07,.045)]
-    def man(pose): return person(pose,top=T[0],skirt=T[0],skirtlen=.34,wild=5200,beard=2600,hair=(.13,.10,.075),seed=301,age=.80,skin=skn,sub=2,weight=.62,sleeve=.55)
+    def man(pose): return person(pose,top=T[0],skirt=T[0],skirtlen=.34,wild=8200,beard=3200,hair=(.13,.10,.075),gaze=-.0030,seed=301,age=.80,skin=skn,sub=2,weight=.62,sleeve=.55)
     def cut_arm(e):   # the healed stump below the right elbow
         import bmesh
         for o in e.children:

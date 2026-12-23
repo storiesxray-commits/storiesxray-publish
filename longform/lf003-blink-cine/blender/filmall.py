@@ -4,10 +4,10 @@ import full as U, film as F, cv2
 cv2.setNumThreads(1)
 N=int(round(U.TOTAL*24)); ST=[min(N,max(0,math.ceil(c[0]*24-1e-6))) for c in U.C]+[N]; ST[0]=0
 def ready(names):
-    log=open('/tmp/b/jobs4.log').read(); dn=open('/tmp/b/done_jobs4.txt').read()
+    dn=open('/tmp/b/done_jobs4.txt').read()+(open('/tmp/b/done_jobs6.txt').read() if os.path.exists('/tmp/b/done_jobs6.txt') else '')
     for n in names:
-        if n in('walk','sloth','warriors','fly','log','street','temple','arctic') and f'DONE {n}\n' not in log: return False
-        if n in('man','feed','wide') and f's3.cave 1600 34 {n} {n}' not in dn: return False
+        if n in('warriors','temple','arctic') and len([q for q in os.listdir(f'/tmp/b/f/{n}') if len(q)==8] if os.path.isdir(f'/tmp/b/f/{n}') else [])<dict(warriors=37,temple=42,arctic=37)[n]: return False
+        if n in('man','feed','wide') and f's3.cave 1600 {32 if n=="man" else 34} {n} {n}' not in dn: return False
         if n=='bath' and 's2.bath 1600 32' not in dn: return False
         if n=='fish' and 's4.fish 1600 24 fish' not in dn: return False
     return True

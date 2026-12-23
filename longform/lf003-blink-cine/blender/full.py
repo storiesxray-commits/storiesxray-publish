@@ -83,7 +83,7 @@ while q:
 LENS=dict(foot=58,tennis=30,sick=33,germs=38,plague=38,pills=50,trench=26,candles=30,grave=52,monk=44,bath=34,under=30,coin=52,pilate=36,beak=30,beak0=30,tracks=33,slip=36,ghost=28,alone=40,out=30,wide=27,man=44,feed=38,bones=40,rain=30,wave=27,fish=32,burrow=50,impact=40,ice=38,crash=34,moon=50,icew=25,crack=26,cell=30,roof=27,chest=52,hyd=30)
 EXP=dict(sick=1.8,trench=1.9,monk=1.5,bath=1.3,beak=2.,beak0=2.,out=1.5,roof=1.5,chest=1.25,pills=.8,feed=1.25,burrow=1.25,street=1.,warriors=1.,temple=.9,walk=1.05,sloth=1.15,alone=1.05,arctic=.92,log=1.05,fly=1.05)
 ANIM={'viking','giza','london','dino','street','warriors','temple','arctic','walk','sloth','log','fly'}
-SCL=dict(coin=.004,grave=.05,comb=.05,burrow=.03,foot=.12,pills=.10,tracks=.25,slip=.25,ghost=.3,man=.35,feed=.45,bones=.2,monk=.3,chest=.25,fish=.35,cell=.4,germs=1.,plague=1.,hyd=1.2,impact=3.,ice=3.,crash=4.,moon=2.,candles=.22,under=.4,crack=.6,sick=.4,bath=.35,wide=.5,beak=.4,beak0=.6)
+SCL=dict(coin=.004,grave=.05,comb=.05,burrow=.03,foot=.12,pills=.10,tracks=.25,slip=.25,ghost=.3,man=.13,feed=.16,bones=.2,monk=.3,chest=.25,fish=.35,cell=.4,germs=1.,plague=1.,hyd=1.2,impact=3.,ice=3.,crash=4.,moon=2.,candles=.22,under=.4,crack=.6,sick=.4,bath=.35,wide=.22,beak=.4,beak0=.6)
 RP=lambda n:'P/'+n
 FIRE={'wide','man','feed','out','monk','bath','trench','beak','beak0','candles'}
 SP2=Dust(300,(11,7,12),11); SN=Dust(500,(16,9,16),12)
@@ -125,7 +125,8 @@ def frame_raw(n,k,lt,t):
                 B_=load('/tmp/b/P/candles2')[0]; A_=P_.c.copy(); q_,lb,st,_=cv2.connectedComponentsWithStats((A_.max(-1)>2.2).astype(np.uint8),connectivity=8); r_=np.random.RandomState(4).rand(q_).astype(np.float32); r_[0]=0; k7=cv2.dilate(r_[lb],np.ones((9,9))); _p['cnd']=(A_,B_,k7,cv2.GaussianBlur((k7>0).astype(np.float32),(0,0),1.5))
             A_,B_,g,fm=_p['cnd']; u=sm(.7,4.6,lt); m=np.clip((u*1.2-g)/.12,0,1); m=(m*fm+u*(1-fm))[...,None]; P_.c=(A_*(1-m)+B_*m).astype(np.float32)
         s_=SCL.get(n,.35) ; a=math.sin(len(n)*2.+k.get('z0',k.get('z',1.))*3)
-        T=(s_*.10*a*(lt+o*.3-1.2),s_*.02*(lt-1),s_*.085*lt); c=P_.view(T,1.03*k.get('z',1.)*(1+k.get('v',.012)*lt),(px,py*.5625))[0]
+        le=6*(1-math.exp(-lt/6.)) if 'z0' in k else lt   # a long take keeps gliding but never walks so far that the picture tears
+        T=(s_*.10*a*(le+o*.3-1.2),s_*.02*(le-1),s_*.085*le); c=P_.view(T,1.03*k.get('z',1.)*(1+k.get('v',.012)*lt),(px,py*.5625))[0]
         if n in FIRE: f=1+.09*math.sin(t*17)+.06*math.sin(t*29+1)+.05*math.sin(t*43); m=np.clip(c[...,:1]/(c[...,2:]+.02)/3.5,0,1); c=c*(1+(f-1)*m)
         if n in('wide','feed','out','man'): EM.draw(c,t,(.1,.55,-.1),30,(1.3,.40,.08),.0035,.5,6)
         if n in('rain','wave'): c=rainfx(c,t,1. if n=='rain' else .55)
@@ -223,13 +224,17 @@ def bar_img():
             d.rounded_rectangle(b,100,fill=(238,238,232,255)); d.rounded_rectangle((180,418,820,455),18,fill=(255,255,255,255))
         o.append(im.resize((720,720),Image.LANCZOS))
     _p['bars']=o; return o
+_cap=[None,-1]
 def brand(x,t):
+    """the channel's 3D logo (engine/blender/sting.py), laid over the dimmed cave while its line is spoken"""
     lt=t-BT; D=e(14,10)-BT+.35
     if lt<0 or lt>D: return x
-    al=sm(0,.35,lt)*(1-sm(D-.35,D,lt)); x=x*(1-.80*al); a,b=bar_img(); k1=1-(1-min(1,max(0,(lt-.15)/.5)))**3; k2=1-(1-min(1,max(0,(lt-.35)/.5)))**3
-    for im,ang,k,s in((a,45,k1,-1),(b,-45,k2,1)):
-        q=np.array(im.rotate(ang+(1-k)*60*s,resample=Image.BICUBIC)).astype(np.float32); paste(x,(q[...,:3],q[...,3]/255,np.zeros(q.shape[:2],np.float32)),W*.33+(1-k)*s*900,H*.5,al)
-    k3=1-(1-min(1,max(0,(lt-.9)/.5)))**3; an=f'{R}/assets/fonts/Anton-Regular.ttf'; paste(x,glyph('STORIES',62,(255,255,255),FB,20),W*.635,H*.5-140,al*k3); paste(x,glyph('X-RAY',260,(92,230,238),an,6),W*.635+(1-k3)*50,H*.5+52,al*k3); return x
+    al=sm(0,.45,lt)*(1-sm(D-.45,D,lt)); x=x*(1-.86*al)
+    if _cap[0] is None: _cap[0]=cv2.VideoCapture(f'{R}/engine/blender/sting/sting_A.mp4')
+    n=min(196,int(max(0,lt-.15)*60*.62)); c=_cap[0]; c.set(1,n); ok,f=c.read()
+    if not ok: return x
+    z=1.+.012*lt; im=f[340:1720,:,::-1]; h=930*z; M=np.float32([[h/1380,0,W/2-540*h/1380],[0,h/1380,H*.5-h/2]]); q=cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_AREA if h<1380 else 1).astype(np.float32)/255
+    return 1-(1-x)*(1-q*al)
 GRD=dict(F.G)
 def grade(n):
     if n in GRD: return dict(GRD[n])

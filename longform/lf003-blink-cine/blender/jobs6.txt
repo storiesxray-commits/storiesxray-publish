@@ -1,0 +1,9 @@
+pl s3.cave 1600 34 man man
+pl s3.cave 1600 34 feed feed
+pl s3.cave 1600 34 wide wide
+pl s4.fish 1600 24 fish 
+pl s2.bath 1600 32 bath 
+an s3.arctic 3.0 1440 7 arctic 
+an s2.warriors 3.0 1440 8 warriors 
+an s2.temple 3.4 1440 7 temple 
+pl s3.cave 1600 32 man man
