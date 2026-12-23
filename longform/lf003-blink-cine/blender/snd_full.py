@@ -39,7 +39,10 @@ def amb(n,a,b,k,g=1.):
     elif n=='sloth': B(wind(120,500,9),.07); put(growl(2.4),a+.2,.16*g); d>3.5 and put(growl(2.),a+3.,.13*g); [put(thump(40,.6),a+.1+i*1.2,.18*g) for i in range(int(d/1.2))]
     elif n in('out','wide','man','feed'): B(fire,.10 if n!='out' else .05); B(wind(90,300,8),.04)
     elif n=='impact': B(lambda q:lp(noise(q),70)*4,.16); k.get('z',1)==1 and hit(a+.05,1.1,30)
-    elif n in('rain','wave','three'): B(lambda q:hp(noise(q),3500)*slow(q,9,.3,1,6),.05); B(lambda q:lp(noise(q),160)*2.4,.12 if n!='wave' else .22); [put(glass(),a+.05+i*.19,.022*g,(-1)**i*.7) for i in range(int(d/.19))]
+    elif n=='three': B(lambda q:lp(noise(q),70)*4,.15)
+    elif n=='river': B(water,.10); B(lambda q:lp(noise(q),110)*3,.14); [put(moan(1.2,60),a+1.7,.05*g)]
+    elif n=='logstill': B(bugs,.045); B(water,.018)
+    elif n in('rain','wave'): B(lambda q:hp(noise(q),3500)*slow(q,9,.3,1,6),.05); B(lambda q:lp(noise(q),160)*2.4,.12 if n!='wave' else .22); [put(glass(),a+.05+i*.19,.022*g,(-1)**i*.7) for i in range(int(d/.19))]
     elif n=='fish': B(lambda q:lp(noise(q),500)*1.3,.09); [put(bubble(260+80*(i%4)),a+.1+i*.22,.035*g,(-1)**i*.6) for i in range(int(d/.22))]
     elif n=='burrow': B(lambda q:lp(noise(q),110)*2.5,.10); [put(heartbeat(),a+.1+i*.34,.12*g) for i in range(int(d/.34))]
     elif n in('log','fly'): B(bugs,.045); B(water,.018); n=='fly' and B(lambda q:buzz(q,31),.075); (n=='log' and not k.get('still')) and [put(click(500+90*(i%5),.03),a+i*.055,.05*g,(-1)**i*.5) for i in range(int(d/.055))]
@@ -86,10 +89,10 @@ for k_ in U.JUMP:
     a=e(*k_); put(swell(.3),a-.25,.10); hit(a+.03,.8,40); rise(a+.15,a+JD-.25,.13); n=26
     for i in range(n): put(click(1500+40*i,.02),a+.2+(JD-.62)*(1-(1-i/n)**1.8),.05,(-1)**i*.4)
     hit(a+JD-.28,.75,46)
-Qs=[(wd(11,13,'What'),e(11,13)+.5),(wd(12,4,'Where'),e(12,4)+.5),(wd(12,16,'What'),e(12,16)+.5),(wd(12,25,'who'),e(12,25)+.4),(wd(13,4,'which'),e(13,4)+.5),(wd(14,3,'are'),e(14,3)+.4),(wd(14,14,'find'),e(14,14)+.5),(wd(15,5,'You'),e(15,5)+2.0),(w(15,14),e(15,14)+.5),(wd(15,29,'Did'),e(15,29)+.6)]
+Qs=[(wd(11,13,'Which'),e(11,13)+.5),(wd(12,4,'Where'),e(12,4)+.5),(wd(12,16,'What'),e(12,16)+.5),(wd(12,25,'who'),e(12,25)+.4),(wd(13,4,'which'),e(13,4)+.5),(wd(14,3,'are'),e(14,3)+.4),(wd(14,14,'find'),e(14,14)+.5),(wd(15,5,'You'),e(15,5)+2.0),(w(15,14),e(15,14)+.5),(wd(15,29,'Did'),e(15,29)+.6)]
 for a,b in Qs: [put(tick(i%2==0),a+i*.31,.10,(-1)**i*.35) for i in range(int((b-a)/.31)+1)]
 for a in(wd(11,17,'dead'),wd(12,6,'Nowhere'),wd(12,29,'Pontius'),wd(13,19,'Alone'),wd(14,16,'already'),w(15,7),wd(15,30,'TV'),wd(15,31,'static')): hit(a,.62,44)
-hit(U.BT+.45,.8,50); put(glass(),U.BT+.95,.05); hit(w(15,1)+0*1,.01); put(boom(2.4),w(14,17),.16); hit(e(15,37)+.5,1.2,34)
+hit(U.BT+.45,.8,50); put(glass(),U.BT+.95,.05); hit(w(15,1)+0*1,.01); put(boom(2.4),w(14,17),.16); hit(e(15,37)+.5,.72,34)
 for i in range(3): put(heartbeat(),e(15,37)+1.0+i*.85,.34)
 for i in range(3): put(heartbeat(),w(15,40)+1.+i*.9,.28)
 hit(e(15,43)+.12,.9,38)
@@ -99,13 +102,14 @@ g=np.ones(N); lv=[]; seg=[]
 for (c,s) in U.POS: a,b=int(U.w(c,s)*SR),int(U.e(c,s)*SR); x=v[a:b]; x=x[np.abs(x)>.01*np.abs(v).max()] if len(x) else x; lv.append(np.sqrt((x**2).mean()) if len(x) else 1e-3); seg.append((a,b))
 md=np.median(lv)
 for l,(a,b) in zip(lv,seg): g[max(0,a-2400):b+4800]=np.clip((md/l)**.75,.6,3.2)
+g[max(0,int(U.w(13,22)*SR)-2400):int(U.e(13,22)*SR)+4800]*=1.45   # a single soft word that has to be heard
 g=signal.sosfiltfilt(signal.butter(1,8,'low',fs=SR,output='sos'),g); v=v*g; v=v/np.percentile(np.abs(v),99.97)*.66   # the take as recorded: levelled sentence by sentence, no saturation
 k_=np.hanning(int(.12*SR)); en=np.sqrt(signal.fftconvolve(v**2,k_/k_.sum(),'same').clip(0)); du=1-.74*np.clip(en/.05,0,1); du=signal.sosfiltfilt(signal.butter(2,5,'low',fs=SR,output='sos'),du); L,R_=A()
 # owner rule 22/12/2026: the voice always at least 10 dB over everything else, sentence by sentence
 ir=np.random.default_rng(4).standard_normal((int(1.5*SR),2))*np.exp(-t_(1.5)*4.4)[:,None]; ir/=np.sqrt((ir**2).sum(0)); wet=np.stack([signal.oaconvolve(v,ir[:,k])[:N] for k in(0,1)],1)*.04
 m=np.stack([L[:N],R_[:N]],1).astype(np.float64); m/=np.percentile(np.abs(m),99.95); m=np.tanh(m*.85)*.72; gb=np.ones(N)
 for (a_,b_) in seg:
-    q_=(m[a_:b_]*du[a_:b_,None]).mean(1); r_=20*np.log10((np.sqrt((v[a_:b_]**2).mean())+1e-9)/(np.sqrt((q_**2).mean())+1e-9)); gb[max(0,a_-1200):b_+2400]=np.minimum(gb[max(0,a_-1200):b_+2400],min(1.,10**((r_-11.5)/20)))
+    q_=(m[a_:b_]*du[a_:b_,None]).mean(1); r_=20*np.log10((np.sqrt((v[a_:b_]**2).mean())+1e-9)/(np.sqrt((q_**2).mean())+1e-9)); gb[max(0,a_-1200):b_+2400]=np.minimum(gb[max(0,a_-1200):b_+2400],min(1.,10**((r_-14.5)/20)))
 du=du*signal.sosfiltfilt(signal.butter(2,4,'low',fs=SR,output='sos'),gb).clip(0,1); mix=m*du[:,None]+v[:,None]+wet; mix[-int(.4*SR):]*=np.linspace(1,0,int(.4*SR))[:,None]; sf.write('/tmp/b/raw_full.wav',(mix/np.abs(mix).max()*.9).astype(np.float32),SR)
 sf.write('/tmp/b/stem_voice.wav',v.astype(np.float32),SR); sf.write('/tmp/b/stem_bed.wav',(m*du[:,None]).astype(np.float32),SR); sp=en>.05; mg=20*np.log10(np.sqrt((v[sp]**2).mean())/np.sqrt(((m*du[:,None])[sp]**2).mean())); worst=[]
 for (c,s),(a,b) in zip(U.POS,seg): q=(m[a:b]*du[a:b,None]); worst.append((round(20*np.log10(np.sqrt((v[a:b]**2).mean())/np.sqrt((q**2).mean()+1e-12)),1),c,s))

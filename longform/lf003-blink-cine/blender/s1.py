@@ -150,15 +150,16 @@ def sick():
         for x in(-1.05,.15): tube([(x,y,0),(x,y,h)],.022,brass)
         tube([(-1.05,y,h),(.15,y,h)],.02,brass); [tube([(-1.05+.15*k,y,.45),(-1.05+.15*k,y,h)],.009,brass) for k in range(1,8)]
     box((-.45,1.62,.52),(1.14,2.1,.22),lin,0,.06)
-    def cov(x,y): b=.16*np.exp(-((x+.45)**2/.055))*np.clip((2.02-y)/.2,0,1)*np.clip((y-.62)/.12,0,1); return .645+b+.012*fbm(x*6,y*5,4)-np.clip((np.abs(x+.45)-.56)/.06,0,1)**1.4*.42
-    terrain('cov',-1.12,.22,.6,2.05,260,cov,lin); 
+    def cov(x,y): b=.265*np.exp(-((x+.45)**2/.15))*np.clip((2.16-y)/.10,0,1)**.5*np.clip((y-.62)/.35,0,1)**.6; return .645+b+.012*fbm(x*6,y*5,4)-np.clip((np.abs(x+.45)-.56)/.06,0,1)**1.4*.42
+    terrain('cov',-1.12,.22,.6,2.12,260,cov,lin); 
     bpy.ops.mesh.primitive_uv_sphere_add(radius=.3,location=(-.45,2.42,.70),segments=48,ring_count=24); o=bpy.context.object; o.scale=(1.25,.72,.33); o.data.shade_smooth(); o.data.materials.append(lin)
     # the boy asleep: only head and shoulders show
-    B=person(lambda a:(limb(a,'L',38,0,0),limb(a,'R',38,0,0)),top=(.62,.62,.58),seed=14,age=.40,skin=(.66,.46,.37),hair=(.20,.11,.05),sub=1); z=max(max(q[2] for q in o.bound_box) for o in B.children)
+    B=person(lambda a:(limb(a,'L',47,0,0),limb(a,'R',47,0,0),rot(a,'neck01','z',-16)),top=(.62,.62,.58),seed=14,age=.40,skin=(.66,.46,.37),hair=(.17,.09,.04),wild=6500,hl=.05,sub=1); z=max(max(q[2] for q in o.bound_box) for o in B.children)
     import bmesh
-    for o in B.children:
-        bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z<z-.46 or (abs(v.co.x)>.21 and v.co.z<z-.2)],context='VERTS'); bm.to_mesh(o.data); bm.free()
-    B.rotation_euler=(-math.pi/2,0,0); B.location=(-.45,2.58-z,.775)
+    for o in B.children:      # arms and legs would only push through the blanket; every cut edge lies under it
+        if o.type!='MESH': continue
+        bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z<z-.66 or (abs(v.co.x)>.165 and v.co.z<z-.245)],context='VERTS'); bm.to_mesh(o.data); bm.free()
+    B.rotation_euler=(-math.pi/2,0,0); B.location=(-.45,2.58-z,.735)
     # the father, from behind, hand on the rail
     D=person(lambda a:(rot(a,'spine05','x',7),rot(a,'neck01','x',22),limb(a,'L',34,6,8),limb(a,'R',34,4,8)),top=(.028,.026,.030),pants=(.025,.024,.028),skirt=(.028,.026,.030),skirtlen=.14,seed=15,age=.72,skin=(.60,.40,.31),hair=(.05,.04,.035),shoes=(.01,.01,.01)); D.location=(.62,1.25,0); D.rotation_euler[2]=-2.05
     # night stand, lamp, clock, useless medicine

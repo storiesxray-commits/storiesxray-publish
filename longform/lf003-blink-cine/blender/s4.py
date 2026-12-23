@@ -25,11 +25,13 @@ def valley(mode='rain',anim=''):
         def fr(t):
             v=RV.copy(); k=np.round(np.clip(26./span,1,None)).clip(1,40)     # whole falls per loop, so the loop has no seam
             v[:,2]=z0+((q0-k*t/P)%1.)*span+rel; RN.data.vertices.foreach_set('co',v.ravel()); RN.data.update()
-            u=.5-.5*math.cos(2*math.pi*t/P); u=u*u*(3-2*u); H.data=GR[int(round(u*(len(GR)-1)))].data
+            u=.5-.5*math.cos(2*math.pi*t/P); u=u*u*(3-2*u)
+            if mode=='wave': u=min(1,max(0,(t-.25)/.8)); u=u*u*(3-2*u)      # it hears it, looks up, and never grazes again
+            H.data=GR[int(round(u*(len(GR)-1)))].data
             for i,o in enumerate(LO):
                 b=base[o.name]; w=2*math.pi*t/P+i*1.7; o.rotation_euler=(b[0],b[1]+.018*math.sin(w),b[2]+.05*math.sin(w+1.))
             if mode=='wave':
-                WV.location=(0,-4.2*t,0); WV.scale=(1,1,1+.13*t)
+                WV.location=(0,-4.2*t-1.0*t*t,0); WV.scale=(1,1,1+.13*t)
                 for q,x,y,z,ph,sp in FM: q.location=(x+.3*math.sin(ph+t*sp*.5),y-.5*abs(math.sin(ph+t*sp*.4)),z+.45*math.sin(ph+t*sp))
                 C.location=(0,-.25*t,1.7+.05*t)
             else: C.location=(.10*math.sin(2*math.pi*t/P),0,1.7)
@@ -124,7 +126,7 @@ def space(mode='impact'):
         mm=mat('mo',rough=1.); t=mm.node_tree; a=tex(t,'moon_1024.jpg'); t.links.new(a.outputs[0],t.nodes['Principled BSDF'].inputs['Base Color']); q=ball(.82,(8.3,0,1.5),mm,128); q.rotation_euler=(0,0,1.7); dm=mat('d',(0,0,0),1.,Emission_Color=(.24,.80,.70,1),Emission_Strength=1.3)
         for k in range(46): u=k/45; sph(.022+.012*(k%5==0),(-4.2+u*11.4,0,-.05+u*1.35),dm)
         sun((62,0,-48),4.2,(1,.95,.88),.004); world([(0,(0,0,0)),(1,(0,0,0))],1.,None,1.6); cam((0,-30,1),(0,0,.4),50); return
-def swamp(mode='log'):
+def swamp(mode='log',hide=''):
     boot(); s=scene(bounces=4); bark=mat('lep',rough=.85); t=bark.node_tree; L=t.links.new; b=t.nodes['Principled BSDF']; tc=N(t,'ShaderNodeTexCoord'); v=N(t,'ShaderNodeTexVoronoi',Scale=5.,distance='MANHATTAN',feature='F1'); mp=N(t,'ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1.5,1.5,.75); mp.inputs['Rotation'].default_value=(0,0,0); L(tc.outputs['Object'],mp.inputs[0]); L(mp.outputs[0],v.inputs['Vector']); r=ramp(t,v.outputs['Distance'],[(0,(.12,.10,.05)),(.55,(.035,.040,.018)),(.8,(.012,.014,.007))]); L(r.outputs[0],b.inputs['Base Color']); bp=N(t,'ShaderNodeBump',Strength=1.,Distance=.12); bp.invert=True; L(v.outputs['Distance'],bp.inputs['Height']); L(bp.outputs[0],b.inputs['Normal'])
     wat=mat('wat',(.012,.018,.008),.035,Specular_IOR_Level=.7); mud=rock('mud',[(.3,(.018,.022,.009)),(.7,(.055,.055,.022))],1.,.9,.8,.08); lf=mat('fern',(.040,.105,.022),.55); lf2=mat('fern2',(.07,.12,.03),.6); r_=random.Random(8)
     g=lambda x,y:.55*fbm(x*.22,y*.22,6)-.30+.35*np.exp(-((x+.2)/3.2)**2-((y-6.4)/1.6)**2)
@@ -165,6 +167,11 @@ def swamp(mode='log'):
             segs.append(o); 
             for sd in(-1,1): v,f=loft([(0,0,.02),(.075*sd,0,.045),(.12*sd,0,-.045)],[.014,.011,.004],8); q=mesh('lg',v,f,lg); legs.append((q,k,sd))
         hd=sph(.105,(0,0,0),a1,(1.35,1.,.62)); an=[tube([(.05*sd,-.08,.02),(.13*sd,-.20,.10),(.24*sd,-.27,.05)],.0065,lg) for sd in(-1,1)]; ey=[sph(.013,(0,0,0),mat('e',(.01,.01,.01),.05)) for _ in(0,1)]
+        if hide:    # moss, bark and ferns: nothing that gives it away until it walks
+            mb=rock('mossb',[(.32,(.045,.032,.018)),(.52,(.075,.052,.028)),(.62,(.050,.085,.022)),(.80,(.075,.13,.030))],5.,1.,.95,.05)
+            for o in segs: o.data=o.data; o.data.materials.clear(); o.data.materials.append(mb)
+            for q,_,_ in legs: q.hide_render=True
+            for q in [hd]+an+ey: q.hide_render=True
         path=lambda d:Vector((-1.75+d*.985,6.55-.35*d*.5+.26*math.sin(d*1.9),0))
         fogify(26,(.62,.64,.40),4,.93); C=cam((.25,2.5,.62),(-.15,6.4,.42),30,5.6,3.8)
         def fr(t):
@@ -177,6 +184,21 @@ def swamp(mode='log'):
             for i,q in enumerate(an): q.location=hd.location; q.rotation_euler=(.18*math.sin(t*6+i),0,a+math.pi+.12*math.sin(t*4+i*2))
             for i,q in enumerate(ey): sd=(-1,1)[i]; q.location=hd.location+Vector((math.cos(a),math.sin(a),0))*sd*.085+Vector((-math.sin(a),math.cos(a),0))*.07+Vector((0,0,.035))
             C.location=(.25-.05*t,2.5+.12*t,.62)
+        if hide:
+            fr(0.); bpy.context.view_layer.update(); V2=[];F2=[]; rr=random.Random(3)
+            c0=segs[0].location.copy(); c1=segs[-1].location.copy(); ax=(c1-c0).normalized()
+            P2=[c0-ax*.45,c0-ax*.10]+[segs[k].location+Vector((0,0,.03)) for k in range(0,NS,3)]+[c1+ax*.12,c1+ax*.42]     # one rough trunk lying where it rests
+            vv,ff=loft([tuple(p+Vector((0,0,.035))) for p in P2],[.10]+[.155]*(len(P2)-2)+[.11],26); vv=[(a+.018*math.sin(b*31+c*17),b,c+.016*math.sin(a*37)+.012*math.sin(a*83+b*21)) for a,b,c in vv]; mesh('trunk',vv,ff,mb)
+            for o in segs: o.hide_render=True
+            for sx,u,l in((-.05,.25,.32),(.04,.62,.22),(.0,.86,.28)): p=c0.lerp(c1,u); vv,ff=loft([tuple(p),tuple(p+Vector((sx,-.05,l*.6))),tuple(p+Vector((sx*3,-.10,l)))],[.030,.022,.012],10); mesh('stub',vv,ff,mb)
+            for k in range(26):
+                p=c0.lerp(c1,rr.uniform(-.05,1.05))+Vector((rr.uniform(-.1,.1),-rr.uniform(.10,.35),0)); z=float(g(np.array([[p.x]]),np.array([[p.y]]))[0,0]); 
+                for q in range(5):
+                    a=rr.uniform(0,6.28); l=rr.uniform(.12,.30)
+                    for j_ in range(12):
+                        u=j_/12; c=np.array((p.x+math.cos(a)*l*u*.9,p.y+math.sin(a)*l*u*.9,z+l*(1.05*u-.85*u*u))); w=l*.2*math.sin(math.pi*min(1,u*.86+.14)); sd_=np.array((-math.sin(a),math.cos(a),0)); q_=np.array((math.cos(a),math.sin(a),.1))*l*.02
+                        for s_ in(-1,1): b_=len(V2); V2.extend([c-q_,c+q_,c+sd_*s_*w+q_*2.-np.array((0,0,w*.3))]); F2.append((b_,b_+1,b_+2))
+            mesh('fr2',V2,F2,lf2,False)
         return fr
     # griffinfly on your forearm, first person
     A=person(lambda a:(limb(a,'L',8,72,16),rot(a,'lowerarm01.L','z',-16),rot(a,'wrist.L','x',12)),seed=77,skin=(.58,.36,.26),sub=2); A.location=(-.34,.10,.05); A.rotation_euler[2]=math.pi
@@ -207,9 +229,8 @@ def swamp(mode='log'):
     for o in parts: o.parent=G
     fogify(20,(.62,.64,.40),3.5,.93); CP=P+Vector((.26,-.50,.27)); C=cam(tuple(CP),tuple(P+Vector((0,.05,.045))),30,4.5,(P-CP).length)
     def fr(t):
-        fl=1 if t<.35 or t>1.9 else .12
-        for o,sd,q,sw in W: a=math.sin(t*(47 if fl>.5 else 9)+q*1.6)*(.55 if fl>.5 else .10); o.rotation_euler=(0,-sd*(.10+a),sd*sw)
-        dn=max(0,1-t/.35)**2; G.location=P+Vector((.25*dn,.10*dn,.035+.30*dn)); G.rotation_euler=(.10-.3*dn,.0,.35+.05*math.sin(t*3)); C.location=CP+Vector((.004*math.sin(t*7),0,.004*math.sin(t*9)))
+        for o,sd,q,sw in W: ld=max(0,1-t/.9); a=.20*math.sin(t*2.6+q*.45)+.30*ld*ld*math.sin(t*9.+q*.5); o.rotation_euler=(0,-sd*(.13+a),sd*sw)
+        dn=max(0,1-t/.9)**2; G.location=P+Vector((.25*dn,.10*dn,.035+.30*dn)); G.rotation_euler=(.10-.3*dn,.0,.35+.05*math.sin(t*3)); C.location=CP+Vector((.004*math.sin(t*7),0,.004*math.sin(t*9)))
     return fr
 def icefield(mode='wide'):
     boot(); s=scene(bounces=5); ice=mat('ice',rough=.18,Specular_IOR_Level=.6); t=ice.node_tree; L=t.links.new; b=t.nodes['Principled BSDF']; tc=N(t,'ShaderNodeTexCoord'); I=lambda f,nc=True:(lambda i:(setattr(i,'image',bpy.data.images.load(TX+'ambientcg/'+f)),setattr(i.image.colorspace_settings,'name','Non-Color' if nc else 'sRGB'),i)[2])(N(t,'ShaderNodeTexImage')); mp=N(t,'ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.16,)*3 if mode=='wide' else (.5,)*3; L(tc.outputs['Object'],mp.inputs[0]); c=I('Ice002_1K-JPG_Color.jpg',False); L(mp.outputs[0],c.inputs[0]); ro=I('Ice002_1K-JPG_Roughness.jpg'); L(mp.outputs[0],ro.inputs[0]); n=N(t,'ShaderNodeTexNoise',Scale=.09,Detail=9.); L(tc.outputs['Object'],n.inputs[0]); r=ramp(t,n.outputs[0],[(.46,(0,0,0)),(.60,(1,1,1))]); mx=N(t,'ShaderNodeMix',data_type='RGBA'); L(r.outputs[0],mx.inputs['Factor']); L(c.outputs[0],mx.inputs['A']); mx.inputs['B'].default_value=(.84,.88,.93,1); L(mx.outputs['Result'],b.inputs['Base Color']); mr=N(t,'ShaderNodeMapRange'); mr.inputs['To Min'].default_value=.08; mr.inputs['To Max'].default_value=.7; L(r.outputs[0],mr.inputs['Value']); L(mr.outputs[0],b.inputs['Roughness'])

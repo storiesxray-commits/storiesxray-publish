@@ -113,7 +113,7 @@ def card(x,t,a,b,place,when,cy=.80):
     """where are we, what year is it"""
     if t<a or t>b: return
     o=1-sm(b-.3,b,t); k=1-(1-min(1,(t-a)/.55))**3; k2=1-(1-min(1,max(0,t-a-.18)/.5))**3
-    paste(x,glyph(place,40,(255,255,255),FB,9),W/2,H*cy-64+(1-k)*16,o*k); paste(x,glyph(when,104,MINT),W/2,H*cy+18,o*k2,1.0+.05*(1-k2))
+    paste(x,glyph(place,50,(255,255,255),FB,9),W/2,H*cy-68+(1-k)*16,o*k); paste(x,glyph(when,104,MINT),W/2,H*cy+18,o*k2,1.0+.05*(1-k2))
 def big(x,t,a,b,parts,cy=.5,size=150):
     if t<a or t>b: return
     o=1-sm(b-.18,b,t); gs=[glyph(p,size,MINT if m else (255,255,255)) for p,m in parts]; sp_=60-size*.30; tot=sum(g[1].shape[1]-sp_ for g in gs)+sp_; cx=W/2-tot/2

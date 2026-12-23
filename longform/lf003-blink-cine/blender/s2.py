@@ -98,6 +98,10 @@ def warriors():
             hx,hy,hz=-.27,-.36-sw,1.12; P.append(tube([(hx,hy+.10,hz-.45),(hx,hy-.08,hz+.55)],.016,wd,'POLY')); 
             V=[(0,.0,-.045),(0,.0,.045),(0,-.13,.05),(0,-.20,.13),(0,-.205,-.12),(0,-.13,-.045)]; w=[.018,.018,.012,.0015,.0015,.012]; VV=[(sx*q_,p[1],p[2]) for p,q_ in zip(V,w) for sx in(-1,1)]; ax=mesh('ax',VV,[(0,2,4,6,8,10),(11,9,7,5,3,1)]+[(2*i,(2*i+2)%12,(2*i+3)%12,2*i+1) for i in range(6)],iron,False); ax.location=(hx,hy-.075,hz+.48); P.append(ax)
             sh=mat('sh%d'%v,((.32,.035,.02),(.45,.33,.10),(.05,.10,.14))[v],.6); c=cyl(.42,.03,(.33,-.49+sw,1.08),sh,(math.pi/2,0,.55)); P.append(c); P.append(sph(.085,(.33+.02,-.52+sw,1.08),iron,(1,.7,1))); bpy.ops.mesh.primitive_torus_add(major_radius=.42,minor_radius=.014,location=(.33,-.49+sw,1.08),rotation=(math.pi/2,0,.55)); c=bpy.context.object; c.data.materials.append(iron); P.append(c)
+            if v==0:
+                iv=mat('ivr',(.70,.55,.34),.5); cx,cy,cz=-.150,-.245-sw*.3,.66
+                P.append(tube([(cx,cy+.03,cz+.24),(cx,cy,cz+.10)],.004,lea,'POLY')); P.append(box((cx,cy,cz+.075),(.150,.016,.045),iv,0,.004)); P.append(box((cx-.066,cy,cz+.020),(.016,.014,.085),iv,0,.002)); P.append(box((cx+.066,cy,cz+.020),(.016,.014,.085),iv,0,.002)); [P.append(box((cx-.048+.0137*q_,cy,cz+.012),(.0058,.010,.092),iv,0)) for q_ in range(8)]
+                P.append(tube([(-.20,-.12-sw*.2,1.03),(0,-.20,1.02),(.20,-.12+sw*.2,1.03)],.018,lea,'POLY'))
             bpy.context.view_layer.update()
             for i,o in enumerate(P): o.parent=e; o['i']=40+i
             ground_lock(e); e.location=(0,-700,0); ph.append(e)

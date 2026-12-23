@@ -7,7 +7,7 @@ def go(mode):
     s4.cam=cc; s4.space(mode); s4.cam=olds; sc=bpy.context.scene; bpy.context.view_layer.update(); C=sc.camera; C0=C.location.copy(); aim=Vector(keep['c'][0][1]); O=list(bpy.data.objects); eo=lambda x:1-(1-min(1,max(0,x)))**2.2
     def push(t,k): C.location=C0+(aim-C0)*(k*t); C.rotation_euler=(aim-C.location).to_track_quat('-Z','Y').to_euler()
     if mode=='impact':
-        la,lo=math.radians(21.3),math.radians(-89.5); X=Vector((math.cos(la)*math.cos(lo),math.cos(la)*math.sin(lo),math.sin(la))); T1=X.cross(Vector((0,0,1))).normalized(); T2=X.cross(T1).normalized(); J=[o for o in O if o.name.split('.')[0]=='j']; RG=[o for o in O if o.type=='CURVE']; fl=min((o for o in O if o.type=='MESH' and o.name.startswith('Sphere')),key=lambda o:(o.location-X*10.02).length); r=random.Random(3); jt=[(o,r.uniform(.75,1.25)) for o in J]; P=X*10.03; print('parts',len(J),len(RG))
+        la,lo=math.radians(21.3),math.radians(-89.5); X=Vector((math.cos(la)*math.cos(lo),math.cos(la)*math.sin(lo),math.sin(la))); T1=X.cross(Vector((0,0,1))).normalized(); T2=X.cross(T1).normalized(); J=[o for o in O if o.name.split('.')[0]=='j']; RG=[o for o in O if o.type=='CURVE']; fl=min((o for o in O if o.type=='MESH' and o.name.startswith('Sphere')),key=lambda o:(o.location-X*10.02).length); r=random.Random(3); jt=[(o,r.uniform(.75,1.25)) for o in J]; P=X*10.03; [setattr(o,'visible_shadow',False) for o in J+RG+[fl]]; print('parts',len(J),len(RG))
         def fr(t):
             u=eo(t/3.4)
             for o,k in jt: s=(.22+.95*u)*k; o.scale=(s,)*3; o.location=P*(1-s)
