@@ -339,6 +339,37 @@ def shot_ldn(kind="ldn"):
     xrb.haze((0, 1, 1), (8, 8, 3), 0.02)
     return dict(exposure=0.0)
 
+# ------------------------------------------------------------------ real animated shots (engine/blender/anim.py)
+def anim_hero(fps, n):
+    """The opening, for real: the rotor spins, the ball races the other way, loses speed, drops off the track,
+    rattles over the frets and settles; the camera glides low around the wheel with the focus on the ball."""
+    random.seed(7); W = wheel("modern"); felt_table(0.0)
+    chip((0.55, -0.35, 0), (0.6, 0.05, 0.05), 7, 0.026); chip((0.62, -0.28, 0), (0.05, 0.05, 0.05), 4, 0.026)
+    xrb.spot((0.2, -0.2, 1.6), (math.radians(6), 0, 0), 700, (1.0, 0.82, 0.6), 38, 0.7, 0.2); xrb.area((-1.4, 1.2, 0.8), (math.radians(70), 0, math.radians(-130)), 40, (0.5, 0.65, 1.0), 1.0)
+    xrb.world((0.003, 0.003, 0.006))
+    for k in range(9):
+        xrb.sphere("bokeh", (random.uniform(-3, 3), random.uniform(3.5, 6), random.uniform(0.6, 2.2)), 0.06, xrb.mat("bk", (0, 0, 0), emit=random.choice([(1, 0.6, 0.3), (1, 0.2, 0.15), (0.4, 0.6, 1)]), es=40))
+    xrb.haze((0, 1.5, 1.0), (6, 7, 2.4), 0.02)
+    tgt = xrb.empty("cam_follow", (0, 0, 0.06))
+    cam = xrb.camera((0.42, -0.62, 0.58), tgt, lens=30, fstop=3.2, focus=W["ball"])
+    T = n / fps; aim = None
+    for f in range(1, n + 2):
+        t = (f - 1) / fps; u = t / T
+        W["rotor"].rotation_euler = (0, 0, 2.2 * t); W["rotor"].keyframe_insert("rotation_euler", frame=f)
+        # ball: fast on the track, slowing (angle), then spiralling in and settling in a pocket that moves with the rotor
+        drop = min(1.0, max(0.0, (u - 0.55) / 0.35)); dd = drop * drop * (3 - 2 * drop)
+        ang = -(9.0 * t - 1.6 * t * t) * (1 - dd) + (2.2 * t + 0.35) * dd
+        r = 0.38 - (0.38 - 0.24) * dd; z = 0.075 - (0.075 - 0.041) * dd + 0.012 * abs(math.sin(t * 26)) * (dd * (1 - dd) * 4)
+        W["ball"].location = (r * math.cos(ang), r * math.sin(ang), z); W["ball"].keyframe_insert("location", frame=f)
+        # the camera's aim follows the ball like an operator would: halfway between the ball and the turret, smoothed (no snaps)
+        goal = Vector((0.2 * r * math.cos(ang), 0.2 * r * math.sin(ang), 0.04))
+        aim = goal if aim is None else aim.lerp(goal, 0.12)
+        tgt.location = aim; tgt.keyframe_insert("location", frame=f)
+        # camera: a slow low glide around the wheel (motivated: we follow the ball), easing in and out
+        e = u * u * (3 - 2 * u); ca = math.radians(-60 + 30 * e); cr = 1.12 - 0.14 * e
+        cam.location = (cr * math.cos(ca), cr * math.sin(ca), 0.86 - 0.14 * e); cam.keyframe_insert("location", frame=f)
+    return dict(exposure=-0.5)
+
 if __name__ == "__main__":
     a = sys.argv[1:]; SHOT, OUT = a[0], a[1]; S = int(a[2]) if len(a) > 2 else 32; SC = float(a[3]) if len(a) > 3 else 1.0; LAY = a[4] if len(a) > 4 else "full"
     xrb.reset(); random.seed(1)

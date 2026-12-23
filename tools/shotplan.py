@@ -1,0 +1,68 @@
+"""Shot plan gate (owner 22/12/2026, protocolo maestro §4, §19, §27): no shot exists without a technical sheet, and every
+animated Blender shot must have passed the scene auditor (tools/blend_audit.py) and the frame auditor (tools/frame_audit.py).
+
+  python3 tools/shotplan.py template <id>     # writes videos/<id>/shotplan.json from hyperframes/shots.json + timing
+  python3 tools/shotplan.py check <id>        # exit 2 on any missing field, gap, or audit not passed
+  python3 tools/shotplan.py audit <id>        # runs blend_audit + frame_audit for every animated shot and stores the reports
+
+shotplan.json: {"shots": [{"id","start","end","narration","objective","protagonist","source": "anim:<module>:<shot>" | "still:<png>",
+  "fps","focus": [objects], "camera": {"start","end","lens","fstop","move"}, "light","materials","sound","transition_in","transition_out",
+  "risks","approval"}]}
+"""
+import sys, os, json, subprocess
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+REQ = ["id", "start", "end", "narration", "objective", "protagonist", "source", "camera", "light", "materials", "sound", "transition_in", "transition_out", "risks", "approval"]
+CAM = ["start", "end", "lens", "fstop", "move"]
+
+def paths(vid): return f"{ROOT}/videos/{vid}/shotplan.json", f"{ROOT}/out/{vid}/audit"
+
+def template(vid):
+    sh = json.load(open(f"{ROOT}/videos/{vid}/hyperframes/shots.json")); tm = json.load(open(f"{ROOT}/out/{vid}/timing.json"))
+    words = [(w["s"], w["w"]) for s in tm["sentences"] for w in s["words"]]; out = []
+    for i, s in enumerate(sh):
+        e = sh[i + 1]["start"] if i + 1 < len(sh) else tm["total"]
+        out.append({"id": s["id"], "start": s["start"], "end": round(e, 3), "narration": " ".join(w for t, w in words if s["start"] <= t < e),
+                    "objective": "", "protagonist": "", "source": "anim:<module>:<shot>", "fps": 30, "focus": [],
+                    "camera": {k: "" for k in CAM}, "light": "", "materials": "", "sound": "", "transition_in": "", "transition_out": "", "risks": "", "approval": ""})
+    p, _ = paths(vid); json.dump({"shots": out}, open(p, "w"), indent=1, ensure_ascii=False); print("wrote", p)
+
+def check(vid):
+    p, ad = paths(vid); errs = []
+    if not os.path.exists(p): return ["shotplan_missing (python tools/shotplan.py template <id>)"]
+    shots = json.load(open(p))["shots"]; tm = json.load(open(f"{ROOT}/out/{vid}/timing.json"))
+    for s in shots:
+        for k in REQ:
+            if s.get(k) in (None, "", [], {}) or (isinstance(s.get(k), str) and "<" in s[k]): errs.append(f"{s.get('id')}:{k}_missing")
+        for k in CAM:
+            if not str((s.get("camera") or {}).get(k, "")).strip(): errs.append(f"{s.get('id')}:camera.{k}_missing")
+        src = s.get("source", "")
+        if src.startswith("anim:"):
+            for kind in ("blend", "frames"):
+                f = f"{ad}/{s['id']}_{kind}.json"
+                if not os.path.exists(f): errs.append(f"{s['id']}:{kind}_audit_missing"); continue
+                r = json.load(open(f))
+                if r.get("fails"): errs.append(f"{s['id']}:{kind}_audit_failed: {r['fails'][0]}")
+    ts = sorted((float(s["start"]), float(s["end"])) for s in shots if "start" in s and "end" in s)
+    for (a0, a1), (b0, b1) in zip(ts, ts[1:]):
+        if b0 - a1 > 0.05: errs.append(f"gap_between_shots {a1:.2f}-{b0:.2f}s")
+    if ts and (ts[0][0] > 0.01 or ts[-1][1] < tm["total"] - 0.05): errs.append("shots_do_not_cover_the_narration")
+    anim = sum(s.get("source", "").startswith("anim:") for s in shots)
+    if shots and anim / len(shots) < 0.6: errs.append(f"only_{anim}_of_{len(shots)}_shots_are_real_animation (min 60 %)")
+    return errs
+
+def audit(vid):
+    p, ad = paths(vid); os.makedirs(ad, exist_ok=True)
+    for s in json.load(open(p))["shots"]:
+        if not s.get("source", "").startswith("anim:"): continue
+        _, mod, shot = s["source"].split(":"); secs = float(s["end"]) - float(s["start"]); fps = int(s.get("fps", 30))
+        subprocess.run([sys.executable, f"{ROOT}/tools/blend_audit.py", f"{mod}:{shot}", "--fps", str(fps), "--secs", f"{secs:.3f}",
+                        "--focus", ",".join(s.get("focus", [])), "--json", f"{ad}/{s['id']}_blend.json"], cwd=ROOT)
+        frames = s.get("frames_dir") or f"{ROOT}/out/anim/{s['id']}"
+        if os.path.isdir(frames): subprocess.run([sys.executable, f"{ROOT}/tools/frame_audit.py", frames, "--json", f"{ad}/{s['id']}_frames.json"], cwd=ROOT)
+
+if __name__ == "__main__":
+    cmd, vid = sys.argv[1], sys.argv[2]
+    if cmd == "template": template(vid)
+    elif cmd == "audit": audit(vid)
+    else:
+        e = check(vid); print("\n".join(e) if e else "PASS"); sys.exit(2 if e else 0)

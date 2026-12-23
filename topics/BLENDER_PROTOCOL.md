@@ -1,0 +1,35 @@
+# Protocolo maestro Blender — cómo se aplica de verdad (dueño, 22/12/2026)
+
+El dueño pegó un protocolo de 35 puntos ("videos a nivel extremo de perfectos"). Esto es lo que el sistema hace con él: qué ya
+está en código, qué queda en manos de revisores independientes y qué todavía no se puede hacer en esta máquina.
+
+## Etapas y barreras (un video no avanza si una barrera falla)
+1. **Guion + fuentes** (igual que antes: xr3.json, matriz de afirmaciones, `qa.py`). Voz ≤ 150 ppm, sin acelerar, pausas naturales.
+2. **Plan de planos** `videos/<id>/shotplan.json` (`tools/shotplan.py template|check`): ficha técnica de cada plano (§4: duración, narración,
+   objetivo, protagonista, fuente `anim:<módulo>:<plano>`, cámara inicio/fin/lente/diafragma/movimiento, luz, materiales, sonido,
+   transiciones, riesgos, criterio de aprobación). Sin ficha completa, sin cobertura de toda la narración o con < 60 % de planos
+   animados de verdad: falla.
+3. **Escena Blender por plano** (`engine/blender/<tema>.py`, funciones `anim_*`), animación real con `engine/blender/anim.py`.
+4. **Auditoría de escena** `tools/blend_audit.py` (§5, §6, §27): recorre TODOS los cuadros por el dependency graph: picos de aceleración de
+   cámara, cambios bruscos de dirección, giros de vista, cámara dentro de objetos o a < 3 cm de una superficie, protagonista fuera del
+   cuadro seguro, keys lineales, plano que no se mueve. Se corre en previa, antes de gastar horas de render.
+5. **Render** por cuadros (reanuda solo), primero previa baja, después definitivo.
+6. **Auditoría de cuadros** `tools/frame_audit.py` (§26): cuadros faltantes, negros, congelados, parpadeo, saltos de exposición, cuadros
+   blandos; respeta los cortes. Corre sobre cada clip y sobre el mp4 final (`qa.py`).
+7. **Composición** HyperFrames (capa X-Ray, subtítulos v2, placa 3D) + `qa.py` completo (dinamismo ajustado, audio, xr3).
+8. **10 revisores independientes** (§28-§30) `tools/review_gate.py prompt|check`: director, animación, técnico, arte, ciencia, retención,
+   móvil, audio, adversario y final, cada uno con evidencia (segundo + qué vio) sobre el archivo exportado. Rúbrica de 1000 puntos,
+   aprobación ≥ 980 y cada dimensión ≥ 95 %, errores críticos con veto. Resultado en `videos/<id>/review.json`; `qa.py` lo exige desde xr061.
+9. **Bucle de corrección** (§31): cada falla trae segundo + plano; se corrige solo ese plano, se re-renderizan solo sus cuadros, se
+   vuelven a correr las barreras. Si no se resuelve en la corrida: hold con `hold_reason` (nunca se aprueba por cansancio).
+10. **Mejora continua** (§32-§33): cada defecto encontrado va a `topics/DEFECTS.jsonl` con el test que lo atrapa; si no hay test, se escribe.
+
+## Honestidad: lo que todavía NO se puede (y qué se hace mientras)
+- **Puntajes de calidad subjetivos** (animación "natural", composición): los dan agentes revisores con evidencia; no son mediciones. La
+  barra 980/1000 es la del dueño: va a producir más holds, a propósito.
+- **Assets profesionales bajados de internet** (§8): la red de esta máquina solo deja paquetes (pip/npm/GitHub); sitios como Poly Haven
+  o Sketchfab no responden. Todo se modela por código; si un objeto no llega al nivel, se cambia el plano en vez de mostrarlo mal.
+- **Personajes humanos** (§9): el personaje 3D sigue en prototipo; se cuenta con objetos, manos, siluetas o personas de espaldas.
+- **Simulación física horneada** (§13): rigid bodies/cloth funcionan en Blender, pero cuestan render; se usan cuando el plano lo pide.
+- **Audio**: Claude no puede escuchar. Se mide (ppm, margen voz/música, LUFS, picos) y se avisa.
+- **Sin GPU**: ~20–25 s por cuadro a 0,6 de escala → 6–9 h por video. Por eso ~3 videos por semana.

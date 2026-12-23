@@ -12,7 +12,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H = 180, 320
 CALM, MAX_CALM = 1.2, 1.5         # below 1.2/255 average change = looks still; never more than 1.5 s like that
 # calibrated 14/12/2026 on xr040-xr052 (still 46-69 %, gaps 4-6.6 s, 4.5-5.9 events/10 s, ~4 Mbps, 30 fps): every gate is stricter than all of them
-GATES = {"calm_max_s": 1.5, "calm_share_max": 0.40, "event_gap_max_s": 3.0, "events_per_10s_min": 6.5, "bitrate_min_kbps": 6000, "fps_min": 50}
+# owner 22/12/2026 ("¿por qué tan rápido? más lento y que se entienda bien"; real Blender animation instead of cut stills):
+# fewer, longer shots with real motion inside them -> looser cut cadence, but the picture still never freezes
+GATES = {"calm_max_s": 2.0, "calm_share_max": 0.45, "event_gap_max_s": 4.0, "events_per_10s_min": 4.0, "bitrate_min_kbps": 6000, "fps_min": 50}
 
 def frames(path):
     p = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-vf", f"scale={W}:{H},format=gray", "-f", "rawvideo", "-"], capture_output=True)

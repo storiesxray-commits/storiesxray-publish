@@ -85,6 +85,20 @@ if TP > -0.9: errs.append(f"true_peak_{TP}")
 mr = f"{OUT}/mix_report.json"
 margin = json.load(open(mr))["smallest_voice_margin_db"] if os.path.exists(mr) else None
 if margin is None or margin < 6: errs.append(f"voice_margin_{margin}")
+# owner 22/12/2026: "más lento y que se entienda bien… una voz más limpia" (new videos from xr061)
+_n = int(re.sub(r"\D", "", VID.split("-")[0]) or 0) if VID.startswith("xr") else 0
+if _n >= 61:
+    _scr = json.load(open(f"{V}/script.json")); _words = sum(len(s["words"]) for s in tm["sentences"]); _wpm = _words / max(1e-6, tm["total"]) * 60
+    if _wpm > 155: errs.append(f"voice_too_fast_{_wpm:.0f}wpm(max 155)")
+    if float(_scr.get("tempo") or 1.0) > 1.0: errs.append("voice_tempo_above_1")
+    if margin is not None and margin < 10: errs.append(f"voice_not_clear_margin_{margin}(min 10 dB)")
+    # protocolo maestro (owner 22/12/2026): shot sheets + scene/frame audits, frame audit of the exported file, 10-reviewer gate
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import shotplan, review_gate, frame_audit
+    errs += [f"shotplan:{e}" for e in shotplan.check(VID)]
+    _cuts = [s["start"] for s in json.load(open(f"{V}/hyperframes/shots.json"))] if os.path.exists(f"{V}/hyperframes/shots.json") else []
+    _fa = frame_audit.audit(final, _cuts); errs += [f"frames:{e}" for e in _fa["fails"]]
+    errs += [f"review:{e}" for e in review_gate.check(VID)]
 fz = run("ffmpeg", "-hide_banner", "-i", final, "-vf", "freezedetect=n=0.0015:d=0.6,blackdetect=d=0.05:pix_th=0.06", "-an", "-f", "null", "-").stderr
 _fz = [x for x in re.findall(r"freeze_start: ([\d.]+)", fz) if not (MIRROR and float(x) >= VOTE_T - 0.05)]
 _bk = [x for x in re.findall(r"black_start:([\d.]+)", fz) if not (MIRROR and float(x) >= VOTE_T - 0.05)]

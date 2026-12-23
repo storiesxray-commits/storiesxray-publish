@@ -5,7 +5,7 @@ Import from a shot script run with plain python3 (bpy is a pip wheel, see tools/
 Everything is procedural (no downloaded assets): materials, rooms, props, lights, haze, characters.
 See engine/blender/README.md for the production pipeline (plates + animated regions + HyperFrames finish).
 """
-import bpy, bmesh, math, time
+import bpy, bmesh, math, os, time
 from mathutils import Vector, Euler, Matrix
 
 # ------------------------------------------------------------------ scene
@@ -138,6 +138,7 @@ def spot(loc, rot, energy, col, angle=40, blend=0.4, soft=0.1, name="spot"):
     L.data.spot_size = math.radians(angle); L.data.spot_blend = blend; L.data.shadow_soft_size = soft; return L
 
 def haze(center, size, density=0.012, aniso=0.35):
+    if os.environ.get("XRB_NOHAZE"): return None   # animation: volumes cost 2-3x per frame; add atmosphere in the comp instead
     bpy.ops.mesh.primitive_cube_add(size=1, location=center); v = bpy.context.object; v.name = "haze"; v.scale = size; v.data.materials.append(haze_mat(density, aniso)); return v
 
 # ------------------------------------------------------------------ camera + render

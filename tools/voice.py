@@ -173,6 +173,8 @@ def multi():
     # optional tight dialogue (script.json "max_gap": 0.3, xr053): trims ONLY silence at the edges of each line so the
     # silence between two lines is at most max_gap (+ the sentence pause). Breaths/gasps/tags are sound, so they stay.
     mg = cfg.get("max_gap")
+    # owner 22/12/2026 ("más lento y que se entienda bien, una voz más limpia"): never tighter than natural speech
+    if mg: mg = max(float(mg), 0.35)
     if mg:
         for g in segs.values():
             x = g["seg"]; fr = int(0.01 * sr)
@@ -191,6 +193,7 @@ def multi():
     # max_pause; word timestamps after the cut move back. "keep_pause": [line numbers] leaves those lines untouched
     # (e.g. the silence before a key number). Only true silence is removed: breaths and tags are sound and stay.
     mp = cfg.get("max_pause")
+    if mp: mp = max(float(mp), 0.45)
     if mp:
         keep = set(int(k) for k in (cfg.get("keep_pause") or []))
         for i, g in segs.items():
@@ -250,6 +253,7 @@ def multi():
     # optional "tempo" (xr058): pitch- and formant-preserving time stretch of the whole dialogue (ffmpeg rubberband,
     # e.g. 1.06 = 6 % faster) to land in the duration bucket without re-generating good takes; all times scale with it.
     tp = float(cfg.get("tempo") or 1.0)
+    if tp > 1.0: print(f"tempo {tp} ignored: owner 22/12/2026, never speed the voice up (time-stretch smears it)"); tp = 1.0
     if abs(tp - 1.0) > 1e-3:
         tmp = f"{OUT}/voice_pre_tempo.wav"; os.replace(f"{OUT}/voice.wav", tmp)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-af", f"rubberband=tempo={tp}:formant=preserved:pitchq=quality:transients=smooth",

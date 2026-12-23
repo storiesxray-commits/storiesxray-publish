@@ -17,9 +17,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import xrb
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-FPS, N = 30, 78
+FPS, N = 30, 112   # v2 (owner 22/12: "más waw y que se vea y lea mejor"): 3.7 s, the full lockup holds ~2 s
 MINT, MINT2, RED = (0.36, 0.9, 0.93), (0.62, 0.96, 0.93), (1.0, 0.13, 0.13)
-XC = 1.6          # height of the X centre (z); the wordmark sits below it (lockup centred on the frame)
+XC = 2.2          # height of the X centre (z); the wordmark sits below it (lockup centred on the frame)
 L, R = 5.2, 0.62  # capsule length and radius (logo units / 100)
 
 def key(o, path, f, v, interp="BEZIER"):
@@ -78,9 +78,9 @@ def text_solid(nt):
     return b.outputs[0]
 
 def text_mint(nt):
-    b = nt.nodes.new("ShaderNodeBsdfPrincipled"); b.inputs["Base Color"].default_value = (0.08, 0.62, 0.66, 1); b.inputs["Roughness"].default_value = 0.22
+    b = nt.nodes.new("ShaderNodeBsdfPrincipled"); b.inputs["Base Color"].default_value = (0.12, 0.72, 0.64, 1); b.inputs["Roughness"].default_value = 0.2
     b.inputs["Metallic"].default_value = 0.55; b.inputs["Coat Weight"].default_value = 0.6
-    b.inputs["Emission Color"].default_value = (*MINT, 1); b.inputs["Emission Strength"].default_value = 0.6
+    b.inputs["Emission Color"].default_value = (0.25, 0.85, 0.76, 1); b.inputs["Emission Strength"].default_value = 0.55
     return b.outputs[0]
 
 def hidden(nt):
@@ -98,7 +98,7 @@ def build(variant="A"):
     # --- the X
     m_bar, scan = split_mat("bar", 9.0, silver, xray_glass)
     root = xrb.empty("xroot", (0, 0, XC))
-    root.scale = (0.74, 0.74, 0.74)   # the capsules sit inside the avatar ring, as in the logo
+    root.scale = (0.7, 0.7, 0.7)   # the capsules sit inside the avatar ring, as in the logo
     bars = []
     for k, ang in enumerate((-45, 45)):
         piv = xrb.empty(f"bar{k}", (0, 0, 0)); piv.parent = root
@@ -114,9 +114,9 @@ def build(variant="A"):
         pulse = xrb.sphere(f"pulse{k}", (0.0, 0, 0), 0.07, xrb.mat("pulse", (0, 0, 0), emit=(1, 1, 1), es=25)); pulse.parent = piv
         bars.append((piv, ang, pulse))
     # avatar ring behind + impact shockwave (expands and fades, never a flash)
-    bpy.ops.mesh.primitive_torus_add(major_radius=2.5, minor_radius=0.026, location=(0, 0.6, XC), rotation=(math.radians(90), 0, 0)); halo = bpy.context.object
+    bpy.ops.mesh.primitive_torus_add(major_radius=2.35, minor_radius=0.03, location=(0, 0.6, XC), rotation=(math.radians(90), 0, 0)); halo = bpy.context.object
     m_halo = xrb.mat("halo", (0, 0, 0), emit=MINT, es=0.0); halo.data.materials.append(m_halo)
-    bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.05, location=(0, 0.3, XC), rotation=(math.radians(90), 0, 0)); shock = bpy.context.object
+    bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.035, location=(0, 0.3, XC), rotation=(math.radians(90), 0, 0)); shock = bpy.context.object
     m_shock = xrb.mat("shock", (0, 0, 0), emit=MINT2, es=0.0); shock.data.materials.append(m_shock)
     # scan line
     scanbar = xrb.box("scanline", (9, -0.2, XC), (0.035, 0.035, 9.5), xrb.mat("scanl", (0, 0, 0), emit=MINT2, es=9), 0)
@@ -128,15 +128,17 @@ def build(variant="A"):
         bpy.ops.object.text_add(location=(0, 0, z), rotation=(math.radians(90), 0, 0)); t = bpy.context.object
         t.data.body = body; t.data.font = bpy.data.fonts.load(font); t.data.size = size; t.data.align_x = "CENTER"; t.data.align_y = "CENTER"
         t.data.space_character = track; t.data.extrude = ext; t.data.bevel_depth = ext * 0.25; t.data.materials.append(m or m_txt); return t
-    st = word("STORIES", f"{ROOT}/assets/fonts/SpaceGrotesk-700.ttf", 0.6, -1.55, 1.55, 0.03)
-    xr = word("X-RAY", f"{ROOT}/assets/fonts/Anton-Regular.ttf", 2.5, -3.35, 1.05, 0.12, m_txt2)
-    rules = [xrb.box("rule", (s * 2.05, 0, -1.55), (0.55, 0.02, 0.035), xrb.mat("rulem", (0, 0, 0), emit=MINT, es=5), 0) for s in (-1, 1)]
+    st = word("STORIES", f"{ROOT}/assets/fonts/SpaceGrotesk-700.ttf", 0.78, -0.55, 1.5, 0.04)
+    xr = word("X-RAY", f"{ROOT}/assets/fonts/Anton-Regular.ttf", 3.0, -2.5, 1.05, 0.14, m_txt2)
+    rules = [xrb.box("rule", (s * 2.72, 0, -0.55), (0.55, 0.02, 0.04), xrb.mat("rulem", (0, 0, 0), emit=MINT, es=5), 0) for s in (-1, 1)]
     # --- lights: softbox strips that the silver reflects, a cool rim from behind
     xrb.area((0, -6, 7), (math.radians(-40), 0, 0), 900, (1.0, 0.97, 0.93), 9, "RECTANGLE", 1.2)
     xrb.area((-7, -4, 2), (math.radians(90), 0, math.radians(-60)), 500, (0.85, 0.9, 1.0), 6, "RECTANGLE", 0.8)
     xrb.area((7, -3, 0), (math.radians(90), 0, math.radians(60)), 300, (1.0, 0.9, 0.8), 6, "RECTANGLE", 0.8)
     xrb.area((0, 5, XC), (math.radians(-90), 0, 0), 250, MINT, 5)
-    xrb.area((0, 3, -3.0), (math.radians(-100), 0, 0), 160, (0.8, 0.95, 1.0), 6, "RECTANGLE", 1.0)   # rim on the wordmark
+    xrb.area((0, 3, -2.0), (math.radians(-100), 0, 0), 220, (0.8, 0.95, 1.0), 6, "RECTANGLE", 1.0)   # rim on the wordmark
+    sweep = xrb.area((-9, -5, 0.8), (math.radians(90), 0, 0), 2600, (1.0, 0.98, 0.95), 1.2, "RECTANGLE", 9.0)   # light sweep over the chrome + wordmark
+    sweep.visible_camera = False
     # big soft studio panels the silver can reflect (not seen by the camera)
     for (loc, rot, sz, e) in (((0, -24, 4), (math.radians(90), 0, 0), (30, 14), 3.0), ((0, -4, 14), (0, 0, 0), (26, 10), 1.0), ((-14, -6, 2), (math.radians(90), 0, math.radians(-70)), (10, 12), 0.6)):
         pl = xrb.box("panel", loc, (sz[0], 0.05, sz[1]), xrb.mat("panel", (0, 0, 0), emit=(0.9, 0.94, 1.0), es=e), 0, rot=rot); pl.visible_camera = False
@@ -145,8 +147,8 @@ def build(variant="A"):
     cam.rotation_euler = (math.radians(90), 0, 0); cam.data.dof.use_dof = False
 
     # ----------------------------------------------------------------- animation
-    IMP, SC0, SC1, DOT, T0, T1, HOLD, OUT = 15, 20, 37, 33, 38, 52, 64, 78
-    ent = {"A": ((-8, 7), (8, -7)), "B": ((0, 10), (0, -10)), "C": ((-9, 0.5), (9, -0.5))}[variant]
+    IMP, SC0, SC1, DOT, T0, T1, HOLD = 13, 17, 33, 31, 34, 50, N
+    ent = {"A": ((-5.5, 5.5), (5.5, -5.5)), "B": ((0, 7), (0, -7)), "C": ((-6.5, 0.5), (6.5, -0.5))}[variant]
     for (piv, ang, pulse), (ex, ez) in zip(bars, ent):
         spin = {"A": 160, "B": 300, "C": 200}[variant] * (1 if ang < 0 else -1)
         piv.location = (ex, -1.5, ez); piv.rotation_euler = (0, math.radians(ang + spin), 0); piv.keyframe_insert("location", frame=1); piv.keyframe_insert("rotation_euler", frame=1)
@@ -179,14 +181,15 @@ def build(variant="A"):
         z = o.location.z; o.location.z = z - 0.35; o.keyframe_insert("location", frame=T0 + d); o.location.z = z; o.keyframe_insert("location", frame=T1 + d)
     for r_, s in zip(rules, (-1, 1)):
         r_.scale = (0, 1, 1); r_.keyframe_insert("scale", frame=T0 + 4); r_.scale = (1, 1, 1); r_.keyframe_insert("scale", frame=T0 + 12)
-    # camera: slow dolly, a 3-frame shake on the crash, then the push through the X
-    orbit = {"A": 0.6, "B": 0.0, "C": 1.6}[variant]
-    for f, (x, y, z) in ((1, (orbit, -13.4, 0.5)), (IMP, (orbit * 0.6, -12.9, 0.35)), (IMP + 1, (orbit * 0.6 + 0.07, -12.9, 0.3)), (IMP + 2, (orbit * 0.6 - 0.05, -12.9, 0.38)),
-                         (IMP + 4, (orbit * 0.55, -12.85, 0.35)), (HOLD, (-orbit * 0.4, -12.1, 0.3)), (OUT, (0.0, -1.2, XC - 0.1))):
+    # light sweep: a bright strip glides across the finished lockup (chrome and letters catch it one after another)
+    sweep.location.x = -9; sweep.keyframe_insert("location", frame=T1 + 2); sweep.location.x = 9; sweep.keyframe_insert("location", frame=T1 + 34)
+    # camera: a short shake on the crash, then one slow continuous push-in while the lockup holds (readable, no exit move)
+    orbit = {"A": 0.6, "B": 0.0, "C": 1.4}[variant]
+    for f, (x, y, z) in ((1, (orbit, -13.2, 1.05)), (IMP, (orbit * 0.7, -12.8, 1.0)), (IMP + 1, (orbit * 0.7 + 0.06, -12.8, 0.96)), (IMP + 2, (orbit * 0.7 - 0.04, -12.8, 1.03)),
+                         (IMP + 4, (orbit * 0.65, -12.75, 1.0)), (HOLD, (-orbit * 0.25, -11.7, 0.95))):
         cam.location = (x, y, z); cam.keyframe_insert("location", frame=f)
     cam.rotation_euler = (math.radians(90), 0, math.radians(-orbit * 2.0)); cam.keyframe_insert("rotation_euler", frame=1)
-    cam.rotation_euler = (math.radians(90), 0, math.radians(orbit * 1.5)); cam.keyframe_insert("rotation_euler", frame=HOLD)
-    cam.rotation_euler = (math.radians(90 + 3), 0, 0); cam.keyframe_insert("rotation_euler", frame=OUT)
+    cam.rotation_euler = (math.radians(90), 0, math.radians(orbit * 1.0)); cam.keyframe_insert("rotation_euler", frame=HOLD)
     sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
     return sc
 
@@ -198,4 +201,4 @@ if __name__ == "__main__":
     for f in range(f0, f1 + 1):
         p = f"{out}/{f:04d}{'_5' if half else ''}.png"
         if os.path.exists(p) and "--force" not in a: continue
-        sc.frame_set(f, subframe=0.5 if half else 0.0); xrb.render(p, samples=S, scale=SC, exposure=-0.3, bounces=8)
+        sc.frame_set(f, subframe=0.5 if half else 0.0); xrb.render(p, samples=S, scale=SC, exposure=-0.3, bounces=8, look="AgX - Punchy")

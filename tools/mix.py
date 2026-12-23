@@ -101,13 +101,13 @@ for _k in _scr.get("phone_filter_sentences", []):
     _x = np.clip(np.arange(_b - _a) / (0.02 * SR), 0, 1) * np.clip((_b - _a - np.arange(_b - _a)) / (0.02 * SR), 0, 1)
     v[_a:_b] = v[_a:_b] * (1 - _x) + _seg * _x
 v = v / np.abs(v).max() * 0.89
-ve = lp(np.abs(v), 6); duck = 1 - 0.45 * np.clip(ve / 0.08, 0, 1)
-MG = 0.075
+ve = lp(np.abs(v), 6); duck = 1 - 0.62 * np.clip(ve / 0.08, 0, 1)   # owner 22/12/2026: clean, clear voice -> deeper ducking, quieter bed
+MG = 0.06
 bedL = mus * MG * duck + sfxL * duck ** 0.5; bedR = np.roll(mus, 137) * MG * duck + sfxR * duck ** 0.5
 # optional hard cut of the whole bed (THE MIRROR: "audio cuts dead when the options appear")
 if MUSIC.get("bed_cut"):
     _c = int(SR * MUSIC["bed_cut"]); bedL[_c:] = 0; bedR[_c:] = 0
-out = np.stack([v + bedL, v + bedR], 1); out = np.tanh(out * 1.1) / 1.1; pk = np.abs(out).max(); out = out / pk * 0.95
+out = np.stack([v + bedL, v + bedR], 1); pk = np.abs(out).max(); out = out / pk * 0.95   # no tanh saturation on the voice (cleaner)
 # owner 21/11/2026: nothing may sound cut -> 15 ms fade-in and a smooth music tail after the last word (fade to silence)
 _fi = int(0.015 * SR); out[:_fi] *= np.linspace(0, 1, _fi)[:, None]
 _lw = tm["sentences"][-1]["words"][-1]["e"]; _f0 = int(SR * min(_lw + 0.15, TOT - 0.5))

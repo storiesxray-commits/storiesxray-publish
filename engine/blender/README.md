@@ -47,3 +47,9 @@ Un video entero renderizado cuadro por cuadro en Blender serían días. Por eso:
 - Cables: `xrb.tube(name, puntos, radio, material)` (curva bezier con bisel), nunca cilindros por tramos.
 - `roulette.py` imprime `PX <objeto> x y` (coordenadas 1080x1920) después de cada render: usarlas para alinear la capa X-Ray de HyperFrames.
 - Ruleta europea: el orden 0-32-15-19… va en sentido horario visto desde arriba (ángulos negativos en Blender).
+
+## Animación real (dueño, 22/12/2026: "se sienten como imágenes cortadas… tiene que fluir como una película")
+- `engine/blender/anim.py <módulo>:<plano> <carpeta> [fps] [segundos] [escala] [spp] [desde-hasta]`: la función del plano arma la escena y pone keyframes en los cuadros 1..n (cámara que se mueve dentro del set, objetos que se mueven). Ejemplo: `roulette.anim_hero`.
+- Medido: 0,6 de escala + 8 spp + OIDN y `XRB_NOHAZE=1` (sin volumen) ≈ 21 s por cuadro; con niebla volumétrica ≈ 100 s (no usarla en animación: la atmósfera va en la composición).
+- Codificar cada clip: `ffmpeg -framerate 30 -i <carpeta>/%04d.png -vf "scale=1080:1920:flags=lanczos,format=yuv420p" -c:v libx264 -crf 12 <clip>.mp4` y montarlo en HyperFrames como `<video class="clip" muted data-start data-duration>` en la escena.
+- Reanuda solo: si se corta, vuelve a correr el mismo comando y saltea los cuadros que ya existen.
