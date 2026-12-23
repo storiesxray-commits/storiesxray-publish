@@ -110,7 +110,7 @@ def build(env,close=0.0,res=(1280,720),spp=48,rx=1.0,strength=1.4,rot=0.0):
     nb=N(t,'ShaderNodeTexNoise',Scale=420.,Detail=2.); bp=N(t,'ShaderNodeBump',Strength=.05,Distance=.0002); L(nb.outputs['Fac'],bp.inputs['Height']); L(bp.outputs[0],gl.inputs['Normal']); co.data.materials.append(kc)
     # lashes
     random.seed(4); cu=bpy.data.curves.new('lash','CURVE'); cu.dimensions='3D'; cu.bevel_depth=.000075; cu.bevel_resolution=2; cv=Vector(C)
-    for kk,cnt,ln in((2,150,.0088),(1,95,.0050)):
+    for kk,cnt,ln in((2,92,.0086),(1,58,.0048)):
         P=lash[kk]; d=np.linalg.norm(P-C,axis=1); xs=np.linspace(P[:,0].min(),P[:,0].max(),13); pts=[]
         for i in range(12):
             q=(P[:,0]>=xs[i]-1e-6)&(P[:,0]<=xs[i+1]+1e-6)

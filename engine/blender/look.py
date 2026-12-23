@@ -9,7 +9,7 @@ from crossing import ease, kf
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 K1 = os.environ.get("XR062_K1", ROOT + "/out/anim/k1")
 
-def _eye(fps, n, frames, gaze, dil, cam0, cam1, key, strength=1.0, S=.62, box=(.18, .72)):
+def _eye(fps, n, frames, gaze, dil, cam0, cam1, key, K1=K1, strength=1.0, S=.62, box=(.18, .72)):
     s, area = eye_kit.build(None, res=(1080, 1920), spp=8); C = Vector(s["C"]); R = s["R"]
     key(area)
     # the crossing reflected in the cornea: analytic mirror lookup (reflection vector -> plane in front of the eye -> frame of
@@ -66,10 +66,10 @@ def sac(keys):
 
 def anim_what(fps, n):
     """5.3-9.45: the driver's eye, green light on the skin; on 'WHAT motorcycle?!' (2.9 s in) it hunts left and right."""
-    def key(area): area((.10, -.20, .10), .06, .115, (1, .90, .80)); area((-.17, -.10, .05), .07, .085, (.45, .66, 1)); area((.16, -.06, -.02), .05, .022, (.15, 1, .5)); area((0, -.08, .17), .05, .03, (1, .72, .5))
+    def key(area): area((.10, -.20, .10), .06, .115, (1, .84, .70)); area((-.17, -.10, .05), .07, .085, (.45, .66, 1)); area((.16, -.06, -.02), .04, .010, (.2, 1, .55)); area((0, -.08, .17), .05, .03, (1, .72, .5))
     return _eye(fps, n, lambda f: min(159, 120 + int(f * 39 / n)), sac([(0, 1, 2), (1.25, -5, 1), (2.95, -17, 0), (3.35, 15, 1), (3.75, -9, -1)]), lambda t: ease((t - 2.8) / .7) * .9, (-.012, -.215, .008), (-.004, -.165, .003), key)
 
 def anim_eyes_did(fps, n):
     """14.4-17.75: the motorcycle crosses in the reflection, right on the pupil: the eye did see it."""
     def key(area): area((.12, -.19, .10), .06, .10, (1, .84, .72)); area((-.17, -.10, .05), .07, .085, (.38, .62, 1)); area((.16, -.06, -.02), .05, .035, (1, .14, .07)); area((0, -.08, .17), .05, .025, (1, .72, .5))
-    return _eye(fps, n, lambda f: min(100, 14 + int(f * 80 / n)), sac([(0, 0, 0)]), lambda t: .15 + .3 * ease(t / 3), (.010, -.190, .004), (.001, -.095, .001), key, strength=1.25)
+    return _eye(fps, n, lambda f: max(1, min(100, f)), sac([(0, 0, 0)]), lambda t: .15 + .3 * ease(t / 3), (.010, -.190, .004), (.001, -.095, .001), key, K1=os.environ.get("XR062_REFL", ROOT + "/out/anim/refl"), strength=1.9, S=.60, box=(.20, .76))

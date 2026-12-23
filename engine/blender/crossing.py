@@ -87,7 +87,18 @@ def join(objs, name):
     o = mesh(name, V, F, mats, MI); o.data.polygons.foreach_set("use_smooth", SM); return o
 
 def inst(o, name, loc, rz=0.0, s=1.0):
-    q = bpy.data.objects.new(name, o.data); link(q); q.location = loc; q.rotation_euler = (0, 0, rz); q.scale = (s, s, s); return q
+    q = bpy.data.objects.new(name, o.data); link(q)
+    for w in [c for c in o.children if c.name.startswith("whl")]: k = link(bpy.data.objects.new("whl", w.data)); k.parent = q; k.location = w.location; k["r"] = w["r"]; q.location = loc; q.rotation_euler = (0, 0, rz); q.scale = (s, s, s); return q
+
+def wheel(parts, name, r, places, body):
+    """join parts modelled around the origin into one wheel and hang copies of it on the body"""
+    w = join(parts, name); 
+    for i, p in enumerate(places): k = w if i == 0 else link(bpy.data.objects.new(name, w.data)); k.parent = body; k.location = p; k["r"] = r
+
+def roll(o, f, dist):
+    """rolling without slipping: angle = distance / radius"""
+    for w in o.children:
+        if w.name.startswith("whl"): w.rotation_euler = (0, dist / w["r"], 0); w.keyframe_insert("rotation_euler", frame=f)
 
 def loft(name, pts, rad, m, n=20, sub=6):
     """smooth tapered tube through pts with per-point (side, up) radii"""
@@ -113,13 +124,16 @@ def motorcycle(name="moto", paint=(0.45, 0.03, 0.02), rider=True, lights=True):
     steel = M("steel", (0.32, 0.33, 0.35), 0.32, metal=1.0); blk = M("blackpaint", (0.012, 0.012, 0.014), 0.28, coat=0.5); eng = M("engine", (0.12, 0.12, 0.13), 0.42, metal=0.9)
     col = M(name + "_paint", paint, 0.22, coat=1.0); seatm = M("seat", (0.02, 0.016, 0.014), 0.55, bump=0.15, bscale=300)
     WB = 1.42; R = 0.315; fx, rx = 0.74, -0.68
+    WH = []
     for x, w in ((fx, 0.055), (rx, 0.075)):
-        A(torus("tyre", (x, 0, R), R - w, w, rub, rot=(math.pi / 2, 0, 0), seg=64)); A(torus("rim", (x, 0, R), R - w * 1.75, 0.016, chrome, rot=(math.pi / 2, 0, 0), seg=64))
-        A(cyl("hub", (x, 0, R), 0.045, 0.15, steel, rot=(math.pi / 2, 0, 0)))
+        Q = [torus("tyre", (0, 0, 0), R - w, w, rub, rot=(math.pi / 2, 0, 0), seg=64), torus("rim", (0, 0, 0), R - w * 1.75, 0.016, chrome, rot=(math.pi / 2, 0, 0), seg=64), cyl("hub", (0, 0, 0), 0.045, 0.15, steel, rot=(math.pi / 2, 0, 0))]
         for k in range(20):
-            a = 2 * math.pi * k / 20; s = 0.05 if k % 2 else -0.05
-            A(rod("spoke", (x + 0.035 * math.cos(a), s, R + 0.035 * math.sin(a)), (x + (R - w * 1.8) * math.cos(a + .16), s * 0.15, R + (R - w * 1.8) * math.sin(a + .16)), 0.0028, chrome, 6))
-        d = cyl("disc", (x, 0.075, R), 0.135, 0.006, steel, rot=(math.pi / 2, 0, 0), verts=64); A(d)
+            a = 2 * math.pi * k / 20; sy = 0.05 if k % 2 else -0.05
+            Q.append(rod("spoke", (0.035 * math.cos(a), sy, 0.035 * math.sin(a)), ((R - w * 1.8) * math.cos(a + .16), sy * 0.15, (R - w * 1.8) * math.sin(a + .16)), 0.0032, chrome, 6))
+        Q.append(cyl("disc", (0, 0.075, 0), 0.135, 0.006, steel, rot=(math.pi / 2, 0, 0), verts=64))
+        for k in range(5): a = 2 * math.pi * k / 5; Q.append(cyl("hole", (0.10 * math.cos(a), 0.079, 0.10 * math.sin(a)), 0.018, 0.004, blk, rot=(math.pi / 2, 0, 0), verts=16))
+        for k in range(36): a = 2 * math.pi * k / 36; Q.append(box("tread", (R * math.cos(a), 0, R * math.sin(a)), (0.008, w * 1.2, 0.022), blk, 0, rot=(0, -a, 0)))
+        WH.append((Q, x))
     # fork, bars, headlight
     top = (0.40, 0.98)
     for s in (-1, 1):
@@ -159,7 +173,9 @@ def motorcycle(name="moto", paint=(0.45, 0.03, 0.02), rider=True, lights=True):
         A(cyl("head", (x0 + dx * 0.27, 0, 0.46 + dz * 0.26), 0.07, 0.05, chrome, rot=(0, math.radians(a), 0)))
     A(tube("exh1", [(0.24, -0.06, 0.62), (0.36, -0.12, 0.50), (0.26, -0.17, 0.26), (-0.15, -0.18, 0.22), (-0.40, -0.18, 0.24)], 0.024, chrome)); A(rod("muffler", (-0.36, -0.18, 0.238), (-0.92, -0.18, 0.30), 0.045, chrome, 32))
     if rider: P += ride(name)
-    o = join(P, name); return o
+    o = join(P, name)
+    for Q, x in WH: wheel(Q, "whl_m", R, [(x, 0, R)], o)
+    return o
 
 def ride(name):
     """rider: helmet with visor, leather jacket, jeans, gloves, boots, lofted limbs in riding pose"""
@@ -220,8 +236,7 @@ def car(name, col=(0.08, 0.10, 0.14), taxi=False, lights=60, tail=10, toy=False,
     for s in (-1, 1):
         A(tube("apillar", [(1.12, s * 0.735, 0.935), (0.55, s * 0.665, 1.285), (0.18, s * 0.625, 1.415)], 0.026, paint)); A(tube("cpillar", [(-1.55, s * 0.735, 1.0), (-1.05, s * 0.655, 1.34), (-0.75, s * 0.63, 1.41)], 0.05, paint)); A(tube("rail", [(0.18, s * 0.625, 1.415), (-0.25, s * 0.63, 1.437), (-0.75, s * 0.63, 1.41)], 0.026, paint)); A(rod("bpillar", (-0.28, s * 0.795, 0.95), (-0.30, s * 0.635, 1.42), 0.03, blk))
         for x in (1.36, -1.33):
-            A(cyl("arch", (x, s * 0.80, 0.335), 0.385, 0.225, blk, rot=(math.pi / 2, 0, 0), verts=48)); A(cyl("tyre", (x, s * 0.82, 0.325), 0.325, 0.21, rub, rot=(math.pi / 2, 0, 0), verts=48)); A(cyl("rim", (x, s * 0.90, 0.325), 0.215, 0.06, rimm, rot=(math.pi / 2, 0, 0), verts=40)); A(cyl("rimin", (x, s * 0.925, 0.325), 0.17, 0.02, blk, rot=(math.pi / 2, 0, 0), verts=40))
-            for k in range(5): a = 2 * math.pi * k / 5; A(rod("sp", (x, s * 0.93, 0.325), (x + 0.19 * math.cos(a), s * 0.93, 0.325 + 0.19 * math.sin(a)), 0.022, rimm, 8))
+            A(cyl("arch", (x, s * 0.80, 0.335), 0.385, 0.225, blk, rot=(math.pi / 2, 0, 0), verts=48)); pass
         A(sphere("wing", (0.78, s * 0.98, 1.0), 0.10, paint, (0.6, 1.0, 0.72))); 
         for x in (0.62, -0.27, -1.10): A(box("seam", (x, s * 0.898, 0.62), (0.008, 0.02, 0.60), blk, 0))
         for x in (0.0, -0.86): A(box("handle", (x - 0.12, s * 0.915, 0.80), (0.17, 0.02, 0.026), chrome, 0.006))
@@ -232,7 +247,9 @@ def car(name, col=(0.08, 0.10, 0.14), taxi=False, lights=60, tail=10, toy=False,
         A(box("sign", (-0.25, 0, 1.52), (0.16, 0.52, 0.13), M("taxisign", (1, 0.9, 0.6), 0.4, emit=(1, 0.82, 0.45), es=5), 0.03))
         for s in (-1, 1):
             for k in range(22): A(box("chk", (1.05 - k * 0.1, s * 0.911, 0.70 + 0.028 * (k % 2)), (0.1, 0.016, 0.028), blk, 0))
-    return join(P, name)
+    o = join(P, name); Q = [cyl("tyre", (0, 0, 0), 0.325, 0.21, rub, rot=(math.pi / 2, 0, 0), verts=48), cyl("rim", (0, 0, 0), 0.215, 0.222, rimm, rot=(math.pi / 2, 0, 0), verts=40), cyl("rimin", (0, 0, 0), 0.17, 0.226, blk, rot=(math.pi / 2, 0, 0), verts=40)]
+    for k in range(5): a = 2 * math.pi * k / 5; Q += [rod("sp", (0, sy * 0.113, 0), (0.19 * math.cos(a), sy * 0.113, 0.19 * math.sin(a)), 0.022, rimm, 8) for sy in (-1, 1)]
+    wheel(Q, "whl_c", .325, [(x, sy * .83, .325) for x in (1.36, -1.33) for sy in (-1, 1)], o); return o
 
 # ------------------------------------------------------------------ the crossing
 def asphalt():
@@ -348,7 +365,7 @@ def crossing_set(parked=True, far=True):
     dk = M("pole", (0.02, 0.025, 0.024), 0.45, metal=0.6); rod("mast", (6.0, 22.4, 0), (6.0, 22.4, 6.2), .11, dk); tube("arm", [(6.0, 22.4, 5.9), (3.0, 22.4, 6.15), (-.6, 22.4, 6.25)], .06, dk)
     sig = signal((0.45, 22.2, 5.25), sc=1.45); signal((5.75, 22.15, 3.1), name="sig2")
     neon("HOTEL", (-9.2, 25.2, 14.2), 0, 1.5, (1.0, .10, .16), 8, True); neon("BAR", (9.0, 25.2, 6.2), 0, 1.1, (.10, .75, 1.0), 8); neon("OPEN 24H", (-13.4, 25.2, 4.35), 0, .8, (1.0, .45, .10), 7); neon("CAFE", (13.5, 25.2, 4.35), 0, .8, (1.0, .75, .30), 6)
-    glow = xrb.point((0.45, 20.6, 5.0), 0, (1, .05, .02), .15, "sigglow")
+    glow = xrb.point((0.45, 18.8, 2.6), 0, (1, .05, .02), .5, "sigglow")
     xrb.area((0, 24, 9), (math.radians(-52), 0, 0), 420, (1.0, .68, .40), 7, name="crossrim")   # street glow that rims whoever crosses
     if parked:
         c1 = car("pk_a", (.05, .07, .11), lights=.6, tail=.5); c1.location = (4.0, 33, 0); c1.rotation_euler = (0, 0, math.pi / 2)
@@ -367,8 +384,7 @@ def cockpit(cx=-0.0):
     glow = mat("cluster", (.02, .03, .04), .4, emit=(.35, .75, 1.0), es=1.4); 
     for s in (-1, 1): torus("dial", (cx + s * .075, .515, .945), .036, .0022, glow, rot=(math.radians(72), 0, 0))
     pil = M("pillar", (.028, .027, .027), .8, sheen=.3); loft("Apillar", [(cx - .74, .92, .90), (cx - .60, .62, 1.28), (cx - .50, .36, 1.56)], [(.055, .045)] * 3, pil, 18, 8)
-    box("header", (cx + .2, .30, 1.69), (2.0, .34, .07), pil, .03); 
-    box("mirror", (cx + .27, .50, 1.50), (.25, .035, .075), M("mirb", (.012, .012, .012), .35), .02); rod("mstem", (cx + .27, .51, 1.52), (cx + .27, .50, 1.66), .009, trim)
+    box("header", (cx + .2, .30, 1.86), (2.0, .34, .07), pil, .03); 
     rod("wiper", (cx - .30, .885, .965), (cx + .33, .86, 1.0), .006, trim)
     a1 = xrb.area((cx, .15, 1.50), (math.radians(28), 0, 0), 1.6, (.45, .65, 1.0), .5, name="fill_in"); a1.visible_camera = False; xrb.point((cx, .50, .905), .35, (.35, .75, 1.0), .03, "dialglow"); xrb.point((cx + .45, .42, .80), .6, (1.0, .55, .25), .05, "console")
     return w
@@ -381,12 +397,12 @@ def hand(t, s=1.0):
     return Vector((.006 * math.sin(t * 1.1 + .4), 0, .004 * math.sin(t * 1.7))) * s
 
 def lightbeam(parent, loc, e, name="beam", col=(1.0, .9, .72), ang=42):
-    L = xrb.spot((0, 0, 0), (math.radians(90 - 5), 0, math.radians(-90)), e, col, ang, .6, .05, name); L.parent = parent; L.location = loc; return L
+    L = xrb.spot((0, 0, 0), (math.radians(90 - 5), 0, math.radians(-90)), e, col, ang, 1.0, .05, name); L.parent = parent; L.location = loc; return L
 
 def drive(o, n, fps, x0, v, t0, y, sx=1, z=0.0, keep=None):
     """constant speed crossing: position is linear in time by physics (linear keys on purpose)"""
     for f in range(0, n + 2):
-        t = (f - 1) / fps; kf(o, f, location=(x0 + sx * v * (t - t0), y, z + .004 * math.sin(t * 23)))
+        t = (f - 1) / fps; kf(o, f, location=(x0 + sx * v * (t - t0), y, z + .004 * math.sin(t * 23)), rotation_euler=(math.radians(.7) * math.sin(t * 2.1), 0, math.pi if sx < 0 else 0)); roll(o, f, v * (t - t0))
 
 def anim_k1(fps, n):
     """0.0-5.3 POV: red light; two cars and, in plain sight, a motorcycle cross; green; nobody there."""
@@ -395,27 +411,28 @@ def anim_k1(fps, n):
 def _pov(fps, n, green, moto_t0, cars=(), moto_v=6.0, push=.10, echo=False):
     sig, glow = crossing_set(); cockpit()
     R, A_, G = sig; f = lambda t: 1 + t * fps
-    key_es(R, [(1, 14), (f(green), 14), (f(green) + 2, .05)]); key_es(G, [(1, .05), (f(green), .05), (f(green) + 2, 9)]); key_es(A_, [(1, .05)])
-    for k, seq in enumerate(([(1, 14), (f(green), 14), (f(green) + 2, .05)], [(1, .05)], [(1, .05), (f(green), .05), (f(green) + 2, 9)])): key_es(bpy.data.materials[f"sig2_l{k}"], seq)
-    for t, e, c in ((0, 330, (1, .05, .02)), (green, 330, (1, .05, .02)), (green + .07, 300, (.05, 1, .45))): glow.data.energy = e; glow.data.keyframe_insert("energy", frame=f(t)); glow.data.color = c; glow.data.keyframe_insert("color", frame=f(t))
+    key_es(R, [(1, 4.2), (f(green), 4.2), (f(green) + 2, .05)]); key_es(G, [(1, .05), (f(green), .05), (f(green) + 2, 3.4)]); key_es(A_, [(1, .05)])
+    for k, seq in enumerate(([(1, 4.2), (f(green), 4.2), (f(green) + 2, .05)], [(1, .05)], [(1, .05), (f(green), .05), (f(green) + 2, 3.4)])): key_es(bpy.data.materials[f"sig2_l{k}"], seq)
+    for t, e, c in ((0, 60, (1, .04, .02)), (green, 60, (1, .04, .02)), (green + .07, 60, (.05, 1, .45))): glow.data.energy = e; glow.data.keyframe_insert("energy", frame=f(t)); glow.data.color = c; glow.data.keyframe_insert("color", frame=f(t))
     mo = motorcycle(); lightbeam(mo, (.62, 0, .90), 900); drive(mo, n, fps, -6.3, moto_v, moto_t0, 13.4); mo.rotation_euler = (0, 0, 0)
     cs = [car("x_a", (.35, .36, .38), lights=70, tail=14), car("x_b", (.02, .06, .16), lights=70, tail=14)]
     for c, (tt, v, t0, sx) in zip(cs, cars): c.rotation_euler = (0, 0, math.pi); drive(c, n, fps, 8.2, v, t0, 17.6, sx=-1); lightbeam(c, (2.4, .55, .68), 500); lightbeam(c, (2.4, -.55, .68), 500)
-    tgt = empty("aim", (0.10, 16, 2.75)); cam = xrb.camera((0, -.10, 1.225), tgt, lens=28, fstop=None); cam.data.dof.use_dof = True; cam.data.dof.focus_object = None; cam.data.dof.focus_distance = 17; cam.data.dof.aperture_fstop = 5.0; cam.data.clip_start = .02
+    tgt = empty("aim", (0.10, 16, 2.75)); cam = xrb.camera((0, -.10, 1.30), tgt, lens=28, fstop=None); cam.data.dof.use_dof = True; cam.data.dof.focus_object = None; cam.data.dof.focus_distance = 17; cam.data.dof.aperture_fstop = 9.0; cam.data.clip_start = .02
     for q in range(0, n + 2):
-        t = (q - 1) / fps; u = t / ((n - 1) / fps); kf(cam, q, location=Vector((0, -.10 + push * u, 1.225)) + hand(t)); kf(tgt, q, location=(0.10 + .10 * math.sin(t * .8), 16, 2.75 - .10 * ease(u)))
+        t = (q - 1) / fps; u = t / ((n - 1) / fps); kf(cam, q, location=Vector((0, -.10 + push * u, 1.30)) + hand(t)); x_ = -6.3 + moto_v * (t - moto_t0); g = ss(moto_t0 - .2, moto_t0 + 1.0, t) * (1 - ss(moto_t0 + 2.3, moto_t0 + 3.6, t)) if echo else 0
+        kf(tgt, q, location=(0.10 + .10 * math.sin(t * .8) + .16 * g * max(-4, min(4, x_)), 16, 2.75 - .10 * ease(u) - .55 * g))
     return dict(exposure=0.40, bounces=3)
 
 def anim_hero(fps, n):
     """11.05-14.4: low by the kerb: the motorcycle comes toward us and passes, headlight on; the camera pans with it."""
     crossing_set(); mo = motorcycle(); lightbeam(mo, (.62, 0, .90), 700)
-    x0, x1 = -9.0, 0.7
+    x0, x1 = -14.2, .2
     for f in range(0, n + 2):
-        u = (f - 1) / (n - 1); x = x0 + (x1 - x0) * u; kf(mo, f, location=(x, 13.4, .004 * math.sin(f * .9)))
+        u = (f - 1) / (n - 1); x = x0 + (x1 - x0) * u; kf(mo, f, location=(x, 13.4, .006 * math.sin(f * .55)), rotation_euler=(math.radians(1.1) * math.sin(f * .07), math.radians(.35) * math.sin(f * .31), 0)); roll(mo, f, x - x0)
     xrb.area((4.5, 8.5, 4.5), (math.radians(55), 0, math.radians(35)), 160, (.45, .65, 1.0), 3, name="moon"); xrb.area((-6, 20, 5), (math.radians(-60), 0, math.radians(-20)), 260, (1.0, .62, .32), 3, name="warmrim")
-    tgt = empty("aim", (0, 0, 0)); cam = xrb.camera((4.2, 10.6, .62), tgt, lens=38, fstop=None); cam.data.dof.use_dof = True; fo = empty("fo", (0, 0, 0)); cam.data.dof.focus_object = fo; cam.data.dof.aperture_fstop = .9
+    tgt = empty("aim", (0, 0, 0)); cam = xrb.camera((5.0, 10.0, .62), tgt, lens=42, fstop=None); cam.data.dof.use_dof = True; fo = empty("fo", (0, 0, 0)); cam.data.dof.focus_object = fo; cam.data.dof.aperture_fstop = .9
     for f in range(0, n + 2):
-        u = (f - 1) / (n - 1); x = x0 + (x1 - x0) * u; kf(tgt, f, location=(x + .15, 13.4, 1.02 + .25 * (1 - u))); kf(fo, f, location=(x + .3, 13.2, 1.0)); kf(cam, f, location=(4.2 + .5 * u, 10.6 - .5 * u, .62 + .12 * u))
+        u = (f - 1) / (n - 1); x = x0 + (x1 - x0) * u; kf(tgt, f, location=(x + .15, 13.4, 1.02 + .25 * (1 - u))); kf(fo, f, location=(x + .3, 13.2, 1.0)); kf(cam, f, location=(5.0 + .6 * u, 10.0 - .4 * u, .62 + .12 * u))
     return dict(exposure=0.45, bounces=4)
 
 # ------------------------------------------------------------------ the study: 100 pairs of headlights
@@ -430,40 +447,38 @@ def _toy_paint(m, cols):
         e = r.color_ramp.elements[i] if i < 2 else r.color_ramp.elements.new(i / len(cols)); e.position = i / len(cols); e.color = (*c, 1)
     nt.links.new(oi.outputs["Random"], r.inputs[0])
     # a car that 'did not see it' goes dark as a whole: paint and its faint self-glow follow the same switch as the headlights
-    sp = nt.nodes.new("ShaderNodeSeparateColor"); nt.links.new(oi.outputs["Color"], sp.inputs[0]); mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = .05; nt.links.new(sp.outputs[0], mr.inputs[0])
+    sp = nt.nodes.new("ShaderNodeSeparateColor"); nt.links.new(oi.outputs["Color"], sp.inputs[0]); mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = .012; nt.links.new(sp.outputs[0], mr.inputs[0])
     mx = nt.nodes.new("ShaderNodeVectorMath"); mx.operation = "SCALE"; nt.links.new(r.outputs[0], mx.inputs[0]); nt.links.new(mr.outputs[0], mx.inputs["Scale"]); nt.links.new(mx.outputs[0], b.inputs["Base Color"]); nt.links.new(mx.outputs[0], b.inputs["Emission Color"]); mu = nt.nodes.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; mu.inputs[1].default_value = .55; nt.links.new(sp.outputs[0], mu.inputs[0]); nt.links.new(mu.outputs[0], b.inputs["Emission Strength"])
 
 T7 = 17.70                                   # clip start on the film clock (seconds)
 def anim_lot(fps, n):
     """17.7-29.0: one hundred little cars look at one motorcycle. 65 go dark. A taxi on the same spot: 31. Then both, side by side."""
-    xrb.world((.006, .010, .020), 1); fl = mat("floor", (.012, .014, .019), .16, spec=.6, bump=.04, bscale=3); box("floor", (0, 30, -.05), (900, 900, .1), fl, 0)
+    xrb.world((.0012, .002, .004), 1); fl = mat("floor", (.012, .014, .019), .16, spec=.6, bump=.04, bscale=3); box("floor", (0, 30, -.05), (900, 900, .1), fl, 0)
     c0 = car("toy", (.2, .2, .2), lights=1, tail=.6, toy=True, eyes=1.9); _toy_heads(bpy.data.materials["toy_head"], 30)
-    _toy_paint(bpy.data.materials["toy_paint"], [(.30, .04, .03), (.04, .09, .22), (.42, .42, .42), (.05, .16, .13), (.30, .20, .05), (.10, .10, .12), (.24, .27, .32)])
+    _toy_paint(bpy.data.materials["toy_paint"], [(.62, .60, .55), (.58, .58, .56)])
     cs = []; rg = random.Random(62)
     for r in range(10):
-        for c in range(10): q = inst(c0, f"toy{r}_{c}", ((c - 4.5) * 2.42, 11.5 + r * 4.9, 0), -math.pi / 2); cs.append((r, c, q))
-    c0.location = (0, -400, 0); order = cs[:]; rg.shuffle(order); off65 = {q.name for *_, q in order[:65]}; order2 = cs[:]; rg.shuffle(order2); off31 = {q.name for *_, q in order2[:31]}
+        for c in range(10): q = inst(c0, f"toy{r}_{c}", ((c - 4.5) * 2.36, 11.5 + r * 4.9, 0), -math.pi / 2); cs.append((r, c, q))
+    c0.location = (0, -400, 0); order = cs[:]; rg.shuffle(order); off65 = {q.name for *_, q in order[:65]}; order2 = cs[:]; rg.shuffle(order2); off31 = {q.name for *_, q in order2[:31]}; assert len(cs) == 100 and len(off65) == 65 and len(off31) == 31
     F = lambda T: 1 + (T - T7) * fps
     for r, c, q in cs:
-        d1 = 20.05 + rg.random() * .95; back = 21.75 + .3 * rg.random(); d2 = 23.35 + rg.random() * .85
+        d1 = 19.65 + rg.random() * .85; back = 21.95 + .3 * rg.random(); d2 = 23.30 + rg.random() * .75
         K = [(1, 1)]; 
         if q.name in off65: K += [(F(d1), 1), (F(d1) + 5, .0), (F(back), .0), (F(back) + 6, 1)]
         if q.name in off31: K += [(F(d2), 1), (F(d2) + 5, 0)]
         for f, v in K: q.color = (v, v, v, 1); q.keyframe_insert("color", frame=f)
     # one spot, one light: the motorcycle, then a taxi rolls onto the very same spot, then both side by side
     disc = cyl("disc", (0, 0, .10), 5.2, .20, mat("discm", (.05, .055, .065), .3, metal=.5), verts=128); ring = torus("ringl", (0, 0, .20), 5.12, .03, M("mint", MINT, .4, emit=MINT, es=5), seg=128, ms=8)
-    mo = motorcycle("tmoto", paint=(.75, .42, .02)); mo.scale = (1.7,) * 3; tx = car("taxi", (.75, .42, .02), taxi=True, lights=30, tail=4, toy=True); lightbeam(mo, (.62, 0, .9), 500); lightbeam(tx, (2.4, 0, .7), 700)
-    H0 = math.radians(152)                        # both face left, a little toward the camera
+    mo = motorcycle("tmoto", paint=(.75, .42, .02)); bpy.data.materials['jacket'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.42, .30, .10, 1); mo.scale = (1.95,) * 3; tx = car("taxi", (.75, .42, .02), taxi=True, lights=30, tail=4, toy=True); tx.scale = (.86,) * 3; lightbeam(mo, (.62, 0, .9), 500); lightbeam(tx, (2.4, 0, .7), 700)
+    H0 = math.radians(180)                        # both face left, a little toward the camera
     for f in range(0, n + 2):
         T = T7 + (f - 1) / fps
-        go = ((max(0, T - 21.10)) ** 2 * 11) if T < 23 else 40; bk = 1 - ss(25.55, 27.0, T)
-        if T < 24: mx, my, mr = -go * .95, -.05 * go, H0 + math.radians(10) * ss(21.1, 21.9, T)
-        else: mx, my, mr = -2.55 - 17 * bk, -.2 - 1.2 * bk, math.radians(28 + 0 * bk)
-        kf(mo, f, location=(mx, my, .20), rotation_euler=(0, 0, mr))
-        en = 1 - ss(21.35, 22.75, T); sh = ss(25.6, 26.9, T); kf(tx, f, location=(26 * en + 2.0 * sh, 1.6 * en + .1 * sh, .20), rotation_euler=(0, 0, H0 + math.radians(8) * en))
+        go = (max(0, T - 21.45)) ** 2 * 11 if T < 23.6 else 40; bk = 1 - ss(25.45, 27.0, T); d = Vector((math.cos(H0), math.sin(H0), 0))
+        p = d * go if T < 24 else -d * (2.35 + 20 * bk) + Vector((0, 0, 0)); kf(mo, f, location=(p.x, p.y, .20), rotation_euler=(math.radians(.6) * math.sin(T * 2), 0, H0)); roll(mo, f, (go if T < 24 else -20 * bk) / 1.95)
+        en = 1 - ss(21.55, 22.85, T); q_ = -d * 26 * en + d * 2.75 * ss(25.2, 26.5, T); kf(tx, f, location=(q_.x, q_.y, .20), rotation_euler=(0, 0, H0)); roll(tx, f, (26 * (1 - en) + 2.75 * ss(25.2, 26.5, T)) / .86)
     xrb.spot((0, -3.2, 13), (math.radians(13), 0, 0), 5200, (1.0, .90, .78), 52, .4, .4, "key"); xrb.area((-9, -8, 7), (math.radians(55), 0, math.radians(-48)), 420, (.5, .68, 1.0), 4, name="cool"); xrb.area((0, 78, 26), (math.radians(-60), 0, 0), 2400, (.42, .62, 1.0), 34, name="back"); xrb.area((0, 34, 30), (0, 0, 0), 900, (.50, .66, 1.0), 40, name="sky")
     tgt = empty("aim", (0, 0, 0)); cam = xrb.camera((0, 0, 0), tgt, lens=30, fstop=None); cam.data.dof.use_dof = True; fo = empty("fo", (0, 0, 0)); cam.data.dof.focus_object = fo; cam.data.dof.aperture_fstop = .45
-    A_, B_, C_ = ((-3.0, -9.2, 5.2), (0, 4.5, 1.0), (0, 2, 1.0)), ((.4, -13.8, 23.4), (0, 17.4, 0), (0, 19, .5)), ((0, -13.6, 3.6), (0, .4, 1.6), (0, 0, 1.4))
+    A_, B_, C_ = ((-3.0, -9.2, 5.2), (0, 4.5, 1.0), (0, 2, 1.0)), ((.4, -17.2, 27.0), (0, 16.6, 0), (0, 19, .5)), ((0, -13.6, 3.6), (0, .4, 1.6), (0, 0, 1.4))
     for f in range(0, n + 2):
         T = T7 + (f - 1) / fps; u, w = ease((T - 17.2) / 5.2), ease((T - 23.4) / 5.6)
         for o, i in ((cam, 0), (tgt, 1), (fo, 2)): kf(o, f, location=Vector(A_[i]).lerp(Vector(B_[i]), u).lerp(Vector(C_[i]), w))
@@ -499,14 +514,13 @@ def anim_filter(fps, n):
     import chimera
     xrb.world((.004, .008, .016), 1); rd = mat("belt", (.022, .024, .028), .32, bump=.12, bscale=40, spec=.5); ed = M("mint", MINT, .4, emit=MINT, es=5)
     V = 5.2; GY = 15.0; HY0, HY1 = 8.4, 12.6; HW = 1.15           # belt speed, gate, trapdoor (centre lane)
-    box("beltA", (0, -14 + (HY0 + 14) / 2 - .0, -.2), (10.6, HY0 + 14, .4), rd, .03); box("beltB", (0, (HY1 + 90) / 2, -.2), (10.6, 90 - HY1, .4), rd, .03)
-    for s in (-1, 1): box("beltS", (s * (5.3 + HW) / 2, (HY0 + HY1) / 2, -.2), (5.3 - HW, HY1 - HY0, .4), rd, 0); box("edge", (s * 5.32, 13, .02), (.05, 54, .05), M("edgel", MINT, .4, emit=MINT, es=2.2), 0)
+    box("beltA", (0, (HY0 - 40) / 2, -.2), (10.6, HY0 + 40, .4), rd, .03); box("beltB", (0, (HY1 + 44) / 2, -.2), (10.6, 44 - HY1, .4), rd, .03)
+    for s in (-1, 1): box("beltS", (s * (5.3 + HW) / 2, (HY0 + HY1) / 2, -.2), (5.3 - HW, HY1 - HY0, .4), rd, 0); box("edge", (s * 5.32, 2, .02), (.05, 84, .05), M("edgel", MINT, .4, emit=MINT, es=2.2), 0)
     ln = M("roadpaint", (.62, .62, .58), .55, bump=.3, bscale=30); dash = []
     for s in (-1, 1):
-        for k in range(16):
-            y = -14 + k * 3.4
-            if not (HY0 - 1.8 < y < HY1 + .1): dash.append(box("dl", (s * 1.75, y + .8, .006), (.14, 1.7, .012), ln, 0))
-    join(dash, "dashes")
+        for k in range(40): dash.append(box("dl", (s * 1.75, -94 + k * 3.4, .006), (.14, 1.7, .012), ln, 0))
+    da = join(dash, "dashes")
+    for f in range(0, n + 2): kf(da, f, location=(0, V * (f - 1) / fps, 0))
     # trapdoor leaves (hinged at the sides)
     leaves = []
     for s in (-1, 1): h = empty(f"hinge{s}", (s * HW, 0, 0)); lf = box("leaf", (-s * HW / 2, (HY0 + HY1) / 2, -.10), (HW - .02, HY1 - HY0 - .04, .16), rd, .01); lf.parent = h; e = box("leafedge", (-s * (HW - .03), (HY0 + HY1) / 2, -.0), (.03, HY1 - HY0 - .1, .02), ed, 0); e.parent = h; leaves.append((s, h))
@@ -516,32 +530,50 @@ def anim_filter(fps, n):
     box("beam", (0, GY, 5.45), (12, .9, .6), fr, .08); box("tubeH", (0, GY, 5.10), (10.7, .10, .06), ed, .02); 
     for s in (-1, 1): xrb.area((s * 2.6, GY, 5.0), (0, 0, 0), 330, MINT, 1.2, "RECTANGLE", 4.8, "scanl").rotation_euler = (0, 0, math.pi / 2)
     # the brain at the end of the road
-    root, hemis = chimera.brain((0, 0, 0), 1.0); root.scale = (46,) * 3; root.location = (0, 40, 11.9); root.rotation_euler = (math.radians(-8), 0, 0); cyl("ped", (0, 40, 6.2), 4.2, 1.0, fr, verts=96); torus("pedr", (0, 40, 6.72), 4.25, .06, ed, seg=128)
-    xrb.area((-11, 27, 20), (math.radians(52), 0, math.radians(-38)), 6500, (1.0, .82, .70), 5, name="brainkey"); xrb.area((11, 50, 17), (math.radians(-62), 0, math.radians(148)), 6500, MINT, 6, name="brainrim"); inner = xrb.point((0, 33.0, 8.6), 260, MINT, 1.2, "braing")
+    root, hemis = chimera.brain((0, 0, 0), 1.0); root.scale = (50,) * 3; root.location = (0, 44, 6.2)
+    for o in bpy.data.objects:
+        if o.name.startswith(("cerebellum", "stem")): o.hide_render = True
+    mouth = torus("mouth", (0, 35.6, .2), 5.6, .10, ed, rot=(math.pi / 2, 0, 0), seg=128); hole = cyl("mouthin", (0, 37.0, .2), 5.5, 2.4, mat("dark", (.002, .01, .009), .9), rot=(math.pi / 2, 0, 0), verts=96)
+    xrb.area((-11, 26, 18), (math.radians(52), 0, math.radians(-36)), 7000, (1.0, .82, .70), 5, name="brainkey"); xrb.area((12, 54, 13), (math.radians(-70), 0, math.radians(148)), 7000, MINT, 6, name="brainrim"); inner = xrb.point((0, 33.0, 3.2), 200, MINT, 1.0, "braing")
+    # the iris: the road comes out of an eye
+    im = mat("irisx", (.02, .10, .10), .45, coat=.4); nt = im.node_tree; bb = nt.nodes["Principled BSDF"]; tc = nt.nodes.new("ShaderNodeTexCoord"); sx_ = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Object"], sx_.inputs[0]); at = nt.nodes.new("ShaderNodeMath"); at.operation = "ARCTAN2"; nt.links.new(sx_.outputs[1], at.inputs[0]); nt.links.new(sx_.outputs[0], at.inputs[1])
+    ln_ = nt.nodes.new("ShaderNodeVectorMath"); ln_.operation = "LENGTH"; nt.links.new(tc.outputs["Object"], ln_.inputs[0]); cb = nt.nodes.new("ShaderNodeCombineXYZ"); m1 = nt.nodes.new("ShaderNodeMath"); m1.operation = "MULTIPLY"; m1.inputs[1].default_value = 30; nt.links.new(at.outputs[0], m1.inputs[0]); m2 = nt.nodes.new("ShaderNodeMath"); m2.operation = "MULTIPLY"; m2.inputs[1].default_value = .16; nt.links.new(ln_.outputs["Value"], m2.inputs[0]); nt.links.new(m1.outputs[0], cb.inputs[0]); nt.links.new(m2.outputs[0], cb.inputs[1])
+    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.6; nz.inputs["Detail"].default_value = 8; nz.inputs["Distortion"].default_value = .4; nt.links.new(cb.outputs[0], nz.inputs[0]); rp = nt.nodes.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].position = .36; rp.color_ramp.elements[0].color = (.004, .03, .04, 1); rp.color_ramp.elements[1].position = .68; rp.color_ramp.elements[1].color = (.55, .95, .80, 1); e_ = rp.color_ramp.elements.new(.5); e_.color = (.03, .30, .30, 1); nt.links.new(nz.outputs["Fac"], rp.inputs[0]); nt.links.new(rp.outputs[0], bb.inputs["Base Color"]); nt.links.new(rp.outputs[0], bb.inputs["Emission Color"]); bb.inputs["Emission Strength"].default_value = .55
+    Vv, Ff = [], []; N_ = 192; K_ = 14
+    for i in range(N_):
+        for j in range(K_ + 1): r_ = 5.9 + (12.5 - 5.9) * j / K_; a_ = 2 * math.pi * i / N_; Vv.append((r_ * math.cos(a_), r_ * math.sin(a_), -.9 * math.sin(math.pi * j / K_) + .05 * math.sin(a_ * 60)))
+    for i in range(N_):
+        for j in range(K_): i2 = (i + 1) % N_; Ff.append((i*(K_+1)+j, i2*(K_+1)+j, i2*(K_+1)+j+1, i*(K_+1)+j+1))
+    iris = mesh("iris", Vv, Ff, [im], sm=True); iris.rotation_euler = (math.pi / 2, 0, 0); iris.location = (0, -12, 1.6); scl = torus("limbus", (0, -12, 1.6), 13.2, .9, mat("limb", (.01, .02, .022), .5), rot=(math.pi / 2, 0, 0), seg=128)
     # traffic: side lanes = expected cars; centre lane = everything else
     A = [car("f_a", (.05, .10, .22), lights=22, tail=12), car("f_b", (.30, .04, .03), lights=22, tail=12), car("f_c", (.34, .35, .37), lights=22, tail=12), car("f_d", (.75, .42, .02), taxi=True, lights=22, tail=12, toy=True)]; cone, hyd, mail = _props(); mo = motorcycle(rider=False); lightbeam(mo, (.62, 0, .9), 260)
     rg = random.Random(3); mv = []
     for s in (-1, 1):
-        for k in range(9): mv.append((inst(A[(k * (2 if s > 0 else 3) + (s > 0)) % 4], f"flow{s}_{k}", (0, 0, 0), math.pi / 2), s * 3.5, 27 - k * 6.4 - (1.6 if s > 0 else 0)))
+        for k in range(11): mv.append((inst(A[(k * (2 if s > 0 else 3) + (s > 0)) % 4], f"flow{s}_{k}", (0, 0, 0), math.pi / 2), s * 3.5, 27 - k * 6.4 - (1.6 if s > 0 else 0)))
     for a in A: a.location = (0, -500, 0)
     kfr = lambda T: 1 + (T - T11) * fps
     for f in range(0, n + 2):
         t = (f - 1) / fps
-        for o, x, y0 in mv: y = y0 + V * t; kf(o, f, location=(x, y, 0))
+        for o, x, y0 in mv: y = y0 + V * t; kf(o, f, location=(x, min(y, 44), 0 if y < 40 else -80)); roll(o, f, V * t)
+        inner.data.energy = 160 + 900 * sum(math.exp(-((y0 + V * t - 35.5) / 1.6) ** 2) for _, _, y0 in mv); inner.data.keyframe_insert("energy", frame=f)
     # what drops, and when it reaches the middle of the doors (film clock)
-    D = [(cone, 35.05, .0), (mail, 36.10, .5), (hyd, 37.10, 1.0), (mo, 38.45, 0)]; yc = (HY0 + HY1) / 2; opens = [d[1] for d in D]
+    mail.location = (0, -500, 0); D = [(cone, 35.55, .0), (hyd, 36.95, 1.0), (mo, 38.45, 0)]; yc = (HY0 + HY1) / 2; opens = [d[1] for d in D]
     for i, (o, Td, ph) in enumerate(D):
         rz = math.pi / 2 if o is mo else 0
         for f in range(0, n + 2):
             T = T11 + (f - 1) / fps; dt = T - Td; y = yc + V * min(dt, 0) + (V * .55 * max(dt, 0) if dt > 0 else 0); fall = max(0, dt - .02); z = -.5 * 9.8 * fall ** 2
+            if o is mo: roll(o, f, V * (T - T11))
             y = min(y, HY1 - (1.0 if o is mo else .5)); kf(o, f, location=(0, y, max(z, -40)), rotation_euler=((-.9 if o is mo else -1.6) * fall * (1 + ph), .5 * ph * fall, rz) if o is not mo else (0, 1.0 * fall, rz))
     for f in range(0, n + 2):
         T = T11 + (f - 1) / fps; op = max(ss(q - .16, q + .04, T) * (1 - ss(q + (.48 if q < 38 else 2), q + (.72 if q < 38 else 3), T)) for q in opens)
         for s, h in leaves: kf(h, f, rotation_euler=(0, -s * math.radians(88) * op, 0))
     xrb.area((0, -8, 12), (math.radians(28), 0, 0), 1500, (.62, .74, 1.0), 6, name="front"); xrb.point((0, yc, -3), 90, (1.0, .35, .10), .8, "pit")
     tgt = empty("aim", (0, 0, 0)); cam = xrb.camera((0, 0, 0), tgt, lens=28, fstop=None); cam.data.dof.use_dof = True; fo = empty("fo", (0, 0, 0)); cam.data.dof.focus_object = fo; cam.data.dof.aperture_fstop = .5
-    K = [(32.95, (1.6, -9.0, 3.4), (0, 14, 3.2), (0, 6, 1)), (35.0, (2.1, -6.6, 6.3), (0, 13.5, 2.6), (0, 10, .5)), (37.2, (1.5, -2.2, 7.4), (0, 12.5, 1.4), (0, 10.5, 0)), (39.4, (.7, 2.4, 6.6), (0, 11.0, -.6), (0, 10.5, 0))]
-    path(cam, tgt, fo, K, T11, fps, n); return dict(exposure=0.35, bounces=4)
+    A_, B_, C_ = ((.2, -37.5, 3.4), (0, 4, 3.0), (0, -12, 1)), ((1.4, -4.6, 6.4), (0, 13.4, 1.8), (0, 10.5, 0)), ((.7, 2.2, 6.7), (0, 11.0, -.5), (0, 10.5, 0))
+    for f in range(0, n + 2):
+        T = T11 + (f - 1) / fps; u, w = ease((T - 31.6) / 6.0), ease((T - 34.8) / 6.6)
+        for o, i in ((cam, 0), (tgt, 1), (fo, 2)): kf(o, f, location=Vector(A_[i]).lerp(Vector(B_[i]), u).lerp(Vector(C_[i]), w))
+    return dict(exposure=0.35, bounces=4)
 
 def anim_fall(fps, n):
     """39.3-44.75: under the road: the motorcycle falls away, headlight still on, while the square of light above it closes."""
@@ -550,7 +582,10 @@ def anim_fall(fps, n):
     for s in (-1, 1): box("shx", (s * (W + .3), 0, -25), (.6, 2 * W + 1.2, 70), wm, 0); box("shy", (0, s * (W + .3), -25), (2 * W, .6, 70), wm, 0)
     for k in range(9): z = 7 - k * 7.5; [box("ringx", (s * (W - .03), 0, z), (.06, 2 * W, .05), ed, 0) for s in (-1, 1)]; [box("ringy", (0, s * (W - .03), z), (2 * W, .06, .05), ed, 0) for s in (-1, 1)]
     mo = motorcycle(rider=False); lightbeam(mo, (.62, 0, .9), 900); hs = []
-    sky = box("above", (0, 0, 14), (12, 12, .1), M("above", (1, 1, 1), .5, emit=(.30, .66, .85), es=.55), 0); xrb.area((0, 0, 10.5), (0, 0, 0), 1100, (.70, .85, 1.0), 6, name="skyl")
+    import chimera; br, _ = chimera.brain((0, 0, 0), 1.0); br.scale = (34,) * 3; br.location = (1.2, 2.5, 27); br.rotation_euler = (math.radians(20), 0, math.radians(15)); xrb.area((-9, -6, 20), (math.radians(125), 0, math.radians(-50)), 2600, (1, .84, .72), 6, name="bk"); xrb.area((10, 9, 22), (math.radians(110), 0, math.radians(130)), 2200, MINT, 6, name="bm")
+    cv = car("over", (.30, .04, .03), lights=22, tail=12); cv.rotation_euler = (0, 0, math.pi / 2)
+    for f in range(0, n + 2): t = (f - 1) / fps; kf(cv, f, location=(-2.2, -9 + 9.0 * t, 11.1)); roll(cv, f, 9.0 * t)
+    xrb.area((0, 0, 10.5), (0, 0, 0), 1100, (.70, .85, 1.0), 6, name="skyl")
     for s in (-1, 1): h = empty(f"dh{s}", (s * W, 0, 10.8)); b = box("door", (-s * W / 2, 0, 0), (W, 2 * W, .2), wm, .02); b.parent = h; hs.append((s, h))
     p = empty("mp", (0, 0, 0)); mo.parent = p; mo.location = (0, 0, -.55)
     tot = (n - 1) / fps
@@ -558,7 +593,7 @@ def anim_fall(fps, n):
         t = (f - 1) / fps; z = 5.2 - 1.55 * t - .42 * t * t; kf(p, f, location=(.25 * math.sin(t * .7), 0, z), rotation_euler=(.35 + .30 * t, -.55 + .22 * t, .6 + .42 * t))
         c = ss(1.6, 4.6, t)
         for s, h in hs: kf(h, f, rotation_euler=(0, -s * math.radians(84) * (1 - c), 0))
-    xrb.area((3, -3, -8), (math.radians(150), 0, math.radians(40)), 260, (1.0, .50, .22), 2.5, name="under"); 
+    xrb.area((3, -3, -8), (math.radians(150), 0, math.radians(40)), 420, (1.0, .50, .22), 2.5, name="under"); 
     tgt = empty("aim", (0, 0, 0)); cam = xrb.camera((0, 0, 0), tgt, lens=26, fstop=None); cam.data.dof.use_dof = True; cam.data.dof.focus_object = p; cam.data.dof.aperture_fstop = .8
     for f in range(0, n + 2):
         t = (f - 1) / fps; z = 5.2 - 1.55 * t - .42 * t * t; kf(cam, f, location=(1.9 - .25 * t, -2.3 + .22 * t, z - 5.6 + .35 * t)); kf(tgt, f, location=(0, 0, z + .3))
@@ -566,4 +601,25 @@ def anim_fall(fps, n):
 
 def anim_echo(fps, n):
     """44.7-53.1: the same crossing, the same red light; this time the eye is looking FOR it. The motorcycle rides by, then green."""
-    return _pov(fps, n, green=7.55, moto_t0=4.55, cars=((.9, 7.4, -1.0, -1), (3.0, 7.0, 2.6, -1)), moto_v=5.0, push=.13, echo=True)
+    return _pov(fps, n, green=30, moto_t0=3.55, cars=((.9, 7.4, .1, -1), (3.0, 7.0, 1.9, -1)), moto_v=3.9, push=.13, echo=True)
+
+# ------------------------------------------------------------------ X-ray pass: the same shot, only the motorcycle, as Mint light on black
+def _xray(shot, fps, n):
+    kw = shot(fps, n); sc = bpy.context.scene; m = xrb.xray_mat("xr_over", (.30, 1.0, .86), 2.2); xrb.world((0, 0, 0), 0)
+    for o in sc.objects:
+        if o.type in ("MESH", "FONT", "CURVE", "LIGHT") and o.name != "moto" and not (o.parent and o.parent.name == "moto"): o.hide_render = True
+    for q in [bpy.data.objects["moto"]] + [c for c in bpy.data.objects["moto"].children if c.type == "MESH"]:
+        for i in range(len(q.data.materials)): q.data.materials[i] = m
+    sc.camera.data.dof.use_dof = False; sc.cycles.transparent_max_bounces = 24; return dict(exposure=0.0, bounces=2)
+
+def anim_k1x(fps, n): return _xray(anim_k1, fps, n)
+def anim_echox(fps, n): return _xray(anim_echo, fps, n)
+
+def anim_refl(fps, n):
+    """what the cornea of eye2 reflects: the same junction, closer, so the motorcycle can be recognised inside a pupil"""
+    crossing_set(); mo = motorcycle(paint=(.75, .06, .03)); L = lightbeam(mo, (.62, 0, .9), 900); bpy.data.materials["moto_lens"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 160
+    bpy.data.materials["jacket"].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.45, .40, .34, 1)
+    tot = (n - 1) / fps
+    for f in range(0, n + 2): t = (f - 1) / fps; x = -2.3 + 4.4 * t / tot; kf(mo, f, location=(x, 13.4, 0)); roll(mo, f, x * 1.6)
+    xrb.area((0, 9.5, 5), (math.radians(40), 0, 0), 520, (1.0, .86, .70), 3, name="bikekey"); xrb.area((0, 17, 5), (math.radians(-40), 0, 0), 500, (.55, .75, 1.0), 4, name="bikerim")
+    xrb.camera((0, 7.2, 1.25), (0, 13.4, 1.0), lens=30, fstop=2.0); return dict(exposure=0.5, bounces=3)
