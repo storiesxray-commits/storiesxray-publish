@@ -1,0 +1,571 @@
+{
+ "_doc": "System 3.0 production record",
+ "idea_id": "I000191",
+ "topic": "Being left on read can stress you more than a no",
+ "central_question": "Why does being left on read hurt so much?",
+ "duration_estimated_s": 50,
+ "duration_real_s": 54.79,
+ "hook_lab": {
+  "chosen": "They saw your message. They didn't reply.",
+  "why": "It is the thought itself, in seven words, over the image everyone knows. No setup needed in any country.",
+  "hooks": [
+   {
+    "text": "They saw your message. They didn't reply.",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "Seen 11:42 PM. Nothing since.",
+    "architecture": "sensory_experience"
+   },
+   {
+    "text": "A no would hurt you less.",
+    "architecture": "emotional_inversion"
+   },
+   {
+    "text": "People preferred a guaranteed electric shock.",
+    "architecture": "impossible_claim"
+   },
+   {
+    "text": "Your brain is writing an ending right now.",
+    "architecture": "unsettling_reveal"
+   },
+   {
+    "text": "Three dots. Then nothing.",
+    "architecture": "visual_demo"
+   },
+   {
+    "text": "Why does silence feel like an answer?",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "Silence is a coin that never lands.",
+    "architecture": "new:object_metaphor"
+   },
+   {
+    "text": "They typed. They stopped. They hate you?",
+    "architecture": "social_dilemma"
+   },
+   {
+    "text": "Fifty percent is the worst number there is.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "You've reread it nine times already.",
+    "architecture": "childhood_identification"
+   },
+   {
+    "text": "Bad news calms you down. Seriously.",
+    "architecture": "paradox"
+   },
+   {
+    "text": "Scientists shocked people to explain your phone.",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "What if they're just asleep?",
+    "architecture": "perspective_shift"
+   },
+   {
+    "text": "The cruelest word on your phone is 'Seen'.",
+    "architecture": "contextual_warning"
+   },
+   {
+    "text": "Waiting hurts more than the hit.",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "One blank bubble can ruin your night.",
+    "architecture": "unexpected_consequence"
+   },
+   {
+    "text": "Would you rather know, or keep hoping?",
+    "architecture": "moral_dilemma"
+   },
+   {
+    "text": "Nobody rejected you. So why does it hurt?",
+    "architecture": "existential_question"
+   },
+   {
+    "text": "The part of a text nobody studies: the gap.",
+    "architecture": "hidden_discovery"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "A phone glowing on a rumpled bed at night: 'I miss you.' and under it 'Seen 11:42 PM'",
+  "verbal": "'They saw your message' on screen from the first frame",
+  "audio": "a soft low hit, room tone, rain far away",
+  "emotional": "dread everyone recognises",
+  "cognitive": "someone read it and said nothing",
+  "motion": "the camera is already sinking toward the phone; city lights out of focus behind"
+ },
+ "windows": {
+  "0-0.3": "phone, message, Seen",
+  "0.3-1": "typing dots swell in",
+  "1-2": "the dots bounce: an answer is coming",
+  "2-3": "the dots vanish",
+  "3-5": "'They're busy.' 'Or they hate me.'",
+  "first_reward_s": 4.8
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "Why does no answer hurt this much?",
+   "open_s": 1.5,
+   "close_s": 53.6,
+   "promise": "They didn't reply",
+   "reward": "it's not the answer, it's the blank"
+  },
+  {
+   "id": "L1",
+   "type": "conceptual",
+   "question": "How can a no be better?",
+   "open_s": 13.3,
+   "close_s": 34.9,
+   "promise": "A clear no might stress you less",
+   "reward": "the 50-50 was worse than the certain shock"
+  },
+  {
+   "id": "L2",
+   "type": "micro",
+   "question": "Which one stressed them more?",
+   "open_s": 25.9,
+   "close_s": 31.4,
+   "promise": "Guess which one",
+   "reward": "the 50-50"
+  },
+  {
+   "id": "L3",
+   "type": "emotional",
+   "question": "Do they hate me?",
+   "open_s": 46.5,
+   "close_s": 49.4,
+   "promise": "So they DON'T hate me?!",
+   "reward": "you don't know, and that is what hurts"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": [
+    7,
+    8,
+    10
+   ],
+   "claim": "In one study a 50-50 chance of an electric shock was more stressful than a certain shock.",
+   "source_url": "https://www.ucl.ac.uk/news/2016/mar/uncertainty-can-cause-more-stress-inevitable-pain",
+   "evidence": "UCL: situations with a 50% chance of a shock (50-50) were the most stressful while 0% and 100% were the least stressful; 45 adults, ratings, pupils, skin conductance",
+   "study_type": "lab experiment",
+   "quality": "high",
+   "limitations": "mild shocks, healthy adults 19-35",
+   "interpretation": "uncertainty is more stressful than certain mild pain",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": [
+    5
+   ],
+   "claim": "A clear no might stress you less than not knowing.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4820542",
+   "evidence": "Stress ratings and body signals followed irreducible uncertainty, which is highest at 50% and zero when the outcome is certain",
+   "study_type": "inference from the experiment",
+   "quality": "medium",
+   "limitations": "not measured with text messages: said with 'might'",
+   "interpretation": "reasonable extension of the finding",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": [
+    0,
+    3,
+    12,
+    13,
+    14
+   ],
+   "claim": "Unanswered messages are linked to feeling less belonging, self-esteem and control; the reader fills the gap with guesses.",
+   "source_url": "https://www.tandfonline.com/doi/abs/10.1080/15213269.2022.2101008",
+   "evidence": "214 participants, 1,378 questionnaires over one week: not getting replies went with lower need satisfaction",
+   "study_type": "diary study",
+   "quality": "medium",
+   "limitations": "correlational",
+   "interpretation": "being ignored by message feels bad; the coin is our analogy",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0,
+   "t1": 3.0,
+   "sees": "a phone on a dark bed, Seen 11:42 PM",
+   "hears": "'They saw your message. They didn't reply.'",
+   "understands": "this has happened to me",
+   "open_question": "why no answer?",
+   "new_info": "the situation",
+   "emotion": "dread",
+   "visual_aid": "a phone on a dark bed, Seen 11:42 PM",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the situation"
+  },
+  {
+   "t0": 3.0,
+   "t1": 6.2,
+   "sees": "typing dots appear and vanish",
+   "hears": "'They're busy.' 'Or they hate me.'",
+   "understands": "she is spiralling",
+   "open_question": "do they?",
+   "new_info": "the dots gave up",
+   "emotion": "anxiety",
+   "visual_aid": "typing dots appear and vanish",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the dots gave up"
+  },
+  {
+   "t0": 6.2,
+   "t1": 8.8,
+   "sees": "a typewriter hammers on its own",
+   "hears": "'Minutes pass. And your brain'",
+   "understands": "something is writing",
+   "open_question": "writing what?",
+   "new_info": "a machine nobody touches",
+   "emotion": "unease",
+   "visual_aid": "a typewriter hammers on its own",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "a machine nobody touches"
+  },
+  {
+   "t0": 8.8,
+   "t1": 11.45,
+   "sees": "line after line, each ending worse",
+   "hears": "'starts writing the ending.' 'What did I SAY?!'",
+   "understands": "I do this",
+   "open_question": "is it true?",
+   "new_info": "they hate me, it's over",
+   "emotion": "recognition",
+   "visual_aid": "line after line, each ending worse",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "they hate me, it's over"
+  },
+  {
+   "t0": 11.45,
+   "t1": 14.6,
+   "sees": "a stamp comes down on a card: NO",
+   "hears": "'A clear no'",
+   "understands": "an answer, even bad",
+   "open_question": "would it be better?",
+   "new_info": "the strange claim",
+   "emotion": "doubt",
+   "visual_aid": "a stamp comes down on a card: NO",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the strange claim"
+  },
+  {
+   "t0": 14.6,
+   "t1": 18.1,
+   "sees": "the NO lies still, the sealed envelope trembles",
+   "hears": "'might stress you less.' 'No way.'",
+   "understands": "not knowing is worse?",
+   "open_question": "prove it",
+   "new_info": "certain vs unknown",
+   "emotion": "disbelief",
+   "visual_aid": "the NO lies still, the sealed envelope trembles",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "certain vs unknown"
+  },
+  {
+   "t0": 18.1,
+   "t1": 21.4,
+   "sees": "a lab bench with two stress gauges",
+   "hears": "'people waited for an electric shock'",
+   "understands": "an experiment",
+   "open_question": "what happened?",
+   "new_info": "the setup",
+   "emotion": "curiosity",
+   "visual_aid": "a lab bench with two stress gauges",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the setup"
+  },
+  {
+   "t0": 21.4,
+   "t1": 24.1,
+   "sees": "the red lamp turns on, its needle jumps and settles",
+   "hears": "'Sometimes it was certain.'",
+   "understands": "sure pain",
+   "open_question": "and the other?",
+   "new_info": "100%",
+   "emotion": "tension",
+   "visual_aid": "the red lamp turns on, its needle jumps and settles",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "100%"
+  },
+  {
+   "t0": 24.1,
+   "t1": 26.9,
+   "sees": "a coin spins and never lands",
+   "hears": "'Sometimes, 50-50. Guess which one'",
+   "understands": "maybe pain",
+   "open_question": "which is worse?",
+   "new_info": "50/50",
+   "emotion": "suspense",
+   "visual_aid": "a coin spins and never lands",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "50/50"
+  },
+  {
+   "t0": 26.9,
+   "t1": 30.2,
+   "sees": "both gauges side by side",
+   "hears": "'stressed them more. The certain one?'",
+   "understands": "I would say the certain one",
+   "open_question": "am I right?",
+   "new_info": "the viewer guesses",
+   "emotion": "expectation",
+   "visual_aid": "both gauges side by side",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the viewer guesses"
+  },
+  {
+   "t0": 30.2,
+   "t1": 32.6,
+   "sees": "the coin side needle climbs into the red",
+   "hears": "'The 50-50. Not knowing'",
+   "understands": "the maybe was worse",
+   "open_question": "why?",
+   "new_info": "the answer",
+   "emotion": "surprise",
+   "visual_aid": "the coin side needle climbs into the red",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the answer"
+  },
+  {
+   "t0": 32.6,
+   "t1": 35.0,
+   "sees": "the needle never rests",
+   "hears": "'was worse than knowing it would hurt.'",
+   "understands": "a sure bad thing is easier",
+   "open_question": "and my phone?",
+   "new_info": "the finding",
+   "emotion": "reversal",
+   "visual_aid": "the needle never rests",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the finding"
+  },
+  {
+   "t0": 35.0,
+   "t1": 38.2,
+   "sees": "brand card",
+   "hears": "'This is Stories X-Ray. Now look at'",
+   "understands": "back to my screen",
+   "open_question": "what will I see?",
+   "new_info": "link to the start",
+   "emotion": "anticipation",
+   "visual_aid": "brand card",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "link to the start"
+  },
+  {
+   "t0": 38.2,
+   "t1": 41.6,
+   "sees": "the same coin spinning on the word Seen",
+   "hears": "'that screen again. Seen, with no answer'",
+   "understands": "Seen is the coin",
+   "open_question": "so that's it?",
+   "new_info": "the two halves meet",
+   "emotion": "click",
+   "visual_aid": "the same coin spinning on the word Seen",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the two halves meet"
+  },
+  {
+   "t0": 41.6,
+   "t1": 44.4,
+   "sees": "slips of paper with fears fall around the phone",
+   "hears": "'is your 50-50. So your brain fills'",
+   "understands": "I write them",
+   "open_question": "are they true?",
+   "new_info": "the guesses",
+   "emotion": "sting",
+   "visual_aid": "slips of paper with fears fall around the phone",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the guesses"
+  },
+  {
+   "t0": 44.4,
+   "t1": 46.5,
+   "sees": "nine fears around one phone",
+   "hears": "'the silence with guesses.'",
+   "understands": "none of it is an answer",
+   "open_question": "so they don't hate me?",
+   "new_info": "they are only guesses",
+   "emotion": "relief",
+   "visual_aid": "nine fears around one phone",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "they are only guesses"
+  },
+  {
+   "t0": 46.5,
+   "t1": 49.6,
+   "sees": "the dots come back, then stop again",
+   "hears": "'So they DON'T hate me?!' 'You don't know.'",
+   "understands": "still unknown",
+   "open_question": "will they answer?",
+   "new_info": "no easy comfort",
+   "emotion": "suspense",
+   "visual_aid": "the dots come back, then stop again",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "no easy comfort"
+  },
+  {
+   "t0": 49.6,
+   "t1": 52.2,
+   "sees": "the slips blow away",
+   "hears": "'And that's what hurts.'",
+   "understands": "it's the not knowing",
+   "open_question": "what's left?",
+   "new_info": "the cause",
+   "emotion": "stillness",
+   "visual_aid": "the slips blow away",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the cause"
+  },
+  {
+   "t0": 52.2,
+   "t1": 54.79,
+   "sees": "one blank bubble, breathing",
+   "hears": "'Not the answer. The blank.'",
+   "understands": "the gap is what hurts",
+   "open_question": "...",
+   "new_info": "the image to keep",
+   "emotion": "ache",
+   "visual_aid": "one blank bubble, breathing",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the image to keep"
+  }
+ ],
+ "payoff": {
+  "type": "reveal + reframing",
+  "answers_macroloop": "What hurts is not the answer but not knowing: the brain fills the blank",
+  "text": "Not the answer. The blank."
+ },
+ "rewatch": {
+  "used": true,
+  "how": "It ends on an empty bubble under the same message the video starts with"
+ },
+ "share_reason": "People send it to whoever left them on read",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 13,
+   "verbal_hook": 14,
+   "curiosity": 13,
+   "universal_identification": 10,
+   "originality": 9,
+   "microhook_capacity": 9,
+   "payoff": 9,
+   "educational_depth": 4,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 5
+  },
+  "penalties": [],
+  "total": 91
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "Relatable texting content is everywhere",
+   "change": "The proof is an electric shock experiment, not advice about texting"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "The study used shocks, not messages",
+   "change": "The bridge is worded as an analogy ('is your 50-50') and 'might'"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "Seventeen seconds in one lab could drag",
+   "change": "The viewer is asked to guess, and the needles answer on screen"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "The hook is a statement, not a question",
+   "change": "It is the exact sentence people think, and the dots vanish in the same second"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "Percentages can confuse",
+   "change": "Only two cases: a lamp that is sure and a coin that never lands"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "A phone on a bed is a static subject",
+   "change": "Dots, typewriter, stamp, coin and falling slips carry the action"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "Could be any anxiety video",
+   "change": "X-ray scan of the screen, brand card and the lab carry the channel's look"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "'Uncertainty is stressful' has been said",
+   "change": "The coin spinning on the word Seen and the blank bubble are ours"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "18-22 s experiment setup",
+  "35-38 s brand card"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "04_first_frame": "pass",
+  "05_first_second": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "17_audiovisual": "pass",
+  "18_sound": "pending",
+  "19_sync": "pending",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "22_technical": "pending",
+  "23_identity": "pass",
+  "24_final_editorial": "pending"
+ }
+}

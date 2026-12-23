@@ -1,32 +1,203 @@
 {
  "render_style": "hyperframes",
  "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "Owner picked this topic 23/12/2026. Done: script, sources, voices (tts/xr063-left-on-read-*). Next: Blender scenes, render, edit, qa.",
+ "hold_reason": "Blender render queued (interactive session 23/12). Do not start it elsewhere.",
+ "title": "Being left on read can stress you more than a no",
+ "thumb_time": 44.6,
  "experiment": {
   "engine": "hyperframes",
   "blender": true,
+  "engine_note": "Every shot is an animated Cycles clip (engine/blender/seen.py); HyperFrames cuts, captions v2, one Mint scan and the 3D sting",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
   "lab_id": "H12",
+  "topic_type": "social-anxiety",
+  "duration_bucket": "long",
+  "duration_s": 54.79,
+  "duration_note": "Calm pace, owner 23/12 allows slightly longer Shorts",
+  "x01": "none",
+  "hook_type": "everyday_dread_over_evidence",
+  "technique": "Typing dots that give up; a typewriter that writes worse and worse endings by itself; a stamped NO that lies still next to a sealed envelope that trembles; a spinning coin that never lands as the 50-50; the fears fall as paper slips around the phone and it all empties to one blank bubble",
+  "loop": true,
+  "cta": "none",
+  "voice": "xr10",
+  "tone": "awe",
   "voices": [
    "xr10",
    "xr2"
   ],
+  "multi_voice": true,
+  "voice_tempo": 1.0,
+  "opening": "phone_on_bed_typing_dots",
+  "ending": "blank_bubble",
   "brand_line": "This is Stories X-Ray. Now look at that screen again.",
-  "x01": "none",
-  "cta": "none"
+  "brand_line_family": "promesa",
+  "brand_position": "pre_payoff",
+  "brand_sting_variant": "A",
+  "caption_look": {
+   "line": "focus",
+   "key": "pop",
+   "key2": "underline",
+   "big": "stack",
+   "num": "tick",
+   "exit": "blur"
+  }
  },
+ "description": "Left on read. Two words under your message and suddenly you're rereading everything you've said since Tuesday.\n\nThere's a reason it eats at you. In a University College London experiment, people were most stressed when they had a 50% chance of getting an electric shock. More than when the shock was guaranteed. A sure bad thing, the brain can put down. A maybe, it keeps holding.\n\n\"Seen\" and no answer is that maybe. So you fill in the rest yourself, and you're rarely kind about it. Another team followed 214 people for a week and found that unanswered messages went along with feeling less in control and less like you belong.\n\nHonestly, \"can't talk now, tomorrow?\" might be the nicest text you can send someone.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4820542\nhttps://www.ucl.ac.uk/news/2016/mar/uncertainty-can-cause-more-stress-inevitable-pain\nhttps://www.tandfonline.com/doi/abs/10.1080/15213269.2022.2101008\n\n#leftonread #anxiety #psychology #texting",
+ "tags": [
+  "left on read",
+  "why does being left on read hurt",
+  "seen no reply",
+  "texting anxiety",
+  "uncertainty and stress",
+  "overthinking texts",
+  "UCL uncertainty study",
+  "read receipts",
+  "X-Ray Everyday",
+  "3D animated science short"
+ ],
+ "pinned_comment": "The wild part of that study: people were calmer when they knew for sure the shock was coming.",
+ "caption_instagram": "Seen 11:42 PM. No reply. Your brain writes the rest. #leftonread #overthinking",
+ "human_angle": "It links the most ordinary modern dread, 'Seen' with no answer, to a lab experiment about electric shocks, and shows that what hurts isn't rejection but not knowing. It refuses the comforting ending: you don't know, and that's the point.",
+ "promise_check": "0:00 seen, no reply; 0:11 a clear no might stress you less; 0:18-0:35 the experiment that shows it; 0:39 why 'Seen' works like the 50-50.",
  "sources": [
   {
-   "title": "de Berker et al. (2016), Nature Communications: stress tracks uncertainty, which peaks at 50% (45 adults, electric shocks)",
+   "title": "de Berker et al. (2016), Nature Communications: stress tracks uncertainty, which peaks at a 50% chance of a shock (45 adults)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4820542"
   },
   {
-   "title": "UCL: a 50% chance of a shock was the most stressful; 0% and 100% the least",
+   "title": "University College London: a 50% chance of a shock was the most stressful, 0% and 100% the least",
    "url": "https://www.ucl.ac.uk/news/2016/mar/uncertainty-can-cause-more-stress-inevitable-pain"
   },
   {
-   "title": "Media Psychology, one-week study, 214 people: unanswered messages linked to lower belonging, self-esteem and control",
+   "title": "Media Psychology: one week, 214 people; unanswered messages went with lower belonging, self-esteem and control",
    "url": "https://www.tandfonline.com/doi/abs/10.1080/15213269.2022.2101008"
   }
- ]
+ ],
+ "sensitive_review": "Everyday anxiety, not a diagnosis: no advice, no clinical terms, no treatment. The shock experiment is described, not shown on a person. The step from the lab to texting is worded as 'might' and 'is your 50-50' (an analogy), and the description says what each study measured.",
+ "qa_words_ok": [
+  "leftonread",
+  "berker"
+ ],
+ "writing": {
+  "title_form": "oración",
+  "desc_form": "(f) comentario del canal al final",
+  "desc_len": "media",
+  "pinned_type": "dato"
+ },
+ "brand": {
+  "score": 94,
+  "x01": "none",
+  "narrator": "xr10",
+  "voices": {
+   "narrator": "xr10",
+   "maya": "xr2"
+  },
+  "palette": "blue bedroom at midnight lit by a phone; tungsten typewriter; slate lab with a red lamp and a gold coin",
+  "score_detail": {
+   "novelty": 4
+  }
+ },
+ "everyday": {
+  "concept": "'Seen' without an answer is uncertainty, and uncertainty is more stressful than a certain bad outcome (50% vs 100% shock).",
+  "question": "Why does being left on read hurt so much?",
+  "phenomenon": "Uncertainty and stress",
+  "evidence": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4820542",
+   "https://www.ucl.ac.uk/news/2016/mar/uncertainty-can-cause-more-stress-inevitable-pain"
+  ],
+  "closing_line": "The blank.",
+  "human_angle": "Not the answer. The blank."
+ },
+ "seo": {
+  "keyword": "left on read",
+  "playlist": "X-Ray Everyday: your brain vs everyday life",
+  "questions": [
+   {
+    "q": "Why does being left on read hurt?",
+    "a": "Because you don't know what it means. In a UCL experiment people were more stressed by a 50% chance of a shock than by a certain one: not knowing is harder than a bad answer."
+   },
+   {
+    "q": "Why do I overthink when someone doesn't reply?",
+    "a": "Seen with no answer leaves a gap, and the brain fills it with guesses."
+   }
+  ],
+  "title_alts": [
+   "Seen 11:42 PM. No reply.",
+   "why a clear no hurts less than silence"
+  ]
+ },
+ "brand_sting": {
+  "blender": "A",
+  "dur": 3.28
+ },
+ "thumbnail": {
+  "time": 44.6,
+  "zoom": 1.0,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "protect": [
+   250,
+   640,
+   830,
+   1330
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "anton",
+  "tilt": 0,
+  "text_y": 230,
+  "band": 0,
+  "lines": [
+   {
+    "text": "SEEN."
+   },
+   {
+    "text": "NO REPLY.",
+    "color": "#86E8DB"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "LEFT ON"
+     },
+     {
+      "text": "READ",
+      "color": "#86E8DB"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "text": "THEY"
+     },
+     {
+      "text": "SAW IT",
+      "color": "#86E8DB"
+     }
+    ]
+   }
+  ],
+  "pick": 0,
+  "saturation": 1.05,
+  "contrast": 1.05,
+  "design_note": "Element: the phone surrounded by paper slips with the fears"
+ }
 }

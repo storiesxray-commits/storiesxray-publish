@@ -1,0 +1,170 @@
+{
+ "shots": [
+  {
+   "id": "bed",
+   "start": 0,
+   "end": 6.2,
+   "narration": "They saw your message. They didn't reply. Okay. They're busy. Or they hate me.",
+   "objective": "The dread everyone knows",
+   "protagonist": "the word Seen",
+   "source": "anim:seen:anim_bed",
+   "fps": 30,
+   "focus": [
+    "seen"
+   ],
+   "camera": {
+    "start": "low by the bed",
+    "end": "over the screen",
+    "lens": "36 mm",
+    "fstop": "f/0.42",
+    "move": "slow sink toward the phone"
+   },
+   "light": "phone glow, blue window",
+   "materials": "fabric, glass",
+   "sound": "room tone, soft pops for the dots",
+   "transition_in": "frame 0 moving",
+   "transition_out": "cut on 'Minutes'",
+   "risks": "unreadable screen",
+   "approval": "Seen readable at phone size",
+   "frames_dir": "/home/claude/storiesxray-publish/out/anim63/bed"
+  },
+  {
+   "id": "writer",
+   "start": 6.2,
+   "end": 11.45,
+   "narration": "Minutes pass. And your brain starts writing the ending. What did I SAY?!",
+   "objective": "The brain writes endings",
+   "protagonist": "the page",
+   "source": "anim:seen:anim_writer",
+   "fps": 30,
+   "focus": [
+    "fo"
+   ],
+   "camera": {
+    "start": "front, wide",
+    "end": "close on the page",
+    "lens": "34 mm",
+    "fstop": "f/0.7",
+    "move": "push in"
+   },
+   "light": "tungsten lamp",
+   "materials": "painted steel, paper, chrome",
+   "sound": "typewriter keys, bell",
+   "transition_in": "cut",
+   "transition_out": "cut to the stamp",
+   "risks": "letters floating",
+   "approval": "each letter lies on the sheet",
+   "frames_dir": "/home/claude/storiesxray-publish/out/anim63/writer"
+  },
+  {
+   "id": "letters",
+   "start": 11.45,
+   "end": 18.1,
+   "narration": "Here's the strange part. A clear no might stress you less. No way.",
+   "objective": "Certain vs unknown",
+   "protagonist": "the NO and the envelope",
+   "source": "anim:seen:anim_letters",
+   "fps": 30,
+   "focus": [
+    "fo"
+   ],
+   "camera": {
+    "start": "above left",
+    "end": "above right",
+    "lens": "34 mm",
+    "fstop": "f/0.9",
+    "move": "slow drift, focus passes from NO to the envelope"
+   },
+   "light": "soft key, warm glow from inside",
+   "materials": "paper, wax, wood",
+   "sound": "stamp thud, paper tremble",
+   "transition_in": "cut",
+   "transition_out": "cut to the lab",
+   "risks": "gratuitous shake",
+   "approval": "only the unknown one moves",
+   "frames_dir": "/home/claude/storiesxray-publish/out/anim63/letters"
+  },
+  {
+   "id": "lab",
+   "start": 18.1,
+   "end": 34.98,
+   "narration": "In one study, people waited for an electric shock... Not knowing was worse than knowing it would hurt.",
+   "objective": "The proof",
+   "protagonist": "the two needles and the coin",
+   "source": "anim:seen:anim_lab",
+   "fps": 30,
+   "focus": [
+    "fo"
+   ],
+   "camera": {
+    "start": "wide",
+    "end": "close on the 50/50",
+    "lens": "30 mm",
+    "fstop": "f/0.9",
+    "move": "left, right, wide, close, following the words"
+   },
+   "light": "warm key, cool side, red lamp",
+   "materials": "slate, brass, gold",
+   "sound": "lamp click, coin whirr, needle tick",
+   "transition_in": "cut",
+   "transition_out": "blur to brand card",
+   "risks": "reads as real footage of a person",
+   "approval": "objects only",
+   "frames_dir": "/home/claude/storiesxray-publish/out/anim63/lab"
+  },
+  {
+   "id": "card",
+   "start": 34.98,
+   "end": 38.2,
+   "narration": "This is Stories X-Ray. Now look at that screen again.",
+   "objective": "Brand card before the payoff",
+   "protagonist": "the X",
+   "source": "still:engine/blender/sting/sting_A.mp4 (pre-rendered 3D clip) over dim.mp4",
+   "fps": 30,
+   "focus": [],
+   "camera": {
+    "start": "-",
+    "end": "-",
+    "lens": "-",
+    "fstop": "-",
+    "move": "through the X"
+   },
+   "light": "Mint",
+   "materials": "chrome",
+   "sound": "brand sound",
+   "transition_in": "dissolve",
+   "transition_out": "dissolve",
+   "risks": "covers captions",
+   "approval": "captions on top",
+   "frames_dir": "/home/claude/storiesxray-publish/out/anim63/card"
+  },
+  {
+   "id": "glass",
+   "start": 38.2,
+   "end": 54.79,
+   "narration": "that screen again. Seen, with no answer, is your 50-50... The blank.",
+   "objective": "Bring the coin to the phone, then empty it",
+   "protagonist": "the phone",
+   "source": "anim:seen:anim_glass",
+   "fps": 30,
+   "focus": [
+    "fo"
+   ],
+   "camera": {
+    "start": "low by the coin",
+    "end": "over the blank bubble",
+    "lens": "36 mm",
+    "fstop": "f/0.5",
+    "move": "rises to see the fears, comes down on the blank"
+   },
+   "light": "phone glow, blue night",
+   "materials": "glass, gold, paper",
+   "sound": "coin on glass, paper, silence",
+   "transition_in": "dissolve",
+   "transition_out": "ends still but breathing",
+   "risks": "ending feels abrupt",
+   "approval": "1.5 s of air after the last word",
+   "frames_dir": "/home/claude/storiesxray-publish/out/anim63/glass"
+  }
+ ]
+}

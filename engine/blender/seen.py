@@ -223,8 +223,8 @@ def anim_glass(fps, n):
     bedroom(); p, D = phone(es=1.0); p.location = (0, 0, .10); c = coin(r=.62); c.scale = (.34,) * 3
     dots(D, n, fps, 8.80, 10.30)
     xrb.area((0, -.1, .55), (0, 0, 0), 2.4, (.55, .74, 1.0), .7, "RECTANGLE", 1.4, "spill").rotation_euler = (math.pi, 0, 0); xrb.area((0, 0, 3.2), (0, 0, 0), 18, (.6, .76, 1.0), 2.5, name="top"); xrb.area((-2, 2.2, 1.6), (math.radians(-60), 0, math.radians(-140)), 14, (1, .75, .45), 1.2, name="coinrim")
-    pp = mat("slip", (.80, .77, .68), .85); ink = mat("inks", (.02, .018, .018), .8); rg = random.Random(11); G = ["they hate me", "I said too much", "they're with someone", "they showed everyone", "it's over", "they're laughing", "I ruined it", "they never cared", "they're mad"]
-    slot = [(-.77, .52), (.78, .30), (-.78, -.28), (.78, -.42), (-.60, 1.02), (.58, 1.00), (-.68, -.95), (.70, -1.02), (0, 1.36)]
+    pp = mat("slip", (.80, .77, .68), .85); ink = mat("inks", (.02, .018, .018), .8); rg = random.Random(11); G = ["they hate me", "I said too much", "they're with someone", "they showed everyone", "it's over", "they're laughing", "I ruined it", "they never cared"]
+    slot = [(-.77, .52), (.78, .30), (-.78, -.28), (.78, -.42), (-.60, 1.02), (.58, 1.00), (-.68, -.95), (.70, -1.02)]
     for i, (g, (x, y)) in enumerate(zip(G, slot)):
         s = empty("slip"); b = slab("sl", .70, .15, .01, 0, .006, pp); tx = text(g, (0, 0, .0075), .072, ink, F5); b.parent = tx.parent = s; t0 = 3.35 + i * .30; rz = rg.uniform(-.4, .4); ph = rg.uniform(0, 6)
         for f in range(0, n + 2):
