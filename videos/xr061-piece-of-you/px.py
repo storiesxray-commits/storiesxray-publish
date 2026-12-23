@@ -7,8 +7,8 @@ import bpy, xrb
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 # [key, shot, seconds, frame, object, local offset]
-P = [["k1_sneaker", "anim_k1", 4.3, 100, "sneaker", (0.0, 0.0, 0.07)],
-     ["k11_sneaker", "anim_k11", 3.9, 73, "sneaker", (0.0, 0.0, 0.07)], ["k5_tube", "anim_k5", 4.5, 51, "bloodcol", (0, 0, 0)],
+P = [["k1_sneaker", "anim_k1", 4.3, 100, "gradcap", (0.0, 0.0, 0.07)],
+     ["k11_sneaker", "anim_k11", 3.9, 73, "gradcap", (0.0, 0.0, 0.07)], ["k5_tube", "anim_k5", 4.5, 51, "bloodcol", (0, 0, 0)],
      ["k2_you", "anim_k2", 4.15, 60, "youcell", (0, 0, 0)], ["k4_stay", "anim_k4", 3.85, 95, "staycell", (0, 0, 0)], ["k789_dna", "anim_k789", 12.9, 252, "dnapt*", (0, 0, 0)]]
 out = {}
 for key, shot, secs, f, obj, off in P:

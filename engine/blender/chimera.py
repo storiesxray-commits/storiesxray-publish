@@ -68,28 +68,89 @@ def _last(name, m, L, half_w, top, cut, seg=72):
     if cut: bmesh.ops.delete(bm, geom=[v for v in bm.verts if cut(v.co)], context="VERTS")
     bm.to_mesh(up.data); bm.free(); return up
 
+def _surface_z(obj, x, y, z_top=1.0):
+    """Height of an object's evaluated surface under (x, y) in its local space (ray cast straight down)."""
+    from mathutils.bvhtree import BVHTree
+    dg = bpy.context.evaluated_depsgraph_get(); bpy.context.view_layer.update()
+    bvh = BVHTree.FromObject(obj, dg)
+    hit = bvh.ray_cast(Vector((x, y, z_top)), Vector((0, 0, -1)))
+    return hit[0].z if hit[0] is not None else None
+
 def sneaker(loc, rz, L=0.29):
-    root = xrb.empty("sneaker", loc)
-    hw = lambda u: 0.15 + 0.05 * math.sin(math.pi * min(1.0, u * 1.35)) * (1 - 0.25 * u)
-    tp = lambda u: 0.15 + 0.17 * min(1.0, max(0.0, (u - 0.15) / 0.5)) ** 1.2
-    leather = xrb.mat("sneaker", (0.86, 0.86, 0.84), 0.42, bump=0.08, bscale=900, coat=0.15)
-    up = _last("sneaker_upper", leather, L, hw, tp, lambda c: c.y > 0.07 * L and c.z > 0.27 * L)
-    up.modifiers.new("t", "SOLIDIFY").thickness = 0.004; xrb.subsurf(up, 1); up.location.z = 0.03 * L
-    sole_m = xrb.mat("midsole", (0.93, 0.92, 0.88), 0.62, bump=0.05, bscale=300)
-    so = _last("sneaker_sole", sole_m, L * 1.04, lambda u: hw(u) * 1.07, lambda u: 0.055, None, 48)
+    """The grown son's everyday sneaker: round toe box, padded collar, tongue, gum outsole with a stitched sidewall,
+    eyelets on the quarters and flat laces that lie ON the upper (heights ray-cast on the real surface, ends tucked under the
+    crossings), no loose tubes."""
+    root = xrb.empty("sneaker", (0, 0, 0))
+    hw = lambda u: 0.185 + 0.03 * math.sin(math.pi * min(1.0, u * 1.25)) - 0.03 * max(0.0, u - 0.8) / 0.2
+    tp = lambda u: 0.20 + 0.15 * min(1.0, max(0.0, (u - 0.12) / 0.48)) ** 1.1
+    leather = xrb.mat("sneaker", (0.88, 0.87, 0.85), 0.48, bump=0.12, bscale=700, coat=0.1)
+    up = _last("sneaker_upper", leather, L, hw, tp, lambda c: c.y > 0.12 * L and c.z > 0.30 * L)
+    up.modifiers.new("t", "SOLIDIFY").thickness = 0.003; xrb.subsurf(up, 2); up.location.z = 0.032 * L; up.parent = root
+    # midsole: a thick rounded slab with a vertical sidewall and a stitched line
+    sole_m = xrb.mat("midsole", (0.94, 0.93, 0.89), 0.6, bump=0.08, bscale=250)
+    so = _last("sneaker_sole", sole_m, L * 1.035, lambda u: hw(u) * 1.06, lambda u: 0.08, None, 64)
     bm = bmesh.new(); bm.from_mesh(so.data)
-    for v in bm.verts: v.co.z = min(v.co.z, 0.045 * L) if v.co.z > 0.02 * L else v.co.z
-    bm.to_mesh(so.data); bm.free(); xrb.subsurf(so, 1)
-    gum = _last("sneaker_gum", xrb.mat("gum", (0.35, 0.22, 0.12), 0.7), L * 1.045, lambda u: hw(u) * 1.08, lambda u: 0.012, None, 48); gum.location.z = -0.004 * L
-    tab = xrb.box("heeltab", (0, 0.47 * L, 0.24 * L), (0.05 * L, 0.03 * L, 0.12 * L), xrb.mat("tabnavy", (0.05, 0.08, 0.16), 0.5), 0.004)
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.1 * L, minor_radius=0.022 * L, location=(0, 0.27 * L, 0.33 * L)); col = bpy.context.object; col.name = "collar"
-    col.scale = (0.95, 1.7, 1); col.rotation_euler = (math.radians(-12), 0, 0); col.data.materials.append(xrb.mat("collarpad", (0.82, 0.82, 0.8), 0.7, sheen=0.5)); xrb.smooth(col)
-    lace = xrb.mat("lace", (0.97, 0.97, 0.96), 0.8, sheen=0.4); parts = [up, so, gum, tab, col]
+    for v in bm.verts: v.co.z = max(0.0, min(v.co.z, 0.042 * L))
+    bm.to_mesh(so.data); bm.free(); bv = so.modifiers.new("bv", "BEVEL"); bv.width = 0.004; bv.segments = 3; xrb.subsurf(so, 1); so.parent = root
+    gum = _last("sneaker_gum", xrb.mat("gum", (0.42, 0.25, 0.12), 0.55, coat=0.2, bump=0.3, bscale=120), L * 1.04, lambda u: hw(u) * 1.065, lambda u: 0.02, None, 64)
+    bm = bmesh.new(); bm.from_mesh(gum.data)
+    for v in bm.verts: v.co.z = max(-0.006 * L, min(v.co.z, 0.008 * L))
+    bm.to_mesh(gum.data); bm.free(); gum.location.z = -0.004 * L; gum.parent = root
+    # heel counter + padded collar + tongue
+    tab = xrb.box("heeltab", (0, 0.50 * L, 0.27 * L), (0.06 * L, 0.025 * L, 0.13 * L), xrb.mat("tabnavy", (0.06, 0.09, 0.17), 0.5), 0.006); tab.parent = root
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.105 * L, minor_radius=0.03 * L, location=(0, 0.30 * L, 0.355 * L)); col = bpy.context.object; col.name = "collar"
+    col.scale = (1.0, 1.65, 1); col.rotation_euler = (math.radians(-10), 0, 0); col.data.materials.append(xrb.mat("collarpad", (0.84, 0.84, 0.82), 0.75, sheen=0.6)); xrb.smooth(col); col.parent = root
+    tongue = xrb.box("tongue", (0, 0.06 * L, 0.37 * L), (0.13 * L, 0.24 * L, 0.012 * L), xrb.mat("tonguem", (0.85, 0.85, 0.83), 0.8, sheen=0.5), 0.01, rot=(math.radians(-24), 0, 0))
+    xrb.subsurf(tongue, 2); tongue.parent = root
+    bpy.context.view_layer.update()
+    # eyelets + laces on the real surface
+    eye_m = xrb.mat("eyelet", (0.10, 0.10, 0.11), 0.35, metal=0.6); lace = xrb.mat("lace", (0.97, 0.97, 0.96), 0.85, sheen=0.5)
+    rows = []
     for k in range(5):
-        y = (-0.06 + 0.055 * k) * L; u = (y / L) + 0.5; h = (tp(u) + 0.012 + 0.03) * L + 0.004; w = hw(u) * L * 0.55
-        parts.append(xrb.tube("lace", [Vector((-w, y, h - 0.012 * L)), Vector((0, y + 0.012 * L, h + 0.004)), Vector((w, y, h - 0.012 * L))], 0.0028, lace))
-    for o in parts: o.parent = root
-    root.rotation_euler = (0, 0, rz); return root
+        y = (-0.05 + 0.05 * k) * L; u = y / L + 0.5; w = hw(u) * L * 0.42
+        zs = [_surface_z(up, sx * w, y, 0.6) for sx in (-1, 1)]
+        if None in zs: continue
+        pts = [Vector((sx * w, y, z + up.location.z * 0)) for sx, z in zip((-1, 1), zs)]
+        for p_ in pts:
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.007, minor_radius=0.0018, location=tuple(p_ + Vector((0, 0, 0.0015)))); e = bpy.context.object; e.name = "eyelet"; e.data.materials.append(eye_m); e.parent = root
+        rows.append(pts)
+    for i, (l, r) in enumerate(rows):   # flat criss-cross: each lace arches 4 mm over the tongue between opposite eyelets
+        nxt = rows[min(i + 1, len(rows) - 1)]
+        for a_, b_ in ((l, nxt[1]), (r, nxt[0])) if i < len(rows) - 1 else ((l, r),):
+            mid = (a_ + b_) / 2; mz = _surface_z(up, mid.x, mid.y, 0.6) or mid.z
+            t = xrb.tube("lace", [a_ + Vector((0, 0, 0.002)), Vector((mid.x, mid.y, max(mz, mid.z) + 0.006)), b_ + Vector((0, 0, 0.002))], 0.0022, lace); t.parent = root
+            t.data.bevel_resolution = 2; t.scale = (1, 1, 1)
+    # bow at the top eyelets (two small loops resting on the tongue, ends tucked)
+    if rows:
+        top = (rows[-1][0] + rows[-1][1]) / 2 + Vector((0, 0.005, 0.006))
+        for sx in (-1, 1):
+            loop = [top, top + Vector((sx * 0.018, -0.006, 0.004)), top + Vector((sx * 0.028, 0.012, 0.003)), top + Vector((sx * 0.006, 0.01, 0.002))]
+            t = xrb.tube("lacebow", loop, 0.0022, lace); t.parent = root
+    root.location = loc; root.rotation_euler = (0, 0, rz); return root
+
+def grad_cap(loc, rz=0.0):
+    """The son's graduation cap (mortarboard): a fabric skull cap, the stiff square board, the button and a Mint tassel whose cord
+    runs from the button over the edge and hangs down: the grown son, next to his baby bottle."""
+    root = xrb.empty("gradcap", (0, 0, 0))
+    cloth = xrb.fabric("capcloth", (0.012, 0.012, 0.016), 260, 0.12, 0.25)
+    sk = xrb.sphere("cap_skull", (0, 0, 0), 1.0, cloth, seg=64)
+    bm = bmesh.new(); bm.from_mesh(sk.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -0.02], context="VERTS")
+    for v in bm.verts: v.co = Vector((v.co.x * 0.095, v.co.y * 0.105, v.co.z * 0.075 + 0.002))
+    bm.to_mesh(sk.data); bm.free(); sk.modifiers.new("t", "SOLIDIFY").thickness = 0.004; xrb.subsurf(sk, 1)
+    sk.parent = root                                             # opening down on the table, crown up under the board
+    board = xrb.box("cap_board", (0, 0, 0.083), (0.245, 0.245, 0.006), cloth, 0.002, rot=(0, 0, math.radians(45))); board.parent = root
+    btn = xrb.cyl("cap_button", (0, 0, 0.0885), 0.009, 0.005, cloth, verts=32); xrb.subsurf(btn, 1); btn.parent = root
+    mint = xrb.mat("tassel", (0.38, 0.78, 0.70), 0.65, sheen=0.9, bump=0.6, bscale=1500)
+    edge = Vector((0.0, -0.173, 0.087))                       # board corner on the camera side (board is turned 45 degrees)
+    cord = xrb.tube("tassel_cord", [Vector((0, 0, 0.091)), Vector((0, -0.09, 0.0905)), edge + Vector((0, 0.004, 0.0035)), edge + Vector((0, -0.006, -0.01)), edge + Vector((0.004, -0.008, -0.03))], 0.0016, mint)
+    cord.parent = root
+    head = xrb.cyl("tassel_head", tuple(edge + Vector((0.004, -0.008, -0.034))), 0.0045, 0.008, mint, verts=24); head.parent = root
+    for k in range(26):                                         # the fringe: thin strands hanging from the head
+        a = 2 * math.pi * k / 26; r = 0.0035 * (0.6 + 0.4 * (k % 3) / 2)
+        top = edge + Vector((0.004 + r * math.cos(a), -0.008 + r * math.sin(a), -0.038)); bot = top + Vector((0.0015 * math.cos(a * 3), 0.0015 * math.sin(a * 2), -0.045 - 0.004 * (k % 4)))
+        t = xrb.tube("tassel_strand", [top, (top + bot) / 2 + Vector((0.0006 * math.cos(a), 0, 0)), bot], 0.0006, mint); t.data.bevel_resolution = 1; t.parent = root
+    root.location = loc; root.rotation_euler = (0, 0, rz); return root
 
 def baby_bottle(loc, rz=0.0, h=0.16):
     """His baby bottle: clear body with milk, printed measuring marks, a Mint screw collar and a silicone nipple (lathe profiles)."""
@@ -109,7 +170,7 @@ def baby_bottle(loc, rz=0.0, h=0.16):
     plastic = xrb.mat("bottleplastic", (0.97, 0.98, 1.0), 0.04, trans=1.0, spec=0.6)
     body = [(0.0, 0.002), (R * 0.85, 0.0), (R, 0.006), (R * 1.02, h * 0.3), (R * 0.93, h * 0.5), (R * 1.0, h * 0.68), (R * 0.97, h * 0.78), (R * 0.8, h * 0.82), (R * 0.8, h * 0.84)]
     b = lathe("bottle_body", body, plastic); b.modifiers.new("t", "SOLIDIFY").thickness = 0.0016
-    milk = xrb.mat("milk", (0.97, 0.96, 0.92), 0.3, sss=0.35, coat=0.3)
+    milk = xrb.mat("milk", (0.99, 0.985, 0.96), 0.25, sss=0.15, coat=0.4)
     mk = [(0.0, 0.003), (R * 0.82, 0.0025), (R * 0.95, 0.008), (R * 0.97, h * 0.3), (R * 0.89, h * 0.45), (0.0, h * 0.45)]
     lathe("bottle_milk", mk, milk)
     ink = xrb.mat("marks", (0.3, 0.55, 0.6), 0.5)
@@ -150,7 +211,7 @@ def kitchen(cake=False, mood="night"):
     P = {}
     if not cake:
         P["bottle"] = baby_bottle((-0.12, 0.05, top_z), 0.3)
-        P["sneaker"] = sneaker((0.16, 0.24, top_z), math.radians(-78))
+        P["sneaker"] = grad_cap((0.15, 0.24, top_z), math.radians(-12))
     # mug and a framed photo behind (the photo is a warm out-of-focus print: no faces)
     cer = xrb.mat("mug", (0.12, 0.22, 0.30), 0.25, coat=0.6)
     mug = xrb.cyl("mug", (0.50, 0.42, top_z + 0.05), 0.042, 0.10, cer, verts=48); xrb.subsurf(mug, 1)
@@ -171,8 +232,17 @@ def number_candle(ch, loc, h=0.07):
     bpy.ops.object.text_add(location=loc, rotation=(math.radians(90), 0, 0)); t = bpy.context.object; t.data.body = ch; t.data.align_x = "CENTER"
     t.data.size = h; t.data.extrude = 0.008; t.data.bevel_depth = 0.002; t.data.materials.append(wax); t.name = "candle" + ch
     wick = xrb.cyl("wick", (loc[0], loc[1], loc[2] + h * 0.74), 0.0012, 0.012, xrb.mat("wickm", (0.02, 0.02, 0.02), 0.8))
-    fl = xrb.sphere("flame" + ch, (loc[0], loc[1], loc[2] + h * 0.74 + 0.016), 0.007, emit_mat("flm", (1.0, 0.55, 0.18), 18), scale=(0.7, 0.7, 1.9))
-    lt = xrb.point((loc[0], loc[1], loc[2] + h * 0.74 + 0.03), 2.5, (1.0, 0.6, 0.3), 0.01, name="candlelight")
+    base = Vector((loc[0], loc[1], loc[2] + h * 0.74 + 0.012))
+    fl = xrb.empty("flame" + ch, tuple(base))                     # flame group (scaled by flicker): outer glow + hot core
+    outer = xrb.sphere("flameout" + ch, (0, 0, 0.009), 0.0065, xrb.mat("flo", (0.0, 0.0, 0.0), 0.5, emit=(1.0, 0.40, 0.08), es=2.2, alpha=0.9), scale=(0.75, 0.75, 2.1))
+    core = xrb.sphere("flamecore" + ch, (0, 0, 0.006), 0.0032, emit_mat("flc", (1.0, 0.78, 0.40), 5.5), scale=(0.7, 0.7, 1.9))
+    blue = xrb.sphere("flameblue" + ch, (0, 0, 0.0015), 0.0025, emit_mat("flb", (0.25, 0.45, 1.0), 2.5), scale=(1, 1, 0.8))
+    for o in (outer, core, blue):
+        bm = bmesh.new(); bm.from_mesh(o.data)
+        for v in bm.verts:   # teardrop: narrow tip
+            k = max(0.0, v.co.z); v.co.x *= 1 - 0.55 * k; v.co.y *= 1 - 0.55 * k
+        bm.to_mesh(o.data); bm.free(); o.parent = fl
+    lt = xrb.point(tuple(base + Vector((0, 0, 0.012))), 6.0, (1.0, 0.58, 0.25), 0.004, name="candlelight")
     return fl, lt
 
 def cake_set(top_z):
@@ -195,9 +265,9 @@ def flicker(objs, lights, n, seed=5, fps=30):
         tt = (f - 1) * 30.0 / fps + 1
         for k, o in enumerate(objs):
             s = 1.0 + 0.10 * math.sin(tt * 0.9 + k * 2.1) + 0.05 * math.sin(tt * 2.3 + k)
-            key_obj(o, f, scale=(0.7, 0.7, 1.9 * s))
+            key_obj(o, f, scale=(1.0, 1.0, s))
         for k, L in enumerate(lights):
-            L.data.energy = 2.5 * (1 + 0.12 * math.sin(tt * 0.9 + k * 2.1)); L.data.keyframe_insert("energy", frame=f)
+            L.data.energy = 6.0 * (1 + 0.12 * math.sin(tt * 0.9 + k * 2.1)); L.data.keyframe_insert("energy", frame=f)
 
 def anim_k1(fps, n):
     """Opening (0-4 s): low dolly along the table from the knitted bootie to the son's sneaker; focus pulls bootie -> sneaker."""
@@ -336,8 +406,8 @@ def villus_tree(p0, d, depth, rng, m, length, r, out):
             q = pts[rng.randint(1, 3)]; nd = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1.2, -0.2)))
             villus_tree(q, nd, depth - 1, rng, m, length * 0.55, r * 0.6, out)
     else:
-        for k in range(4):   # terminal knobs (the villus 'buds' where mother and baby exchange)
-            q = pts[rng.randint(1, 4)]; xrb.sphere("bud", tuple(q + Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 0))).normalized() * r * 1.6), r * 0.9, m, seg=12)
+        for k in range(9):   # terminal knobs (the villus 'buds' where mother and baby exchange), clustered like grapes
+            q = pts[rng.randint(1, 4)]; xrb.sphere("bud", tuple(q + Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 0.2))).normalized() * r * 1.5), r * rng.uniform(0.8, 1.15), m, seg=16)
     return out
 
 def placenta_set(seed=3):
@@ -350,12 +420,19 @@ def placenta_set(seed=3):
     tips = []
     for k in range(11):
         x = -4 + k * 0.8 + rng.uniform(-0.3, 0.3); y = rng.uniform(0.8, 5.0)
-        villus_tree((x, y, 2.5), Vector((rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3), -1)), 2, rng, vm, 2.4, 0.13, tips)
+        villus_tree((x, y, 2.5), Vector((rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3), -1)), 2, rng, vm, 2.4, 0.19, tips)
     roof = xrb.mat("plate", (0.30, 0.06, 0.06), 0.6, sss=0.5, bump=0.4, bscale=3)
     xrb.box("chorion", (0, 3, 2.7), (14, 10, 0.5), roof, 0.1)
+    dec = xrb.mat("decidua", (0.36, 0.07, 0.07), 0.55, sss=0.4, bump=0.6, bscale=2.5)
+    nt2 = dec.node_tree; b2 = nt2.nodes["Principled BSDF"]   # the mother's spiral arteries opening into the space
+    vo2 = nt2.nodes.new("ShaderNodeTexVoronoi"); vo2.feature = "DISTANCE_TO_EDGE"; vo2.inputs["Scale"].default_value = 1.6
+    rp2 = nt2.nodes.new("ShaderNodeValToRGB"); rp2.color_ramp.elements[0].color = (0.12, 0.01, 0.02, 1); rp2.color_ramp.elements[1].position = 0.05; rp2.color_ramp.elements[1].color = (0.40, 0.08, 0.08, 1)
+    nt2.links.new(vo2.outputs["Distance"], rp2.inputs["Fac"]); nt2.links.new(rp2.outputs["Color"], b2.inputs["Base Color"])
+    floor = xrb.drape("decidua", (16, 12), (0, 3, -2.3), dec, lambda x, y: 0.25 * math.sin(x * 0.9) * math.cos(y * 0.7) + 0.12 * math.sin(x * 2.3 + y), res=(80, 60), thick=0.1)
     me = rbc_mesh(); cells = []
-    for k in range(90):
-        cells.append(rbc(me, "rbc", (rng.uniform(-4, 4), rng.uniform(0.3, 5.5), rng.uniform(-1.8, 2.0)), rng.uniform(0.10, 0.13)))
+    for k in range(150):
+        cells.append(rbc(me, "rbc", (rng.uniform(-4, 4), rng.uniform(0.3, 5.5), rng.uniform(-2.0, 2.0)), rng.uniform(0.10, 0.13)))
+    xrb.point((0.0, 2.0, -1.2), 70, (1.0, 0.45, 0.4), 2.0, name="lowfill")
     xrb.point((1.0, 6.5, 0.8), 260, (1.0, 0.55, 0.45), 1.5, name="backlight")    # behind the villi: they glow translucent
     xrb.point((-1.0, -2.0, 1.5), 160, (1.0, 0.8, 0.7), 1.5, name="key"); xrb.point((2.5, 1.0, 2.0), 90, (1.0, 0.6, 0.55), 1.0, name="side")
     return cells, tips
@@ -365,16 +442,17 @@ def anim_k3(fps, n):
     cells, tips = placenta_set(3); drift(cells, n, fps, 0.18, axis=0, tumble=0.4)
     rng = random.Random(8); T = n / fps; chosen = sorted(tips, key=lambda p: (p[0].y, abs(p[0].x)))[:6]; crossers = []
     for k, (p, r) in enumerate(chosen):
-        c = cell(f"cross{k}", tuple(p), 0.12, es=3.5, light=0.35); crossers.append((c, p, Vector((rng.uniform(-0.3, 0.3), rng.uniform(-0.9, -0.5), rng.uniform(-0.7, -0.3))), k * 0.35))
+        d = Vector((rng.uniform(-0.3, 0.3), rng.uniform(-0.9, -0.5), rng.uniform(-0.7, -0.3))); p = p + d.normalized() * (r * 1.25 + 0.13)
+        c = cell(f"cross{k}", tuple(p), 0.12, es=3.5, light=0.35); crossers.append((c, p, d, k * 0.15))
     for f in range(1, n + 2):
         t = (f - 1) / fps
         for c, p, d, delay in crossers:
-            u = ease(max(0, min(1, (t - delay) / (T * 0.8)))); key_obj(c, f, loc=p + d * (u * 1.6), scale=(1 + 0 * u,) * 3)
+            u = ease(max(0, min(1, (t - delay) / (T * 0.85)))); key_obj(c, f, loc=p + d * (u * 1.0), scale=(1 + 0 * u,) * 3)
     lead, lp, ld, ldel = crossers[0]
     def lead_at(u):
-        t = u * T; w = ease(max(0, min(1, (t - ldel) / (T * 0.8)))); return lp + ld * (w * 1.6)
+        t = u * T; w = ease(max(0, min(1, (t - ldel) / (T * 0.85)))); return lp + ld * (w * 1.0)
     tgt = xrb.empty("cam_t", (0, 0, 0)); cam = xrb.camera((0, -3, 0), tgt, lens=32, fstop=2.8, focus=lead)
-    key_cam(cam, tgt, n, lambda u: (Vector((-1.1 + 1.2 * ease(u), -3.2 + 0.7 * ease(u), -0.2 + 0.35 * ease(u))) + Vector((lp.x * 0.6, 0, lp.z - 0.3)) * 0 , lead_at(u) + Vector((0, 0, 0.15))))
+    key_cam(cam, tgt, n, lambda u: (Vector((-1.1 + 1.0 * ease(u), -3.3 + 0.5 * ease(u), 0.1 + 0.2 * ease(u))), lp.lerp(lead_at(u), 0.55) + Vector((0, 0, 0.35))))
     return dict(exposure=-0.2)
 
 def anim_k10(fps, n):
@@ -432,24 +510,22 @@ def anim_k5(fps, n):
     return dict(exposure=-0.3, shutter=SHUT)
 
 # ------------------------------------------------------------------ brain
+GYRI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tex", "gyri.png")
+
 def brain(loc=(0, 0, 0), scale=1.0):
-    """Anatomical brain specimen: two hemispheres with folded cortex (displaced marble ridges), cerebellum, brainstem."""
+    """Anatomical brain specimen: two hemispheres whose cortex is folded by a reaction-diffusion labyrinth (tex/gyri.png, the
+    same kind of pattern real gyri form) used as true displacement + bump + colour in the sulci; cerebellum with folia; brainstem."""
     root = xrb.empty("brain", loc)
-    tex = bpy.data.textures.new("gyri", "MARBLE"); tex.marble_type = "SHARPER"; tex.noise_basis = "BLENDER_ORIGINAL"; tex.noise_scale = 0.011; tex.turbulence = 5; tex.noise_depth = 2
+    img = bpy.data.images.load(GYRI)
+    tex = bpy.data.textures.new("gyri", "IMAGE"); tex.image = img; tex.extension = "REPEAT"
     tm = bpy.data.textures.new("gyri2", "STUCCI"); tm.noise_scale = 0.012; tm.turbulence = 6
-    cortex = xrb.mat("cortex", (0.72, 0.52, 0.48), 0.45, sss=0.6, coat=0.35)
+    cortex = xrb.mat("cortex", (0.74, 0.56, 0.52), 0.42, sss=0.35, coat=0.35)
     nt = cortex.node_tree; b = nt.nodes["Principled BSDF"]
-    # gyri: thick meandering bands (distorted wave) as bump, darker and less translucent in the grooves
-    tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (9, 9, 9)
-    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
-    wv = nt.nodes.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 3.2; wv.inputs["Distortion"].default_value = 7; wv.inputs["Detail"].default_value = 2; wv.inputs["Detail Scale"].default_value = 1.2
-    nt.links.new(mp.outputs["Vector"], wv.inputs["Vector"])
-    gr = nt.nodes.new("ShaderNodeMapRange"); gr.inputs["From Min"].default_value = 0.15; gr.inputs["From Max"].default_value = 0.55
-    nt.links.new(wv.outputs["Fac"], gr.inputs["Value"])
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.8; bp.inputs["Distance"].default_value = 0.006
-    nt.links.new(gr.outputs["Result"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
-    rp = nt.nodes.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].color = (0.50, 0.28, 0.26, 1); rp.color_ramp.elements[1].position = 0.28; rp.color_ramp.elements[1].color = (0.80, 0.62, 0.57, 1)
-    nt.links.new(gr.outputs["Result"], rp.inputs["Fac"]); nt.links.new(rp.outputs["Color"], b.inputs["Base Color"])
+    it = nt.nodes.new("ShaderNodeTexImage"); it.image = img; uv = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(uv.outputs["UV"], it.inputs["Vector"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.5; bp.inputs["Distance"].default_value = 0.003
+    nt.links.new(it.outputs["Color"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    rp = nt.nodes.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].color = (0.40, 0.20, 0.19, 1); rp.color_ramp.elements[1].position = 0.45; rp.color_ramp.elements[1].color = (0.80, 0.63, 0.58, 1)
+    nt.links.new(it.outputs["Color"], rp.inputs["Fac"]); nt.links.new(rp.outputs["Color"], b.inputs["Base Color"])
     hemis = []
     for s in (-1, 1):
         h = xrb.sphere(f"hemi{s}", (0, 0, 0), 0.5, cortex, seg=128)
@@ -462,7 +538,7 @@ def brain(loc=(0, 0, 0), scale=1.0):
             v.co = Vector((xn, yn, zn))
         bm.to_mesh(h.data); bm.free()
         ss = h.modifiers.new("ss0", "SUBSURF"); ss.levels = ss.render_levels = 2
-        d = h.modifiers.new("gyri", "DISPLACE"); d.texture = tex; d.strength = 0.007; d.mid_level = 0.5; d.texture_coords = "LOCAL"
+        d = h.modifiers.new("gyri", "DISPLACE"); d.texture = tex; d.texture_coords = "UV"; d.strength = -0.0065; d.mid_level = 0.55
         xrb.smooth(h); h.parent = root; hemis.append(h)
     cb = xrb.sphere("cerebellum", (0, 0.07, -0.05), 0.045, cortex, scale=(1.5, 0.8, 0.7), seg=64)
     d = cb.modifiers.new("folia", "DISPLACE"); d.texture = tm; d.strength = 0.003; cb.parent = root
@@ -482,20 +558,45 @@ def brain_points(root, n=46, seed=5):
         p = xrb.sphere("dnapt", tuple(v.co + v.normal * 0.007), 0.0034, m, seg=16); p.parent = root; pts.append(p)
     return pts
 
+def sample_shelf(n=59, cols=8):
+    """The study's samples: 59 specimen jars on a steel shelf behind the bench (Chan 2012: brains of 59 women). Each jar: glass,
+    pale formalin, a small tissue piece and a Mint core hidden at scale 0 (it lights up when that sample carried male DNA)."""
+    steel = xrb.mat("shelfsteel", (0.5, 0.52, 0.55), 0.3, metal=1.0)
+    glass = xrb.mat("jarglass", (0.92, 0.97, 0.95), 0.03, trans=1.0)
+    fluid = xrb.mat("formalin", (0.95, 0.92, 0.78), 0.05, trans=0.85)
+    tissue = xrb.mat("tissue", (0.70, 0.55, 0.50), 0.5, sss=0.3)
+    lid = xrb.mat("jarlid", (0.08, 0.09, 0.1), 0.4)
+    core_m = emit_mat("dnacore", (0.30, 0.95, 0.80), 1.6, (0.1, 0.6, 0.5))
+    rows = math.ceil(n / cols); jars = []
+    for r in range(rows):
+        z = 0.98 + 0.14 * r
+        xrb.box("shelf", (0, 1.0, z - 0.006), (0.62, 0.14, 0.012), steel, 0.002)
+        for c in range(cols):
+            i = r * cols + c
+            if i >= n: break
+            x = -0.245 + 0.07 * c
+            xrb.cyl("jar", (x, 1.0, z + 0.047), 0.026, 0.094, glass, verts=32)
+            xrb.cyl("fluid", (x, 1.0, z + 0.041), 0.0235, 0.076, fluid, verts=32)
+            xrb.cyl("jarlid", (x, 1.0, z + 0.099), 0.027, 0.01, lid, verts=32)
+            xrb.sphere("tissue", (x, 1.0, z + 0.034), 0.014, tissue, scale=(1.2, 0.9, 0.7), seg=24)
+            core = xrb.sphere("dnacore", (x, 0.995, z + 0.038), 0.017, core_m, seg=24); core.scale = (0.001,) * 3
+            jars.append(core)
+    for k in (-0.31, 0.31):
+        xrb.box("upright", (k, 1.0, 1.48), (0.018, 0.14, 1.06), steel, 0.002)
+    return jars
+
 def brain_lab():
     xrb.world((0.002, 0.003, 0.005))
     xrb.box("table", (0, 0, 0.86), (1.6, 1.0, 0.04), xrb.mat("labtable", (0.05, 0.055, 0.06), 0.4, coat=0.3), 0.005)
     tray = xrb.box("tray", (0, 0, 0.885), (0.42, 0.32, 0.012), xrb.mat("tray", (0.6, 0.62, 0.65), 0.22, metal=1.0, bump=0.02, bscale=300), 0.01)
     wall = xrb.mat("labwall2", (0.10, 0.13, 0.16), 0.7); plane("labwall", (0, 1.1, 1.4), (4, 2), wall, rot=(math.radians(90), 0, 0))
     random.seed(31)
-    for k in range(5):
-        xrb.cyl("jar", (-0.6 + k * 0.3, 0.8, 0.98), 0.06, 0.2, xrb.mat("jarg", (0.85, 0.95, 0.9), 0.04, trans=1.0), verts=32)
-        xrb.sphere("led", (-0.55 + k * 0.3, 1.05, 1.3), 0.006, emit_mat("ledm", random.choice([(0.3, 1, 0.6), (1, 0.4, 0.2), MINT]), 30))
+    J = sample_shelf()
     xrb.spot((0.0, -0.1, 1.7), (math.radians(4), 0, 0), 160, (0.92, 0.96, 1.0), 30, 0.5, 0.15, name="surgical")
     xrb.area((-0.7, -0.5, 1.2), (math.radians(55), 0, math.radians(-50)), 15, (0.6, 0.75, 1.0), 1.0, name="fill")
     xrb.area((0.6, 0.7, 1.1), (math.radians(-60), 0, math.radians(150)), 25, (0.5, 0.9, 0.85), 0.8, name="rim")
     root, hemis = brain((0, 0, 0.955), 1.0)
-    return root
+    return root, J
 
 def pop_points(pts, n, fps, t0, t1, seed=3):
     rng = random.Random(seed); order = list(pts); rng.shuffle(order)
@@ -507,14 +608,14 @@ def pop_points(pts, n, fps, t0, t1, seed=3):
 
 def anim_k7(fps, n):
     """'The science of you. Then scientists looked inside women's brains.' (23.4-28.5 s): the specimen on the tray; slow dolly in."""
-    root = brain_lab(); focus = xrb.empty("focus_pt", (0, 0, 0.97))
+    root, _J = brain_lab(); focus = xrb.empty("focus_pt", (0, 0, 0.97))
     tgt = xrb.empty("cam_t", (0, 0, 0)); cam = xrb.camera((0.6, -0.9, 1.3), tgt, lens=45, fstop=2.8, focus=focus)
     key_cam(cam, tgt, n, lambda u: (lerp((0.62, -0.95, 1.30), (0.30, -0.52, 1.12), ease(u)), lerp((0, 0.02, 0.96), (0, 0.0, 0.97), ease(u))))
     return dict(exposure=-0.3)
 
 def anim_k8(fps, n):
     """'My BRAIN?!' (28.5-31.0 s): push in on the cortex while Mint points light up one after another."""
-    root = brain_lab(); pts = brain_points(root); pop_points(pts, n, fps, 0.25, n / fps - 0.3)
+    root, _J = brain_lab(); pts = brain_points(root); pop_points(pts, n, fps, 0.25, n / fps - 0.3)
     focus = xrb.empty("focus_pt", (0.03, -0.03, 1.0))
     tgt = xrb.empty("cam_t", (0, 0, 0)); cam = xrb.camera((0.3, -0.5, 1.12), tgt, lens=50, fstop=3.2, focus=focus)
     key_cam(cam, tgt, n, lambda u: (lerp((0.30, -0.52, 1.12), (0.16, -0.30, 1.06), ease(u)), lerp((0, 0.0, 0.97), (0.02, -0.02, 0.985), ease(u))))
@@ -522,7 +623,7 @@ def anim_k8(fps, n):
 
 def anim_k9(fps, n):
     """'Male DNA, likely from sons, in 63 percent.' (31.0-35.5 s): a slow orbit around the brain, all points glowing."""
-    root = brain_lab(); pts = brain_points(root)
+    root, _J = brain_lab(); pts = brain_points(root)
     focus = xrb.empty("focus_pt", (0, 0, 0.98))
     tgt = xrb.empty("cam_t", (0, 0, 0)); cam = xrb.camera((0.3, -0.5, 1.1), tgt, lens=42, fstop=4.0, focus=focus)
     def path(u):
@@ -532,20 +633,23 @@ def anim_k9(fps, n):
     return dict(exposure=-0.3)
 
 def anim_k789(fps, n):
-    """One continuous take in the brain lab (23.4-35.75 s, CINE_PROTOCOL: no cuts inside one place):
-    dolly in to the specimen ('Then scientists looked inside women's brains'), keep closing in while the Mint points light up
-    one after another ('My BRAIN?!'), then a slow orbit around the glowing brain ('...in 63 percent')."""
-    root = brain_lab(); pts = brain_points(root); T = n / fps
-    pop_points(pts, n, fps, 5.35, 7.5)
+    """One continuous take in the brain lab (22.8-35.7 s): dolly in to the specimen ('looked inside women's brains'), Mint points
+    (male DNA) light up in the cortex ('My BRAIN?!'), then the camera eases back and rises to reveal the study's 59 samples on the
+    shelf: 37 of them light up one after another ('...in 63 percent': 37 of 59 = 63 %)."""
+    root, jars = brain_lab(); pts = brain_points(root, 30); T = n / fps
+    pop_points(pts, n, fps, 5.35, 7.4)
+    rng = random.Random(63); lit = rng.sample(jars, 37)
+    pop_points(lit, n, fps, 8.6, 11.8, seed=5)
     focus = xrb.empty("focus_pt", (0, 0, 0.97))
-    tgt = xrb.empty("cam_t", (0, 0, 0)); cam = xrb.camera((0.62, -0.95, 1.3), tgt, lens=45, fstop=3.2, focus=focus)
-    r0, a0, z0 = math.hypot(0.62, 0.95), math.atan2(-0.95, 0.62), 1.30
+    tgt = xrb.empty("cam_t", (0, 0, 0)); cam = xrb.camera((0.62, -0.95, 1.3), tgt, lens=40, fstop=4.0, focus=focus)
+    P0, P1, P2 = Vector((0.62, -0.95, 1.30)), Vector((0.24, -0.44, 1.08)), Vector((0.14, -1.10, 1.40))
+    A0, A1, A2 = Vector((0, 0.02, 0.96)), Vector((0.01, 0.0, 0.975)), Vector((0.0, 0.55, 1.36))
+    F0, F1, F2 = Vector((0, 0, 0.97)), Vector((0.02, -0.04, 0.99)), Vector((0.0, 0.8, 1.3))
+    k1 = 6.8 / T
     def path(u):
-        k = ease(min(1.0, u / 0.62)); r = r0 + (0.47 - r0) * k; z = z0 + (1.07 - z0) * k + 0.03 * ease(max(0.0, (u - 0.62) / 0.38))
-        a = a0 + math.radians(52) * ease(u)
-        f = Vector((0, 0.02, 0.96)).lerp(Vector((0.0, -0.005, 0.978)), k)
-        return Vector((r * math.cos(a), r * math.sin(a), z)), f
-    key_cam(cam, tgt, n, path)
+        if u < k1: e = ease(u / k1); return P0.lerp(P1, e), A0.lerp(A1, e), F0.lerp(F1, e)
+        e = ease((u - k1) / (1 - k1)); return P1.lerp(P2, e), A1.lerp(A2, e), F1.lerp(F2, e)
+    key_cam(cam, tgt, n, lambda u: path(u)[:2])
     for f in range(1, n + 2):
-        u = (f - 1) / max(1, n - 1); focus.location = path(min(1.0, u))[1] + Vector((0.0, -0.03 * ease(min(1.0, u / 0.62)), 0.01)); focus.keyframe_insert("location", frame=f)
+        u = (f - 1) / max(1, n - 1); focus.location = path(min(1.0, u))[2]; focus.keyframe_insert("location", frame=f)
     return dict(exposure=-0.3, shutter=SHUT)

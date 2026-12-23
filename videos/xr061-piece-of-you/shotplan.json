@@ -6,12 +6,12 @@
    "end": 4.3,
    "narration": "A piece of you never left your mom.",
    "objective": "Hook: a baby bottle and the grown son's sneaker side by side, the X-ray scan finds a Mint cell in the sneaker",
-   "protagonist": "bottle and sneaker",
+   "protagonist": "baby bottle and graduation cap",
    "source": "anim:chimera:anim_k1",
    "fps": 30,
    "focus": [
     "bottle",
-    "sneaker"
+    "gradcap"
    ],
    "camera": {
     "start": "(-0.44,-0.34,0.90) aim bottle",
@@ -21,7 +21,7 @@
     "move": "slow lateral dolly along the table, quintic ease"
    },
    "light": "tungsten pendant pool on the table, cool window fill, warm kicker",
-   "materials": "walnut grain table, clear plastic bottle with milk, Mint collar, silicone nipple, white leather sneaker with gum sole and laces",
+   "materials": "walnut grain table, clear plastic bottle with milk, Mint collar, silicone nipple, black cloth mortarboard with a Mint tassel",
    "sound": "sub hit on frame 0, room tone, fridge hum, clock ticks, scan sweep",
    "transition_in": "frame 0 (already moving)",
    "transition_out": "X-ray scan line + Mint cell -> cut inside the vessel (match on the Mint cell)",
@@ -281,12 +281,12 @@
    "end": 40.9,
    "narration": "mom's cells may still be in you.",
    "objective": "Echo Frame: back to the bottle and the sneaker; the X-ray scan finds a warm cell of the mother in his sneaker on 'you'",
-   "protagonist": "bottle and sneaker",
+   "protagonist": "baby bottle and graduation cap",
    "source": "anim:chimera:anim_k11",
    "fps": 30,
    "focus": [
     "bottle",
-    "sneaker"
+    "gradcap"
    ],
    "camera": {
     "start": "(-0.02,-0.66,0.90)",
@@ -296,7 +296,7 @@
     "move": "slow rising pull-back"
    },
    "light": "as k1",
-   "materials": "as k1",
+   "materials": "walnut grain table, clear plastic bottle with milk, Mint collar, silicone nipple, black cloth mortarboard with a Mint tassel",
    "sound": "room tone, clock, warm bell on 'you'",
    "transition_in": "0.3 s dissolve",
    "transition_out": "end (loops into frame 0)",
