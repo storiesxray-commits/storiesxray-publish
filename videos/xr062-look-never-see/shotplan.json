@@ -1,0 +1,264 @@
+{
+ "shots": [
+  {
+   "id": "k1",
+   "start": 0,
+   "end": 5.3,
+   "narration": "Keep your eyes on the red light. Okay... it's green. All clear!",
+   "objective": "Give the viewer a task while the evidence crosses",
+   "protagonist": "the red light / the motorcycle",
+   "source": "anim:crossing:anim_k1",
+   "fps": 30,
+   "focus": [],
+   "camera": {
+    "start": "driver's eye (0,-.10,1.30)",
+    "end": "10 cm forward",
+    "lens": "28 mm",
+    "fstop": "f/9",
+    "move": "seated breathing drift + slow push"
+   },
+   "light": "blue hour, sodium lamps, red signal reflected in wet asphalt",
+   "materials": "wet asphalt, brick, glass, steel",
+   "sound": "street tone, motorcycle pass, relay click on green",
+   "transition_in": "frame 0 already moving",
+   "transition_out": "cut on the question to the eye",
+   "risks": "motorcycle too obvious or too hidden",
+   "approval": "red reads red; motorcycle fully visible 1.9 s"
+  },
+  {
+   "id": "eye1",
+   "start": 5.3,
+   "end": 9.45,
+   "narration": "Clear? Did you see the motorcycle? WHAT motorcycle?!",
+   "objective": "Reaction: he did not see it",
+   "protagonist": "the driver's eye",
+   "source": "anim:look:anim_what",
+   "fps": 30,
+   "focus": [],
+   "camera": {
+    "start": "21 cm",
+    "end": "16 cm",
+    "lens": "100 mm",
+    "fstop": "f/7",
+    "move": "slow push"
+   },
+   "light": "warm key, cool fill, green kick",
+   "materials": "skin, wet cornea, iris",
+   "sound": "room hum, heartbeat, hit on WHAT",
+   "transition_in": "cut",
+   "transition_out": "rewind sweep",
+   "risks": "uncanny skin",
+   "approval": "crossing sharp in the pupil"
+  },
+  {
+   "id": "rew",
+   "start": 9.45,
+   "end": 11.05,
+   "narration": "Rewind. Right there.",
+   "objective": "Prove it was in plain sight",
+   "protagonist": "the motorcycle",
+   "source": "still:k1 frames played backwards (rew.mp4) + X-ray pass rewx.mp4",
+   "fps": 30,
+   "focus": [],
+   "camera": {
+    "start": "as k1",
+    "end": "as k1",
+    "lens": "28 mm",
+    "fstop": "f/9",
+    "move": "same take, reversed"
+   },
+   "light": "as k1 + Mint",
+   "materials": "as k1",
+   "sound": "tape sweep, zap",
+   "transition_in": "sweep",
+   "transition_out": "cut on 'Headlight on'",
+   "risks": "jumpy reverse",
+   "approval": "settles into slow motion with the motorcycle in frame"
+  },
+  {
+   "id": "hero",
+   "start": 11.05,
+   "end": 14.4,
+   "narration": "Headlight on. I looked RIGHT at it!",
+   "objective": "Show how visible it was",
+   "protagonist": "the motorcycle",
+   "source": "anim:crossing:anim_hero",
+   "fps": 30,
+   "focus": [
+    "fo"
+   ],
+   "camera": {
+    "start": "(5.0,10.0,.62)",
+    "end": "(5.6,9.6,.74)",
+    "lens": "42 mm",
+    "fstop": "f/0.9",
+    "move": "pans with the motorcycle"
+   },
+   "light": "headlight, warm shop windows, cool moon",
+   "materials": "chrome, paint, leather, wet road",
+   "sound": "engine pass",
+   "transition_in": "cut",
+   "transition_out": "cut into the eye",
+   "risks": "sliding wheels",
+   "approval": "wheels roll without slipping"
+  },
+  {
+   "id": "eye2",
+   "start": 14.4,
+   "end": 17.7,
+   "narration": "Your eyes did. Your brain never told you.",
+   "objective": "The eye did see it",
+   "protagonist": "the motorcycle in the pupil",
+   "source": "anim:look:anim_eyes_did",
+   "fps": 30,
+   "focus": [
+    "piv"
+   ],
+   "camera": {
+    "start": "19 cm",
+    "end": "9.5 cm",
+    "lens": "100 mm",
+    "fstop": "f/7",
+    "move": "push into the pupil"
+   },
+   "light": "warm key, red kick",
+   "materials": "skin, cornea",
+   "sound": "heartbeat, soft bell",
+   "transition_in": "cut",
+   "transition_out": "push into black pupil -> black floor",
+   "risks": "reflection unreadable on a phone",
+   "approval": "motorcycle recognisable at 360 px"
+  },
+  {
+   "id": "lot",
+   "start": 17.7,
+   "end": 28.62,
+   "narration": "In one study, 65 percent missed a motorcycle... Nope. Both stood out the same.",
+   "objective": "100 cars = 100 people",
+   "protagonist": "the cars that go dark",
+   "source": "anim:crossing:anim_lot",
+   "fps": 30,
+   "focus": [
+    "fo"
+   ],
+   "camera": {
+    "start": "(-3,-9.2,5.2)",
+    "end": "(0,-13.6,3.6)",
+    "lens": "30 mm",
+    "fstop": "f/0.45",
+    "move": "crane up, hold, crane down"
+   },
+   "light": "spot on the disc, soft sky",
+   "materials": "white paint, black gloss floor",
+   "sound": "a tick per car, hits on 65 and 31",
+   "transition_in": "from the black pupil",
+   "transition_out": "blur to brand card",
+   "risks": "count wrong",
+   "approval": "65 and 31 asserted in code"
+  },
+  {
+   "id": "card",
+   "start": 28.62,
+   "end": 32.95,
+   "narration": "This is Stories X-Ray. Here's what really happened.",
+   "objective": "Brand card before the key explanation",
+   "protagonist": "the X",
+   "source": "still:engine/blender/sting/sting_A.mp4 (pre-rendered 3D clip) over bokeh.mp4",
+   "fps": 30,
+   "focus": [],
+   "camera": {
+    "start": "-",
+    "end": "-",
+    "lens": "-",
+    "fstop": "-",
+    "move": "through the X"
+   },
+   "light": "Mint",
+   "materials": "chrome",
+   "sound": "brand sound",
+   "transition_in": "dissolve",
+   "transition_out": "through the X into the iris",
+   "risks": "covers captions",
+   "approval": "captions on top"
+  },
+  {
+   "id": "filter",
+   "start": 32.95,
+   "end": 39.35,
+   "narration": "Your eyes send too much. So your brain keeps what it expects, and drops the rest.",
+   "objective": "The filter between eye and brain",
+   "protagonist": "the motorcycle on the road",
+   "source": "anim:crossing:anim_filter",
+   "fps": 30,
+   "focus": [
+    "fo"
+   ],
+   "camera": {
+    "start": "(.2,-37,3.4)",
+    "end": "(.7,2,6.7)",
+    "lens": "28 mm",
+    "fstop": "f/0.5",
+    "move": "flies out of the iris, rises over the trapdoor"
+   },
+   "light": "Mint gate, warm key on the brain",
+   "materials": "asphalt, neon tubes, cortex",
+   "sound": "air, trapdoor clacks",
+   "transition_in": "through the iris",
+   "transition_out": "cut falling with it",
+   "risks": "reads as a toll road",
+   "approval": "road starts in an iris and ends in the brain"
+  },
+  {
+   "id": "fall",
+   "start": 39.35,
+   "end": 44.7,
+   "narration": "It DELETES a motorcycle?! If you don't expect it, it can.",
+   "objective": "It never reaches you",
+   "protagonist": "the falling motorcycle (no rider)",
+   "source": "anim:crossing:anim_fall",
+   "fps": 30,
+   "focus": [
+    "mp"
+   ],
+   "camera": {
+    "start": "5.6 m below",
+    "end": "keeps falling with it",
+    "lens": "26 mm",
+    "fstop": "f/0.8",
+    "move": "falls with the motorcycle"
+   },
+   "light": "light from the closing doors, headlight",
+   "materials": "concrete, Mint edges",
+   "sound": "falling tone, doors",
+   "transition_in": "cut",
+   "transition_out": "cut to the street",
+   "risks": "person in danger",
+   "approval": "riderless, symbolic"
+  },
+  {
+   "id": "echo",
+   "start": 44.7,
+   "end": 53.12,
+   "narration": "So at every crossing, don't just look. Look FOR the motorcycle.",
+   "objective": "The same scene, now you see it",
+   "protagonist": "the motorcycle",
+   "source": "anim:crossing:anim_echo",
+   "fps": 30,
+   "focus": [],
+   "camera": {
+    "start": "driver's eye",
+    "end": "13 cm forward",
+    "lens": "28 mm",
+    "fstop": "f/9",
+    "move": "the look follows the motorcycle"
+   },
+   "light": "as k1 + Mint pass",
+   "materials": "as k1",
+   "sound": "street, engine, two bells",
+   "transition_in": "cut",
+   "transition_out": "ends on red: loops to frame 0",
+   "risks": "same as opening",
+   "approval": "X-ray line finds it as it arrives"
+  }
+ ]
+}

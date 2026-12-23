@@ -1,0 +1,216 @@
+{
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "status": "ready",
+ "title": "How can you look right at a motorcycle and not see it?",
+ "thumb_time": 16.4,
+ "experiment": {
+  "engine": "hyperframes",
+  "blender": true,
+  "engine_note": "Every shot is an animated Cycles clip (engine/blender/crossing.py, look.py); HyperFrames only cuts, draws the Mint marks, captions v2 and mounts the 3D sting",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
+  "lab_id": "H11",
+  "topic_type": "attention-road-safety",
+  "duration_bucket": "long",
+  "duration_s": 53.12,
+  "duration_note": "A little longer than the long bucket: owner 23/12 allows slightly longer Shorts for a calm, clear pace (120 wpm)",
+  "x01": "none",
+  "hook_type": "viewer_test_over_evidence",
+  "technique": "The viewer is the test subject: told to watch the red light while a motorcycle crosses in plain sight; rewind with X-ray pass; the crossing reflected inside a real eye; 100 cars = 100 people, the ones that missed it go dark; the road from the eye to the brain with a trapdoor; the same crossing again",
+  "loop": true,
+  "cta": "none",
+  "voice": "xr11",
+  "tone": "mystery",
+  "voices": [
+   "xr11",
+   "xr8"
+  ],
+  "multi_voice": true,
+  "voice_tempo": 1.0,
+  "opening": "driver_pov_red_light_motorcycle_crosses",
+  "ending": "echo_same_crossing_look_for_it",
+  "brand_line": "This is Stories X-Ray. Here's what really happened.",
+  "brand_line_family": "misterio",
+  "brand_position": "pre_key",
+  "brand_sting_variant": "A",
+  "caption_look": {
+   "line": "cascade",
+   "key": "ink",
+   "key2": "settle",
+   "big": "grow",
+   "num": "count",
+   "exit": "up"
+  }
+ },
+ "description": "Your eyes can land right on a motorcycle and your brain can still leave it out. It's called inattentional blindness, and it's a big part of \"I looked, I swear, it wasn't there.\"\n\nIn the study, people judged driving photos. 65% missed a motorcycle, 31% missed a taxi in the same spot. (The city is our animation, not footage.)\n\nSources:\nhttps://doi.org/10.1177/0018720817733901\nhttps://smarter-usa.org/wp-content/uploads/2020/02/2018-Allocating-Attention-to-Detect-Motorcycles-the-Role-of-Inattentional-Blindness.pdf\nhttps://www.psychologicalscience.org/news/motr/motorcycles-are-missed-because-drivers-arent-looking-for-them.html\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3964612\n\n#inattentionalblindness #motorcycle #driving #brain",
+ "tags": [
+  "inattentional blindness",
+  "look but fail to see",
+  "motorcycle safety",
+  "why drivers don't see motorcycles",
+  "invisible gorilla",
+  "attention psychology",
+  "driving psychology",
+  "how the brain filters",
+  "X-Ray Everyday",
+  "3D animated science short"
+ ],
+ "pinned_comment": "Be honest: did you catch the motorcycle the first time? Go back and watch the first 3 seconds.",
+ "caption_instagram": "You looked right at it. Your brain never told you. #inattentionalblindness #driving",
+ "human_angle": "Instead of telling the gorilla story again, the viewer takes the test: the first four seconds hide a motorcycle in plain sight behind an instruction, then the video rewinds and shows them what their own brain skipped, and ends with one thing to do differently at the next crossing.",
+ "promise_check": "0:00-0:04 the motorcycle crosses in plain sight while you are told to watch the light; 0:09 rewind shows it; 0:18 the study (65% vs 31%); 0:33 why it happens; 0:45 what to do at every crossing.",
+ "sources": [
+  {
+   "title": "Pammer, Sabadas & Lentern (2018), Human Factors: 65% missed the motorcycle vs 31% the taxi, same position, matched salience",
+   "url": "https://doi.org/10.1177/0018720817733901"
+  },
+  {
+   "title": "Full text of the paper (Experiment 1: 46 analysed, photos of driving scenes)",
+   "url": "https://smarter-usa.org/wp-content/uploads/2020/02/2018-Allocating-Attention-to-Detect-Motorcycles-the-Role-of-Inattentional-Blindness.pdf"
+  },
+  {
+   "title": "Association for Psychological Science: motorcycles are missed because drivers aren't looking for them",
+   "url": "https://www.psychologicalscience.org/news/motr/motorcycles-are-missed-because-drivers-arent-looking-for-them.html"
+  },
+  {
+   "title": "Drew, Vo & Wolfe (2013), Psychological Science: most radiologists who missed the gorilla had looked straight at it",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3964612"
+  },
+  {
+   "title": "Brigham and Women's Hospital: if you're not looking for it, you probably won't see it",
+   "url": "https://www.brighamandwomens.org/about-bwh/newsroom/press-releases-detail?id=1520"
+  }
+ ],
+ "sensitive_review": "Road safety: no crash, no injury, nobody in danger is shown (the motorcycle always rides by safely; the falling one is a riderless symbol). The only advice is to look for motorcycles at crossings, which is what the study's authors conclude (raise drivers' expectation of motorcycles). Numbers come from a photo task, said so in the description.",
+ "qa_words_ok": [
+  "inattentional",
+  "pammer",
+  "sabadas",
+  "lentern"
+ ],
+ "writing": {
+  "title_form": "pregunta",
+  "desc_form": "(a) 2-3 frases y listo",
+  "desc_len": "corta",
+  "pinned_type": "reto"
+ },
+ "brand": {
+  "score": 93,
+  "x01": "none",
+  "narrator": "xr11",
+  "voices": {
+   "narrator": "xr11",
+   "driver": "xr8"
+  },
+  "palette": "blue-hour wet city, tungsten shop windows, one red light; black study floor with white cars; teal iris; X-Ray Mint for what the brain skipped",
+  "score_detail": {
+   "novelty": 4
+  }
+ },
+ "everyday": {
+  "concept": "Eyes can land on an object without the brain reporting it when it isn't expected (inattentional blindness). 65% missed a motorcycle, 31% a taxi in the same place with matched salience (Pammer 2018).",
+  "question": "How can you look right at something and not see it?",
+  "phenomenon": "Inattentional blindness / looked-but-failed-to-see",
+  "evidence": [
+   "https://doi.org/10.1177/0018720817733901",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3964612"
+  ],
+  "closing_line": "Look for the motorcycle.",
+  "human_angle": "You were the test subject."
+ },
+ "seo": {
+  "keyword": "inattentional blindness",
+  "playlist": "X-Ray Everyday: your brain vs everyday life",
+  "questions": [
+   {
+    "q": "Why do drivers not see motorcycles?",
+    "a": "Often they look but don't register them: the brain filters out what it doesn't expect. In one study 65% missed a motorcycle that was in plain sight, against 31% for a taxi in the same spot."
+   },
+   {
+    "q": "What is inattentional blindness?",
+    "a": "Failing to notice something fully visible because attention is on something else or you don't expect it."
+   },
+   {
+    "q": "How do you avoid missing motorcycles at intersections?",
+    "a": "Look for them on purpose: expecting a motorcycle makes it part of what your brain searches for."
+   }
+  ],
+  "title_alts": [
+   "you looked right at it. your brain never told you",
+   "Did you see the motorcycle?"
+  ]
+ },
+ "brand_sting": {
+  "blender": "A",
+  "dur": 3.28
+ },
+ "thumbnail": {
+  "time": 16.4,
+  "zoom": 1.12,
+  "focus": [
+   0.47,
+   0.5
+  ],
+  "protect": [
+   200,
+   640,
+   900,
+   1240
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "space-grotesk",
+  "tilt": 0,
+  "text_y": 250,
+  "band": 0,
+  "lines": [
+   {
+    "text": "YOU MISSED"
+   },
+   {
+    "text": "THIS",
+    "color": "#86E8DB"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "DID YOU"
+     },
+     {
+      "text": "SEE IT?",
+      "color": "#86E8DB"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "text": "LOOK"
+     },
+     {
+      "text": "AGAIN",
+      "color": "#86E8DB"
+     }
+    ]
+   }
+  ],
+  "pick": 0,
+  "saturation": 1.05,
+  "contrast": 1.05,
+  "design_note": "Element for this topic: the motorcycle inside the pupil; straight text (xr060 tilted -3, xr061 +2)"
+ }
+}

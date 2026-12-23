@@ -1,0 +1,626 @@
+{
+ "_doc": "System 3.0 production record",
+ "idea_id": "I000142",
+ "topic": "How can you look right at a motorcycle and not see it?",
+ "central_question": "How can you look right at something and not see it?",
+ "duration_estimated_s": 50,
+ "duration_real_s": 53.12,
+ "hook_lab": {
+  "chosen": "Keep your eyes on the red light.",
+  "why": "It turns the viewer into the test subject from the first word, works without sound (a red light in a dark street) and hides the evidence in plain sight. The reveal at 5 s only works because the hook gave an order.",
+  "hooks": [
+   {
+    "text": "Keep your eyes on the red light.",
+    "architecture": "instant_experiment"
+   },
+   {
+    "text": "You just missed a motorcycle.",
+    "architecture": "unsettling_reveal"
+   },
+   {
+    "text": "You looked right at it. You never saw it.",
+    "architecture": "paradox"
+   },
+   {
+    "text": "65 percent of people missed this.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "Your eyes saw it. Your brain hid it.",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "Is that road really clear?",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "He looked both ways. He still didn't see him.",
+    "architecture": "true_story"
+   },
+   {
+    "text": "Your brain deletes things in front of you.",
+    "architecture": "impossible_claim"
+   },
+   {
+    "text": "What did you miss in the last four seconds?",
+    "architecture": "visual_demo"
+   },
+   {
+    "text": "Radiologists missed a gorilla. Looking straight at it.",
+    "architecture": "documented_mystery"
+   },
+   {
+    "text": "A taxi, you'd notice. This, you won't.",
+    "architecture": "extreme_comparison"
+   },
+   {
+    "text": "Good eyesight won't save you here.",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "Why do drivers swear the road was empty?",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "Four seconds. One thing you won't notice.",
+    "architecture": "surprising_probability"
+   },
+   {
+    "text": "Something just crossed in front of you.",
+    "architecture": "sensory_experience"
+   },
+   {
+    "text": "Would you hit the gas right now?",
+    "architecture": "moral_dilemma"
+   },
+   {
+    "text": "You are the driver. The light turns green.",
+    "architecture": "perspective_shift"
+   },
+   {
+    "text": "What your brain never tells you while driving.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "The most dangerous words: I didn't see it.",
+    "architecture": "contextual_warning"
+   },
+   {
+    "text": "Small thing. Huge blind spot. Not in your eyes.",
+    "architecture": "emotional_inversion"
+   },
+   {
+    "text": "Looking is not the same as seeing.",
+    "architecture": "new:one_line_law"
+   },
+   {
+    "text": "Count what crosses the street.",
+    "architecture": "new:task_with_catch"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "Night crossing seen from the driver's seat: a red light over a wet street, its reflection running toward us, a car entering",
+  "verbal": "'Keep your eyes on the red light' already on screen",
+  "audio": "low hit on frame 0, wet street tone",
+  "emotional": "focus, a small tension",
+  "cognitive": "I have been given a task",
+  "motion": "the car crosses and the camera breathes forward from the first frame"
+ },
+ "windows": {
+  "0-0.3": "red light, wet street, first words",
+  "0.3-1": "a car enters, the motorcycle appears on the left",
+  "1-2": "the motorcycle crosses in plain sight under the light",
+  "2-3": "the crossing clears, he answers 'Okay'",
+  "3-5": "green light, 'All clear!': the viewer relaxes",
+  "first_reward_s": 4.95
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "How can I look at a motorcycle and not see it?",
+   "open_s": 5.6,
+   "close_s": 44.5,
+   "promise": "Did you see the motorcycle?",
+   "reward": "the brain keeps what it expects and drops the rest"
+  },
+  {
+   "id": "L1",
+   "type": "visual",
+   "question": "Where was the motorcycle?",
+   "open_s": 6.6,
+   "close_s": 11.0,
+   "promise": "WHAT motorcycle?!",
+   "reward": "the rewind shows it in plain sight"
+  },
+  {
+   "id": "L2",
+   "type": "micro",
+   "question": "Is it just because it's small?",
+   "open_s": 25.1,
+   "close_s": 28.6,
+   "promise": "Because it's smaller!",
+   "reward": "no: both stood out the same"
+  },
+  {
+   "id": "L3",
+   "type": "consequence",
+   "question": "What do I do about it?",
+   "open_s": 44.6,
+   "close_s": 52.0,
+   "promise": "at every crossing",
+   "reward": "look for it, don't just look"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "claim": "Eyes can land on an object without the person noticing it.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3964612",
+   "evidence": "Of the 24 radiologists, 83% missed the gorilla; eye tracking showed most of those who missed it looked right at its location",
+   "study_type": "eye-tracking experiment",
+   "quality": "high",
+   "limitations": "expert visual search, not driving",
+   "interpretation": "looking at something does not guarantee noticing it",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": [
+    7
+   ],
+   "claim": "65 percent missed a motorcycle; 31 percent missed a taxi in the same spot.",
+   "source_url": "https://doi.org/10.1177/0018720817733901",
+   "evidence": "Experiment 1: 65% of participants missed the motorcycle and 31% missed the taxi; same position in the photo (chi2(1, N = 46) = 5.02, p = .02)",
+   "study_type": "controlled experiment with photos",
+   "quality": "medium",
+   "limitations": "46 people analysed, still photos, museum visitors",
+   "interpretation": "an unexpected motorcycle is missed about twice as often as a taxi",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": [
+    8,
+    9
+   ],
+   "claim": "The two were equally conspicuous in the image.",
+   "source_url": "https://smarter-usa.org/wp-content/uploads/2020/02/2018-Allocating-Attention-to-Detect-Motorcycles-the-Role-of-Inattentional-Blindness.pdf",
+   "evidence": "The motorcycle was enlarged and the taxi's contrast lowered; saliency did not differ (t(18) = 2.1, p = .38 as printed); luminance 103.3 vs 101 cd/m2",
+   "study_type": "stimulus control in the same experiment",
+   "quality": "medium",
+   "limitations": "image saliency, not real traffic",
+   "interpretation": "size or brightness does not explain the difference in this test",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "line": [
+    11,
+    12,
+    13
+   ],
+   "claim": "The brain receives more than it can process and gives priority to what is expected; an unexpected object can go unnoticed.",
+   "source_url": "https://www.psychologicalscience.org/news/motr/motorcycles-are-missed-because-drivers-arent-looking-for-them.html",
+   "evidence": "Inattentional blindness: failure to notice a visible object because attention is not set for it; the authors link it to drivers not expecting motorcycles",
+   "study_type": "review of the experiment + theory",
+   "quality": "high",
+   "limitations": "'deletes' is a figure of speech: it is not registered",
+   "interpretation": "expectation shapes what reaches awareness",
+   "epistemic": "TEORÍA CIENTÍFICA",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": [
+    14
+   ],
+   "claim": "Look for the motorcycle on purpose at every crossing.",
+   "source_url": "https://smarter-usa.org/wp-content/uploads/2020/02/2018-Allocating-Attention-to-Detect-Motorcycles-the-Role-of-Inattentional-Blindness.pdf",
+   "evidence": "The authors conclude that raising drivers' expectation of motorcycles could reduce looked-but-failed-to-see crashes",
+   "study_type": "authors' practical conclusion",
+   "quality": "medium",
+   "limitations": "not tested in real traffic",
+   "interpretation": "searching for it on purpose is the reasonable advice",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "high",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0,
+   "t1": 2.45,
+   "sees": "wet night crossing from the driver's seat, red light, a car and a motorcycle cross",
+   "hears": "'Keep your eyes on the red light'",
+   "understands": "I have a task",
+   "open_question": "what will the light do?",
+   "new_info": "an instruction",
+   "emotion": "focus",
+   "visual_aid": "wet night crossing from the driver's seat, red light, a car ",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "an instruction"
+  },
+  {
+   "t0": 2.45,
+   "t1": 5.3,
+   "sees": "the light turns green, the crossing is empty",
+   "hears": "'Okay... it's green. All clear!'",
+   "understands": "it is safe to go",
+   "open_question": "is it?",
+   "new_info": "green light",
+   "emotion": "relief",
+   "visual_aid": "the light turns green, the crossing is empty",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "green light"
+  },
+  {
+   "t0": 5.3,
+   "t1": 7.9,
+   "sees": "macro of the driver's eye, green light on the iris",
+   "hears": "'Clear? Did you see the motorcycle?'",
+   "understands": "there was a motorcycle",
+   "open_question": "where?",
+   "new_info": "first reward: you missed something",
+   "emotion": "jolt",
+   "visual_aid": "macro of the driver's eye, green light on the iris",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "first reward: you missed something"
+  },
+  {
+   "t0": 7.9,
+   "t1": 9.45,
+   "sees": "the eye hunts left and right, the pupil opens",
+   "hears": "'WHAT motorcycle?!'",
+   "understands": "he never saw it either",
+   "open_question": "was it really there?",
+   "new_info": "he missed it too",
+   "emotion": "alarm",
+   "visual_aid": "the eye hunts left and right, the pupil opens",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "he missed it too"
+  },
+  {
+   "t0": 9.45,
+   "t1": 11.05,
+   "sees": "the street runs backwards, a Mint line lights up the motorcycle",
+   "hears": "'Rewind. Right there.'",
+   "understands": "it was in plain sight",
+   "open_question": "how did I miss it?",
+   "new_info": "the proof",
+   "emotion": "shock",
+   "visual_aid": "the street runs backwards, a Mint line lights up the motorcy",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the proof"
+  },
+  {
+   "t0": 11.05,
+   "t1": 14.4,
+   "sees": "low by the kerb: the motorcycle rides by, headlight on",
+   "hears": "'Headlight on.' 'I looked RIGHT at it!'",
+   "understands": "it was lit and visible",
+   "open_question": "so why?",
+   "new_info": "lit, big, close",
+   "emotion": "disbelief",
+   "visual_aid": "low by the kerb: the motorcycle rides by, headlight on",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "lit, big, close"
+  },
+  {
+   "t0": 14.4,
+   "t1": 17.7,
+   "sees": "the motorcycle crosses inside the pupil",
+   "hears": "'Your eyes did. Your brain never told you.'",
+   "understands": "the eye did see it",
+   "open_question": "why hide it?",
+   "new_info": "seeing is not noticing",
+   "emotion": "unease",
+   "visual_aid": "the motorcycle crosses inside the pupil",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "seeing is not noticing"
+  },
+  {
+   "t0": 17.7,
+   "t1": 20.9,
+   "sees": "100 cars watch one motorcycle; 65 go dark",
+   "hears": "'In one study, 65 percent missed a motorcycle'",
+   "understands": "most people miss it",
+   "open_question": "is it the size?",
+   "new_info": "65%",
+   "emotion": "surprise",
+   "visual_aid": "100 cars watch one motorcycle; 65 go dark",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "65%"
+  },
+  {
+   "t0": 20.9,
+   "t1": 24.1,
+   "sees": "the motorcycle leaves, a taxi takes the same spot",
+   "hears": "'A taxi, same spot?'",
+   "understands": "same test, other vehicle",
+   "open_question": "fewer?",
+   "new_info": "a fair comparison",
+   "emotion": "curiosity",
+   "visual_aid": "the motorcycle leaves, a taxi takes the same spot",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "a fair comparison"
+  },
+  {
+   "t0": 24.1,
+   "t1": 26.3,
+   "sees": "31 stay dark",
+   "hears": "'31.' 'Because it's smaller!'",
+   "understands": "the taxi is noticed twice as much",
+   "open_question": "size?",
+   "new_info": "31%",
+   "emotion": "the obvious guess",
+   "visual_aid": "31 stay dark",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "31%"
+  },
+  {
+   "t0": 26.3,
+   "t1": 28.7,
+   "sees": "both side by side under the same light",
+   "hears": "'Nope. Both stood out the same.'",
+   "understands": "size is not the reason",
+   "open_question": "then what?",
+   "new_info": "the obvious answer is wrong",
+   "emotion": "reversal",
+   "visual_aid": "both side by side under the same light",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the obvious answer is wrong"
+  },
+  {
+   "t0": 28.7,
+   "t1": 31.9,
+   "sees": "brand card over the out-of-focus city",
+   "hears": "'This is Stories X-Ray. Here's what really happened.'",
+   "understands": "the answer is coming",
+   "open_question": "what happened?",
+   "new_info": "turn to the cause",
+   "emotion": "anticipation",
+   "visual_aid": "brand card over the out-of-focus city",
+   "device": "real 3D animation",
+   "exit_risk": "medium",
+   "reward": "turn to the cause"
+  },
+  {
+   "t0": 31.9,
+   "t1": 34.8,
+   "sees": "the camera flies out of an iris along a road full of things",
+   "hears": "'Your eyes send too much.'",
+   "understands": "too much information",
+   "open_question": "what gets through?",
+   "new_info": "overload",
+   "emotion": "wonder",
+   "visual_aid": "the camera flies out of an iris along a road full of things",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "overload"
+  },
+  {
+   "t0": 34.8,
+   "t1": 38.1,
+   "sees": "cars pass the gate into the brain, odd things drop",
+   "hears": "'So your brain keeps what it expects'",
+   "understands": "a filter by expectation",
+   "open_question": "and the motorcycle?",
+   "new_info": "the filter",
+   "emotion": "understanding",
+   "visual_aid": "cars pass the gate into the brain, odd things drop",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the filter"
+  },
+  {
+   "t0": 38.1,
+   "t1": 40.6,
+   "sees": "the trapdoor opens under the motorcycle",
+   "hears": "'and drops the rest.' 'It DELETES...'",
+   "understands": "the motorcycle is dropped",
+   "open_question": "really?",
+   "new_info": "the drop",
+   "emotion": "shock",
+   "visual_aid": "the trapdoor opens under the motorcycle",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the drop"
+  },
+  {
+   "t0": 40.6,
+   "t1": 43.0,
+   "sees": "the motorcycle falls, the doors close above",
+   "hears": "'...a motorcycle?!'",
+   "understands": "it never reaches awareness",
+   "open_question": "always?",
+   "new_info": "nothing tells you",
+   "emotion": "dread",
+   "visual_aid": "the motorcycle falls, the doors close above",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "nothing tells you"
+  },
+  {
+   "t0": 43.0,
+   "t1": 44.7,
+   "sees": "darkness, headlight still on",
+   "hears": "'If you don't expect it, it can.'",
+   "understands": "expectation decides",
+   "open_question": "can I change it?",
+   "new_info": "the condition",
+   "emotion": "tension",
+   "visual_aid": "darkness, headlight still on",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the condition"
+  },
+  {
+   "t0": 44.7,
+   "t1": 47.7,
+   "sees": "the same crossing, same red light",
+   "hears": "'So at every crossing...'",
+   "understands": "this is about my next drive",
+   "open_question": "what do I do?",
+   "new_info": "the rule",
+   "emotion": "resolve",
+   "visual_aid": "the same crossing, same red light",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the rule"
+  },
+  {
+   "t0": 47.7,
+   "t1": 50.2,
+   "sees": "the X-ray line finds the motorcycle as it arrives",
+   "hears": "'don't just look. Look FOR'",
+   "understands": "search on purpose",
+   "open_question": "will I see it?",
+   "new_info": "look for, not at",
+   "emotion": "control",
+   "visual_aid": "the X-ray line finds the motorcycle as it arrives",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "look for, not at"
+  },
+  {
+   "t0": 50.2,
+   "t1": 53.12,
+   "sees": "the motorcycle rides by, lit in Mint; the light is still red",
+   "hears": "'the motorcycle.'",
+   "understands": "now I see it",
+   "open_question": "watch again?",
+   "new_info": "same scene, seen this time",
+   "emotion": "relief",
+   "visual_aid": "the motorcycle rides by, lit in Mint; the light is still red",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "same scene, seen this time"
+  }
+ ],
+ "payoff": {
+  "type": "reveal + action",
+  "answers_macroloop": "The eyes did register it; the brain keeps what it expects and drops the rest, so an unexpected motorcycle may never reach you",
+  "text": "So at every crossing, don't just look. Look FOR the motorcycle."
+ },
+ "rewatch": {
+  "used": true,
+  "how": "The last shot is the first one and ends on the red light; people go back to check whether the motorcycle was really there"
+ },
+ "share_reason": "It can save someone: people send it to whoever drives, and riders send it to everyone",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 13,
+   "verbal_hook": 14,
+   "curiosity": 14,
+   "universal_identification": 9,
+   "originality": 9,
+   "microhook_capacity": 9,
+   "payoff": 9,
+   "educational_depth": 5,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 5
+  },
+  "penalties": [],
+  "total": 92
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "Everyone has seen the invisible gorilla video; this may feel known",
+   "change": "The viewer is tested in the first 4 seconds with a motorcycle, and the gorilla never appears"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "65% comes from 46 people judging photos, not from drivers",
+   "change": "The line says 'in one study', the description says photos, and nothing implies real driving"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "The study block could turn into a chart",
+   "change": "100 cars physically go dark while a motorcycle and a taxi take turns on the same spot"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "Many viewers will see the motorcycle and feel the trick failed",
+   "change": "The next line is a question, not an accusation, so it works for both groups"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "'Your brain deletes it' could be read literally",
+   "change": "The answer line sets the condition: if you don't expect it, it can"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "The brain metaphor looked like a toll road in preflight",
+   "change": "The road now starts inside an iris and ends inside the brain"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "Car shots could belong to any road-safety ad",
+   "change": "Mint X-ray pass, brand card and the eye macro carry the channel's look"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "xr039 already covered attention (orange cars)",
+   "change": "xr039 was about noticing more; this one is about not noticing what is in front of you, with its own test"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "28.7-31.9 brand card (rides a spoken line)",
+  "21-24 s swap of vehicles"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "04_first_frame": "pass",
+  "05_first_second": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "17_audiovisual": "pass",
+  "18_sound": "pending",
+  "19_sync": "pending",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "22_technical": "pending",
+  "23_identity": "pass",
+  "24_final_editorial": "pending"
+ }
+}
