@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/lib.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #050506; }
+      #root { position: relative; width: 100%; height: 100%; }
+      video.shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #xr { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; pointer-events: none; }
+      #grain { position: absolute; inset: 0; z-index: 30; opacity: .05; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%); }
+      html.clean #subs, html.clean .ttl { opacity: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <svg id="gdefs" width="0" height="0" style="position:absolute"><g id="defsHost"></g>
+      <defs>
+        <filter id="mglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="14"/></filter>
+        <linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86E8DB" stop-opacity="0"/><stop offset="1" stop-color="#86E8DB" stop-opacity=".22"/></linearGradient>
+      </defs>
+    </svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="40.88" data-width="1080" data-height="1920">
+      <div id="clips"></div>
+      <svg id="xr" viewBox="0 0 1080 1920" class="ttl"></svg>
+      <audio id="mix" class="clip" data-start="0" data-duration="40.88" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="subs"></div>
+      <div id="vig"></div>
+      <div id="grain"></div>
+    </div>
+
+    <script>
+      const X = window.XR, T = X.tf, A = X.attr, sm = X.sm, cl = X.clamp;
+      const D = 40.88;
+      // every picture is an animated Blender clip (engine/blender/chimera.py); [id, start, clip length, fade-in seconds]
+      // fade 0 = cut (motivated: the X-ray scan into the body, the mom's shout on the cake); 0.3 = dissolve between places
+      const S = [["k1", 0, 4.3, 0], ["k2", 4.0, 4.15, 0], ["k3", 7.85, 3.9, 0.3], ["k4", 11.45, 3.85, 0.3], ["k5", 15.0, 4.55, 0.3],
+                 ["k6", 19.25, 2.1, 0], ["k789", 22.8, 12.95, 0], ["k10", 35.45, 1.85, 0.3], ["k11", 37.0, 3.95, 0.3]];
+      { let h = ""; S.forEach(([id, st, len], i) => {
+          h += `<video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${st}" data-duration="${len}" data-track-index="${3 + i}" style="z-index:${1 + i}"></video>`; });
+        document.getElementById("clips").outerHTML = h; }
+      document.getElementById("defsHost").outerHTML = X.defs();
+      const H = { hook: 0.09, never: 1.02, mom: 2.26, son: 4.46, inside: 5.98, cells: 8.59, crossed: 9.59, pregnancy: 10.26, left: 11.93, right: 12.57,
+        stay: 14.08, one: 14.56, n27: 16.68, later: 18.27, twenty: 19.31, years: 20.02, this: 21.24, science: 23.83, scientists: 26.01, brains: 27.77,
+        brain: 28.93, dna: 31.04, sons: 32.37, n63: 33.31, percent: 34.27, ways: 36.22, moms: 37.23, still: 38.43, you: 39.4 };
+      if (window.TIMING_FULL) TIMING_FULL.sentences[0].words[0].s = -0.3;   // frame 0 reads without sound
+      const POS = [[0, "top"], [4.0, "bottom"], [7.85, "bottom"], [11.45, "bottom"], [15.0, "bottom"], [19.25, "bottom"], [21.0, "top"], [22.9, "top"], [35.45, "bottom"], [37.0, "top"]];
+      X.captions2({ seed: "xr061-piece-of-you",
+        pos: (t) => { let p = "top"; for (const [a, v] of POS) if (t >= a) p = v; return p; },
+        show: { "63": "63", percent: "%" },
+        keys: ["piece", "cells", "pregnancy", "stay", "brains", "DNA", "sons", "both"],
+        big: ["INSIDE", "63"],
+        prev: { line: "focus", key: "pop", big: "stack", num: "growcount" } });
+
+      // ===== X-RAY MINT LAYER (minimal: one scan line into the body, one cell in the tube, one warm cell at the end) =====
+      // PX = screen positions measured from the Blender cameras (engine/blender/chimera.py, see videos/xr061-piece-of-you/px.json)
+      const PX = window.XR061_PX || { k1_sneaker: [700, 1120], k5_tube: [540, 1050], k11_sneaker: [640, 1180] };
+      const MINT = "#86E8DB", AMBER = "#FFB877";
+      X.put("xr", `
+        <g id="scan1" opacity="0"><rect id="scan1r" x="0" y="0" width="1080" height="0" fill="url(#scanG)"/><line id="scan1l" x1="0" x2="1080" y1="0" y2="0" stroke="${MINT}" stroke-width="3" filter="url(#mglow)"/></g>
+        <g id="cell1" opacity="0"><circle cx="${PX.k1_sneaker[0]}" cy="${PX.k1_sneaker[1]}" r="46" fill="${MINT}" opacity=".35" filter="url(#soft)"/><circle id="cell1c" cx="${PX.k1_sneaker[0]}" cy="${PX.k1_sneaker[1]}" r="11" fill="${MINT}" filter="url(#mglow)"/></g>
+        <g id="tube" opacity="0"><circle id="tuber" cx="${PX.k5_tube[0]}" cy="${PX.k5_tube[1]}" r="40" fill="none" stroke="${MINT}" stroke-width="3" filter="url(#mglow)"/><circle cx="${PX.k5_tube[0]}" cy="${PX.k5_tube[1]}" r="7" fill="${MINT}" filter="url(#mglow)"/></g>
+        <g id="scan2" opacity="0"><line id="scan2l" x1="0" x2="1080" y1="0" y2="0" stroke="${MINT}" stroke-width="3" filter="url(#mglow)"/></g>
+        <g id="cell2" opacity="0"><circle cx="${PX.k11_sneaker[0]}" cy="${PX.k11_sneaker[1]}" r="40" fill="${AMBER}" opacity=".35" filter="url(#soft)"/><circle id="cell2c" cx="${PX.k11_sneaker[0]}" cy="${PX.k11_sneaker[1]}" r="9" fill="${AMBER}" filter="url(#mglow)"/></g>`);
+
+      X.life((t) => {
+        // dissolves: each clip fades in over its own head; the one under it keeps playing (clips carry a 0.3 s tail)
+        S.forEach(([id, st, len, fade], i) => { const el = document.getElementById("v" + id); if (!el) return;
+          el.style.opacity = fade ? sm(st, st + fade, t).toFixed(3) : (t >= st ? 1 : 0); });
+        // S1 -> S2: the X-ray scan runs down the table and finds a Mint cell in his sneaker; cut inside her blood on 'My son'
+        const s1 = sm(2.55, 3.85, t); A("scan1", "opacity", (t > 2.5 && t < 4.0 ? 1 : 0)); A("scan1l", "y1", (1920 * s1).toFixed(1)); A("scan1l", "y2", (1920 * s1).toFixed(1));
+        A("scan1r", "height", (1920 * s1).toFixed(1)); A("scan1r", "opacity", (0.9 * (1 - sm(3.6, 3.95, t))).toFixed(3));
+        const c1 = sm(3.05, 3.5, t) * (t < 4.0 ? 1 : 0); A("cell1", "opacity", c1.toFixed(3)); A("cell1c", "r", (8 + 4 * Math.sin(t * 7)).toFixed(2));
+        // S5: on '27', the X-ray ring finds one Mint cell in the blood sample
+        const tb = sm(H.n27 - 0.15, H.n27 + 0.25, t) * (1 - sm(19.0, 19.25, t)); A("tube", "opacity", tb.toFixed(3)); A("tuber", "r", (40 + 26 * (1 - sm(H.n27 - 0.15, H.n27 + 0.5, t))).toFixed(1));
+        // S11 (Echo Frame): a scan passes over the table again and finds a warm cell of the mother in his sneaker on 'you'
+        const s2 = sm(H.still - 0.3, H.you + 0.1, t); A("scan2", "opacity", (t > H.still - 0.35 && t < H.you + 0.2 ? 1 : 0)); A("scan2l", "y1", (1920 * s2).toFixed(1)); A("scan2l", "y2", (1920 * s2).toFixed(1));
+        A("cell2", "opacity", sm(H.you - 0.15, H.you + 0.2, t).toFixed(3)); A("cell2c", "r", (8 + 3 * Math.sin(t * 6)).toFixed(2));
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
+      const gr = { k: 0 };
+      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); document.getElementById("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
+      window.__timelines["main"] = tl;
+      X.tick(0);
+      tl.seek(0);
+    </script>
+  </body>
+</html>

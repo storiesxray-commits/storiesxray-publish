@@ -34,7 +34,7 @@ def audit(spec, fps=30, secs=3.0, focus=()):
         if hit: fails.append(f"camera_inside: a surface is < 3 cm in front of the camera at frame {f}")
         for o in meshes:
             bb = [o.matrix_world @ Vector(c) for c in o.bound_box]; lo = Vector([min(v[i] for v in bb) for i in range(3)]); hi = Vector([max(v[i] for v in bb) for i in range(3)])
-            if all(lo[i] < loc[i] < hi[i] for i in range(3)) and (hi - lo).length > 0.05 and o.name.split(".")[0] not in ("felt", "carpet"):
+            if all(lo[i] < loc[i] < hi[i] for i in range(3)) and (hi - lo).length > 0.05 and o.name.split(".")[0] not in ("felt", "carpet", "vessel"):
                 fails.append(f"camera_inside: camera inside the bounding box of '{o.name}' at frame {f}"); break
         for k in focus:
             ob = sc.objects.get(k)

@@ -1,0 +1,592 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md. Fill every field honestly; xr3.py check audits it.",
+ "idea_id": "I000099",
+ "topic": "a piece of you never left your mom. literally",
+ "central_question": "Do a baby's cells really stay inside the mother, and for how long?",
+ "duration_estimated_s": 40,
+ "duration_real_s": 40.76,
+ "hook_lab": {
+  "chosen": "A piece of you never left your mom.",
+  "why": "Universal (everyone has a mom), intimate and literal at the same time: it sounds like a sentimental line and turns out to be biology. It is exactly what the evidence says (fetal cells persist in mothers for decades) and it sets up the macro question: what piece, and is it really still there?",
+  "hooks": [
+   {
+    "text": "A piece of you never left your mom.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "Your mom is still carrying you. Right now.",
+    "architecture": "impossible_claim"
+   },
+   {
+    "text": "Moms: your kids' cells might be in your brain.",
+    "architecture": "unsettling_reveal"
+   },
+   {
+    "text": "27 years after the birth, his cells were still in her blood.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "Is there a part of your son still inside you?",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "Pregnancy lasts nine months. Some of it lasts forever.",
+    "architecture": "paradox"
+   },
+   {
+    "text": "You and your mom never fully separated.",
+    "architecture": "perspective_shift"
+   },
+   {
+    "text": "Scientists opened 59 women's brains and found men's DNA.",
+    "architecture": "documented_mystery"
+   },
+   {
+    "text": "You think birth splits you apart. Your cells disagree.",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "Every mom is a little bit of a chimera.",
+    "architecture": "new:mythic_word_reveal"
+   },
+   {
+    "text": "Why do some moms carry male DNA they never had?",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "Your body is not 100% yours.",
+    "architecture": "existential_question"
+   },
+   {
+    "text": "A son can leave home. His cells don't.",
+    "architecture": "emotional_inversion"
+   },
+   {
+    "text": "What did you leave behind inside your mother?",
+    "architecture": "child_question_deep_answer"
+   },
+   {
+    "text": "63 percent of women in one study had male DNA in their brains.",
+    "architecture": "surprising_probability"
+   },
+   {
+    "text": "Hug your mom. You're hugging yourself too.",
+    "architecture": "sensory_experience"
+   },
+   {
+    "text": "The weirdest souvenir of pregnancy is invisible.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "Your grandma might still carry a bit of your mom.",
+    "architecture": "unexpected_consequence"
+   },
+   {
+    "text": "Your blood test could find someone else in you.",
+    "architecture": "tech_reveal"
+   },
+   {
+    "text": "Doctors found a man's cells in a woman. The man was her son.",
+    "architecture": "true_story"
+   },
+   {
+    "text": "Imagine finding your son inside your own brain scan.",
+    "architecture": "impossible_scenario"
+   },
+   {
+    "text": "What if your mom's cells are helping run your body?",
+    "architecture": "future_anticipation"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "Frame 0: a baby bottle with milk on a walnut kitchen table at night, the grown son's sneaker behind it in the same pool of light; the camera is already gliding",
+  "verbal": "'A piece of you never left your mom.' starts on frame 0, first caption words already in",
+  "audio": "low sub hit on frame 0, kitchen room tone, a fridge hum, one soft clock tick",
+  "emotional": "tender + a small unease: why are these two objects side by side?",
+  "cognitive": "baby then / son now: the viewer reads 'time passed' and the hook says something stayed",
+  "motion": "slow dolly along the table, focus pulling from the bottle to the sneaker"
+ },
+ "windows": {
+  "0-0.3": "bottle + sneaker, hit, first caption word",
+  "0.3-1": "'A piece of you' over the slow dolly, focus starts to travel",
+  "1-2": "'never left your mom' lands on the sneaker in focus",
+  "2-3": "silence beat on the two objects, mint glow starts inside the frame",
+  "3-5": "the mom's shout 'My son is still INSIDE me?!' and we are inside her blood vessel with one Mint cell",
+  "first_reward_s": 4.4
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "Is a piece of her son really still inside her, and how far does it go?",
+   "open_s": 0.0,
+   "close_s": 36.8,
+   "promise": "the hook says something of you never left",
+   "reward": "yes: his cells stayed in her blood for 27 years and even in the brain, and it works both ways"
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "How would his cells even get into her?",
+   "open_s": 4.1,
+   "close_s": 11.0,
+   "promise": "'My son is still INSIDE me?!'",
+   "reward": "they cross the placenta during pregnancy"
+  },
+  {
+   "id": "L2",
+   "type": "consequence",
+   "question": "Don't they leave after the birth?",
+   "open_s": 11.5,
+   "close_s": 18.8,
+   "promise": "'And then they left. Right?'",
+   "reward": "some stay: one mother still had them 27 years later"
+  },
+  {
+   "id": "L3",
+   "type": "micro",
+   "question": "Where else are they?",
+   "open_s": 25.1,
+   "close_s": 35.3,
+   "promise": "'Then scientists looked inside women's brains.'",
+   "reward": "male DNA in 63 % of the women's brains"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": 0,
+   "claim": "A piece of you never left your mom: fetal cells persist in mothers for decades (fetal microchimerism).",
+   "source_url": "https://www.scientificamerican.com/article/fetal-cells-microchimerism/",
+   "evidence": "Cells pass between mother and fetus during pregnancy; after birth fetal cells drop sharply but some remain for decades (Bianchi found them 27 years after a birth)",
+   "study_type": "review article + primary studies",
+   "quality": "high",
+   "limitations": "a few cells, not in every mother; measured mostly with Y-chromosome (son) markers",
+   "interpretation": "many mothers carry some of their children's cells for years",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": [
+    1,
+    2
+   ],
+   "claim": "During pregnancy a few of the baby's cells cross the placenta into the mother.",
+   "source_url": "https://www.scientificamerican.com/article/fetal-cells-microchimerism/",
+   "evidence": "All pregnant women carry some fetal cells and DNA; cells cross the placenta in both directions",
+   "study_type": "review article",
+   "quality": "high",
+   "limitations": "the number of cells is small",
+   "interpretation": "the son's cells get into the mother while she is pregnant",
+   "epistemic": "CONSENSO CIENTÍFICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": [
+    3,
+    4,
+    5
+   ],
+   "claim": "Some stay: one mother still had them 27 years later.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC40117",
+   "evidence": "Bianchi et al. 1996 PNAS: male DNA in CD34+CD38+ cells of 6 of 8 non-pregnant women who had sons 6 months to 27 years earlier; the longest interval was 27 years",
+   "study_type": "small primary study (n=8 non-pregnant women), PCR for Y-chromosome sequences",
+   "quality": "medium",
+   "limitations": "8 women; detection of male DNA in sorted cells",
+   "interpretation": "fetal cells can persist in a mother's blood for decades",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "line": [
+    7,
+    8,
+    9
+   ],
+   "claim": "Scientists looked inside women's brains: male DNA, likely from sons, in 63 percent.",
+   "source_url": "https://www.fredhutch.org/en/news/releases/2012/09/men-on-the-mind--study-finds-male-dna-in-womens-brains.html",
+   "evidence": "Chan et al. 2012 PLoS ONE (Fred Hutch): autopsy brains of 59 women aged 32-101; male DNA in 63 percent, in multiple regions; oldest positive 94; most likely origin: pregnancy with a male fetus",
+   "study_type": "autopsy study, quantitative PCR for a Y-chromosome gene",
+   "quality": "medium",
+   "limitations": "59 brains, largely unknown pregnancy history (other sources of male DNA can't be fully excluded)",
+   "interpretation": "many women carry their sons' DNA in the brain, possibly for life",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "medium-high",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": 10,
+   "claim": "It works both ways: your mom's cells may still be in you.",
+   "source_url": "https://fredhutch.org/en/news/releases/2008/04/mothers_cells.html",
+   "evidence": "Fred Hutch 2008: cells pass both ways; Nelson's group showed maternal microchimerism persists into adulthood in people with normal immune systems",
+   "study_type": "primary studies summarized by the research center",
+   "quality": "medium",
+   "limitations": "not measured in everyone; the 'may' is deliberate",
+   "interpretation": "some of your mother's cells can still be in your body as an adult",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "medium",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0,
+   "t1": 2.3,
+   "sees": "bottle + sneaker, dolly",
+   "hears": "'A piece of you never left your mom'",
+   "understands": "something of the child stays in the mother",
+   "open_question": "what piece?",
+   "new_info": "the hook",
+   "emotion": "tenderness, unease",
+   "visual_aid": "bottle (baby) vs sneaker (son)",
+   "device": "frame-0 evidence",
+   "exit_risk": "low",
+   "reward": "the claim"
+  },
+  {
+   "t0": 2.3,
+   "t1": 4.1,
+   "sees": "focus lands on the sneaker, a mint glow scans across",
+   "hears": "silence beat, room tone, scan tone",
+   "understands": "the son is grown now",
+   "open_question": "what stayed?",
+   "new_info": "the son is an adult now",
+   "emotion": "quiet tension",
+   "visual_aid": "mint X-ray line",
+   "device": "X-ray scan",
+   "exit_risk": "medium",
+   "reward": "the scan reveals a glowing cell"
+  },
+  {
+   "t0": 4.1,
+   "t1": 6.5,
+   "sees": "inside her blood vessel: red cells drift, one Mint cell rides along",
+   "hears": "mom gasps 'My son is still INSIDE me?!'",
+   "understands": "the Mint cell is his",
+   "open_question": "how did it get there?",
+   "new_info": "the son's cell is inside the mother",
+   "emotion": "shock",
+   "visual_aid": "the Mint cell among red cells",
+   "device": "match cut from the X-ray glow",
+   "exit_risk": "low",
+   "reward": "first literal answer"
+  },
+  {
+   "t0": 6.5,
+   "t1": 8.6,
+   "sees": "camera follows the Mint cell down the vessel",
+   "hears": "whoosh of the flow + 'A few of his cells'",
+   "understands": "it's only a few cells",
+   "open_question": "how did they cross?",
+   "new_info": "a few cells, not the whole son",
+   "emotion": "curiosity",
+   "visual_aid": "red cells streaming past",
+   "device": "camera follow",
+   "exit_risk": "medium",
+   "reward": "precision"
+  },
+  {
+   "t0": 8.6,
+   "t1": 11.5,
+   "sees": "the placenta's villi; Mint cells slip into the mother's blood",
+   "hears": "'They crossed over in pregnancy'",
+   "understands": "they crossed through the placenta",
+   "open_question": "do they leave?",
+   "new_info": "the crossing happens in pregnancy",
+   "emotion": "wonder",
+   "visual_aid": "villi + cells crossing",
+   "device": "new set",
+   "exit_risk": "low",
+   "reward": "the mechanism"
+  },
+  {
+   "t0": 11.5,
+   "t1": 14.0,
+   "sees": "Mint cells wash away downstream",
+   "hears": "mom: 'And then they left. Right?'",
+   "understands": "most leave",
+   "open_question": "do all of them leave?",
+   "new_info": "most cells go",
+   "emotion": "hope / doubt",
+   "visual_aid": "cells leaving",
+   "device": "counter-question",
+   "exit_risk": "medium",
+   "reward": "twist ahead"
+  },
+  {
+   "t0": 14.0,
+   "t1": 16.5,
+   "sees": "one Mint cell holds on to the vessel wall",
+   "hears": "'Some stay. One mom...'",
+   "understands": "some stay",
+   "open_question": "how long?",
+   "new_info": "some stay",
+   "emotion": "surprise",
+   "visual_aid": "the clinging cell",
+   "device": "visual answer before the number",
+   "exit_risk": "low",
+   "reward": "they stay"
+  },
+  {
+   "t0": 16.5,
+   "t1": 19.3,
+   "sees": "a single blood tube under a lab lamp",
+   "hears": "'...still had them 27 years later' (27 big)",
+   "understands": "27 years after the birth",
+   "open_question": "27?!",
+   "new_info": "27 years",
+   "emotion": "awe",
+   "visual_aid": "the blood tube",
+   "device": "number as hero word",
+   "exit_risk": "low",
+   "reward": "the number"
+  },
+  {
+   "t0": 19.3,
+   "t1": 21.2,
+   "sees": "his 27th birthday cake, candles 2 and 7",
+   "hears": "mom shouts 'Twenty-seven YEARS?!'",
+   "understands": "27 years = a grown son",
+   "open_question": "how far does it go?",
+   "new_info": "27 years made physical",
+   "emotion": "shock + humor",
+   "visual_aid": "number candles",
+   "device": "reaction shot",
+   "exit_risk": "low",
+   "reward": "emotional beat"
+  },
+  {
+   "t0": 21.2,
+   "t1": 22.9,
+   "sees": "3D Blender brand sting: the X assembles, mint scan",
+   "hears": "'This is Stories X-Ray.'",
+   "understands": "the channel",
+   "open_question": "what next?",
+   "new_info": "brand",
+   "emotion": "brief pause",
+   "visual_aid": "3D X logo",
+   "device": "brand sting mid-video",
+   "exit_risk": "medium",
+   "reward": "identity"
+  },
+  {
+   "t0": 22.9,
+   "t1": 26.0,
+   "sees": "brain specimen on a steel tray under a surgical light",
+   "hears": "'The science of you. Then scientists...'",
+   "understands": "researchers looked further",
+   "open_question": "where?",
+   "new_info": "they looked in brains",
+   "emotion": "dread / curiosity",
+   "visual_aid": "brain specimen",
+   "device": "new set",
+   "exit_risk": "medium",
+   "reward": "escalation"
+  },
+  {
+   "t0": 26.0,
+   "t1": 28.5,
+   "sees": "slow dolly toward the brain",
+   "hears": "'...looked inside women's brains.'",
+   "understands": "brains of women",
+   "open_question": "what did they find?",
+   "new_info": "women's brains studied",
+   "emotion": "tension",
+   "visual_aid": "approaching brain",
+   "device": "camera push",
+   "exit_risk": "medium",
+   "reward": "escalation"
+  },
+  {
+   "t0": 28.5,
+   "t1": 31.0,
+   "sees": "push in: Mint points light up one after another",
+   "hears": "mom: 'My BRAIN?!'",
+   "understands": "the son's DNA in the brain",
+   "open_question": "how many?",
+   "new_info": "DNA in the brain",
+   "emotion": "shock",
+   "visual_aid": "Mint points igniting",
+   "device": "reaction + visual answer",
+   "exit_risk": "low",
+   "reward": "the brain"
+  },
+  {
+   "t0": 31.0,
+   "t1": 34.0,
+   "sees": "slow orbit around the glowing brain",
+   "hears": "'Male DNA, likely from sons'",
+   "understands": "it's male DNA, likely from sons",
+   "open_question": "how common?",
+   "new_info": "male DNA, from sons",
+   "emotion": "awe",
+   "visual_aid": "orbit around the brain",
+   "device": "orbit",
+   "exit_risk": "low",
+   "reward": "precision"
+  },
+  {
+   "t0": 34.0,
+   "t1": 35.45,
+   "sees": "orbit continues; 63 % in mint",
+   "hears": "'in 63 percent.' (63% big)",
+   "understands": "most of the women",
+   "open_question": "does it go the other way?",
+   "new_info": "63 percent",
+   "emotion": "awe",
+   "visual_aid": "63% hero number",
+   "device": "number",
+   "exit_risk": "low",
+   "reward": "the number"
+  },
+  {
+   "t0": 35.45,
+   "t1": 37.0,
+   "sees": "the villi again, warm cells of the mother slip toward the baby's side",
+   "hears": "'And it works both ways.'",
+   "understands": "mother's cells go into the baby",
+   "open_question": "into me?",
+   "new_info": "maternal cells cross too",
+   "emotion": "surprise",
+   "visual_aid": "warm cells crossing",
+   "device": "reverse of the earlier shot",
+   "exit_risk": "low",
+   "reward": "the reversal"
+  },
+  {
+   "t0": 37.0,
+   "t1": 38.9,
+   "sees": "Echo Frame: the bottle and the sneaker on the table",
+   "hears": "'Your mom's cells may still be in you.'",
+   "understands": "a piece of your mom is in you",
+   "open_question": "(closed)",
+   "new_info": "your mom's cells in you",
+   "emotion": "warmth",
+   "visual_aid": "echo of the first frame",
+   "device": "Echo Frame loop",
+   "exit_risk": "low",
+   "reward": "payoff"
+  },
+  {
+   "t0": 38.9,
+   "t1": 40.76,
+   "sees": "the X-ray scan passes over the table and finds a warm amber cell inside his sneaker",
+   "hears": "'...may still be in you.' + one warm bell",
+   "understands": "his mother's cell is in him",
+   "open_question": "",
+   "new_info": "the mother's cell inside the son",
+   "emotion": "warmth",
+   "visual_aid": "echo of the first frame",
+   "device": "X-ray reveal on the Echo Frame",
+   "exit_risk": "low",
+   "reward": "final image of the payoff"
+  }
+ ],
+ "payoff": {
+  "type": "reveal + reversal",
+  "answers_macroloop": "Yes: his cells crossed in pregnancy, stayed in her blood 27 years later and even in the brain (63 %), and her cells are in him too",
+  "text": "And it works both ways. Your mom's cells may still be in you."
+ },
+ "rewatch": {
+  "used": true,
+  "how": "Echo Frame: the last shot is the first one (bottle and sneaker); the hook line now reads literally"
+ },
+ "share_reason": "People send it to their mom or tag a pregnant friend: 'a piece of me is still in you'",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 12,
+   "verbal_hook": 14,
+   "curiosity": 14,
+   "universal_identification": 9,
+   "originality": 8,
+   "microhook_capacity": 8,
+   "payoff": 8,
+   "educational_depth": 4,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 5
+  },
+  "penalties": [],
+  "total": 87
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "Microchimerism has been covered by big science channels; the bare fact can feel known to some",
+   "change": "Lead with the mom's question and the 27-year number, not the word microchimerism; the word stays in the description only"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "63 % comes from 59 brains with unknown pregnancy history; male DNA might not always come from sons",
+   "change": "Script says 'likely from sons' and the description gives the sample size; no disease claims"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "The lab and brain shots risk feeling slow after the vessel flight",
+   "change": "Every brain shot has motion with meaning: dolly, then points igniting on 'My BRAIN?!', then an orbit with the number"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "'A piece of you never left your mom' could read as sentimental, not scientific",
+   "change": "Frame 0 shows the baby bottle next to the adult sneaker and the second line is the mom's shocked literal question at 4 s"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "'Crossed over' may be vague",
+   "change": "The placenta shot shows Mint cells slipping out of the villi into her blood on that exact line"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "Cell worlds can look like generic stock 3D",
+   "change": "Real Blender sets with motivated light (headlamp in the vessel, backlit translucent villi), DOF and a camera that follows the Mint cell; the kitchen gives it a human home"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "No characters on screen; does it still feel like Stories X-Ray?",
+   "change": "Two acted voices, X-ray Mint as the son's cells, captions v2 and the 3D brand sting mid-video"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "Previous body topics used the X-ray inside-the-body look",
+   "change": "New visual metaphor: objects of a life (bottle, sneaker, 27 candles) intercut with the inside of the mother; Mint = the son"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "2.3-4.1 s quiet beat before the mom's line (kept short, scan line moves)",
+  "21-24 s brand sting (mid-video, rides a spoken line)"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "04_first_frame": "pass",
+  "05_first_second": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "17_audiovisual": "pass",
+  "18_sound": "pass",
+  "19_sync": "pass",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "22_technical": "pass",
+  "23_identity": "pass",
+  "24_final_editorial": "pass"
+ }
+}

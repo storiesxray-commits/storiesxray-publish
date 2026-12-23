@@ -1,0 +1,62 @@
+{
+ "lang": "en-us",
+ "tone": "awe",
+ "voice": "xr1",
+ "seed": 6101,
+ "sentences": [
+  [
+   "A piece of you never left your mom.",
+   0.1
+  ],
+  [
+   "[gasps] My son is still INSIDE me?!",
+   0.12,
+   "mom"
+  ],
+  [
+   "A few of his cells. They crossed over in pregnancy.",
+   0.1
+  ],
+  [
+   "And then they left. Right?",
+   0.1,
+   "mom"
+  ],
+  [
+   "Some stay. One mom still had them 27 years later.",
+   0.1
+  ],
+  [
+   "[shouting] Twenty-seven YEARS?!",
+   0.12,
+   "mom"
+  ],
+  [
+   "This is Stories X-Ray. The science of you.",
+   0.12
+  ],
+  [
+   "Then scientists looked inside women's brains.",
+   0.1
+  ],
+  [
+   "My BRAIN?!",
+   0.12,
+   "mom"
+  ],
+  [
+   "Male DNA, likely from sons, in 63 percent.",
+   0.12
+  ],
+  [
+   "And it works both ways. Your mom's cells may still be in you. [pause]",
+   0.1
+  ]
+ ],
+ "cast": {
+  "mom": "xr7"
+ },
+ "max_gap": 0.4,
+ "max_pause": 0.5,
+ "tempo": 1.0
+}
