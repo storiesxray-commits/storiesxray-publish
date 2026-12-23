@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "23/12: only the final render, assembly, review and scheduling are missing. Ready: script, voices, audited scenes, index.html, sound.py, meta, xr3, shotplan. Steps: engine/blender/README.md \"Terminar un video en cola\". Nothing is rendering right now.",
+ "hold_reason": "23/12: only the final render, assembly, review and scheduling are missing. Ready: script, voices, audited scenes, index.html, sound.py, meta, xr3, shotplan. Steps: engine/blender/README.md \"Terminar un video en cola\". RESERVED: its own one-time scheduled task (created 23/12, starts 21:36 Cordoba) renders, reviews and schedules it. The nightly 22:37 task must NOT touch it before 25/12; take the next approved topic in LAB_QUEUE.json (H13 onwards) instead. After 25/12, if still on hold and without new commits, finish it.",
  "title": "Being left on read can stress you more than a no",
  "thumb_time": 44.6,
  "experiment": {
