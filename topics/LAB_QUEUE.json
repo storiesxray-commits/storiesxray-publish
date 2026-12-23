@@ -1024,7 +1024,7 @@
     "https://doi.org/10.1177/0018720817733901",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3964612"
    ],
-   "note": "Es el H09 de queue_v3 (hook del dueño #09). Pedido del dueño 23/12: tema fácil, que pase mucho y de máxima importancia. PAUSADO por el dueño 23/12 (frenó el render): no retomar hasta que lo pida.",
+   "note": "Es el H09 de queue_v3 (hook del dueño #09). Pedido del dueño 23/12: tema fácil, que pase mucho y de máxima importancia. Retomado 23/12 18:20: el dueño pidió seguir produciendo sin esperar orden.",
    "status": "claimed",
    "novelty": 4,
    "added_by": "dueño 23/12/2026",
