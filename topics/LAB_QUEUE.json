@@ -1042,15 +1042,17 @@
    "mechanism": "La incertidumbre social dispara interpretaciones negativas (verificar estudios antes del guion)",
    "visual": "",
    "score": 95,
-   "verification": "pendiente",
+   "verification": "verificada (paper + UCL)",
    "sources_checked": [],
    "note": "Elegido por el dueño 23/12/2026 (E04 de queue_v3). Línea que pide: situaciones del día a día que tocan un miedo o angustia muy de adentro, y explicar algo que la gente no sabe.",
-   "status": "claimed",
+   "status": "done",
    "novelty": 4,
    "added_by": "dueño 23/12/2026",
    "idea_id": "I000191",
    "claimed_by": "xr063",
-   "claimed_at": "2026-12-23T21:08:00Z"
+   "claimed_at": "2026-12-23T21:08:00Z",
+   "video_id": "xr063-left-on-read",
+   "done_at": "2026-12-24"
   },
   {
    "rank": 6.001,
