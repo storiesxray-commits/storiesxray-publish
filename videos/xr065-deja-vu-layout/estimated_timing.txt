@@ -1,0 +1,29 @@
+ 0   0.00-  1.74 NAR You've been here before.
+ 1   2.09-  3.44 NAR Except you haven't.
+ 2   3.84-  5.97 SAM Wait. I KNOW this moment.
+ 3   6.32-  9.98 NAR That's déjà vu. A brand-new place that feels old.
+ 4  10.33- 13.22 SAM And I can tell what happens next!
+ 5  13.57- 16.85 NAR So scientists built a way to test it.
+ 6  17.20- 19.70 SAM How do you test a feeling?
+ 7  20.05- 25.25 NAR With virtual reality. First, people looked around places like this one. An aquarium.
+ 8  25.70- 30.52 NAR Later, they stepped into a place they'd never seen. A waiting room.
+ 9  30.97- 32.71 SAM Those look nothing alike.
+10  33.06- 35.18 NAR Now take away the surface.
+11  35.78- 40.60 NAR Every couch sits where a fish tank stood. Different room. Same layout.
+12  41.00- 42.73 SAM [gasps] It's the same skeleton.
+13  43.13- 49.49 NAR And even when people couldn't remember the aquarium, a matching room gave them more déjà vu.
+14  49.84- 53.50 NAR 27 percent of the time. With no match, 17.
+15  53.95- 56.46 SAM So some part of me remembered?
+16  56.81- 63.93 NAR Your brain may know the shape, but not the place. The feeling of a memory, without the memory.
+17  64.38- 67.27 SAM But I still knew what was COMING.
+18  67.62- 71.28 NAR This is Stories X-Ray, where strange feelings get explained.
+19  71.63- 78.37 NAR They tested that too. People took a tour, turn after turn. Then a new place, same turns.
+20  78.72- 82.77 NAR It stopped right before the last one. Left, or right?
+21  83.22- 86.88 NAR During déjà vu, about half strongly felt they knew.
+22  87.23- 88.97 SAM And were they right?
+23  89.37- 91.88 NAR No more than if they'd guessed.
+24  92.38- 94.88 SAM So I can't see the future.
+25  95.23-100.05 NAR No. But this place may match an old memory you can't find.
+26 100.50-102.24 SAM Is it always that?
+27 102.59-107.40 NAR Nobody knows. This is the kind they could build in a lab.
+28 107.85-113.44 NAR Next time, don't ask what happens next. Ask where you've seen this shape before. [pause]

@@ -1,0 +1,25 @@
+{
+ "render_style": "hyperframes",
+ "status": "hold",
+ "hold_reason": "IN PRODUCTION 24/12 by the interactive session (claimed H26): narrator voice waits for the ElevenLabs daily reserve of XR-07 (free again 25/12 ~15:30 Cordoba); sam take done; worlds being rendered. Others: take H27.",
+ "title": "deja vu (working title)",
+ "experiment": {
+  "lab_id": "H26",
+  "footage": true
+ },
+ "claims_note": "Cleary et al. 2012 (Consciousness and Cognition): VR headset; study scenes incl. an AQUARIUM (fish tanks) and a test scene = doctor's office reception with couches in the same positions; when recall failed deja vu .27 similar vs .17 non-similar (Exp 1, 24 students). Cleary & Claxton 2018 (Psych Science): video tours with turns, test tours spatially mapped to earlier ones, stopped before the final turn; about half felt a strong premonition during deja vu; accuracy no better than random. Causes of every deja vu: unknown.",
+ "sources": [
+  {
+   "url": "https://cdn2.psychologytoday.com/assets/2024-01/Cleary et al. (2012) C&C.pdf"
+  },
+  {
+   "url": "https://www.psychologicalscience.org/news/releases/deja-vu-may-feel-like-a-premonition-but-its-not.html"
+  },
+  {
+   "url": "https://www.sciencedaily.com/releases/2018/03/180301125046.htm"
+  },
+  {
+   "url": "https://kids.frontiersin.org/articles/10.3389/frym.2015.00001"
+  }
+ ]
+}
