@@ -17,17 +17,22 @@ S={
 's25':('an-adult-man-using-vr-glasses-while-standing-gotnmu2dmz',6.0,2.4,[(0,.45)],'warm',0,0,1),
 's30':(H_,0.0,2.6,[(0,.50),(2.6,.50)],'warm',1,1,1),
 's32':(T,0.1,3.4,[(0,.52),(3.4,.52)],'warm',1,0,1),
-'s33':('hotel-room-tour-thlihgx1i6',11.0,3.0,[(0,.35)],'warm',0,0,1),
+'s33':('hotel-room-tour-thlihgx1i6',11.0,3.6,[(0,.35)],'warm',0,0,1),
+'s08b':('an-adult-man-using-his-vr-headset-agakexfagj',4.0,2.4,[(0,.30)],'warm',0,0,1),
+'s17a':('a-man-putting-a-vr-headset-on-ve43reixko',8.15,2.4,[(0,.60)],'clean',0,0,1),
+'s19a':('an-adult-man-using-his-vr-headset-agakexfagj',11.5,3.2,[(0,.56)],'warm',0,0,1),
+'s29a':(H_,3.0,2.8,[(0,.44),(2.8,.46)],'warm',1,1,1),
 's35':('tourist-looks-around-a-hotel-v4lfv05en9',6.0,2.6,[(0,.5)],'night',0,0,1),
 's36':('an-alleyway-in-spain-ito9es58kx',8.0,2.0,[(0,.5)],'night',0,0,1),
-'s38':('a-tourist-walking-into-a-hotel-rtxiw5v6vx',1.0,7.0,[(0,.5)],'warm',1,0,1),
+'s38':(T,2.15,3.0,[(0,.52),(3.0,.50)],'warm',0,0,1),
+'s39':('hotel-room-tour-thlihgx1i6',4.0,4.2,[(0,.42),(4.2,.52)],'warm',0,0,1),
 }
 def go(k):
     clip,a,d,fo,look,mask,pr,sp=S[k];p=C+clip+'.mp4';lut,sat=F.grade_lut(look)
     q=subprocess.Popen(['ffmpeg','-v','error','-ss',str(a),'-t',str(d),'-i',p,'-an','-vf',f'fps=30,scale=-2:{H}:flags=lanczos,crop=3412:{H}','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE);w=F.writer(f'real/{k}.mp4');mw=None;sg=None;pm=None;ft=None
     if mask or pr:
         import mediapipe as mp;sg=mp.solutions.selfie_segmentation.SelfieSegmentation(model_selection=0);mw=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','gray','-s','540x960','-r','30','-i','-','-c:v','ffv1',f'real/{k}_m.mkv'],stdin=subprocess.PIPE)
-    QQ=quads(k) if pr else None;i=0
+    QQ=(quads_k(k) if k in KEY else quads(k)) if pr else None;i=0
     while True:
         b=q.stdout.read(3412*H*3)
         if len(b)<3412*H*3:break
@@ -38,7 +43,7 @@ def go(k):
             if pr:f=fill(f,QQ[min(i,len(QQ)-1)]-[x,0],pm)
         w.stdin.write(F.grade(f,lut,sat).tobytes());i+=1
     w.stdin.close();w.wait();mw and (mw.stdin.close(),mw.wait());print(k,i,flush=True)
-REF={'s01':[(10.0,[(423,767),(763,691),(786,1080),(464,1152)])],'s20':[(11.0,[(576,753),(886,681),(910,1058),(612,1130)]),(11.8,[(673,570),(916,535),(900,816),(683,820)]),(12.5,[(735,480),(916,475),(892,752),(722,746)])],'s30':[(.2,[(727,632),(950,596),(953,832),(746,850)])]}
+REF={'s29a':[(3.2,[(866,646),(904,622),(962,880),(880,890)]),(4.4,[(898,684),(922,662),(989,942),(912,950)])],'s01':[(10.0,[(423,767),(763,691),(786,1080),(464,1152)])],'s20':[(11.0,[(576,753),(886,681),(910,1058),(612,1130)]),(11.8,[(673,570),(916,535),(900,816),(683,820)]),(12.5,[(735,480),(916,475),(892,752),(722,746)])],'s30':[(.2,[(727,632),(950,596),(953,832),(746,850)])]}
 def quads(k):
     """follow the print: SIFT homography against one reference frame of the untouched take. quad in the uncropped 3412 frame"""
     clip,a,d,*_=S[k];p=C+clip+'.mp4';sc=.5
@@ -60,6 +65,28 @@ def quads(k):
         out.append(Q);last=Q if Q is not None else last
     ok=[i for i,q in enumerate(out) if q is not None];print(k,'print followed',len(ok),'/',len(out));Z=np.stack([np.interp(range(len(out)),ok,[out[i].ravel()[j] for i in ok]) for j in range(8)],1)
     ke=np.exp(-.5*(np.arange(-4,5)/1.6)**2);ke/=ke.sum();Z=np.stack([np.convolve(np.pad(Z[:,j],4,'edge'),ke,'valid') for j in range(8)],1);return Z.reshape(-1,4,2)*2
+KEY={'s29a':{3.0:[(886,598),(932,583),(994,805),(911,836)],3.6:[(858,690),(928,665),(980,922),(884,954)],4.2:[(908,686),(968,658),(1034,897),(948,944)],4.8:[(841,673),(876,652),(934,895),(858,934)],5.4:[(893,650),(922,643),(974,865),(916,929)]}}
+def quads_k(k):
+    """print seen on edge: corners placed by hand every 0.6 s, carried in between by the motion of the cloth beside them (optical flow, forwards and backwards)"""
+    clip,a,d,*_=S[k];o=subprocess.run(['ffmpeg','-v','error','-ss',str(a),'-t',str(d+.1),'-i',C+clip+'.mp4','-an','-vf','fps=30,scale=1706:960','-f','rawvideo','-pix_fmt','gray','-'],capture_output=True).stdout;G=np.frombuffer(o,np.uint8).reshape(-1,960,1706);K=sorted((int(round((t-a)*30)),np.float32(q)) for t,q in KEY[k].items());K=[x for x in K if x[0]<len(G)]
+    def walk(i0,q,i1):
+        out={i0:q};st=1 if i1>i0 else -1;i=i0
+        while i!=i1:
+            c=q.mean(0);m=np.zeros_like(G[i]);x,y=c.astype(int);m[max(y-190,0):y+170,max(x-190,0):x+30]=255;p=cv2.goodFeaturesToTrack(G[i],160,.004,6,mask=m)
+            if p is not None:
+                n,s,_=cv2.calcOpticalFlowPyrLK(G[i],G[i+st],p,None,winSize=(31,31),maxLevel=4);s=s[:,0]==1
+                if s.sum()>8:
+                    M,_=cv2.estimateAffinePartial2D(p[s],n[s],ransacReprojThreshold=2)
+                    if M is not None:q=cv2.transform(q[None],M)[0]
+            i+=st;out[i]=q
+        return out
+    Z=[None]*len(G)
+    for (i0,q0),(i1,q1) in zip(K,K[1:]):
+        f,b=walk(i0,q0,i1),walk(i1,q1,i0)
+        for i in range(i0,i1+1):u=(i-i0)/(i1-i0);Z[i]=f[i]*(1-u)+b[i]*u
+    for i,q in walk(K[-1][0],K[-1][1],len(G)-1).items():Z[i]=q
+    for i,q in walk(K[0][0],K[0][1],0).items():Z[i]=q
+    return np.array(Z)*2
 def fill(f,Q,m):
     """cloth over the print: smooth membrane from the cloth around it, plus fine weave"""
     s=cv2.resize(f,(270,480),interpolation=cv2.INTER_AREA).astype('f4');q=Q/4.;c=q.mean(0);q=c+(q-c)*np.float32([1.13,1.10]);z=np.zeros((480,270),np.uint8);cv2.fillPoly(z,[q.astype(int)],255);z=cv2.dilate(z,np.ones((5,5),np.uint8))

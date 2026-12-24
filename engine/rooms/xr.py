@@ -36,6 +36,10 @@ def skel(which,part='all'):
             oc=rooms.couch;rooms.couch=lambda *a,**k:None
             try:return waiting()
             finally:rooms.couch=oc
+        if which=='AB':
+            S=Scene();edges(S)
+            for i,(x,z,a) in enumerate(UN):couch(S,x,z,a);tedge(S,x,z,a)
+            return S.build()
         if part=='units':
             S=Scene()
             for i,(x,z,a) in enumerate(UN):(couch(S,x,z,a) if which=='B' else tank(S,x,z,a,i,1,True))

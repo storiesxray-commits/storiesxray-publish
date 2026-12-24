@@ -33,7 +33,7 @@ def water(t):
     return g
 # name: scene, camera path, seconds, size, kwargs
 R={'A_K1':('A',K1,4.6,(1080,1920),{}),'B_K1':('B',K1,4.4,(1080,1920),{}),'A_K2':('A',K2,2.8,(1080,960),{}),'B_K2':('B',K2,2.8,(1080,960),{}),
-'B_K3':('B',K3,3.4,(1080,1920),{}),'A_K4':('A',K4,7.0,(1080,1920),dict(dim=dim(.5),rng=(0,114))),'B_K4':('B',K4,7.0,(1080,1920),dict(rng=(72,210))),
+'B_K3':('B',K3,3.4,(1080,1920),{}),'A_K4':('A',K4,7.8,(1080,1920),dict(dim=dim(1.5),rng=(0,122))),'B_K4':('B',K4,7.8,(1080,1920),dict(rng=(100,234))),
 'A_TOP':('At',TOP,3.2,(1080,1920),dict(dim=water)),'B_TOP':('Bt',TOP,3.2,(1080,1920),{}),'B_DOLL':('Bt',DOLL,4.4,(1080,1920),{})}
 def walkpath(s0,s1,turn=1.15):
     """along the walk line of the tours: position rounded at the corners, gaze a little ahead, slower inside the turns"""

@@ -4,45 +4,133 @@
  "voice": "xr11",
  "seed": 6511,
  "sentences": [
-  ["You've been here before.", 0.35],
-  ["[whispers] Except you haven't.", 0.4],
-  ["Wait. I KNOW this moment.", 0.35,
-   "sam"],
-  ["That's déjà vu. A brand-new place that feels old.", 0.35],
-  ["[excited] And I can tell what happens next!", 0.35,
-   "sam"],
-  ["So scientists found a way to cause that feeling.", 0.35],
-  ["[laughs] How do you cause a feeling?", 0.35,
-   "sam"],
-  ["With virtual reality. People looked around a lot of places. One was an aquarium.", 0.45],
-  ["Later, they stepped into a place they'd never seen. A waiting room.", 0.45],
-  ["Those look nothing alike.", 0.45,
-   "sam"],
-  ["Now strip both rooms down.", 0.6],
-  ["Where there was a fish tank, there's a couch. Different room. Same layout.", 0.4],
-  ["[gasps] It's the same skeleton.", 0.45,
-   "sam"],
-  ["Often, they couldn't remember the aquarium. But the matching room still gave them more déjà vu.", 0.35],
-  ["With the same layout, déjà vu came 27 percent of the time. With a different one, 17.", 0.5],
-  ["So some part of me remembered?", 0.35,
-   "sam"],
-  ["Your brain may know the shape, but not the place. The feeling of a memory, without the memory.", 0.45],
-  ["But I still knew what was COMING.", 0.35,
-   "sam"],
-  ["This is Stories X-Ray, where strange feelings get explained.", 0.35],
-  ["They tested that too. People watched a video tour, turn after turn. Then a new place, same turns.", 0.35],
-  ["The video stopped before the last turn. Left, or right?", 0.45],
-  ["During déjà vu, about half of them really felt they knew.", 0.35],
-  ["And were they right?", 0.5,
-   "sam"],
-  ["No more than if they'd guessed.", 0.55],
-  ["[sighs] So I can't see the future.", 0.35,
-   "sam"],
-  ["No. But you may have seen this layout before, and you can't say where.", 0.45],
-  ["Is it always that?", 0.35,
-   "sam"],
-  ["Nobody knows. This is one cause they could test.", 0.45],
-  ["Next time, don't ask what happens next. Ask where you've seen this layout before. [pause]", 0.1]
+  [
+   "You've been here before.",
+   0.22
+  ],
+  [
+   "[whispers] Except you haven't.",
+   0.32
+  ],
+  [
+   "Wait. I KNOW this moment.",
+   0.22,
+   "sam"
+  ],
+  [
+   "That's déjà vu. A brand-new place that feels old.",
+   0.22
+  ],
+  [
+   "[excited] And I can tell what happens next!",
+   0.22,
+   "sam"
+  ],
+  [
+   "So scientists found a way to cause that feeling.",
+   0.22
+  ],
+  [
+   "[laughs] How do you cause a feeling?",
+   0.22,
+   "sam",
+   "drop"
+  ],
+  [
+   "With virtual reality. People looked around a lot of places. One was an aquarium.",
+   0.32
+  ],
+  [
+   "Later, they stepped into a place they'd never seen. A waiting room.",
+   0.32
+  ],
+  [
+   "Those look nothing alike.",
+   0.45,
+   "sam"
+  ],
+  [
+   "Now strip both rooms down.",
+   0.32
+  ],
+  [
+   "Where there was a fish tank, there's a couch. Different room. Same layout.",
+   0.32
+  ],
+  [
+   "[gasps] It's the same skeleton.",
+   0.45,
+   "sam"
+  ],
+  [
+   "Often, they couldn't remember the aquarium. But the matching room still gave them more déjà vu.",
+   0.22
+  ],
+  [
+   "With the same layout, déjà vu came 27 percent of the time. With a different one, 17.",
+   0.5
+  ],
+  [
+   "So some part of me remembered?",
+   0.22,
+   "sam"
+  ],
+  [
+   "Your brain may know the shape, but not the place. The feeling of a memory, without the memory.",
+   0.32
+  ],
+  [
+   "But I still knew what was COMING.",
+   0.22,
+   "sam"
+  ],
+  [
+   "This is Stories X-Ray, where strange feelings get explained.",
+   0.22
+  ],
+  [
+   "They tested that too. People watched a video tour, turn after turn. Then a new place, same turns.",
+   0.22
+  ],
+  [
+   "The video stopped before the last turn. Left, or right?",
+   0.32
+  ],
+  [
+   "During déjà vu, about half of them really felt they knew.",
+   0.22
+  ],
+  [
+   "And were they right?",
+   0.5,
+   "sam"
+  ],
+  [
+   "No more than if they'd guessed.",
+   0.55
+  ],
+  [
+   "[sighs] So I can't see the future.",
+   0.22,
+   "sam"
+  ],
+  [
+   "No. But you may have seen this layout before, and you can't say where.",
+   0.32
+  ],
+  [
+   "Is it always that?",
+   0.22,
+   "sam"
+  ],
+  [
+   "Nobody knows. This is one cause they could test.",
+   0.32
+  ],
+  [
+   "Next time, don't ask what happens next. Ask where you've seen this layout before. [pause]",
+   0.22
+  ]
  ],
  "cast": {
   "sam": "xr1"

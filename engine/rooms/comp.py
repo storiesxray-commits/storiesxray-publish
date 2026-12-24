@@ -8,7 +8,7 @@ def timing():
     if os.path.exists(p):
         t=json.load(open(p))
         for s in t['sentences']:o.append((s['words'][0]['s'],s['words'][-1].get('e',s['words'][-1]['s']+.3),[(re.sub(r'[^a-z0-9éà\']','',(w.get('w') or '').lower()),w['s']) for w in s['words']]))
-        return o,t['total']
+        o.insert(6,(o[6][0],o[6][0],[]));return o,t['total']   # sentence 6 was dropped: numbers stay as in script.json
     t=0
     for x in SC:
         w=re.sub(r'\[.*?\]','',x[0]).split();d=len(w)/2.6+.2;o.append((t,t+d,[(re.sub(r"[^a-z0-9éà']",'',q.lower()),t+d*i/len(w)) for i,q in enumerate(w)]));t+=d+x[1]
@@ -16,8 +16,9 @@ def timing():
 TM,TOTAL=timing()
 def w(i,k,n=0):
     c=[s for q,s in TM[i][2] if q==k];assert c,(i,k,TM[i][2]);return c[n]
-S=lambda i:TM[i][0] if i else 0.
-CUTS=[('s01',0),('s02',S(1)),('s03',S(2)),('s04',S(3)),('s05',S(4)),('s06',S(5)),('s07',S(6)),('s08',S(7)),('s09',w(7,'first')),('s10',S(8)),('s11',w(8,'stepped')),('s12',S(9)),('s13',S(10)),('s14',S(11)),('s15',w(11,'different')),('s16',S(12)),('s17',S(13)),('s18',w(13,'a')),('s19',S(14)),('s20',S(15)),('s21',S(16)),('s22',w(16,'the',2)),('s23',S(17)),('s24',S(18)),('s25',S(19)),('s26',w(19,'people')),('s27',w(19,'then')),('s28',S(20)),('s29',S(21)),('s30',S(22)),('s31',S(23)),('s32',S(24)),('s33',S(25)),('s34',w(25,'match')),('s35',S(26)),('s36',S(27)),('s37',w(27,'this')),('s38',S(28)),('s39',w(28,'ask',1))]
+S=lambda i:TM[i][0]-.12 if i else 0.
+c_=lambda i,k,n=0:w(i,k,n)-.10
+CUTS=[('s01',0),('s02',S(1)),('s03',S(2)),('s04',S(3)),('s05',S(4)),('s06',S(5)),('s08',S(7)),('s08b',c_(7,'people')),('s09',c_(7,'a')),('s10',S(8)),('s11',c_(8,'stepped')),('s12',S(9)),('s13',S(10)),('s14',S(11)),('s15',c_(11,'different')),('s16',S(12)),('s17a',S(13)),('s17',c_(13,'remember')),('s18',c_(13,'but')),('s19a',S(14)),('s19',c_(14,'27')-.25),('s20',S(15)),('s21',S(16)),('s22',c_(16,'the',2)),('s23',S(17)),('s24',S(18)),('s25',S(19)),('s26',c_(19,'people')),('s27',c_(19,'then')),('s28',S(20)),('s29a',S(21)),('s29',c_(21,'about')),('s30',S(22)),('s31',S(23)),('s32',S(24)),('s33',S(25)),('s34',c_(25,'this')),('s35',S(26)),('s36',S(27)),('s37',c_(27,'this')),('s38',S(28)),('s39',c_(28,'ask',1))]
 CUTS=[(a,round(b*FPS)/FPS) for a,b in CUTS];END=dict((a,CUTS[i+1][1] if i+1<len(CUTS) else TOTAL) for i,(a,b) in enumerate(CUTS));BEG=dict(CUTS)
 ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(min(max((x-a)/(b-a+1e-9),0),1))
 def fr(n,i):
@@ -89,8 +90,8 @@ def s04(t,D,e):
 def s05(t,D,e):
     a=ss(.25,.9,t);n=e(w(4,'next'));lag=int(16*a);return twin('s05',t*30*.80,lag,scaleat(1.0,35+185*ss(.3,max(n,1.2),t)),a,True)
 def s06(t,D,e):
-    b=e(w(5,'built'));u=ss(b-.15,b+1.15,t);x=X();cam=(tuple(np.array((0,.75,-5.4))+np.array((0,.75,4.2))*ss(0,D,t)),(0,1.1,5),62)
-    g=ss(0,1.0,t);v=xpass(('E','grid'),cam,1.25,clip=lambda p:(p.y<.03+2.9*u)&((p.x*p.x+(p.z-3)*(p.z-3))<(1+13*g)**2),fade=.05);return DARK+ramp(v)
+    b=e(w(5,'way'));u=ss(b-.15,b+1.15,t);x=X();cam=(tuple(np.array((0,.75,-5.4))+np.array((0,.75,4.2))*ss(0,D,t)),(0,1.1,5),62)
+    g=.30+.70*ss(0,1.0,t);v=xpass(('E','grid'),cam,1.25,clip=lambda p:(p.y<.03+2.9*u)&((p.x*p.x+(p.z-3)*(p.z-3))<(1+13*g)**2),fade=.05);return DARK+ramp(v)
 def s07(t,D,e):return rf('s07',t*30+4).astype('f4')
 def lens(f,k,col):
     """light on the face of the headset (pale grey plate)"""
@@ -98,7 +99,14 @@ def lens(f,k,col):
     if n<2:return f
     m=(lb==1+np.argmax(st[1:,4])).astype('f4');s=cv2.GaussianBlur(m,(0,0),5)[...,None];gl=cv2.resize(cv2.GaussianBlur(cv2.resize(m,(270,480)),(0,0),22),(W,H))[...,None]
     c=caus(XX/210,YY/210,0)[...,None] if False else 1;return f*(1-.35*k*s)+np.array(col,'f4')*(s*.62*c+gl*.30)*k
-def s08(t,D,e):return rf('s08',t*30+max(0,round((2.3-e(w(7,'reality')))*30))).astype('f4')*1.18
+def s08(t,D,e):return rf('s08',t*30).astype('f4')*1.18
+def s08b(t,D,e):return rf('s08b',t*30).astype('f4')*1.12
+def s17a(t,D,e):return rf('s17a',t*30).astype('f4')*1.25
+def s29a(t,D,e):
+    a=ss(.1,.7,t);return push(twin('s29a',t*30,12,scaleat(.96,-290),a),1.02+.03*t/D)
+def s19a(t,D,e):
+    f=rf('s19a',t*30).astype('f4')*1.1;a=ss(.15,.7,t);b=ss(e(w(14,'layout')),e(w(14,'layout'))+.5,t);v=np.zeros((H,W),'f4');p=plan(230);d=0
+    paste(v,p,850,430,a);paste(v,p,850,900,ss(.45,1.0,t));v*=(1+.35*b*math.sin(min(max(t-e(w(14,'layout')),0)*4,math.pi)));return f*(1-.55*a*np.clip((XX-600)/200,0,1)[...,None])+ramp(v+cv2.GaussianBlur(v,(0,0),9)*.8)
 def s09(t,D,e):return at('A_K1',min(round(t*30*min(1,137/max(D*30,1)) if D>4.55 else t*30),137))
 def s10(t,D,e):
     f=rf('s10',t*30).astype('f4')*1.15;b=1-ss(.05*D,.42*D,t);a=ss(.55*D,.92*D,t);return lens(lens(f,b,(235,150,40)),a,(120,185,235))
@@ -108,7 +116,7 @@ def s12(t,D,e):
 KT=lambda t:min(t/3.4,1.)
 def s13(t,D,e):
     from shots import K3
-    x0=e(w(10,'take'));x1=e(w(10,'surface'))+.45;L=-20+1960*ss(x0,x1,t)**1.05;b=at('B_K3',min(round(t*30),101))
+    x0=e(w(10,'strip'));x1=e(w(10,'down'))+.45;L=-20+1960*ss(x0,x1,t)**1.05;b=at('B_K3',min(round(t*30),101))
     if L<0:return b
     v=xpass(('B','all'),K3(min(round(t*30),101)/101.),1.15);m=(YY<L)[...,None];return scanline(np.where(m,DARK+ramp(v),b),L,1-ss(1900,1935,L))
 def X2(u):
@@ -117,7 +125,7 @@ def X2(u):
 def s14(t,D,e):
     from shots import K3
     d13=END['s13']-BEG['s13'];cam=X2(ss(0,D*.92,t)) if True else 0;c0=K3(KT(d13));k=ss(0,.9,t);cam=(tuple(np.array(c0[0])*(1-k)+np.array(cam[0])*k),tuple(np.array(c0[1])*(1-k)+np.array(cam[1])*k),c0[2]*(1-k)+cam[2]*k)
-    c=ss(e(w(11,'couch'))-.1,e(w(11,'couch'))+.3,t);v=xpass(('B','room'),cam,.55)+xpass(('B','units'),cam,.9+.55*c);t0=e(w(11,'couch'))+.35;t1=e(w(11,'stood'));wh=np.zeros((H,W),'f4')
+    c=ss(e(w(11,'couch'))-.1,e(w(11,'couch'))+.3,t);v=xpass(('B','room'),cam,.55,clip=lambda p:p.y<2.6)+xpass(('B','units'),cam,.9+.55*c);t0=.05;t1=e(w(11,'tank'))+.45;wh=np.zeros((H,W),'f4')
     for j,i in enumerate((0,2,1,3,4)):
         a=t0+(t1-t0-.42)*j/4;q=min(max((t-a)/.42,0),1)
         if t<a:continue
@@ -135,19 +143,20 @@ def s15(t,D,e):
     return img
 def s16(t,D,e):
     from shots import mix
-    u=t/D;cam=(mix((-.75,1.25,.6),(.35,1.15,3.3),.5*u+.5*ss(0,1,u)),mix((.3,.7,8),(-.1,.75,9.5),u),68);v=xpass(('B','units'),cam,1.05)+xpass(('E',),cam,.7);z=xpass(('A','units'),cam,.8);return DARK+ramp(v)+np.array([255,250,240],'f4')*np.clip(z*.55,0,1)[...,None]
+    u=t/D;cam=(mix((-.5,1.35,-1.2),(.15,1.35,-.2),.5*u+.5*ss(0,1,u)),mix((.2,.75,8),(0,.8,9),u),66);v=xpass(('AB',),cam,.95,clip=lambda p:p.z>.9);bg=DARK+ramp(np.minimum(v,1.05))
+    i=12+t*30;f=rf('s20',i).astype('f4');m=mk('s20',i);m=np.clip((cv2.GaussianBlur(cv2.erode(m,np.ones((5,5))),(0,0),2.2)-.12)/.8,0,1)[...,None];lum=f.mean(-1,keepdims=True);g=(f*.55+lum*.45)*np.array([.98,.80,.62],'f4')*.62;d=cv2.distanceTransform((m[...,0]>.5).astype(np.uint8),cv2.DIST_L2,3);rim=(np.exp(-d/16.)*(m[...,0]))[...,None];g=g+MINT*rim*.42;return bg*(1-m)+g*m
 def k4x(i):
     from shots import K4
-    return xpass(('B','units'),K4(i/209.),.8)*.5+xpass(('E',),K4(i/209.),.9)*.7+sum(poly(P,.5,True,3) for P in rect_units(K4(i/209.),.02))
+    return xpass(('B','units'),K4(i/233.),.8)*.5+xpass(('E',),K4(i/233.),.9)*.7+sum(poly(P,.5,True,3) for P in rect_units(K4(i/233.),.02))
 def s17(t,D,e):
-    i=min(round(t*30),113);a=ss(D-1.0,D-.15,t);f=at('A_K4',i);return f*(1-.9*a)+DARK*.8*a+(ramp(k4x(i)*.8)*a if a>0 else 0)
+    i=min(round((BEG['s17']-BEG['s17a']+t)*30),121);a=ss(D-.9,D-.1,t);f=at('A_K4',i);return f*(1-.9*a)+DARK*.8*a+(ramp(k4x(i)*.8)*a if a>0 else 0)
 def s18(t,D,e):
-    i=min(round((END['s17']-BEG['s17']+t)*30),209);r=ss(.15,1.25,t);dv=e(w(13,'déjà',-1)) if any(q=='déjà' for q,_ in TM[13][2]) else D-.9;g=1-ss(.3,1.4,t)+.75*ss(dv-.1,dv+.25,t)*(1-ss(dv+.55,dv+1.1,t));b=at('B_K4',max(i,72))
+    i=min(round((END['s17']-BEG['s17a']+t)*30),233);r=ss(.15,1.25,t);dv=e(w(13,'déjà'));g=1-ss(.3,1.4,t)+.75*ss(dv-.1,dv+.25,t)*(1-ss(dv+.55,dv+1.1,t));b=at('B_K4',max(i,100))
     return DARK*.8*(1-r)+b*r*(1-.45*g*r)+(ramp(k4x(i)*.8)*g if g>.01 else 0)
 def s19(t,D,e):
     from shots import W1
     import props;i=min(round(t*30),161);img=at('W1',i);cam=W1(i/161.);TW,TH,TD,TY=props.TW,props.TH,props.TD,props.TY;ks=[q for q,_ in TM[14][2]]
-    a27=e(TM[14][0]);a17=e(TM[14][2][-1][1])
+    a27=e(w(14,'27'));a17=e(TM[14][2][-1][1])
     for (x,z),lv,t0 in zip(props.TKS,(.27,.17),(a27+.10,a17-.10)):
         q=max(t-t0,0);y=TY+TH*lv*(1-math.exp(-q*3.4)*(math.cos(q*5.2)))*(q>0);y=min(y,TY+TH*lv*1.05)
         if q<=0:continue
@@ -183,7 +192,7 @@ def depthring(k):return np.hypot((XX-540)/1.05,(YY-770))*k
 def s23(t,D,e):
     f=rf('s23',t*30).astype('f4')*1.12;c=e(w(17,'coming'));l=lines(rf('s23',t*30));l[1890:]=0;d=np.hypot((XX-540),(YY-770)*.62);r=560-430*ss(.1,c+.1,t);ring=np.exp(-((d-r)/150)**2)+.35*(d<r)*ss(c-.2,c+.3,t);return f*(1-.25*np.clip(ring,0,1))[...,None]+l*np.clip(ring,0,1)[...,None]
 def s24(t,D,e):return rf('s23',(END['s23']-BEG['s23']+t)*30).astype('f4')*1.12
-def s25(t,D,e):return rf('s25',t*30).astype('f4')
+def s25(t,D,e):return rf('s25',t*30*min(1,72/(D*30))).astype('f4')
 def thread(cam,scn,h=0.,s0=0,s1=99,k=1.):
     """the mint thread on the floor along the walk line; hidden where a wall hides it"""
     import props
@@ -228,11 +237,11 @@ def s32(t,D,e):
     c=e(w(24,"can't"));k=1-ss(c-.1,c+.75,t);lag=round(13*k);o=1-ss(c+.75,c+1.15,t);i=t*30
     return rf('s32',i).astype('f4') if o<=0 else twin('s32',i,lag,scaleat(1-.10*k,150*k,540,1500),o,k>.05) if k>.03 else rf('s32',i).astype('f4')*(1-.3*o*mk('s32',i)[...,None])+ghost(rf('s32',i),mk('s32',i))*o*.8
 def s33(t,D,e):
-    f=rf('s33',t*30).astype('f4');a=e(w(25,'place'));L=-40+2000*ss(a-.2,a+.75,t);
+    f=rf('s33',t*30).astype('f4');a=e(w(25,'may'));L=-40+2000*ss(a-.2,a+.75,t);
     if L<=0:return f
     m=(YY<L)[...,None];return scanline(np.where(m,f*.42+lines(rf('s33',t*30),1.15),f),L,float(L<1935))
 def s34(t,D,e):
-    import many;return DARK*.7+ramp(many.layer(t,D,e(w(25,'memory')),e(w(25,"can't"))))
+    import many;return DARK*.7+ramp(many.layer(t,D,e(w(25,'before')),e(w(25,"can't"))))
 def s35(t,D,e):return rf('s35',t*30).astype('f4')*1.15
 def s36(t,D,e):return rf('s36',t*30).astype('f4')*1.1
 def s37(t,D,e):
@@ -240,9 +249,14 @@ def s37(t,D,e):
     i=min(round(t*30),131);cam=DOLL(i/131.);f=at('B_DOLL',i);g=geo('Bt');from lib import mi;import lib
     F_=lib.Film.__new__(lib.Film);F_.S=g;P,n=lib.Film.center(F_,cam,W,H);sky=(P[...,0]>5e3);b=e(w(27,'build'));h=-.1+3.1*ss(b-.1,b+.9,t);v=xpass(('E','grid'),cam,.8,fade=.02);wall=(np.abs(np.abs(P[...,0])-2.15)<.13)|(P[...,2]<.06)|(P[...,2]>9.54);kill=((P[...,1]<h)&wall).astype('f4');kill=cv2.GaussianBlur(kill,(0,0),1.2)[...,None]
     img=np.where(sky[...,None],DARK,f);img=img*(1-kill*.86)+DARK*kill*.5;vis=np.where(sky,1,.25+.75*kill[...,0]);return img+ramp(v*vis)
-def s38(t,D,e):return rf('s38',t*30+20).astype('f4')
+def s38(t,D,e):return rf('s38',t*30*min(1,89/(D*30))).astype('f4')
 def s39(t,D,e):
-    i=(END['s38']-BEG['s38']+t)*30+20;f=rf('s38',i).astype('f4');a=e(w(28,'shape'));L=H+40-(H+80)*ss(a-.35,a+.75,t);m=np.clip((YY-L)/60,0,1)[...,None]*(1-mk('s38',i))[...,None];d=ss(a,a+.9,t);end=ss(D-.7,D-.1,t);img=f*(1-.45*d*m-.25*end)+lines(rf('s38',i),1.1)*m*np.clip((1880-YY)/30,0,1)[...,None];return scanline(img,L,.8*float(20<L<H-20))
+    """a room he has never been in; its layout draws itself, and he is already there"""
+    i=t*30;f=rf('s39',i).astype('f4');a=e(w(28,'seen'));L=-40+2000*ss(a-.25,a+1.1,t);g=ss(e(w(28,'before'))-.35,e(w(28,'before'))+.25,t)
+    m=(YY<L).astype('f4')[...,None];img=f*(1-.55*m)+lines(rf('s39',i),1.15)*m*np.clip((1900-YY)/20,0,1)[...,None]
+    if g>0:
+        k=int(6+(t-e(w(28,'before')))*20)%46;A=np.float32([[.56,0,40],[0,.56,860]]);G=cv2.warpAffine(ghost(rf('s30',k),mk('s30',k)),A,(W,H));mg=cv2.warpAffine(mk('s30',k),A,(W,H))[...,None];img=img*(1-.6*mg*g)+G*g
+    return scanline(img,L) if -20<L<1940 else img
 def grain(img,i):
     n=np.random.default_rng(i).normal(0,3.0,(H//2,W//2)).astype('f4');return img+cv2.resize(n,(W,H),interpolation=cv2.INTER_LINEAR)[...,None]
 OURS={'s09','s11','s12','s13','s14','s15','s16','s17','s18','s19','s21','s22','s26','s27','s28','s29','s31','s34','s37','s06'}
