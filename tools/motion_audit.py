@@ -11,9 +11,12 @@ motion (field of every animated shot in shotplan.json):
    "unit_m": 1.0,                     metres per Blender unit in this scene (a 10 cm unit = 0.1)
    "fall": [{"obj": "cup", "f0": 12, "f1": 24}],          free flight: must accelerate at 9.81 m/s2
    "contact": [["cup", "table"]],                         pairs that must never pass through each other
-   "feet": [{"obj": "foot_L", "f0": 5, "f1": 14}]}        planted foot: must not slide
+   "feet": [{"obj": "foot_L", "f0": 5, "f1": 14}],        planted foot: must not slide
+   "impacts": [19, 38]}               frames where something really hits (the only place a sudden change of speed is right)
 Fails: actors_still (> 0.7 s with no actor moving on screen), actors_little (moving < 70 % of the shot), rigid_body (an actor
 marked "body" only slides as a block), teleport, wrong_gravity, interpenetration, foot_slide.
+Fluidity (owner 24/12: "se tiene que sentir fluido"): not_fluid = an actor changes speed or direction abruptly outside a declared
+impact; stutter = it freezes for one frame in the middle of a movement.
 Bodies go in "bodies": [...] (people, animals, hands): they must deform or articulate, not slide as one rigid piece.
 What it cannot judge (weight, intention, acting) stays with the independent animation reviewer.
 """
@@ -79,7 +82,7 @@ def audit(spec, motion, fps=30, secs=3.0):
         ok = (L[:, 2] < 0) & (P[:, 0] > 0) & (P[:, 0] < 1080) & (P[:, 1] > 0) & (P[:, 1] < 1920); return P, ok
     speed = np.zeros(n - 1); rep = {}
     for k, fr in T.items():
-        s = np.zeros(n - 1); jump = []; rigid = 0.0
+        s = np.zeros(n - 1); jump = []; rigid = 0.0; acc = np.zeros(n - 1)
         for i in range(n - 1):
             for a, b in zip(fr[i], fr[i + 1]):
                 if a is None or b is None or a.shape != b.shape: continue
@@ -87,6 +90,23 @@ def audit(spec, motion, fps=30, secs=3.0):
                 if ok.any(): s[i] = max(s[i], float(np.percentile(np.linalg.norm(pb - pa, axis=1)[ok], 90)) * fps / 30)
         for i in range(1, n - 2):                              # one-frame jump, slow before and after
             if s[i] > 60 and s[i] > 6 * max(s[i - 1], s[i + 1], 1): jump.append(i + 1)
+        for i in range(n - 2):                                 # acceleration of every vertex, same camera for the 3 frames
+            for a, b, c in zip(fr[i], fr[i + 1], fr[i + 2]):
+                if any(x is None for x in (a, b, c)) or not (a.shape == b.shape == c.shape): continue
+                pa, ok = px(a, i); pb, _ = px(b, i); pc, _ = px(c, i)
+                if ok.any(): acc[i + 1] = max(acc[i + 1], float(np.percentile(np.linalg.norm(pc - 2 * pb + pa, axis=1)[ok], 90)) * (fps / 30) ** 2)
+        hits = [int(h) for h in motion.get("impacts") or []]; near = lambda f: any(abs(f - h) <= 2 for h in hits)
+        lim = max(5 * float(np.median(acc[1:])) if n > 3 else 0, 8.0)
+        bad = [i + 1 for i in range(1, n - 1) if acc[i] > lim and not near(i + 1)]
+        if bad: fails.append(f"not_fluid: '{k}' jerks at frame {bad[0]} ({acc[bad[0] - 1]:.0f} px/frame2, {len(bad)} frames in total); ease it, or declare the real impact")
+        def onward(i):                                         # same direction before and after: a freeze, not a smooth turn-around
+            d = 0.0
+            for a, b, c, e in zip(fr[i - 1], fr[i], fr[i + 1], fr[i + 2]):
+                if any(x is None for x in (a, b, c, e)) or not (a.shape == b.shape == c.shape == e.shape): continue
+                d += float(((b - a) * (e - c)).sum())
+            return d > 0
+        st = [i + 1 for i in range(1, n - 2) if onward(i) and s[i - 1] > 2 and s[i + 1] > 2 and s[i] < .1 * min(s[i - 1], s[i + 1]) and not near(i + 1)]
+        if st: fails.append(f"stutter: '{k}' freezes for one frame while moving at frame {st[0]} ({len(st)} times)")
         if jump: fails.append(f"teleport: '{k}' jumps {s[jump[0] - 1]:.0f} px in one frame at frame {jump[0]}")
         if k in (motion.get("bodies") or []):
             step = max(1, fps // 5)

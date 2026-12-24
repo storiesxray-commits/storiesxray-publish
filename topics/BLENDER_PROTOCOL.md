@@ -32,6 +32,10 @@ Se corre ANTES del render: `python3 tools/motion_audit.py <módulo>:<plano> --se
 - **Cuerpo:** anticipación → acción → arrastre → asentamiento. El movimiento nace en cadera o torso y llega después a hombro, codo, muñeca y
   dedos (2-4 cuadros de retraso por eslabón). Peso que pasa de un pie al otro, respiración, cabeza y ojos que llegan antes que el cuerpo, ropa y
   pelo que siguen. Arcos, nunca líneas rectas; izquierda y derecha nunca idénticas.
+- **Fluido (dueño, 24/12: "hiper animado… se tiene que sentir fluido"):** mucha acción, pero cada movimiento nace del anterior y se funde con el
+  siguiente. Acciones superpuestas (una parte arranca antes de que otra termine), aceleración y frenado suaves, nada de pose → pausa → pose,
+  cortes en medio del movimiento con la misma dirección y velocidad. Solo un golpe real cambia la velocidad de repente: va en `impacts`.
+  La auditoría frena tirones (`not_fluid`) y trabas de un cuadro (`stutter`).
 - **Objetos:** caídas, choques, rebotes y pilas con rigid body; telas con cloth; cables y colgantes con péndulo o simulación. Hornear y
   revisar. A mano solo si la curva sale de la fórmula (caída, péndulo, rodadura = distancia / radio). Cada rebote pierde energía; lo pesado tarda en arrancar y en frenar.
 - **Simulación:** escala real (o gravedad ajustada a `unit_m`), masa creíble, ≥ 10 subpasos, margen de colisión chico.
