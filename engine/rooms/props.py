@@ -29,20 +29,6 @@ def walls():
 def floor_(S,b):
     for a,c in SEG:
         x0,x1=min(a[0],c[0])-HW,max(a[0],c[0])+HW;z0,z1=min(a[1],c[1])-HW,max(a[1],c[1])+HW;S.add(quad(((x0+x1)/2,-.0004*SEG.index((a,c)),(z0+z1)/2),((x1-x0)/2,0,0),(0,0,-(z1-z0)/2),b))
-def picture(S,c,n,w,h,k):
-    """a framed abstract landscape of our own"""
-    r=np.random.default_rng(k);H_,W_=160,int(160*w/h);y=np.linspace(0,1,H_)[:,None];x=np.linspace(0,1,W_)[None];pal=[((.75,.55,.35),(.25,.35,.45),(.12,.16,.14)),((.55,.65,.7),(.3,.38,.3),(.1,.12,.1)),((.8,.7,.5),(.5,.25,.15),(.15,.1,.1))][k%3]
-    im=np.ones((H_,W_,3))*np.array(pal[0])*(.7+.5*y[...,None])
-    for l in range(3):
-        rid=.45+.16*l+.07*np.sin(x*(5+3*l)+r.uniform(0,6))+.03*np.sin(x*17+r.uniform(0,6));im=np.where((y>rid)[...,None],np.array(pal[1])*(1-l/3)+np.array(pal[2])*l/3,im)
-    im*=1+r.normal(0,.05,(H_,W_,1));im=cv2.GaussianBlur(np.clip(im,0,1).astype('f4'),(0,0),1.2)
-    u=np.array([n[1],0,-n[0]]) if True else 0;c=np.array([c[0]+n[0]*.03,c[1],c[2]+n[1]*.03]);up=np.array([0,1,0.]);nn=np.array([n[0],0,n[1]],float)
-    V=[c-u*w/2-up*h/2,c+u*w/2-up*h/2,c+u*w/2+up*h/2,c-u*w/2+up*h/2];S.add(mesh(np.array(V),[[0,1,2],[0,2,3]],np.array([[0,1],[1,1],[1,0],[0,0]]),two({'type':'diffuse','reflectance':bmp(im**(1/2.2)*255)})))
-    g=flat([.30,.20,.09],.35);t=.05
-    for a,b_,q in((-w/2-t,w/2+t,-h/2-t),(-w/2-t,w/2+t,h/2)):
-        lo=c+u*a+up*q-nn*.03;hi=c+u*b_+up*(q+t)+nn*.025;S.add(box(np.minimum(lo,hi),np.maximum(lo,hi),g))
-    for a in(-w/2-t,w/2):
-        lo=c+u*a-up*(h/2)-nn*.03;hi=c+u*(a+t)+up*(h/2)+nn*.025;S.add(box(np.minimum(lo,hi),np.maximum(lo,hi),g))
 def gallery():
     S=Scene();HTT=2.7;wl=pbr('red_brick_plaster_patch_02',.4,tint=(1.7,1.6,1.45));floor_(S,pbr('herringbone_parquet',.45,rough=.4,tint=(1.2,1.1,1.)))
     dado=flat([.16,.22,.20],.5)

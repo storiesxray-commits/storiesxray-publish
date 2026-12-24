@@ -40,6 +40,20 @@ def couch(S,x,z,a,L=1.86,Dp=.84):
     for k in range(n):
         x0=-h+w+k*cw;rb((x0+.004,.20,-Dp/2+.2),(x0+cw-.004,.44,Dp/2),.05,fab);rb((x0+.004,.42,-Dp/2+.1),(x0+cw-.004,.84,-Dp/2+.27),.06,fab)
     rb((-h,.19,-Dp/2),(h,.78,-Dp/2+.13),.045,fab)
+def picture(S,c,n,w,h,k):
+    """a framed abstract landscape of our own"""
+    r=np.random.default_rng(k);H_,W_=160,int(160*w/h);y=np.linspace(0,1,H_)[:,None];x=np.linspace(0,1,W_)[None];pal=[((.75,.55,.35),(.25,.35,.45),(.12,.16,.14)),((.55,.65,.7),(.3,.38,.3),(.1,.12,.1)),((.8,.7,.5),(.5,.25,.15),(.15,.1,.1))][k%3]
+    im=np.ones((H_,W_,3))*np.array(pal[0])*(.7+.5*y[...,None])
+    for l in range(3):
+        rid=.45+.16*l+.07*np.sin(x*(5+3*l)+r.uniform(0,6))+.03*np.sin(x*17+r.uniform(0,6));im=np.where((y>rid)[...,None],np.array(pal[1])*(1-l/3)+np.array(pal[2])*l/3,im)
+    im*=1+r.normal(0,.05,(H_,W_,1));im=cv2.GaussianBlur(np.clip(im,0,1).astype('f4'),(0,0),1.2)
+    u=np.array([n[1],0,-n[0]]) if True else 0;c=np.array([c[0]+n[0]*.03,c[1],c[2]+n[1]*.03]);up=np.array([0,1,0.]);nn=np.array([n[0],0,n[1]],float)
+    V=[c-u*w/2-up*h/2,c+u*w/2-up*h/2,c+u*w/2+up*h/2,c-u*w/2+up*h/2];S.add(mesh(np.array(V),[[0,1,2],[0,2,3]],np.array([[0,1],[1,1],[1,0],[0,0]]),two({'type':'diffuse','reflectance':bmp(im**(1/2.2)*255)})))
+    g=flat([.30,.20,.09],.35);t=.05
+    for a,b_,q in((-w/2-t,w/2+t,-h/2-t),(-w/2-t,w/2+t,h/2)):
+        lo=c+u*a+up*q-nn*.03;hi=c+u*b_+up*(q+t)+nn*.025;S.add(box(np.minimum(lo,hi),np.maximum(lo,hi),g))
+    for a in(-w/2-t,w/2):
+        lo=c+u*a-up*(h/2)-nn*.03;hi=c+u*(a+t)+up*(h/2)+nn*.025;S.add(box(np.minimum(lo,hi),np.maximum(lo,hi),g))
 def waiting(sun=1.,top=False):
     S=Scene();h=W/2
     wall=flat([.74,.70,.60],.8);wood=pbr('oak_veneer_01',.8,rough=.45)
@@ -56,8 +70,13 @@ def waiting(sun=1.,top=False):
         b=trimesh.creation.box(extents=(.21,.006,.285));v=b.vertices@np.array([[c,0,s],[0,1,0],[-s,0,c]])+[x,y,z];S.add(mesh(v,b.faces,None,flat(cov[i%5],.25)))
     for p,(x,z),sc in(('potted_plant_01',(-1.72,7.6),1.),('potted_plant_02',(1.72,7.6),1.15),('potted_plant_01',(1.75,1.2),.95)):S.put(p,(x,0,z),x*2,sc)
     # pictures on the left wall, clock at the back
-    for z,n in((3.0,'hanging_picture_frame_02'),(5.75,'hanging_picture_frame_02'),(4.38,'hanging_picture_frame_01')):S.put(n,(-h+.012,1.62,z),math.pi/2,1.15)
+    for z,w_,h_,k in((3.0,.78,.56,1),(4.38,.46,.62,3),(5.75,.78,.56,2)):picture(S,(-h+.012,1.66,z),(1,0),w_,h_,k)
     S.put('wall_clock',(0,2.05,D-.012),math.pi,1.15)
+    ink=flat([.03,.03,.035],.6);C_=np.array([0,2.05,D-.075])
+    for a_,l_,w_ in((math.radians(-52),.085,.010),(math.radians(62),.125,.007)):
+        q=np.array([math.sin(a_),math.cos(a_)]);t_=np.array([q[1],-q[0]]);V=[np.array([-(o[0]),o[1],0])+C_ for o in(q*-.02-t_*w_/2,q*-.02+t_*w_/2,q*l_+t_*w_/3,q*l_-t_*w_/3)];S.add(mesh(np.array(V),[[0,1,2],[0,2,3]],None,ink))
+    for k_ in range(12):
+        a_=k_*math.pi/6;q=np.array([math.sin(a_),math.cos(a_)]);t_=np.array([q[1],-q[0]]);l0,l1=(.118,.142) if k_%3==0 else(.130,.142);V=[np.array([-(o[0]),o[1],.004])+C_ for o in(q*l0-t_*.004,q*l0+t_*.004,q*l1+t_*.004,q*l1-t_*.004)];S.add(mesh(np.array(V),[[0,1,2],[0,2,3]],None,ink))
     # reception counter beside the door, side tables
     S.add(box((-2.13,0,.55),(-1.35,1.05,1.75),wood),box((-2.14,1.05,.5),(-1.3,1.09,1.8),flat([.86,.85,.82],.2)))
     S.put('side_table_01',(-1.8,0,4.38),math.pi/2,.9);S.put('side_table_01',(1.8,0,4.38),-math.pi/2,.9);S.put('potted_plant_04',(1.8,.5,4.38),1,1.1);S.put('potted_plant_04',(-1.8,.5,4.38),2,1.1)
