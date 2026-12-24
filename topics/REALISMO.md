@@ -14,12 +14,21 @@ un rótulo. Más detalle sobre ese dibujo no lo vuelve real: cambia la materia p
    pantallas de celular reemplazadas por las nuestras, grano, subtítulos v2, placa, sonido.
 **Nada de personajes dibujados** (`XR.person`, `XR.arm`, `XR.hand`) en videos nuevos, ni un dibujo pegado sobre una filmación.
 
-## La mezcla (dueño, 24/12/2026: "combinar escenas reales mucho mejor, porque la gente se va a enganchar más todavía")
-Cada video alterna tres capas; nunca dos planos seguidos del mismo tipo salvo que la historia lo pida:
-- **Escena real (≈ 50 %):** el gesto que todos reconocen. Abre el video (cuadro 0 = una persona real en pleno gesto) y lo cierra.
-- **Escena real intervenida (≈ 30 %):** la misma toma con radiografía, pantalla de celular nuestra, dato o gráfico metido en el espacio, detrás de la persona.
-- **Lo que no se puede filmar (≈ 20 %):** cerebro, células, el estudio, la escala; hecho en HyperFrames con volumen, luz y profundidad, y entrando
-  desde la toma real (la cámara se mete en la persona, la línea menta lo abre), nunca como placa suelta.
+## La mezcla (dueño, 24/12/2026: "escenas reales para generar mucho interés y la gente se quede, pero todo lo otro sea nuestro")
+**Principalmente nuestro; lo real es el gancho.** Medido en segundos de pantalla:
+- **Escena real sola: 20 a 30 %, nunca más.** Abre el video (cuadro 0 = una persona real en pleno gesto), vuelve en un giro y cierra. Tomas de 1,5 a 3 s.
+- **Escena real intervenida: 25 a 35 %.** La misma toma con radiografía que sigue el cuerpo, celular nuestro, dato o gráfico dentro del espacio.
+- **Todo nuestro: 40 a 50 %.** Lo de adentro y lo que no se puede filmar (cerebro, células, el experimento, la escala), en HyperFrames con volumen, luz,
+  materiales y profundidad. Se entra desde la persona real; nunca placa suelta, caricatura ni dibujo plano.
+- `footage.json` lleva `"mix": {"real": %, "augmented": %, "ours": %}` medido sobre el corte final; `qa.py` frena si `real` > 30 o si no suma 100.
+
+## Marca, sonido y terminación (dueño, mismo mensaje)
+- **Animación del logo siempre**, breve (1,8 a 3,3 s), justo antes de lo más importante, con la frase de marca dicha y sonido propio. Nunca al principio.
+- **Música compuesta para ese guion:** arranca en el gancho, crece con la intriga, se calla antes del dato clave y resuelve al final. Baja sola debajo de la voz.
+- **Efectos de sonido en capas:** ambiente del lugar, gesto real (sábana, vidrio, pasos), barrido de la radiografía, golpe grave en la revelación.
+  Cada uno en el cuadro exacto de lo que se ve; nada de efectos de relleno.
+- **Efectos de imagen con motivo:** foco que cambia, entrada a través del cuerpo, partículas y luz del lugar, desenfoque real, transición por forma o movimiento.
+- **Cero errores:** todos los controles en verde y revisor independiente sobre el archivo final, cuadro por cuadro. Con un solo defecto visible no sale.
 
 ## Armado
 - 8 a 14 tomas por Short, 2 a 5 s cada una, con corte por movimiento. Mismo mundo: hora, temperatura de luz y vestuario compatibles.
@@ -32,7 +41,7 @@ Cada video alterna tres capas; nunca dos planos seguidos del mismo tipo salvo qu
 ## Licencia y monetización (no negociable)
 - Solo bancos con uso comercial gratis (Pexels, Pixabay, Mixkit "Free License"). Leer la licencia de CADA toma. Nada bajado de YouTube, TikTok o películas.
 - La licencia no alcanza para monetizar: YouTube mira si el video aporta algo propio. Por eso cada video lleva guion investigado, voces, radiografía
-  y gráficos hechos para ese tema. **Nunca un pase de tomas de banco con voz encima:** como mínimo la mitad de los planos con trabajo nuestro visible.
+  y gráficos hechos para ese tema. **Nunca un pase de tomas de banco con voz encima:** al menos 70 % del tiempo en pantalla con trabajo nuestro visible.
 - La persona filmada nunca queda mal: no decir ni insinuar que ELLA tiene un trastorno, una adicción, una enfermedad o hizo algo malo.
 - Sin marcas visibles, sin chicos en temas de miedo o angustia, sin audio original.
 

@@ -32,6 +32,12 @@ def footage_check(vid):
         if not str(c.get("page", "")).startswith("https://"): e.append(f"{i}:page_not_https")
         for w in c.get("warnings") or []:
             if w.split(":")[0] in ("soft_source", "short_source") or (c.get("xray") and w.split(":")[0] in ("body_lost", "body_jump")): e.append(f"{i}:{w.split(':')[0]}")
+    mx = json.load(open(fp)).get("mix") or {}
+    try: r, g, o = (float(mx[k]) for k in ("real", "augmented", "ours"))
+    except (KeyError, TypeError, ValueError): e.append("mix_missing(real, augmented, ours in % of screen time)")
+    else:
+        if r > 30: e.append(f"too_much_plain_footage_{r:.0f}%(max 30)")
+        if abs(r + g + o - 100) > 1: e.append("mix_does_not_add_to_100")
     n = len({c.get("page") for c in json.load(open(fp)).get("clips", [])})
     if n < len(json.load(open(fp)).get("clips", [])): e.append("same_source_used_twice")
     used = {c["page"]: d for d in os.listdir(f"{ROOT}/videos") if d != vid and os.path.exists(f"{ROOT}/videos/{d}/footage.json") for c in json.load(open(f"{ROOT}/videos/{d}/footage.json")).get("clips", [])}
