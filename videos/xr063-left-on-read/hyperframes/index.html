@@ -15,6 +15,8 @@
       video.scr { mix-blend-mode: screen; }
       #xr { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; pointer-events: none; }
       #grain { position: absolute; inset: 0; z-index: 30; opacity: .045; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      .c2l { text-wrap: balance; }
+      #grade { position: absolute; left: 0; top: 0; width: 1080px; height: 760px; z-index: 28; background: linear-gradient(rgba(4,6,10,.62), rgba(4,6,10,.50) 55%, rgba(4,6,10,0)); }
       #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 58%, rgba(0,0,0,.42) 100%); }
       html.clean #subs, html.clean .ttl { opacity: 0 !important; }
       #xrsting3d { mix-blend-mode: screen; }
@@ -33,6 +35,7 @@
       <svg id="xr" viewBox="0 0 1080 1920" class="ttl"></svg>
       <audio id="mix" class="clip" data-start="0" data-duration="54.79" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
       <div id="subs"></div>
+      <div id="grade"></div>
       <div id="vig"></div>
       <div id="grain"></div>
     </div>
@@ -44,7 +47,7 @@
       document.getElementById("defsHost").outerHTML = X.defs();
       if (window.TIMING_FULL) TIMING_FULL.sentences[0].words[0].s = -0.3;   // frame 0 reads without sound
       const POS = [[0, "top"], [6.15, "bottom"], [11.4, "top"]];
-      X.captions2({ seed: "xr063-left-on-read",
+      X.captions2({ seed: "xr063-left-on-read", size: 88, chars: 24,
         pos: (t) => { let p = "top"; for (const [a, v] of POS) if (t >= a) p = v; return p; },
         show: { "50-50": "50-50" }, keys: ["saw", "reply", "hate", "ending", "no", "shock", "certain", "knowing", "seen", "silence", "guesses", "answer"],
         big: ["SAY", "50-50", "blank"],
@@ -53,6 +56,7 @@
       X.put("xr", `<g id="scan" opacity="0"><rect id="scanr" x="0" y="0" width="1080" height="170" fill="url(#scanG2)"/><rect id="scanl" x="0" y="0" width="1080" height="4" fill="${MINT}" filter="url(#mglow)"/></g>`);
       X.life((t) => {
         S.forEach(([id, st, len, fade]) => { const el = document.getElementById("v" + id); if (el) el.style.opacity = (fade ? sm(st, st + fade, t) : t >= st ? 1 : 0).toFixed(3); });
+        document.getElementById("grade").style.opacity = (t < 6.2 ? .55 : t < 11.45 ? 0 : t < 18.1 ? .9 : t < 34.98 ? .75 : .45).toFixed(2);      // the top of each set falls into shadow, where the words sit
         // the X-ray line reads the screen on 'Now look at that screen again'
         const u = sm(38.35, 39.45, t), y = 1920 * u; A("scan", "opacity", t > 38.35 && t < 39.48 ? 1 : 0); A("scanl", "y", (y - 2).toFixed(1)); A("scanr", "y", (y - 170).toFixed(1));
       });

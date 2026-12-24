@@ -48,7 +48,7 @@ if __name__ == "__main__":
     for f in FR:
         p = f"{out}/{f:04d}.png"
         if os.path.exists(p): continue
-        sc.frame_set(f)
+        sc.frame_set(f, subframe=float(os.environ.get('XRB_SUB', 0)))      # XRB_SUB=.5: true in-betweens for 60 fps (written to their own folder)
         if PASS == "ui":                                  # only the part of the frame that holds text
             from bpy_extras.object_utils import world_to_camera_view as w2c
             from mathutils import Vector
