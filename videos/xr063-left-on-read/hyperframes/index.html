@@ -38,19 +38,19 @@
     <script>
       const X = window.XR, sm = X.sm, D = 54.79, $ = (i) => document.getElementById(i);
       // [id, start, end, fade-in, camera from [scale, x, y], camera to]: real takes breathe with a slow push, our own shots already move
-      const S = [["s01", 0, 2.95, 0], ["s03", 2.95, 4.95, 0, [1.02, 0, 0], [1.09, -14, 10]], ["s04", 4.95, 6.15, 0, [1.05, 0, 0], [1.11, 8, -10]], ["s05", 6.15, 7.73, 0, [1.24, -60, -250], [1.17, -84, -226]], ["s06", 7.73, 10.05, 0],
+      const S = [["s01", 0, 2.95, 0], ["s03", 2.95, 4.95, 0, [1.02, 0, 0], [1.09, -14, 10]], ["s04", 4.95, 6.15, 0, [1.05, 0, 0], [1.11, 8, -10]], ["s05", 6.15, 7.73, 0, [1.26, -60, -252], [1.23, -92, -236]], ["s06", 7.73, 10.05, 0],
         ["s07", 10.05, 11.3, 0], ["s08", 11.3, 13.2, 0, [1.03, 0, 0], [1.10, 0, 14]], ["s09", 13.2, 16.55, 0], ["s11", 16.55, 18.05, 0, [1.03, 0, 0], [1.08, -8, 0]], ["s12", 18.05, 19.8, 0], ["s13", 19.8, 21.65, 0], ["s14", 21.65, 24.15, 0], ["s15", 24.15, 25.85, 0],
-        ["s16", 25.85, 28.45, 0], ["s17", 28.45, 30.35, 0], ["s18", 30.35, 32.55, 0], ["s19", 32.55, 35.0, 0], ["dim", 34.95, 38.35, .25], ["s21", 38.1, 39.42, .3], ["s22", 39.42, 41.25, 0, [1.03, 0, 0], [1.10, 0, -18]], ["s21b", 41.25, 43.25, 0], ["s24", 43.25, 46.45, 0], ["s27", 46.45, 48.15, 0, [1.09, 6, 0], [1.03, -6, 0]], ["s28", 48.15, 49.55, 0], ["s29", 49.55, 51.5, 0, [1.03, 0, 0], [1.10, -16, 0]], ["s30", 51.5, 54.79, 0]];
+        ["s16", 25.85, 28.45, 0], ["s17", 28.45, 30.35, 0], ["s18", 30.35, 32.55, 0], ["s19", 32.55, 35.05, 0], ["dim", 34.78, 38.4, .26, [1.30, -160, 0], [1.36, -190, 0]], ["s21", 38.1, 39.42, .3, [1.02, 0, 0], [1.07, 0, 0]], ["s22", 39.42, 41.25, 0, [1.03, 0, 0], [1.10, 0, -18]], ["s23", 41.25, 46.45, 0], ["s27", 46.45, 48.15, 0, [1.09, 6, 0], [1.03, -6, 0]], ["s28", 48.15, 49.55, 0], ["s29", 49.55, 51.5, 0, [1.03, 0, 0], [1.10, -16, 0]], ["s30", 51.5, 54.79, 0]];
       $("clips").outerHTML = S.map(([id, a, b], i) => `<div class="cam" id="c${id}" style="z-index:${1 + i % 19}"><video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${a}" data-duration="${(b - a + .02).toFixed(3)}" data-track-index="${3 + i % 2 * 1 + (i >> 1) * 0}"></video></div>`).join("");
       if (window.TIMING_FULL) TIMING_FULL.sentences[0].words[0].s = -0.3;   // frame 0 reads without sound
       X.captions2({ seed: "xr063-left-on-read", size: 84, chars: 18,
-        pos: (t) => (t >= 2.95 && t < 4.95 ? 470 : (t >= 4.95 && t < 6.15) || (t >= 34.9 && t < 38.2) || (t >= 46.45 && t < 48.15) ? "top" : "bottom"), show: { "50-50": "50-50" },
+        pos: (t) => (t >= 2.95 && t < 4.95 ? 470 : (t >= 4.95 && t < 6.15) || (t >= 35.08 && t < 38.42) || (t >= 39.42 && t < 41.25) || (t >= 46.45 && t < 48.15) ? "top" : "bottom"), 
         keys: ["saw", "reply", "hate", "ending", "no", "shock", "certain", "knowing", "seen", "silence", "guesses", "answer"], big: ["SAY", "blank"],
         look: { line: "focus", key: "pop", key2: "underline", big: "stack", num: "drop", exit: "blur" } });
       X.life((t) => {
         for (const [id, a, b, f, p, q] of S) { const el = $("c" + id), on = t >= a - .001 && t < b; el.style.opacity = (on ? (f ? sm(a, a + f, t) : 1) : 0).toFixed(3); if (p && on) { const k = (t - a) / (b - a), v = p.map((x, i) => x + (q[i] - x) * k); el.style.transform = `translate(${v[1].toFixed(2)}px,${v[2].toFixed(2)}px) scale(${v[0].toFixed(4)})`; } }
         const m = sm(2.95, 3.35, t), out = t < 4.95; $("msg").style.opacity = out && t >= 2.95 ? m.toFixed(3) : 0; $("msg").style.transform = `perspective(1300px) rotateY(${(-16 + 7 * sm(2.9, 5.1, t)).toFixed(2)}deg) rotateX(${(5 - 3 * m).toFixed(2)}deg) translateY(${(40 * (1 - m)).toFixed(1)}px) scale(${(.90 + .10 * m + .03 * sm(3.3, 5, t)).toFixed(4)})`; $("seen").style.opacity = sm(3.5, 3.8, t).toFixed(3);
-        $("head").style.opacity = ((t >= 2.95 && t < 6.15) || (t >= 46.45 && t < 48.15) ? .8 : 0); $("foot").style.opacity = (t >= 34.9 && t < 38.2 ? 0 : t < 2.95 ? .55 : (t >= 21.65 && t < 24.15) || (t >= 28.45 && t < 30.35) ? 1.0 : .72).toFixed(2);
+        $("head").style.opacity = ((t >= 2.95 && t < 6.15) || (t >= 39.42 && t < 41.25) || (t >= 46.45 && t < 48.15) ? .8 : 0); $("foot").style.opacity = (t >= 35.08 && t < 38.42 ? 0 : t < 2.95 ? .55 : (t >= 21.65 && t < 24.15) || (t >= 28.45 && t < 30.35) ? 1.0 : .72).toFixed(2);
       });
       const tl = gsap.timeline({ paused: true }), clock = { t: 0 }, gr = { k: 0 };
       tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);

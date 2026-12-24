@@ -21,15 +21,16 @@ put(air(1.9, .3), 11.3, .008); put(cloth(.7), 11.7, .012)
 put(wind(1.2), 13.15, .016); put(whoosh(.42), 13.84, .020); put(stone(), 14.25, .16); put(grit(), 14.27, .030); put(air(2.2, .3), 14.3, .006); put(cloth(.4), 16.6, .010)
 # the desert, then the monitor
 put(wind(1.9), 18.0, .015); put(hum(2.0), 19.75, .0035); put(cloth(.3), 20.2, .007); put(click(500, .05), 19.8, .012)
-put(scan(1.4), 21.62, .024); put(beads(1.7, 24), 22.3, .006); put(thump(48, .6), 23.14, .06)
+put(scan(1.4), 21.62, .024); put(beads(1.7, 24), 22.3, .006); put(thump(48, .6), 23.14, .06); [put(bp(rng.standard_normal(int(SR * .05)), 1800, 7000)[:len(t_(.05))] * np.exp(-t_(.05) * 60), 23.0 + k * .062, .007 + .003 * (k % 3 == 0)) for k in range(14)]; put(hum(.95), 22.98, .005)
 put(scan(.55), 24.2, .020); put(zap(.18), 24.74, .012); put(scan(.45), 25.0, .020); put(zap(.18), 25.46, .012); put(thump(70, .3), 25.46, .04)
 put(whoosh(.4), 25.78, .012); [put(tick(k % 2 == 0), 26.05 + k * .52, .005) for k in range(4)]
 put(beads(1.1, 30), 28.45, .007); put(whoosh(.5), 28.4, .010)
 [put(scan(.55), 30.4 + .74 * k, .014) for k in range(3)]; put(thump(44, .7), 30.54, .09); [put(zap(.15), 30.98 + .74 * k, .009) for k in range(3)]
 put(wind(2.5), 32.5, .010); put(scan(1.9), 32.75, .010); put(thump(50, .5), 34.35, .05)
 # back to the wall: a question of stone, three guesses, then nothing
-put(wind(1.5), 38.2, .012); put(cloth(.5), 39.6, .012); put(tick(), 40.1, .004); put(wind(2.2), 41.1, .013); put(whoosh(.42), 41.92, .018); put(stone(), 42.32, .13); put(grit(), 42.34, .026)
-for a, o in ((43.90, 44.42), (44.92, 45.18), (45.66, None)):
+put(click(1500, .03), 38.62, .014); put(cloth(.5), 39.6, .012); put(tick(), 40.1, .004); put(wind(2.2), 41.1, .013); put(whoosh(.42), 41.92, .018); put(stone(), 42.32, .13); put(grit(), 42.34, .026)
+put(whoosh(.3), 43.16, .008)
+for a, o in ((43.90, 44.84), (45.62, None)):
     put(whoosh(.36), a - .36, .012); put(stone(), a, .085); put(grit(.6), a + .02, .018)
     if o: put(whoosh(.3), o, .008)
 put(cloth(.4), 46.5, .010); put(whoosh(.6), 48.40, .020); put(wind(1.6), 48.5, .014); put(cloth(.8), 49.9, .014); put(wind(3.4), 51.5, .013); put(bell(392), 53.2, .004)

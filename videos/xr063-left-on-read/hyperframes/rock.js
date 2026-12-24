@@ -6,7 +6,7 @@
 in vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }`;
   const FS = `#version 300 es
 precision highp float; out vec4 O;
-uniform vec2 R; uniform vec3 CAM, AIM; uniform float FOV, SCAN, TIGHT, SEED, FAIL, SPLIT;
+uniform vec2 R; uniform vec3 CAM, AIM; uniform float FOV, SCAN, TIGHT, SEED, FAIL, SPLIT, ZAP;
 const vec3 MINT = vec3(.24,.80,.70); const vec3 SUN = normalize(vec3(-.90,.27,.02));
 float h1(vec3 p){ p = fract(p*.3183099+vec3(.71,.113,.419)); p *= 17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 float n3(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*f*(f*(f*6.-15.)+10.);
@@ -77,7 +77,7 @@ vec3 xray(vec3 ro,vec3 rd){ vec3 c=vec3(.0045,.010,.013); float t=0.; vec3 p; fl
     c+=MINT*.016*(1.-exp(-(tt-t)*1.1));
     if(hit){ float e2=.0012; vec2 y=vec2(e2,0.); float d0=bones(hp).x; vec3 n2=normalize(vec3(bones(hp+y.xyy).x-d0,bones(hp+y.yxy).x-d0,bones(hp+y.yyx).x-d0)); float dep=exp(-max(tf-t-.12,0.)*1.05);
       float key=max(dot(n2,normalize(vec3(-.55,.65,.55))),0.), rim=pow(1.-max(dot(n2,-rd),0.),2.); float ao=clamp(bones(hp+n2*.03).x/.03,0.,1.)*.6+.4; vec3 bc=mix(MINT,vec3(.80,1.,.95),.55*key+.35*rim);
-      c+=bc*(mt>2.5?(.055+.42*key+.95*rim)*ao*ao:(.12+.62*key+.52*rim)*ao)*dep; c+=MINT*min(th*2.4,.22); } }
+      c+=bc*(mt>2.5?(.055+.42*key+.95*rim)*ao*ao:(.12+.62*key+.52*rim)*ao)*dep; if(ZAP>0.){ float wy=mix(.02,1.75,ZAP), a1=atan(hp.z,hp.x), n1=n3(vec3(a1*9.,hp.y*26.,ZAP*34.)); float cur=exp(-pow((hp.y-wy+.05*sin(a1*3.))/.085,2.))*(.35+1.5*n1*n1)+exp(-max(wy-hp.y,0.)*3.2)*step(hp.y,wy)*pow(n3(vec3(a1*16.,hp.y*44.,ZAP*60.)),5.)*2.2; c+=vec3(.62,.86,1.)*cur*1.5*dep; } c+=MINT*min(th*2.4,.22); } }
   else { float g=(0.05-ro.y)/rd.y; if(g>0.&&g<14.){ vec3 q=ro+rd*g; float r=length(q.xz); c+=MINT*.030*exp(-r*.42)*(.5+n3(q*3.)); } }
   return c; }
 vec3 aces(vec3 x){ x*=.92; return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
@@ -93,13 +93,13 @@ void main(){ headFrame(); vec3 acc=vec3(0.); vec3 w=normalize(AIM-CAM), u=normal
       W = cv.width; H = cv.height; gl = cv.getContext("webgl2", { preserveDrawingBuffer: true, antialias: false }); pr = gl.createProgram();
       for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS.replace("precision highp float;", `precision highp float;\n#define AA ${aa}\n`)]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(pr, h); }
       gl.linkProgram(pr); gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      const a = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); for (const n of ["R", "CAM", "AIM", "FOV", "SCAN", "TIGHT", "SEED", "FAIL", "SPLIT"]) U[n] = gl.getUniformLocation(pr, n);
+      const a = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); for (const n of ["R", "CAM", "AIM", "FOV", "SCAN", "TIGHT", "SEED", "FAIL", "SPLIT", "ZAP"]) U[n] = gl.getUniformLocation(pr, n);
     },
     draw(o) {
-      gl.viewport(0, 0, W, H); gl.uniform2f(U.R, W, H); gl.uniform3f(U.CAM, ...o.cam); gl.uniform3f(U.AIM, ...o.aim); gl.uniform1f(U.FOV, o.fov || .6); gl.uniform1f(U.SCAN, o.scan); gl.uniform1f(U.TIGHT, o.tight || 0); gl.uniform1f(U.SEED, o.seed || 0); gl.uniform1f(U.FAIL, o.fail || 0); gl.uniform1f(U.SPLIT, o.split || 0);
+      gl.viewport(0, 0, W, H); gl.uniform2f(U.R, W, H); gl.uniform3f(U.CAM, ...o.cam); gl.uniform3f(U.AIM, ...o.aim); gl.uniform1f(U.FOV, o.fov || .6); gl.uniform1f(U.SCAN, o.scan); gl.uniform1f(U.TIGHT, o.tight || 0); gl.uniform1f(U.SEED, o.seed || 0); gl.uniform1f(U.FAIL, o.fail || 0); gl.uniform1f(U.SPLIT, o.split || 0); gl.uniform1f(U.ZAP, o.zap || 0);
       gl.enable(gl.SCISSOR_TEST); const n = 120; for (let y = 0; y < H; y += n) { gl.scissor(0, y, W, n); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish(); } gl.disable(gl.SCISSOR_TEST);
     },
     /* s14, film clock: the line crosses 21.75 -> 22.95, the camera goes round to the skull by 23.6 */
-    s14(t) { const sm = (a, b) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * u * (u * (u * 6 - 15) + 10); }, k = sm(21.5, 24.3), az = -.42 + .62 * k, r = 5.7 - 2.5 * k; return { cam: [Math.sin(az) * r, 1.55 + .30 * k, Math.cos(az) * r], aim: [.02 * k, .74 + .22 * k, 0], fov: .62, scan: -.02 + 1.05 * sm(21.6, 23.05), tight: sm(21.8, 24.6) }; },
+    s14(t) { const sm = (a, b) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * u * (u * (u * 6 - 15) + 10); }, k = sm(21.5, 24.3), az = -.42 + .62 * k, r = 5.7 - 2.5 * k; return { cam: [Math.sin(az) * r, 1.55 + .30 * k, Math.cos(az) * r], aim: [.02 * k, .74 + .22 * k, 0], fov: .62, scan: -.02 + 1.05 * sm(21.6, 23.05), tight: sm(21.8, 24.6), zap: t < 22.98 ? 0 : Math.min(1, (t - 22.98) / .92) }; },
   };
 })();
