@@ -50,7 +50,14 @@
   ],
   [
    "Sometimes, they knew the shock was coming.",
-   0.35
+   0.35,
+   null,
+   "drop"
+  ],
+  [
+   "Sometimes, the shock was almost certain.",
+   0.4,
+   "narrator_b"
   ],
   [
    "And sometimes, it was 50-50.",
@@ -67,7 +74,29 @@
   ],
   [
    "No. The 50-50. Not knowing was more stressful than knowing it would hurt.",
-   0.45
+   0.45,
+   null,
+   "drop"
+  ],
+  [
+   "No. The 50-50. Not knowing was more stressful than being almost sure it would hurt.",
+   0.5,
+   "narrator_b"
+  ],
+  [
+   "But why?",
+   0.45,
+   "maya_b"
+  ],
+  [
+   "One idea: stress is an alarm. It stays on while there's still something to figure out.",
+   0.45,
+   "narrator_b"
+  ],
+  [
+   "And the people whose stress followed the odds most closely made better guesses.",
+   0.55,
+   "narrator_b"
   ],
   [
    "This is Stories X-Ray. Now, back to your phone.",
@@ -79,7 +108,14 @@
   ],
   [
    "So your brain fills the silence with guesses.",
-   0.35
+   0.35,
+   null,
+   "drop"
+  ],
+  [
+   "So the alarm stays on, and your brain fills the silence with guesses.",
+   0.45,
+   "narrator_b"
   ],
   [
    "[gasps] So they DON'T hate me?!",
@@ -92,7 +128,9 @@
   ]
  ],
  "cast": {
-  "maya": "xr2"
+  "maya": "xr2",
+  "narrator_b": "xr10",
+  "maya_b": "xr2"
  },
  "max_gap": 0.35,
  "max_pause": 0.45,

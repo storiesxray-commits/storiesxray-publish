@@ -7,7 +7,7 @@ Restricted = personal use only, explicitly not for monetised YouTube videos."""
 import sys, re, os, json, html, time, subprocess
 B = "https://mixkit.co"
 def cu(u, *a):
-    time.sleep(6.0); r = subprocess.run(["curl", "-sL", "-m", "300", *a, u], capture_output=True)      # slow on purpose: ~30 quick page views already triggered their 429
+    time.sleep(20.0); r = subprocess.run(["curl", "-sL", "-m", "300", *a, u], capture_output=True)      # slow on purpose: ~30 quick page views already triggered their 429
     if b"cf-mitigated" in r.stdout[:3000] or b"<title>Just a moment" in r.stdout[:3000]: sys.exit("Mixkit asks us to slow down (429). Stop, wait at least an hour, do not work around it.")
     return r
 def page(s): u = s if s.startswith("http") else f"{B}/free-stock-video/{s.strip('/')}/"; return u, cu(u).stdout.decode("utf8", "ignore")
@@ -19,7 +19,7 @@ def info(s):
 def best(r):
     """the free download offers up to the original size; try the larger names next to the published one"""
     if not r["files"]: return None
-    for q in (2160, 1440, 1080, 720):
+    for q in (2160, 1080):
         u = re.sub(r"-(\d+)\.mp4$", f"-{q}.mp4", r["files"][-1]); h = subprocess.run(["curl", "-sIL", "-m", "20", "-o", "/dev/null", "-w", "%{http_code} %header{content-length}", u], capture_output=True, text=True).stdout.split()
         if h and h[0] == "200": return u, int(h[1]) if len(h) > 1 else 0
 if __name__ == "__main__":

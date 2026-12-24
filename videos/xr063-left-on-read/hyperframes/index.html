@@ -18,39 +18,36 @@
       #grain { position: absolute; inset: 0; z-index: 30; opacity: .05; mix-blend-mode: overlay; background: url(assets/grain.png); }
       #head { position: absolute; left: 0; top: 0; width: 1080px; height: 700px; z-index: 20; background: linear-gradient(rgba(3,5,9,.60), rgba(3,5,9,.45) 55%, rgba(3,5,9,0)); }
       #foot { position: absolute; left: 0; bottom: 0; width: 1080px; height: 860px; z-index: 28; background: linear-gradient(rgba(3,5,9,0), rgba(3,5,9,.55) 42%, rgba(3,5,9,.62)); }
-      /* her message, floating in the room between her and the phone */
-      #msg { position: absolute; left: 500px; top: 196px; width: 500px; z-index: 21; transform-origin: 100% 100%; opacity: 0; }
-      #msg .b { padding: 30px 40px 34px; border-radius: 52px 52px 14px 52px; background: linear-gradient(160deg, rgba(134,232,219,.86), rgba(66,168,156,.78)); box-shadow: 0 24px 60px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.45), inset 0 -10px 30px rgba(8,60,56,.35); font: 700 66px/1.06 "SGr"; letter-spacing: -1.5px; color: #06211f; }
-      #msg .s { margin: 14px 18px 0 0; text-align: right; font: 700 46px/1 "SGr"; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.7); opacity: 0; }
       .c2l { text-wrap: balance; }
       html.clean #subs { opacity: 0 !important; }
       #xrsting3d { mix-blend-mode: screen; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="54.79" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="68.37" data-width="1080" data-height="1920">
       <div id="clips"></div>
-      <div id="msg"><div class="b">Are we okay?</div><div class="s" id="seen">Seen</div></div>
-      <audio id="mix" class="clip" data-start="0" data-duration="54.79" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <audio id="mix" class="clip" data-start="0" data-duration="68.37" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
       <div id="foot"></div><div id="head"></div><div id="vig"></div><div id="grain"></div>
       <div id="subs"></div>
     </div>
     <script>
-      const X = window.XR, sm = X.sm, D = 54.79, $ = (i) => document.getElementById(i);
+      const X = window.XR, sm = X.sm, D = 68.37, $ = (i) => document.getElementById(i);
       // [id, start, end, fade-in, camera from [scale, x, y], camera to]: real takes breathe with a slow push, our own shots already move
-      const S = [["s01", 0, 2.95, 0], ["s03", 2.95, 4.95, 0, [1.02, 0, 0], [1.09, -14, 10]], ["s04", 4.95, 6.15, 0, [1.05, 0, 0], [1.11, 8, -10]], ["s05", 6.15, 7.73, 0, [1.26, -60, -252], [1.23, -92, -236]], ["s06", 7.73, 10.05, 0],
-        ["s07", 10.05, 11.3, 0], ["s08", 11.3, 13.2, 0, [1.03, 0, 0], [1.10, 0, 14]], ["s09", 13.2, 16.55, 0], ["s11", 16.55, 18.05, 0, [1.03, 0, 0], [1.08, -8, 0]], ["s12", 18.05, 19.8, 0], ["s13", 19.8, 21.65, 0], ["s14", 21.65, 24.15, 0], ["s15", 24.15, 25.85, 0],
-        ["s16", 25.85, 28.45, 0], ["s17", 28.45, 30.35, 0], ["s18", 30.35, 32.55, 0], ["s19", 32.55, 35.05, 0], ["dim", 34.78, 38.4, .26, [1.30, -160, 0], [1.36, -190, 0]], ["s21", 38.1, 39.42, .3, [1.08, 41, 0], [1.11, 58, 0]], ["s22", 39.42, 41.25, 0, [1.03, 0, 0], [1.10, 0, -18]], ["s23", 41.25, 46.45, 0], ["s27", 46.45, 48.15, 0, [1.09, 6, 0], [1.03, -6, 0]], ["s28", 48.15, 49.55, 0], ["s29", 49.55, 51.5, 0, [1.03, 0, 0], [1.10, -16, 0]], ["s30", 51.5, 54.79, 0]];
+      const S = [["p01", 0, 1.30, 0], ["p02", 1.30, 2.70, 0], ["s03", 2.70, 3.38, 0, [1.02, 0, 0], [1.05, -6, 4]], ["busy", 3.38, 4.80, 0], ["s04", 4.80, 6.05, 0, [1.05, 0, 0], [1.11, 8, -10]], ["clock", 6.05, 7.60, 0], ["s06", 7.60, 10.0, 0], ["p05", 10.0, 11.42, 0],
+        ["s08", 11.42, 13.40, 0, [1.03, 0, 0], [1.10, 0, 14]], ["p06", 13.40, 14.88, 0], ["calm", 14.88, 16.32, 0], ["s11", 16.32, 17.80, 0, [1.03, 0, 0], [1.08, -8, 0]], ["face", 17.80, 19.20, 0], ["screen", 19.20, 21.50, 0], ["s14", 21.50, 24.35, 0], ["s10", 24.35, 26.95, 0], ["hand", 26.95, 28.75, 0],
+        ["s11k", 28.75, 31.90, 0], ["s15", 31.90, 34.60, 0], ["s16", 34.60, 37.30, 0], ["s17", 37.30, 38.70, 0], ["s18", 38.70, 40.65, 0], ["anx", 40.65, 42.95, 0], ["s19", 42.95, 45.20, 0], ["dim", 44.95, 47.95, .26, [1.30, -160, 0], [1.36, -190, 0]], ["reach", 47.80, 49.95, .2],
+        ["home", 49.95, 51.20, 0], ["p16", 51.20, 53.58, 0], ["half", 53.58, 56.0, 0], ["s23", 56.0, 59.45, 0], ["s27", 59.45, 61.62, 0, [1.09, 6, 0], [1.03, -6, 0]], ["p20", 61.62, 63.25, 0], ["s29", 63.25, 65.0, 0, [1.03, 0, 0], [1.10, -16, 0]], ["s30", 65.0, 68.37, 0]];
       $("clips").outerHTML = S.map(([id, a, b], i) => `<div class="cam" id="c${id}" style="z-index:${1 + i % 19}"><video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${a}" data-duration="${(b - a + .02).toFixed(3)}" data-track-index="${3 + i % 2 * 1 + (i >> 1) * 0}"></video></div>`).join("");
       if (window.TIMING_FULL) TIMING_FULL.sentences[0].words[0].s = -0.3;   // frame 0 reads without sound
-      X.captions2({ seed: "xr063-left-on-read", size: 84, chars: 18,
-        pos: (t) => (t >= 2.95 && t < 4.95 ? 470 : (t >= 4.95 && t < 6.15) || (t >= 35.08 && t < 38.30) || (t >= 39.42 && t < 41.25) || (t >= 46.45 && t < 48.175) ? "top" : "bottom"), 
-        keys: ["saw", "reply", "hate", "ending", "no", "shock", "certain", "knowing", "seen", "silence", "guesses", "answer"], big: ["SAY", "blank"],
+      const IN = (t, ...L) => L.some((id) => { const q = S.find((x) => x[0] === id); return t >= q[1] - .001 && t < q[2]; });
+      X.captions2({ seed: "xr063-left-on-read", size: 84, chars: 24, lockPos: true, cuts: S.map((x) => x[1]),
+        pos: (t) => (IN(t, "s03", "s04", "reach", "s27") ? "top" : "bottom"),
+        keys: ["saw", "reply", "hate", "ending", "no", "less", "rocks", "snake", "shock", "knew", "more", "stressful", "fine", "over", "silence", "guesses", "answer"], big: ["SAY", "blank"],
         look: { line: "focus", key: "pop", key2: "underline", big: "stack", num: "drop", exit: "blur" } });
       X.life((t) => {
         for (const [id, a, b, f, p, q] of S) { const el = $("c" + id), on = t >= a - .001 && t < b; el.style.opacity = (on ? (f ? sm(a, a + f, t) : 1) : 0).toFixed(3); if (p && on) { const k = (t - a) / (b - a), v = p.map((x, i) => x + (q[i] - x) * k); el.style.transform = `translate(${v[1].toFixed(2)}px,${v[2].toFixed(2)}px) scale(${v[0].toFixed(4)})`; } }
-        const m = sm(2.95, 3.35, t), out = t < 4.95; $("msg").style.opacity = out && t >= 2.95 ? m.toFixed(3) : 0; $("msg").style.transform = `perspective(1300px) rotateY(${(-16 + 7 * sm(2.9, 5.1, t)).toFixed(2)}deg) rotateX(${(5 - 3 * m).toFixed(2)}deg) translateY(${(40 * (1 - m)).toFixed(1)}px) scale(${(.90 + .10 * m + .03 * sm(3.3, 5, t)).toFixed(4)})`; $("seen").style.opacity = sm(3.5, 3.8, t).toFixed(3);
-        $("head").style.opacity = ((t >= 2.95 && t < 6.15) || (t >= 39.42 && t < 41.25) || (t >= 46.45 && t < 48.15) ? .8 : 0); $("foot").style.opacity = (t >= 34.5 && t < 38.6 ? .72 * (1 - sm(34.55, 35.05, t) + sm(38.1, 38.5, t)) : t < 2.95 ? .55 : (t >= 21.65 && t < 24.15) || (t >= 28.45 && t < 30.35) ? 1.0 : .72).toFixed(2);
+        $("head").style.opacity = IN(t, "s03", "s04", "reach", "s27") ? .8 : 0;
+        $("foot").style.opacity = t > 44.95 && t < 47.95 ? 0 : IN(t, "s14", "s10", "hand", "s11k", "s17", "face", "anx", "busy", "home") ? 1 : IN(t, "s03", "s04", "s27") ? .2 : .72;
       });
       const tl = gsap.timeline({ paused: true }), clock = { t: 0 }, gr = { k: 0 };
       tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);

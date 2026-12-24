@@ -1,5 +1,6 @@
-import cv2,numpy as np,subprocess,glob,mediapipe as mp
-W,H=1080,1920; cap=cv2.VideoCapture('c/s13c.mp4'); F=[]
+"""s13: a volunteer (real take, from behind) in front of our monitor: six rocks, one being chosen. python monitor_comp.py s13c.mp4 <dir with q0..q5/t_0.5.jpg> out.mp4 [stills]"""
+import sys,cv2,numpy as np,subprocess,glob,mediapipe as mp
+W,H=1080,1920; cap=cv2.VideoCapture(sys.argv[1]); F=[]
 while True:
     ok,f=cap.read()
     if not ok: break
@@ -17,14 +18,23 @@ for f in F:
     except cv2.error: A=Ms[-1][1] if Ms else A
     Ms.append((None,A))
 As=np.array([a for _,a in Ms]); As=np.array([As[max(0,i-3):i+4].mean(0) for i in range(len(As))]); print(As[0][:,2],As[-1][:,2]); Ms=[cv2.warpAffine(base,a.astype(np.float32),(W,H),borderMode=cv2.BORDER_REPLICATE) for a in As]
-R=sorted(glob.glob('/home/claude/storiesxray-publish/out/o63/s12/*.jpg')); T=cv2.imread('../ot/s12/t_19.6.jpg')
-w=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-crf','11','-pix_fmt','yuv420p','c/s13.mp4'],stdin=subprocess.PIPE); Y,X=np.mgrid[0:H,0:W].astype(np.float32)
-q=np.float32([[-60,300],[1130,250],[1130,1130],[-60,1090]])      # a big monitor in front of her
-for i in range(min(58,len(F))):
-    t=i/30; f=F[i].astype(np.float32)/255; m=cv2.GaussianBlur(Ms[i],(0,0),2.6)[...,None]
-    im=cv2.imread(R[min(len(R)-1,len(R)-1)]) if R else T; im=cv2.resize(im,(1080,1920))[560:1360]; z=1.02+.06*t; im=cv2.warpAffine(im,cv2.getRotationMatrix2D((540,420),0,z),(1080,800),borderMode=cv2.BORDER_REFLECT)
-    P=cv2.getPerspectiveTransform(np.float32([[0,0],[1080,0],[1080,800],[0,800]]),q+np.float32([[-8*t,4*t]])); s=cv2.warpPerspective(im,P,(W,H)).astype(np.float32)/255; a=cv2.GaussianBlur(cv2.warpPerspective(np.ones((800,1080),np.float32),P,(W,H)),(0,0),2.2)[...,None]; s=cv2.GaussianBlur(s,(0,0),3.4)*.62
-    halo=cv2.resize(cv2.GaussianBlur(cv2.resize(s*a,(W//10,H//10)),(0,0),14),(W,H)); bg=np.array([.022,.018,.014])+s*a*1.0+halo*.55
-    ed=cv2.GaussianBlur(1-m[...,0],(0,0),20)[...,None]*m; rim=np.clip(ed*2.2-.05,0,1)**2.0; per=f*.75+rim*np.array([.12,.36,.78])*.75*np.clip(1.25-np.abs(Y-690)[...,None]/900,0,1)*(.35+f*2.2)
-    o=bg*(1-m)+per*m; o=cv2.warpAffine(np.clip(o,0,1).astype(np.float32),cv2.getRotationMatrix2D((540,760),0,1+.07*t/1.9),(W,H),flags=cv2.INTER_CUBIC); w.stdin.write((np.clip(o,0,1)*255).astype(np.uint8).tobytes())
-w.stdin.close(); w.wait()
+Q=[cv2.imread(f'{sys.argv[2]}/q{k}/t_0.5.jpg').astype(np.float32)/255 for k in range(6)]; ST=[float(x) for x in sys.argv[4].split(',')] if len(sys.argv)>4 else None; DY=520; N=int(2.35*60)
+w=None if ST else subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','60','-i','-','-c:v','libx264','-crf','12','-pix_fmt','yuv420p',sys.argv[3]],stdin=subprocess.PIPE); Y,X=np.mgrid[0:H,0:W].astype(np.float32); sm=lambda a,b,t:(lambda u:u*u*(3-2*u))(min(1,max(0,(t-a)/(b-a))))
+SW,SH=1500,1180; TW,TH=440,500; px=lambda c:50+c*(TW+40); py=lambda r:70+r*(TH+40); order=[0,4,2,3,1,5]
+def screen(t):
+    im=np.zeros((SH,SW,3),np.float32)+np.float32([.030,.024,.020]); k=t/.42; a=int(k); u=sm(0,.45,k-a); A,B=order[a%6],order[(a+1)%6]
+    for n in range(6):
+        r,c=divmod(n,3); tile=cv2.resize(Q[n][400:1259,0:756],(TW,TH),interpolation=cv2.INTER_AREA); hot=(1-u if n==A else 0)+(u if n==B else 0); im[py(r):py(r)+TH,px(c):px(c)+TW]=tile*(.72+.38*hot)
+    ra,ca=divmod(A,3); rb,cb=divmod(B,3); x=px(ca)+(px(cb)-px(ca))*u; y=py(ra)+(py(rb)-py(ra))*u; cv2.rectangle(im,(int(x)-9,int(y)-9),(int(x)+TW+9,int(y)+TH+9),(.86,.91,.53),9,cv2.LINE_AA); return im
+q=np.float32([[70,250],[1010,232],[1010,985],[70,978]])
+for i in range(N):
+    t=i/60
+    if ST and not any(abs(t-s)<1/120 for s in ST): continue
+    fi=min(len(F)-1,t*30); i0=int(fi); i1=min(len(F)-1,i0+1); fr=fi-i0; f=(F[i0].astype(np.float32)*(1-fr)+F[i1].astype(np.float32)*fr)/255; m=cv2.GaussianBlur(Ms[i0]*(1-fr)+Ms[i1]*fr,(0,0),2.6); T=np.float32([[1,0,20],[0,1,DY]]); f=cv2.warpAffine(f,T,(W,H),borderMode=cv2.BORDER_REPLICATE); m=cv2.warpAffine(m,T,(W,H))[...,None]
+    P=cv2.getPerspectiveTransform(np.float32([[0,0],[SW,0],[SW,SH],[0,SH]]),q); s=cv2.warpPerspective(screen(t),P,(W,H),flags=cv2.INTER_AREA); a=cv2.GaussianBlur(cv2.warpPerspective(np.ones((SH,SW),np.float32),P,(W,H)),(0,0),1.0)[...,None]; q2=q+np.float32([[-22,-22],[22,-22],[22,26],[-22,26]]); fr_=np.zeros((H,W),np.float32); cv2.fillConvexPoly(fr_,q2.astype(np.int32),1,cv2.LINE_AA); fr_=fr_[...,None]
+    halo=cv2.resize(cv2.GaussianBlur(cv2.resize(s*a,(W//10,H//10)),(0,0),13),(W,H)); bg=np.array([.030,.025,.020])*(1-.4*Y[...,None]/H)+halo*.42; bg=bg*(1-fr_)+np.array([.012,.011,.010])*fr_; bg=bg*(1-a)+s*a*.95
+    ed=cv2.GaussianBlur(1-m[...,0],(0,0),20)[...,None]*m; rim=np.clip(ed*2.2-.05,0,1)**2.0; per=f*.55+rim*np.array([.12,.36,.78])*.8*np.clip(1.25-np.abs(Y-1150)[...,None]/800,0,1)*(.35+f*2.2)
+    o=bg*(1-m)+per*m; o=cv2.warpAffine(np.clip(o,0,1).astype(np.float32),cv2.getRotationMatrix2D((540,640),0,1+.03*t),(W,H),flags=cv2.INTER_CUBIC); o=(np.clip(o,0,1)*255).astype(np.uint8)
+    if ST: cv2.imwrite(f'{sys.argv[3]}_{t:.2f}.jpg',o)
+    else: w.stdin.write(o.tobytes())
+if w: w.stdin.close(); w.wait()

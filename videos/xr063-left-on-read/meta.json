@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "In production 24/12 by the xr063 session: own shots rendering, then assembly, qa and independent review.",
+ "hold_reason": "In production 24/12: clearer remake (owner: slower, explain, more takes) by the xr063 session",
  "title": "Being left on read can stress you more than a no",
  "thumb_time": 0.9,
  "experiment": {
@@ -21,7 +21,7 @@
   "lab_id": "H12",
   "topic_type": "social-anxiety",
   "duration_bucket": "long",
-  "duration_s": 54.79,
+  "duration_s": 68.37,
   "duration_note": "Calm pace, owner 23/12 allows slightly longer Shorts",
   "x01": "none",
   "hook_type": "everyday_dread_over_evidence",
@@ -38,7 +38,7 @@
   "voice_tempo": 1.0,
   "opening": "reader_puts_phone_down",
   "ending": "slow push into the empty gap",
-  "brand_line": "This is Stories X-Ray. Now look at that screen again.",
+  "brand_line": "This is Stories X-Ray. Now, back to your phone.",
   "brand_line_family": "promesa",
   "brand_position": "pre_payoff",
   "brand_sting_variant": "A",
@@ -140,7 +140,7 @@
  },
  "brand_sting": {
   "blender": "A",
-  "at": 34.98,
+  "at": 44.98,
   "dur": 2.75
  },
  "thumbnail": {

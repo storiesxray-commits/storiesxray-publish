@@ -4,7 +4,8 @@ import cv2, numpy as np, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 SRC, OUTD, F7, F5, WHICH = sys.argv[1:6]; ST = [float(x) for x in sys.argv[6].split(",")] if len(sys.argv) > 6 else None; W, H, FPS = 1080, 1920, 30; T0, DUR = 1.50, 3.4
 # film clock of every phone-on-the-desk shot: (t0, t1, hands?, zoom from/to, look-at from/to in output pixels)
-SH = dict(p01=(0, 1.30, 1, 1.0, 1.04, (556, 1075), (556, 1075)), p02=(1.30, 2.80, 0, 1.21, 1.30, (500, 900), (505, 890)), p05=(10.0, 11.42, 0, 1.21, 1.32, (470, 720), (478, 712)))
+SH = dict(p01=(0, 1.30, 1, 1.0, 1.04, (556, 1075), (556, 1075)), p02=(1.30, 2.80, 0, 1.21, 1.30, (500, 900), (505, 890)), p05=(10.0, 11.42, 0, 1.21, 1.32, (470, 810), (478, 800)),
+  p06=(13.40, 14.90, 0, 1.12, 1.22, (500, 1010), (490, 1050)), p16=(51.20, 53.60, 0, 1.24, 1.36, (490, 1060), (480, 1080)), h1=(53.58, 56.02, 0, 1.0, 1.05, (470, 1080), (470, 1080)), h2=(53.58, 56.02, 0, 1.0, 1.05, (470, 1080), (470, 1080)), p20=(61.62, 63.27, 0, 1.28, 1.40, (480, 1040), (470, 1060)))
 pr = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", "0", "-i", SRC, "-an", "-vf", f"fps={FPS}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE); FR = []
 while True:
     b = pr.stdout.read(3840 * 2160 * 3)
@@ -36,6 +37,10 @@ def ez(a, b, t): u = cl((t - a) / (b - a)); return u * u * (3 - 2 * u)
 def blend(c, k, bg=(9, 12, 18)): return tuple(int(bg[i] + (c[i] - bg[i]) * k) for i in range(3))
 def state(t):                                      # what the conversation shows at film time t: seen, typing, hi (word being reread)
     if t < 3: return dict(seen=ez(.30, .48, t), typing=ez(1.12, 1.28, t) * (1 - ez(2.02, 2.16, t)), hi=-1)
+    if NM == "p06": return dict(seen=1, typing=1 - ez(14.02, 14.12, t), hi=-1, reply=("No.", ez(14.12, 14.30, t), 0))
+    if NM == "p16": return dict(seen=1, typing=(1 - ez(51.62, 51.72, t)) + ez(52.62, 52.72, t) * (1 - ez(52.96, 53.06, t)), hi=-1, reply=("All good!", ez(51.70, 51.86, t) * (1 - ez(52.52, 52.64, t)), 1) if t < 52.7 else ("It's over.", ez(53.04, 53.20, t), 1))
+    if NM in ("h1", "h2"): return dict(seen=1, typing=0, hi=-1, reply=("All good!" if NM == "h1" else "It's over.", 1, 1))
+    if NM == "p20": return dict(seen=1, typing=ez(61.62, 61.74, t) * (1 - ez(62.80, 62.98, t)), hi=-1)
     return dict(seen=1, typing=0, hi=0 if t < 10.38 else 1 if t < 10.72 else 2)
 def chat(t):
     st = state(t); s = 2; w, h = 640 * s, int(640 * s * h0 / w0); im = Image.new("RGB", (w, h), (9, 12, 18)); d = ImageDraw.Draw(im); u = s
@@ -49,8 +54,14 @@ def chat(t):
     if k > 0:
         yy = y + 420 * u; d.rounded_rectangle((34 * u, yy, 254 * u, yy + 122 * u), 58 * u, fill=blend(GREY, k)); d.pieslice((22 * u, yy + 80 * u, 82 * u, yy + 122 * u), 90, 180, fill=blend(GREY, k))
         for i in range(3): b = .5 + .5 * np.sin((t * 1.5 - i * .17) * 2 * np.pi); r = (13 + 3 * b) * u; cx = (88 + 56 * i) * u; cy = yy + (62 - 9 * b) * u; d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=blend((150 + int(90 * b),) * 3, k, blend(GREY, k)))
+    if st.get("reply") and st["reply"][1] > 0:
+        tx, k, maybe = st["reply"]; f = f7((112 if len(tx) < 5 else 88) * u); yy = y + (420 + 16 * (1 - k)) * u; wd = d.textlength(tx, font=f) + 84 * u; bx = (34 * u, yy, 34 * u + wd, yy + 158 * u); c = blend(GREY, k)
+        if maybe:
+            d.rounded_rectangle(bx, 60 * u, fill=blend(GREY, .55 * k)); dash = Image.new("L", im.size, 0); dd = ImageDraw.Draw(dash); dd.rounded_rectangle(bx, 60 * u, outline=255, width=6 * u); aa = np.array(dash); yg, xg = np.mgrid[0:aa.shape[0], 0:aa.shape[1]]; aa[((xg + yg) // (17 * u)) % 2 == 0] = 0; im.paste(blend((190, 202, 220), k), (0, 0), Image.fromarray(aa)); d = ImageDraw.Draw(im)
+        else: d.rounded_rectangle(bx, 60 * u, fill=c); d.pieslice((20 * u, yy + 112 * u, 84 * u, yy + 158 * u), 90, 180, fill=c)
+        d.text((76 * u, yy + 79 * u), tx, font=f, fill=blend((250, 252, 255), k, blend(GREY, k)), anchor="lm")
     d.rounded_rectangle((34 * u, h - 150 * u, 606 * u, h - 62 * u), 44 * u, outline=(60, 70, 86), width=3 * u); d.text((70 * u, h - 128 * u), "Message", font=f5(36 * u), fill=(104, 116, 134)); return cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
-C = chat(0); ch, cw = C.shape[:2]; n = int(DUR * FPS)
+NM = ''; C = chat(0); ch, cw = C.shape[:2]; n = int(DUR * FPS)
 Q = []; sm = lambda a, b, t: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, (t - a) / (b - a))))
 rest = sides(FR[-8], (ctr, sz, ang))
 def order(B, ref): return min((np.roll(np.array(o), k, 0) for o in (B, B[::-1]) for k in range(4)), key=lambda q: np.linalg.norm(q - ref))
@@ -71,6 +82,7 @@ for i in range(n):
 warm = np.exp(-(((X - W * .10) / 620.) ** 2 + ((Y - H * .30) / 900.) ** 2)).astype(np.float32)
 OUTF = 60
 for nm in WHICH.split(","):
+  NM = nm
   t0, t1, hands, z0, z1, c0, c1 = SH[nm]; T = ST or [t0 + i / OUTF for i in range(int((t1 - t0) * OUTF) + 2)]; w = None if ST else subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(OUTF), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-pix_fmt", "yuv420p", f"{OUTD}/{nm}.mp4"], stdin=subprocess.PIPE); base = None
   for tf in T:
     t = tf - t0; e = t if hands else 3.3; kk = min(n - 1, int(round(e * FPS))); src = min(len(FR) - 1, int(round(T0 * FPS + e * FPS)))

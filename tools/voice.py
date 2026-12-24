@@ -220,7 +220,8 @@ def multi():
             g["seg"] = x
             g["trail"] = max(0.0, len(x) / sr - g["words"][-1]["e"])
     out = [np.zeros(int(sr * 0.03), dtype=np.float32)]; t = 0.03; meta = []; seams = []
-    n = len(S)
+    keepS = [i for i in range(len(S)) if not (len(S[i]) > 3 and S[i][3] == "drop")]   # 4th item "drop": spoken in the take, left out of the film (xr063: a line replaced without re-recording the rest)
+    S[:] = [S[i] for i in keepS]; segs = {k: segs[i] for k, i in enumerate(keepS)}; n = len(S)
     for i in range(n):
         g = segs[i]; sh = t
         ws = [dict(w=w["w"], s=round(w["s"] + sh, 3), e=round(w["e"] + sh, 3)) for w in g["words"]]
