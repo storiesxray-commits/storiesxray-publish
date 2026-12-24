@@ -38,6 +38,15 @@ def measure(path):
     long_calm = [(round(l, 2), round(s, 2)) for l, s in runs if l > MAX_CALM]
     cut_thr = max(18.0, np.percentile(d, 99))
     cuts = t[d > cut_thr]
+    # in a video full of camera flight the threshold (99th percentile) rises above real cuts: a cut declared in out/<id>/shots.json also counts,
+    # but only if the picture really changes there (difference > 10 and at least 1.3x the frames around it)
+    sf = os.path.join(os.path.dirname(os.path.abspath(path)), "shots.json")
+    if os.path.exists(sf):
+        extra = []
+        for sh in json.load(open(sf))[1:]:
+            near = np.abs(t - sh["start"]) < .06; around = (np.abs(t - sh["start"]) < .4) & ~near
+            if near.any() and around.any() and d[near].max() > 10 and d[near].max() > 1.3 * np.percentile(d[around], 90): extra.append(sh["start"])
+        cuts = np.unique(np.concatenate([cuts, extra]))
     k = max(1, int(fps * 0.5)); sm = np.convolve(d, np.ones(k) / k, "same")
     peaks = [t[i] for i in range(1, len(sm) - 1) if sm[i] > sm[i - 1] and sm[i] >= sm[i + 1] and sm[i] > np.median(sm) * 1.6]
     ev = sorted(set([round(x, 1) for x in list(cuts) + peaks]))

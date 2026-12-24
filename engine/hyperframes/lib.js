@@ -454,6 +454,8 @@
     // "stack": the phrase right before a hero word (same sentence) stays on screen, smaller, above it
     chunks.forEach((c, i) => { const b = chunks[i + 1]; if (b && b.ws.length === 1 && b.ws[0].b && b.ws[0].bfx === "stack" && b.sent === c.sent && b.s - c.ws[c.ws.length - 1].e < 0.9) { c.stackOn = b; b.stackUnder = c; } });
     chunks.forEach((c) => { c.z = (c.stackOn ? c.stackOn.next : c.next) - 0.08; });
+    // opt.cuts: a phrase that would fade over a cut leaves just before it (reviewer 24/12: old words flashed on the next face)
+    if (opt.cuts) chunks.forEach((c) => { const l = c.ws[c.ws.length - 1].s; for (const k of opt.cuts) if (k > l + 0.2 && k < c.z + 0.05) { c.z = k - 0.02; break; } });
     const place = (el, pos, ht) => { el.style.top = (pos === "bottom" ? 1470 - ht : typeof pos === "number" ? pos : 300) + "px"; };
     L.CHUNKS = chunks;
     L.life((t) => {
