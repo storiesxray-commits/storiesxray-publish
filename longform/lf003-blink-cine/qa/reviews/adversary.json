@@ -1,6 +1,6 @@
 {
  "role": "adversary",
- "sha256": "PENDING",
+ "sha256": "fc09975b82d0c3be8580471a2710153385c3d82b5bdf9a7438c7f8f13e304b49",
  "evidence": [
   "257, 264.5 and 287.2 s, 14 consecutive frames each: no torn, transparent or detached feet, no step back",
   "256.4-268 and 286.6-288.6 s: no regular pulse in the frame difference",
@@ -10,7 +10,8 @@
   "129 and 796.5 s bursts: stable (earlier pass, not rechecked)",
   "585.9-594 s and 621 s: dragonfly has no torn frames in those checked, except slight ragged lower wing edges at 588 and 594 s (earlier pass, not rechecked)",
   "460.5 s burst: feeding shot stable (earlier pass, not rechecked)",
-  "563 s burst: whiskers stable (earlier pass, not rechecked)"
+  "563 s burst: whiskers stable (earlier pass, not rechecked)",
+  "529 s and joints: final AV1 file compared with the approved master in 18 frames (PSNR 32 to 42 dB) and 8 frames across each of the 9 joints: same frames, no jump. Small losses: fine grain, some glass streaks in the bright sky at 529 s, sweater ribs softer at 786.5 s"
  ],
  "scores": {
   "temporal": 38

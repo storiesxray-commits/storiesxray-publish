@@ -1,6 +1,6 @@
 {
  "role": "camera",
- "sha256": "PENDING",
+ "sha256": "fc09975b82d0c3be8580471a2710153385c3d82b5bdf9a7438c7f8f13e304b49",
  "evidence": [
   "199-206 s: slow push towards the warriors is steady",
   "354-357 s: camera holds the mother well, feet near the lower edge",
@@ -8,7 +8,8 @@
   "785.1, 788.6, 796.3 and 799.4 s: dissolves around the chest shots are clean (earlier pass, not rechecked)",
   "786.7-787.7 s: push on the chest is smooth (earlier pass, not rechecked)",
   "463.3-463.7 s: flying logo pieces are no longer cut at the left (earlier pass, not rechecked)",
-  "463.9-464.2 s: the faint outer ring is still cut flat along the top; very hard to see (earlier pass, not rechecked)"
+  "463.9-464.2 s: the faint outer ring is still cut flat along the top; very hard to see (earlier pass, not rechecked)",
+  "529 s and joints: final AV1 file compared with the approved master in 18 frames (PSNR 32 to 42 dB) and 8 frames across each of the 9 joints: same frames, no jump. Small losses: fine grain, some glass streaks in the bright sky at 529 s, sweater ribs softer at 786.5 s"
  ],
  "scores": {
   "camera": 78

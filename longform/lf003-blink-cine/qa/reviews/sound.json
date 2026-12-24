@@ -1,6 +1,6 @@
 {
  "role": "sound",
- "sha256": "PENDING",
+ "sha256": "fc09975b82d0c3be8580471a2710153385c3d82b5bdf9a7438c7f8f13e304b49",
  "evidence": [
   "whole film, audio of master.mp4: -14.0 LUFS, LRA 4.2 LU, true peak -1.5 dBTP, no silence of 0.8 s or more below -50 dB. Passes.",
   "whole film: 1,761 words in 803.45 s = 131.5 wpm; 147 wpm inside sentences. Passes.",
@@ -11,11 +11,12 @@
   "captions: 41 entries after a pause lead the voice by a median 0.09 s, but 8 lead by 0.57-0.97 s: 7:43, 7:49, 7:57, 10:30, 12:15, 12:28, 12:41, 13:00.",
   "sync fixed: 3:07 'all alone' over fog with only a barely visible ghost of a ship at left; 8:36 debris drifts nearer, slows and moves back as the river 'runs backward'; 9:35-10:08 a real log with no legs until 'The log is walking'; 9:07 no dinosaurs after the wave; 7:18 missing arm framed on its words.",
   "sync, partly fixed: 3:14 (194-197 s) at 'Four' only three ships can be told apart; the fourth is hidden behind the big ship's neck. Four are distinguishable only about 191-192 s.",
-  "sync, new: 10:09 (608.9 s) the log dissolves into a smaller, thinner millipede in another position instead of starting to move, against 'The log is walking'."
+  "sync, new: 10:09 (608.9 s) the log dissolves into a smaller, thinner millipede in another position instead of starting to move, against 'The log is walking'.",
+  "FINAL CHECK on final.mp4 (supersedes the lines above where they differ): audio matches mix_full.wav: 803.45 s, -14.1 against -14.0 LUFS, peak -1.5 dBTP, lag 0.0 ms and correlation above 0.999 at 30, 400 and 790 s. 57 s 'Ready? Blink' raised from -28.7 to -26.8 dB. 608.7-609.3 s the log dissolves in register into the millipede. Captions (separate .srt) still lead after pauses: median 0.16 s, maximum 0.55 s (was 0.97). Left, not reported as changed: 'Four' at 194-197 s with three ships distinguishable; fast lines; minimum voice margin 10.05 dB."
  ],
  "scores": {
-  "sound": 55,
-  "sync": 64
+  "sound": 56,
+  "sync": 66
  },
  "vetoes": [],
  "notes": "Nobody listened to the audio: it is measured, not heard. Changed passages were checked on about 120 frames at chosen times; unchanged passages rely on the first review."

@@ -1,6 +1,6 @@
 {
  "role": "director",
- "sha256": "PENDING",
+ "sha256": "fc09975b82d0c3be8580471a2710153385c3d82b5bdf9a7438c7f8f13e304b49",
  "evidence": [
   "256-268 s: walkers now move naturally, so the coins can hold attention",
   "205.5 s: comb hangs clear of the red shield under 'What is it?'",
@@ -8,7 +8,8 @@
   "511.5-516 s: lead dinosaur keeps its head up through the quake lines; it now reads as alert (earlier pass, not rechecked)",
   "513-516 s: the second dinosaur's beak rests against the lead one's chest (earlier pass, not rechecked)",
   "542-547.5 s: lead dinosaur starts the wave shot head down, then lifts its head and stands still; it now reads as noticing (earlier pass, not rechecked)",
-  "603-609.5 s: the log fades to grey and the millipede shows through it in the same place; the reveal is clearer (earlier pass, not rechecked)"
+  "603-609.5 s: the log fades to grey and the millipede shows through it in the same place; the reveal is clearer (earlier pass, not rechecked)",
+  "529 s and joints: final AV1 file compared with the approved master in 18 frames (PSNR 32 to 42 dB) and 8 frames across each of the 9 joints: same frames, no jump. Small losses: fine grain, some glass streaks in the bright sky at 529 s, sweater ribs softer at 786.5 s"
  ],
  "scores": {
   "composition": 65,

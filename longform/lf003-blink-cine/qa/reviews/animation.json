@@ -1,6 +1,6 @@
 {
  "role": "animation",
- "sha256": "PENDING",
+ "sha256": "fc09975b82d0c3be8580471a2710153385c3d82b5bdf9a7438c7f8f13e304b49",
  "evidence": [
   "257.0-257.5 s: planted heel stays at x 1408 to 1418 for 13 frames",
   "264.5-264.9 s: planted heel stays at x 542 to 523 for 10 frames while the slab joint moves 17 px the same way",
@@ -12,7 +12,8 @@
   "542-547.5 s: head rises as the wave comes, but no body or leg reaction (earlier pass, not rechecked)",
   "456.8-463.2 s: feeding pose still barely changes in six seconds (earlier pass, not rechecked)",
   "609-614 s: millipede walks across cleanly (earlier pass, not rechecked)",
-  "586-594 s: settled dragonfly beats its wings smoothly enough (earlier pass, not rechecked)"
+  "586-594 s: settled dragonfly beats its wings smoothly enough (earlier pass, not rechecked)",
+  "529 s and joints: final AV1 file compared with the approved master in 18 frames (PSNR 32 to 42 dB) and 8 frames across each of the 9 joints: same frames, no jump. Small losses: fine grain, some glass streaks in the bright sky at 529 s, sweater ribs softer at 786.5 s"
  ],
  "scores": {
   "animation": 83

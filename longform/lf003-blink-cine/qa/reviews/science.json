@@ -1,6 +1,6 @@
 {
  "role": "science",
- "sha256": "PENDING",
+ "sha256": "fc09975b82d0c3be8580471a2710153385c3d82b5bdf9a7438c7f8f13e304b49",
  "evidence": [
   "8:22 (502-506 s): line now 'About nineteen hundred miles from here', title '1,900 miles away'. Computed 1,882 mi. Veto fixed, seen in captions, plan and frames 503.5/505.",
   "1:15 (75 s): 'Which one of these killed the president's son? ... cars... or a pair of shoes?' No false general risk, no unsupported 'new'. Accurate and answered at 1:51.",
@@ -11,10 +11,11 @@
   "9:07-9:13 (547-553 s): globe and eye replace the unharmed dinosaurs after the wave. Fixed.",
   "description: notes on birds as dinosaurs, Moon rate and modern coastlines are present and right.",
   "claims.json 14.16: 1,900 miles is still sourced to CBC, which was the source of the old 2,200 figure; should cite PMC6486721.",
-  "4:28-4:44: the coin still looks gold; the real ones were bronze [K]. Minor."
+  "4:28-4:44: the coin still looks gold; the real ones were bronze [K]. Minor.",
+  "FINAL CHECK on final.mp4 (supersedes the lines above where they differ): 433-448 s the damaged eye is now his left, no scars, right arm missing; 691.6 s title reads 'Up to 20x closer'; claims.json 14.16 cites PMC6486721. All seen fixed. Left: coin at 4:28-4:44 looks gold (minor)."
  ],
  "scores": {
-  "accuracy": 93
+  "accuracy": 96
  },
  "vetoes": [
   {

@@ -1,6 +1,6 @@
 {
  "role": "technical",
- "sha256": "PENDING",
+ "sha256": "fc09975b82d0c3be8580471a2710153385c3d82b5bdf9a7438c7f8f13e304b49",
  "evidence": [
   "205.4 s: lead warrior's axe shaft rests against his wrist, fingers spread and empty",
   "355.5 and 373 s: small dark hole with a finger-like bit in the front of the mother's dress",
@@ -9,12 +9,13 @@
   "786.5 s: right sleeve opening still gapes wide with a ragged lower lip (earlier pass, not rechecked)",
   "129.2, 131, 134, 141.5, 143.5 and 145 s: London lit windows are intact panes now (earlier pass, not rechecked)",
   "460, 461.5 and 462.8 s: nose stays on the face in every frame checked (earlier pass, not rechecked)",
-  "433, 435.5, 448 and 451 s: scar strips gone, one clouded eye, clean skin (earlier pass, not rechecked)"
+  "433, 435.5, 448 and 451 s: scar strips gone, one clouded eye, clean skin (earlier pass, not rechecked)",
+  "529 s and joints: final AV1 file compared with the approved master in 18 frames (PSNR 32 to 42 dB) and 8 frames across each of the 9 joints: same frames, no jump. Small losses: fine grain, some glass streaks in the bright sky at 529 s, sweater ribs softer at 786.5 s"
  ],
  "scores": {
   "modeling": 51,
   "materials": 51,
-  "render": 24
+  "render": 23
  },
  "vetoes": [
   {

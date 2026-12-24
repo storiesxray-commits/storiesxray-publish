@@ -1,6 +1,6 @@
 {
  "role": "mobile",
- "sha256": "PENDING",
+ "sha256": "fc09975b82d0c3be8580471a2710153385c3d82b5bdf9a7438c7f8f13e304b49",
  "evidence": [
   "205.5 s: 'What is it?' is large and clear of faces",
   "373 s: 'Almost 1 mile' is clear",
@@ -8,7 +8,8 @@
   "134 s: a lit window still touches the T of 'The plague', still readable (earlier pass, not rechecked)",
   "267 s: '100+ coins' is clear (earlier pass, not rechecked)",
   "546.5 and 547.5 s: '30 minutes' is complete and readable (earlier pass, not rechecked)",
-  "692.5 s: 'Up to 20x closer' is readable, with the lower part over busy lava (earlier pass, not rechecked)"
+  "692.5 s: 'Up to 20x closer' is readable, with the lower part over busy lava (earlier pass, not rechecked)",
+  "529 s and joints: final AV1 file compared with the approved master in 18 frames (PSNR 32 to 42 dB) and 8 frames across each of the 9 joints: same frames, no jump. Small losses: fine grain, some glass streaks in the bright sky at 529 s, sweater ribs softer at 786.5 s"
  ],
  "scores": {
   "mobile": 26

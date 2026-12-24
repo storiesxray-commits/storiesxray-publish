@@ -1,13 +1,14 @@
 {
  "role": "art",
- "sha256": "PENDING",
+ "sha256": "fc09975b82d0c3be8580471a2710153385c3d82b5bdf9a7438c7f8f13e304b49",
  "evidence": [
   "354-375 s: mountain behind the mother is still one flat dark block",
   "786.5 and 797.5 s: blue and warm light now reads as light, not as stains (earlier pass, not rechecked)",
   "131 and 143.5 s: London is now clean and is the best set in the film (earlier pass, not rechecked)",
   "435.5 s: the man's face is now readable and sympathetic (earlier pass, not rechecked)",
   "520 and 529 s: red sky and silhouettes are strong (earlier pass, not rechecked)",
-  "576-608 s: log still nearly black with a saw-tooth outline (earlier pass, not rechecked)"
+  "576-608 s: log still nearly black with a saw-tooth outline (earlier pass, not rechecked)",
+  "529 s and joints: final AV1 file compared with the approved master in 18 frames (PSNR 32 to 42 dB) and 8 frames across each of the 9 joints: same frames, no jump. Small losses: fine grain, some glass streaks in the bright sky at 529 s, sweater ribs softer at 786.5 s"
  ],
  "scores": {
   "lighting": 63,
