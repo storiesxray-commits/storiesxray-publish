@@ -308,7 +308,7 @@ def anim_days(fps, n):
     c0 = org + Vector((4 * (bw + pad) + bw / 2, 1 * (bd + pad) + bd / 2, 0))   # a middle year
     camkeys(fps, cam, tg, fo, [(-.2, c0 + Vector((-4, -26, 13)), c0 + Vector((0, 2, 0))),
                                (6.8, Vector((0, -112, 108)), Vector((0, -10, 2))), (10.5, Vector((0, -122, 118)), tgt_c + Vector((0, 1, -1)))])
-    for t, L in ((-.2, 30), (7.0, 30), (10.5, 64)): cam.data.lens = L; cam.data.keyframe_insert("lens", frame=1 + t * fps)
+    for t, L in ((-.2, 30), (7.0, 30), (10.5, 74)): cam.data.lens = L; cam.data.keyframe_insert("lens", frame=1 + t * fps)
     return dict(exposure=0.0, bounces=3)
 
 # ------------------------------------------------------------------ the hourglass
@@ -329,15 +329,16 @@ def bulb_r(z, H=1.0, R=.62, neck=.045):
 def hourglass(level_top=.25, level_bot=.8):
     """returns root, top-sand cutter, bottom-sand cutter, mound, stream. Height 2.0 + caps (units: 10 cm -> ~26 cm)."""
     G = empty("hg"); H = 1.0
-    gm = mat("hglass", (.95, .97, 1.0), .02, trans=1.0); sand = mat("sand", (.78, .55, .30), .95, bump=.25, bscale=300, spec=.15)
+    gm = mat("hglass", (.95, .97, 1.0), .02, trans=1.0); gm.node_tree.nodes["Principled BSDF"].inputs["IOR"].default_value = 1.12; sand = mat("sand", (.78, .55, .30), .95, bump=.25, bscale=300, spec=.15)
     zs = [k / 40 * 2 * H - H for k in range(41)]; outer = [(bulb_r(z) + .03, z) for z in zs]
-    g = lathe("glass", outer, gm, cap=False); g.modifiers.new("t", "SOLIDIFY").thickness = .03; g.parent = G; g.visible_shadow = False
+    g = lathe("glass", outer, gm, cap=False); g.modifiers.new("t", "SOLIDIFY").thickness = .010; g.parent = G; g.visible_shadow = False
     inner = [(bulb_r(z) * .985, z) for z in zs]
     top = lathe("sandtop", [p for p in inner if p[1] >= .02], sand); bot = lathe("sandbot", [p for p in inner if p[1] <= -.02], sand)
     cut_t = box("cutT", (0, 0, 0), (2, 2, 2), None, 0); cut_b = box("cutB", (0, 0, 0), (2, 2, 2), None, 0)
     for o, c in ((top, cut_t), (bot, cut_b)): md = o.modifiers.new("i", "BOOLEAN"); md.operation = "INTERSECT"; md.object = c; md.solver = "EXACT"; c.hide_render = True; c.hide_viewport = True; o.parent = G; c.parent = G
     bpy.ops.mesh.primitive_cone_add(radius1=.5, radius2=0, depth=.24, vertices=64); mound = bpy.context.object; mound.data.materials.append(sand); mound.parent = G; xrb.smooth(mound)
     stream = cyl("stream", (0, 0, 0), .014, 1, sand, verts=12); stream.parent = G
+    for o in (bot, mound): o.visible_glossy = False     # its reflection inside the top bulb read as a blob (preflight r2)
     wd = xrb.wood_grain("hgwood", (.20, .09, .035), (.38, .20, .08), 4, .3, .6)
     for zc in (H + .09, -H - .09):
         cyl("cap", (0, 0, zc), .82, .14, wd, verts=96).parent = G; torus("capr", (0, 0, zc + (.07 if zc > 0 else -.07)), .80, .03, wd, seg=96, ms=10).parent = G
@@ -356,7 +357,11 @@ def sand_levels(f, cut_t, cut_b, mound, stream, top, bot, t):
 
 def hg_scene(lamp_top=0.0):
     kitchen(lamp=.25); G, ct, cb, mo, st = hourglass(); G.location = (0, 0, 1.23); G.scale = (1.25,) * 3
-    mug((-3.6, 3.4, 0)); xrb.area((3.2, 4, 3.0), (math.radians(-80), 0, math.radians(-38)), 14, (.55, .7, 1.0), 1.2, "RECTANGLE", 4, name="rimhg"); xrb.area((-3.2, 4, 3.0), (math.radians(-80), 0, math.radians(38)), 10, (1, .8, .6), 1.2, "RECTANGLE", 4, name="rimhg2"); return G, ct, cb, mo, st
+    for o in [o for o in bpy.data.objects if o.name.startswith("bk")]: bpy.data.objects.remove(o)   # window bokeh refracts through the glass as a blob (preflight r2)
+    mug((-3.6, 3.4, 0)); xrb.area((3.2, 4, 3.0), (math.radians(-80), 0, math.radians(-38)), 14, (.55, .7, 1.0), 1.2, "RECTANGLE", 4, name="rimhg"); xrb.area((-3.2, 4, 3.0), (math.radians(-80), 0, math.radians(38)), 10, (1, .8, .6), 1.2, "RECTANGLE", 4, name="rimhg2")
+    for L_ in bpy.data.objects:
+        if L_.type == "LIGHT": L_.visible_transmission = False   # a lamp seen through the curved glass became a soft blob (preflight r2)
+    return G, ct, cb, mo, st
 
 def anim_dark(fps, n):
     """25.2-32.6: the bottom bulb, full and lit; the camera climbs a little but the top stays in the dark. (Brand sting over 27.8-31.1.)"""
@@ -365,6 +370,8 @@ def anim_dark(fps, n):
     for nm in ("rimhg", "rimhg2"): bpy.data.objects[nm].data.energy *= .25
     for f in range(0, n + 2): t = (f - 1) / fps; sand_levels(f, ct, cb, mo, st, .44 - .004 * t, -.42 + .002 * t, t)
     bpy.data.objects["pendant"].data.energy = 0; bpy.data.materials["bulbm"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0
+    for L_ in bpy.data.objects:
+        if L_.type == "LIGHT": L_.visible_transmission = False; L_.visible_glossy = L_.name.startswith("rimhg")
     tgt = empty("aim"); cam = xrb.camera((0, 0, 0), tgt, lens=50, fstop=None); cam.data.dof.use_dof = True; fo = empty("fo"); cam.data.dof.focus_object = fo; cam.data.dof.aperture_fstop = 1.0
     A, B = ((1.3, -5.2, .55), (0, 0, .55)), ((-.6, -5.6, 1.6), (0, 0, 1.55))
     for f in range(0, n + 2): u = ease(((f - 1) / fps + .3) / (n / fps + .6)); kf(cam, f, location=Vector(A[0]).lerp(Vector(B[0]), u)); kf(tgt, f, location=Vector(A[1]).lerp(Vector(B[1]), u)); kf(fo, f, location=(0, 0, .8 + .6 * u))
@@ -374,10 +381,12 @@ def anim_sand(fps, n):
     """45.9-53.8: the camera rises up the hourglass; on 'Until it sees the end' (51.56 = 5.66 here) a light finds the top bulb: almost empty"""
     G, ct, cb, mo, st = hg_scene(); END = 5.66
     low = xrb.spot((-2.5, -4.5, 1.2), (math.radians(78), 0, math.radians(-30)), 220, (1, .72, .42), 22, .5, .2, "low")
-    hi = xrb.spot((2.0, -2.6, 5.4), (0, 0, 0), 0, (1, .80, .55), 24, .6, .3, "reveal"); hi.rotation_euler = (Vector((0, 0, 1.75)) - hi.location).to_track_quat("-Z", "Y").to_euler()
+    hi = xrb.spot((2.0, -2.6, 5.4), (0, 0, 0), 0, (1, .80, .55), 24, .6, .3, "reveal"); hi.rotation_euler = (Vector((0, 0, 1.75)) - hi.location).to_track_quat("-Z", "Y").to_euler(); hi.visible_glossy = False; low.visible_glossy = False
     bpy.data.objects["pendant"].data.energy = 0; bpy.data.materials["bulbm"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0
     for f in range(0, n + 2):
-        t = (f - 1) / fps; sand_levels(f, ct, cb, mo, st, .40 - .008 * t, -.42 + .002 * t, t); hi.data.energy = 2600 * ss(END - .2, END + .9, t); hi.data.keyframe_insert("energy", frame=f)
+        t = (f - 1) / fps; sand_levels(f, ct, cb, mo, st, .30 - .008 * t, -.42 + .002 * t, t); hi.data.energy = 2600 * ss(END - .2, END + .9, t); hi.data.keyframe_insert("energy", frame=f)
+    for L_ in bpy.data.objects:
+        if L_.type == "LIGHT": L_.visible_transmission = False; L_.visible_glossy = L_.name.startswith("rimhg")
     tgt = empty("aim"); cam = xrb.camera((0, 0, 0), tgt, lens=50, fstop=None); cam.data.dof.use_dof = True; fo = empty("fo"); cam.data.dof.focus_object = fo; cam.data.dof.aperture_fstop = 1.8
     camkeys(fps, cam, tgt, fo, [(-.4, (.9, -4.6, .75), (0, 0, .75)), (8.1, (.35, -4.8, 2.5), (0, 0, 1.8))])
     return dict(exposure=.2, bounces=4)
@@ -439,7 +448,7 @@ def anim_study(fps, n):
     card = mat("tag", (.86, .84, .78), .8); ink_ = M("tagink", (.04, .04, .05), .6)
     for c_, lbl in ((TL, "FAMILY"), (TR, "SOMEONE ELSE")): box("tagc", (c_.x, c_.y - 1.25, .03), (2.3 if len(lbl) < 8 else 3.2, .75, .04), card, .01); text(lbl, (c_.x, c_.y - 1.25, .055), .32, ink_, F7)
     mb = moving_box((0, 0, 0))
-    for f in range(0, n + 2): t = (f - 1) / fps; u = ss(BOX, BOX + 1.1, t); kf(mb, f, location=(14 - 8.6 * u, 3.2, 0), rotation_euler=(0, 0, .35 * (1 - u) - .12))
+    for f in range(0, n + 2): t = (f - 1) / fps; u = ss(BOX, BOX + 1.1, t); kf(mb, f, location=(14 - 14 * u, 4.4, 0), rotation_euler=(0, 0, .35 * (1 - u)))
     xrb.spot((-4, -8, 16), (math.radians(28), 0, math.radians(-18)), 9000, (1, .80, .58), 46, .7, .5, "key"); bpy.data.objects["key"].visible_glossy = False; xrb.area((9, -4, 8), (math.radians(60), 0, math.radians(60)), 700, (.4, .6, 1.0), 6, name="cool"); xrb.area((0, 18, 14), (math.radians(-60), 0, 0), 1400, (1, .8, .6), 14, name="back"); bpy.data.objects["back"].visible_glossy = False; xrb.spot((0, 4, 18), (0, 0, 0), 1200, (1, .85, .7), 50, .8, .5, "chairs"); bpy.data.objects["chairs"].visible_glossy = False
     tgt = empty("aim"); cam = xrb.camera((0, 0, 0), tgt, lens=35, fstop=None); cam.data.dof.use_dof = True; fo = empty("fo"); cam.data.dof.focus_object = fo; cam.data.dof.aperture_fstop = 2.0
     camkeys(fps, cam, tgt, fo, [(-.2, (-1.5, -17, 11.0), (0, 2.5, 2.4)), (7.4, (1.4, -13.4, 8.8), (.4, .0, 2.7)), (13.5, (.2, -14.8, 9.0), (.1, -1.0, 3.1))])
