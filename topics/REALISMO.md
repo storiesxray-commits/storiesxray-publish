@@ -74,3 +74,10 @@ Orden: xr063 (el visto), xr064 (tiempo con tus padres), xr062 (la moto), xr061 (
 3. Plan de tomas nuevo frase por frase (qué gesto real cuenta esa frase), búsqueda, `footage.json`, `index.html` nuevo, `sound.py` con los eventos nuevos,
    `xr3.json` actualizado (primer cuadro, segundos, gates en `pass` solo si se verificaron).
 4. `qa.py`, revisor independiente (CRAFT §10), `audit_human.py`, `handoff.py`, push y programación normal.
+
+## Filmaciones: qué funciona (24/12/2026)
+- **Mixkit** (Stock Video Free License: uso comercial y YouTube, sin atribución obligatoria). Pexels y Pixabay frenan con control anti-bots: no se saltea.
+- Bajar solo los clips que usa cada video, nunca en masa. Los clips crudos o graduados **no se suben a este repo público**: en `footage.json` van página, autor, licencia y tiempos, y se vuelven a bajar.
+- Abrir el archivo de mayor tamaño y medirlo: varias páginas anuncian 4K y solo entregan 720.
+- Marcas, logos o personajes de terceros dentro de la toma son responsabilidad nuestra: sacarlos de cuadro.
+- **Celular con pantalla verde:** `tools/screen.py` pone nuestra pantalla y deja los dedos adelante. Ejemplo completo: `videos/xr063-left-on-read/hyperframes/make_plates.py`.
