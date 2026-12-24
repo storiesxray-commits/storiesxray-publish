@@ -33,7 +33,7 @@ def water(t):
     return g
 # name: scene, camera path, seconds, size, kwargs
 R={'A_K1':('A',K1,4.6,(1080,1920),{}),'B_K1':('B',K1,4.4,(1080,1920),{}),'A_K2':('A',K2,2.8,(1080,960),{}),'B_K2':('B',K2,2.8,(1080,960),{}),
-'B_K3':('B',K3,3.4,(1080,1920),{}),'A_K4':('A',K4,3.8,(1080,1920),dict(dim=dim(.35))),'B_K4':('B',K4,3.8,(1080,1920),{}),
+'B_K3':('B',K3,3.4,(1080,1920),{}),'A_K4':('A',K4,7.0,(1080,1920),dict(dim=dim(.5),rng=(0,114))),'B_K4':('B',K4,7.0,(1080,1920),dict(rng=(72,210))),
 'A_TOP':('At',TOP,3.2,(1080,1920),dict(dim=water)),'B_TOP':('Bt',TOP,3.2,(1080,1920),{}),'B_DOLL':('Bt',DOLL,4.4,(1080,1920),{})}
 def walkpath(s0,s1,turn=1.15):
     """along the walk line of the tours: position rounded at the corners, gaze a little ahead, slower inside the turns"""
@@ -49,19 +49,20 @@ def C2E(u):v=min(u/.36,1);z=6.3+1.95*(1-(1-v)**2.4)+.07*u;return ((6,1.6,z),(6+.
 def F1(u):e=.5*u+.5*ez(u);return (mix((.62,1.42,-2.15),(.10,1.6,-1.45),e),mix((.05,1.6,0),(0,1.62,0),e),48)
 def H1(u):return (mix((-.26,1.43,-1.02),(.20,1.40,-.93),u),mix((-.05,1.34,0),(.05,1.34,0),u),52)
 def G1(u):return (mix((6.13,.19,11.50),(6.05,.14,11.56),u),mix((6,.075,12.0),(6,.065,12.0),u),44)
-R.update({'C1':('gal',walkpath(8.45,15.8,2.6),4.2,(1080,1920),{}),'C2H':('hed',C2H,3.2,(1080,1920),{}),'C2E':('hed',C2E,5.6,(1080,1920),{}),'F1':('fra',F1,4.4,(1080,1920),{}),'H1':('she',H1,4.8,(1080,1920),{}),'G1':('coi',G1,3.6,(1080,1920),{})})
-EXP={'A':.8,'At':.8,'B':.66,'Bt':.66,'gal':.62,'hed':.62,'fra':.95,'she':.7,'coi':.66}
+def W1(u):return (mix((.03,1.50,-3.25),(-.02,1.47,-2.98),u),mix((0,1.18,0),(0,1.17,0),u),45)
+R.update({'W1':('lev',W1,5.4,(1080,1920),{}),'C1':('gal',walkpath(8.45,15.8,2.6),4.2,(1080,1920),{}),'C2H':('hed',C2H,3.2,(1080,1920),{}),'C2E':('hed',C2E,5.6,(1080,1920),{}),'F1':('fra',F1,4.4,(1080,1920),{}),'H1':('she',H1,4.8,(1080,1920),{}),'G1':('coi',G1,3.6,(1080,1920),{})})
+EXP={'A':.8,'At':.8,'B':.66,'Bt':.66,'gal':.62,'hed':.62,'fra':.95,'she':.7,'coi':.66,'lev':.8}
 _S={}
 def scene(k):
-    if k not in _S:_S.clear();_S[k]={'A':aquarium,'B':waiting,'At':lambda:aquarium(top=True),'Bt':lambda:waiting(top=True),'gal':props.gallery,'hed':props.hedge,'fra':props.frame_wall,'she':props.shelf,'coi':lambda:props.coin(2.2)}[k]()
+    if k not in _S:_S.clear();_S[k]={'A':aquarium,'B':waiting,'At':lambda:aquarium(top=True),'Bt':lambda:waiting(top=True),'gal':props.gallery,'hed':props.hedge,'fra':props.frame_wall,'she':props.shelf,'coi':lambda:props.coin(2.2),'lev':props.levels}[k]()
     return _S[k]
 OUT='fr'
 def run(n,frames=None):
     sc,path,L,(w,h),o=R[n];N=round(L*FPS);d=f'{OUT}/{n}';os.makedirs(d,exist_ok=True)
-    todo=[f for f in range(N) if not os.path.exists(f'{d}/{f:04d}.jpg')] if frames is None else frames
+    A0,N1=o.get('rng',(0,N));todo=[f for f in range(A0,N1) if not os.path.exists(f'{d}/{f:04d}.jpg')] if frames is None else frames
     if not todo:return
     S=scene(sc);F=Film(S,w,h);st=todo[0]
-    for f in range(st,N) if frames is None else frames:
+    for f in range(st,N1) if frames is None else frames:
         t=f/FPS
         if hasattr(S,'fish'):S.fish.at(t)
         if hasattr(S,'coin'):S.coin(t)

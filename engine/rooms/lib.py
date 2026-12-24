@@ -130,11 +130,11 @@ def shoot(S,cam,W,H,spp,seed=0,depth=6,ap=0.,foc=4.,clampv=12.,den=True):
 def denoise(c,a,n): return np.asarray(pyoidn.denoise(np.ascontiguousarray(c),np.ascontiguousarray(a),np.ascontiguousarray(n),hdr=True))
 def tone(x,ex=1.):
     x=np.maximum(x*ex,0);y=(x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);return np.clip(y,0,1)**(1/2.2)
-def xray(S,cam,W,H,spp=4,seed=0,layers=14,pw=2.6,base=.012,fade=.10):
+def xray(S,cam,W,H,spp=4,seed=0,layers=14,pw=2.6,base=.012,fade=.10,clip=None):
     """true multi-layer X-ray: every surface the ray crosses adds its rim"""
     ray,sm,i=rays(cam,W,H,spp,seed);sc=S.sc;A=mi.Float(0);D=mi.Float(0)
     for k in range(layers):
-        si=sc.ray_intersect(ray);ok=si.is_valid();c=dr.abs(dr.dot(si.n,ray.d));D=D+dr.select(ok,si.t,0);A=A+dr.select(ok,(base+dr.power(1-c,pw))*dr.exp(-fade*D),0);r=mi.Ray3f(dr.select(ok,si.p,ray.o)+ray.d*2e-3,ray.d);ray=r;dr.eval(ray,A,D)
+        si=sc.ray_intersect(ray);ok=si.is_valid();c=dr.abs(dr.dot(si.n,ray.d));D=D+dr.select(ok,si.t,0);A=A+dr.select(ok if clip is None else ok&clip(si.p),(base+dr.power(1-c,pw))*dr.exp(-fade*D),0);r=mi.Ray3f(dr.select(ok,si.p,ray.o)+ray.d*2e-3,ray.d);ray=r;dr.eval(ray,A,D)
     return acc([A],i,W,H,spp)[...,0]
 
 import cv2

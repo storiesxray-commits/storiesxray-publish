@@ -66,7 +66,20 @@ def hedge(build=True,phase=0.):
     S.sky=[.7,.9,1.25];S.ex=({'sky':{'type':'envmap','filename':P0+'sky.hdr','scale':.9,'to_world':T().rotate([0,1,0],60)},'sun':{'type':'directional','direction':[-.55,-1,.35],'irradiance':{'type':'rgb','value':[9,7.9,6.1]}}})
     return S.build(S.ex) if build else S
 # ---- things
-def levels(a=.27,b=.17):pass
+TKS=[(-.36,0.),(.36,0.)];TW,TH,TD,TY=.27,.95,.17,.95   # half width, height, half depth, bottom of the two measuring tanks
+def levels():
+    """two equal empty tanks on a dark bench, scale etched from empty to full; the water is added in the edit"""
+    S=Scene();blk=flat([.03,.034,.04],.35);S.add(box((-3,-.2,-.42),(3,TY-.05,.6),pbr('black_walnut_veneer_01',1.1,rough=.35,tint=(.55,.5,.5))),quad((0,1.6,.75),(3,0,0),(0,2,0),flat([.05,.07,.09],.8)))
+    for x,z in TKS:
+        S.add(box((x-TW-.02,TY-.05,-TD-.02),(x+TW+.02,TY,TD+.02),blk),box((x-TW-.02,TY+TH,-TD-.02),(x+TW+.02,TY+TH+.035,TD+.02),blk))
+        S.add(quad((x,TY+TH/2,TD),(-TW,0,0),(0,TH/2,0),flat([.45,.56,.60],.8)))
+        for sx in(-1,1):
+            for sz in(-1,1):S.add(box((x+sx*TW-.008,TY,sz*TD-.008),(x+sx*TW+.008,TY+TH,sz*TD+.008),blk))
+        S.add(box((x-TW+.02,TY+TH-.012,-TD+.03),(x+TW-.02,TY+TH-.004,TD-.03),flat([.8]*3),em=[9,11,12]))
+        for k in range(21):
+            y=TY+TH*k/20;l=.075 if k%5==0 else .035;S.add(box((x-TW+.012,y-.0022,-TD-.0035),(x-TW+.012+l,y+.0022,-TD-.002),flat([.02,.03,.04],.6)))
+        S.glass+=[quad((x,TY+TH/2,-TD-.001),(TW,0,0),(0,TH/2,0),flat([.5]*3))]
+    S.sky=[.02,.025,.03];return S.build({'sky':{'type':'constant','radiance':{'type':'rgb','value':S.sky}},'k':{'type':'rectangle','to_world':T().look_at([-1.8,3.2,-2.4],[0,1.2,0],[0,1,0]).scale([.7,.5,1]),'emitter':{'type':'area','radiance':{'type':'rgb','value':[4,4.6,5.2]}}}})
 def frame_wall():
     S=Scene();S.add(quad((0,1.5,0),(3,0,0),(0,2,0),pbr('floral_jacquard',.9,tint=(.42,.62,.60))),quad((0,.0,-2),(3,0,0),(0,0,2),flat([.2,.12,.07],.5)),box((-3,0,-.03),(3,.9,.0),flat([.10,.13,.12],.45)),box((-3,.9,-.05),(3,.95,0),flat([.24,.15,.08],.4)))
     S.put('fancy_picture_frame_02',(0,1.62,-.01),math.pi,1.9,sel=[1]);bk=1.9;S.add(quad((0,1.62-.004*bk,-.01-.009*bk+.004),(-.2*bk,0,0),(0,.255*bk,0),pbr('polar_fleece',3.,tint=(.42,.36,.27))));S.sky=[.02,.022,.03]
@@ -134,5 +147,6 @@ if __name__=='__main__':
         if n=='h':G=hedge();o+=[f(G,((6,1.6,8.2),(6,1.4,14),70)),f(G,((3,18,-4),(3,0,5.2),50))];del G
         if n=='f':G=frame_wall();o+=[f(G,((.5,1.5,-2.0),(0,1.6,0),50))];del G
         if n=='s':G=shelf();o+=[f(G,((-.1,1.40,-.95),(0,1.34,0),52)),f(G,((-.1,1.42,-.50),(.0,1.36,.1),50))];del G
+        if n=='l':G=levels();o+=[f(G,((.03,1.50,-2.95),(0,1.18,0),45),.8)]
         if n=='c':G=coin();o+=[f(G,((6.03,.14,11.58),(6,.075,12.0),46))];G.coin(1.75);o+=[f(G,((6.03,.14,11.58),(6,.075,12.0),46))];G.coin(3);o+=[f(G,((6.03,.14,11.58),(6,.075,12.0),46))];del G
     I.fromarray(np.concatenate(o,1)).save(sys.argv[1])

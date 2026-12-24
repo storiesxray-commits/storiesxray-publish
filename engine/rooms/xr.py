@@ -12,22 +12,36 @@ def edges(S,*a,**k):
         for y in(0,HT):S.add(tube((p[0],y,p[1]),(q[0],y,q[1])))
         S.add(tube((p[0],0,p[1]),(p[0],HT,p[1])))
     for a,b in(((-.55,0,0),(-.55,2.1,0)),((.55,0,0),(.55,2.1,0)),((-.55,2.1,0),(.55,2.1,0))):S.add(tube(a,b))
+def tedge(S,x,z,a):
+    M=rig((x,0,z),a);R=lambda p:(M[:3,:3]@np.array(p,float))+M[:3,3];P_=[(-.93,-.42),(.93,-.42),(.93,.42),(-.93,.42)]
+    for j in range(4):
+        p,q=P_[j],P_[(j+1)%4]
+        for y in(.02,.42,1.42):S.add(tube(R((p[0],y,p[1])),R((q[0],y,q[1])),.008))
+        S.add(tube(R((p[0],0,p[1])),R((p[0],1.42,p[1])),.008))
 def skel(which,part='all'):
     """part: all | units (only the five) | shell"""
     o=rooms.shell;rooms.shell=edges;ob=Scene.build
     try:
-        if which=='E':S=Scene();edges(S);return S.build()
+        if which=='E':
+            S=Scene();edges(S)
+            if part=='grid':
+                for k in range(-9,10):S.add(tube((k*1.1,0,-8),(k*1.1,0,18),.006));S.add(tube((-9.9,0,4.8+k*1.1),(9.9,0,4.8+k*1.1),.006))
+            return S.build()
+        if which=='T':   # one tank alone, with its fish bones
+            S=Scene();x,z,a=UN[part];tank(S,x,z,a,part,1,True);tedge(S,x,z,a);S.glass=[]
+            for k in range(3):
+                v,f,uv=fishmesh(k%2);v=v*.24+[(-.5,.05,.5)[k],(1.15,.85,1.0)[k],0];M=rig((x,0,z),a);S.add(mesh((M[:3,:3]@v.T).T+M[:3,3],f))
+            return S.build()
+        if part=='room':  # everything but the five
+            oc=rooms.couch;rooms.couch=lambda *a,**k:None
+            try:return waiting()
+            finally:rooms.couch=oc
         if part=='units':
             S=Scene()
             for i,(x,z,a) in enumerate(UN):(couch(S,x,z,a) if which=='B' else tank(S,x,z,a,i,1,True))
             if which=='A':
                 S.fish=Fish(S)
-                for x,z,a in UN:
-                    M=rig((x,0,z),a);R=lambda p:(M[:3,:3]@np.array(p,float))+M[:3,3];P_=[(-.93,-.42),(.93,-.42),(.93,.42),(-.93,.42)]
-                    for j in range(4):
-                        p,q=P_[j],P_[(j+1)%4]
-                        for y in(.02,.42,1.42):S.add(tube(R((p[0],y,p[1])),R((q[0],y,q[1])),.008))
-                        S.add(tube(R((p[0],0,p[1])),R((p[0],1.42,p[1])),.008))
+                for x,z,a in UN:tedge(S,x,z,a)
             S.glass=[];return S.build()
         S={'A':aquarium,'B':waiting}[which](**({'fish':True} if which=='A' else {}));return S
     finally:rooms.shell=o
