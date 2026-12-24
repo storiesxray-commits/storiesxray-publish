@@ -1,0 +1,75 @@
+"""real takes: smooth reframing, print removal, grade, soft person mask. /opt/fv/bin/python real.py [ids]"""
+import sys,os,subprocess,cv2,numpy as np
+sys.path.insert(0,'/home/claude/storiesxray-publish/tools');import footage as F
+C='/tmp/cv/';H_='looking-around-an-abandoned-house-t9oa6liehz';T='walking-down-a-hallway-nu9hwi6ehn';W,H=1080,1920
+# id: clip, in, seconds, [(t,focus 0-1)..], look, mask, print, speed
+S={
+'s01':(H_,8.85,2.5,[(0,.45),(2.5,.40)],'warm',1,1,1),
+'s02':(H_,14.0,2.0,[(0,.40),(2.2,.42)],'warm',1,0,1),
+'s03':(T,5.0,2.9,[(0,.45),(1.2,.60),(2.9,.80)],'warm',0,0,1),
+'s04':('empty-room-with-a-window-peegts0hp9',2.0,4.6,[(0,.5)],'warm',0,0,1),
+'s05':(T,7.3,3.2,[(0,.78),(2.4,.80)],'warm',1,0,1),
+'s07':(H_,4.9,3.3,[(0,.42),(3.3,.48)],'warm',0,0,1),
+'s08':('a-man-putting-a-vr-headset-on-ve43reixko',8.7,2.6,[(0,.72),(2.6,.66)],'clean',0,0,1),
+'s10':('a-man-putting-a-vr-headset-on-ve43reixko',19.6,2.4,[(0,.62),(2.4,.66)],'clean',1,0,1),
+'s20':(H_,10.7,3.3,[(0,.38),(3.3,.42)],'warm',1,1,1),
+'s23':('scary-hallway-jjpk1jfe8u',1.0,8.4,[(0,.5)],'night',0,0,1),
+'s25':('an-adult-man-using-vr-glasses-while-standing-gotnmu2dmz',6.0,2.4,[(0,.45)],'warm',0,0,1),
+'s30':(H_,0.0,2.6,[(0,.50),(2.6,.50)],'warm',1,1,1),
+'s32':(T,0.1,3.4,[(0,.52),(3.4,.52)],'warm',1,0,1),
+'s33':('hotel-room-tour-thlihgx1i6',11.0,3.0,[(0,.35)],'warm',0,0,1),
+'s35':('tourist-looks-around-a-hotel-v4lfv05en9',6.0,2.6,[(0,.5)],'night',0,0,1),
+'s36':('an-alleyway-in-spain-ito9es58kx',8.0,2.0,[(0,.5)],'night',0,0,1),
+'s38':('a-tourist-walking-into-a-hotel-rtxiw5v6vx',1.0,7.0,[(0,.5)],'warm',1,0,1),
+}
+def go(k):
+    clip,a,d,fo,look,mask,pr,sp=S[k];p=C+clip+'.mp4';lut,sat=F.grade_lut(look)
+    q=subprocess.Popen(['ffmpeg','-v','error','-ss',str(a),'-t',str(d),'-i',p,'-an','-vf',f'fps=30,scale=-2:{H}:flags=lanczos,crop=3412:{H}','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE);w=F.writer(f'real/{k}.mp4');mw=None;sg=None;pm=None;ft=None
+    if mask or pr:
+        import mediapipe as mp;sg=mp.solutions.selfie_segmentation.SelfieSegmentation(model_selection=0);mw=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','gray','-s','540x960','-r','30','-i','-','-c:v','ffv1',f'real/{k}_m.mkv'],stdin=subprocess.PIPE)
+    QQ=quads(k) if pr else None;i=0
+    while True:
+        b=q.stdout.read(3412*H*3)
+        if len(b)<3412*H*3:break
+        f=np.frombuffer(b,np.uint8).reshape(H,3412,3);t=i/30;u=np.interp(t,[z[0] for z in fo],[z[1] for z in fo]);x=int(round((3412-W)*u));f=f[:,x:x+W].copy()
+        if sg:
+            s=cv2.resize(f,(540,960),interpolation=cv2.INTER_AREA);m=sg.process(cv2.cvtColor(s,cv2.COLOR_BGR2RGB)).segmentation_mask.astype('f4');m=np.clip(cv2.ximgproc.guidedFilter(cv2.cvtColor(s,cv2.COLOR_BGR2GRAY).astype('f4')/255,m,8,1e-3),0,1);m=np.clip((m-.35)/.4,0,1);pm=m if pm is None else .65*m+.35*pm
+            mw.stdin.write((pm*255).astype(np.uint8).tobytes())
+            if pr:f=fill(f,QQ[min(i,len(QQ)-1)]-[x,0],pm)
+        w.stdin.write(F.grade(f,lut,sat).tobytes());i+=1
+    w.stdin.close();w.wait();mw and (mw.stdin.close(),mw.wait());print(k,i,flush=True)
+REF={'s01':[(10.0,[(423,767),(763,691),(786,1080),(464,1152)])],'s20':[(11.0,[(576,753),(886,681),(910,1058),(612,1130)]),(11.8,[(673,570),(916,535),(900,816),(683,820)]),(12.5,[(735,480),(916,475),(892,752),(722,746)])],'s30':[(.2,[(727,632),(950,596),(953,832),(746,850)])]}
+def quads(k):
+    """follow the print: SIFT homography against one reference frame of the untouched take. quad in the uncropped 3412 frame"""
+    clip,a,d,*_=S[k];p=C+clip+'.mp4';sc=.5
+    def rd(ss,n=None):
+        o=subprocess.run(['ffmpeg','-v','error','-ss',str(ss)]+(['-t',str(n)] if n else [])+['-i',p,'-an','-vf','fps=30,scale=1706:960']+(['-frames:v','1'] if not n else [])+['-f','rawvideo','-pix_fmt','gray','-'],capture_output=True).stdout;return np.frombuffer(o,np.uint8).reshape(-1,960,1706)
+    sf=cv2.SIFT_create(1500,contrastThreshold=.01);RR=[];out=[];last=None
+    for tr,q0 in REF[k]:r=rd(tr)[0];q0=np.float32(q0);m=np.zeros_like(r);cv2.fillPoly(m,[q0.astype(int)],255);RR.append((q0,*sf.detectAndCompute(r,m)))
+    for g in rd(a,d+.1):
+        roi=np.zeros_like(g)
+        if last is not None:cv2.fillPoly(roi,[cv2.convexHull((last+(last-last.mean(0))*.35).astype(int))],255)
+        else:roi[:]=255
+        k1,d1=sf.detectAndCompute(g,roi);Q=None
+        best=0
+        for q0,k0,d0 in (RR if d1 is not None and len(k1)>8 else []):
+            M=[x for x,y in cv2.BFMatcher().knnMatch(d0,d1,k=2) if x.distance<.75*y.distance]
+            if len(M)>=9:
+                A,inl=cv2.findHomography(np.float32([k0[x.queryIdx].pt for x in M]),np.float32([k1[x.trainIdx].pt for x in M]),cv2.RANSAC,4)
+                if A is not None and inl.sum()>=8 and inl.sum()>best:best=inl.sum();Q=cv2.perspectiveTransform(q0[None],A)[0]
+        out.append(Q);last=Q if Q is not None else last
+    ok=[i for i,q in enumerate(out) if q is not None];print(k,'print followed',len(ok),'/',len(out));Z=np.stack([np.interp(range(len(out)),ok,[out[i].ravel()[j] for i in ok]) for j in range(8)],1)
+    ke=np.exp(-.5*(np.arange(-4,5)/1.6)**2);ke/=ke.sum();Z=np.stack([np.convolve(np.pad(Z[:,j],4,'edge'),ke,'valid') for j in range(8)],1);return Z.reshape(-1,4,2)*2
+def fill(f,Q,m):
+    """cloth over the print: smooth membrane from the cloth around it, plus fine weave"""
+    s=cv2.resize(f,(270,480),interpolation=cv2.INTER_AREA).astype('f4');q=Q/4.;c=q.mean(0);q=c+(q-c)*np.float32([1.13,1.10]);z=np.zeros((480,270),np.uint8);cv2.fillPoly(z,[q.astype(int)],255);z=cv2.dilate(z,np.ones((5,5),np.uint8))
+    if not z.any():return f
+    body=cv2.resize(m,(270,480))>.75;hole=z>0;src=(~hole)&body&(s[...,2]-s[...,1]<30)&(s.max(-1)>95)
+    A=s*src[...,None];w=src.astype('f4');fl=np.zeros_like(s);W_=np.zeros((480,270),'f4')
+    for g in(4,8,16,32,64):b=cv2.GaussianBlur(A,(0,0),g);bw=cv2.GaussianBlur(w,(0,0),g);k=1/(g**2.2);fl+=b*k;W_+=bw*k
+    fl/=np.maximum(W_,1e-6)[...,None];fl=np.where(hole[...,None],fl,s)
+    for _ in range(60):fl=np.where(hole[...,None],cv2.blur(fl,(5,5)),s)
+    big=cv2.resize(fl,(W,H),interpolation=cv2.INTER_CUBIC);al=cv2.GaussianBlur(cv2.resize(z,(W,H),interpolation=cv2.INTER_LINEAR),(0,0),7).astype('f4')[...,None]/255;al*=np.clip(cv2.resize(m,(W,H))*3-1.4,0,1)[...,None]
+    n=np.random.default_rng(1).normal(0,1.6,(H,W,1)).astype('f4');return np.clip(f*(1-al)+(big+n)*al,0,255).astype(np.uint8)
+if __name__=='__main__':
+    for k in(sys.argv[1:] or S):go(k)
