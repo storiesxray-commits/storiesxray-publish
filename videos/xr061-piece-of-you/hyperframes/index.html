@@ -68,7 +68,13 @@
         return 1.3 * (tr.r[i] + (tr.r[j] - tr.r[i]) * (f - i)) + 8; };   // ring sits just outside the cell's real apparent size
       const P = (key, t) => { const tr = TR[key]; if (!tr) return [540, 960]; const f = cl((t - START[tr.shot]) * tr.fps, 0, tr.xy.length - 1), i = Math.floor(f), j = Math.min(i + 1, tr.xy.length - 1), u = f - i;
         return [tr.xy[i][0] + (tr.xy[j][0] - tr.xy[i][0]) * u, tr.xy[i][1] + (tr.xy[j][1] - tr.xy[i][1]) * u]; };
-      const at = (id, xy) => T(id, `translate(${xy[0].toFixed(1)} ${xy[1].toFixed(1)})`);
+      // INSERTS (cut-ins): a dry reframe of the clip onto the detail the line names, held until the next cut (no bounce, no
+      // zoom back unless the story moves on) [shot, from, to, scale, track key the reframe centres on]
+      const INS = [["k1", 1.66, 4.3, 1.14, "k1_cap"], ["k6", H.years - 0.05, 21.0, 1.18, ["k6_f2", "k6_f7"]], ["k2", H.inside - 0.03, 8.15, 1.22, "k2_you"], ["k4", H.stay - 0.03, 15.3, 1.2, "k4_stay"], ["k5", H.n27 - 0.08, 19.25, 1.2, "k5_tube"], ["k789", 27.78, 30.92, 1.16, "k789_dna"]];
+      const insAt = (shot, t) => { for (const [sh, a, b, z, key] of INS) if (sh === shot && t >= a && t < b) { const ks = Array.isArray(key) ? key : [key], ps = ks.map((k) => P(k, a)); const o = [ps.reduce((m, p) => m + p[0], 0) / ps.length, ps.reduce((m, p) => m + p[1], 0) / ps.length]; return { z, o }; } return null; };
+      const shotAt = (t) => { let cur = S[0][0]; for (const [id, st] of S) if (t >= st) cur = id; return cur; };
+      const zmap = (xy, t, shot) => { const q = insAt(shot || shotAt(t), t); return q ? [q.o[0] + (xy[0] - q.o[0]) * q.z, q.o[1] + (xy[1] - q.o[1]) * q.z] : xy; };
+      const at = (id, xy, t, shot) => { const p2 = t == null ? xy : zmap(xy, t, shot); T(id, `translate(${p2[0].toFixed(1)} ${p2[1].toFixed(1)})`); };
       const MINT = "#86E8DB", AMBER = "#FFB877";
       // X-ray lock-on: the Mint layer finds the son's cell on the words that name it [id, start, track key, final radius]
       const LOCKS = [["lk1", H.inside - 0.05, "k2_you", 100, 7.85], ["lk2", H.stay - 0.05, "k4_stay", 58, 15.0], ["lk3", H.n27 - 0.15, "k5_tube", 38, 19.25], ["lk4", H.dna - 0.1, "k789_dna", 30, 35.45]];   // [id, start, track, radius, the cut that ends its shot]
@@ -78,7 +84,7 @@
       X.put("xr", `
         <g id="scan1" opacity="0"><rect id="scan1r" x="0" y="0" width="1080" height="170" fill="url(#scanG)"/><rect id="scan1l" x="0" y="0" width="1080" height="4" fill="${MINT}" filter="url(#mglow)"/></g>
         ${cellMark("cell1", MINT, 70, 11)}
-        ${["f2", "f7"].map((k) => `<g id="halo${k}" opacity="0"><g id="halo${k}p"><circle r="120" fill="${AMBER}" opacity=".16" filter="url(#soft)"/><circle r="46" fill="#FFD9A0" opacity=".22" filter="url(#soft)"/></g></g>`).join("")}
+        ${["f2", "f7"].map((k) => `<g id="halo${k}" opacity="0"><g id="halo${k}p"><circle r="110" fill="${AMBER}" opacity=".09" filter="url(#soft)"/><circle r="40" fill="#FFD9A0" opacity=".16" filter="url(#soft)"/></g></g>`).join("")}
         ${LOCKS.map(([id, t0, key, r1]) => `<g id="${id}" opacity="0"><g id="${id}p"><circle id="${id}f" r="500" fill="url(#lensG)"/><circle id="${id}c" r="500" fill="none" stroke="${MINT}" stroke-width="3.5" filter="url(#mglow)"/>
           ${[0, 90, 180, 270].map((a) => `<rect class="${id}t" x="-2" y="${-r1 - 30}" width="4" height="18" fill="${MINT}" transform="rotate(${a})"/>`).join("")}</g></g>`).join("")}
         ${SCANS.map(([id]) => `<g id="${id}" opacity="0"><rect id="${id}r" x="0" y="0" width="1080" height="170" fill="url(#scanG)"/><rect id="${id}l" x="0" y="0" width="1080" height="4" fill="${MINT}" filter="url(#mglow)"/></g>`).join("")}
@@ -89,6 +95,8 @@
         // dissolves: each clip fades in over its own head; the one under it keeps playing (clips carry a 0.3 s tail)
         S.forEach(([id, st, len, fade], i) => { const el = document.getElementById("v" + id); if (!el) return;
           el.style.opacity = id === "k789" ? (t >= 22.92 ? 1 : 0) : fade ? sm(st, st + fade, t).toFixed(3) : (t >= st ? 1 : 0); });
+        for (const [id] of S) { if (id === "k11") continue; const el = document.getElementById("v" + id), q = insAt(id, t); if (!el) continue;
+          if (q) { el.style.transformOrigin = `${(q.o[0] / 10.8).toFixed(2)}% ${(q.o[1] / 19.2).toFixed(2)}%`; el.style.transform = `scale(${q.z})`; } else el.style.transform = "none"; }
         // under the brand sting the cake keeps burning, dimmed and out of focus (21.04-22.92 s)
         { const v6 = document.getElementById("vk6"), k = sm(20.95, 21.35, t); if (v6) v6.style.filter = k > 0.001 ? `brightness(${(1 - 0.62 * k).toFixed(3)}) blur(${(9 * k).toFixed(2)}px)` : "none"; }
         // Echo Frame: the Blender camera settles at the end of its move; a slow push that keeps gaining speed carries the
@@ -98,14 +106,14 @@
         const s1 = sm(2.55, 3.85, t); A("scan1", "opacity", (t > 2.5 && t < 4.0 ? 1 : 0)); A("scan1l", "y", (1920 * s1 - 2).toFixed(1));
         A("scan1r", "y", (1920 * s1 - 170).toFixed(1));
         // frame 0 already shows the evidence: a faint Mint cell glowing inside his cap; the scan confirms it at 3.3 s
-        const c1 = (0.35 + 0.65 * sm(3.05, 3.5, t)) * (t < 4.0 ? 1 : 0); A("cell1", "opacity", c1.toFixed(3)); A("cell1c", "r", (13 + 3 * Math.sin(t * 7)).toFixed(2)); at("cell1p", P("k1_cap", t));
+        const c1 = (0.35 + 0.65 * sm(3.05, 3.5, t)) * (t < 4.0 ? 1 : 0); A("cell1", "opacity", c1.toFixed(3)); A("cell1c", "r", (13 + 3 * Math.sin(t * 7)).toFixed(2)); at("cell1p", P("k1_cap", t), t, "k1");
         // candle halos ride the real flames (19.25-21.35 s), breathing with their flicker
-        for (const k of ["f2", "f7"]) { A("halo" + k, "opacity", (t >= 19.25 && t < 21.35 ? 0.85 + 0.15 * Math.sin(t * 9 + (k === "f2" ? 0 : 2)) : 0).toFixed(3)); at("halo" + k + "p", P("k6_" + k, t)); }
+        for (const k of ["f2", "f7"]) { A("halo" + k, "opacity", (t >= 19.25 && t < 21.35 ? 0.85 + 0.15 * Math.sin(t * 9 + (k === "f2" ? 0 : 2)) : 0).toFixed(3)); at("halo" + k + "p", P("k6_" + k, t), t, "k6"); }
         // lock-on rings: shrink fast from a wide lens onto the cell, hold as a thin ring with ticks, fade
         for (const [id, t0, key, r0, cut] of LOCKS) { const r1 = R(key, t, r0), u = cl((t - t0) / 0.42, 0, 1), e = 1 - Math.pow(1 - u, 3), r = 500 + (r1 - 500) * e;
-          const t1 = Math.min(t0 + 1.5, cut - 0.35), op = (t >= t0 && t < cut ? 1 : 0) * (1 - sm(t1, t1 + 0.3, t)); A(id, "opacity", op.toFixed(3)); if (op > 0) at(id + "p", P(key, t));
-          document.querySelectorAll("." + id + "t").forEach((el) => el.setAttribute("y", (-r1 - 30).toFixed(1)));
-          A(id + "c", "r", r.toFixed(1)); A(id + "f", "r", r.toFixed(1)); A(id + "f", "opacity", (sm(t0, t0 + 0.15, t) * (1 - sm(t0 + 0.3, t0 + 0.6, t))).toFixed(3)); A(id + "c", "opacity", sm(t0, t0 + 0.12, t).toFixed(3));
+          const t1 = Math.min(t0 + 1.5, cut - 0.35), op = (t >= t0 && t < cut ? 1 : 0) * (1 - sm(t1, t1 + 0.3, t)); A(id, "opacity", op.toFixed(3)); const q = insAt(TR[key] && TR[key].shot, t), zz = q ? q.z : 1; if (op > 0) at(id + "p", P(key, t), t, TR[key] && TR[key].shot);
+          document.querySelectorAll("." + id + "t").forEach((el) => el.setAttribute("y", (-r1 * zz - 30).toFixed(1)));
+          A(id + "c", "r", (r * zz).toFixed(1)); A(id + "f", "r", (r * zz).toFixed(1)); A(id + "f", "opacity", (sm(t0, t0 + 0.15, t) * (1 - sm(t0 + 0.3, t0 + 0.6, t))).toFixed(3)); A(id + "c", "opacity", sm(t0, t0 + 0.12, t).toFixed(3));
           document.querySelectorAll("." + id + "t").forEach((el) => el.setAttribute("opacity", sm(t0 + 0.3, t0 + 0.5, t).toFixed(3))); }
         for (const [id, t0, dur, dir] of SCANS) { const u = sm(t0, t0 + dur, t), y = dir > 0 ? 1920 * u : 1920 * (1 - u);
           A(id, "opacity", (t > t0 && t < t0 + dur + 0.05 ? 1 : 0)); A(id + "l", "y", (y - 2).toFixed(1));
