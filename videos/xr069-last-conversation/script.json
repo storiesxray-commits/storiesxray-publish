@@ -4,30 +4,104 @@
  "voice": "xr10",
  "seed": 6901,
  "sentences": [
-  ["She hadn't known his name in years. Then she said it.", 0.45],
-  ["Dad? She said your NAME?", 0.35, "daughter"],
-  ["For five minutes, she was back. Then she was gone again.", 0.45],
-  ["So, is she getting better?", 0.35, "daughter"],
-  ["Probably not. It's called a lucid episode. And many families are scared of what it means.", 0.45],
-  ["In one survey, caregivers described 124 people with dementia who suddenly became clear.", 0.4],
-  ["Only 6 percent lived more than another week.", 0.5],
-  ["[whispers] So she was saying goodbye.", 0.45, "daughter"],
-  ["Not necessarily. That survey went out partly through hospices, where people are already dying.", 0.45],
-  ["Mayo Clinic researchers asked families instead. They gathered 279 of these moments.", 0.4],
-  ["Almost half the time, the person lived more than six months longer.", 0.5],
-  ["Six MONTHS?", 0.35, "daughter"],
-  ["In another study, cameras recorded a woman naming her family in photos. It lasted five minutes. She lived 20 more months.", 0.5],
-  ["But how can a damaged brain do that?", 0.4, "daughter"],
-  ["This is Stories X-Ray. And this is the part nobody can explain.", 0.4],
-  ["Picture an old radio. Broken wires. Silent for years. Then one night, it plays.", 0.5],
-  ["So maybe the memories weren't all erased. Maybe some were just out of reach.", 0.45],
-  ["What lets them through? Nobody knows yet.", 0.45],
-  ["So what do we do now?", 0.4, "daughter"],
-  ["In the Mayo study, one thing came before these moments more than any other. A visit.", 0.45],
-  ["That doesn't prove visits cause them. But it means someone was there to hear it.", 0.5],
-  ["So tomorrow, he goes back. In case she says it again. [pause]", 0.1]
+  [
+   "His wife hadn't known his name in years. Then she said it.",
+   0.45
+  ],
+  [
+   "Dad? Mom said your NAME?",
+   0.35,
+   "daughter"
+  ],
+  [
+   "For five minutes, she was back. Then she was gone again.",
+   0.45
+  ],
+  [
+   "So, is she getting better?",
+   0.35,
+   "daughter"
+  ],
+  [
+   "Probably not. It's called a lucid episode. And many families are scared of what it means.",
+   0.45
+  ],
+  [
+   "In one survey, caregivers described 124 people with dementia who suddenly became clear.",
+   0.4
+  ],
+  [
+   "Of those 124, only 6 percent lived longer than a week.",
+   0.5
+  ],
+  [
+   "[whispers] So she was saying goodbye.",
+   0.45,
+   "daughter"
+  ],
+  [
+   "Not necessarily. That survey went out partly through hospices, where people are already dying.",
+   0.45
+  ],
+  [
+   "Mayo Clinic researchers asked families instead. They gathered 279 of these moments.",
+   0.4
+  ],
+  [
+   "After almost half of them, the person lived more than six months.",
+   0.5
+  ],
+  [
+   "Six MONTHS?",
+   0.35,
+   "daughter"
+  ],
+  [
+   "In another study, cameras recorded a woman naming her family in photos. It lasted five minutes. She lived 20 more months.",
+   0.5
+  ],
+  [
+   "But how can a damaged brain do that?",
+   0.4,
+   "daughter"
+  ],
+  [
+   "This is Stories X-Ray: real life, explained by science.",
+   0.4
+  ],
+  [
+   "Think of an old radio. Worn-out wires. Quiet for years. Then one night, it plays.",
+   0.5
+  ],
+  [
+   "So maybe the memories weren't all erased. Maybe some were just out of reach.",
+   0.45
+  ],
+  [
+   "What lets them through? Nobody knows yet.",
+   0.45
+  ],
+  [
+   "So what do we do now?",
+   0.4,
+   "daughter"
+  ],
+  [
+   "In the Mayo study, the most common thing before these moments was a visit.",
+   0.45
+  ],
+  [
+   "But visits may not cause them. Often, nothing special happened at all.",
+   0.45
+  ],
+  [
+   "So tomorrow, he's going back. Just to be with her. [pause]",
+   0.1
+  ]
  ],
- "cast": {"daughter": "xr11"},
+ "cast": {
+  "daughter": "xr11"
+ },
  "max_gap": 0.35,
  "max_pause": 0.45,
  "tempo": 1.0
