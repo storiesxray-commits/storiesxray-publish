@@ -25,7 +25,7 @@ def audit(spec, fps=30, secs=3.0, focus=()):
     getattr(M, shot)(fps, n); sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
     cam = sc.camera; fails, warns = [], []
     meshes = [o for o in sc.objects if o.type == "MESH" and o.visible_camera and o.name.split(".")[0] not in ("haze", "panel")]
-    P, F, FO = [], [], {k: [] for k in focus}
+    P, F, FO = [], [], {k: [] for k in focus}; SKIN = []
     for f in range(1, n + 1):
         sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
         mw = cam.matrix_world; loc = mw.translation.copy(); fwd = (mw.to_quaternion() @ Vector((0, 0, -1))).normalized()
@@ -35,6 +35,10 @@ def audit(spec, fps=30, secs=3.0, focus=()):
         for o in meshes:
             bb = [o.matrix_world @ Vector(c) for c in o.bound_box]; lo = Vector([min(v[i] for v in bb) for i in range(3)]); hi = Vector([max(v[i] for v in bb) for i in range(3)])
             if all(lo[i] < loc[i] < hi[i] for i in range(3)) and (hi - lo).length > 0.05 and o.name.split(".")[0] not in ("felt", "carpet", "vessel", "limbus", "iris"):
+                if o.name.split(".")[0] == "skin":   # a face is concave: its box says nothing. Measure the real surface (same 3 cm rule)
+                    ev = o.evaluated_get(dg); inv = ev.matrix_world.inverted(); ok, cp, nn, _ = ev.closest_point_on_mesh(inv @ loc); dist = ((ev.matrix_world @ cp) - loc).length
+                    SKIN.append(dist)
+                    if ok and dist > .03 and (inv @ loc - cp).dot(nn) > 0: continue
                 fails.append(f"camera_inside: camera inside the bounding box of '{o.name}' at frame {f}"); break
         for k in focus:
             ob = sc.objects.get(k)
@@ -66,7 +70,7 @@ def audit(spec, fps=30, secs=3.0, focus=()):
         for m in lst: out.setdefault(m.split(":")[0], []).append(m)
         return [v[0] + (f"  (+{len(v) - 1} more)" if len(v) > 1 else "") for v in out.values()]
     return dict(shot=spec, frames=n, fps=fps, fails=squash(fails), warnings=squash(warns),
-                camera_speed_max_mps=round(max(sp or [0]) * fps, 3), camera_accel_median=round(med * fps * fps, 4))
+                camera_speed_max_mps=round(max(sp or [0]) * fps, 3), camera_accel_median=round(med * fps * fps, 4), **({"skin_min_distance_m": round(min(SKIN), 4)} if SKIN else {}))
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("spec"); ap.add_argument("--fps", type=int, default=30); ap.add_argument("--secs", type=float, default=3.0)

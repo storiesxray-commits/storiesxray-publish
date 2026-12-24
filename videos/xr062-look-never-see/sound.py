@@ -29,14 +29,14 @@ put(whoosh(.7), C[5] - .1, .012); put(hum(C[6] - C[5]), C[5], .003); put(thump(5
 for k in range(26): put(tick(k % 3 == 0), 19.68 + k * .034, .0045)
 put(moto_pass(1.2, 60, 74), 21.4, .014); put(whoosh(.6), 21.7, .008); put(thump(52, .45), 24.18, .05)
 for k in range(12): put(tick(k % 3 == 0), 23.34 + k * .062, .0045)
-put(moto_pass(1.7, 66, 56), 25.4, .012); put(bell(659), 28.2, .004)
+put(moto_pass(1.6, 66, 56), 24.75, .012); put(bell(659), 28.2, .004)
 # S8 out of the eye, down the road, through the gate
 put(whoosh(.9), C[7] - .25, .018); put(under(C[8] - C[7]), C[7], .007); put(sweep(70, 130, 3.0), C[7], .006)
-for T0 in (35.40, 36.80, 38.30): put(thud(), T0, .035); put(click(420, .05), T0 + .02, .02)
-put(whoosh(.8), 38.5, .016)
+for T0 in (37.74, 38.20, 38.70): put(thud(), T0, .035); put(click(420, .05), T0 + .02, .02)
+put(whoosh(.6), 38.8, .016)
 # S9 the fall: the doors close
 put(sweep(420, 120, 4.6), C[8], .005); put(under(C[9] - C[8]), C[8], .008); put(whoosh(.9), C[8], .012)
 put(thump(44, .6), 40.1, .055); put(thud(), 43.75, .05); put(rumble(1.0), 43.7, .004)
 # S10 the same crossing, looking for it
-put(whoosh(.4), C[9] - .12, .012); put(street(TOT - C[9]), C[9], .010); put(whoosh(.7), 45.4, .005); put(whoosh(.7), 47.2, .005)
-put(moto_pass(3.6), 48.0, .022); put(zap(.5), 48.8, .012); put(bell(392), 51.4, .006); put(bell(523), 51.55, .004)
+put(whoosh(.4), C[9] - .12, .012); put(street(TOT - C[9]), C[9], .010); put(whoosh(.7), 45.0, .005); put(whoosh(.7), 47.1, .005)
+put(moto_pass(3.4), 49.7, .022); put(zap(.5), 50.3, .012); put(bell(392), 51.4, .006); put(bell(523), 51.55, .004)

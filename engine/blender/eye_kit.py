@@ -55,13 +55,26 @@ def build(env,close=0.0,res=(1280,720),spp=48,rx=1.0,strength=1.4,rot=0.0):
     mx=N(t,'ShaderNodeMix',data_type='RGBA'); mx.inputs['Factor'].default_value=.35; mx.blend_type='OVERLAY'; L(cr.outputs[0],mx.inputs['A']); L(n2.outputs['Fac'],mx.inputs['B'])
     # reddish near the lid margin
     geo=N(t,'ShaderNodeNewGeometry'); vd=N(t,'ShaderNodeVectorMath',operation='DISTANCE'); vd.inputs[1].default_value=C; L(geo.outputs['Position'],vd.inputs[0]); mr=N(t,'ShaderNodeMapRange'); L(vd.outputs['Value'],mr.inputs['Value']); mr.inputs['From Min'].default_value=R*1.0; mr.inputs['From Max'].default_value=R*1.42; mr.inputs['To Min'].default_value=.55; mr.inputs['To Max'].default_value=0
-    m2=N(t,'ShaderNodeMix',data_type='RGBA'); m2.inputs['B'].default_value=(.50,.17,.13,1); L(mr.outputs[0],m2.inputs['Factor']); L(mx.outputs['Result'],m2.inputs['A']); L(m2.outputs['Result'],b.inputs['Base Color'])
+    m2=N(t,'ShaderNodeMix',data_type='RGBA'); m2.inputs['B'].default_value=(.50,.17,.13,1); L(mr.outputs[0],m2.inputs['Factor']); L(mx.outputs['Result'],m2.inputs['A']); 
+    # the fold of the upper lid: an arc above the eye, darker and pressed in
+    of=N(t,'ShaderNodeVectorMath',operation='SUBTRACT'); of.inputs[1].default_value=C; L(geo.outputs['Position'],of.inputs[0]); sx=N(t,'ShaderNodeSeparateXYZ'); L(of.outputs[0],sx.inputs[0])
+    def mt(op,x,y=None,z=None):
+        n=N(t,'ShaderNodeMath',operation=op)
+        for i,v in enumerate((x,y,z)):
+            if v is None: continue
+            if hasattr(v,'links'): L(v,n.inputs[i])
+            else: n.inputs[i].default_value=float(v)
+        return n.outputs[0]
+    nw=N(t,'ShaderNodeTexNoise',Scale=110.,Detail=3.); L(tc.outputs['Object'],nw.inputs['Vector'])
+    qx=mt('DIVIDE',sx.outputs[0],R*1.62); qz=mt('DIVIDE',sx.outputs[2],R*.86); rr=mt('SQRT',mt('ADD',mt('MULTIPLY',qx,qx),mt('MULTIPLY',qz,qz))); rr=mt('ADD',rr,mt('MULTIPLY',mt('SUBTRACT',nw.outputs['Fac'],.5),.07))
+    cg=mt('EXPONENT',mt('MULTIPLY',mt('POWER',mt('ABSOLUTE',mt('DIVIDE',mt('SUBTRACT',rr,1.),.045)),1.6),-1.)); up=N(t,'ShaderNodeMapRange'); L(qz,up.inputs['Value']); up.inputs['From Min'].default_value=.25; up.inputs['From Max'].default_value=.6; crs=mt('MULTIPLY',cg,up.outputs[0])
+    m4=N(t,'ShaderNodeMix',data_type='RGBA'); m4.inputs['B'].default_value=(.13,.055,.038,1); L(mt('MULTIPLY',crs,.72),m4.inputs['Factor']); L(m2.outputs['Result'],m4.inputs['A']); L(m4.outputs['Result'],b.inputs['Base Color'])
     v1=N(t,'ShaderNodeTexVoronoi',Scale=1500.); v2=N(t,'ShaderNodeTexVoronoi',Scale=2600.,feature='DISTANCE_TO_EDGE'); w=N(t,'ShaderNodeTexNoise',Scale=340.,Detail=6.)
     for q in(v1,v2,w): L(tc.outputs['Object'],q.inputs['Vector'])
     st=N(t,'ShaderNodeMapping'); st.inputs['Scale'].default_value=(.35,1,1.6); L(tc.outputs['Object'],st.inputs[0]); L(st.outputs[0],v2.inputs['Vector'])
-    ad=N(t,'ShaderNodeMath',operation='MULTIPLY_ADD'); L(v1.outputs['Distance'],ad.inputs[0]); ad.inputs[1].default_value=.7; L(w.outputs['Fac'],ad.inputs[2])
-    a2=N(t,'ShaderNodeMath',operation='ADD'); L(ad.outputs[0],a2.inputs[0]); mm=N(t,'ShaderNodeMath',operation='MULTIPLY'); L(v2.outputs['Distance'],mm.inputs[0]); mm.inputs[1].default_value=1.6; L(mm.outputs[0],a2.inputs[1])
-    bp=N(t,'ShaderNodeBump',Strength=.55,Distance=.00016); L(a2.outputs[0],bp.inputs['Height']); L(bp.outputs[0],b.inputs['Normal'])
+    ad=N(t,'ShaderNodeMath',operation='MULTIPLY_ADD'); L(v1.outputs['Distance'],ad.inputs[0]); ad.inputs[1].default_value=.55; L(w.outputs['Fac'],ad.inputs[2])
+    a2=N(t,'ShaderNodeMath',operation='ADD'); L(ad.outputs[0],a2.inputs[0]); mm=N(t,'ShaderNodeMath',operation='MULTIPLY'); L(v2.outputs['Distance'],mm.inputs[0]); mm.inputs[1].default_value=.25; L(mm.outputs[0],a2.inputs[1])
+    bp=N(t,'ShaderNodeBump',Strength=.55,Distance=.00013); L(mt('SUBTRACT',a2.outputs[0],mt('MULTIPLY',crs,5.)),bp.inputs['Height']); L(bp.outputs[0],b.inputs['Normal'])
     b.inputs['Subsurface Weight'].default_value=.22; b.inputs['Subsurface Radius'].default_value=(1,.35,.18); b.inputs['Subsurface Scale'].default_value=.0022
     b.inputs['Roughness'].default_value=.42; b.inputs['Coat Weight'].default_value=.12; b.inputs['Coat Roughness'].default_value=.28
     o.data.materials.append(k)
@@ -110,7 +123,7 @@ def build(env,close=0.0,res=(1280,720),spp=48,rx=1.0,strength=1.4,rot=0.0):
     nb=N(t,'ShaderNodeTexNoise',Scale=420.,Detail=2.); bp=N(t,'ShaderNodeBump',Strength=.05,Distance=.0002); L(nb.outputs['Fac'],bp.inputs['Height']); L(bp.outputs[0],gl.inputs['Normal']); co.data.materials.append(kc)
     # lashes
     random.seed(4); cu=bpy.data.curves.new('lash','CURVE'); cu.dimensions='3D'; cu.bevel_depth=.000075; cu.bevel_resolution=2; cv=Vector(C)
-    for kk,cnt,ln in((2,92,.0086),(1,58,.0048)):
+    for kk,cnt,ln in((2,120,.0084),(1,70,.0033)):
         P=lash[kk]; d=np.linalg.norm(P-C,axis=1); xs=np.linspace(P[:,0].min(),P[:,0].max(),13); pts=[]
         for i in range(12):
             q=(P[:,0]>=xs[i]-1e-6)&(P[:,0]<=xs[i+1]+1e-6)
@@ -119,11 +132,11 @@ def build(env,close=0.0,res=(1280,720),spp=48,rx=1.0,strength=1.4,rot=0.0):
         cf=[np.polyfit(u,pts[:,j],4) for j in range(3)]
         for i in range(cnt):
             z=min(1,max(0,(i+random.random())/cnt)); p=Vector([np.polyval(c,z) for c in cf]); up=1 if kk==2 else -1
-            side=(z-.5)*1.25; clump=.16*math.sin(z*70+kk); l=ln*random.uniform(.65,1.08)*(.62+.5*math.sin(math.pi*min(1,z*.85+.12)))
+            side=(z-.5)*1.25; clump=(.16 if kk==2 else .07)*math.sin(z*70+kk); l=ln*random.uniform(.65 if kk==2 else .45,1.08)*(.62+.5*math.sin(math.pi*min(1,z*.85+.12)))
             dr=Vector((side+clump+random.gauss(0,.07),-1.0,up*.18+random.gauss(0,.05))).normalized(); 
             sp_=cu.splines.new('BEZIER'); sp_.bezier_points.add(2)
             for j,(f,lift) in enumerate(((0,0),(.5,.10),(1,.62))):
-                q=sp_.bezier_points[j]; q.co=p+dr*l*f*(1-.12*f)+Vector((0,0,up*l*lift)); q.handle_left_type=q.handle_right_type='AUTO'; q.radius=(1,.75,.12)[j]
+                q=sp_.bezier_points[j]; q.co=p+dr*l*f*(1-.12*f)+Vector((0,0,up*l*lift)); q.handle_left_type=q.handle_right_type='AUTO'; q.radius=(1,.75,.12)[j]*(1 if kk==2 else .68)
     lo=bpy.data.objects.new('lash',cu); s.collection.objects.link(lo); kl=bpy.data.materials.new('l'); t=nt(kl); t.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.012,.008,.006,1); t.nodes['Principled BSDF'].inputs['Roughness'].default_value=.35; cu.materials.append(kl)
     # world
     w=bpy.data.worlds.new('w'); s.world=w; t=nt(w); t.nodes['Background'].inputs[0].default_value=(.05,.06,.08,1); t.nodes['Background'].inputs[1].default_value=.35

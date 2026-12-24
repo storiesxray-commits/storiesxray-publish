@@ -43,7 +43,7 @@
       document.getElementById("clips").outerHTML = S.map(([id, st, len, f, scr], i) => `<video id="v${id}" class="clip shot${scr ? " scr" : ""}" src="assets/${id}.mp4" muted playsinline data-start="${st}" data-duration="${len}" data-track-index="${3 + i}" style="z-index:${1 + i}"></video>`).join("");
       document.getElementById("defsHost").outerHTML = X.defs();
       if (window.TIMING_FULL) TIMING_FULL.sentences[0].words[0].s = -0.3;   // frame 0 reads without sound
-      const POS = [[0, "top"], [5.3, "bottom"], [9.4, "top"], [14.4, "bottom"], [17.65, "top"], [38.15, "bottom"], [44.6, "top"]];
+      const POS = [[0, "top"], [5.3, "bottom"], [9.4, "top"], [14.4, "bottom"], [17.65, "top"], [39.33, "bottom"], [44.6, "top"]];
       X.captions2({ seed: "xr062-look-never-see",
         pos: (t) => { let p = "top"; for (const [a, v] of POS) if (t >= a) p = v; return p; },
         show: { "65": "65%", percent: "", "31": "31%" },
@@ -59,10 +59,10 @@
         ${R.map(([id]) => `<g id="${id}" opacity="0"><g id="${id}p"><circle id="${id}c" r="300" fill="none" stroke="${MINT}" stroke-width="3.5" filter="url(#mglow)"/></g></g>`).join("")}`);
       X.life((t) => {
         S.forEach(([id, st, len, fade, scr]) => { const el = document.getElementById("v" + id); if (!el) return; let o = fade ? sm(st, st + fade, t) : (t >= st ? 1 : 0);
-          if (id === "rewx") o = sm(10.35, 10.7, t); if (id === "echox") o = sm(49.0, 49.35, t) * (1 - sm(51.75, 52.4, t)); el.style.opacity = o.toFixed(3); });
+          if (id === "rewx") o = sm(10.35, 10.7, t); if (id === "echox") o = sm(50.6, 50.95, t) * (1 - sm(52.0, 52.5, t)); el.style.opacity = o.toFixed(3); });
         // the X-ray line sweeps the rewound street and lights up the motorcycle on 'Right there'
-        for (const [id, a, b] of [["scan", 10.0, 10.75], ["scan2", 48.75, 49.55]]) { const u = sm(a, b, t), x = 1080 * u; A(id, "opacity", t > a && t < b + .03 ? 1 : 0); A(id + "l", "x", (x - 2).toFixed(1)); A(id + "r", "x", (x - 190).toFixed(1)); }
-        for (const [id, a, b, key, st, r1] of R) { const u = cl((t - a) / .45, 0, 1), e = 1 - Math.pow(1 - u, 3), zoom = id === "r2" ? 150 + 145 * sm(14.4, 17.75, t) : r1, r = 420 + (zoom - 420) * e;
+        for (const [id, a, b] of [["scan", 10.0, 10.75], ["scan2", 50.25, 51.3]]) { const u = sm(a, b, t), x = 1080 * u; A(id, "opacity", t > a && t < b + .03 ? 1 : 0); A(id + "l", "x", (x - 2).toFixed(1)); A(id + "r", "x", (x - 190).toFixed(1)); }
+        for (const [id, a, b, key, st, r1] of R) { const u = cl((t - a) / .45, 0, 1), e = 1 - Math.pow(1 - u, 3), zoom = id === "r2" ? 165 + 150 * sm(14.4, 17.75, t) : r1, r = 420 + (zoom - 420) * e;
           A(id, "opacity", (sm(a, a + .12, t) * (1 - sm(b - .3, b, t))).toFixed(3)); const p = PXA(key, st, t); T(id + "p", `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`); A(id + "c", "r", r.toFixed(1)); }
       });
       const tl = gsap.timeline({ paused: true }), clock = { t: 0 }, gr = { k: 0 };

@@ -11,7 +11,7 @@ rew() { # src out : 1.62 s, from frame 104 back to ~44, fast then settling into 
 import os,sys,shutil
 o='/tmp/rew/o'; os.makedirs(o,exist_ok=True); n=98; N=len([f for f in os.listdir('/tmp/rew') if f.endswith('.jpg')])
 for i in range(n):
-    u=i/(n-1); e=1-(1-u)**2.6; f=104+(44-104)*e          # source frame at 30 fps
+    u=i/(n-1); e=.80*(1-(1-u)**2.6)+.20*u; f=104+(44-104)*e          # source frame at 30 fps
     os.symlink(f'/tmp/rew/{max(1,min(N,round((f-1)*8)+1)):05d}.jpg', f'{o}/{i:04d}.jpg')
 P
   ffmpeg -nostdin -loglevel error -y -framerate 60 -i /tmp/rew/o/%04d.jpg -vf "scale=1080:1920:flags=lanczos,format=yuv420p" $X264 -crf 14 $H/$2.mp4 && echo "clip $2"; }
