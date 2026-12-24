@@ -1,0 +1,713 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md. Fill every field honestly; xr3.py check audits it.",
+ "idea_id": "H13",
+ "topic": "“I see them every holiday.” Do the math on your parents",
+ "central_question": "Have you already spent most of your time with your parents, and why doesn't it feel like it?",
+ "duration_estimated_s": 56,
+ "duration_real_s": 57.84,
+ "hook_lab": {
+  "chosen": "You've probably already used up most of your time with your parents.",
+  "why": "It states the quiet fear itself in twelve words over the most ordinary evidence (Mom calling, unanswered). Works in any country and in silence (the screen says Mom).",
+  "hooks": [
+   {
+    "text": "You've probably already used up most of your time with your parents.",
+    "architecture": "unsettling_reveal"
+   },
+   {
+    "text": "Mom is calling. You let it ring.",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "300 days. That's all the time you have left with them, maybe.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "Your brain is hiding a number from you.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "When did you last see your parents? Count it.",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "At fifteen you saw them four hours a day. Now?",
+    "architecture": "extreme_comparison"
+   },
+   {
+    "text": "Thirty years of visits fits in less than one year.",
+    "architecture": "scale_shift"
+   },
+   {
+    "text": "An hourglass you can't see the top of.",
+    "architecture": "visual_demo"
+   },
+   {
+    "text": "Imagine you're moving across the country next month.",
+    "architecture": "impossible_scenario"
+   },
+   {
+    "text": "Young people pick strangers over family. Until one thing changes.",
+    "architecture": "paradox"
+   },
+   {
+    "text": "The holidays feel like plenty. They're not.",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "Why doesn't the clock with your parents feel real?",
+    "architecture": "existential_question"
+   },
+   {
+    "text": "A missed call from Mom is smaller than you think. And bigger.",
+    "architecture": "emotional_inversion"
+   },
+   {
+    "text": "Scientists found the switch that makes you call home.",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "Most of it already happened, and you were a kid.",
+    "architecture": "childhood_identification"
+   },
+   {
+    "text": "The day you moved out, the math changed.",
+    "architecture": "unexpected_consequence"
+   },
+   {
+    "text": "Would you trade one new friend for one more dinner at home?",
+    "architecture": "moral_dilemma"
+   },
+   {
+    "text": "Endless is a feeling, not a fact.",
+    "architecture": "new:object_metaphor"
+   },
+   {
+    "text": "What your brain does with time it thinks is unlimited.",
+    "architecture": "humanity_unknown"
+   },
+   {
+    "text": "You see them every holiday. Do the math.",
+    "architecture": "contextual_warning"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "A phone ringing on a night kitchen table under one warm lamp: the screen says 'Mom', accept and decline",
+  "verbal": "'You've probably already used up most of your time with your parents' in captions from frame 0",
+  "audio": "a low hit and the phone vibrating on wood",
+  "emotional": "guilt and a little dread everyone knows",
+  "cognitive": "Mom is calling and nobody picks up",
+  "motion": "the phone is buzzing and the camera is already pushing in"
+ },
+ "windows": {
+  "0-0.3": "Mom calling, phone buzzing",
+  "0.3-1": "the hook line starts, ring pulse around the avatar",
+  "1-2": "'most of your time' lands",
+  "2-3": "'with your parents', camera closer",
+  "3-5": "Jess: 'What? I'm 26. They're fine!' (the denial everyone has)",
+  "first_reward_s": 4.5
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "Why doesn't the little time left with parents feel urgent?",
+   "open_s": 25.3,
+   "close_s": 53.3,
+   "promise": "So why doesn't it feel that way?",
+   "reward": "the brain treats it as endless until it sees the end"
+  },
+  {
+   "id": "L1",
+   "type": "conceptual",
+   "question": "How can most of the time already be gone?",
+   "open_s": 0.0,
+   "close_s": 25.0,
+   "promise": "You've probably already used up most of your time",
+   "reward": "4.5 h a day at 15, then 10 days a year: 300 days, not one year"
+  },
+  {
+   "id": "L2",
+   "type": "micro",
+   "question": "What did people choose when an ending appeared?",
+   "open_s": 39.5,
+   "close_s": 45.6,
+   "promise": "Then they imagined moving across the country",
+   "reward": "80% picked family"
+  },
+  {
+   "id": "L3",
+   "type": "emotional",
+   "question": "Will she pick up the phone this time?",
+   "open_s": 6.1,
+   "close_s": 55.3,
+   "promise": "Missed call",
+   "reward": "I'm calling my mom"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": 0,
+   "claim": "You've probably already used up most of your time with your parents.",
+   "source_url": "https://ourworldindata.org/who-do-americans-spend-time-with-over-their-lives",
+   "evidence": "ATUS via OWID: time with family is highest in the teens and drops in the 20s and stays low; combined with the arithmetic in C4 most hours fall before adulthood for typical adults who moved out",
+   "study_type": "survey + arithmetic",
+   "quality": "medium",
+   "limitations": "average US data; people who live with or near parents differ; hence 'probably'",
+   "interpretation": "an estimate for the typical viewer who moved out",
+   "epistemic": "ESCENARIO HIPOTÉTICO",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": 1,
+   "claim": "What? I'm twenty-six. They're fine!",
+   "source_url": "https://ourworldindata.org/who-do-americans-spend-time-with-over-their-lives",
+   "evidence": "character line (fiction): the age is the character's, not a statistic",
+   "study_type": "character dialogue",
+   "quality": "n/a",
+   "limitations": "not a claim",
+   "interpretation": "sets the persona",
+   "epistemic": "EXPERIMENTO MENTAL",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": 2,
+   "claim": "At fifteen, kids spend about four and a half hours a day with family.",
+   "source_url": "https://www.visualcapitalist.com/who-americans-spend-their-time-with/",
+   "evidence": "ATUS via Our World in Data: age 15, family 267 minutes per day (largest category); OWID chart: hours per day with family by age, 2010-2024 surveys",
+   "study_type": "national time-use survey (ATUS, BLS)",
+   "quality": "high",
+   "limitations": "US averages; 'family' = relatives other than partner and children (parents, siblings, other)",
+   "interpretation": "267 min = 4.45 h, said as 'about four and a half hours'",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C3b",
+   "line": 3,
+   "claim": "Then you move out. And it crashes.",
+   "source_url": "https://ourworldindata.org/who-do-americans-spend-time-with-over-their-lives",
+   "evidence": "OWID: in their 20s time with friends and family starts to drop off; at 25 family is no longer among the top 3 categories (below 121 min)",
+   "study_type": "national time-use survey",
+   "quality": "high",
+   "limitations": "cross-sectional averages by age, not following the same people",
+   "interpretation": "steep drop after the late teens",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "line": 5,
+   "claim": "Say ten days a year. In thirty years, that's three hundred days.",
+   "source_url": "https://ourworldindata.org/who-do-americans-spend-time-with-over-their-lives",
+   "evidence": "arithmetic on an explicit example ('Say'): 10 x 30 = 300",
+   "study_type": "arithmetic",
+   "quality": "high",
+   "limitations": "the 10 days is an example, not a measurement (said 'Say', and in the description)",
+   "interpretation": "an illustration",
+   "epistemic": "ESCENARIO HIPOTÉTICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": 6,
+   "claim": "That's not even one year?!",
+   "source_url": "https://ourworldindata.org/who-do-americans-spend-time-with-over-their-lives",
+   "evidence": "300 < 365",
+   "study_type": "arithmetic",
+   "quality": "high",
+   "limitations": "same example",
+   "interpretation": "illustration",
+   "epistemic": "ESCENARIO HIPOTÉTICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "line": 9,
+   "claim": "Young people were asked who they'd spend free time with. Only 35 percent picked family.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3155996",
+   "evidence": "Fredrickson & Carstensen (1990) Study 2: options were a member of your immediate family, a recent acquaintance, the author of a book you've read; only 35% of young subjects (11-29, N=75) chose the familiar partner",
+   "study_type": "lab experiment (hypothetical choice)",
+   "quality": "high",
+   "limitations": "hypothetical choices; small sample; 1990 US",
+   "interpretation": "young people do not prioritise family when time feels open-ended",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C7",
+   "line": 10,
+   "claim": "Then they imagined moving across the country, alone, in a few weeks.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3155996",
+   "evidence": "Condition 2 prompt: 'In just a few weeks, you plan to move across the country, by yourself.'",
+   "study_type": "lab experiment",
+   "quality": "high",
+   "limitations": "imagined, not real move",
+   "interpretation": "faithful paraphrase",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C8",
+   "line": 11,
+   "claim": "80 percent picked family.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3155996",
+   "evidence": "80% of young subjects chose the familiar partner in the ending condition; shift 35% -> 80%, chi2(1, N=75)=26.27, p<.001",
+   "study_type": "lab experiment",
+   "quality": "high",
+   "limitations": "hypothetical choices",
+   "interpretation": "anticipated endings shift choices to family",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C9",
+   "line": 13,
+   "claim": "Your brain treats time with them as endless. Until it sees the end.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3155996",
+   "evidence": "socioemotional selectivity theory (Carstensen): when time is perceived as open-ended people prioritise novelty and information; when perceived as limited, emotionally meaningful partners. The study above is its classic test",
+   "study_type": "theory supported by experiments",
+   "quality": "high",
+   "limitations": "a theory about perceived time, not a brain scan; 'brain' used in the everyday sense",
+   "interpretation": "the explanation of why it doesn't feel urgent",
+   "epistemic": "TEORÍA CIENTÍFICA",
+   "confidence": "high",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0,
+   "t1": 2.6,
+   "sees": "Mom calling, phone buzzing",
+   "hears": "hook line",
+   "understands": "most of the time is gone",
+   "open_question": "how?",
+   "new_info": "the claim",
+   "emotion": "dread",
+   "visual_aid": "Mom calling, phone buzzing",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the claim"
+  },
+  {
+   "t0": 2.6,
+   "t1": 4.9,
+   "sees": "camera nears the phone",
+   "hears": "'most of your time with your parents' / 'What?'",
+   "understands": "she denies it",
+   "open_question": "is it true?",
+   "new_info": "denial",
+   "emotion": "surprise",
+   "visual_aid": "camera nears the phone",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "denial"
+  },
+  {
+   "t0": 4.9,
+   "t1": 6.75,
+   "sees": "the call rings out: Missed call",
+   "hears": "'They're fine!'",
+   "understands": "nobody picked up",
+   "open_question": "will she call back?",
+   "new_info": "missed call",
+   "emotion": "guilt",
+   "visual_aid": "the call rings out: Missed call",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "missed call"
+  },
+  {
+   "t0": 6.75,
+   "t1": 9.5,
+   "sees": "family table in afternoon light, clock racing",
+   "hears": "'At fifteen, kids spend about'",
+   "understands": "childhood was full of family",
+   "open_question": "how much?",
+   "new_info": "the setting",
+   "emotion": "nostalgia",
+   "visual_aid": "family table in afternoon light, clock racing",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the setting"
+  },
+  {
+   "t0": 9.5,
+   "t1": 11.5,
+   "sees": "four places, the kid's cup",
+   "hears": "'four and a half hours a day with family'",
+   "understands": "4.5 h a day",
+   "open_question": "then what?",
+   "new_info": "the number",
+   "emotion": "warmth",
+   "visual_aid": "four places, the kid's cup",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the number"
+  },
+  {
+   "t0": 11.5,
+   "t1": 13.6,
+   "sees": "places lift away one by one, light cools",
+   "hears": "'Then you move out.'",
+   "understands": "it empties",
+   "open_question": "how much less?",
+   "new_info": "the empty table",
+   "emotion": "loss",
+   "visual_aid": "places lift away one by one, light cools",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the empty table"
+  },
+  {
+   "t0": 13.6,
+   "t1": 14.95,
+   "sees": "one plate left, blue dusk",
+   "hears": "'And it crashes.'",
+   "understands": "it collapses",
+   "open_question": "is that bad?",
+   "new_info": "the crash",
+   "emotion": "sadness",
+   "visual_aid": "one plate left, blue dusk",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the crash"
+  },
+  {
+   "t0": 14.95,
+   "t1": 17.4,
+   "sees": "one year as a calendar of day tiles",
+   "hears": "'I see them on holidays!'",
+   "understands": "her defence",
+   "open_question": "does that count?",
+   "new_info": "calendar",
+   "emotion": "defiance",
+   "visual_aid": "one year as a calendar of day tiles",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "calendar"
+  },
+  {
+   "t0": 17.4,
+   "t1": 20.0,
+   "sees": "ten tiles light warm in each year",
+   "hears": "'Say ten days a year.'",
+   "understands": "the example",
+   "open_question": "and in total?",
+   "new_info": "ten days glow",
+   "emotion": "curiosity",
+   "visual_aid": "ten tiles light warm in each year",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "ten days glow"
+  },
+  {
+   "t0": 20.0,
+   "t1": 22.5,
+   "sees": "camera rises: 30 years, 300 warm tiles",
+   "hears": "'In thirty years, that's three hundred days.'",
+   "understands": "300 days",
+   "open_question": "how big is that?",
+   "new_info": "300",
+   "emotion": "shock",
+   "visual_aid": "camera rises: 30 years, 300 warm tiles",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "300"
+  },
+  {
+   "t0": 22.5,
+   "t1": 25.2,
+   "sees": "300 days pack into one year's grid and do not fill it",
+   "hears": "'That's not even one year?!'",
+   "understands": "less than a year",
+   "open_question": "why didn't I feel it?",
+   "new_info": "64 empty slots",
+   "emotion": "shock",
+   "visual_aid": "300 days pack into one year's grid and do not fill it",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "64 empty slots"
+  },
+  {
+   "t0": 25.2,
+   "t1": 28.0,
+   "sees": "hourglass: bottom full, top lost in the dark",
+   "hears": "'So why doesn't it feel that way?'",
+   "understands": "the question",
+   "open_question": "why?",
+   "new_info": "the hidden top",
+   "emotion": "unease",
+   "visual_aid": "hourglass: bottom full, top lost in the dark",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the hidden top"
+  },
+  {
+   "t0": 28.0,
+   "t1": 31.2,
+   "sees": "brand sting over the hourglass",
+   "hears": "'This is Stories X-Ray...'",
+   "understands": "science will explain",
+   "open_question": "what did science find?",
+   "new_info": "the brand",
+   "emotion": "anticipation",
+   "visual_aid": "brand sting over the hourglass",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the brand"
+  },
+  {
+   "t0": 31.2,
+   "t1": 34.3,
+   "sees": "hourglass, then the study table: two empty tubes",
+   "hears": "'...explains everything.' 'Young people were asked'",
+   "understands": "an experiment",
+   "open_question": "what did they choose?",
+   "new_info": "the setup",
+   "emotion": "curiosity",
+   "visual_aid": "hourglass, then the study table: two empty tubes",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the setup"
+  },
+  {
+   "t0": 34.3,
+   "t1": 37.3,
+   "sees": "100 marbles fall: family 35 / someone else 65",
+   "hears": "'who they'd spend free time with. Only 35 percent picked family.'",
+   "understands": "35%",
+   "open_question": "what changes it?",
+   "new_info": "35%",
+   "emotion": "surprise",
+   "visual_aid": "100 marbles fall: family 35 / someone else 65",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "35%"
+  },
+  {
+   "t0": 37.3,
+   "t1": 40.5,
+   "sees": "mint rings at 35 and 65; a MOVING box slides in",
+   "hears": "'Then they imagined moving across the country'",
+   "understands": "an ending appears",
+   "open_question": "what now?",
+   "new_info": "the box",
+   "emotion": "tension",
+   "visual_aid": "mint rings at 35 and 65; a MOVING box slides in",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the box"
+  },
+  {
+   "t0": 40.5,
+   "t1": 43.9,
+   "sees": "the box settles by the tubes",
+   "hears": "'alone, in a few weeks.'",
+   "understands": "limited time",
+   "open_question": "which way?",
+   "new_info": "the condition",
+   "emotion": "tension",
+   "visual_aid": "the box settles by the tubes",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the condition"
+  },
+  {
+   "t0": 43.9,
+   "t1": 46.0,
+   "sees": "45 marbles hop to family: 80 / 20",
+   "hears": "'80 percent picked family.' 'Because time was running out.'",
+   "understands": "80%",
+   "open_question": "why?",
+   "new_info": "80%",
+   "emotion": "aha",
+   "visual_aid": "45 marbles hop to family: 80 / 20",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "80%"
+  },
+  {
+   "t0": 46.0,
+   "t1": 49.5,
+   "sees": "camera rises up the hourglass",
+   "hears": "'Your brain treats time with them as endless.'",
+   "understands": "the mechanism",
+   "open_question": "until?",
+   "new_info": "the explanation",
+   "emotion": "insight",
+   "visual_aid": "camera rises up the hourglass",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the explanation"
+  },
+  {
+   "t0": 49.5,
+   "t1": 51.6,
+   "sees": "rising toward the dark top",
+   "hears": "'as endless.'",
+   "understands": "endless feeling",
+   "open_question": "until?",
+   "new_info": "the rise",
+   "emotion": "awe",
+   "visual_aid": "rising toward the dark top",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the rise"
+  },
+  {
+   "t0": 51.6,
+   "t1": 53.8,
+   "sees": "a light finds the top bulb: almost empty; mint line climbs",
+   "hears": "'Until it sees the end.'",
+   "understands": "the ending is visible",
+   "open_question": "what will she do?",
+   "new_info": "the reveal",
+   "emotion": "ahh",
+   "visual_aid": "a light finds the top bulb: almost empty; mint line climbs",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the reveal"
+  },
+  {
+   "t0": 53.8,
+   "t1": 55.9,
+   "sees": "the phone: Calling Mom...",
+   "hears": "'I'm calling my mom.'",
+   "understands": "she acts",
+   "open_question": "-",
+   "new_info": "she calls",
+   "emotion": "warmth",
+   "visual_aid": "the phone: Calling Mom... picked up",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "she calls"
+  },
+  {
+   "t0": 55.9,
+   "t1": 57.84,
+   "sees": "the phone is picked up out of frame",
+   "hears": "outgoing ring, phone lifted",
+   "understands": "she acts",
+   "open_question": "-",
+   "new_info": "she picked it up",
+   "emotion": "warmth",
+   "visual_aid": "the phone is picked up out of frame",
+   "device": "real 3D animation",
+   "exit_risk": "low",
+   "reward": "the loop closes"
+  }
+ ],
+ "payoff": {
+  "type": "reveal + action",
+  "answers_macroloop": "Time with parents feels endless because the brain treats open-ended time that way; seeing an ending flips choices (35% -> 80%)",
+  "text": "Your brain treats time with them as endless. Until it sees the end."
+ },
+ "rewatch": {
+  "used": true,
+  "how": "It ends on the same phone and table as frame 0: the missed call becomes 'Calling Mom'"
+ },
+ "share_reason": "People send it to a sibling or post 'call your mom': the 300-day picture is easy to retell.",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 13,
+   "verbal_hook": 14,
+   "curiosity": 12,
+   "universal_identification": 10,
+   "originality": 8,
+   "microhook_capacity": 9,
+   "payoff": 9,
+   "educational_depth": 4,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 5
+  },
+  "penalties": [],
+  "total": 89
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "'Call your parents' videos are common (the Tail End)",
+   "change": "The proof is the 1990 anticipated-endings experiment and the ATUS data, not the usual calendar meme; the 300 is shown as a year that can't be filled"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "'Most of your time' is not measured for each person",
+   "change": "Hook says 'probably'; 10 days a year is introduced with 'Say'; the description says it is an example"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "The study section could feel like a lecture",
+   "change": "Marbles fall on the voice, a MOVING box arrives, marbles hop: every 2-3 s something changes"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "The hook is a statement without a number",
+   "change": "Frame 0 carries the emotion (Mom calling, ignored) and the denial arrives at 3.8 s"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "Three options in the study are hard to show",
+   "change": "Two tubes: family vs someone else (acquaintance + author together), exactly what the 35% means"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "Abstract data could look like a slide",
+   "change": "All data lives in objects: a real table emptied, 3D calendar tiles, marbles in glass, an hourglass"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "Too sentimental for an X-Ray channel",
+   "change": "Mint X-ray layer marks the counts (rings, year outline, scan line) and the calm documentary voice explains"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "Hourglass is a cliche",
+   "change": "Its top is hidden in the dark and only lit on 'Until it sees the end': the metaphor is the mechanism itself"
+  }
+ ],
+ "audience_simulation": "A 26-year-old who moved out feels caught by frame 0, argues with the hook through Jess, gets the 300-day picture, wonders why it didn't feel real, and gets the answer from the study; likely to comment their own number.",
+ "abandon_risks": [
+  "28-31 s brand sting (kept short, the hourglass keeps moving under it)",
+  "40-43 s box sliding while the voice sets up the condition"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "04_first_frame": "pass",
+  "05_first_second": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "17_audiovisual": "pass",
+  "18_sound": "pending",
+  "19_sync": "pending",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "22_technical": "pending",
+  "23_identity": "pass",
+  "24_final_editorial": "pending"
+ }
+}

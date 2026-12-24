@@ -1,0 +1,27 @@
+{
+ "lang": "en-us",
+ "tone": "awe",
+ "voice": "xr10",
+ "seed": 6401,
+ "sentences": [
+  ["You've probably already used up most of your time with your parents.", 0.35],
+  ["What? I'm twenty-six. They're fine!", 0.3, "jess"],
+  ["At fifteen, kids spend about four and a half hours a day with family.", 0.2],
+  ["Then you move out. And it crashes.", 0.3],
+  ["I see them on holidays!", 0.2, "jess"],
+  ["Say ten days a year. In thirty years, that's three hundred days.", 0.3],
+  ["[gasps] That's not even one year?!", 0.3, "jess"],
+  ["So why doesn't it feel that way?", 0.3, "jess"],
+  ["This is Stories X-Ray, where science explains everything.", 0.25],
+  ["Young people were asked who they'd spend free time with. Only 35 percent picked family.", 0.3],
+  ["Then they imagined moving across the country, alone, in a few weeks.", 0.25],
+  ["80 percent picked family.", 0.35],
+  ["Because time was running out.", 0.3, "jess"],
+  ["Your brain treats time with them as endless. Until it sees the end.", 0.4],
+  ["I'm calling my mom. [pause]", 0.1, "jess"]
+ ],
+ "cast": {"jess": "xr9"},
+ "max_gap": 0.35,
+ "max_pause": 0.45,
+ "tempo": 1.0
+}
