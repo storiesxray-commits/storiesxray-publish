@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "24/12 (owner): NOT in Blender. Remake in HyperFrames with real licensed footage + body-tracked X-ray (topics/REALISMO.md, last section), same script and voices. Turn 1 of 4 (xr063, xr064, xr062, xr061). Do not finish or schedule the Blender version.",
+ "hold_reason": "24/12 (owner): NOT in Blender. Remake in HyperFrames with real licensed footage + body-tracked X-ray (topics/REALISMO.md, last section), same script and voices. Turn 1 of 4 (xr063, xr064, xr062, xr061). Do not finish or schedule the Blender version. 24/12 01:30 (Cordoba): Blender render stopped halfway (letters and typewriter done, not used). Remake NOT started: falta acceso a filmaciones (pexels.com, pixabay.com and mixkit.co are refused by the cloud network settings, HTTP 403). Voices, script and timing are fine; sound.py and index.html are still cut to the Blender shots and must be redone.",
  "title": "Being left on read can stress you more than a no",
  "thumb_time": 44.6,
  "experiment": {
