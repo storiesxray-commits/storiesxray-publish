@@ -1,0 +1,82 @@
+{
+ "licence_check": "PENDING 24/12: the six item pages answered with a bot check, so the licence label of each page has not been read. Mixkit has free and restricted items. Do not publish until each page shows 'Stock Video Free License'.",
+ "clips": [
+  {
+   "name": "mother-cake",
+   "page": "https://mixkit.co/free-stock-video/grandmother-on-her-birthday-with-a-cake-with-candles-4781/",
+   "author": "",
+   "license": "",
+   "downloaded": "2026-12-24",
+   "shows": "a woman in her sixties alone with a birthday cake, then her grown son hugs her",
+   "used_for": "s01, s08, s19, s22 inside our window",
+   "timecodes": "0-5.4 s",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "mother-daughters",
+   "page": "https://mixkit.co/free-stock-video/mother-with-her-happy-daughters-4549/",
+   "author": "",
+   "license": "",
+   "downloaded": "2026-12-24",
+   "shows": "a mother hugging her daughters on a sofa",
+   "used_for": "s04 inside our window",
+   "timecodes": "3.4-8.3 s",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "jess-sofa",
+   "page": "https://mixkit.co/free-stock-video/woman-lying-on-a-sofa-sending-messages-on-her-cell-39788/",
+   "author": "",
+   "license": "",
+   "downloaded": "2026-12-24",
+   "shows": "a young woman lying on a sofa with her phone, smiling",
+   "used_for": "s03, s11, s18 (X-ray)",
+   "timecodes": "3.4-12.3 s",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "mover-box",
+   "page": "https://mixkit.co/free-stock-video/man-in-his-living-room-finishes-packing-a-box-to-31218/",
+   "author": "",
+   "license": "",
+   "downloaded": "2026-12-24",
+   "shows": "a young man packing and taping a box",
+   "used_for": "s06, s15",
+   "timecodes": "4.6-10.4 s",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "phone-hand",
+   "page": "https://mixkit.co/free-stock-video/chroma-on-a-smartphone-with-a-green-screen-background-42636/",
+   "author": "",
+   "license": "",
+   "downloaded": "2026-12-24",
+   "shows": "a hand holding a phone, two chroma keys",
+   "used_for": "s20 with our screen and our street",
+   "timecodes": "2.2-3.9 s",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "jess-call",
+   "page": "https://mixkit.co/free-stock-video/young-happy-woman-laughing-during-a-phone-call-39791/",
+   "author": "",
+   "license": "",
+   "downloaded": "2026-12-24",
+   "shows": "the same young woman laughing on a call",
+   "used_for": "s21",
+   "timecodes": "3.4-4.9 s",
+   "xray": false,
+   "warnings": []
+  }
+ ],
+ "mix": {
+  "real": 20,
+  "augmented": 20,
+  "ours": 60
+ }
+}

@@ -15,8 +15,7 @@
  "thumb_time": 52.9,
  "experiment": {
   "engine": "hyperframes",
-  "blender": true,
-  "engine_note": "Every shot is an animated Cycles clip (engine/blender/parents.py); HyperFrames cuts, captions v2, one Mint scan and the 3D sting",
+  "engine_note": "Own ray-traced worlds (engine/street) with licensed real takes inside the windows, X-ray building and brain, HyperFrames cut, captions v2",
   "universe": "X-Ray Everyday",
   "format": "lab",
   "lab_id": "H13",
@@ -26,7 +25,7 @@
   "duration_note": "Calm documentary pace (xr10), owner 23/12 allows slightly longer Shorts",
   "x01": "none",
   "hook_type": "quiet_dread_statement_over_evidence",
-  "technique": "A phone ringing 'Mom' that nobody answers; the family table in afternoon light emptied place by place as the light goes cold; thirty years of calendar tiles where only ten days a year glow and the 300 gather into one year they cannot fill; 100 marbles in two tubes (family 35 / someone else 65) that hop to 80 / 20 when a MOVING box arrives; an hourglass whose top stays in the dark until the light finds it almost empty; the phone called back and picked up",
+  "technique": "One lit window is one day with them; one tower is a year of 365 windows. A childhood tower is full; later towers have ten. X-ray finds the ten rooms, 300 lights from thirty towers fill one tower only to the 20th floor, a table of 100 phones shows 35 then 80, and the street seen inside her brain ends at a morning sea",
   "loop": true,
   "cta": "none",
   "voice": "xr10",
@@ -37,12 +36,22 @@
   ],
   "multi_voice": true,
   "voice_tempo": 1.0,
-  "opening": "phone_ringing_mom_on_kitchen_table",
-  "ending": "calling_mom_phone_picked_up",
+  "opening": "real_mother_alone_with_cake_in_a_lit_window_then_a_street_of_years",
+  "ending": "call_connects_one_more_window_lights",
   "brand_line": "This is Stories X-Ray, where science explains everything.",
   "brand_line_family": "científica",
   "brand_position": "mid",
-  "brand_sting_variant": "A"
+  "brand_sting_variant": "A",
+  "footage": true,
+  "subject": "number",
+  "caption_look": {
+   "line": "scale",
+   "key": "pop",
+   "key2": "lift",
+   "big": "grow",
+   "num": "count",
+   "exit": "fade"
+  }
  },
  "description": "Most of the hours you'll ever spend with your parents probably happened before you turned 18.\n\nUS time-use surveys put it at about 4 and a half hours a day with family at age 15. After people move out, family time drops hard and it doesn't come back. The rest is arithmetic: ten days a year for thirty years is 300 days. Less than one year, total.\n\nSo why doesn't that feel urgent? Psychologists Barbara Fredrickson and Laura Carstensen asked young people who they'd rather spend free time with: someone from their immediate family, a new acquaintance, or an author they'd read. 35% picked family. Then they were asked to imagine moving across the country alone in a few weeks, and 80% picked family. When time feels open-ended we chase new things. When we can see an ending, we go back to the people we love.\n\nThe ten days a year is an example, not a measurement. Your number is yours to count.\n\nSources:\nhttps://ourworldindata.org/who-do-americans-spend-time-with-over-their-lives\nhttps://www.visualcapitalist.com/who-americans-spend-their-time-with/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3155996\n\n#parents #family #psychology #time",
  "tags": [
@@ -130,7 +139,8 @@
  },
  "brand_sting": {
   "blender": "A",
-  "dur": 3.28
+  "at": 27.95,
+  "dur": 3.3
  },
  "thumbnail": {
   "time": 52.9,

@@ -5,3 +5,4 @@ __pycache__/
 *.tmp.mp4
 site/
 indexnow.json
+videos/xr064-time-with-parents/hyperframes/*.mp4
