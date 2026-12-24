@@ -1,11 +1,87 @@
-{"mix": {"real": 28.4, "augmented": 34.6, "ours": 37.0},
+{
+ "mix": {
+  "real": 27.1,
+  "augmented": 35.7,
+  "ours": 37.3
+ },
  "note": "Raw and graded clips are not in this repo (licence): download again from the page, then plates.py. Real = plain takes; augmented = real takes with our traffic light, X-ray, wiper, removed motorcycle; ours = eye, prints, transparencies, drops.",
  "clips": [
- {"name": "34562", "page": "https://mixkit.co/free-stock-video/two-avenues-with-many-cars-traveling-at-night-34562/", "author": "Mixkit (no author shown)", "license": "Mixkit Stock Video Free License", "downloaded": "2026-12-24", "shows": "night traffic seen from above, a motorcycle with its headlight on among the cars", "used_for": "s01 s02 s04b s06 s07 s11 s16 s18 s24 s28, prints", "xray": false, "warnings": []},
- {"name": "2013", "page": "https://mixkit.co/free-stock-video/crosswalk-at-night-2013/", "author": "Mixkit (no author shown)", "license": "Mixkit Stock Video Free License", "downloaded": "2026-12-24", "shows": "night crossing with a traffic light, cyclists, a motorcycle passing close", "used_for": "traffic light of s01/s02, s05, s25a, drops", "xray": false, "warnings": []},
- {"name": "39930", "page": "https://mixkit.co/free-stock-video/motorcyclist-going-down-a-road-seen-from-the-front-39930/", "author": "Mixkit (no author shown)", "license": "Mixkit Stock Video Free License", "downloaded": "2026-12-24", "shows": "rider from the front, headlight on", "used_for": "s09 s10 s23 s29", "xray": false, "warnings": []},
- {"name": "39928", "page": "https://mixkit.co/free-stock-video/a-motorcycle-driven-by-a-man-39928/", "author": "Mixkit (no author shown)", "license": "Mixkit Stock Video Free License", "downloaded": "2026-12-24", "shows": "close-up of a motorcycle headlight", "used_for": "s08", "xray": false, "warnings": []},
- {"name": "42039", "page": "https://mixkit.co/free-stock-video/view-from-inside-a-car-in-night-traffic-42039/", "author": "Mixkit (no author shown)", "license": "Mixkit Stock Video Free License", "downloaded": "2026-12-24", "shows": "driver's view at night", "used_for": "s04a s27, drops", "xray": false, "warnings": []},
- {"name": "2846", "page": "https://mixkit.co/free-stock-video/window-on-a-rainy-day-2846/", "author": "Mixkit (no author shown)", "license": "Mixkit Stock Video Free License", "downloaded": "2026-12-24", "shows": "rain on glass with a red light behind", "used_for": "s19", "xray": false, "warnings": []},
- {"name": "4343", "page": "https://mixkit.co/free-stock-video/traffic-in-a-crossroads-4343/", "author": "Mixkit (no author shown)", "license": "Mixkit Stock Video Free License", "downloaded": "2026-12-24", "shows": "city crossing from above by day", "used_for": "s25b, drops", "xray": false, "warnings": []},
- {"name": "4331", "page": "https://mixkit.co/free-stock-video/traffic-on-a-rainy-night-4331/", "author": "Mixkit (no author shown)", "license": "Mixkit Stock Video Free License", "downloaded": "2026-12-24", "shows": "yellow taxi on a wet street", "used_for": "drops", "xray": false, "warnings": []}]}
+  {
+   "name": "34562",
+   "page": "https://mixkit.co/free-stock-video/two-avenues-with-many-cars-traveling-at-night-34562/",
+   "author": "Mixkit (no author shown)",
+   "license": "Mixkit Stock Video Free License (label read on the item page, 24/12/2026)",
+   "downloaded": "2026-12-24",
+   "shows": "night traffic seen from above, a motorcycle with its headlight on among the cars",
+   "used_for": "s01 s02 s04b s06 s07 s11 s16 s18 s24 s28, prints",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "2013",
+   "page": "https://mixkit.co/free-stock-video/crosswalk-at-night-2013/",
+   "author": "Mixkit (no author shown)",
+   "license": "Mixkit Stock Video Free License (label read on the item page, 24/12/2026)",
+   "downloaded": "2026-12-24",
+   "shows": "night crossing with a traffic light, cyclists, a motorcycle passing close",
+   "used_for": "traffic light of s01/s02, s05, s25a, drops",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "39930",
+   "page": "https://mixkit.co/free-stock-video/motorcyclist-going-down-a-road-seen-from-the-front-39930/",
+   "author": "Mixkit (no author shown)",
+   "license": "Mixkit Stock Video Free License (label read on the item page, 24/12/2026)",
+   "downloaded": "2026-12-24",
+   "shows": "rider from the front, headlight on",
+   "used_for": "s09 s10 s23 s29",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "39928",
+   "page": "https://mixkit.co/free-stock-video/a-motorcycle-driven-by-a-man-39928/",
+   "author": "Mixkit (no author shown)",
+   "license": "Mixkit Stock Video Free License (label read on the item page, 24/12/2026)",
+   "downloaded": "2026-12-24",
+   "shows": "close-up of a motorcycle headlight",
+   "used_for": "s08",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "42039",
+   "page": "https://mixkit.co/free-stock-video/view-from-inside-a-car-in-night-traffic-42039/",
+   "author": "Mixkit (no author shown)",
+   "license": "Mixkit Stock Video Free License (label read on the item page, 24/12/2026)",
+   "downloaded": "2026-12-24",
+   "shows": "driver's view at night",
+   "used_for": "s04a s27, drops",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "2846",
+   "page": "https://mixkit.co/free-stock-video/window-on-a-rainy-day-2846/",
+   "author": "Mixkit (no author shown)",
+   "license": "Mixkit Stock Video Free License (label read on the item page, 24/12/2026)",
+   "downloaded": "2026-12-24",
+   "shows": "rain on glass with a red light behind",
+   "used_for": "s19",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "4343",
+   "page": "https://mixkit.co/free-stock-video/traffic-in-a-crossroads-4343/",
+   "author": "Mixkit (no author shown)",
+   "license": "Mixkit Stock Video Free License (label read on the item page, 24/12/2026)",
+   "downloaded": "2026-12-24",
+   "shows": "city crossing from above by day",
+   "used_for": "drops (s20)",
+   "xray": false,
+   "warnings": []
+  }
+ ]
+}

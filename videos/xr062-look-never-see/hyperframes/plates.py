@@ -319,7 +319,7 @@ def lens(n):
     if n not in LM:
         v, u = np.mgrid[0:n, 0:n].astype(np.float32); u = (u + .5) / n * 2 - 1; v = (v + .5) / n * 2 - 1; r = np.hypot(u, v); k = .60 + .38 * r ** 3; LM[n] = (u, v, r, -u * k, -v * k)
     return LM[n]
-SCN = {"car": ("34562", (0, 0, 1080, 1080)), "bike": ("39930", (140, 260, 820, 1000)), "bikew": ("39930", (0, 330, 1080, 1330)), "cyc": ("2013", (576, 810, 1094, 1094)), "taxi": ("4331", (300, 0, 900, 720)), "zeb": ("4343", (1300, 300, 1400, 1400)), "drv": ("42039", (1500, 700, 1100, 900)), "red": ("2013", (882, 297, 504, 504))}
+SCN = {"car": ("34562", (0, 0, 1080, 1080)), "bike": ("39930", (140, 260, 820, 1000)), "bikew": ("39930", (0, 330, 1080, 1330)), "cyc": ("2013", (576, 810, 1094, 1094)), "zeb": ("4343", (1300, 300, 1400, 1400)), "drv": ("42039", (1500, 700, 1100, 900)), "red": ("2013", (882, 297, 504, 504))}
 CF = {}
 T0 = {"cyc": 11.6, "red": 7.0, "drv": 1.0, "taxi": 5.75, "zeb": 2.0}; TN = {"taxi": 34, "zeb": 90, "cyc": 66}; EX = {"bike": .95, "bikew": .95, "zeb": .50, "taxi": 1.6}
 def scene(k, t):
@@ -338,7 +338,7 @@ def drop(X, x, y, r, k, t, ph=0.0, lit=1.0, st=1.0, alpha=1.0, res=None):
 def glass(t, dim=1.0):
     f = cv2.resize(at("34562", .4 + (t % 6)), (180, 320), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; f = np.clip((f - .25) * 1.7, 0, 1) + f * .25; k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)).astype(np.float32); f = cv2.filter2D(f, -1, k / k.sum()); return cv2.resize(cv2.GaussianBlur(f, (0, 0), 3), (W, H), interpolation=cv2.INTER_CUBIC) * .50 * dim + np.float32([.020, .016, .012])
 def field(seed=11, n=430):
-    r = np.random.default_rng(seed); L = []; ks = ["car", "zeb", "cyc", "taxi", "drv", "red"]
+    r = np.random.default_rng(seed); L = []; ks = ["car", "zeb", "cyc", "car", "drv", "red"]
     while len(L) < n:
         rad = float(np.clip(r.pareto(1.9) * 16 + 13, 13, 92)); x, y = r.uniform(-20, W + 20), r.uniform(-30, H + 30)
         if all((x - q[0]) ** 2 + (y - q[1]) ** 2 > (rad + q[2]) ** 2 * .92 for q in L): L.append((x, y, rad, ks[int(r.integers(6))], r.uniform(0, 6.28), r.uniform(0, 1), r.uniform(0, 1)))
