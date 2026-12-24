@@ -427,7 +427,7 @@
         const caps = /[A-Z]{2,}/.test(d) && d === d.toUpperCase(); if (caps && !ACR.has(d.replace(/[^A-Z0-9]/g, ""))) d = d.toLowerCase();   // shouted words go lower case in celeste; acronyms (DNA, CEO...) keep their capitals
         const n = norm(d), num = /\d/.test(d), isBig = big.has(n) || big.has(norm(w.w)), isKey = isBig || num || keys.has(n) || keys.has(norm(w.w)) || caps;
         const len = cur.map((x) => x.d).join(" ").length + d.length;
-        if (cur.length && (len > (opt.chars || 26) || cur.length >= 4 || isBig)) flush();
+        if (cur.length && (len > (opt.chars || 26) || cur.length >= (opt.words || 4) || isBig || (opt.words && opt.cuts && opt.cuts.some((k) => k > cur[cur.length - 1].s + .05 && k <= w.s + .15)))) flush();   // opt.words: longer phrases, and a phrase never starts on one shot to end on the next
         const f = fx[w.w] || fx[n] || {};
         const nd = num ? d.replace(/[^\d]/g, "") : null, again = num && seenNum.has(nd); if (num) seenNum.add(nd);   // a number animates only the first time it is said
         let kf = f.key || look.key; if (isKey && !isBig && !num && !f.key && look.key2 && look.key2 !== "none") { kf = kIdx % 2 ? look.key2 : look.key; } if (isKey && !isBig && !num) kIdx++;

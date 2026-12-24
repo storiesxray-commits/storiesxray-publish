@@ -1,6 +1,8 @@
 # xr066 "The Moment That Stays": skin and cloth for the hugs, dusk city behind Mia's call, glass marbles on glass for the study, one drop that nearly falls.
 # Gold (joy) is one warm swell, the same everywhere; blue (sadness) is one thin high note. Music: a slow lullaby in minor that turns major on "They might just want".
-MUSIC.update(tension_start=20.0, tension_len=42.0, resolve=93.0, dip=54.95, dip_w=1.25, gain=.80, sfx_duck=1.0, sting_gain=.62, motif=dict(start=0.0, bpm=54, minor=[220.0, 329.63, 440.0, 392.0, 329.63, 261.63], major=[220.0, 329.63, 440.0, 554.37, 440.0, 329.63], gain=.13))
+MUSIC.update(tension_start=20.0, tension_len=42.0, resolve=93.0, dip=54.95, dip_w=1.25, gain=1.35, sfx_duck=1.0, sting_gain=.62, motif=dict(start=0.0, bpm=54, minor=[220.0, 329.63, 440.0, 392.0, 329.63, 261.63], major=[220.0, 329.63, 440.0, 554.37, 440.0, 329.63], gain=.13))
+_put = put
+def put(x, at, g=.01, *a, **k): return _put(x, at, g * 1.35, *a, **k)
 def cloth(d=.4): t = t_(d); return bp(rng.standard_normal(len(t)), 450, 3200) * np.sin(np.pi * t / d) ** 2 * (.65 + .35 * np.sin(2 * np.pi * 7 * t))
 def room(d, g=.35): return under(d) * g
 def dusk(d): t = t_(d); return (lp(rng.standard_normal(len(t)), 260, 3) * 2.2 + bp(rng.standard_normal(len(t)), 500, 1500) * .10) * env(d, .18, .2)
@@ -47,17 +49,17 @@ put(garden(1.7), 49.8, .009); put(roll(1.55, 820, 860), 51.5, .026, pan=-.3); pu
 # 12. Mia asks; the hill; the name
 put(dusk(1.85), 55.9, .010); put(wind(4.9), 57.75, .018)
 # 13. they close round the bowed head, gently
-put(roll(3.3, 420, 380), 62.7, .014)
+put(roll(3.3, 420, 380), 62.7, .009)
 for k in range(46): put(clink(), 64.3 + 2.0 * (k / 45.), .0042 + .002 * rng.random(), pan=.5 * np.sin(k * 1.7))
 put(gold(1.8), 65.1, .012)
 # 14. keep going / wait
 put(room(2.4), 67.1, .007); put(whoosh(.7), 68.65, .020, pan=-.4); put(crowd(.8), 68.8, .014)
 put(hum2(3.8), 69.5, .003); put(sweep(330, 196, 1.5), 69.55, .010); put(drip(420), 71.06, .040); put(gold(1.9), 71.45, .020)
 # 15. home
-put(dusk(1.95), 73.35, .010); put(room(2.3), 75.3, .008); put(cloth(.7), 75.4, .022); put(cloth(.6), 76.5, .018)
+put(dusk(1.95), 73.35, .010); put(room(2.3), 75.3, .008); put(cloth(.7), 75.4, .022); put(cloth(.5), 76.2, .012)
 put(room(2.3), 77.65, .008); put(cloth(.8), 77.8, .014); put(scan(1.1), 78.6, .018); put(gold(1.2), 78.75, .012); put(bluen(1.0), 79.1, .0042)
 # 16. one place, two times
-put(wind(5.0), 79.9, .015); put(gold(1.6), 80.35, .016); put(scan(.75), 82.2, .024); put(bluen(1.9), 82.45, .0050); put(scan(.65), 84.28, .022); put(gold(.8), 84.35, .016)
+put(wind(5.0), 79.9, .015); put(gold(1.6), 80.35, .016); put(scan(.75), 82.2, .024); put(bluen(1.9), 82.45, .0050); put(scan(.60), 84.12, .013); put(gold(.8), 84.72, .012)
 put(dusk(2.15), 84.95, .009); put(bluen(1.4), 85.6, .0035)
 put(wind(5.6), 87.1, .013); put(cloth(.7), 88.2, .016); put(gold(1.6), 88.85, .014); put(bluen(1.8), 89.55, .0046)
 put(garden(2.5), 92.7, .010); put(cloth(.7), 92.9, .016); put(wind(2.7), 95.2, .010); put(cloth(.6), 95.5, .014); put(gold(1.4), 96.75, .016)

@@ -144,7 +144,7 @@ def f31():                                                         # one place, 
         if 82.2<t<84.95:
             b=win(S[j],hS[j],1.06,lc); gr=cv2.cvtColor(cv2.cvtColor(b,cv2.COLOR_BGR2GRAY),cv2.COLOR_GRAY2BGR); b=cv2.addWeighted(b,.38,gr,.62,0).astype(np.float32); b=np.uint8(np.clip(b*np.float32([1.13,1.0,.84]),0,255)); m=np.clip((np.arange(W)-xl)/22,0,1).astype(np.float32)[None,:]*np.ones((H,1),np.float32); a=twin(a,b,m); a=mline(a,x=xl,k=.95*min(1,sm(82.2,82.3,t))*(1 if -60<xl<1140 else 0))
         yield t,a
-def f34(): yield from hug('r34',92.7,(300,900,420,500),[(470,1120,300,.9,.2)],None,lambda t:.85*sm(93.3,94.0,t),None,93.6)
+def f34(): yield from hug('r34',92.7,(300,900,420,500),[(430,1330,290,.9,.2)],None,lambda t:.85*sm(93.3,94.0,t),None,93.6)
 ALL=dict(f05=f05,f09=f09,f10=f10,f13=f13,f26=f26,f30=f30,f31=f31,f33=f33,f34=f34,f35=f35)
 if __name__=='__main__':
     st=[float(x) for x in sys.argv[sys.argv.index('--stills')+1].split(',')] if '--stills' in sys.argv else None
