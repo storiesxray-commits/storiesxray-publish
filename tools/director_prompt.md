@@ -17,6 +17,10 @@ Work in this order:
 6. TRY TO BREAK IT: where would a bored person swipe away? which shot could look cheap, fake, like stock footage or like a template? which picture says something the source does not?
    Fix the plan, then list what you fixed.
 
+BAR TO BEAT (owner 24/12/2026: loved xr063, wants every new one better): watch videos/xr063-left-on-read/plan.py and its treatment. In the shot list: every phrase shows
+   what it says on its key word; one person per character for the whole film; no stretch longer than 8 s without a real person or place; cuts land on a gesture or a key word;
+   the same own set at most 3 times. Before the shot list, retell the script in your own words after ONE reading and flag every line a newcomer would not get.
+
 Be concrete enough that another person could shoot it. Never invent facts. No confirmation questions: decide.
 Write videos/{ID}/treatment.json (English): {"about", "subject", "why_this_form", "treatments": [3 x {"name","idea","frame0","first_2_5s","way_in","memorable_image","ending","risk","scores":{6 keys}}],
 "chosen": name, "stolen_from_others": [], "shots": [{"id","t0","t1","words","kind","see","sound","music","transition","search","fallback"}], "mix": {"real","augmented","ours"}, "attacks": [{"problem","fix"}], "directed_by": "independent agent"}
