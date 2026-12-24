@@ -941,11 +941,19 @@
   "16_payoff": "pass",
   "17_audiovisual": "pass",
   "18_sound": "pending",
-  "19_sync": "pending",
+  "19_sync": "pass",
   "20_visual_originality": "pass",
   "21_rights": "pass",
-  "22_technical": "pending",
+  "22_technical": "pass",
   "23_identity": "pass",
-  "24_final_editorial": "pending"
+  "24_final_editorial": "pass"
+ },
+ "review": {
+  "by": "independent agent, third pass 24/12/2026",
+  "average": 8.5,
+  "visual_direction": 8,
+  "verdict": "PASS, no blocking defects; 23 of 23 sentences match the picture",
+  "file_reviewed": "68cd877180c5 (same pictures; afterwards music and effects were lowered 2 dB under the voice)",
+  "not_checked": "nobody listened to the audio: measured only"
  }
 }

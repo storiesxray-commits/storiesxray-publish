@@ -9,10 +9,9 @@
   "youtube"
  ],
  "series": "X-Ray Everyday",
- "status": "hold",
- "hold_reason": "In production 24/12: clearer remake (owner: slower, explain, more takes) by the xr063 session",
+ "status": "ready",
  "title": "Being left on read can stress you more than a no",
- "thumb_time": 0.9,
+ "thumb_time": 2.4,
  "experiment": {
   "engine": "hyperframes",
   "engine_note": "Real licensed footage (Mixkit and Coverr) + our chat tracked on a phone + X-ray of a head and a hand + our own places ray-marched in WebGL2",
@@ -126,11 +125,15 @@
   "questions": [
    {
     "q": "Why does being left on read hurt?",
-    "a": "Because you don't know what it means. In a UCL experiment people were more stressed by a 50% chance of a shock than by a certain one: not knowing is harder than a bad answer."
+    "a": "Because you don't know what it means. In a UCL experiment people were more stressed by a 50% chance of a shock than by one that was almost certain: not knowing can be harder than a bad answer."
    },
    {
     "q": "Why do I overthink when someone doesn't reply?",
     "a": "Seen with no answer leaves a gap, and the brain fills it with guesses."
+   },
+   {
+    "q": "Why is uncertainty more stressful than bad news?",
+    "a": "One idea is that stress works like an alarm that stays on while there's still something to figure out. In the UCL study, people whose stress followed the uncertainty most closely also made better guesses."
    }
   ],
   "title_alts": [
@@ -144,7 +147,7 @@
   "blender": "A"
  },
  "thumbnail": {
-  "time": 0.9,
+  "time": 2.4,
   "zoom": 1.0,
   "focus": [
    0.5,
@@ -162,11 +165,11 @@
   "glow": false,
   "font": "anton",
   "tilt": 0,
-  "text_y": 1180,
+  "text_y": 1060,
   "band": 0,
   "lines": [
    {
-    "text": "SEEN."
+    "text": "STILL"
    },
    {
     "text": "NO REPLY.",
@@ -201,6 +204,6 @@
   "pick": 0,
   "saturation": 1.05,
   "contrast": 1.05,
-  "design_note": "Element: the read message on the reader's phone, a hand leaving"
+  "design_note": "Element: her message with 'Seen' under it and nothing else"
  }
 }

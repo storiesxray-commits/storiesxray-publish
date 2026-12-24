@@ -28,7 +28,7 @@ def lap(x):
     return float(np.var(x[1:-1, 1:-1] * 4 - x[:-2, 1:-1] - x[2:, 1:-1] - x[1:-1, :-2] - x[1:-1, 2:]))
 
 def audit(src, cuts=(), windows=()):
-    """windows: planned transitions [(start_s, end_s)] (declared dissolves, the brand sting clip): exposure checks skip them."""
+    """windows: planned transitions [(start_s, end_s)] (declared dissolves, the brand sting clip): exposure and sharpness checks skip them (a logo that fades out changes both)."""
     fr, miss, fps = load(src); n = len(fr); fails = []
     if miss: fails.append(f"missing_frames: {miss[:10]}{'…' if len(miss) > 10 else ''}")
     fr32 = lambda i: fr[i].astype(np.float32); p99 = np.array([np.percentile(f, 99) for f in fr]) / 255   # a real black frame has no bright content at all
@@ -43,7 +43,7 @@ def audit(src, cuts=(), windows=()):
         if lum[i] < 0.02 and p99[i] < 0.1 and not near(i): fails.append(f"black_frame at {t:.2f}s")
         if 0 < i < n - 1 and not near(i):
             nb = (sharp[i - 1] + sharp[i + 1]) / 2
-            if nb > 20 and sharp[i] < 0.45 * nb: fails.append(f"soft_frame at {t:.2f}s (sharpness {sharp[i]:.0f} vs {nb:.0f})")
+            if nb > 20 and sharp[i] < 0.45 * nb and not in_tr(i): fails.append(f"soft_frame at {t:.2f}s (sharpness {sharp[i]:.0f} vs {nb:.0f})")
             if abs(lum[i] - lum[i - 1]) > 0.12 * max(lum[i - 1], 0.05) and not in_tr(i): fails.append(f"exposure_jump at {t:.2f}s")
     run = 0
     for i in range(1, n):

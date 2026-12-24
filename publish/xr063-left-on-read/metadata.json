@@ -1,0 +1,211 @@
+{
+  "render_style": "hyperframes",
+  "language": "en-US",
+  "category": "Education",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
+  ],
+  "series": "X-Ray Everyday",
+  "status": "ready",
+  "title": "Being left on read can stress you more than a no",
+  "experiment": {
+    "engine": "hyperframes",
+    "engine_note": "Real licensed footage (Mixkit and Coverr) + our chat tracked on a phone + X-ray of a head and a hand + our own places ray-marched in WebGL2",
+    "universe": "X-Ray Everyday",
+    "format": "lab",
+    "lab_id": "H12",
+    "topic_type": "social-anxiety",
+    "duration_bucket": "long",
+    "duration_s": 85.17,
+    "duration_note": "Calm pace, owner 23/12 allows slightly longer Shorts",
+    "x01": "none",
+    "hook_type": "everyday_dread_over_evidence",
+    "technique": "One phone and one chat from the sender's side; each phrase shows what it says; a rock that opens and a rock that will not; a hand and two heads seen through; stones falling into the gap",
+    "loop": true,
+    "cta": "none",
+    "voice": "xr10",
+    "tone": "awe",
+    "voices": [
+      "xr10",
+      "xr2"
+    ],
+    "multi_voice": true,
+    "voice_tempo": 1.0,
+    "opening": "phone_seen_dots_stop",
+    "ending": "slow push into the empty gap",
+    "brand_line": "This is Stories X-Ray. Now, back to your phone.",
+    "brand_line_family": "promesa",
+    "brand_position": "pre_payoff",
+    "brand_sting_variant": "A",
+    "caption_look": {
+      "line": "focus",
+      "key": "pop",
+      "key2": "underline",
+      "big": "stack",
+      "num": "drop",
+      "exit": "blur"
+    },
+    "footage": true,
+    "subject": "social",
+    "why_this_form": "The feeling is real footage, the study is its own game (rocks on a screen), and the X-ray opens everything except the one thing she wants to know"
+  },
+  "description": "Left on read. Two words under your message and suddenly you're rereading everything you've said since Tuesday.\n\nThere's a reason it eats at you. In a University College London experiment, people looked at rocks on a screen, and any rock could hide a snake. Snake meant a real shock on the hand. They were most stressed when they had a 50% chance of getting an electric shock. More than when the shock was almost certain. One idea is that stress is a kind of alarm that stays on while there's still something to figure out. A sure bad thing, the brain can put down. A maybe, it keeps holding.\n\n\"Seen\" and no answer is that maybe. So you fill in the rest yourself, and you're rarely kind about it. Another team followed 214 people for a week and found that unanswered messages went along with feeling less in control and less like you belong.\n\nHonestly, \"can't talk now, call you later\" might be the nicest text you can send someone.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4820542\nhttps://www.ucl.ac.uk/news/2016/mar/uncertainty-can-cause-more-stress-inevitable-pain\nhttps://www.tandfonline.com/doi/abs/10.1080/15213269.2022.2101008\n\n#leftonread #anxiety #psychology #texting",
+  "tags": [
+    "left on read",
+    "why does being left on read hurt",
+    "seen no reply",
+    "texting anxiety",
+    "uncertainty and stress",
+    "overthinking texts",
+    "UCL uncertainty study",
+    "read receipts",
+    "X-Ray Everyday",
+    "why no reply hurts"
+  ],
+  "pinned_comment": "The wild part of that study: people were calmer when the shock was almost certain than when it was a coin flip.",
+  "caption_instagram": "Seen 11:42 PM. No reply. Your brain writes the rest. #leftonread #overthinking",
+  "human_angle": "It links the most ordinary modern dread, 'Seen' with no answer, to a lab experiment about electric shocks, and shows that what hurts isn't rejection but not knowing. It refuses the comforting ending: you don't know, and that's the point.",
+  "promise_check": "0:00 the message is seen and nobody replies; 0:13 a clear no might stress you less; 0:17-0:46 the study, step by step; 0:46 why it happens; 1:05 why Seen works like the 50-50.",
+  "sources": [
+    {
+      "title": "de Berker et al. (2016), Nature Communications: stress tracks uncertainty, which peaks at a 50% chance of a shock (45 adults)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4820542"
+    },
+    {
+      "title": "University College London: a 50% chance of a shock was the most stressful, 0% and 100% the least",
+      "url": "https://www.ucl.ac.uk/news/2016/mar/uncertainty-can-cause-more-stress-inevitable-pain"
+    },
+    {
+      "title": "Media Psychology: one week, 214 people; unanswered messages went with lower belonging, self-esteem and control",
+      "url": "https://www.tandfonline.com/doi/abs/10.1080/15213269.2022.2101008"
+    }
+  ],
+  "sensitive_review": "Everyday anxiety, not a diagnosis: no advice, no clinical terms. The shock is shown only as a line of light in an X-ray of a hand, nobody in pain. The people in the footage are never said to have a condition. The step from the lab to texting is worded as 'might' and 'your 50-50' (an analogy); 'stress is an alarm' is said as 'one idea'.",
+  "qa_words_ok": [
+    "leftonread",
+    "berker"
+  ],
+  "writing": {
+    "title_form": "oración",
+    "desc_form": "(f) comentario del canal al final",
+    "desc_len": "media",
+    "pinned_type": "dato"
+  },
+  "brand": {
+    "score": 94,
+    "x01": "none",
+    "narrator": "xr10",
+    "voices": {
+      "narrator": "xr10",
+      "maya": "xr2"
+    },
+    "palette": "warm desk lamp for the reader, cold night for the sender, amber desert for the study, mint X-ray",
+    "score_detail": {
+      "novelty": 4
+    }
+  },
+  "everyday": {
+    "concept": "'Seen' without an answer is uncertainty, and uncertainty is more stressful than a certain bad outcome (50% vs 100% shock).",
+    "question": "Why does being left on read hurt so much?",
+    "phenomenon": "Uncertainty and stress",
+    "evidence": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4820542",
+      "https://www.ucl.ac.uk/news/2016/mar/uncertainty-can-cause-more-stress-inevitable-pain"
+    ],
+    "closing_line": "The blank.",
+    "human_angle": "Not the answer. The blank."
+  },
+  "seo": {
+    "keyword": "left on read",
+    "playlist": "X-Ray Everyday: your brain vs everyday life",
+    "questions": [
+      {
+        "q": "Why does being left on read hurt?",
+        "a": "Because you don't know what it means. In a UCL experiment people were more stressed by a 50% chance of a shock than by one that was almost certain: not knowing can be harder than a bad answer."
+      },
+      {
+        "q": "Why do I overthink when someone doesn't reply?",
+        "a": "Seen with no answer leaves a gap, and the brain fills it with guesses."
+      },
+      {
+        "q": "Why is uncertainty more stressful than bad news?",
+        "a": "One idea is that stress works like an alarm that stays on while there's still something to figure out. In the UCL study, people whose stress followed the uncertainty most closely also made better guesses."
+      }
+    ],
+    "title_alts": [
+      "Seen 11:42 PM. No reply.",
+      "why a clear no hurts less than silence"
+    ]
+  },
+  "brand_sting": {
+    "at": 60.057,
+    "dur": 2.72,
+    "blender": "A"
+  },
+  "thumbnail": {
+    "time": 2.4,
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "protect": [
+      60,
+      300,
+      900,
+      1000
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "glow": false,
+    "font": "anton",
+    "tilt": 0,
+    "text_y": 1060,
+    "band": 0,
+    "lines": [
+      {
+        "text": "STILL"
+      },
+      {
+        "text": "NO REPLY.",
+        "color": "#86E8DB"
+      }
+    ],
+    "variants": [
+      {},
+      {
+        "lines": [
+          {
+            "text": "LEFT ON"
+          },
+          {
+            "text": "READ",
+            "color": "#86E8DB"
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "text": "THEY"
+          },
+          {
+            "text": "SAW IT",
+            "color": "#86E8DB"
+          }
+        ]
+      }
+    ],
+    "pick": 0,
+    "saturation": 1.05,
+    "contrast": 1.05,
+    "design_note": "Element: her message with 'Seen' under it and nothing else"
+  },
+  "id": "xr063-left-on-read",
+  "duration_s": 85.2,
+  "publish_time_local": "19:18"
+}

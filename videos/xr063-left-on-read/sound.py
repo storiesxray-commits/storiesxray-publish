@@ -1,6 +1,6 @@
 # xr063: her phone on a night desk (a soft pop for "Seen", typing dots that stop), her night room, a clock, a dry
 # desert that lives in a monitor, a wall that drops stones. Music: a slow open question in minor, silence before the answer, major on "you don't know".
-MUSIC.update(tension_start=6.0, tension_len=49.0, resolve=78.5, dip=39.3, dip_w=0.42, gain=.86, motif=dict(start=0.0, bpm=58, minor=[220.0, 329.63, 261.63, 329.63, 196.0, 293.66, 246.94, 293.66], major=[220.0, 329.63, 277.18, 329.63], gain=.09))
+MUSIC.update(tension_start=6.0, tension_len=49.0, resolve=78.5, dip=39.3, dip_w=0.42, gain=.70, motif=dict(start=0.0, bpm=58, minor=[220.0, 329.63, 261.63, 329.63, 196.0, 293.66, 246.94, 293.66], major=[220.0, 329.63, 277.18, 329.63], gain=.09))
 def air(d, g=.35): return under(d) * g
 def cloth(d=.35): t = t_(d); return bp(rng.standard_normal(len(t)), 500, 3800) * np.sin(np.pi * t / d) ** 2 * (.6 + .4 * np.sin(2 * np.pi * 9 * t))
 def step(): t = t_(.22); return lp(rng.standard_normal(len(t)), 260) * np.exp(-t * 26) * 2 + .5 * np.sin(2 * np.pi * 72 * t) * np.exp(-t * 24)
@@ -11,7 +11,7 @@ def beads(d=1.0, r=26): t = t_(d); y = np.zeros(len(t)); [y.__iadd__(np.where(t 
 def wind(d): t = t_(d); return bp(rng.standard_normal(len(t)), 180, 900) * (.6 + .4 * np.sin(2 * np.pi * .31 * t + 1)) * env(d, .4, .3)
 def pop(f=1500): t = t_(.07); return np.sin(2 * np.pi * (f + 900 * t / .07) * t) * np.exp(-t * 55)
 _put = put; LATE = 1.337      # the volunteers' job was added at 21.5 s: everything after it moves together
-def put(x, at, *a, **k): return _put(x, at + (LATE if at > 21.4 else 0), *a, **k)
+def put(x, at, g=.01, *a, **k): return _put(x, at + (LATE if at > 21.4 else 0), g * .80, *a, **k)      # everything a little under the voice
 def zaps(a, b, g=.007, step=.062): [put(bp(rng.standard_normal(int(SR * .05)), 1800, 7000)[:len(t_(.05))] * np.exp(-t_(.05) * 60), a + k * step, g + .003 * (k % 3 == 0)) for k in range(int((b - a) / step))]; put(hum(b - a), a, .005)
 # her phone goes down, "Seen", the dots start and stop
 put(air(2.7), 0, .010); put(cloth(.3), 0.0, .018); put(thump(120, .16), .26, .09); put(click(900, .05), .26, .05); put(pop(), .32, .030); [put(tick(k % 2 == 0), 1.32 + k * .16, .006) for k in range(5)]; put(sweep(520, 300, .2), 2.03, .008)
