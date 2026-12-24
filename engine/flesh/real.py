@@ -61,14 +61,59 @@ def s05r():   # the hand slides away; the mint line opens the belly: baby, cord,
     for i,f in enumerate(A):
         t=i/30; x=np.clip((f.astype(np.float32)*.20)*np.float32([.72,.62,1.05])+np.float32([8,8,26]),0,255); b=cv2.imread(f'{FL}/baby_{min(i,101):03d}.png',-1).astype(np.float32); k=1.22; S=np.float32([[k,0,P[i,0]-315*k-10],[0,k,P[i,1]-470*k+30]]); rgb=cv2.warpAffine(b[...,:3],S,(W,H),flags=cv2.INTER_CUBIC); a=cv2.warpAffine(b[...,3],S,(W,H),flags=cv2.INTER_CUBIC).clip(0,255)[...,None]/255
         fl=np.exp(-(((xx-P[i,0])/430)**2+((yy-P[i,1])/600)**2))[...,None]*np.float32([22,34,120]); w=x+fl; w=w*(1-a)+rgb.clip(0,255)*1.0+0; cloth=cv2.GaussianBlur(f,(0,0),1.2).astype(np.float32); w=w+(cloth-cv2.GaussianBlur(f,(0,0),14).astype(np.float32))*.35; m=vig[...,None]; w=w*m+(f*.42)*(1-m); y=-60+2150*io(.12,1.05,t)
-        o=np.where((yy<y)[...,None],np.clip(w,0,255),f).astype(np.uint8); o=scanline(o,y,ss(-40,60,y)*(1-ss(1960,2080,y))) if y>-50 else o; k2=1+1.5*io(2.15,2.95,t)**1.5; c=(P[i,0]-20,P[i,1]-430); yield cv2.warpAffine(o,cv2.getRotationMatrix2D((float(c[0]),float(c[1])),0,float(k2)),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+        o=np.where((yy<y)[...,None],np.clip(w,0,255),f).astype(np.uint8); o=scanline(o,y,ss(-40,60,y)*(1-ss(1960,2080,y))) if y>-50 else o; k2=1+1.5*io(2.15,2.95,t)**1.5; c=(P[i,0]-40,P[i,1]-360); yield cv2.warpAffine(o,cv2.getRotationMatrix2D((float(c[0]),float(c[1])),0,float(k2)),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
 def s35():   # she listens, looks down, and the smile opens on "a little of her"; amber = her mother's cells
     A=[grade(f,'then') for f in vid(f'{W0}/y35.mp4')]; X=[cool(f) for f in vid(f'{W0}/y35_x.mp4')]; P=np.load(f'{W0}/y35_p.npy')
     for i,(f,x) in enumerate(zip(A,X)):
         t=i/30; sh=P[i]; p=(sh[0]+20,sh[1]+175); y=-60+2150*io(.30,1.30,t); y2=-60+2150*io(2.45,3.35,t); xl=light(x,p,46*(1+.12*np.sin(t*6)),1.5*ss(1.15,1.6,t),AM); o=np.where(((yy<y)&(yy>=y2))[...,None],xl,f)
         for q in(y,y2): o=scanline(o,q,ss(-40,60,q)*(1-ss(1960,2080,q))) if q>-50 else o
-        o=light(o,p,38,.50*ss(3.0,3.4,t)*(1-ss(4.0,4.5,t)),AM); k=1.03+.05*io(0,4.6,t); yield cv2.warpAffine(o,cv2.getRotationMatrix2D((540,620),0,float(k)),(W,H),flags=cv2.INTER_CUBIC)
-SH=dict(s02=(s02,4.6),s05r=(s05r,2.95),s11=(mom(18.15,1.35,(1.18,1.22)),1.35),s14=(mom(15.72,2.5,(1.32,1.42)),2.5),s19=(mom(12.85,2.9,(1.0,1.05)),2.9),s23=(mom(4.5,2.2,(1.22,1.28)),2.2),s29=(s29,2.1),s32=(mom(9.5,3.4,(1.10,1.20)),3.4),s35=(s35,4.6))
+        o=light(o,p,38,.50*ss(3.0,3.4,t)*(1-ss(4.0,4.5,t)),AM); k=1.03+.05*io(0,5.45,t); yield cv2.warpAffine(o,cv2.getRotationMatrix2D((540,620),0,float(k)),(W,H),flags=cv2.INTER_CUBIC)
+cv=lambda n:f'/tmp/cv/{n}.mp4'; KISS=cv('son-kisses-mom-zt3xwlo3qw'); HUG=cv('mom-hugs-her-son-near-the-christmas-tree-aau6cs4eaa'); HAT=cv('mom-dresses-son-in-a-santa-hat-zoqcqazf9j'); ECO=cv('pregnant-woman-decorating-the-babys-room-vmhgja0g2o'); FOLD=cv('folding-baby-clothes-5mxpnit1bk'); PACK=cv('mom-packing-baby-clothes-in-the-wardrobe-5rxsyws4ac'); THINK=cv('pregnant-woman-arranging-a-baby-room-c5ekreftif')
+def crisp(f): return cv2.addWeighted(f,1.55,cv2.GaussianBlur(f,(0,0),2.2),-.55,0)          # 1080p sources are enlarged 1.8x: give the edges back, gently
+def lerpK(K,t):   # smooth keyed values
+    T=[k[0] for k in K]; Y=np.array([np.atleast_1d(k[1]) for k in K],float); i=int(np.clip(np.searchsorted(T,t)-1,0,len(T)-2)); u=ss(T[i],T[i+1],t); return Y[i]*(1-u)+Y[i+1]*u
+def then(src,a,d,crop,z=(1.,1.04)): return [crisp(grade(f,'then')) for f in read(src,a,d,crop,z)]
+def s01():   # his kiss: the light goes from him into her on "you" (0.65) and stays when he pulls away
+    A=then(KISS,2.3,2.6,(500,0,608),(1.,1.05)); H_=track(A,(960,820),130); M_=track(A,(270,880),130)
+    for i,f in enumerate(A):   # his cheek -> their lips -> her cheek -> her neck, where it stays
+        t=i/30; a=H_[i]+(-10,70); l=M_[i]+(168,55); c=M_[i]+(25,95); e=M_[i]+(-20,330); k1,k2,k3=io(.30,.72,t),io(.72,1.12,t),io(1.12,2.05,t); p=((a*(1-k1)+l*k1)*(1-k2)+c*k2)*(1-k3)+e*k3; f=light(f,p,50,1.05+.30*np.exp(-((t-.75)/.16)**2)); yield f
+def s04():   # she puts the scan of him on the shelf
+    A=then(ECO,20.12,2.85,lambda u:(330+190*io(.15,.95,u),0,608),(1.,1.14)); yield from A
+def s07():   # he lets go and is gone; she stays looking
+    A=then(KISS,4.85,3.55,lambda u:(980-470*io(.08,.55,u),0,608),(1.,1.06)); yield from A
+def s13():   # baby clothes kept for years: sun and night pass over them, slowly
+    A=then(FOLD,3.95,3.42,(520,0,608),(1.,1.07))
+    for i,f in enumerate(A):
+        t=i/30; o=f.astype(np.float32); w=np.zeros((H,W),np.float32); nt=np.zeros((H,W),np.float32)
+        for k in range(4): c=-500+1050*(t-.25-.78*k)*1.25; w+=np.exp(-((xx+.35*yy-c-300)/210)**2)*(1 if t>.0 else 0); nt+=np.exp(-((xx+.35*yy-c+260)/230)**2)
+        w=w.clip(0,1)[...,None]; nt=nt.clip(0,1)[...,None]*float(ss(.1,.5,t)); o=o*(1-.46*nt*np.float32([.35,.8,1.]))+o*w*np.float32([.05,.24,.46])*float(ss(.1,.5,t)); yield np.clip(o,0,255).astype(np.uint8)
+def s15():   # down over her own skin: the light pulses, small pale ones under the surface turn to it
+    A=then(PACK,14.95,2.6,lambda u:(640-20*u,0,608),(1.,1.06)); P=track(A,(560,1500),220) if False else None
+    for i,f in enumerate(A):
+        t=i/30; y=lerpK([(0,1560),(.5,1500),(1.0,1130),(1.5,800),(2.0,560),(2.6,470)],t)[0]; p=np.array([float(lerpK([(0,430),(1.5,415),(1.95,250),(2.6,320)],t)[0]),y+45]); f=light(f,p,46,(.95+.22*np.sin(t*6.3))*ss(.05,.4,t))
+        for k in range(5): an=k*1.26+.4; r=520*(1-.62*io(.5,2.5,t+k*.06))+30*np.sin(k*2+t*2); q=p+(np.cos(an)*r*.8,np.sin(an)*r*.62); f=light(f,q,27,.34*ss(.5+.08*k,1.0+.08*k,t),np.float32([225,238,255])/255)
+        yield f
+def incell(plate,src,a,d,crop,R,z=(1.,1.06)):   # a real take living inside a glowing cell, bent by its curve
+    B=[f for f in read(plate,0,d,(0,0,1080))]; A=then(src,a,d,crop,z); r=np.hypot(xx-540,yy-960)
+    for i,(b,f) in enumerate(zip(B,A)):
+        t=i/30; q=r/R; k=1/(1+.22*np.clip(q,0,1)**3); mx=(540+(xx-540)*1.0/k*.86).astype(np.float32); my=(860+(yy-960)/k*.86).astype(np.float32); g=cv2.remap(f,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT); m=(ss(1.0,.80,q)*float(ss(.0,.5,t)))[...,None]; tint=g.astype(np.float32)*np.float32([.93,1.0,.86])+np.float32([14,18,5]); o=b.astype(np.float32); sp=np.clip(o-150,0,255)*.5; o=o*(1-m*.90)+tint*m*.95+sp*m; yield np.clip(o,0,255).astype(np.uint8)
+def s18(): yield from incell(f'{FL}/s18.mp4',HAT,2.1,2.9,(395,20,560),545)
+def s31(): yield from incell(f'{FL}/s31.mp4',HUG,2.55,2.25,(330,0,608),490)
+def s25():   # the scan reaches her chest, slows and gives up; she stays there, thinking, under the channel name
+    A=then(THINK,11.35,6.65,lambda u:(float(lerpK([(0,1130),(.10,1240),(.24,1080),(.45,1050),(.75,1130),(1,1090)],u)[0]),0,608),(1.,1.05)); P=track(A,(560,1330),200)
+    for i,f in enumerate(A):
+        t=i/30; f=light(f,P[i],34,.55*ss(.2,.8,t)*(1-ss(2.1,2.6,t))); y=-60+1330*io(.30,1.75,t); k=ss(-40,60,y)*(1-ss(1.55,2.25,t))*(1-.35*np.sin(t*34)*ss(1.3,1.6,t)); yield scanline(f,y,float(k)) if y>-50 else f
+def s34():   # her light goes down into him
+    A=then(C,5.55,2.95,(1060,0,608),(1.,1.05)); P=track(A,(560,840),220)
+    for i,f in enumerate(A):
+        t=i/30; k=io(.35,2.05,t); a=P[i]+(150,-760); b=P[i]+(20,60); p=a*(1-k)+b*k; f=light(f,b,40,.55,MI); yield light(f,p,46,1.0*ss(.05,.4,t)*(1+.25*np.exp(-((t-2.1)/.2)**2)),AM)
+def s36():   # the seconds before the kiss of frame 0: he comes to her, both lights lit; it ends exactly where the video begins
+    A=then(KISS,0.,2.3,(500,0,608),(1.,1.0)); B=then(KISS,1.5,.85,(500,0,608),(1.,1.0)); b=track(B[::-1],(960,820),130)[::-1]; a=track(A[::-1],(270,880),130)[::-1]
+    for i,f in enumerate(A):
+        t=i/30; k=i-(len(A)-len(B)); f=light(f,a[i]+(25,95),46*(1+.30*np.exp(-((t-.95)/.16)**2)),.80+.50*np.exp(-((t-.95)/.18)**2)); u=ss(1.5,1.75,t)*(1-ss(1.95,2.3,t))
+        if k>=0: f=light(f,b[k]+(-10,70),44,.80*u,AM); f=light(f,b[k]+(-10,70),50,1.05*ss(1.95,2.3,t),MI)
+        f=light(f,a[i]+(25,95),1,0); yield f
+SH=dict(s01=(s01,2.6),s04=(s04,2.85),s07=(s07,3.55),s13=(s13,3.42),s15=(s15,2.6),s18=(s18,2.9),s25=(s25,6.65),s31=(s31,2.25),s34=(s34,2.95),s36=(s36,2.3),s02=(s02,4.6),s05r=(s05r,2.95),s11=(mom(18.15,1.35,(1.18,1.22)),1.35),s14=(mom(15.72,2.5,(1.32,1.42)),2.5),s19=(mom(12.85,2.9,(1.0,1.05)),2.9),s23=(mom(4.5,2.2,(1.22,1.28)),2.2),s29=(s29,2.1),s32=(mom(9.5,3.4,(1.10,1.20)),3.4),s35=(s35,5.45))
 def pose(n,idx):   # body landmarks of a twin source, smoothed
     import mediapipe as mp; ps=mp.solutions.pose.Pose(model_complexity=1); o=[]; last=None
     for f in vid(f'{W0}/{n}.mp4'):

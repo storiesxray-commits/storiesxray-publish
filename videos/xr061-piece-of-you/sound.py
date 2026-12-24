@@ -99,4 +99,4 @@ put(warm(3.0), 105.15, .014); put(cloth(.9), 105.4, .014); put(hers(2.0), 107.25
 # 35. still there
 put(warm(4.6), 108.05, .007); put(zap(.95), 108.4, .010); put(sweep(700, 300, .95), 108.4, .005); put(hers(2.0), 109.7, .032); put(sweep(300, 520, .85), 110.6, .004); put(breath(.6), 112.0, .010)
 # 36. both lights; one heartbeat; the note that opens the video
-put(warm(3.2), 112.65, .016); put(cloth(.9), 112.9, .014); put(hers(1.6), 113.0, .014); put(beatm(), 114.44, .15); put(his(2.0), 114.5, .030)
+put(warm(2.4), 113.45, .016); put(cloth(.9), 113.7, .014); put(beatm(), 114.44, .15); put(his(2.0), 114.5, .030)

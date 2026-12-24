@@ -100,17 +100,17 @@
   ]
  },
  "first_frame": {
-  "visual": "Frame 0: a real young mother already rocking her baby; a small mint light glows under the hair at the back of his head",
+  "visual": "Frame 0: a real boy already leaning in to kiss his mother; a small mint light glows under the skin of his cheek",
   "verbal": "'A piece of you never left your mom.' The first words are on screen in frame 0",
-  "audio": "cotton, one slow breath, then a wet glass note when the light moves",
+  "audio": "cloth, one breath, then a wet glass note when the light passes between their lips",
   "emotional": "tenderness with something strange in it",
   "cognitive": "why is there a light inside him, and why does it move into her?",
-  "motion": "her rocking plus a 3 % push; the light starts to slide at 0.65 s"
+  "motion": "he comes closer, a 5 % push, the light crosses on the kiss at 0.7 s"
  },
  "windows": {
-  "0-0.3": "mother and baby in motion, light under his hair, first words",
-  "0.3-1": "the light leaves his head and enters her chest",
-  "1-2": "he rocks away with her arm, the light stays with her: 'never left'",
+  "0-0.3": "boy leaning in, light under his cheek, first words",
+  "0.3-1": "the kiss: the light passes into her",
+  "1-2": "he pulls away, the light stays with her: 'never left'",
   "2-3": "cut to a grown woman alone at a mirror, hand to her cheek",
   "3-5": "'My son is still INSIDE me?!' both hands on her face, the scan starts down",
   "first_reward_s": 1.8
@@ -303,7 +303,7 @@
   {
    "t0": 0.0,
    "t1": 2.55,
-   "sees": "A real young mother rocks her baby and looks down at him; we see only the back of his dark head on her chest",
+   "sees": "A real boy leans in and kisses his mother",
    "hears": "A piece of you never left your mom.",
    "understands": "something of the baby stayed inside the mother",
    "open_question": "what piece?",
@@ -373,7 +373,7 @@
   {
    "t0": 10.95,
    "t1": 13.75,
-   "sees": "as memory: baby held upright against her chest, her hand strokes the back of his head",
+   "sees": "Hands place a framed ultrasound picture on a shelf",
    "hears": "How did they even get there?",
    "understands": "the question is how they got in",
    "open_question": "how?",
@@ -443,28 +443,28 @@
   {
    "t0": 22.95,
    "t1": 24.7,
-   "sees": "From behind her long hair, she lifts her baby boy up into window light and he laughs; for a moment he is out of her arms, high above",
+   "sees": "He lets go and leaves the frame",
    "hears": "And after he's born, they leave. Right?",
    "understands": "birth should end it",
    "open_question": "do they leave?",
    "new_info": "her reaction, a new angle on the same question",
    "emotion": "hope",
-   "visual_aid": "baby lifted away and brought back",
-   "device": "baby lifted away and brought back",
+   "visual_aid": "he lets go and leaves",
+   "device": "he lets go and leaves",
    "exit_risk": "low",
    "reward": "a real face answers what the viewer feels"
   },
   {
    "t0": 24.7,
    "t1": 26.45,
-   "sees": "Then she brings him back down: the answer is already in the gesture",
+   "sees": "She stays, and lowers her head on 'Right?'.",
    "hears": "And after he's born, they leave. Right?",
    "understands": "birth should end it",
    "open_question": "do they leave?",
    "new_info": "her reaction, a new angle on the same question",
    "emotion": "hope",
-   "visual_aid": "baby lifted away and brought back",
-   "device": "baby lifted away and brought back",
+   "visual_aid": "he lets go and leaves",
+   "device": "he lets go and leaves",
    "exit_risk": "low",
    "reward": "a real face answers what the viewer feels"
   },
@@ -583,7 +583,7 @@
   {
    "t0": 42.28,
    "t1": 45.65,
-   "sees": "A mother feeds her newborn, bent over him in warm light",
+   "sees": "Hands with a ring keep a pile of baby clothes",
    "hears": "One gave birth twenty-seven years earlier.",
    "understands": "one birth was 27 years before",
    "open_question": "27 years?",
@@ -611,7 +611,7 @@
   {
    "t0": 48.1,
    "t1": 50.65,
-   "sees": "Very close on real skin: a mother's bare shoulder and neck, breathing",
+   "sees": "Down over a real neck and chest: the mint point pulses under the skin and small pale lights turn to it.",
    "hears": "Why doesn't my body throw them out?",
    "understands": "the immune system should notice",
    "open_question": "why not thrown out?",
@@ -667,7 +667,7 @@
   {
    "t0": 58.0,
    "t1": 60.85,
-   "sees": "Inside the glowing cell, behind its soft membrane: the young mother laughing close by the window, living and warm, edges bent by the curve of the cell, red cells crossing in front out of focus",
+   "sees": "Inside the glowing cell, a mother smiling at her son, edges bent by the membrane.",
    "hears": "That truce may last for years.",
    "understands": "the truce may last years",
    "open_question": "what do they do meanwhile?",
@@ -779,7 +779,7 @@
   {
    "t0": 78.85,
    "t1": 81.45,
-   "sees": "a mother with her baby on her shoulder, her hand over his head",
+   "sees": "A woman thinks, looks down",
    "hears": "In people, nobody knows yet.",
    "understands": "in people it is unknown",
    "open_question": "where else are they?",
@@ -891,7 +891,7 @@
   {
    "t0": 97.5,
    "t1": 99.7,
-   "sees": "Between nerve fibres like roots at night, one mint cell",
+   "sees": "Between nerve fibres, one mint cell; inside it, bent by the membrane, a mother kisses her son's cheek.",
    "hears": "Most likely, from their sons.",
    "understands": "most likely from sons",
    "open_question": "what does it mean for me?",
@@ -933,7 +933,7 @@
   {
    "t0": 105.15,
    "t1": 108.05,
-   "sees": "The picture of frame 0 with the current reversed: she rocks him, and a small amber light leaves her chest, passes through her arm and enters under the hair at the back of his head on 'you' (107.26)",
+   "sees": "A real belly: an amber light comes down from the mother and enters where the child is, next to the mint one.",
    "hears": "Your mom's cells crossed into you, too.",
    "understands": "your mother's cells entered you",
    "open_question": "are they still there?",
@@ -946,8 +946,8 @@
   },
   {
    "t0": 108.05,
-   "t1": 110.35,
-   "sees": "A grown man with the baby's dark hair, head bowed",
+   "t1": 110.78,
+   "sees": "A grown daughter on the phone, serious",
    "hears": "In some adults, they're still there. You carry a little of her.",
    "understands": "some adults still carry them; you may too",
    "open_question": "what does it mean for me?",
@@ -959,9 +959,9 @@
    "reward": "still there in some adults"
   },
   {
-   "t0": 110.35,
-   "t1": 112.65,
-   "sees": "Mint line crosses him, X-ray follows his neck and chest, and one amber point is still there on 'still' (109.77)",
+   "t0": 110.78,
+   "t1": 113.5,
+   "sees": "The mint line crosses her; an amber point is still there on 'still'",
    "hears": "In some adults, they're still there. You carry a little of her.",
    "understands": "some adults still carry them; you may too",
    "open_question": "what does it mean for me?",
@@ -973,9 +973,9 @@
    "reward": "still there in some adults"
   },
   {
-   "t0": 112.65,
+   "t0": 113.5,
    "t1": 115.8,
-   "sees": "THEN and always",
+   "sees": "The seconds just before that kiss: she waits with his light on in her, he comes closer",
    "hears": "She carries a little of you.",
    "understands": "each carries the other",
    "open_question": "what does it mean for me?",
@@ -994,7 +994,7 @@
  },
  "rewatch": {
   "used": true,
-  "how": "The last shot continues the first one: same mother, same rocking, now with both lights; it falls into frame 0"
+  "how": "The last shot continues the first one: the seconds before the same kiss, ending on frame 0"
  },
  "share_reason": "People send it to their mom, or to a pregnant friend: 'I'm still in there'",
  "viral_score": {
@@ -1032,7 +1032,7 @@
   {
    "role": "hook_specialist",
    "objection": "The first line may sound sentimental",
-   "change": "A light moves from the baby into her under real skin during the line"
+   "change": "A light passes from the son to his mother in a real kiss during the line"
   },
   {
    "role": "clarity_specialist",
