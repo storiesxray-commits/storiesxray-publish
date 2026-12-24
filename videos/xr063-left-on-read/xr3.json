@@ -570,7 +570,7 @@
   },
   {
    "t0": 41.89,
-   "t1": 44.27,
+   "t1": 44.29,
    "sees": "the volunteer waits, hands clasped to his mouth",
    "hears": "Not knowing was more stressful",
    "understands": "the volunteer waits, hands clasped to his mouth",
@@ -583,7 +583,7 @@
    "reward": "the volunteer waits, hands clasped to his mouth"
   },
   {
-   "t0": 44.27,
+   "t0": 44.29,
    "t1": 46.44,
    "sees": "the hand seen through, waiting; the current arrives on 'hurt'",
    "hears": "being almost sure it would hurt.",
@@ -612,12 +612,12 @@
   },
   {
    "t0": 47.84,
-   "t1": 49.99,
+   "t1": 49.6,
    "sees": "the volunteer's head seen through: his brain pulses like an alarm",
-   "hears": "One idea: stress is an alarm. It stays on",
+   "hears": "One idea: stress is an alarm.",
    "understands": "the volunteer's head seen through",
    "open_question": "until when?",
-   "new_info": "One idea: stress is an alarm. It stays on",
+   "new_info": "One idea: stress is an alarm.",
    "emotion": "understanding",
    "visual_aid": "the volunteer's head seen through: his brain pulses like an alarm",
    "device": "real footage + X-ray / our screen",
@@ -625,13 +625,13 @@
    "reward": "the volunteer's head seen through: his brain pulses like an alarm"
   },
   {
-   "t0": 49.99,
-   "t1": 52.14,
+   "t0": 49.6,
+   "t1": 51.36,
    "sees": "the volunteer's head seen through: his brain pulses like an alarm",
-   "hears": "One idea: stress is an alarm. It stays on",
+   "hears": "One idea: stress is an alarm.",
    "understands": "the volunteer's head seen through",
    "open_question": "until when?",
-   "new_info": "One idea: stress is an alarm. It stays on",
+   "new_info": "One idea: stress is an alarm.",
    "emotion": "understanding",
    "visual_aid": "the volunteer's head seen through: his brain pulses like an alarm",
    "device": "real footage + X-ray / our screen",
@@ -639,7 +639,21 @@
    "reward": "the volunteer's head seen through: his brain pulses like an alarm"
   },
   {
-   "t0": 52.14,
+   "t0": 51.36,
+   "t1": 52.16,
+   "sees": "closer on the brain, still pulsing",
+   "hears": "It stays on",
+   "understands": "closer on the brain, still pulsing",
+   "open_question": "until when?",
+   "new_info": "It stays on",
+   "emotion": "understanding",
+   "visual_aid": "closer on the brain, still pulsing",
+   "device": "real footage + X-ray / our screen",
+   "exit_risk": "low",
+   "reward": "closer on the brain, still pulsing"
+  },
+  {
+   "t0": 52.16,
    "t1": 54.59,
    "sees": "hundreds of loose puzzle pieces, nothing solved yet",
    "hears": "while there's still something to figure out.",

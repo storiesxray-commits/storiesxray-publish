@@ -15,3 +15,7 @@ c back  51396.mp4 6.0 3.1 1215:2160:1330:0 "eq=contrast=1.05:brightness=.03:gamm
 c s04   51396.mp4 2.55 1.4 1215:2160:1500:0 "eq=contrast=1.05:brightness=.02:gamma=1.3:saturation=.75,$N"
 c s29   51393.mp4 10.22 1.95 1215:2160:1950:0 "eq=contrast=1.08:brightness=.03:gamma=1.7:saturation=.8,$N"
 c s11   51391.mp4 7.4 1.6 1215:2160:1620:0 "eq=contrast=1.10:brightness=.02:gamma=1.75:saturation=.75,$N"
+c s03   51395.mp4 1.0 0.9 1215:2160:1150:0 "eq=contrast=1.05:brightness=.02:gamma=1.35:saturation=.75,$N"
+c s05   51401.mp4 0.1 1.6 1215:2160:1650:0 "eq=contrast=1.05:gamma=1.25:saturation=.8,$N"
+c s08   51398.mp4 0.6 2.2 1215:2160:850:0 "eq=contrast=1.05:gamma=1.35:saturation=.7,$N"
+c s27   51396.mp4 9.0 2.4 1215:2160:1330:0 "eq=contrast=1.05:brightness=.03:gamma=1.35:saturation=.75,$N"

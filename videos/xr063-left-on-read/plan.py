@@ -23,11 +23,12 @@ s15|32.787|35.487|And sometimes, it was 50-50.|ours|the line stops exactly halfw
 two|35.487|38.187|Guess what stressed them more.|ours|the two options one above the other, named: almost certain and 50-50|suspense|which one?
 s17|38.187|39.587|Knowing it was coming?|ours|the snake's open mouth|expectation|is it this one?
 s18|39.587|41.887|No. The 50-50.|ours|closer on the half-open rock: the line trembles in the middle|surprise|really?
-anx|41.887|44.267|Not knowing was more stressful|real|the volunteer waits, hands clasped to his mouth|stress|than what?
-hand2|44.267|46.437|being almost sure it would hurt.|augmented|the hand seen through, waiting; the current arrives on 'hurt'|reversal|why?
+anx|41.887|44.290|Not knowing was more stressful|real|the volunteer waits, hands clasped to his mouth|stress|than what?
+hand2|44.290|46.437|being almost sure it would hurt.|augmented|the hand seen through, waiting; the current arrives on 'hurt'|reversal|why?
 s05|46.437|47.837|But why?|real|her profile at the night window|curiosity|why?
-alarm|47.837|52.137|One idea: stress is an alarm. It stays on|augmented|the volunteer's head seen through: his brain pulses like an alarm|understanding|until when?
-puzzle|52.137|54.587|while there's still something to figure out.|real|hundreds of loose puzzle pieces, nothing solved yet|restlessness|does it help?
+alarm|47.837|51.360|One idea: stress is an alarm.|augmented|the volunteer's head seen through: his brain pulses like an alarm|understanding|until when?
+alarmb|51.360|52.160|It stays on|augmented|closer on the brain, still pulsing|understanding|until when?
+puzzle|52.160|54.587|while there's still something to figure out.|real|hundreds of loose puzzle pieces, nothing solved yet|restlessness|does it help?
 graph|54.587|57.887|And the people whose stress rose and fell with the doubt|augmented|over the volunteer, two lines rise and fall together: doubt and stress|insight|and then?
 screen2|57.887|59.937|made better guesses.|augmented|on the monitor he picks two rocks and both hide a snake|satisfaction|and my phone?
 back|59.937|62.807|This is Stories X-Ray.|augmented|the channel name over her, looking at her phone|anticipation|what will I see now?
