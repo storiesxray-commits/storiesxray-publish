@@ -142,16 +142,18 @@ raw = f"{OUT}/hf_raw.mp4"
 # QUALITY 2.0 (owner 14/12/2026): 60 fps, near-lossless intermediate (CRF 10) so the only real compression is the final one
 if not (a.reuse_render and os.path.exists(raw)): run(HFBIN, "render", "-o", raw, "--fps", str(a.fps), "--crf", "10", cwd=HF)
 final = f"{OUT}/{VID}.mp4"
-run("ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-i", f"{OUT}/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-crf", "16", "-maxrate", "12M", "-bufsize", "24M", "-bf", "0", "-g", str(a.fps // 2), "-flags", "+cgop",
+if not (a.reuse_render and os.path.exists(final) and os.path.getmtime(final) > os.path.getmtime(raw)): run("ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-i", f"{OUT}/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-crf", "16", "-maxrate", "12M", "-bufsize", "24M", "-bf", "0", "-g", str(a.fps // 2), "-flags", "+cgop",
     "-x264-params", "aq-mode=3:deblock=-1,-1", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-r", str(a.fps),
     "-af", "alimiter=limit=0.7:attack=1:release=60:level=false", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-shortest", "-movflags", "+faststart", "-use_editlist", "0", final)
 # Make Core plan: 100 MB per file (fslimit). Hard guard at 95 MB: re-encode at the bitrate that fits (2-minute Shorts need the room to stay above 6 Mbps).
 if os.path.getsize(final) > 95e6:
     d_ = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", final]).decode())
-    kb = int(93e6 * 8 / d_ / 1000) - 140
-    tmp = final + ".fit.mp4"
-    run("ffmpeg", "-y", "-loglevel", "error", "-i", final, "-map", "0", "-c:a", "copy", "-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-b:v", f"{kb}k",
-        "-maxrate", f"{kb}k", "-bufsize", f"{2 * kb}k", "-bf", "0", "-g", str(a.fps // 2), "-flags", "+cgop", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-use_editlist", "0", tmp)
+    kb = int(92e6 * 8 / d_ / 1000) - 140
+    tmp = final + ".fit.mp4"   # two passes from the near-lossless render, never from the already compressed file
+    enc = ["-map", "0:v", "-c:v", "libx264", "-preset", "medium", "-profile:v", "high", "-b:v", f"{kb}k", "-maxrate", "12M", "-bufsize", "24M", "-bf", "0", "-g", str(a.fps // 2), "-flags", "+cgop",
+           "-x264-params", "aq-mode=3:deblock=-1,-1", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-r", str(a.fps), "-passlogfile", f"{OUT}/x264pass"]
+    run("ffmpeg", "-y", "-loglevel", "error", "-i", raw, *enc, "-t", str(d_), "-pass", "1", "-an", "-f", "null", "/dev/null")
+    run("ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-i", final, *enc, "-map", "1:a", "-c:a", "copy", "-pass", "2", "-shortest", "-movflags", "+faststart", "-use_editlist", "0", tmp)
     os.replace(tmp, final)
 shutil.rmtree(f"{OUT}/hf_clean", ignore_errors=True)
 meta = json.load(open(f"{V}/meta.json"))

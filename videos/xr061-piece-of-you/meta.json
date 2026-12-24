@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "IN PRODUCTION since 24/12 08:00 Cordoba by the xr064 session (others take H14 onwards). New 1:56 script and voices done; treatment.json PASS (The Woman in the Mirror). Next: read the licence of clips 4573, 49971, 49970, 49944, 50044, 49955, 49957 one by one with tools/mixkit.py (Mixkit answered 429 at 08:12: wait one hour); replace 39803 (branded earbud) in s35; worlds in engine/flesh (blood.c ready: red cells + glowing cell with Y), then placenta wall, tubes, heart, 59 brains; index.html, sound, footage.json, xr3.json; qa and independent review.",
+ "hold_reason": "Final render and independent review in progress (24/12).",
  "title": "a piece of you never left your mom. literally",
  "thumb_time": 5.6,
  "experiment": {
@@ -47,7 +47,7 @@
   "subject": "body",
   "why_this_form": "The claim is about cells hidden in a loved body, so the proof has to be seen inside a real one: a person first, then her inside."
  },
- "description": "Eight women who'd had sons gave blood for a study in 1996. Six still carried male DNA, and one had given birth 27 years before.\n\nIt's called fetal microchimerism. A few of a baby's cells slip through the placenta, and some stay. In 2012 a team tested the brains of 59 women: 63% had male DNA, most likely from sons.\n\nWhat those cells do in people is still unknown. The heart experiments were in mice, and they disagree.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC40117\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3458919/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3365532/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC11350564/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC408407/\n\n#microchimerism #pregnancy #mom #biology",
+ "description": "Eight women who'd had sons gave blood for a study in 1996. Six still carried male DNA, and one had given birth 27 years before.\n\nIt's called fetal microchimerism. A few of a baby's cells slip through the placenta, and some stay. In 2012 a team tested the brains of 59 women: 63% had male DNA, most likely from sons.\n\nWhat those cells do in people is still unknown. The heart experiments were in mice, and they disagree.\n\nEverything inside the body here, from the bloodstream to the 59 glowing brains, was built from scratch for this one. The families on screen are actors: free stock from Coverr and Mixkit.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC40117\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3458919/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3365532/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC11350564/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC408407/\n\n#microchimerism #pregnancy #mom #biology",
  "tags": [
   "fetal microchimerism",
   "microchimerism",
