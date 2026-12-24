@@ -1,3 +1,5 @@
+> **En pausa desde el 24/12/2026:** la producción volvió a HyperFrames (CLAUDE.md, primera regla). Esto rige solo para videos con planos de Blender.
+
 # Protocolo maestro Blender — cómo se aplica de verdad (dueño, 22/12/2026)
 
 El dueño pegó un protocolo de 35 puntos ("videos a nivel extremo de perfectos"). Esto es lo que el sistema hace con él: qué ya

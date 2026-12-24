@@ -15,6 +15,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import motion_au
 REQ = ["id", "start", "end", "narration", "objective", "protagonist", "source", "camera", "light", "materials", "sound", "transition_in", "transition_out", "risks", "approval"]
 CAM = ["start", "end", "lens", "fstop", "move"]
 
+def is_blender(vid):
+    """meta.json experiment.blender true, or any animated Blender shot in the plan"""
+    mp, sp = f"{ROOT}/videos/{vid}/meta.json", f"{ROOT}/videos/{vid}/shotplan.json"
+    if os.path.exists(mp) and (json.load(open(mp)).get("experiment") or {}).get("blender"): return True
+    return os.path.exists(sp) and any(str(s.get("source", "")).startswith("anim:") for s in json.load(open(sp))["shots"])
+
 def motion_gate(vid):
     """body motion + physics gate (owner 24/12/2026): every Blender Short from xr065"""
     m = re.match(r"xr(\d+)", vid); return bool(m) and int(m.group(1)) >= 65

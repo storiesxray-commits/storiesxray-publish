@@ -1,6 +1,6 @@
 # Identidad para videos con IA generativa — PILOTO (dueño, 24/12/2026)
 
-**Estado: a prueba.** El dueño pidió un short de ejemplo; hasta que lo apruebe, la producción sigue con las reglas de CLAUDE.md.
+**Estado: DESCARTADO por ahora (24/12/2026): el dueño eligió seguir en HyperFrames. Se guarda como referencia.** Antes: El dueño pidió un short de ejemplo; hasta que lo apruebe, la producción sigue con las reglas de CLAUDE.md.
 **Costo: $0, sin excepción** ("no puedo pagar por ningún modelo"). Higgsfield queda descartado: `open-higgsfield` es solo la pantalla (sin licencia
 declarada) y genera con saldo pago; el plan gratis no trae créditos. Motor del piloto: Wan 2.2 TI2V-5B (Apache 2.0, uso comercial) en la GPU gratis de Kaggle.
 
