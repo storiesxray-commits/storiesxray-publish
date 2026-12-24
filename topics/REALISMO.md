@@ -62,6 +62,11 @@ Antes de buscar tomas o escribir código, anotar en `meta.json` → `experiment.
 - La licencia no alcanza para monetizar: YouTube mira si el video aporta algo propio. Por eso cada video lleva guion investigado, voces, radiografía
   y gráficos hechos para ese tema. **Nunca un pase de tomas de banco con voz encima:** al menos 70 % del tiempo en pantalla con trabajo nuestro visible.
 - La persona filmada nunca queda mal: no decir ni insinuar que ELLA tiene un trastorno, una adicción, una enfermedad o hizo algo malo.
+- **Blindaje de monetización (dueño, 24/12/2026: "que un gran porcentaje sea nuestro, creado y con la identidad del sistema"; lo frena `qa.py` desde xr065, `shotplan.rights_check`):**
+  (1) **≥ 40 % del tiempo TODO nuestro** en cualquier tipo de tema (antes era meta, ahora frena; xr063 quedó en 27,9 %), y escena real sola ≤ 30 %. Meta: 50 / 30 / 20 (nuestro / intervenido / real).
+  (2) **Descripción:** una o dos frases, escritas distinto cada vez, que digan qué hicimos nosotros para ESE video y nombren cada banco usado. No pegar la lista de 10 a 15 links (los créditos no dan derechos y parece un compilado): la lista completa con página y licencia es `footage.json`. Excepción: CC BY exige autor y link.
+  (3) Solo bancos conocidos; nada "Restricted", NC, ND, SA ni editorial. No afirmar en la descripción nada que no sea cierto (las voces son sintéticas: no decir "nuestras voces").
+  (4) Si llega un reclamo de Content ID: mirar `footage.json`, y disputar solo si la licencia de ese clip lo respalda.
 - **Trampa de Mixkit (24/12):** muchas tomas son "Restricted License" (solo uso personal; prohíbe YouTube monetizado) aunque el código de la página diga Free. Verificar SIEMPRE con `python3 tools/mixkit.py info <toma>`, que lee el botón de descarga. La serie 51385–51406 (una misma actriz, de noche, 4K) es Free. Consultas espaciadas: ~30 seguidas activan su 429; no se saltea.
 - Sin marcas visibles, sin chicos en temas de miedo o angustia, sin audio original.
 

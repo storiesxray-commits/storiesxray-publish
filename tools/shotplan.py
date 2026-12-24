@@ -42,7 +42,27 @@ def footage_check(vid):
     if n < len(json.load(open(fp)).get("clips", [])): e.append("same_source_used_twice")
     used = {c["page"]: d for d in os.listdir(f"{ROOT}/videos") if d != vid and os.path.exists(f"{ROOT}/videos/{d}/footage.json") for c in json.load(open(f"{ROOT}/videos/{d}/footage.json")).get("clips", [])}
     e += [f"{c['name']}:already_used_in_{used[c['page']]}" for c in json.load(open(fp)).get("clips", []) if c.get("page") in used]
+    m = re.match(r"xr(\d+)", vid)
+    if m and int(m.group(1)) >= 65: e += rights_check(json.load(open(fp)), json.load(open(f"{v}/meta.json")).get("description", ""))
     return e
+
+# Monetization shield (owner 24/12/2026, topics/REALISMO.md "Licencia y monetización"), from xr065
+BANKS = {"mixkit.co": "Mixkit", "coverr.co": "Coverr", "dareful.com": "Dareful", "nasa.gov": "NASA", "cdc.gov": "CDC", "archive.org": "Internet Archive", "vecteezy.com": "Vecteezy", "videezy.com": "Videezy"}
+def rights_check(foot, desc):
+    """own work >= 40 % of screen time; only known banks; licence usable on a monetised channel; the description names each bank and what we made"""
+    e = []; low = desc.lower(); mx = foot.get("mix") or {}
+    try:
+        if float(mx["ours"]) < 40: e.append(f"own_work_{float(mx['ours']):.0f}%(min 40 fully ours)")
+    except (KeyError, TypeError, ValueError): pass      # mix_missing is already reported
+    for c in foot.get("clips", []):
+        i = c.get("name", "?"); host = (re.match(r"https://([^/]+)", str(c.get("page", ""))) or [0, ""])[1].lower(); lic = str(c.get("license", ""))
+        bank = next((n for h, n in BANKS.items() if host == h or host.endswith("." + h)), None)
+        if not bank: e.append(f"{i}:unknown_bank_{host}"); continue
+        if bank.lower() not in low: e.append(f"description_does_not_name_{bank}")
+        if re.search(r"restricted|personal use only|non.?commercial|no.?deriv|editorial|\bCC[ -]BY-(NC|ND|SA)", lic, re.I): e.append(f"{i}:licence_not_usable")
+        if re.search(r"\bCC[ -]BY\b|attribution required", lic, re.I) and (str(c.get("author", "")).lower() not in low or c.get("page", "") not in desc): e.append(f"{i}:cc_by_needs_author_and_link_in_description")
+    if foot.get("clips") and not re.search(r"\b(we|our|ours|us)\b[^\n]*\b(made|built|drew|wrote|animated|animation|x-ray|script)|\b(made|built|drawn|written|animated)\b[^\n]*\b(we|our|ours|us|this channel|for this video)\b", low): e.append("description_does_not_say_what_we_made")
+    return sorted(set(e))
 
 def motion_gate(vid):
     """body motion + physics gate (owner 24/12/2026): every Blender Short from xr065"""
