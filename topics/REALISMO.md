@@ -31,3 +31,11 @@ un rótulo. Más detalle sobre ese dibujo no lo vuelve real: cambia la materia p
 
 ## Si todavía no hay acceso a los bancos
 Sin tomas reales no se finge: hold con `hold_reason: "falta acceso a filmaciones"` y aviso al dueño. No volver a caricaturas ni a Blender para llenar.
+
+## Rehacer xr061 a xr064 (dueño, 24/12/2026: "reprogramar todos los otros que venías haciendo")
+Orden: xr063 (el visto), xr064 (tiempo con tus padres), xr062 (la moto), xr061 (una parte de vos). Por cada uno:
+1. Se conservan `script.json`, las tomas de voz de `tts/`, las fuentes y los datos. No se regeneran voces.
+2. Se sacan `shotplan.json`, `render_queue.sh`, `encode_clips.sh`, `px.py`, los clips de Blender y `experiment.blender`; `experiment.footage: true`.
+3. Plan de tomas nuevo frase por frase (qué gesto real cuenta esa frase), búsqueda, `footage.json`, `index.html` nuevo, `sound.py` con los eventos nuevos,
+   `xr3.json` actualizado (primer cuadro, segundos, gates en `pass` solo si se verificaron).
+4. `qa.py`, revisor independiente (CRAFT §10), `audit_human.py`, `handoff.py`, push y programación normal.

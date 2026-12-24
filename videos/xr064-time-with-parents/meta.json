@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "24/12 run 1 (started 23/12 22:37): script, voices (tts/ in main), audited scenes (engine/blender/parents.py, all 7 shots pass blend_audit), two preflight review rounds (889 -> ~946 projected, every blocking fix applied after round 2), index.html, sound.py, meta, xr3, shotplan are ready. Final render was launched in this run (videos/xr064-time-with-parents/render_queue.sh, ~15 s/frame, 1745 frames). If this hold is still here, the render did not finish: follow engine/blender/README.md 'Terminar un video en cola' (render_queue.sh resumes, encode_clips.sh, hf_build --skip-voice, shotplan audit, qa, NEW independent 10-role review, gates 18/19/22/24 in xr3.json, --visual-ok, handoff, push, schedule after xr061-xr063 keeping 1-2 free days between videos).",
+ "hold_reason": "24/12 (owner): NOT in Blender. Remake in HyperFrames with real licensed footage + body-tracked X-ray (topics/REALISMO.md, last section), same script and voices. Turn 2 of 4 (xr063, xr064, xr062, xr061). Do not finish or schedule the Blender version.",
  "title": "“I see them every holiday.” Do the math on your parents",
  "thumb_time": 52.9,
  "experiment": {

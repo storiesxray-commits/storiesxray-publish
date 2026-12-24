@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "Run 1 (22-23/12): all 9 Blender shots rendered at real 30 fps (clips in hyperframes/, 60 fps edit), qa.py passes every automatic gate (dynamics, shotplan/blend/frame audits, xr3), but the independent 10-role review FAILED 728/1000 (videos/xr061-piece-of-you/review.json). Next run, in this order: (1) captions: 'DNA' shows as 'dna' (keep caps), show 'Twenty-seven' as 27, centre-built lines; (2) X-ray lock-on rings must track the cell every frame (export per-frame PX from Blender instead of one frame; k2 ring 40 px off at 7.2 s); (3) rebuild the sneaker (real sneaker: gum sole, laces threaded through eyelets, no floating cut tubes) and re-render k1 + k11; (4) brain: real gyri/sulci model and show 63 % honestly as 37 of 59 samples lighting up (e.g. a rack of 59 specimen jars), not one brain covered in beads; re-render k789 with more motion at 33-35 s; (5) candles: real flame shape + light on the cake (k6); (6) placenta k3: fill the empty black lower frame, villi less like twigs, no cell stuck at one screen spot, cells not overlapping branches; (7) frame 0: sharp, milk reads as milk, caption off the bottle teat; then full build, qa.py, a NEW reviewer round until PASS, handoff, schedule.",
+ "hold_reason": "24/12 (owner): NOT in Blender. Remake in HyperFrames with real licensed footage + body-tracked X-ray (topics/REALISMO.md, last section), same script and voices. Turn 4 of 4 (xr063, xr064, xr062, xr061). Do not finish or schedule the Blender version.",
  "title": "a piece of you never left your mom. literally",
  "thumb_time": 5.6,
  "experiment": {
