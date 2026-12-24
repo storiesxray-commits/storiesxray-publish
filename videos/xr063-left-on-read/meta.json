@@ -10,12 +10,11 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "24/12 (owner): NOT in Blender. Remake in HyperFrames with real licensed footage + body-tracked X-ray (topics/REALISMO.md, last section), same script and voices. Turn 1 of 4 (xr063, xr064, xr062, xr061). Do not finish or schedule the Blender version. 24/12 01:30 (Cordoba): Blender render stopped halfway (letters and typewriter done, not used). Remake NOT started: falta acceso a filmaciones (pexels.com, pixabay.com and mixkit.co are refused by the cloud network settings, HTTP 403). Voices, script and timing are fine; sound.py and index.html are still cut to the Blender shots and must be redone.",
+ "hold_reason": "24/12: remake in HyperFrames. treatment.json (director agent) PASS. Next: stills of s14 (X-ray rock) and s09 (chat gap), then all \"ours\" shots, then footage once the stock sites are reachable. Delete shotplan.json, render_queue.sh, encode_clips.sh and the Blender index.html when the new composition starts. Never show \"100 %\" as measured data.",
  "title": "Being left on read can stress you more than a no",
  "thumb_time": 44.6,
  "experiment": {
   "engine": "hyperframes",
-  "blender": true,
   "engine_note": "Every shot is an animated Cycles clip (engine/blender/seen.py); HyperFrames cuts, captions v2, one Mint scan and the 3D sting",
   "universe": "X-Ray Everyday",
   "format": "lab",
@@ -50,7 +49,9 @@
    "big": "stack",
    "num": "tick",
    "exit": "blur"
-  }
+  },
+  "footage": true,
+  "subject": "social"
  },
  "description": "Left on read. Two words under your message and suddenly you're rereading everything you've said since Tuesday.\n\nThere's a reason it eats at you. In a University College London experiment, people were most stressed when they had a 50% chance of getting an electric shock. More than when the shock was guaranteed. A sure bad thing, the brain can put down. A maybe, it keeps holding.\n\n\"Seen\" and no answer is that maybe. So you fill in the rest yourself, and you're rarely kind about it. Another team followed 214 people for a week and found that unanswered messages went along with feeling less in control and less like you belong.\n\nHonestly, \"can't talk now, tomorrow?\" might be the nicest text you can send someone.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4820542\nhttps://www.ucl.ac.uk/news/2016/mar/uncertainty-can-cause-more-stress-inevitable-pain\nhttps://www.tandfonline.com/doi/abs/10.1080/15213269.2022.2101008\n\n#leftonread #anxiety #psychology #texting",
  "tags": [
@@ -138,7 +139,8 @@
  },
  "brand_sting": {
   "blender": "A",
-  "dur": 3.28
+  "at": 34.98,
+  "dur": 2.75
  },
  "thumbnail": {
   "time": 44.6,

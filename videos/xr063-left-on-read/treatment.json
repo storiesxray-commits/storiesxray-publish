@@ -1,0 +1,493 @@
+{
+ "about": "You know the sick little drop of seeing 'Seen' and nothing else. By the end you know what does it: not the bad answer you imagine but having no answer, because in a lab people were more stressed by a 50-50 shock than by one they knew was coming.",
+ "subject": "social",
+ "why_this_form": "The story lives between two people and one screen, so it is told from the two ends of the same message, with real hands and a real face for the feeling. What cannot be filmed (rereading, the experiment, the missing answer) is ours, and the channel's X-ray gets a dramatic role: it opens everything but the one thing the viewer wants to know. The way in is a line that fails, which none of the last 5 videos did.",
+ "treatments": [
+  {
+   "name": "The Other Phone",
+   "idea": "We start where the sender never can: on the desk of the person who read it and walked away. The X-ray can see through anything, a rock, a phone, a head, and the one thing it can never see is why they did not answer.",
+   "frame0": "Overhead: two real hands lowering a lit phone onto a dark desk; on it, huge, 'Are we okay?'.",
+   "first_2_5s": "0.00 hands already moving, message readable, cloth sound. 0.10 'They saw your message'. 0.55 phone touches the wood. 1.42 cut closer, hands slide away. 1.45 'They didn't reply'. 2.05 hands gone. 2.45 the screen goes dark on its own: contradiction complete, nobody coming back.",
+   "way_in": "The mint line crosses the sender's head, then the rocks of the real experiment, then the phone itself; it opens everything except the 50-50 rock and the space under 'Seen'.",
+   "memorable_image": "The boulder the X-ray cannot see through, sitting under the word 'Seen'.",
+   "ending": "All guesses leave the gap; its darkness turns out to be the night in her window. 'The blank.'",
+   "risk": "Two locations and two phones can confuse; needs the same sentence on both screens and a strong warm/cold split.",
+   "scores": {
+    "stops_scroll": 9,
+    "clarity": 9,
+    "curiosity_to_the_end": 9,
+    "explains_the_science": 9,
+    "feasible_perfectly": 8,
+    "originality_vs_last_5": 9
+   }
+  },
+  {
+   "name": "Volunteer 50-50",
+   "idea": "The whole video from the chair of a volunteer in the lab, waiting under a rock game; the unanswered text only arrives at the end, as the same experiment you run at home every night.",
+   "frame0": "A real hand on a desk with a pad and a cable, a rock glowing on the monitor.",
+   "first_2_5s": "0.0 the hand lies still, cable moves. 0.1 'They saw your message' over a lab. 1.5 the rock on screen. 2.2 the box lamp, off. Picture and words only meet later.",
+   "way_in": "Through the monitor into the rock, then through the pupil.",
+   "memorable_image": "The ridge of rocks, clear at both ends, closed at the top.",
+   "ending": "The monitor becomes her phone.",
+   "risk": "The first sentence is about a message and the picture is a lab: without sound nobody recognises their own life. Drifts toward showing a shock.",
+   "scores": {
+    "stops_scroll": 6,
+    "clarity": 6,
+    "curiosity_to_the_end": 8,
+    "explains_the_science": 10,
+    "feasible_perfectly": 8,
+    "originality_vs_last_5": 9
+   }
+  },
+  {
+   "name": "One Message, Three Lives",
+   "idea": "Social thriller: the screen keeps jumping between the possible evenings of the person who did not reply (cooking, working, out with friends) while the sender waits; the science says why the jumping hurts.",
+   "frame0": "Friends' glasses clink over a phone lighting up with 'Are we okay?'.",
+   "first_2_5s": "0.0 clink, phone lights. 0.8 a hand looks and turns away. 1.5 same phone, now on a kitchen counter. 2.3 same phone, now on an office desk.",
+   "way_in": "The mint line wipes from one life to the next; short dip into her head.",
+   "memorable_image": "One phone that never moves while the world around it changes.",
+   "ending": "The three lives go out, the phone remains on black.",
+   "risk": "Showing guesses first makes them look like facts, gives away the ending and leans on stock footage above the 30 % limit.",
+   "scores": {
+    "stops_scroll": 8,
+    "clarity": 7,
+    "curiosity_to_the_end": 7,
+    "explains_the_science": 6,
+    "feasible_perfectly": 7,
+    "originality_vs_last_5": 8
+   }
+  }
+ ],
+ "chosen": "The Other Phone",
+ "stolen_from_others": [
+  "From 'Volunteer 50-50': the real rock-and-snake game, the hill of rocks and the pupil that widens (s12 to s19).",
+  "From 'One Message, Three Lives': the phone that stays on the same pixels while the world around it changes, but only for 3.2 s, after the reveal and marked as guesses (s24 to s26)."
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "t0": 0,
+   "t1": 1.42,
+   "words": "They saw your message.",
+   "kind": "augmented",
+   "see": "THE OTHER PERSON'S PHONE. Straight overhead, warm desk lamp from the left. Frame 0: two real hands already lowering a lit phone the last few centimetres onto a dark wood desk. On its screen (ours, replaces the green screen, tracked) an INCOMING grey bubble, one line, huge: 'Are we okay?'. The phone touches down at 0.55 and the fingers let go. The desk is graded darker so the message is the brightest thing in frame. Chat header is a plain grey circle, no name, no app brand. Captions low, never over the phone.",
+   "sound": "0.00 cloth sleeve on wood, room tone; 0.55 glass-on-wood tap exactly at contact",
+   "music": "one low felt-piano note under 'saw', nothing else",
+   "transition": "cold open, already moving; hard cut on the hands letting go",
+   "search": "hands place mobile phone green screen desk top shot (Mixkit item 100080, 4K, 5 s, Mixkit free licence)",
+   "fallback": "hand reaches mobile phone green screen white desk top shot (Mixkit 100086); or hand holding phone green screen over table overhead"
+  },
+  {
+   "id": "s02",
+   "t0": 1.42,
+   "t1": 2.95,
+   "words": "They didn't reply.",
+   "kind": "augmented",
+   "see": "Same take, reframed tight on the phone. The hands slide out of frame and do not come back: their soft shadow crosses the desk and is gone by 2.05. The empty reply field stays empty. At 2.19, on 'reply', the screen dims and goes dark by 2.60; the lamp now reflects in black glass. The reader has left. We never see a face, so we never hint at a reason.",
+   "sound": "1.55 sleeve leaving, 2 footsteps going away and getting softer; 2.45 tiny screen-lock click",
+   "music": "the piano note is left to ring and die; no beat yet",
+   "transition": "match on a dark phone: black glass becomes the black window behind her",
+   "search": "same take as s01 (Mixkit 100080), last 2 s with the hands leaving",
+   "fallback": "mobile phone green screen desk static top shot no hands, with a soft hand shadow of ours crossing"
+  },
+  {
+   "id": "s03",
+   "t0": 2.95,
+   "t1": 4.95,
+   "words": "Okay. They're busy.",
+   "kind": "augmented",
+   "see": "THE SENDER. Over her shoulder, night, cold window light, city bokeh in the back. Real hand holding a real phone; its screen is ours: the SAME sentence, now on the right in mint, and under it the word 'Seen' fading in at 3.05. She tips the phone a little closer. Camera pushes gently past the shoulder to the word 'Seen'.",
+   "sound": "city hum through glass, one soft notification-less phone hum; 3.05 very small mint tick on 'Seen'",
+   "music": "a two-note pulse starts, slow (72 bpm), innocent",
+   "transition": "cut on her tilting the phone to her face",
+   "search": "over shoulder woman holding phone green screen night window",
+   "fallback": "close up hand holding smartphone green screen dark background"
+  },
+  {
+   "id": "s04",
+   "t0": 4.95,
+   "t1": 6.15,
+   "words": "Or they hate me.",
+   "kind": "real",
+   "see": "ACTRESS RULE: one woman for every 'her' shot (same clip or same series). Reverse close-up: her face lit only by the phone. The half smile goes flat on 'hate'. Untouched footage, graded to the same blue night. If no single actress covers all shots, only this one shows a full face and the rest use profile, eyes, hands or her back.",
+   "sound": "breath in, close; cloth",
+   "music": "second voice of the pulse enters, slightly out of tune",
+   "transition": "the light on her face matches the lit window in s05",
+   "search": "sad woman looking at phone at night face light close up",
+   "fallback": "sleepy woman looking out the window at night (Mixkit 51393 / 51401 series, avoid the yawn)"
+  },
+  {
+   "id": "s05",
+   "t0": 6.15,
+   "t1": 7.73,
+   "words": "Minutes pass.",
+   "kind": "real",
+   "see": "Real time-lapse of an apartment block at night: windows go dark one after another, sky moving. Graded blue. Framed so that one window stays lit in the upper middle. That is her. It tells time and loneliness without a clock graphic.",
+   "sound": "4 soft light-switch clicks, each on a window going dark; distant traffic swells and thins",
+   "music": "pulse widens to bass, tempo unchanged",
+   "transition": "slow push at the lit window; cut through it into her room",
+   "search": "apartment building windows lights night time lapse",
+   "fallback": "city residential buildings night timelapse windows turning off"
+  },
+  {
+   "id": "s06",
+   "t0": 7.73,
+   "t1": 10.05,
+   "words": "And your brain starts writing the ending.",
+   "kind": "augmented",
+   "see": "ACTRESS RULE: one woman for every 'her' shot (same clip or same series). Profile at the window, phone low. On 'brain' (8.10) the mint line crosses her from the phone upwards and the X-ray twin is revealed behind it: her own hair and folds in mint on graphite, the skull that follows her tracked head. Inside, our volumetric brain, glued to the head track, lights from the language areas forward; from 8.88 short ghost lines of text condense out of the light and leave through the forehead: 'wrong person?', 'too much?', 'it's over'. At most 3, one at a time, legible, clearly made of light and not of a chat app.",
+   "sound": "8.10 scan sweep moving left to right; 8.88 / 9.27 / 9.50 three dry pencil whispers",
+   "music": "pulse doubles in notes, still quiet; first mint shimmer pad",
+   "transition": "push through the forehead into the text",
+   "search": "woman profile looking out window at night single person",
+   "fallback": "profile face girl window night (Mixkit 51401)"
+  },
+  {
+   "id": "s07",
+   "t0": 10.05,
+   "t1": 11.3,
+   "words": "What did I SAY?!",
+   "kind": "ours",
+   "see": "INSIDE HER REREADING. The sentence as thick frosted-glass letters in deep space, camera flying past it. It rewrites its own tone, once per spoken stress: 'ARE we okay?' then 'Are WE okay?' then 'Are we OKAY?' at 10.74. The stressed word swells toward us and throws a hard shadow on the other two, same words, three different fights. Phone light, dust, shallow focus.",
+   "sound": "glass creak on each stress; reversed breath into 'SAY'",
+   "music": "string cluster climbs and is cut off at 11.18",
+   "transition": "everything stops dead; cut to her eyes on the silence"
+  },
+  {
+   "id": "s08",
+   "t0": 11.3,
+   "t1": 13.2,
+   "words": "Here's the strange part.",
+   "kind": "real",
+   "see": "ACTRESS RULE: one woman for every 'her' shot (same clip or same series). Extreme close-up of her eyes with the phone reflected in them. The eyes stop scanning and lift off the screen on 'strange'. The first calm shot in the video: the viewer lifts their head with her.",
+   "sound": "room tone only, one slow exhale",
+   "music": "full stop, then one warm bass note at 12.31",
+   "transition": "her look upwards becomes a tilt up inside the chat space",
+   "search": "woman eyes close up phone screen reflection dark",
+   "fallback": "macro shot of a human eye blinking (Mixkit eye category)"
+  },
+  {
+   "id": "s09",
+   "t0": 13.2,
+   "t1": 14.9,
+   "words": "A clear no",
+   "kind": "ours",
+   "see": "THE GAP, built as a place. Low camera inside the chat: her mint sentence is a glass ledge overhead; under it, where a reply should be, the wall drops into an open dark gap, wide as the screen, cold air and dust falling into it. On 'no' (14.25) a heavy slab with one word, 'No.', slides down out of the dark and lands exactly in the gap. It fits. Dust jumps, contact shadow closes, the draught stops.",
+   "sound": "low wind in the gap; 14.25 slab lands: stone + short sub, wind cut at the same frame",
+   "music": "bass note resolves on the landing",
+   "transition": "camera keeps descending on the slab, no cut feeling"
+  },
+  {
+   "id": "s10",
+   "t0": 14.9,
+   "t1": 16.55,
+   "words": "might stress you less.",
+   "kind": "ours",
+   "see": "Same place, close on a thin mint wire stretched above the slab, which was shivering in s09. It loses amplitude and settles, still moving a little, never flat ('might', 'less', not 'zero'). Dust sinks through warm light; the slab's 'No.' stays readable at the bottom third.",
+   "sound": "wire hum slides down and softens, does not disappear",
+   "music": "major chord, thin, unsure",
+   "transition": "rack focus from the wire to black; cut on her voice"
+  },
+  {
+   "id": "s11",
+   "t0": 16.55,
+   "t1": 18.05,
+   "words": "No way.",
+   "kind": "real",
+   "see": "ACTRESS RULE: one woman for every 'her' shot (same clip or same series). She shakes her head with a short disbelieving laugh, shot from the side against the window. Light, human, funny; relief before the proof.",
+   "sound": "small laugh breath, sleeve",
+   "music": "music drops out to leave her line alone",
+   "transition": "her head turn wipes the frame",
+   "search": "young woman shaking head disbelief smile window evening",
+   "fallback": "woman laughing in disbelief looking at phone at home"
+  },
+  {
+   "id": "s12",
+   "t0": 18.05,
+   "t1": 19.8,
+   "words": "In one study,",
+   "kind": "ours",
+   "see": "A desert of boulders under a low sun, camera gliding over real-looking stone (procedural 3D rock shader, cracks, long shadows). It pulls back through glass: the desert is on a monitor, standing in a dark quiet lab, its amber light on the desk and on a chair. This is what the volunteers really had in front of them: a computer game of rocks that might hide snakes.",
+   "sound": "dry wind that becomes the small sound of monitor speakers at 19.0; lab hum",
+   "music": "new colour: low clarinet-like synth, steady 72 bpm clock made of soft wood",
+   "transition": "pull back through the monitor glass, pan down along a cable"
+  },
+  {
+   "id": "s13",
+   "t0": 19.8,
+   "t1": 21.65,
+   "words": "people waited for an electric shock.",
+   "kind": "augmented",
+   "see": "Overhead, a real left hand lying relaxed on a lab desk, amber monitor light moving over it. Ours: a small round pad on the back of the hand with contact shadow, and a thin cable that runs to a grey box whose lamp is OFF. The camera follows the cable from box to hand and stops. Nothing fires, the hand does not flinch, no spark, nobody hurt. The tension is that nothing happens.",
+   "sound": "cable slides on wood; mains hum under 'electric'; on 'shock' NO zap, the hum simply stops",
+   "music": "clock keeps going alone",
+   "transition": "tilt up from the hand into the monitor light",
+   "search": "hand resting still on desk top view dark single hand",
+   "fallback": "relaxed hand palm down on table close up overhead"
+  },
+  {
+   "id": "s14",
+   "t0": 21.65,
+   "t1": 24.15,
+   "words": "Sometimes it was certain.",
+   "kind": "ours",
+   "see": "One boulder fills the frame. The mint line crosses it from left to right and the stone turns to X-ray: coiled inside, a snake's skeleton, hundreds of fine ribs along one spiral spine, slowly tightening its coil. On 'certain' (23.14) the coil is fully visible and the camera has gone round to its skull. A bad thing, but you can see it.",
+   "sound": "scan sweep; ribs sliding like dry beads; low rattle far away",
+   "music": "clock + one long, stable low note: known danger",
+   "transition": "the mint line leaves this rock and travels on to the next"
+  },
+  {
+   "id": "s15",
+   "t0": 24.15,
+   "t1": 25.85,
+   "words": "Sometimes, 50-50.",
+   "kind": "ours",
+   "see": "The same line reaches the next boulder, and breaks on it. It scatters into sparks of mint along the surface; the stone stays stone. It tries again on '50-50' (25.08): for an instant two outlines overlap in the grain, a coil and an empty hollow, and both sink back. It will not tell. Caption '50-50' is the one BIG word here.",
+   "sound": "scan sweep that chokes; second try with a dull stone knock at 25.08",
+   "music": "the stable note splits into two that rub",
+   "transition": "camera slides sideways until both rocks share the frame, seen on the monitor"
+  },
+  {
+   "id": "s16",
+   "t0": 25.85,
+   "t1": 28.45,
+   "words": "Guess which one stressed them more.",
+   "kind": "augmented",
+   "see": "Real person seen from behind at a monitor in a dark room, shoulder and hair rimmed by the screen. Our picture on the monitor: the transparent rock with the skeleton on the left, the closed rock on the right, equal size. Slow push over the shoulder until the two rocks fill the frame and the viewer has to choose. No face, no distress.",
+   "sound": "chair creak; a mouse resting, no click",
+   "music": "clock thins out to every second beat; the question hangs",
+   "transition": "push through the monitor, veering left to the transparent rock",
+   "search": "person from behind sitting at computer in dark room monitor light",
+   "fallback": "silhouette man watching screen dark room back view"
+  },
+  {
+   "id": "s17",
+   "t0": 28.45,
+   "t1": 30.35,
+   "words": "The certain one?",
+   "kind": "ours",
+   "see": "The bait. We go in close on the ribs, the snake skull turns to us, amber light raking through the X-ray stone. Everything says 'this one'. At 29.60 the coil simply rests and the camera begins to back off to the right. The beat of silence before the answer lives here.",
+   "sound": "close rattle, stops at 29.55; then nothing",
+   "music": "riser of breath only, full silence from 29.70 to 30.42",
+   "transition": "whip-free continuous slide right into the dark of the closed rock, dark becomes a pupil"
+  },
+  {
+   "id": "s18",
+   "t0": 30.35,
+   "t1": 32.5,
+   "words": "The 50-50. Not knowing",
+   "kind": "augmented",
+   "see": "Real macro of an eye. The pupil opens on '50-50'. In its black centre, our reflection: the closed rock. A hairline mint ring follows the edge of the pupil as it grows, the way the researchers measured it (pupils widened with uncertainty). No numbers, no HUD.",
+   "sound": "30.54 one deep sub hit; faint wet blink; ring tightens with a thin glass tone",
+   "music": "music returns on the hit: full low strings, the real theme",
+   "transition": "push into the pupil, the rock reflected in it becomes the landscape",
+   "search": "green eye pupil dilating macro (Mixkit eye category)",
+   "fallback": "extreme close up eye pupil macro dark brown or blue eye"
+  },
+  {
+   "id": "s19",
+   "t0": 32.5,
+   "t1": 34.98,
+   "words": "was worse than knowing it would hurt.",
+   "kind": "ours",
+   "see": "THE HILL. Dusk, wide: a line of boulders runs over a single ridge. Far left, at the bottom, a transparent rock, empty. Far right, at the bottom, a transparent rock with the skeleton. Toward the crest they get more and more opaque, the closed one stands at the top. The camera cranes from the snake end ('knowing it would hurt') up to the crest. The taut mint wire follows the ridge and shivers hardest at the top. It is the study's real curve shown as a place: stress highest at the middle, lowest when you know either way.",
+   "sound": "wind rises with height; wire hum rises to the crest; cut clean at 34.93",
+   "music": "theme climbs with the crane and stops on the crest",
+   "transition": "the closed rock on the crest goes to silhouette, black; the two chrome bars enter from that black"
+  },
+  {
+   "id": "s20",
+   "t0": 34.98,
+   "t1": 37.73,
+   "words": "This is Stories X-Ray.",
+   "kind": "ours",
+   "see": "Brand sting, the approved rendered X (sting_A): chrome bars lock, right half turns to X-ray, red dot, STORIES X-RAY by about 36.8 so the name is read while it is said. meta: brand_sting at 34.98, dur 2.75, blender A. Caption below the logo, not on it.",
+   "sound": "whoosh of two bars, metal lock at the contact, scan, blip on the red dot",
+   "music": "music silent, one held sub note",
+   "transition": "the circle of the logo dives toward us and closes on the round-cornered phone screen"
+  },
+  {
+   "id": "s21",
+   "t0": 37.73,
+   "t1": 39.45,
+   "words": "Now look at that screen again.",
+   "kind": "augmented",
+   "see": "Back to her hand and phone from s03, closer and square-on. Our screen: 'Are we okay?' and 'Seen'. Now, because of s09, the viewer notices the dark space under it. The camera goes past the words to that space. Everything else falls out of focus.",
+   "sound": "city hum again, sudden and close; the wind of the gap from s09, very faint, from 38.4",
+   "music": "the two-note pulse of s03, now an octave lower",
+   "transition": "push into the dark space under 'Seen'",
+   "search": "hand holding smartphone green screen close up dark night",
+   "fallback": "woman holding phone green screen front of screen close up"
+  },
+  {
+   "id": "s22",
+   "t0": 39.45,
+   "t1": 41.65,
+   "words": "Seen, with no answer,",
+   "kind": "ours",
+   "see": "Inside the chat place of s09, same ledge, same gap. The mint line drops into the gap to look for the answer: it passes through the phone's real layers (glass, circuit traces, battery cell, camera rings, our own model, with parallax), all of them clear, one after another. It sees everything. Down in the gap there is something large it does not see through.",
+   "sound": "scan sweep going down, small clean ticks on each layer; wind",
+   "music": "pulse + one new note per layer",
+   "transition": "the scan light slides onto stone"
+  },
+  {
+   "id": "s23",
+   "t0": 41.65,
+   "t1": 43.25,
+   "words": "is your 50-50.",
+   "kind": "ours",
+   "see": "The reveal: what sits under 'Seen' is the closed boulder from the experiment. The mint line breaks on it exactly as in s15, same angle, same sparks. Chat ledge and rock in one frame: the lab and her phone are the same picture. '50-50' in captions lands with the knock.",
+   "sound": "42.32 the same dull stone knock as in s15",
+   "music": "theme lands on the same chord as the eye",
+   "transition": "a crack-like seam of light opens around the rock: a scene plays in it"
+  },
+  {
+   "id": "s24",
+   "t0": 43.25,
+   "t1": 44.55,
+   "words": "So your brain",
+   "kind": "augmented",
+   "see": "GUESS 1. Overhead, same geometry as frame 0: the other person's dark phone (our object, real reflections and contact shadow) in the same spot, but the world around it is a kitchen: real hands chopping and moving pans. They are cooking. Fine mint edge light on the borders: this is imagined, not seen.",
+   "sound": "knife on board in sync, sizzle",
+   "music": "curious plucks, one bar per guess",
+   "transition": "mint line sweeps left to right; only the world changes, the phone does not move a pixel",
+   "search": "top view hands cooking chopping vegetables kitchen counter",
+   "fallback": "overhead cooking hands table static shot"
+  },
+  {
+   "id": "s25",
+   "t0": 44.55,
+   "t1": 45.45,
+   "words": "fills the silence",
+   "kind": "augmented",
+   "see": "GUESS 2. Same phone, same spot, now on an office desk: real hands typing fast beside it, papers. They are working.",
+   "sound": "keyboard in sync, paper",
+   "music": "second pluck, higher",
+   "transition": "same sweep",
+   "search": "top view hands typing laptop office desk",
+   "fallback": "overhead workspace hands writing papers desk"
+  },
+  {
+   "id": "s26",
+   "t0": 45.45,
+   "t1": 46.45,
+   "words": "with guesses.",
+   "kind": "augmented",
+   "see": "GUESS 3. Same phone, same spot, a table full of friends: real hands clinking glasses across it. They are having a great time without you. The sting is in the picture, nobody says it.",
+   "sound": "glasses clink on contact 45.7, warm laughter far and muffled",
+   "music": "third pluck does not resolve",
+   "transition": "glass clink cuts to her face lighting up",
+   "search": "top view friends hands toast glasses dinner table",
+   "fallback": "overhead friends cheers drinks table hands"
+  },
+  {
+   "id": "s27",
+   "t0": 46.45,
+   "t1": 48.15,
+   "words": "So they DON'T hate me?!",
+   "kind": "real",
+   "see": "ACTRESS RULE: one woman for every 'her' shot (same clip or same series). Hope: she looks up from the phone, brows up, a real smile starting. Warmest frame of her in the video.",
+   "sound": "sharp happy breath in, sofa or sleeve movement",
+   "music": "one bright chord, held and waiting",
+   "transition": "her look down to the phone is answered by the overhead of the other phone",
+   "search": "young woman happy surprised looking at phone evening",
+   "fallback": "woman smiles reading message on phone at home night"
+  },
+  {
+   "id": "s28",
+   "t0": 48.15,
+   "t1": 49.55,
+   "words": "You don't know.",
+   "kind": "ours",
+   "see": "The scan's last try, from straight above: a phone on black, our layered model. The mint line turns it fully to X-ray, all its parts beautiful and clear, 'Are we okay?' glowing in the glass, and there is no reason written anywhere. On 'know' the line reaches the edge of the phone, runs out of things to scan and goes out.",
+   "sound": "clean sweep, then the line dies with a small electric sigh at 49.35",
+   "music": "bright chord loses its third, open fifth remains",
+   "transition": "light going out = the light on her face going down"
+  },
+  {
+   "id": "s29",
+   "t0": 49.55,
+   "t1": 51.5,
+   "words": "And that's what hurts.",
+   "kind": "real",
+   "see": "ACTRESS RULE: one woman for every 'her' shot (same clip or same series). Stillness. She holds the phone low with both hands and waits, her thumb rubbing the edge of the case. We stay with her long enough to feel it. An ordinary worried evening, no tears, no crisis.",
+   "sound": "thumb on plastic, close; city hum",
+   "music": "solo felt piano: the note from frame 0",
+   "transition": "slow push toward the phone's dark lower half",
+   "search": "woman holding phone waiting sitting by window night hands",
+   "fallback": "close up woman hands holding phone nervous waiting dark"
+  },
+  {
+   "id": "s30",
+   "t0": 51.5,
+   "t1": 53.0,
+   "words": "Not the answer.",
+   "kind": "ours",
+   "see": "The gap one last time. The three guesses, the 'No.' slab and the closed rock hang in it like planets; on 'answer' (52.24) they drift outward and leave through the edges of the frame, unhurried. What remains is the ledge with 'Seen' and pure dark depth. The camera keeps falling into it.",
+   "sound": "wind takes the sounds of the three worlds away one by one",
+   "music": "piano alone, two last notes",
+   "transition": "the dark of the gap IS the night outside her window, no visible cut"
+  },
+  {
+   "id": "s31",
+   "t0": 53.0,
+   "t1": 54.79,
+   "words": "The blank.",
+   "kind": "real",
+   "see": "ACTRESS RULE: one woman for every 'her' shot (same clip or same series). Out of the dark: the night window, she is seen from behind or in profile, small in the frame, looking out; the phone in her hand goes dark. The upper half of the frame is empty night. The word 'blank' (53.20) sits alone in that empty space. Movement stays alive: city lights, her breath. The dark glass at the bottom loops into the lit phone of frame 0.",
+   "sound": "53.05 all music out; room tone, one breath; 54.5 the cloth sound of frame 0 begins",
+   "music": "silence is the last note",
+   "transition": "loop: dark phone to lit phone",
+   "search": "woman standing by window at night city lights back view",
+   "fallback": "woman silhouette looking out apartment window night"
+  }
+ ],
+ "mix": {
+  "real": 21.2,
+  "augmented": 34.3,
+  "ours": 44.5
+ },
+ "attacks": [
+  {
+   "problem": "Seconds 18 to 35 are a lab block. A bored viewer leaves there: a coin, needles or a percentage card would feel like a lecture.",
+   "fix": "Replaced by the study's true game: a desert that turns out to be a monitor, a snake skeleton inside a rock, a second rock that refuses the X-ray, and a choice the viewer must make at 25.85 with the answer held until 30.54."
+  },
+  {
+   "problem": "The first plan opened on her in the dark with a phone, like xr059 (night bed) and the rejected Blender version, and like most stock about texting.",
+   "fix": "Opened on the reader's desk instead: the hands leaving are the contradiction itself, and it works without sound. Her own shot comes second, at a window, never in bed."
+  },
+  {
+   "problem": "The pictures could claim more than the sources: an actual shock, someone in pain, a '100 % vs 50 %' chart with invented values, or proof that texting was tested.",
+   "fix": "Lamp off, no zap, hand never flinches; the hill has no numbers or labels and only the shape reported (middle highest, both certain ends lowest, per UCL). The paper itself ran blocks up to 90/10, so nothing on screen says '100 %'. The link to the phone is made as a visual rhyme and the script's 'might' is kept by a wire that calms but never goes flat."
+  },
+  {
+   "problem": "The plan ended with an echo of frame 0 and an empty bubble: xr056, xr058, xr059 and xr060 all closed by returning to the first shot, and the bubble is the discarded ending.",
+   "fix": "The end is now a new place: the gap's darkness becomes her night window, phone going dark. It loops into frame 0 through light, without repeating the shot."
+  },
+  {
+   "problem": "Seven or more shots of 'the same woman' from free banks may not match, and faces that change look cheap.",
+   "fix": "One full face only (s04); the rest can be profile, eyes, hands or back, all in the same blue grade. Search by series from one author. If no series covers s08, s11 and s27, use her back or hands for them, never a second face."
+  },
+  {
+   "problem": "Two phones could confuse who is who.",
+   "fix": "Same sentence on both; incoming grey on the left and warm lamp for the reader, outgoing mint on the right, 'Seen' and cold window for the sender. 'Seen' never appears on the reader's phone."
+  },
+  {
+   "problem": "The guesses (cooking, working, friends) could be read as the truth about the other person, and look like a stock montage.",
+   "fix": "They come after the reveal, on the words 'brain fills the silence with guesses', with mint edges and one phone fixed on the same pixels while the world changes; then 'You don't know' cancels them."
+  },
+  {
+   "problem": "Rocks and chat space done as flat vector art would look like a presentation.",
+   "fix": "Procedural 3D stone (noise displacement, raking light, contact shadow, dust, depth blur) and a real ledge/gap geometry with one light source. Gate: a still of s14 and s09 at 270 px and at full size before any other work; if it reads as a drawing, use licensed macro stone photos as texture."
+  },
+  {
+   "problem": "Green-screen replacement during the put-down can slide off the glass; footage.py --object only follows shift, turn and scale.",
+   "fix": "Start the clip when the phone is already almost parallel to the desk and track its 4 corners from the green area; if any frame slides more than 2 px, use the fallback clip where the phone already lies on the desk and a hand withdraws. As it is an overhead shot, it may be rotated 90 degrees to fit vertical."
+  },
+  {
+   "problem": "The brand card kills the tension at 35 s and could cover 'Now look at that screen'.",
+   "fix": "It starts on the darkest frame of the hill, gives the name while it is said and is over at 37.73, before 'look' (37.89); its circle turns into the phone."
+  }
+ ],
+ "directed_by": "independent agent"
+}
