@@ -7,12 +7,17 @@ animated Blender shot must have passed the scene auditor (tools/blend_audit.py) 
 
 shotplan.json: {"shots": [{"id","start","end","narration","objective","protagonist","source": "anim:<module>:<shot>" | "still:<png>",
   "fps","focus": [objects], "camera": {"start","end","lens","fstop","move"}, "light","materials","sound","transition_in","transition_out",
-  "risks","approval", "frames_used": [first, last] (optional: the frames the edit shows; cuts and dissolves trim clip ends)}]}
+  "risks","approval", "motion": {...} (from xr065, see tools/motion_audit.py), "frames_used": [first, last] (optional: the frames the edit shows; cuts and dissolves trim clip ends)}]}
 """
-import sys, os, json, subprocess
+import sys, os, re, json, subprocess
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import motion_audit
 REQ = ["id", "start", "end", "narration", "objective", "protagonist", "source", "camera", "light", "materials", "sound", "transition_in", "transition_out", "risks", "approval"]
 CAM = ["start", "end", "lens", "fstop", "move"]
+
+def motion_gate(vid):
+    """body motion + physics gate (owner 24/12/2026): every Blender Short from xr065"""
+    m = re.match(r"xr(\d+)", vid); return bool(m) and int(m.group(1)) >= 65
 
 def paths(vid): return f"{ROOT}/videos/{vid}/shotplan.json", f"{ROOT}/out/{vid}/audit"
 
@@ -23,6 +28,7 @@ def template(vid):
         e = sh[i + 1]["start"] if i + 1 < len(sh) else tm["total"]
         out.append({"id": s["id"], "start": s["start"], "end": round(e, 3), "narration": " ".join(w for t, w in words if s["start"] <= t < e),
                     "objective": "", "protagonist": "", "source": "anim:<module>:<shot>", "fps": 30, "focus": [],
+                    "motion": {"actors": [], "bodies": [], "action": "", "physics": "", "unit_m": 1.0, "fall": [], "contact": [], "feet": []},
                     "camera": {k: "" for k in CAM}, "light": "", "materials": "", "sound": "", "transition_in": "", "transition_out": "", "risks": "", "approval": ""})
     p, _ = paths(vid); json.dump({"shots": out}, open(p, "w"), indent=1, ensure_ascii=False); print("wrote", p)
 
@@ -36,8 +42,11 @@ def check(vid):
         for k in CAM:
             if not str((s.get("camera") or {}).get(k, "")).strip(): errs.append(f"{s.get('id')}:camera.{k}_missing")
         src = s.get("source", "")
+        mg = motion_gate(vid)
+        if mg and src.startswith("still:"): errs.append(f"{s.get('id')}:still_plate_not_allowed (every shot is animated)")
         if src.startswith("anim:"):
-            for kind in ("blend", "frames"):
+            if mg: errs += motion_audit.declared(s)
+            for kind in ("blend", "frames") + (("motion",) if mg else ()):
                 f = f"{ad}/{s['id']}_{kind}.json"
                 if not os.path.exists(f): errs.append(f"{s['id']}:{kind}_audit_missing"); continue
                 r = json.load(open(f))
@@ -57,6 +66,9 @@ def audit(vid):
         _, mod, shot = s["source"].split(":"); secs = float(s["end"]) - float(s["start"]); fps = int(s.get("fps", 30))
         subprocess.run([sys.executable, f"{ROOT}/tools/blend_audit.py", f"{mod}:{shot}", "--fps", str(fps), "--secs", f"{secs:.3f}",
                         "--focus", ",".join(s.get("focus", [])), "--json", f"{ad}/{s['id']}_blend.json"], cwd=ROOT)
+        if motion_gate(vid) or s.get("motion"):
+            subprocess.run([sys.executable, f"{ROOT}/tools/motion_audit.py", f"{mod}:{shot}", "--fps", str(fps), "--secs", f"{secs:.3f}",
+                            "--motion", json.dumps(s.get("motion") or {}), "--json", f"{ad}/{s['id']}_motion.json"], cwd=ROOT)
         frames = s.get("frames_dir") or f"{ROOT}/out/anim/{s['id']}"
         if os.path.isdir(frames) and s.get("frames_used"):   # audit only the frames the edit shows (cuts / dissolves trim the clip ends)
             a_, b_ = s["frames_used"]; tmp = f"{ad}/_used_{s['id']}"; subprocess.run(["rm", "-rf", tmp]); os.makedirs(tmp)

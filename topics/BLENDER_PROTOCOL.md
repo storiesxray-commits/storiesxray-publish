@@ -24,6 +24,21 @@ está en código, qué queda en manos de revisores independientes y qué todaví
    vuelven a correr las barreras. Si no se resuelve en la corrida: hold con `hold_reason` (nunca se aprueba por cansancio).
 10. **Mejora continua** (§32-§33): cada defecto encontrado va a `topics/DEFECTS.jsonl` con el test que lo atrapa; si no hay test, se escribe.
 
+## Cuerpo y física (dueño, 24/12/2026; barrera desde xr065)
+Se corre ANTES del render: `python3 tools/motion_audit.py <módulo>:<plano> --secs <s> --motion '<json>'` (segundos de cómputo, no horas).
+- **Ficha `motion` por plano** (`shotplan.json`): `actors` (objetos que actúan), `bodies` (personas, manos, animales: tienen que deformarse o
+  articularse), `action`, `physics`, `unit_m` (metros por unidad de Blender: hay escenas hechas a 0,1), `fall`, `contact`, `feet`. Declarar TODAS
+  las caídas, contactos y apoyos que se ven: lo no declarado no se mide y el revisor de animación lo cuenta como falla.
+- **Cuerpo:** anticipación → acción → arrastre → asentamiento. El movimiento nace en cadera o torso y llega después a hombro, codo, muñeca y
+  dedos (2-4 cuadros de retraso por eslabón). Peso que pasa de un pie al otro, respiración, cabeza y ojos que llegan antes que el cuerpo, ropa y
+  pelo que siguen. Arcos, nunca líneas rectas; izquierda y derecha nunca idénticas.
+- **Objetos:** caídas, choques, rebotes y pilas con rigid body; telas con cloth; cables y colgantes con péndulo o simulación. Hornear y
+  revisar. A mano solo si la curva sale de la fórmula (caída, péndulo, rodadura = distancia / radio). Cada rebote pierde energía; lo pesado tarda en arrancar y en frenar.
+- **Simulación:** escala real (o gravedad ajustada a `unit_m`), masa creíble, ≥ 10 subpasos, margen de colisión chico.
+- **Elegir la puesta según lo que se puede animar perfecto:** el personaje 3D es prototipo. Si un cuerpo no llega al nivel, se resuelve con manos,
+  siluetas o espaldas que igual actúan; nunca con una figura rígida ni bajando la barrera.
+- **Lo que el código no mide:** si el gesto tiene peso, intención y emoción. Eso lo juzga el revisor de animación, cuadro por cuadro.
+
 ## Honestidad: lo que todavía NO se puede (y qué se hace mientras)
 - **Puntajes de calidad subjetivos** (animación "natural", composición): los dan agentes revisores con evidencia; no son mediciones. La
   barra 980/1000 es la del dueño: va a producir más holds, a propósito.

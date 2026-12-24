@@ -8,6 +8,9 @@ frames and at phone size (360x640). You cannot hear audio: judge audio only from
 Cover these roles (each one needs concrete evidence: timestamp + what you saw): {ROLES}
 - director: story, composition, rhythm, does it flow like a film (no rushing, no "cut stills")
 - animation: weight, easing, arcs, continuity, nothing robotic, nothing floating, no jumps
+  From xr065 also: in EVERY shot name what the body or object does besides the camera (none = critical defect); check anticipation,
+  follow-through, weight shift, contacts, gravity; compare with "motion" in the shot plan and out/{ID}/audit/*_motion.json, and
+  flag any visible fall, contact or planted foot that the plan did not declare
 - technical: geometry, materials, render artefacts, flicker, noise, aliasing, intersections
 - art: identity (white + celeste text, mint X-ray layer), colour consistency, nothing template-like
 - science: every visual matches what the narration claims and the sources
