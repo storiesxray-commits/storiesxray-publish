@@ -61,8 +61,8 @@ def turn(i,n=216): a=i/n*6.283185; return fr(2,0,(np.sin(a)*6.2,1.3,-np.cos(a)*6
 def nerve(t):   # between nerve fibres, like roots at night
     r=np.random.default_rng(9); pr=[]
     for i in range(64):
-        p=r.uniform((-6,-6,1.),(6,6,13)); h=r.standard_normal(3)*(.5,1,.4); h/=np.linalg.norm(h); L=r.uniform(5,9); w=r.uniform(.03,.11)*(1.5 if i<8 else 1); q=[p+h*L*(s-.5)+.45*np.array([np.sin(s*7+i+t*.3),np.cos(s*6+i*2),np.sin(s*5+i*3)]) for s in np.linspace(0,1,20)]
-        if min(np.hypot(*(x[:2]-(0,.35))) if x[2]<9.5 else 9 for x in q)<2.15: continue
+        p=r.uniform((-6,-6,1.),(6,6,13)); h=r.standard_normal(3)*(.5,1,.4); h/=np.linalg.norm(h); L=r.uniform(5,9); w=r.uniform(.03,.11)*(1.5 if i<8 else 1); Q=lambda t:[p+h*L*(s-.5)+.45*np.array([np.sin(s*7+i+t*.3),np.cos(s*6+i*2),np.sin(s*5+i*3)]) for s in np.linspace(0,1,20)]; q=Q(t)
+        if min(np.hypot(*(x[:2]-(0,.35))) if x[2]<9.5 else 9 for u in(0.,1.2,2.4) for x in Q(u))<2.15: continue   # same verdict in every frame: no fibre appears halfway
         for a,b in zip(q[:-1],q[1:]): pr.append([*a,*b,w,0,i])
         s=q[9]
         for j in range(4): e=r.standard_normal(3); e/=np.linalg.norm(e); m=s+e*1.0+.2*r.standard_normal(3); pr+= [[*s,*m,w*.7,0,i],[*m,*(m+e*.8+.5*r.standard_normal(3)),w*.42,0,i]]

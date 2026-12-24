@@ -16,9 +16,13 @@ CALM, MAX_CALM = 1.2, 1.5         # below 1.2/255 average change = looks still; 
 # fewer, longer shots with real motion inside them -> looser cut cadence, but the picture still never freezes
 GATES = {"calm_max_s": 2.0, "calm_share_max": 0.45, "event_gap_max_s": 4.0, "events_per_10s_min": 4.0, "bitrate_min_kbps": 6000, "fps_min": 50}
 
-def frames(path):
-    p = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-vf", f"scale={W}:{H},format=gray", "-f", "rawvideo", "-"], capture_output=True)
-    return np.frombuffer(p.stdout, np.uint8).reshape(-1, H, W)
+def stream(path, vf, w, h):   # one frame at a time: a 2-minute Short does not fit in memory
+    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", path, "-vf", vf, "-vsync", "0", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
+    while True:
+        b = p.stdout.read(w * h)
+        if len(b) < w * h: break
+        yield np.frombuffer(b, np.uint8).reshape(h, w).astype(np.int16)
+    p.wait()
 
 def probe(path):
     o = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,r_frame_rate,bit_rate,width,height", "-show_entries", "format=duration,bit_rate", "-of", "json", path], capture_output=True, text=True).stdout)
@@ -26,9 +30,12 @@ def probe(path):
     return {"fps": n / d, "w": v["width"], "h": v["height"], "dur": float(o["format"]["duration"]), "kbps": int(v.get("bit_rate") or o["format"]["bit_rate"]) // 1000}
 
 def measure(path):
-    pr = probe(path); f = frames(path).astype(np.int16); fps = pr["fps"]
-    d = np.abs(np.diff(f, axis=0)).mean(axis=(1, 2)) * (fps / 30.0)   # normalise motion to "per 1/30 s" (a 60 fps frame moves half as much)
-    t = np.arange(1, len(f)) / fps
+    pr = probe(path); fps = pr["fps"]; d = []; last = None
+    for q in stream(path, f"scale={W}:{H},format=gray", W, H):
+        if last is not None: d.append(np.abs(q - last).mean())
+        last = q
+    d = np.array(d) * (fps / 30.0)   # normalise motion to "per 1/30 s" (a 60 fps frame moves half as much)
+    t = np.arange(1, len(d) + 1) / fps
     calm, runs, start = d < CALM, [], None
     for i, c in enumerate(calm):
         if c and start is None: start = i
@@ -53,9 +60,7 @@ def measure(path):
     merged = [e for i, e in enumerate(ev) if i == 0 or e - ev[i - 1] > 0.4]
     gaps = np.diff([0.0] + merged + [pr["dur"]])
     # blockiness proxy: energy on 8-px block borders vs inside (higher = more visible compression blocks)
-    full = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-vf", "select='not(mod(n\\,15))',format=gray", "-vsync", "0", "-f", "rawvideo", "-"], capture_output=True).stdout
-    g = np.frombuffer(full, np.uint8).reshape(-1, pr["h"], pr["w"]).astype(np.int16)
-    dx = np.abs(np.diff(g, axis=2)).mean(axis=(0, 1)); block = float(dx[7::8].mean() / max(1e-6, dx.mean()))
+    dx = np.mean([np.abs(np.diff(g, axis=1)).mean(axis=0) for g in stream(path, "select='not(mod(n\\,15))',format=gray", pr["w"], pr["h"])], axis=0); block = float(dx[7::8].mean() / max(1e-6, dx.mean()))
     r = {"file": os.path.relpath(path, ROOT), **pr, "motion_mean": round(float(d.mean()), 2), "calm_share": round(float(calm.mean()), 3),
          "calm_max_s": round(max([l for l, _ in runs] or [0]), 2), "calm_spans_over_limit": long_calm, "cuts": len(cuts),
          "events": len(merged), "events_per_10s": round(len(merged) / pr["dur"] * 10, 1), "event_gap_max_s": round(float(gaps.max()), 2),

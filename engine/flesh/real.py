@@ -1,17 +1,22 @@
 """Real takes of xr061, graded and with our light inside the body. /opt/fv/bin/python real.py <work> <shot,..>|all [--stills t,..]
 Raw clips in /tmp/m61/<id>.mp4 (Mixkit) and /tmp/cv/*.mp4 (Coverr); see videos/xr061-piece-of-you/footage.json. Output 1080x1920 30 fps."""
 import sys,os,subprocess,numpy as np,cv2
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from smooth import resample
 W0=sys.argv[1]; W,H=1080,1920; FL='/tmp/fl'
 ss=lambda a,b,x:(lambda q:q*q*(3-2*q))(np.clip((x-a)/(b-a),0,1)); io=lambda a,b,x:(lambda q:q*q*q*(q*(q*6-15)+10))(np.clip((x-a)/(b-a),0,1))
 MI=np.float32([205,255,60])/255; AM=np.float32([40,150,255])/255   # BGR lights: mint = the son's cells, amber = the mother's
 def read(src,a,d,crop,z=(1.,1.),fps=30):
     """crop = (x,y,w) of the 9:16 window in source pixels, or a function of u 0..1; z = push in"""
-    f=subprocess.Popen(['ffmpeg','-v','error','-ss',str(a),'-t',str(d+.2),'-i',src,'-an','-vf',f'fps={fps}','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
+    f=subprocess.Popen(['ffmpeg','-v','error','-ss',str(a),'-t',str(d+.3),'-i',src,'-an','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
     w,h=[int(x) for x in subprocess.check_output(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height','-of','csv=p=0',src]).decode().strip().split(',')[:2]]; n=int(round(d*fps))
-    for i in range(n):
-        b=f.stdout.read(w*h*3)
-        if len(b)<w*h*3: break
-        im=np.frombuffer(b,np.uint8).reshape(h,w,3); u=i/max(n-1,1); x,y,cw=crop(u) if callable(crop) else crop; k=z[0]+(z[1]-z[0])*io(0,1,u); w2=cw/k; h2=w2*16/9; cx,cy=x+cw/2,y+cw*8/9; s=W/w2
+    nf=eval(subprocess.check_output(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=r_frame_rate','-of','csv=p=0',src]).decode().strip().strip(','))
+    def raw():
+        while True:
+            b=f.stdout.read(w*h*3)
+            if len(b)<w*h*3: return
+            yield np.frombuffer(b,np.uint8).reshape(h,w,3)
+    for i,im in enumerate(resample(raw(),nf,fps,n)):
+        u=i/max(n-1,1); x,y,cw=crop(u) if callable(crop) else crop; k=z[0]+(z[1]-z[0])*io(0,1,u); w2=cw/k; h2=w2*16/9; cx,cy=x+cw/2,y+cw*8/9; s=W/w2
         yield cv2.warpAffine(im,np.float32([[s,0,W/2-cx*s],[0,s,H/2-cy*s]]),(W,H),flags=cv2.INTER_AREA if s<.8 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
     f.kill()
 def grade(f,look):

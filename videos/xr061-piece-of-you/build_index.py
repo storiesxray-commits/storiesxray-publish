@@ -1,8 +1,8 @@
-"""writes hyperframes/index.html + out/<id>/shots.json from plates.json, copies the plates (/tmp/fl worlds, /tmp/p61 real takes) re-encoded with short GOPs"""
+"""writes hyperframes/index.html + out/<id>/shots.json from plates.json, copies the plates (all of them already resampled to true 60 fps by engine/flesh/smooth.py into /tmp/p61/s60)"""
 import json,os,subprocess,sys
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); ID='xr061-piece-of-you'; V=f'{R}/videos/{ID}'; END=115.8; P=json.load(open(f'{V}/plates.json')); T=[p[1] for p in P]+[END]; miss=[]
 for (n,t,f),e in zip(P,T[1:]):
-    src=f'/tmp/p61/{f}.mp4' if f.startswith('v_') else f'/tmp/fl/{f}.mp4'; dst=f'{V}/hyperframes/{n}.mp4'
+    src=f'/tmp/p61/s60/{f}.mp4'; dst=f'{V}/hyperframes/{n}.mp4'
     if not os.path.exists(src): miss.append(n); continue
     d=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',src]))
     if d<e-t-.02: print('SHORT',n,d,'needs',round(e-t,2))
