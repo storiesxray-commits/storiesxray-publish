@@ -1,0 +1,65 @@
+{
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "status": "hold",
+ "hold_reason": "IN PRODUCTION 24/12 by the session that archived Blender xr061 (claimed H14): voices done; director, takes, worlds, render, qa and review pending.",
+ "title": "",
+ "experiment": {
+  "engine": "hyperframes",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
+  "lab_id": "H14",
+  "topic_type": "memory-habit-home",
+  "duration_bucket": "long",
+  "x01": "none",
+  "loop": true,
+  "cta": "none",
+  "voice": "xr12",
+  "tone": "story",
+  "voices": [
+   "xr12",
+   "xr2"
+  ],
+  "multi_voice": true,
+  "voice_tempo": 1.0,
+  "brand_line": "This is Stories X-Ray. Here's how to check only once.",
+  "brand_line_family": "promesa",
+  "brand_position": "pre_key",
+  "footage": true
+ },
+ "sources": [
+  {
+   "title": "van den Hout, van Dis, van Woudenberg & van de Groep (2017), Journal of Obsessive-Compulsive and Related Disorders 20, 39-49: meta-analysis of 28 studies (N = 1,662); repeated checking strongly lowers memory confidence, vividness and detail (g about 0.9); accuracy drops only a little (g = 0.34)",
+   "url": "https://scholarlypublications.universiteitleiden.nl/access/item%3A2949912/download"
+  },
+  {
+   "title": "van den Hout & Kindt (2003), Behaviour Research and Therapy: healthy people repeatedly checking a virtual gas stove; accuracy unaffected, recollections less vivid and detailed, confidence down; checking light bulbs did nothing",
+   "url": "https://research-portal.uu.nl/en/publications/repeated-checking-causes-memory-distrust/"
+  },
+  {
+   "title": "Radomsky, Gilchrist & Dussault (2006), Behaviour Research and Therapy: 50 students checked a real stove 20 times; memory of the last check less vivid, less detailed and less trusted (BPS Research Digest)",
+   "url": "https://www.bps.org.uk/research-digest/how-anxious-checking-makes-us-doubt-our-memory"
+  },
+  {
+   "title": "Dek, van den Hout, Engelhard, Giele & Cath: automatization and familiarity in repeated checking (checking becomes automatic, the stove becomes familiar)",
+   "url": "https://research-portal.uu.nl/en/publications/automatization-and-familiarity-in-repeated-checking-2/"
+  },
+  {
+   "title": "Pointing and calling (shisa kanko): a 1994 Railway Technical Research Institute test found it cut mistakes on a simple task by almost 85 percent (via The Japan Times)",
+   "url": "https://en.wikipedia.org/wiki/Pointing_and_calling"
+  },
+  {
+   "title": "Ira Hyman, Psychology Today: habitual actions done while thinking of the next thing leave weak memories",
+   "url": "https://www.psychologytoday.com/intl/blog/mental-mishaps/201411/why-we-have-small-memory-failures-every-day"
+  }
+ ],
+ "sensitive_review": "Everyday doubt, not a disorder: the voice never says the woman or the viewer has OCD; studies were mostly on healthy people. The fix is a habit tip, not therapy."
+}
