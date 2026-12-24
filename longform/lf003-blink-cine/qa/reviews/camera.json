@@ -2,14 +2,13 @@
  "role": "camera",
  "sha256": "PENDING",
  "evidence": [
-  "255.9, 268, 286 and 288.7 s: dissolves around the walkers are clean",
-  "785.1, 788.6, 796.3 and 799.4 s: dissolves around the chest shots are clean",
-  "786.7-787.7 s: push on the chest is smooth",
+  "199-206 s: slow push towards the warriors is steady",
+  "354-357 s: camera holds the mother well, feet near the lower edge",
+  "255.9, 268, 286 and 288.7 s: dissolves around the walkers are clean (earlier pass, not rechecked)",
+  "785.1, 788.6, 796.3 and 799.4 s: dissolves around the chest shots are clean (earlier pass, not rechecked)",
+  "786.7-787.7 s: push on the chest is smooth (earlier pass, not rechecked)",
   "463.3-463.7 s: flying logo pieces are no longer cut at the left (earlier pass, not rechecked)",
-  "463.9-464.2 s: the faint outer ring is still cut flat along the top; very hard to see (earlier pass, not rechecked)",
-  "456.8-463.2 s: feeding push is gentler and no longer breaks the face (earlier pass, not rechecked)",
-  "554-569 s: mammal close-up holds up at the end of the push (earlier pass, not rechecked)",
-  "585.7-586.3 s: cut to the arm is clean over a short dissolve (earlier pass, not rechecked)"
+  "463.9-464.2 s: the faint outer ring is still cut flat along the top; very hard to see (earlier pass, not rechecked)"
  ],
  "scores": {
   "camera": 78
@@ -28,5 +27,5 @@
    "resolved": true
   }
  ],
- "notes": "Fifth, focused pass: only the walkers, the chest shots and their dissolves were rechecked. Sound not judged."
+ "notes": "Sixth, focused pass: only the walking scenes were rechecked. Sound not judged."
 }

@@ -2,17 +2,17 @@
  "role": "director",
  "sha256": "PENDING",
  "evidence": [
-  "256-268 s: feet no longer stutter over the coin clue, but they skate on the slab",
-  "785-789 and 796-799 s: plain sweater lets the hand on the chest lead the picture near the ending",
+  "256-268 s: walkers now move naturally, so the coins can hold attention",
+  "205.5 s: comb hangs clear of the red shield under 'What is it?'",
+  "785-789 and 796-799 s: plain sweater lets the hand on the chest lead the picture near the ending (earlier pass, not rechecked)",
   "511.5-516 s: lead dinosaur keeps its head up through the quake lines; it now reads as alert (earlier pass, not rechecked)",
   "513-516 s: the second dinosaur's beak rests against the lead one's chest (earlier pass, not rechecked)",
   "542-547.5 s: lead dinosaur starts the wave shot head down, then lifts its head and stands still; it now reads as noticing (earlier pass, not rechecked)",
-  "603-609.5 s: the log fades to grey and the millipede shows through it in the same place; the reveal is clearer (earlier pass, not rechecked)",
-  "609 s: it still reads as a dissolve between two objects, not a log that moves (earlier pass, not rechecked)"
+  "603-609.5 s: the log fades to grey and the millipede shows through it in the same place; the reveal is clearer (earlier pass, not rechecked)"
  ],
  "scores": {
   "composition": 65,
-  "retention": 80
+  "retention": 81
  },
  "vetoes": [
   {
@@ -34,5 +34,5 @@
    "resolved": true
   }
  ],
- "notes": "Fifth, focused pass: only the walkers, the chest shots and their dissolves were rechecked. Sound not judged."
+ "notes": "Sixth, focused pass: only the walking scenes were rechecked. Sound not judged."
 }

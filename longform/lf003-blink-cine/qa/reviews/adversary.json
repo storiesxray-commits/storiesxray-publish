@@ -2,18 +2,18 @@
  "role": "adversary",
  "sha256": "PENDING",
  "evidence": [
-  "256.4-268 and 286.6-288.6 s: no more spike every fourth frame; largest value is 1.1 to 1.2 times the median (was about 1.6 to 2.1)",
-  "257.0, 260.5, 264.5 and 287.0 s, 13 consecutive frames each: legs always advance in order",
-  "257.0-257.2 and 264.5-264.8 s: planted feet slide backward 20 to 35 px per frame against a slab joint that moves 1 to 2 px",
-  "786.5 and 787.5 s, six consecutive frames each: ribs stable, no moire or shimmer; frame difference is flat at 1.2 from 796.6 to 799.1 s",
+  "257, 264.5 and 287.2 s, 14 consecutive frames each: no torn, transparent or detached feet, no step back",
+  "256.4-268 and 286.6-288.6 s: no regular pulse in the frame difference",
+  "125, 150, 199.6, 355.5, 365.5 and 373 s, five consecutive frames each: no tears seen on legs",
+  "205.4 s: slight smear on fingers and hair behind the axe",
+  "786.5 and 787.5 s, six consecutive frames each: ribs stable, no moire or shimmer; frame difference is flat at 1.2 from 796.6 to 799.1 s (earlier pass, not rechecked)",
   "129 and 796.5 s bursts: stable (earlier pass, not rechecked)",
   "585.9-594 s and 621 s: dragonfly has no torn frames in those checked, except slight ragged lower wing edges at 588 and 594 s (earlier pass, not rechecked)",
   "460.5 s burst: feeding shot stable (earlier pass, not rechecked)",
-  "563 s burst: whiskers stable (earlier pass, not rechecked)",
-  "609 s burst: log to millipede fade is smooth (earlier pass, not rechecked)"
+  "563 s burst: whiskers stable (earlier pass, not rechecked)"
  ],
  "scores": {
-  "temporal": 35
+  "temporal": 38
  },
  "vetoes": [
   {
@@ -35,5 +35,5 @@
    "resolved": true
   }
  ],
- "notes": "Fifth, focused pass: only the walkers, the chest shots and their dissolves were rechecked. Sound not judged."
+ "notes": "Sixth, focused pass: only the walking scenes were rechecked. Sound not judged."
 }

@@ -2,9 +2,12 @@
  "role": "animation",
  "sha256": "PENDING",
  "evidence": [
-  "257.0-257.5, 264.5-265.0 and 287.0-287.5 s: leg poses now advance in order, no step back",
-  "257.0-257.2 s: planted front foot moves from x 1300 to 1225 in three frames while the body goes forward about 16 px per frame: foot skating",
-  "264.5-264.8 s: planted foot moves from x 1292 to 1158 in six frames; the slab joint moves only 11 px",
+  "257.0-257.5 s: planted heel stays at x 1408 to 1418 for 13 frames",
+  "264.5-264.9 s: planted heel stays at x 542 to 523 for 10 frames while the slab joint moves 17 px the same way",
+  "287.2-287.5 s: legs swing forward in the right direction, planted feet hold",
+  "199-201, 125, 150, 355 and 373 s: warriors, cart people and mother step in the right direction in the frames viewed",
+  "201-207 and 234-238 s: warriors' hands are open beside the axe shafts; nobody grips the axe",
+  "243-245 and 61-74 s: old cycle in the temple crowd and 1926 street is too small to notice",
   "511.5-516 s: dinosaurs hold heads up but stand almost still while 'the ground shakes' (earlier pass, not rechecked)",
   "542-547.5 s: head rises as the wave comes, but no body or leg reaction (earlier pass, not rechecked)",
   "456.8-463.2 s: feeding pose still barely changes in six seconds (earlier pass, not rechecked)",
@@ -12,15 +15,15 @@
   "586-594 s: settled dragonfly beats its wings smoothly enough (earlier pass, not rechecked)"
  ],
  "scores": {
-  "animation": 76
+  "animation": 83
  },
  "vetoes": [
   {
    "t": 257.0,
    "what": "Jerusalem walkers skate: planted feet slide backward along the slab at 20-35 px per frame while the bodies move forward about 16 px per frame (255.9-268 s and 286-289 s)",
-   "why": "The legs cycle about 2.5 times too fast for the distance covered, so people seem to walk on ice. Close view of the feet, with a fixed joint beside them, for about 14 s. Measured on frames, not judged by playing the film",
-   "resolved": false
+   "why": "The legs cycle about 2.5 times too fast for the distance covered, so people seem to walk on ice. Close view of the feet, with a fixed joint beside them, for about 14 s. Measured on frames, not judged by playing the film | Sixth pass: seen fixed, planted heels hold still against the slab in two tracked spans, 287 s confirmed by eye.",
+   "resolved": true
   }
  ],
- "notes": "Fifth, focused pass: only the walkers, the chest shots and their dissolves were rechecked. Sound not judged."
+ "notes": "Sixth, focused pass: only the walking scenes were rechecked. Sound not judged."
 }

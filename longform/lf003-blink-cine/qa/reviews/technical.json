@@ -2,13 +2,14 @@
  "role": "technical",
  "sha256": "PENDING",
  "evidence": [
-  "786.5 and 797.5 s: sweater is an even rib knit, no blotches",
-  "786.5 s: right sleeve opening still gapes wide with a ragged lower lip",
+  "205.4 s: lead warrior's axe shaft rests against his wrist, fingers spread and empty",
+  "355.5 and 373 s: small dark hole with a finger-like bit in the front of the mother's dress",
+  "205.4 s: face and hair of the warrior behind the axe are smeared",
+  "786.5 and 797.5 s: sweater is an even rib knit, no blotches (earlier pass, not rechecked)",
+  "786.5 s: right sleeve opening still gapes wide with a ragged lower lip (earlier pass, not rechecked)",
   "129.2, 131, 134, 141.5, 143.5 and 145 s: London lit windows are intact panes now (earlier pass, not rechecked)",
   "460, 461.5 and 462.8 s: nose stays on the face in every frame checked (earlier pass, not rechecked)",
-  "433, 435.5, 448 and 451 s: scar strips gone, one clouded eye, clean skin (earlier pass, not rechecked)",
-  "563 and 568.9 s: whiskers are clean lines now (earlier pass, not rechecked)",
-  "178 s: the ragged fragment by the front right candle is gone (earlier pass, not rechecked)"
+  "433, 435.5, 448 and 451 s: scar strips gone, one clouded eye, clean skin (earlier pass, not rechecked)"
  ],
  "scores": {
   "modeling": 51,
@@ -47,5 +48,5 @@
    "resolved": true
   }
  ],
- "notes": "Fifth, focused pass: only the walkers, the chest shots and their dissolves were rechecked. Sound not judged."
+ "notes": "Sixth, focused pass: only the walking scenes were rechecked. Sound not judged."
 }
