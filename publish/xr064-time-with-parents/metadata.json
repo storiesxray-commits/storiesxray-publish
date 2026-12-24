@@ -1,0 +1,200 @@
+{
+  "render_style": "hyperframes",
+  "language": "en-US",
+  "category": "Education",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
+  ],
+  "series": "X-Ray Everyday",
+  "status": "ready",
+  "title": "“I see them every holiday.” Do the math on your parents",
+  "experiment": {
+    "engine": "hyperframes",
+    "engine_note": "Own ray-traced worlds (engine/street) with licensed real takes inside the windows, X-ray building and brain, HyperFrames cut, captions v2",
+    "universe": "X-Ray Everyday",
+    "format": "lab",
+    "lab_id": "H13",
+    "topic_type": "family-time",
+    "duration_bucket": "long",
+    "duration_s": 57.97,
+    "duration_note": "Calm documentary pace (xr10), owner 23/12 allows slightly longer Shorts",
+    "x01": "none",
+    "hook_type": "quiet_dread_statement_over_evidence",
+    "technique": "One lit window is one day with them; one tower is a year of 365 windows. A childhood tower is full; later towers have ten. X-ray finds the ten rooms, 300 lights from thirty towers fill one tower only to the 20th floor, a table of 100 phones shows 35 then 80, and the street seen inside her brain ends at a morning sea",
+    "loop": true,
+    "cta": "none",
+    "voice": "xr10",
+    "tone": "awe",
+    "voices": [
+      "xr10",
+      "xr9"
+    ],
+    "multi_voice": true,
+    "voice_tempo": 1.0,
+    "opening": "real_mother_alone_with_cake_in_a_lit_window_then_a_street_of_years",
+    "ending": "call_connects_one_more_window_lights",
+    "brand_line": "This is Stories X-Ray, where science explains everything.",
+    "brand_line_family": "científica",
+    "brand_position": "mid",
+    "brand_sting_variant": "A",
+    "footage": true,
+    "subject": "number",
+    "caption_look": {
+      "line": "scale",
+      "key": "pop",
+      "key2": "lift",
+      "big": "grow",
+      "num": "count",
+      "exit": "fade"
+    }
+  },
+  "description": "Your time with parents is front-loaded: most of the hours you'll ever share probably happened before you turned 18.\n\nUS time-use surveys put it at about 4 and a half hours a day with family at age 15. After people move out, family time drops hard and it doesn't come back. The rest is arithmetic: ten days a year for thirty years is 300 days. Less than one year, total.\n\nSo why doesn't that feel urgent? Psychologists Barbara Fredrickson and Laura Carstensen asked young people who they'd rather spend free time with: someone from their immediate family, a new acquaintance, or an author they'd read. 35% picked family. Then they were asked to imagine moving across the country alone in a few weeks, and 80% picked family. When time feels open-ended we chase new things. When we can see an ending, we go back to the people we love.\n\nThe ten days a year is an example, not a measurement. Your number is yours to count.\n\nSources:\nhttps://ourworldindata.org/who-do-americans-spend-time-with-over-their-lives\nhttps://www.visualcapitalist.com/who-americans-spend-their-time-with/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3155996\n\n#parents #family #psychology #time",
+  "tags": [
+    "time with parents",
+    "how much time do you have left with your parents",
+    "time with family by age",
+    "American Time Use Survey",
+    "socioemotional selectivity theory",
+    "Carstensen study",
+    "call your mom",
+    "the tail end",
+    "X-Ray Everyday",
+    "how the brain sees time"
+  ],
+  "pinned_comment": "Count the days you actually saw your parents this year. Put the number below.",
+  "caption_instagram": "Ten days a year, thirty years: 300 days. Not even one year. #parents #family",
+  "human_angle": "It turns a vague guilt everyone carries into a number you can see (calendar tiles, an hourglass) and then explains, with a real 1990 experiment, why the brain hides that number from us until an ending is in sight. It ends on an action, not a lecture.",
+  "promise_check": "0:00 'most of your time with your parents'; 0:07 4.5 hours a day at 15; 0:17-0:25 the 300-day math; 0:33-0:45 the study (35% -> 80%); 0:48 why it doesn't feel urgent.",
+  "sources": [
+    {
+      "title": "Our World in Data (Acisu, 2026): who Americans spend time with across their lives, American Time Use Survey 2010-2024",
+      "url": "https://ourworldindata.org/who-do-americans-spend-time-with-over-their-lives"
+    },
+    {
+      "title": "Visual Capitalist (2022), from ATUS via Our World in Data: age 15, 267 minutes a day with family; family out of the top three at 25",
+      "url": "https://www.visualcapitalist.com/who-americans-spend-their-time-with/"
+    },
+    {
+      "title": "Fredrickson & Carstensen (1990), Psychology and Aging, Study 2: young people 35% chose a family member; imagining a cross-country move alone, 80%",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3155996"
+    }
+  ],
+  "sensitive_review": "Family and mortality are touched gently and indirectly: no death, illness or grief is named or shown. No advice beyond the character deciding to call. The 10-days-a-year figure is presented as an example ('Say ten days a year') and the description says it is not a measurement. The survey average is for the US population; the study is described with its real options and percentages.",
+  "qa_words_ok": [
+    "Carstensen",
+    "Fredrickson"
+  ],
+  "writing": {
+    "title_form": "cita",
+    "desc_form": "(b) dato fuerte primero, explicación después",
+    "desc_len": "media",
+    "pinned_type": "reto"
+  },
+  "brand": {
+    "score": 93,
+    "x01": "none",
+    "narrator": "xr10",
+    "voices": {
+      "narrator": "xr10",
+      "jess": "xr9"
+    },
+    "palette": "amber night kitchen under one pendant lamp; warm afternoon dining room going blue; slate calendar field with amber days; walnut table, glass tubes and marbles; hourglass in the dark",
+    "score_detail": {
+      "novelty": 4
+    }
+  },
+  "everyday": {
+    "concept": "Time with family collapses after you move out (ATUS), and the brain ignores it because time feels open-ended; anticipated endings flip choices toward family (35% -> 80%).",
+    "question": "Have you already spent most of your time with your parents?",
+    "phenomenon": "Socioemotional selectivity / time with family by age",
+    "evidence": [
+      "https://ourworldindata.org/who-do-americans-spend-time-with-over-their-lives",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3155996"
+    ],
+    "closing_line": "I'm calling my mom.",
+    "human_angle": "Your brain treats time with them as endless. Until it sees the end."
+  },
+  "seo": {
+    "keyword": "time with parents",
+    "playlist": "X-Ray Everyday: your brain vs everyday life",
+    "questions": [
+      {
+        "q": "How much time do you spend with your parents after moving out?",
+        "a": "Far less than as a kid: US time-use surveys show about 4.5 hours a day with family at 15 and a steep drop after the late teens. At ten days a year, thirty years adds up to 300 days."
+      },
+      {
+        "q": "Why doesn't limited time with parents feel urgent?",
+        "a": "When time feels open-ended, people favour new experiences and people. In Fredrickson and Carstensen's study, young people chose a family member 35% of the time, but 80% when they imagined moving away soon."
+      },
+      {
+        "q": "How many days do you have left with your parents?",
+        "a": "Multiply the days you really see them each year by the years you hope to have. Ten days a year for thirty years is 300 days, less than one full year. The ten days is an example: use your own number."
+      }
+    ],
+    "title_alts": [
+      "300 days with your parents. Total.",
+      "why time with your parents feels endless (it isn't)"
+    ]
+  },
+  "brand_sting": {
+    "blender": "A",
+    "at": 27.95,
+    "dur": 3.3
+  },
+  "thumbnail": {
+    "time": 0.0,
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "protect": [
+      420,
+      480,
+      1000,
+      1580
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "glow": false,
+    "font": "anton",
+    "tilt": 0,
+    "text_y": 170,
+    "band": 0,
+    "lines": [
+      {
+        "text": "300 DAYS?"
+      }
+    ],
+    "variants": [
+      {},
+      {
+        "lines": [
+          {
+            "text": "CALL MOM",
+            "color": "#86E8DB"
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "text": "300 DAYS"
+          }
+        ],
+        "font": "space-grotesk"
+      }
+    ],
+    "pick": 0,
+    "saturation": 1.05,
+    "contrast": 1.05,
+    "design_note": "Element: the real mother alone with her birthday cake, behind the lit window"
+  },
+  "id": "xr064-time-with-parents",
+  "duration_s": 57.97,
+  "publish_time_local": "11:59"
+}

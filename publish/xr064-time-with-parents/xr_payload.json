@@ -1,0 +1,51 @@
+{
+  "content_id": "xr-064",
+  "repo_id": "xr064-time-with-parents",
+  "sha256": "26ead1dc38f6f8ad97533361a86a07e90694f6774a468f3ec399db568671097b",
+  "file_size_bytes": 80334139,
+  "duration_seconds": 57.967,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 60.0,
+  "video_bit_rate": 10947890,
+  "faststart": true,
+  "title_youtube": "“I see them every holiday.” Do the math on your parents",
+  "description_youtube": "Your time with parents is front-loaded: most of the hours you'll ever share probably happened before you turned 18.\n\nUS time-use surveys put it at about 4 and a half hours a day with family at age 15. After people move out, family time drops hard and it doesn't come back. The rest is arithmetic: ten days a year for thirty years is 300 days. Less than one year, total.\n\nSo why doesn't that feel urgent? Psychologists Barbara Fredrickson and Laura Carstensen asked young people who they'd rather spend free time with: someone from their immediate family, a new acquaintance, or an author they'd read. 35% picked family. Then they were asked to imagine moving across the country alone in a few weeks, and 80% picked family. When time feels open-ended we chase new things. When we can see an ending, we go back to the people we love.\n\nThe ten days a year is an example, not a measurement. Your number is yours to count.\n\nSources:\nhttps://ourworldindata.org/who-do-americans-spend-time-with-over-their-lives\nhttps://www.visualcapitalist.com/who-americans-spend-their-time-with/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3155996\n\n#parents #family #psychology #time",
+  "caption_instagram": "Ten days a year, thirty years: 300 days. Not even one year. #parents #family",
+  "tags": [
+    "time with parents",
+    "how much time do you have left with your parents",
+    "time with family by age",
+    "American Time Use Survey",
+    "socioemotional selectivity theory",
+    "Carstensen study",
+    "call your mom",
+    "the tail end",
+    "X-Ray Everyday",
+    "how the brain sees time"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Our World in Data (Acisu, 2026): who Americans spend time with across their lives, American Time Use Survey 2010-2024",
+      "url": "https://ourworldindata.org/who-do-americans-spend-time-with-over-their-lives"
+    },
+    {
+      "title": "Visual Capitalist (2022), from ATUS via Our World in Data: age 15, 267 minutes a day with family; family out of the top three at 25",
+      "url": "https://www.visualcapitalist.com/who-americans-spend-their-time-with/"
+    },
+    {
+      "title": "Fredrickson & Carstensen (1990), Psychology and Aging, Study 2: young people 35% chose a family member; imagining a cross-country move alone, 80%",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3155996"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "11:59",
+  "checks_failed": []
+}

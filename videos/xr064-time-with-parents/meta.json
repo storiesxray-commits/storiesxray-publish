@@ -9,10 +9,9 @@
   "youtube"
  ],
  "series": "X-Ray Everyday",
- "status": "hold",
- "hold_reason": "IN PRODUCTION since 24/12 01:50 Cordoba by its own session: others take xr062 next. 24/12 (owner): NOT in Blender. Remake in HyperFrames with real licensed footage + body-tracked X-ray (topics/REALISMO.md, last section), same script and voices. Turn 2 of 4 (xr063, xr064, xr062, xr061). Do not finish or schedule the Blender version.",
+ "status": "ready",
  "title": "“I see them every holiday.” Do the math on your parents",
- "thumb_time": 52.9,
+ "thumb_time": 0.0,
  "experiment": {
   "engine": "hyperframes",
   "engine_note": "Own ray-traced worlds (engine/street) with licensed real takes inside the windows, X-ray building and brain, HyperFrames cut, captions v2",
@@ -21,7 +20,7 @@
   "lab_id": "H13",
   "topic_type": "family-time",
   "duration_bucket": "long",
-  "duration_s": 57.84,
+  "duration_s": 57.97,
   "duration_note": "Calm documentary pace (xr10), owner 23/12 allows slightly longer Shorts",
   "x01": "none",
   "hook_type": "quiet_dread_statement_over_evidence",
@@ -53,7 +52,7 @@
    "exit": "fade"
   }
  },
- "description": "Most of the hours you'll ever spend with your parents probably happened before you turned 18.\n\nUS time-use surveys put it at about 4 and a half hours a day with family at age 15. After people move out, family time drops hard and it doesn't come back. The rest is arithmetic: ten days a year for thirty years is 300 days. Less than one year, total.\n\nSo why doesn't that feel urgent? Psychologists Barbara Fredrickson and Laura Carstensen asked young people who they'd rather spend free time with: someone from their immediate family, a new acquaintance, or an author they'd read. 35% picked family. Then they were asked to imagine moving across the country alone in a few weeks, and 80% picked family. When time feels open-ended we chase new things. When we can see an ending, we go back to the people we love.\n\nThe ten days a year is an example, not a measurement. Your number is yours to count.\n\nSources:\nhttps://ourworldindata.org/who-do-americans-spend-time-with-over-their-lives\nhttps://www.visualcapitalist.com/who-americans-spend-their-time-with/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3155996\n\n#parents #family #psychology #time",
+ "description": "Your time with parents is front-loaded: most of the hours you'll ever share probably happened before you turned 18.\n\nUS time-use surveys put it at about 4 and a half hours a day with family at age 15. After people move out, family time drops hard and it doesn't come back. The rest is arithmetic: ten days a year for thirty years is 300 days. Less than one year, total.\n\nSo why doesn't that feel urgent? Psychologists Barbara Fredrickson and Laura Carstensen asked young people who they'd rather spend free time with: someone from their immediate family, a new acquaintance, or an author they'd read. 35% picked family. Then they were asked to imagine moving across the country alone in a few weeks, and 80% picked family. When time feels open-ended we chase new things. When we can see an ending, we go back to the people we love.\n\nThe ten days a year is an example, not a measurement. Your number is yours to count.\n\nSources:\nhttps://ourworldindata.org/who-do-americans-spend-time-with-over-their-lives\nhttps://www.visualcapitalist.com/who-americans-spend-their-time-with/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3155996\n\n#parents #family #psychology #time",
  "tags": [
   "time with parents",
   "how much time do you have left with your parents",
@@ -64,7 +63,7 @@
   "call your mom",
   "the tail end",
   "X-Ray Everyday",
-  "3D animated science short"
+  "how the brain sees time"
  ],
  "pinned_comment": "Count the days you actually saw your parents this year. Put the number below.",
  "caption_instagram": "Ten days a year, thirty years: 300 days. Not even one year. #parents #family",
@@ -130,6 +129,10 @@
    {
     "q": "Why doesn't limited time with parents feel urgent?",
     "a": "When time feels open-ended, people favour new experiences and people. In Fredrickson and Carstensen's study, young people chose a family member 35% of the time, but 80% when they imagined moving away soon."
+   },
+   {
+    "q": "How many days do you have left with your parents?",
+    "a": "Multiply the days you really see them each year by the years you hope to have. Ten days a year for thirty years is 300 days, less than one full year. The ten days is an example: use your own number."
    }
   ],
   "title_alts": [
@@ -143,17 +146,17 @@
   "dur": 3.3
  },
  "thumbnail": {
-  "time": 52.9,
+  "time": 0.0,
   "zoom": 1.0,
   "focus": [
    0.5,
    0.5
   ],
   "protect": [
-   250,
-   640,
-   830,
-   1330
+   420,
+   480,
+   1000,
+   1580
   ],
   "circle": false,
   "rays": false,
@@ -161,15 +164,11 @@
   "glow": false,
   "font": "anton",
   "tilt": 0,
-  "text_y": 230,
+  "text_y": 170,
   "band": 0,
   "lines": [
    {
-    "text": "300 DAYS"
-   },
-   {
-    "text": "WITH MOM?",
-    "color": "#86E8DB"
+    "text": "300 DAYS?"
    }
   ],
   "variants": [
@@ -177,10 +176,7 @@
    {
     "lines": [
      {
-      "text": "MOST OF IT"
-     },
-     {
-      "text": "IS GONE",
+      "text": "CALL MOM",
       "color": "#86E8DB"
      }
     ]
@@ -188,18 +184,15 @@
    {
     "lines": [
      {
-      "text": "CALL"
-     },
-     {
-      "text": "YOUR MOM",
-      "color": "#86E8DB"
+      "text": "300 DAYS"
      }
-    ]
+    ],
+    "font": "space-grotesk"
    }
   ],
   "pick": 0,
   "saturation": 1.05,
   "contrast": 1.05,
-  "design_note": "Element: the hourglass whose top bulb is almost empty, lit in the dark kitchen"
+  "design_note": "Element: the real mother alone with her birthday cake, behind the lit window"
  }
 }

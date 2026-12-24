@@ -758,12 +758,12 @@
   "15_educational_depth": "pass",
   "16_payoff": "pass",
   "17_audiovisual": "pass",
-  "18_sound": "pending",
+  "18_sound": "pass",
   "19_sync": "pass",
   "20_visual_originality": "pass",
   "21_rights": "pass",
   "22_technical": "pass",
   "23_identity": "pass",
-  "24_final_editorial": "pending"
+  "24_final_editorial": "pass"
  }
 }
