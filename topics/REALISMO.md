@@ -14,6 +14,13 @@ un rótulo. Más detalle sobre ese dibujo no lo vuelve real: cambia la materia p
    pantallas de celular reemplazadas por las nuestras, grano, subtítulos v2, placa, sonido.
 **Nada de personajes dibujados** (`XR.person`, `XR.arm`, `XR.hand`) en videos nuevos, ni un dibujo pegado sobre una filmación.
 
+## La mezcla (dueño, 24/12/2026: "combinar escenas reales mucho mejor, porque la gente se va a enganchar más todavía")
+Cada video alterna tres capas; nunca dos planos seguidos del mismo tipo salvo que la historia lo pida:
+- **Escena real (≈ 50 %):** el gesto que todos reconocen. Abre el video (cuadro 0 = una persona real en pleno gesto) y lo cierra.
+- **Escena real intervenida (≈ 30 %):** la misma toma con radiografía, pantalla de celular nuestra, dato o gráfico metido en el espacio, detrás de la persona.
+- **Lo que no se puede filmar (≈ 20 %):** cerebro, células, el estudio, la escala; hecho en HyperFrames con volumen, luz y profundidad, y entrando
+  desde la toma real (la cámara se mete en la persona, la línea menta lo abre), nunca como placa suelta.
+
 ## Armado
 - 8 a 14 tomas por Short, 2 a 5 s cada una, con corte por movimiento. Mismo mundo: hora, temperatura de luz y vestuario compatibles.
 - `bash tools/footage_setup.sh` una vez; después `/opt/fv/bin/python tools/footage.py <clip> videos/<id>/hyperframes <nombre> --start s --dur s --look night`.
