@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "24/12 (owner): NOT in Blender. Remake in HyperFrames with real licensed footage + body-tracked X-ray (topics/REALISMO.md, last section), same script and voices. Turn 4 of 4 (xr063, xr064, xr062, xr061). Do not finish or schedule the Blender version.",
+ "hold_reason": "Owner 24/12/2026 (CLAUDE.md 'VOLVEMOS A HYPERFRAMES' / 'TODO CON EL FORMATO NUEVO'): Blender videos are not released; xr061 is remade in the new real-footage + X-ray format in HyperFrames (topics/REALISMO.md) with the SAME script and voices, after xr063, xr064 and xr062. This Blender version is archived: round 3 build passed every automatic gate (dynamics 4.2 events/10 s, frame and scene audits, xr3, voice margins >= 11 dB per word) after reviews of 728 and 827/1000; it was not submitted to a round-3 review because the format changed. Reusable for the remake: script.json, the ElevenLabs takes, xr3.json, meta texts/SEO, sound.py, the per-word audio checks and the caption fixes (acronyms, centred build) in lib.js.",
  "title": "a piece of you never left your mom. literally",
  "thumb_time": 5.6,
  "experiment": {
@@ -23,7 +23,7 @@
   "topic_type": "body-biology-family",
   "duration_bucket": "long",
   "duration_s": 40.76,
-  "duration_note": "Long bucket again after xr060: owner 23/12 allows slightly longer Shorts (CLAUDE.md 'TODO ANIMACIÓN… SHORTS UN POCO MÁS LARGOS'); 69-word dialogue at 106 wpm with natural pauses.",
+  "duration_note": "Long bucket again after xr060: owner 23/12 allows slightly longer Shorts. 69 words; 115 words per minute over the spoken time (qa.py), natural pauses, well under the 150 wpm limit.",
   "x01": "none",
   "hook_type": "intimate_body_claim_over_evidence",
   "technique": "Blender real animation: kitchen table at night (his baby bottle next to the grown son's sneaker), a flight down a blood vessel with one Mint cell riding the flow, the placenta's villi with Mint cells slipping into the mother's blood, Mint cells washing away while one holds on to the wall, a single blood tube under a lab lamp, his 27th birthday cake (candles 2 and 7), a brain specimen under a surgical light with Mint points lighting up, the villi again with the mother's warm cells going the other way; Echo Frame: the bottle and the sneaker; X-ray lock-on rings find the son's cells on 'INSIDE', 'Some stay', '27' and 'Male DNA'; Mint scan lines sweep the table and the brain",
