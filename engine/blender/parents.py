@@ -54,13 +54,13 @@ def call_phone(mode="in", es=1.0):
     bg = mat("callbg", (.02, .02, .03), .5, emit=(.030, .026, .034), es=1.0 * es); K.append(slab("screen", .70, 1.50, .09, .0816, .0820, bg))
     wh = glow("uiw", (.95, .95, .97), 1.6 * es); gy = glow("uig", (.62, .60, .60), 1.0 * es); z = .0832
     K.append(text("9:41", (-.27, .70, z), .036, wh, F7, align="LEFT")); K.append(slab("notch", .20, .045, .022, .0822, .0828, mat("nt", (0, 0, 0), .4), (0, .705, 0)))
-    av = cyl("ava", (0, .36, .0826), .17, .0012, glow("uia", (.55, .42, .36), .6 * es), verts=64); K.append(av); K.append(text("M", (0, .36, z + .0008), .17, wh, F7))
-    K.append(text("Mom", (0, .10, z), .135, wh, F7, name="momname"))
+    av = cyl("ava", (0, .40, .0826), .15, .0012, glow("uia", (.55, .42, .36), .6 * es), verts=64); K.append(av); K.append(text("M", (0, .40, z + .0008), .15, wh, F7))
+    K.append(text("Mom", (0, .08, z), .135, wh, F7, name="momname"))
     sub = {"in": "", "missed": "Missed call", "out": "calling...", "conn": "00:01"}
-    T = {k: text(v, (0, -.0, z), .060 if k in ("missed", "conn") else .048, glow("uir", (1.0, .42, .38), 1.4 * es) if k == "missed" else (glow("uicon", (.45, .95, .55), 1.4 * es) if k == "conn" else gy), F5, name="sub_" + k) for k, v in sub.items()}
+    T = {k: text(v, (0, -.04, z), .060 if k in ("missed", "conn") else .048, glow("uir", (1.0, .42, .38), 1.4 * es) if k == "missed" else (glow("uicon", (.45, .95, .55), 1.4 * es) if k == "conn" else gy), F5, name="sub_" + k) for k, v in sub.items()}
     for k, o in T.items(): K.append(o); o.hide_render = k != mode
     P["sub"] = T
-    ring = torus("ring", (0, .36, .0828), .20, .004, glow("uiring", (.95, .95, .97), 1.2 * es), seg=96, ms=6); K.append(ring); P["ring"] = ring
+    ring = torus("ring", (0, .40, .0828), .17, .004, glow("uiring", (.95, .95, .97), 1.2 * es), seg=96, ms=6); K.append(ring); P["ring"] = ring
     red, green = glow("uired", (.95, .12, .10), .75 * es), glow("uigreen", (.10, .80, .25), .75 * es)
     def button(name, x, m, rot):
         b = empty(name); c = cyl(name + "c", (0, 0, .0826), .105, .0012, m, verts=64); c.parent = b
@@ -140,7 +140,7 @@ def anim_call(fps, n):
     for f in range(0, n + 2):
         t = (f - 1) / fps; b = buzz(t, t < MISS - .15); w = b * math.sin(t * 2 * math.pi * 31)
         kf(p, f, location=(.006 * w, .004 * math.sin(t * 2 * math.pi * 23) * b, 0), rotation_euler=(0, 0, math.radians(-8) + .010 * w))
-        u = (t % 1.1) / 1.1; s = 1 + .55 * u if t < MISS else 1.0; kf(ring, f, scale=(s, s, 1)); ring.hide_render = t >= MISS; ring.keyframe_insert("hide_render", frame=f)
+        u = (t % 1.1) / 1.1; s = 1 + .2 * u if t < MISS else 1.0; kf(ring, f, scale=(s, s, 1)); ring.hide_render = t >= MISS; ring.keyframe_insert("hide_render", frame=f)
         set_mode(P, f, "in" if t < MISS else "missed")
         a = ring.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]; a.default_value = 1.2 * (1 - u) if t < MISS else 0; a.keyframe_insert("default_value", frame=f)
     tgt = empty("aim"); cam = xrb.camera((0, 0, 0), tgt, lens=40, fstop=None); cam.data.dof.use_dof = True; fo = empty("fo"); cam.data.dof.focus_object = fo; cam.data.dof.aperture_fstop = .55
@@ -152,12 +152,12 @@ def anim_call(fps, n):
 def anim_back(fps, n):
     """53.8-57.84: same table, same phone as frame 0. Calling Mom... and on 55.95 it connects (green 00:01, then 00:02). Gentle push in."""
     kitchen(); mug((-3.4, 4.0, 0)); keys((2.6, .9, 0)); p, P = call_phone("out"); p.rotation_euler = (0, 0, math.radians(-8))
-    CON = 2.15; c2 = text("00:02", (0, 0, .0832), .060, bpy.data.materials["uicon"], F5, name="sub_conn2"); c2.parent = p; c1 = P["sub"]["conn"]
+    CON = 2.15; c2 = text("00:02", (0, -.04, .0832), .060, bpy.data.materials["uicon"], F5, name="sub_conn2"); c2.parent = p; c1 = P["sub"]["conn"]
     for f in range(0, n + 2):
         t = (f - 1) / fps; set_mode(P, f, "out" if t < CON else "conn")
         c1.hide_render = not (CON <= t < CON + 1.0); c1.keyframe_insert("hide_render", frame=f); c2.hide_render = t < CON + 1.0; c2.keyframe_insert("hide_render", frame=f)
         e = P["sub"]["out"].data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]; e.default_value = 1.0 * (.65 + .35 * math.sin(t * 4.5)); e.keyframe_insert("default_value", frame=f)
-        ring = P["ring"]; u = (t % 1.1) / 1.1; kf(ring, f, scale=(1 + .4 * u, 1 + .4 * u, 1)) if t < CON else kf(ring, f, scale=(1, 1, 1)); ring.hide_render = t >= CON; ring.keyframe_insert("hide_render", frame=f)
+        ring = P["ring"]; u = (t % 1.1) / 1.1; kf(ring, f, scale=(1 + .2 * u, 1 + .2 * u, 1)) if t < CON else kf(ring, f, scale=(1, 1, 1)); ring.hide_render = t >= CON; ring.keyframe_insert("hide_render", frame=f)
     tgt = empty("aim"); cam = xrb.camera((0, 0, 0), tgt, lens=40, fstop=None); cam.data.dof.use_dof = True; fo = empty("fo", (0, .1, .08)); cam.data.dof.focus_object = fo; cam.data.dof.aperture_fstop = .6
     A, B = ((.9, -3.0, 3.3), (0, .1, .05)), ((.3, -1.75, 2.65), (0, .05, .05))   # starts on frame 0's framing (raccord), ends close on 00:02
     for f in range(0, n + 2): u = ease(((f - 1) / fps + .2) / (n / fps + .4)); kf(cam, f, location=Vector(A[0]).lerp(Vector(B[0]), u)); kf(tgt, f, location=Vector(A[1]).lerp(Vector(B[1]), u))
