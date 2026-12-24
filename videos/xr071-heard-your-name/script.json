@@ -1,0 +1,125 @@
+{
+ "lang": "en-us",
+ "tone": "mystery",
+ "voice": "xr11",
+ "seed": 7101,
+ "sentences": [
+  [
+   "You heard your name.",
+   0.35
+  ],
+  [
+   "[calling out from far away] Danny!",
+   0.45,
+   "danny"
+  ],
+  [
+   "But nobody called you.",
+   0.4
+  ],
+  [
+   "Hello? [nervous] Who's there?",
+   0.4,
+   "danny"
+  ],
+  [
+   "The house is empty.",
+   0.4
+  ],
+  [
+   "No. I HEARD it.",
+   0.4,
+   "danny"
+  ],
+  [
+   "You're not the only one. In a survey of 375 college students, more than 1 in 3 had heard a voice call their name when they were alone.",
+   0.45
+  ],
+  [
+   "So who's calling us?",
+   0.45,
+   "danny"
+  ],
+  [
+   "Try something. When these squares light up, listen for a beep.",
+   4.6
+  ],
+  [
+   "Wait. Did that last one beep?",
+   0.45,
+   "danny"
+  ],
+  [
+   "No. The last one was silent.",
+   0.5
+  ],
+  [
+   "Scientists at Yale tried this for real. After many rounds, they left the beep out, and asked: did you hear it?",
+   0.45
+  ],
+  [
+   "And people said no. Right?",
+   0.45,
+   "danny"
+  ],
+  [
+   "This is Stories X-Ray, and this is where it gets strange.",
+   0.45
+  ],
+  [
+   "Many people said yes. Including perfectly healthy people. They heard a beep that was never played.",
+   0.5
+  ],
+  [
+   "Their brain made it up?",
+   0.4,
+   "danny"
+  ],
+  [
+   "Your brain doesn't just wait for sounds. It guesses what comes next. And sometimes, you hear the guess.",
+   0.55
+  ],
+  [
+   "Okay. But why my name?",
+   0.4,
+   "danny"
+  ],
+  [
+   "Nobody knows for sure. But your name is special. In some studies, sleeping brains reacted more to their own name than to other names.",
+   0.45
+  ],
+  [
+   "So in a quiet house, your name may be one of your brain's favorite guesses.",
+   0.5
+  ],
+  [
+   "So I'm not losing my mind?",
+   0.4,
+   "danny"
+  ],
+  [
+   "Once in a while? That's common. But if the voices keep coming, or they scare you, talk to a doctor.",
+   0.5
+  ],
+  [
+   "And if I hear it again tonight?",
+   0.45,
+   "danny"
+  ],
+  [
+   "Then you'll know who it might be. Your own brain, calling.",
+   0.7
+  ],
+  [
+   "[whispers] Danny. [pause]",
+   0.1,
+   "danny"
+  ]
+ ],
+ "cast": {
+  "danny": "xr12"
+ },
+ "max_gap": 0.35,
+ "max_pause": 0.45,
+ "tempo": 1.0
+}
