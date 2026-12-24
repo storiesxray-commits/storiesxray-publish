@@ -6,68 +6,53 @@
     <script src="assets/gsap.min.js"></script>
     <script src="assets/timing.js"></script>
     <script src="assets/lib.js"></script>
-    <script src="assets/px.js"></script>
+    <script src="assets/s28.js"></script>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #030405; }
       #root { position: relative; width: 100%; height: 100%; }
       video.shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
-      video.scr { mix-blend-mode: screen; }
-      #xr { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; pointer-events: none; }
-      #grain { position: absolute; inset: 0; z-index: 30; opacity: .045; mix-blend-mode: overlay; background: url(assets/grain.png); }
-      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 58%, rgba(0,0,0,.42) 100%); }
+      #xr { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 28; pointer-events: none; }
       html.clean #subs, html.clean .ttl { opacity: 0 !important; }
       #xrsting3d { mix-blend-mode: screen; }
     </style>
   </head>
   <body>
     <svg id="gdefs" width="0" height="0" style="position:absolute"><g id="defsHost"></g>
-      <defs>
-        <filter id="mglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        <linearGradient id="scanG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#86E8DB" stop-opacity="0"/><stop offset="1" stop-color="#86E8DB" stop-opacity=".20"/></linearGradient>
-      </defs>
+      <defs><filter id="mglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
     </svg>
     <div id="root" data-composition-id="main" data-start="0" data-duration="53.12" data-width="1080" data-height="1920">
       <div id="clips"></div>
       <svg id="xr" viewBox="0 0 1080 1920" class="ttl"></svg>
       <audio id="mix" class="clip" data-start="0" data-duration="53.12" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
       <div id="subs"></div>
-      <div id="vig"></div>
-      <div id="grain"></div>
     </div>
     <script>
-      const X = window.XR, T = X.tf, A = X.attr, sm = X.sm, cl = X.clamp, D = 53.12;
-      // every picture is an animated Blender clip (engine/blender/crossing.py, look.py). [id, start, length, fade-in, screen-blend]
-      const S = [["k1", 0, 5.32, 0], ["eye1", 5.3, 4.17, 0], ["rew", 9.45, 1.62, 0], ["rewx", 9.45, 1.62, 0, 1], ["hero", 11.05, 3.37, 0], ["eye2", 14.4, 3.38, 0], ["lot", 17.7, 11.3, 0], ["bokeh", 28.62, 4.36, .35],
-                 ["filter", 32.95, 6.42, 0], ["fall", 39.35, 5.4, 0], ["echo", 44.7, 8.42, 0], ["echox", 44.7, 8.42, 0, 1]];
-      document.getElementById("clips").outerHTML = S.map(([id, st, len, f, scr], i) => `<video id="v${id}" class="clip shot${scr ? " scr" : ""}" src="assets/${id}.mp4" muted playsinline data-start="${st}" data-duration="${len}" data-track-index="${3 + i}" style="z-index:${1 + i}"></video>`).join("");
+      const X = window.XR, T = X.tf, A = X.attr, sm = X.sm, cl = X.clamp, D = 53.12, MINT = "#86E8DB";
+      // Real licensed footage + our plates (plates.py). [id, start, length, fade-in]
+      const S = [["s01",0,2.48],["s02",2.46,2.86],["s04a",5.3,1.32],["s04b",6.6,1.57],["s05",8.15,1.29],["s06",9.42,1.25],["s07",10.66,.98],["s08",11.62,1.15],["s09",12.75,1.69],["s10",14.42,1.32],["s11",15.72,1.95],["s12",17.65,7.43],["s16",25.07,1.35],["s17",26.4,2.34],
+                 ["s18",28.72,3.36,.25],["s19",32.05,1.37],["s20",33.4,6.36],["s23",39.75,2.41],["s24",42.15,2.52],["s25a",44.65,1.53],["s25b",46.16,1.54],["s27",47.68,1.44],["s28",49.1,2.17],["s29",51.25,1.87]];
+      document.getElementById("clips").outerHTML = S.map(([id, st, len], i) => `<video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${st}" data-duration="${len}" data-track-index="${3 + i}" style="z-index:${1 + i}"></video>`).join("");
       document.getElementById("defsHost").outerHTML = X.defs();
       if (window.TIMING_FULL) TIMING_FULL.sentences[0].words[0].s = -0.3;   // frame 0 reads without sound
-      const POS = [[0, "top"], [5.3, "bottom"], [9.4, "top"], [14.4, "bottom"], [17.65, "top"], [39.33, "bottom"], [44.6, "top"]];
+      const POS = [[0, "bottom"], [28.7, "top"], [33.0, "bottom"], [39.7, "top"], [42.1, "bottom"], [51.2, "bottom"]];
       X.captions2({ seed: "xr062-look-never-see",
         pos: (t) => { let p = "top"; for (const [a, v] of POS) if (t >= a) p = v; return p; },
         show: { "65": "65%", percent: "", "31": "31%" },
         keys: ["red", "green", "motorcycle", "eyes", "brain", "taxi", "same", "expects", "drops"],
         big: ["65%", "DELETES", "31%"],
         look: { line: "cascade", key: "ink", key2: "settle", big: "grow", num: "count", exit: "up" } });
-      const PXA = (key, st, t) => { const a = (window.PX || {})[key]; if (!a) return [540, 960]; const f = cl((t - st) * 30, 0, a.length - 1), i = Math.floor(f), j = Math.min(i + 1, a.length - 1), u = f - i; return [a[i][0] + (a[j][0] - a[i][0]) * u, a[i][1] + (a[j][1] - a[i][1]) * u]; };
-      const MINT = "#86E8DB";
-      // lock-on rings [id, t0, t1, track, track start, radius]
-      const R = [["r1", 12.12, 13.3, "hero_lamp", 11.05, 74], ["r2", 14.55, 16.9, "eye2_pupil", 14.4, 0]];
-      X.put("xr", `<g id="scan" opacity="0"><rect id="scanr" x="0" y="0" width="190" height="1920" fill="url(#scanG)"/><rect id="scanl" x="0" y="0" width="4" height="1920" fill="${MINT}" filter="url(#mglow)"/></g>
-        <g id="scan2" opacity="0"><rect id="scan2r" x="0" y="0" width="190" height="1920" fill="url(#scanG)"/><rect id="scan2l" x="0" y="0" width="4" height="1920" fill="${MINT}" filter="url(#mglow)"/></g>
-        ${R.map(([id]) => `<g id="${id}" opacity="0"><g id="${id}p"><circle id="${id}c" r="300" fill="none" stroke="${MINT}" stroke-width="3.5" filter="url(#mglow)"/></g></g>`).join("")}`);
+      X.put("xr", `<g id="r1" opacity="0"><circle id="r1c" cx="0" cy="0" r="300" fill="none" stroke="${MINT}" stroke-width="4" filter="url(#mglow)"/></g>
+        <g id="r2" opacity="0"><circle id="r2c" r="200" fill="none" stroke="${MINT}" stroke-width="4" filter="url(#mglow)"/></g>`);
+      const TR = window.S28 || [];
       X.life((t) => {
-        S.forEach(([id, st, len, fade, scr]) => { const el = document.getElementById("v" + id); if (!el) return; let o = fade ? sm(st, st + fade, t) : (t >= st ? 1 : 0);
-          if (id === "rewx") o = sm(10.35, 10.7, t); if (id === "echox") o = sm(50.6, 50.95, t) * (1 - sm(52.0, 52.5, t)); el.style.opacity = o.toFixed(3); });
-        // the X-ray line sweeps the rewound street and lights up the motorcycle on 'Right there'
-        for (const [id, a, b] of [["scan", 10.0, 10.75], ["scan2", 50.25, 51.3]]) { const u = sm(a, b, t), x = 1080 * u; A(id, "opacity", t > a && t < b + .03 ? 1 : 0); A(id + "l", "x", (x - 2).toFixed(1)); A(id + "r", "x", (x - 190).toFixed(1)); }
-        for (const [id, a, b, key, st, r1] of R) { const u = cl((t - a) / .45, 0, 1), e = 1 - Math.pow(1 - u, 3), zoom = id === "r2" ? 165 + 150 * sm(14.4, 17.75, t) : r1, r = 420 + (zoom - 420) * e;
-          A(id, "opacity", (sm(a, a + .12, t) * (1 - sm(b - .3, b, t))).toFixed(3)); const p = PXA(key, st, t); T(id + "p", `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`); A(id + "c", "r", r.toFixed(1)); }
+        // eye-test ring: closes on the red lamp and is gone before the motorcycle is at its clearest
+        { const u = cl(t / .95, 0, 1), e = 1 - Math.pow(1 - u, 3), r = 330 - 235 * e; A("r1", "opacity", (sm(0, .06, t) * .95 * (1 - sm(.95, 1.25, t)) + (t < .06 ? .5 : 0)).toFixed(3)); A("r1c", "r", r.toFixed(1)); T("r1", `translate(764 402)`); }
+        // 'Look FOR': the ring finds the motorcycle and stays with it
+        { const a = 50.2, i = cl((t - 49.1) * 60, 0, TR.length - 1), k = Math.floor(i), q = TR[k], w = TR[Math.min(k + 1, TR.length - 1)], f = i - k; if (q) { const x = q[0] + (w[0] - q[0]) * f, y = q[1] + (w[1] - q[1]) * f, b = q[2] + (w[2] - q[2]) * f, u = cl((t - a) / .5, 0, 1), e = 1 - Math.pow(1 - u, 3); T("r2", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); A("r2c", "r", (b * (2.6 - 1.45 * e)).toFixed(1)); A("r2", "opacity", (sm(a, a + .12, t) * (t < 51.25 ? 1 : 0)).toFixed(3)); } }
       });
-      const tl = gsap.timeline({ paused: true }), clock = { t: 0 }, gr = { k: 0 };
+      const tl = gsap.timeline({ paused: true }), clock = { t: 0 };
       tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
-      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); document.getElementById("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
       window.__timelines["main"] = tl; X.tick(0); tl.seek(0);
     </script>
   </body>

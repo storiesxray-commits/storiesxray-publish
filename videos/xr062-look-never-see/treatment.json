@@ -1,0 +1,532 @@
+{
+ "about": "Everyone has had 'I looked, I swear it wasn't there'. By the end you know it can be there, in clear view, on your eye, and still never reach you, because the brain leaves out what it isn't expecting; so looking is not enough, you have to look FOR it.",
+ "subject": "invisible",
+ "why_this_form": "The protagonist is something in plain sight that nobody notices, so a face cannot carry it: the viewer has to miss it personally, on real footage, or the test would prove nothing. The same junction is then reversed, opened, emptied and finally turned into the picture of the brain's selection. The channel's mint line becomes a wiper blade, a way in that none of the last 5 videos used. The street, the driver and the rain are real; what a camera cannot film is ours.",
+ "treatments": [
+  {
+   "name": "The Wiper",
+   "idea": "You take the test on a real street and you may well fail it. Two blades run the film: a mint one that shows what was there and a black one that takes away what your brain did not expect, down to a motorcycle riding away inside a raindrop.",
+   "frame0": "Real junction at night, traffic moving, a big real red light with a mint ring closing on it.",
+   "first_2_5s": "0.00 real traffic already moving, ring closing on the light, 'Keep'. 0.55 a real motorcycle with its lamp on enters, fully visible. 0.90 ring gone. 1.10 'red'. 1.40 it passes under the light. 2.35 it is gone and nobody mentioned it. 2.42 cut to real hands lit red, waiting.",
+   "way_in": "The mint wiper opens the motorcycle in X-ray; then the eye's back wall, upside down; then drops of water, each with a piece of street inside.",
+   "memorable_image": "A tiny motorcycle still riding, upside down, inside a raindrop about to fall off the windshield.",
+   "ending": "Same red light, but now the view goes looking and finds the lamp; a real motorcycle passes close and its tail light becomes the red light.",
+   "risk": "Everything rests on one real clip: locked camera, a motorcycle crossing, a few empty seconds for the clean plate.",
+   "scores": {
+    "stops_scroll": 9,
+    "clarity": 9,
+    "curiosity_to_the_end": 9,
+    "explains_the_science": 9,
+    "feasible_perfectly": 8,
+    "originality_vs_last_5": 9
+   }
+  },
+  {
+   "name": "Nobody Turned Around",
+   "idea": "Told from the motorcycle: we ride through a city where every driver looks straight at us and no eyes stop. The invisible one is you.",
+   "frame0": "Rider's point of view, a driver at a junction looking directly into the lens and through it.",
+   "first_2_5s": "0.00 we roll toward a junction, a face in a side window turns to us. 0.90 its eyes slide past. 1.60 second car, same. 2.40 our own reflection in a shop window: the street, no rider.",
+   "way_in": "The rider's reflection goes missing from windows and mirrors.",
+   "memorable_image": "A street reflected in a shop window with everything in it but you.",
+   "ending": "One driver's eyes stop on us and hold.",
+   "risk": "It shows the answer in the first frame and fights the recorded line 'Keep your eyes on the red light'; needs matching shots of several drivers that free banks do not have; easily reads as danger or as blaming drivers.",
+   "scores": {
+    "stops_scroll": 8,
+    "clarity": 6,
+    "curiosity_to_the_end": 7,
+    "explains_the_science": 6,
+    "feasible_perfectly": 5,
+    "originality_vs_last_5": 9
+   }
+  },
+  {
+   "name": "The Missing Photograph",
+   "idea": "A detective story in a room of photographs: the driver swears the street was empty, and every piece of evidence says otherwise.",
+   "frame0": "A hand pins a photo of a street with a motorcycle-shaped hole cut out of it.",
+   "first_2_5s": "0.00 the photo swings on its pin, light comes through the hole. 1.10 the red light in it is lit. 2.40 cut to the driver.",
+   "way_in": "Magnifying glass over the prints; the hole fills in under the mint line.",
+   "memorable_image": "The motorcycle-shaped hole in the photograph.",
+   "ending": "The missing piece is put back and it is a real motorcycle.",
+   "risk": "The viewer is told about someone else's mistake instead of making it; the hole gives away the motorcycle before the question; a photo wall is close to a presentation.",
+   "scores": {
+    "stops_scroll": 8,
+    "clarity": 8,
+    "curiosity_to_the_end": 8,
+    "explains_the_science": 8,
+    "feasible_perfectly": 8,
+    "originality_vs_last_5": 7
+   }
+  }
+ ],
+ "chosen": "The Wiper",
+ "stolen_from_others": [
+  "From The Missing Photograph: the single fresh tyre track at 6.55 as evidence, and the wall of prints for the numbers, because the study really used photographs.",
+  "From Nobody Turned Around: the reflection that keeps what the street has lost (puddle, 42.10), and respect for the rider: the last thing we see is a real one riding by, safe."
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "t0": 0,
+   "t1": 2.42,
+   "words": "Keep your eyes on the red light.",
+   "kind": "augmented",
+   "see": "THE TEST, on REAL footage (the crossing clip): locked camera at kerb or car-seat height, city junction at night or dusk, damp road preferred. Frame 0: traffic already moving and a real red traffic light in the upper third (x 540, y 520), the strongest colour in frame. If the clip has no light there, a real close traffic light from a second licensed clip is layered in as near foreground, slightly soft, its red glow graded onto the road. A thin mint ring is already closing around it, gone by 0.9. Meanwhile a REAL motorcycle, lamp on, crosses under the light between about 0.55 and 2.35, sharp, never under caption, ring or light, no brighter than the other traffic. Very slow push in. Caption at the bottom.",
+   "sound": "0.00 real-feeling street bed and idling engine (ours, not the clip's audio). The motorcycle's engine really passes, quietly, in sync with the picture.",
+   "music": "Starts at 0.00: one low held string note and a soft pulse at the speed of an indicator relay.",
+   "transition": "Hard cut on the end of 'light'; the red stays on screen as light on the hands.",
+   "search": "motorcycle crossing intersection night city street static shot",
+   "fallback": "motorcyclist passing street night side view / motorcycle riding city traffic dusk (locked camera, flip if it goes right to left and no text shows)",
+   "ours_backup": "THE TEST. Driver's seat, just after rain, blue-hour city. Frame 0: a black wiper blade is finishing its stroke and leaves the middle of the windshield perfectly clear; a real-looking red traffic light hangs in the upper third (x 540, y 520), the most saturated thing in frame, its red running down the wet road toward us. A thin mint ring is already closing around the light, like an eye test, and is gone by 0.9. Meanwhile, in the clear glass, straight under the light (y about 1000), a motorcycle with its headlight on crosses from left to right between 0.55 and 2.35: side view, about 270 px long, sharp, never covered by caption, blade, drop or flare. Its headlight is exactly as bright as the headlights of the cars waiting across the junction. Slow forward creep of the camera. Caption at the bottom, on the dark dashboard.",
+   "traffic_light_layer": {
+    "search": "red traffic light at night close up",
+    "fallback": "traffic light changing red to green night"
+   }
+  },
+  {
+   "id": "s02",
+   "t0": 2.42,
+   "t1": 3.95,
+   "words": "Okay... it's",
+   "kind": "augmented",
+   "see": "Real hands on a steering wheel at night, three-quarter close, fingers tapping with impatience. Our light on the footage: red on knuckles and wheel rim, which turns green at 3.72. The fingers stop tapping and close on the wheel. No face, no car badge.",
+   "sound": "Fingers on leather in sync with the taps; relay click at 3.72.",
+   "music": "Pulse only, a little lighter: the viewer thinks the test is over.",
+   "transition": "The green on the hands carries into the green of the next shot.",
+   "search": "hands on steering wheel driving night city vertical close up",
+   "fallback": "car steering wheel hands night / man driving car at night interior",
+   "ours_backup": "Dashboard and wheel rim in silhouette (mesh), the red reflection on the rim sliding to green."
+  },
+  {
+   "id": "s03",
+   "t0": 3.95,
+   "t1": 5.25,
+   "words": "green. All clear!",
+   "kind": "augmented",
+   "see": "The crossing clip, same framing, a stretch after the motorcycle has gone. The light layer is green; the junction is empty, distant traffic still moves; a gentle push in as if we start to roll. Where the motorcycle passed, one narrow damp tyre line is graded into the asphalt along its real path. Cars leave two; this is one. Nobody points at it.",
+   "sound": "Engine picks up slightly; tyres begin to hiss.",
+   "music": "Pulse opens into one bright, falsely calm chord.",
+   "transition": "Cut on 'Clear?', on the brake.",
+   "search": "motorcycle crossing intersection night city street static shot (same clip as s01)",
+   "fallback": "motorcyclist passing street night side view / motorcycle riding city traffic dusk (locked camera, flip if it goes right to left and no text shows)",
+   "ours_backup": "Same seat and lens as s01. The light is green, the junction is empty, the car starts to roll very gently. One thing is new and nobody points at it: a single narrow dark tyre track, fresh, crosses the wet asphalt from left to right where the reflections are broken. Cars leave two; this is one."
+  },
+  {
+   "id": "s04",
+   "t0": 5.25,
+   "t1": 6.55,
+   "words": "Clear? Did you",
+   "kind": "real",
+   "see": "Real close shot low in the car: a foot moves to the brake pedal and presses, calmly. An ordinary stop, not an emergency.",
+   "sound": "Pedal, soft suspension settle; street ambience ducks.",
+   "music": "The chord is cut off at 5.32. Only the held low note stays.",
+   "transition": "Downward motion of the foot continues as the camera drops to the asphalt.",
+   "search": "foot pressing car brake pedal close up",
+   "fallback": "driver foot pedals car interior / car stops at crosswalk wheel close up",
+   "ours_backup": "Hood view: the nose dips a little, the wet reflections settle."
+  },
+  {
+   "id": "s05",
+   "t0": 6.55,
+   "t1": 8.15,
+   "words": "see the motorcycle?",
+   "kind": "ours",
+   "see": "Camera low, a hand above the wet asphalt, gliding along that single track. Water is still closing back into the groove: it is seconds old. Green light lies on the water; the track leads out of frame into the dark on the right. On 'motorcycle' (6.97) we see there is only one line. A clue, not an answer. Fully ours, macro scale: no pixels of the crossing clip; colour matched to it at the end.",
+   "sound": "Water trickling back, a drip; very far away, an engine going off.",
+   "music": "Low note bends down a semitone.",
+   "transition": "Cut on the gasp.",
+   "search": "",
+   "fallback": ""
+  },
+  {
+   "id": "s06",
+   "t0": 8.15,
+   "t1": 9.4,
+   "words": "WHAT motorcycle?!",
+   "kind": "real",
+   "see": "Rear-view mirror in the dark car, only the driver's eyes in it. They widen and jump to the road.",
+   "sound": "Cabin air, seat creak.",
+   "music": "Silence under the line, pulse returns on the last syllable.",
+   "transition": "The blink becomes the first reversed frame.",
+   "search": "driver eyes rear view mirror night",
+   "fallback": "woman eyes rearview mirror car / driver eyes close up night / man eyes close up dark",
+   "ours_backup": "Mirror frame (mesh, real reflections) showing the wet crossing behind the car, the track in it."
+  },
+  {
+   "id": "s07",
+   "t0": 9.4,
+   "t1": 10.6,
+   "words": "Rewind.",
+   "kind": "augmented",
+   "see": "The opening clip, same pixels, backwards: green goes to red and the real motorcycle rides in backwards while the single tyre line disappears under it. Smooth ease, no glitch or VHS effect.",
+   "sound": "The s01 sound itself reversed: engine and street.",
+   "music": "The first bars reversed, falling into a stop at 10.60.",
+   "transition": "The reverse decelerates and stops exactly on 'Right'.",
+   "search": "motorcycle crossing intersection night city street static shot (same clip as s01)",
+   "fallback": "motorcyclist passing street night side view / motorcycle riding city traffic dusk (locked camera, flip if it goes right to left and no text shows)",
+   "ours_backup": "The same opening shot, same pixels, run backwards: green goes red, drops climb the glass, the wiper swings back, and from the right edge a headlight comes in backwards, the single track disappearing under its wheels. Continuous reverse with smooth ease, no glitch or VHS effect."
+  },
+  {
+   "id": "s08",
+   "t0": 10.6,
+   "t1": 12.7,
+   "words": "Right there. Headlight on.",
+   "kind": "augmented",
+   "see": "The real frame stops with the motorcycle in the middle. The image is split into road, motorcycle and background, so a small sideways camera move has depth, with fine water dust hanging in the air. From 10.70 to 11.90 the mint line sweeps it as a WIPER: a blade of light pivoting from the bottom of frame. Behind the arc the motorcycle opens in our X-ray, matched to that one frame (wheels, spokes, chain, engine, lamp); the rider stays as filmed, never X-rayed. On 'Headlight' its lamp and reflection become the brightest thing in frame.",
+   "sound": "Air of a stopped world; glassy sweep following the arc; lamp hum on 'Headlight'.",
+   "music": "One wide low chord blooms with the sweep.",
+   "transition": "Pull focus from the motorcycle to the mirror in the foreground, one move.",
+   "search": "motorcycle crossing intersection night city street static shot (same clip as s01)",
+   "fallback": "motorcyclist passing street night side view / motorcycle riding city traffic dusk (locked camera, flip if it goes right to left and no text shows)",
+   "ours_backup": "The world is stopped but the camera is not: it slides around the frozen junction with strong depth, water hanging in the air behind the back wheel. The motorcycle is in the clearest part of the glass. The mint line arrives as a WIPER: a blade of light pivoting from the bottom of the windshield, sweeping an arc from 10.70 to 11.90; behind it the motorcycle opens in X-ray (wheels, spokes, chain, engine, lamp filament), the rider stays a plain dark silhouette with helmet. On 'Headlight' the lamp's real beam and its long reflection on the road are the brightest thing in frame."
+  },
+  {
+   "id": "s09",
+   "t0": 12.7,
+   "t1": 14.3,
+   "words": "I looked RIGHT at it!",
+   "kind": "augmented",
+   "see": "Same real mirror shot, in the upper third, eyes aimed ahead. Under it, our composite of the frozen s08 frame, out of focus and coming into focus on 'RIGHT' (13.35). Eyes and real motorcycle in one frame: he is facing it.",
+   "sound": "Short intake of breath before the line, focus-ring whisper at 13.35.",
+   "music": "Chord thins to a single high string.",
+   "transition": "Push toward the mirror until its dark frame covers the image.",
+   "search": "driver eyes rear view mirror night",
+   "fallback": "driver eyes close up night / driver looking at road close up profile dark",
+   "ours_backup": "Mesh mirror with the traffic behind; the motorcycle ahead comes into focus."
+  },
+  {
+   "id": "s10",
+   "t0": 14.3,
+   "t1": 15.72,
+   "words": "Your eyes did.",
+   "kind": "ours",
+   "see": "Inside the eye: a dark, warm red dome with fine branching vessels. On its back wall the whole crossing is projected, sharp and UPSIDE DOWN, as a lens really does it, and the headlight of the motorcycle glides across it. It got in. Camera drifts along the curved wall. The projected picture is the crossing clip, flipped.",
+   "sound": "Close, wet room tone; slow heart beat, natural; the engine heard as if through a wall.",
+   "music": "High string plus deep soft note, wonder.",
+   "transition": "The picture on the wall turns the right way up and becomes the street again.",
+   "search": "",
+   "fallback": ""
+  },
+  {
+   "id": "s11",
+   "t0": 15.72,
+   "t1": 17.65,
+   "words": "Your brain never told you.",
+   "kind": "augmented",
+   "see": "The crossing clip again, motorcycle in the middle. A BLACK blade, a dark out-of-focus foreground shape with no detail, crosses slowly the other way. In front of it, the real motorcycle; behind it, the clean plate made from motorcycle-free frames of the same locked clip: no bike, no reflection, no tyre line. The lamp goes last, at 'told' (16.55). Rule for the whole film: mint blade shows, black blade takes away.",
+   "sound": "Dry heavy rubber; the engine is sliced off exactly as the blade passes the lamp.",
+   "music": "Drops out with the engine. Half a second of nearly nothing.",
+   "transition": "The empty view keeps still and gains white paper edges.",
+   "search": "motorcycle crossing intersection night city street static shot (same clip as s01)",
+   "fallback": "motorcyclist passing street night side view / motorcycle riding city traffic dusk (locked camera, flip if it goes right to left and no text shows)",
+   "ours_backup": "Back in the seat, motorcycle in the middle of the glass. A BLACK blade, not mint, crosses slowly the other way. In front of it, the motorcycle. Behind it, the same street, clean and empty: no bike, no reflection, no track. The headlight is the last thing to go, at 'told' (16.55). Rule for the whole film: mint blade shows, black blade takes away."
+  },
+  {
+   "id": "s12",
+   "t0": 17.65,
+   "t1": 19.35,
+   "words": "In one study,",
+   "kind": "ours",
+   "see": "The view shrinks into a photograph hanging in a dark room, motorcycle back in it: thick paper, slight curl, soft swing, one lamp from above. Camera pulls back past its edge and there are more of the same photograph behind it, in rows. The study really showed people photographs of driving scenes. The photograph is a still of the crossing clip.",
+   "sound": "Paper flex and a small clip; quiet room.",
+   "music": "New slow plucked figure, curious.",
+   "transition": "Continuous pull back.",
+   "search": "",
+   "fallback": ""
+  },
+  {
+   "id": "s13",
+   "t0": 19.35,
+   "t1": 21.8,
+   "words": "65 percent missed a motorcycle.",
+   "kind": "ours",
+   "see": "A wall of 100 identical prints, 10 by 10, cropped tight around the motorcycle so its lamp can be read on a phone. From 19.45 to 20.75 the lamps go out print by print in a clean wave from the bottom row up, and each of those prints sinks into shadow: exactly 65 dark, 35 still lit. Slow diagonal camera so the prints have thickness and shadows. The number itself lives only in the caption.",
+   "sound": "A soft run of paper ticks that follows the wave and stops dead at 65.",
+   "music": "Music is silent from 19.30 to 20.42, one low hit on 'missed'.",
+   "transition": "Camera flies into one print that is still lit.",
+   "search": "",
+   "fallback": ""
+  },
+  {
+   "id": "s14",
+   "t0": 21.8,
+   "t1": 23.95,
+   "words": "A taxi, same spot?",
+   "kind": "ours",
+   "see": "One print fills the frame. The motorcycle leaves and a plain yellow taxi takes its place: same centre, same brightness, apparent length about 10 % more than the motorcycle's, no more. The taxi is a cut-out from a licensed clip in a matching angle, standing further back on the road; if none matches, our own rendered taxi. No company name, no plate. Nothing else in the photo changes. Camera leans in on 'same spot'.",
+   "sound": "A slide being changed; one paper tap on 'spot'.",
+   "music": "Plucked figure stops on an unresolved note.",
+   "transition": "Pull back in one move to the wall.",
+   "search": "yellow taxi night city street side view",
+   "fallback": "taxi driving at night / our rendered taxi"
+  },
+  {
+   "id": "s15",
+   "t0": 23.95,
+   "t1": 25.05,
+   "words": "31.",
+   "kind": "ours",
+   "see": "The wall of 100 again, same angle, taxi in every print. Same wave from the bottom, but it stops early: 31 dark, 69 lit. The bright part of the wall is now nearly twice as big, which can be read without any label.",
+   "sound": "The same ticks, shorter; they stop and the ear waits for more.",
+   "music": "Silence, then a warm short chord at 24.60.",
+   "transition": "Cut on the driver's protest.",
+   "search": "",
+   "fallback": ""
+  },
+  {
+   "id": "s16",
+   "t0": 25.05,
+   "t1": 26.35,
+   "words": "Because it's smaller!",
+   "kind": "real",
+   "see": "Real driver in the parked or stopped car, from the shoulder or side: a hand lifts off the wheel, palm up. We share the objection.",
+   "sound": "Hand leaving leather, sleeve.",
+   "music": "Pulse returns, light, almost funny.",
+   "transition": "The open hand's motion goes into the two sheets sliding.",
+   "search": "man driving car hand gesture talking interior",
+   "fallback": "driver frustrated in car hands steering wheel / hands on steering wheel driving night city",
+   "ours_backup": "Two prints side by side, not yet aligned, one sliding in from each side."
+  },
+  {
+   "id": "s17",
+   "t0": 26.35,
+   "t1": 28.72,
+   "words": "Nope. Both stood out the same.",
+   "kind": "ours",
+   "see": "Two transparent photographs on a light table, one with the motorcycle, one with the taxi. On 'Nope' they slide over each other until the junctions coincide: the lit shapes land on the same place, nearly the same apparent length (90 to 100), with the same brightness. A thin mint contour is drawn once around both, a single shape. Never a small bike beside a big taxi, never in real-world scale. Same two pictures as s13 and s14.",
+   "sound": "Two films sliding on glass, a click of register at 28.16 ('same').",
+   "music": "Rising held note that asks: then why?",
+   "transition": "The light table goes dark from the edges.",
+   "search": "",
+   "fallback": ""
+  },
+  {
+   "id": "s18",
+   "t0": 28.72,
+   "t1": 32.0,
+   "words": "This is Stories X-Ray. Here's what really",
+   "kind": "ours",
+   "see": "Brand sting: the approved pre-rendered 3D X clip (3.28 s, mounted at 28.72). Caption below the logo, never on it. Name complete on screen while 'X-Ray' is said (30.48).",
+   "sound": "Its own sounds: two metal bars, mint scan, one low hit.",
+   "music": "Makes room, then a downbeat into the answer.",
+   "transition": "One diagonal bar of the leaving X lines up with a wiper blade at the same angle.",
+   "search": "",
+   "fallback": ""
+  },
+  {
+   "id": "s19",
+   "t0": 32.0,
+   "t1": 33.4,
+   "words": "happened.",
+   "kind": "real",
+   "see": "Real windshield at night, rain on it, focus on the drops, city as soft coloured circles; if the clip has it, a wiper passes. First and only heavy rain in the film: from here on, the glass is a picture of the mind, not the weather of the test.",
+   "sound": "Close rain on glass.",
+   "music": "One bar of near silence, low string.",
+   "transition": "Match on the drops: real glass to ours, same scale and colour.",
+   "search": "rain drops car windshield night city lights bokeh",
+   "fallback": "raindrops on window glass night city / rain on car window at night",
+   "ours_backup": "Our drop-covered glass (s20) begins earlier, city behind it."
+  },
+  {
+   "id": "s20",
+   "t0": 33.4,
+   "t1": 35.5,
+   "words": "Your eyes send too much.",
+   "kind": "ours",
+   "see": "On black glass, hundreds of drops keep arriving, and the camera goes in among them: every drop is a lens with a tiny upside-down piece of the crossing in it, as real drops do. A car. A sign. A shop window. A car. The red light. A person under an umbrella. Each one moves. Too many to read, and that is the point. The little scenes are ours (cars, lamps, signs, windows built small), so nothing here waits for footage.",
+   "sound": "Drops thicken into a dense patter with scraps of street inside.",
+   "music": "Quick figure stacking layer over layer.",
+   "transition": "The patter is cut by the blade at 35.50.",
+   "search": "",
+   "fallback": ""
+  },
+  {
+   "id": "s21",
+   "t0": 35.5,
+   "t1": 38.1,
+   "words": "So your brain keeps what it expects,",
+   "kind": "ours",
+   "see": "The black blade crosses the glass calmly. It lets some drops stay: on 'keeps' (36.27) those with cars, the red light, the road grow a little and glow warm, clear at last. One of them, a car, comes close to the lens on 'expects'. Behind it, slightly out of focus but visible, one drop has a single white lamp in it.",
+   "sound": "Slow rubber, then the patter reduced to a few clean notes, one per kept drop.",
+   "music": "Layers fall away until only a warm, comfortable chord is left.",
+   "transition": "Focus passes from the car's drop to the one with the single lamp.",
+   "search": "",
+   "fallback": ""
+  },
+  {
+   "id": "s22",
+   "t0": 38.1,
+   "t1": 39.75,
+   "words": "and drops the rest.",
+   "kind": "ours",
+   "see": "All the other drops lose their grip and run down the glass at once, long bright trails, little worlds still moving in them. The one with the single lamp is among them; we follow it down.",
+   "sound": "Water running together, a falling hush.",
+   "music": "A slow downward line on strings.",
+   "transition": "We keep falling with that one drop.",
+   "search": "",
+   "fallback": ""
+  },
+  {
+   "id": "s23",
+   "t0": 39.75,
+   "t1": 42.1,
+   "words": "It DELETES a motorcycle?!",
+   "kind": "ours",
+   "see": "THE IMAGE TO REMEMBER. One drop fills the frame, trembling at the lower edge of the windshield. Inside it, upside down, small and perfect, the real motorcycle from second one (crossing clip, cut out and flipped) is still riding, lamp on, rider unharmed, going on as if nothing happened. At 41.78 the drop lets go and falls into the dark.",
+   "sound": "The s01 engine, tiny, inside the water; surface tension creak; silence on release.",
+   "music": "Stops at 40.05 for the word 'DELETES', returns with one deep note at 41.78.",
+   "transition": "The falling drop lands in the puddle of the next shot.",
+   "search": "",
+   "fallback": ""
+  },
+  {
+   "id": "s24",
+   "t0": 42.1,
+   "t1": 44.65,
+   "words": "If you don't expect it, it can.",
+   "kind": "ours",
+   "see": "The drop lands in a puddle at our crossing; rings open. Low, wide view: above, the street is empty (clean plate of the crossing clip), green light, nothing. When the water calms, in the REFLECTION, on our own water, the motorcycle crosses from left to right, clear and complete. The street over it stays empty. World below, what you are told above. On 'can' (44.06) the reflection rides out of frame.",
+   "sound": "One drop, rings; an engine heard only as if from under water.",
+   "music": "Held chord with a slow pulse of the opening.",
+   "transition": "Cut on the reflection leaving, to a real street.",
+   "search": "",
+   "fallback": ""
+  },
+  {
+   "id": "s25",
+   "t0": 44.65,
+   "t1": 46.2,
+   "words": "So at every",
+   "kind": "real",
+   "see": "Real city junction at night from above or from the kerb, wet if possible, traffic moving normally, traffic lights visible. Out of the head, back into the world.",
+   "sound": "Full street ambience opens up.",
+   "music": "The theme of the opening, now in a warm key.",
+   "transition": "Cut on a passing car.",
+   "search": "city intersection night traffic",
+   "fallback": "traffic light at night / night city traffic timelapse street",
+   "ours_backup": "Our crossing seen from above, lights and cars with paired lamps."
+  },
+  {
+   "id": "s26",
+   "t0": 46.2,
+   "t1": 47.65,
+   "words": "crossing,",
+   "kind": "augmented",
+   "see": "Another junction, another hour: grey daylight from a car seat. One mint wiper arc sweeps the real windshield view and leaves it as it is, only clearer and with more contrast. Nothing is found; the sweep shows the act of searching.",
+   "sound": "Glassy sweep, daytime street.",
+   "music": "Continues, one step up.",
+   "transition": "The arc's movement continues in the eyes.",
+   "search": "driving through city intersection pov windshield day",
+   "fallback": "car dashboard view city street / traffic light through car windshield",
+   "ours_backup": "Our crossing relit as an overcast morning with the same arc."
+  },
+  {
+   "id": "s27",
+   "t0": 47.65,
+   "t1": 49.5,
+   "words": "don't just look.",
+   "kind": "real",
+   "see": "The mirror clip again, a different moment: the eyes pass over the road quickly, out of habit, and go back. The most common gesture in the world.",
+   "sound": "Cabin quiet, indicator relay ticking.",
+   "music": "Falls to the relay pulse alone.",
+   "transition": "The relay's tick lands on the cut.",
+   "search": "driver eyes rear view mirror night looking around",
+   "fallback": "driver looking left and right in car / driver eyes close up night",
+   "ours_backup": "Mirror mesh; the view through the windshield pans quickly left to right and back."
+  },
+  {
+   "id": "s28",
+   "t0": 49.5,
+   "t1": 51.25,
+   "words": "Look FOR the",
+   "kind": "augmented",
+   "see": "The same real junction and red light as at second zero. No ring this time. The view leaves the red light by itself and goes down and to the side the motorcycle comes from, slowly, looking. On 'FOR' (50.20) its real lamp is there, coming in (the start of the same clip, reframed closer).",
+   "sound": "Street, relay; an engine approaching from the left, now at its real level.",
+   "music": "Everything stops at 50.98, before the last word.",
+   "transition": "The lamp's place, size and direction match the real one in the next shot.",
+   "search": "motorcycle crossing intersection night city street static shot (same clip as s01)",
+   "fallback": "motorcyclist passing street night side view / motorcycle riding city traffic dusk (locked camera, flip if it goes right to left and no text shows)",
+   "ours_backup": "The same seat and the same red light as at second zero. No ring this time, no arrow. The view leaves the red light by itself, goes down and to the left, slowly, looking, and waits at the dark end of the street. On 'FOR' (50.20) a single white lamp is there, coming."
+  },
+  {
+   "id": "s29",
+   "t0": 51.25,
+   "t1": 53.12,
+   "words": "motorcycle.",
+   "kind": "real",
+   "see": "A real motorcycle, close at last: a rider passes near the camera from left to right, lamp on, calm, helmet, safe. Everything that was small, reversed, opened or reflected is now simply there, untouched and impossible to miss. Its red tail light is the last bright thing in frame, high enough to become the red light of frame 0. Bike type and light close to the crossing clip.",
+   "sound": "Full, close, beautiful engine pass, the same one from second one, now impossible to miss.",
+   "music": "One resolved chord under the pass; ends with the engine's tail so the loop is clean.",
+   "transition": "Red tail light into the red traffic light: loop.",
+   "search": "motorcycle riding at night city street headlight",
+   "fallback": "motorcyclist on road at night / biker riding motorcycle city evening (flip horizontally if it goes right to left and no text is visible)",
+   "ours_backup": "Our motorcycle passing close, dark silhouette with rim light, reflection on the road, tail light last."
+  }
+ ],
+ "mix": {
+  "real": 19.8,
+  "augmented": 28.8,
+  "ours": 51.4
+ },
+ "mix_note": "Frame 0 is real footage with our intervention. Planned values; measure again on the final cut for footage.json.",
+ "build_notes": [
+  "THE CROSSING CLIP decides the film: find it first. Needs: locked (or stabilisable) camera; motorcycle crossing the frame in 1.5 to 2.5 s, 20 % or more of the vertical frame's width after reframing, lamp on; at least 2 s without it for the clean plate; 1080 px of useful width after the crop; no logos or readable plates. Used in s01, s03, s07, s08, s09, s10, s11, s12, s13, s14, s15, s17, s23, s24, s28. The rewind must be the same frames, untouched.",
+  "If no such clip exists, use the ours_backup street for s01, s03, s07, s08, s11, s28 only to build tests, not to publish: the format needs real footage in frame 0. Hold instead.",
+  "Fully independent of footage: s18, s20, s21, s22, s05. Build now with a stand-in picture and swap it later: s23, s24, s13, s15, s10, s12, s17, s14. Every such shot takes its picture from one replaceable file.",
+  "Software rendering: textured quads for the prints, moderate shaders for drops, water and the inside of the eye (0.5 to 0.7 scale). X-ray of the motorcycle is matched to one single frozen frame.",
+  "Fairness of the test: motorcycle visible about 1.8 s, sharp, never under a caption; check stills at 0.9, 1.4 and 1.9.",
+  "One mirror clip for s06, s09 and s27 and one hands clip for s02 and s16; drop anything with a full face if the people clearly differ.",
+  "Numbers: 65 and 31 of 100 prints are percentages. The study analysed 46 people; do not label the prints as people.",
+  "The current title and thumbnail name the motorcycle and give the test away in the feed; when meta.json is rewritten choose a title that does not, and replace the description line saying the whole city is animation, since there is now footage."
+ ],
+ "attacks": [
+  {
+   "problem": "Many viewers will notice the motorcycle in the first seconds and feel the trick failed.",
+   "fix": "It is a fair test, not a trick: clear glass, lamp on, engine audible. Those who saw it stay to be proved right, those who did not get the rewind; the lamp is only as bright as the waiting cars so it does not shout. The narration never says 'you missed it'."
+  },
+  {
+   "problem": "Rain or dirty glass would give a bored viewer the wrong explanation: 'of course, you couldn't see'. That contradicts the study, where both vehicles were in plain sight.",
+   "fix": "No rain falls in the crossing clip and the motorcycle is sharp and unobstructed (damp road is fine). Heavy rain appears only after the brand card, as the inside of the mind."
+  },
+  {
+   "problem": "'Because it's smaller' followed by a little bike next to a big taxi would prove the driver right and the narrator wrong.",
+   "fix": "Taxi and motorcycle are only ever shown at the same spot, apparent length 100 against 90, same brightness, the taxi further back; in s17 they are laid over each other. No side-by-side anywhere."
+  },
+  {
+   "problem": "Seconds 17 to 28 are the study: the likeliest place to swipe.",
+   "fix": "No card, chart or lab: one shot turns into a photograph, lamps go out in silence, the second wave stops early, and the driver's objection arrives after 7 s. Longest shot in the block is 2.45 s."
+  },
+  {
+   "problem": "First idea for 'I looked right at it' and 'your brain never told you' was a macro pupil with a reflection and a skull in profile with a lit brain: xr063 has both, and the discarded Blender version had the eye.",
+   "fix": "Eyes seen only in the car mirror with the motorcycle in the same frame; the picture upside down on the back of the eye; the black blade that empties the street."
+  },
+  {
+   "problem": "A photograph that turns out to be on a monitor repeats the desert-on-a-monitor reveal of xr063.",
+   "fix": "It is a paper print in a dark room, and the reveal is the number of copies."
+  },
+  {
+   "problem": "The drops could be read as literal anatomy or as proof that images are stored and thrown away one by one.",
+   "fix": "No anatomical label or number on them; they come after a real windshield, so they are clearly a comparison, and the script keeps the condition 'if you don't expect it, it can'. The drop still carries the motorcycle: it is lost to you, not destroyed."
+  },
+  {
+   "problem": "Road safety: a vanishing or falling motorcycle, a sudden brake or a skeleton rider would suggest a crash.",
+   "fix": "Use only a clip where the motorcycle crosses normally with space around it; it has gone before the light changes, never gets close to us, the rider is never X-rayed, and one rides by safe at the end. The brake is gentle. Only water falls, and the motorcycle keeps riding inside it."
+  },
+  {
+   "problem": "A traffic light or blade added over real footage could look pasted on.",
+   "fix": "The light is itself filmed, in the near foreground with matching softness, grain and glow on the road; a clip that already has one wins. The black blade is only an out-of-focus dark shape, the mint one is pure light."
+  },
+  {
+   "problem": "Free clips may not be available: the bank is rate-limiting and nothing has been checked.",
+   "fix": "Common subjects with fallbacks; shots that need no footage are built meanwhile. Without the crossing clip the video stays on hold instead of opening on a generated street."
+  },
+  {
+   "problem": "Ending on the opening shot is what xr056 to xr060 did.",
+   "fix": "The return lasts 1.75 s and behaves differently: the view leaves the red light and searches. The last image is new, a motorcycle close and untouched, and only its tail light closes the loop."
+  },
+  {
+   "problem": "The mint and black blades could be confused.",
+   "fix": "Different colour, direction and sound, and each does one thing: mint opens (s08, s26), black takes away (s11, s21)."
+  }
+ ],
+ "directed_by": "independent agent"
+}

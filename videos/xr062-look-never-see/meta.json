@@ -3,19 +3,18 @@
  "language": "en-US",
  "category": "Education",
  "made_for_kids": false,
- "altered_or_synthetic_realistic": false,
+ "altered_or_synthetic_realistic": true,
  "publish_timezone": "America/New_York",
  "platforms": [
   "youtube"
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "title": "How can you look right at a motorcycle and not see it?",
- "thumb_time": 16.4,
+ "title": "Watch the red light. Then tell me what you missed.",
+ "thumb_time": 11.5,
  "experiment": {
   "engine": "hyperframes",
-  "blender": true,
-  "engine_note": "Every shot is an animated Cycles clip (engine/blender/crossing.py, look.py); HyperFrames only cuts, draws the Mint marks, captions v2 and mounts the 3D sting",
+  "engine_note": "Real licensed footage (Mixkit) cut, graded and altered by our own code (hyperframes/plates.py): traffic light, X-ray, wiper, removed motorcycle, prints, taxi photo, drops; HyperFrames mounts, captions v2, 3D sting",
   "universe": "X-Ray Everyday",
   "format": "lab",
   "lab_id": "H11",
@@ -24,8 +23,8 @@
   "duration_s": 53.12,
   "duration_note": "A little longer than the long bucket: owner 23/12 allows slightly longer Shorts for a calm, clear pace (120 wpm)",
   "x01": "none",
-  "hook_type": "viewer_test_over_evidence",
-  "technique": "The viewer is the test subject: told to watch the red light while a motorcycle crosses in plain sight; rewind with X-ray pass; the crossing reflected inside a real eye; 100 cars = 100 people, the ones that missed it go dark; the road from the eye to the brain with a trapdoor; the same crossing again",
+  "hook_type": "viewer_test_over_real_footage",
+  "technique": "Real night traffic with a real motorcycle in plain sight while the viewer watches a red light; same take rewound and opened in X-ray; upside-down image on the retina; a black blade that takes the motorcycle away; 100 prints of the same photo, 65 go dark, 31 with a taxi on the same spot; raindrops as lenses, the motorcycle riding inside the one that falls",
   "loop": true,
   "cta": "none",
   "voice": "xr11",
@@ -36,8 +35,8 @@
   ],
   "multi_voice": true,
   "voice_tempo": 1.0,
-  "opening": "driver_pov_red_light_motorcycle_crosses",
-  "ending": "echo_same_crossing_look_for_it",
+  "opening": "real_night_traffic_red_light_test",
+  "ending": "found_it_real_motorcycle_headlight",
   "brand_line": "This is Stories X-Ray. Here's what really happened.",
   "brand_line_family": "misterio",
   "brand_position": "pre_key",
@@ -49,9 +48,12 @@
    "big": "grow",
    "num": "count",
    "exit": "up"
-  }
+  },
+  "footage": true,
+  "subject": "invisible",
+  "why_this_form": "The subject is something in plain sight nobody notices: real night traffic makes the viewer the test subject, the same take proves it, and what no camera can film (the brain letting go of it) is ours"
  },
- "description": "Your eyes can land right on a motorcycle and your brain can still leave it out. It's called inattentional blindness, and it's a big part of \"I looked, I swear, it wasn't there.\"\n\nIn the study, people judged driving photos. 65% missed a motorcycle, 31% missed a taxi in the same spot. (The city is our animation, not footage.)\n\nSources:\nhttps://doi.org/10.1177/0018720817733901\nhttps://smarter-usa.org/wp-content/uploads/2020/02/2018-Allocating-Attention-to-Detect-Motorcycles-the-Role-of-Inattentional-Blindness.pdf\nhttps://www.psychologicalscience.org/news/motr/motorcycles-are-missed-because-drivers-arent-looking-for-them.html\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3964612\n\n#inattentionalblindness #motorcycle #driving #brain",
+ "description": "Real street, real motorcycle, right in front of you. Your eyes can land on something and your brain can still leave it out if you weren't expecting it. That's inattentional blindness, and it's a big part of \"I looked, I swear, it wasn't there.\"\n\n65% missed the motorcycle, 31% missed a taxi in the same spot (46 people judging driving photos, not real traffic). The traffic light and the taxi photo are our edits.\n\nhttps://doi.org/10.1177/0018720817733901\nhttps://www.psychologicalscience.org/news/motr/motorcycles-are-missed-because-drivers-arent-looking-for-them.html\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3964612\n\n#inattentionalblindness #driving #brain",
  "tags": [
   "inattentional blindness",
   "look but fail to see",
@@ -64,10 +66,10 @@
   "X-Ray Everyday",
   "3D animated science short"
  ],
- "pinned_comment": "Be honest: did you catch the motorcycle the first time? Go back and watch the first 3 seconds.",
+ "pinned_comment": "Be honest: did you see it before the rewind? Go back to second 1 and look at the left lane.",
  "caption_instagram": "You looked right at it. Your brain never told you. #inattentionalblindness #driving",
- "human_angle": "Instead of telling the gorilla story again, the viewer takes the test: the first four seconds hide a motorcycle in plain sight behind an instruction, then the video rewinds and shows them what their own brain skipped, and ends with one thing to do differently at the next crossing.",
- "promise_check": "0:00-0:04 the motorcycle crosses in plain sight while you are told to watch the light; 0:09 rewind shows it; 0:18 the study (65% vs 31%); 0:33 why it happens; 0:45 what to do at every crossing.",
+ "human_angle": "Instead of retelling the gorilla story, the viewer takes the test on real footage: a motorcycle rides down the left lane, lamp on, while they are told to watch a red light; the same take is rewound and shows what they skipped, and it ends with one thing to do at the next crossing.",
+ "promise_check": "0:00-0:04 the motorcycle rides by in plain sight while you are told to watch the light; 0:10 same take rewound and stopped on it; 0:19 the study (65% vs 31%); 0:33 why it happens; 0:45 what to do.",
  "sources": [
   {
    "title": "Pammer, Sabadas & Lentern (2018), Human Factors: 65% missed the motorcycle vs 31% the taxi, same position, matched salience",
@@ -111,7 +113,7 @@
    "narrator": "xr11",
    "driver": "xr8"
   },
-  "palette": "blue-hour wet city, tungsten shop windows, one red light; black study floor with white cars; teal iris; X-Ray Mint for what the brain skipped",
+  "palette": "real sodium night, wet greens, one red light; dark room with prints; raindrops as lenses; X-Ray Mint for what the brain skipped",
   "score_detail": {
    "novelty": 4
   }
@@ -146,7 +148,7 @@
   ],
   "title_alts": [
    "you looked right at it. your brain never told you",
-   "Did you see the motorcycle?"
+   "Did you see it? 65% of people didn't"
   ]
  },
  "brand_sting": {
@@ -154,17 +156,17 @@
   "dur": 3.28
  },
  "thumbnail": {
-  "time": 16.4,
-  "zoom": 1.12,
+  "time": 11.5,
+  "zoom": 1.0,
   "focus": [
-   0.47,
+   0.5,
    0.5
   ],
   "protect": [
-   200,
-   640,
-   900,
-   1240
+   270,
+   280,
+   560,
+   680
   ],
   "circle": false,
   "rays": false,
@@ -172,14 +174,14 @@
   "glow": false,
   "font": "space-grotesk",
   "tilt": 0,
-  "text_y": 250,
+  "text_y": 900,
   "band": 0,
   "lines": [
    {
-    "text": "YOU MISSED"
+    "text": "DID YOU"
    },
    {
-    "text": "THIS",
+    "text": "SEE IT?",
     "color": "#86E8DB"
    }
   ],
@@ -188,10 +190,10 @@
    {
     "lines": [
      {
-      "text": "DID YOU"
+      "text": "WHAT DID"
      },
      {
-      "text": "SEE IT?",
+      "text": "YOU MISS?",
       "color": "#86E8DB"
      }
     ]
@@ -199,10 +201,10 @@
    {
     "lines": [
      {
-      "text": "LOOK"
+      "text": "RIGHT IN"
      },
      {
-      "text": "AGAIN",
+      "text": "FRONT OF YOU",
       "color": "#86E8DB"
      }
     ]
@@ -211,7 +213,7 @@
   "pick": 0,
   "saturation": 1.05,
   "contrast": 1.05,
-  "design_note": "Element for this topic: the motorcycle inside the pupil; straight text (xr060 tilted -3, xr061 +2)"
+  "design_note": "Element for this topic: the real motorcycle left in colour inside the X-rayed traffic"
  },
  "hold_reason": "IN PRODUCTION since 24/12 04:20 Cordoba by its own session (owner confirmed live: new format, topics/REALISMO.md). Other sessions: take another video. Blender version abandoned."
 }
