@@ -1,0 +1,190 @@
+{
+ "licence_check": "24/12/2026: every clip read with tools/coverr.py before download: real footage, not AI, not premium, not sponsored. Coverr licence: free for commercial use, no attribution needed (https://coverr.co/license).",
+ "mix": {
+  "real": 27.7,
+  "augmented": 38.5,
+  "ours": 33.8
+ },
+ "clips": [
+  {
+   "name": "mother-daughter",
+   "page": "https://coverr.co/videos/mother-and-daughter-hugging-each-other-ge49dshhap",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a daughter hugs her mother, close",
+   "used_for": "r01 r02 f09 r12 f30 and inside the drop (s27, s36)",
+   "why_this_part": "the smile that sinks into the hug; then the brow that looks like grief",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "mia-phone",
+   "page": "https://coverr.co/videos/emotionally-talking-by-mobile-phone-rpkkoummqw",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a young woman on a phone call at dusk",
+   "used_for": "r03 r04 f05 f10 r23 r28 r32 (Mia is always her)",
+   "why_this_part": "each part chosen by the expression of the line",
+   "xray": true,
+   "warnings": []
+  },
+  {
+   "name": "remembering",
+   "page": "https://coverr.co/videos/a-guy-surprises-his-loving-girlfriend-with-a-gift-qnnrnuuyej",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a young woman smiles and looks down",
+   "used_for": "r06",
+   "why_this_part": "eyes drop as when a memory comes back",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "couple-reunion",
+   "page": "https://coverr.co/videos/couple-meeting-up-and-hugging-mewimlp43p",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "two people meet and hug",
+   "used_for": "r07 and inside the drop (s08)",
+   "why_this_part": "the arm goes round and she lets herself be pulled in",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "game-win",
+   "page": "https://coverr.co/videos/happy-couple-win-at-a-video-game-jmfhvoqfkg",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a couple celebrates a game",
+   "used_for": "r11 f13 f26",
+   "why_this_part": "the shout; the arm pointing forward",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "mothers-day",
+   "page": "https://coverr.co/videos/daughter-surprising-mom-on-mothers-day-mwvuvsfvy5",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a mother holds her daughter in bed",
+   "used_for": "f13 bottom half",
+   "why_this_part": "the quiet hold",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "tennis-win",
+   "page": "https://coverr.co/videos/tennis-player-reacts-to-winning-a-tennis-match-ouvy49ulie",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a tennis player reacts to winning",
+   "used_for": "r16 r17",
+   "why_this_part": "the instant before and the smile after",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "volunteer-1",
+   "page": "https://coverr.co/videos/close-up-of-a-man-free-stock-video-footage-or-coverr-0vuzhg9k3c",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a man looks closely, profile",
+   "used_for": "r20",
+   "why_this_part": "he is reading or looking at something",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "volunteer-2",
+   "page": "https://coverr.co/videos/girl-studying-in-the-cafe-nk0z12z0vq",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a young woman thinks, hand to her head",
+   "used_for": "r22",
+   "why_this_part": "she is deciding",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "three-friends",
+   "page": "https://coverr.co/videos/three-friends-hugging-each-other-x8sz7pa3ds",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "three friends hold each other from behind",
+   "used_for": "r24 under the channel name",
+   "why_this_part": "no faces behind the name; brand on a skirt cropped out",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "door",
+   "page": "https://coverr.co/videos/mom-picking-her-daughter-up-and-spinning-her-around-tocdgm8wgq",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a daughter laughs in her mother's arms",
+   "used_for": "r29",
+   "why_this_part": "the open laugh at the door",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "hill-hug",
+   "page": "https://coverr.co/videos/friends-hugging-each-other-vuerle0kes",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a man waits on a hill and a friend hugs him",
+   "used_for": "f31 (together and alone); the two silhouettes of the light table",
+   "why_this_part": "the same man, same place, a minute apart",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "hill-hug-2",
+   "page": "https://coverr.co/videos/friends-hugging-pvmicnbkq4",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "she runs into his arms",
+   "used_for": "f33",
+   "why_this_part": "hands on his back",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "campus",
+   "page": "https://coverr.co/videos/girl-surprises-her-friend-on-school-campus-mewd9kyqhj",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "two friends collapse into a hug",
+   "used_for": "f34",
+   "why_this_part": "faces hidden in hair",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "hold",
+   "page": "https://coverr.co/videos/girl-jumping-up-and-hugging-her-boyfriend-pej7s8ei02",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "she holds his head with both hands",
+   "used_for": "f35",
+   "why_this_part": "the hands on his head",
+   "xray": false,
+   "warnings": []
+  }
+ ]
+}

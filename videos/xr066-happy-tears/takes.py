@@ -1,0 +1,41 @@
+"""Real takes of xr066: cut from the original file, native 24 fps and natural speed, one grade. /opt/fv/bin/python takes.py <work> <id,..|all>"""
+import sys,subprocess,cv2,numpy as np
+W0=sys.argv[1]; P='emotionally-talking-by-mobile-phone-rpkkoummqw'; MD='mother-and-daughter-hugging-each-other-ge49dshhap'; GM='happy-couple-win-at-a-video-game-jmfhvoqfkg'; TN='tennis-player-reacts-to-winning-a-tennis-match-ouvy49ulie'
+#      out start,end   clip   source s   left edge a->b   zoom a->b  exposure  warmth
+T=dict(                                                            # last value: how far up the window is moved (px of the source)
+ r01=(0,2.27,MD,.10,1050,860,1,1.03,1.22,.0,0), r02=(2.27,4.1,MD,4.95,870,862,1,1.04,1.22,.0,0),
+ r03=(4.1,5.0,P,12.9,640,640,1.04,1.06,1.45,.25,0), r04=(5.0,7.1,P,8.35,790,790,1.10,1.13,1.45,.25,0), r05=(7.1,9.3,P,10.45,790,740,1.0,1.0,1.45,.25,0),
+ r06=(9.3,11.25,'a-guy-surprises-his-loving-girlfriend-with-a-gift-qnnrnuuyej',4.2,600,600,1.10,1.14,1.22,.2,45),
+ r07=(11.25,13.05,'couple-meeting-up-and-hugging-mewimlp43p',16.0,780,870,1,1.03,.98,.15,0),
+ r09=(16.8,20.05,MD,2.5,830,850,1.0,1.05,1.25,.0,0), r10=(20.05,23.15,P,16.25,640,640,1,1,1.45,.25,0),
+ r11=(23.15,24.45,GM,9.15,1040,960,1,1.04,1.12,.0,0), r12=(24.45,26.05,MD,7.6,850,850,1,1.03,1.25,.0,0),
+ r16=(34.6,36.3,TN,4.42,700,700,1.32,1.32,.97,.25,120), r17=(36.3,37.6,TN,6.95,800,690,1.22,1.24,.97,.25,90),
+ r20=(42.0,43.4,'part/close-up-of-a-man-free-stock-video-footage-or-coverr-0vuzhg9k3c',4.0,560,570,1,1.03,1.1,.0,0),
+ r22=(49.8,51.5,'part/girl-studying-in-the-cafe-nk0z12z0vq',7.0,800,810,1.25,1.30,1.15,.2,-20),
+ r23=(55.9,57.75,P,4.3,760,760,1.05,1.08,1.45,.25,0),
+ r24=(57.75,62.65,'three-friends-hugging-each-other-x8sz7pa3ds',4.6,600,600,1.50,1.56,1.0,.1,220),
+ r26=(67.1,69.5,GM,10.5,380,380,1,1.04,1.12,.0,0), r28=(73.35,75.3,P,13.9,600,650,1,1.02,1.45,.25,0),
+ r29=(75.3,77.65,'mom-picking-her-daughter-up-and-spinning-her-around-tocdgm8wgq',6.95,820,960,1.12,1.12,1.12,.1,60),
+ r30=(77.65,79.9,MD,9.4,880,930,1,1.04,1.25,.0,0), r32=(84.95,87.1,P,.1,700,700,1.06,1.11,1.45,.25,0),
+ r33=(87.1,92.7,'friends-hugging-pvmicnbkq4',.05,850,880,1,1.04,1.05,.0,0),
+ r34=(92.7,95.2,'girl-surprises-her-friend-on-school-campus-mewd9kyqhj',7.3,560,600,1,1.03,1.05,.15,0),
+ r35=(95.2,97.85,'girl-jumping-up-and-hugging-her-boyfriend-pej7s8ei02',8.4,760,760,1,1.05,1.15,.25,0))
+X=np.arange(256)/255.
+def lut(ex,wm):                                                    # one look: soft contrast, warm skin, graphite shadows
+    x=np.clip(X*ex,0,None); x=x/(1+np.maximum(x-.72,0)*.62); s=np.clip(x+.055*np.sin((x-.5)*np.pi*2)*-1*.0+(x-.5)*.07*(1-np.abs(2*x-1)),0,1); L=np.zeros((1,256,3),np.uint8)
+    for c,(lo,hi) in enumerate([(.012,.955-.05*wm),(.006,.985),(.0,1.0+.05*wm)]): L[0,:,c]=np.clip((lo*(1-s)+s*hi)*255,0,255)
+    return L
+def frames(k):
+    a,b,c,src,x0,x1,z0,z1,ex,wm,up=T[k]; n=int(np.ceil((b-a)*24))+2; cap=cv2.VideoCapture(f'{W0}/{c}.mp4'); cap.set(cv2.CAP_PROP_POS_FRAMES,int(round(src*24))); L=lut(ex,wm); last=None
+    for i in range(n):
+        ok,f=cap.read()
+        if not ok: print(k,'source ends at frame',i,'of',n); f=last
+        last=f; u=i/max(1,n-1); e=u*u*(3-2*u); z=z0+(z1-z0)*u; w,h=607.5/z,1080/z; cx=x0+(x1-x0)*e+303.75; cy=540-(1-1/z)*60-up; cx=min(max(cx,w/2),1920-w/2); cy=min(max(cy,h/2),1080-h/2)
+        A=np.float32([[1080/w,0,540-cx*1080/w],[0,1920/h,960-cy*1920/h]]); g=cv2.warpAffine(f,A,(1080,1920),flags=cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REPLICATE)
+        q=cv2.GaussianBlur(g,(0,0),2.4); g=cv2.addWeighted(g,1.55,q,-.55,0); yield cv2.LUT(g,L)
+def writer(p): return subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','24','-i','-','-c:v','libx264','-crf','12','-preset','veryfast','-g','15','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',p],stdin=subprocess.PIPE)
+if __name__=='__main__':
+    for k in (T if sys.argv[2]=='all' else sys.argv[2].split(',')):
+        w=writer(f'{W0}/{k}.mp4')
+        for g in frames(k): w.stdin.write(g.tobytes())
+        w.stdin.close(); w.wait(); print(k,flush=True)

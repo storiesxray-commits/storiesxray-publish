@@ -112,6 +112,521 @@
  },
  "shots": [
   {
+   "id": "r01",
+   "t0": 0.0,
+   "t1": 2.27,
+   "words": "Best day of your life.",
+   "kind": "real",
+   "see": "a daughter with a huge smile sinks into her mother's arms",
+   "sound": "Room tone and one real breath/laugh-sniff on frame 0 (our own library, never the clip's audio); cloth against cloth at 1.2.",
+   "music": "One soft low piano note with the first word, then nothing: the voice is alone.",
+   "transition": "Starts mid-gesture. Cut on the movement of the hand reaching the face.",
+   "search": "woman laughing and wiping tears of joy close up (then: bride crying happy tears close up; graduation mother crying happy)",
+   "fallback": "/home/claude/xr066w/mother-and-daughter-hugging-each-other-ge49dshhap.mp4, 0.1-2.07 s of the source at 0.8x (24 fps conformed frame-for-frame to 30), 9:16 window of 608x1080, left edge x=1050 sliding to 860, following her face"
+  },
+  {
+   "id": "r02",
+   "t0": 2.27,
+   "t1": 4.1,
+   "words": "So why are you crying?",
+   "kind": "real",
+   "see": "the smile is gone: eyes shut, face pressed on her mother, a hand strokes her hair",
+   "sound": "Small sniff at 3.45, under the word's tail. Hair stroke if on-hand version.",
+   "music": "Second piano note, a question left open (unresolved interval).",
+   "transition": "Straight cut on Mia's laugh at 4.21.",
+   "search": "same Mixkit clip as s01, later part (or its series)",
+   "fallback": "/home/claude/xr066w/mother-and-daughter-hugging-each-other-ge49dshhap.mp4, 4.95-6.35 s of the source at 0.8x (24 fps conformed frame-for-frame to 30), 9:16 window of 608x1080, left edge x=870"
+  },
+  {
+   "id": "r03",
+   "t0": 4.1,
+   "t1": 5.0,
+   "words": "(laughs)",
+   "kind": "real",
+   "see": "Mia laughs on the phone at dusk",
+   "sound": "Dusk city hum far away, her laugh as heard from the voice track, no phone filter on the voice.",
+   "music": "Warm pulse enters, very light (72 bpm, felt piano + soft bass).",
+   "transition": "Hard cut on the laugh.",
+   "search": "woman laughing on phone evening close up",
+   "fallback": "/home/claude/xr066w/emotionally-talking-by-mobile-phone-rpkkoummqw.mp4, 13.0-13.8 s"
+  },
+  {
+   "id": "r04",
+   "t0": 5.0,
+   "t1": 7.1,
+   "words": "I'm not sad! I swear!",
+   "kind": "real",
+   "see": "Mia, eyes wide, guilty grin: honest!",
+   "sound": "Phone creak against the hair at 6.5.",
+   "music": "Pulse continues.",
+   "transition": "Same take continues into s05: no cut, the mint line is the change.",
+   "search": "woman talking on phone excited face close up",
+   "fallback": "/home/claude/xr066w/emotionally-talking-by-mobile-phone-rpkkoummqw.mp4, 4.3-6.1 s"
+  },
+  {
+   "id": "f05",
+   "t0": 7.1,
+   "t1": 9.3,
+   "words": "You're probably telling the truth.",
+   "kind": "augmented",
+   "see": "the mint line goes down her; behind her ribs a warm gold light: joy",
+   "sound": "Soft scan sweep 8.08-9.0 following the line's height; a warm low swell exactly on the gold at 9.04.",
+   "music": "Holds one chord under the scan; resolves softly on the gold.",
+   "transition": "The line reaches the bottom at 9.0; twin stays until the cut.",
+   "search": "woman talking on phone waist up single person",
+   "fallback": "/home/claude/xr066w/emotionally-talking-by-mobile-phone-rpkkoummqw.mp4, 10.0-12.0 s; if ribs leave the body in any frame, show only skull + gold through a mask limited to the head and upper chest"
+  },
+  {
+   "id": "r06",
+   "t0": 9.3,
+   "t1": 11.25,
+   "words": "People were asked to remember",
+   "kind": "real",
+   "see": "a young woman smiles, looks down and goes inward",
+   "sound": "Garden air, one bird far off.",
+   "music": "Pulse thins to piano only.",
+   "transition": "Match on her eyes lowering; 8-frame soft dissolve into the memory.",
+   "search": "young woman smiling eyes closed remembering",
+   "fallback": "/home/claude/xr066w/a-guy-surprises-his-loving-girlfriend-with-a-gift-qnnrnuuyej.mp4, 5.6-6.6 s at the same window"
+  },
+  {
+   "id": "r07",
+   "t0": 11.25,
+   "t1": 13.05,
+   "words": "a happy moment that made them cry.",
+   "kind": "real",
+   "see": "a hug between two people who had not seen each other",
+   "sound": "Bag strap, cloth, one breath in.",
+   "music": "Piano rises one step.",
+   "transition": "On 13.6 the mint line starts at the top of this frame and pulls the picture down into a drop (s08).",
+   "search": "couple reunion hug outdoors close",
+   "fallback": "/home/claude/xr066w/girl-surprises-her-friend-on-school-campus-mewd9kyqhj.mp4, 7.5-9.1 s, window x=560"
+  },
+  {
+   "id": "s08",
+   "t0": 13.05,
+   "t1": 16.8,
+   "words": "They felt very happy. And hardly sad at all.",
+   "kind": "ours",
+   "see": "that hug lives inside a hanging drop; gold fills it; one blue hair of sadness",
+   "sound": "A glassy water tone, very low, when the drop appears; a warm swell following the gold; a single tiny high drip on 'sad'.",
+   "music": "Full warm chord on 'happy', then one thin high violin note for the blue.",
+   "transition": "In: the mint line sweeps down 13.60-13.95; above it is the drop world, below it still s07; the s07 picture inside the drop is at the same time code, so it seems to shrink into it. Out: hard cut on 'Then'."
+  },
+  {
+   "id": "f09",
+   "t0": 16.8,
+   "t1": 20.05,
+   "words": "Then why does my face look heartbroken?",
+   "kind": "augmented",
+   "see": "a face that looks like grief; the mint line passes and gold glows under the sweater",
+   "sound": "Hair, sweater, one slow breath out.",
+   "music": "Everything stops except a held low note.",
+   "transition": "Hard cut in; cut out on 'Because'.",
+   "search": "woman hugging mother eyes closed emotional close up",
+   "fallback": "/home/claude/xr066w/mother-and-daughter-hugging-each-other-ge49dshhap.mp4, 6.4-7.4 s, window x=850"
+  },
+  {
+   "id": "f10",
+   "t0": 20.05,
+   "t1": 23.15,
+   "words": "Because big joy can come out two ways.",
+   "kind": "augmented",
+   "see": "her X-ray: the gold grows, climbs and splits, mouth and eyes",
+   "sound": "Scan sweep; the warm swell grows; on 'two' it splits left and right in stereo.",
+   "music": "Crescendo with the light, two voices (cello and flute) on 'two'.",
+   "transition": "Cut on the peak of her laugh straight to the shout.",
+   "search": "woman laughing hard waist up single person",
+   "fallback": "/home/claude/xr066w/emotionally-talking-by-mobile-phone-rpkkoummqw.mp4, 17.0-19.2 s with the gold only (no skeleton)"
+  },
+  {
+   "id": "r11",
+   "t0": 23.15,
+   "t1": 24.45,
+   "words": "Some people yell.",
+   "kind": "real",
+   "see": "a woman shouts with joy at a game",
+   "sound": "Her shout (library, female, room reverb) from 24.45, ducked under the voice; sofa springs.",
+   "music": "Drum hit on 'yell'.",
+   "transition": "Hard cut both sides.",
+   "search": "woman screaming with joy celebrating win close up",
+   "fallback": "/home/claude/xr066w/happy-couple-win-at-a-video-game-jmfhvoqfkg.mp4, 9.0-10.3 s (same take)"
+  },
+  {
+   "id": "r12",
+   "t0": 24.45,
+   "t1": 26.05,
+   "words": "Some people cry.",
+   "kind": "real",
+   "see": "a face hidden in a sweater, holding on",
+   "sound": "All sound falls away; one sniff at 26.0.",
+   "music": "Drum gone; the held low note.",
+   "transition": "Hard cut in. Out: the frame becomes the bottom half of s13.",
+   "search": "man crying tears of joy wedding father wiping eye close up",
+   "fallback": "/home/claude/xr066w/mother-and-daughter-hugging-each-other-ge49dshhap.mp4, 7.6-8.78 s of the source at 0.8x (24 fps conformed frame-for-frame to 30), 9:16 window of 608x1080, left edge x=850"
+  },
+  {
+   "id": "f13",
+   "t0": 26.05,
+   "t1": 31.35,
+   "words": "But it's the same joy? Same joy. Maybe a different message.",
+   "kind": "augmented",
+   "see": "two rooms, one light in both; then above it shoots out and below it gathers in",
+   "sound": "Top room noise at the left, quiet bedroom at the right; one shared warm tone on 'same'.",
+   "music": "Two instruments play the same note.",
+   "transition": "The bottom half slides up under the previous frame in 0.3 s, eased.",
+   "search": "friends celebrating on couch; mother hugging daughter quiet",
+   "fallback": "top /home/claude/xr066w/happy-couple-win-at-a-video-game-jmfhvoqfkg.mp4 15.0-16.7 s; bottom /home/claude/xr066w/mother-and-daughter-hugging-each-other-ge49dshhap.mp4 11.6-13.3 s"
+  },
+  {
+   "id": "s15",
+   "t0": 31.35,
+   "t1": 34.6,
+   "words": "To test that, researchers showed two photos",
+   "kind": "ours",
+   "see": "two backlit photos wake on a black glass table: one roars, one bows his head",
+   "sound": "Two soft relay clicks and a faint transformer hum (34.63, 34.95).",
+   "music": "Music drops to a low pulse: lab, attention.",
+   "transition": "From the mint hairline of s14. Out: cut to real tennis on 'of tennis'."
+  },
+  {
+   "id": "r16",
+   "t0": 34.6,
+   "t1": 36.3,
+   "words": "of tennis players, right after",
+   "kind": "real",
+   "see": "a tennis player sees the last ball go out",
+   "sound": "Ball bounce at 35.6, a far 'out' murmur of a small crowd at 36.6.",
+   "music": "Low pulse, rising.",
+   "transition": "Cut on the arms going up.",
+   "search": "tennis player celebrating winning point fist pump",
+   "fallback": "/home/claude/xr066w/tennis-player-reacts-to-winning-a-tennis-match-ouvy49ulie.mp4, 3.9-5.4 s; cut before the racket's logo faces the lens"
+  },
+  {
+   "id": "r17",
+   "t0": 36.3,
+   "t1": 37.6,
+   "words": "real wins.",
+   "kind": "real",
+   "see": "her smile breaks open",
+   "sound": "Small real applause, short, outdoors.",
+   "music": "One bright chord on 'wins'.",
+   "transition": "Cut back to the table on 'One'.",
+   "search": "tennis player smiling after victory",
+   "fallback": "/home/claude/xr066w/tennis-player-reacts-to-winning-a-tennis-match-ouvy49ulie.mp4, 9.1-10.2 s, window x=560"
+  },
+  {
+   "id": "s18",
+   "t0": 37.6,
+   "t1": 39.3,
+   "words": "One is roaring.",
+   "kind": "ours",
+   "see": "a glass marble rolls past the open mouth like a lens",
+   "sound": "Glass rolling on glass, panned with the marble; a distant stadium roar inside it swells and passes at 39.86.",
+   "music": "Drum roll, far away, under the marble.",
+   "transition": "Cut in on 'One'. Out: the marble leaves the frame at the bottom left and enters s19 at the same height."
+  },
+  {
+   "id": "s19",
+   "t0": 39.3,
+   "t1": 42.0,
+   "words": "The other looks like he's about to cry.",
+   "kind": "ours",
+   "see": "the marble stops beside the bowed head",
+   "sound": "The roll slows and ends in one soft tick (42.3). Then only the hum.",
+   "music": "Music almost out: one held note.",
+   "transition": "Match cut on the marble. Out: cut on 'Some people'."
+  },
+  {
+   "id": "r20",
+   "t0": 42.0,
+   "t1": 43.4,
+   "words": "One group was told:",
+   "kind": "real",
+   "see": "a volunteer looks closely",
+   "sound": "Dozens of glass rolls arriving, thinning into a hush at 44.9; a short pull-back creak at 47.0; a burst of glass on 47.66.",
+   "music": "Pulse stops on 'told:'; restarts double on 'GO'.",
+   "transition": "Cut in to moving marbles (first ones already in frame at 43.35). Out: the motion continues in s21.",
+   "search": "person thinking close up",
+   "fallback": "none needed: clip in hand"
+  },
+  {
+   "id": "s20",
+   "t0": 43.4,
+   "t1": 47.0,
+   "words": "this player wanted to keep GOING. Which photo is it?",
+   "kind": "ours",
+   "see": "73 marbles, one per person, listen between the two photos and shoot off",
+   "sound": "Dozens of glass rolls arriving, thinning into a hush at 44.9; a short pull-back creak at 47.0; a burst of glass on 47.66.",
+   "music": "Pulse stops on 'told:'; restarts double on 'GO'.",
+   "transition": "Cut in to moving marbles (first ones already in frame at 43.35). Out: the motion continues in s21."
+  },
+  {
+   "id": "s21",
+   "t0": 47.0,
+   "t1": 49.8,
+   "words": "93 percent picked the roar.",
+   "kind": "ours",
+   "see": "68 lock round the roaring photo, 5 stay by the other",
+   "sound": "A shower of glass clicks getting sparser, last single click at 50.43.",
+   "music": "Double pulse, ends with the last click: one beat of silence.",
+   "transition": "Same movement as s20. Out: cut on 'Others'."
+  },
+  {
+   "id": "r22",
+   "t0": 49.8,
+   "t1": 51.5,
+   "words": "Another group was told:",
+   "kind": "real",
+   "see": "another volunteer thinks, hand to her head",
+   "sound": "Close glass rolls passing left and right; braking friction from 53.4; total silence from 54.4 to 55.2.",
+   "music": "No music from 'stop' on.",
+   "transition": "Cut in on movement, new angle. Out: silence broken by Mia's cut.",
+   "search": "person thinking close up",
+   "fallback": "none needed: clip in hand"
+  },
+  {
+   "id": "s22",
+   "t0": 51.5,
+   "t1": 55.9,
+   "words": "this player wanted to stop, and be still. Which photo now?",
+   "kind": "ours",
+   "see": "74 marbles rush past, brake and stay perfectly still",
+   "sound": "Close glass rolls passing left and right; braking friction from 53.4; total silence from 54.4 to 55.2.",
+   "music": "No music from 'stop' on.",
+   "transition": "Cut in on movement, new angle. Out: silence broken by Mia's cut."
+  },
+  {
+   "id": "r23",
+   "t0": 55.9,
+   "t1": 57.75,
+   "words": "The one about to cry?",
+   "kind": "real",
+   "see": "Mia guesses",
+   "sound": "Dusk hum returns.",
+   "music": "Still nothing: the question hangs.",
+   "transition": "Cut out of the silence. Out on the end of her question.",
+   "search": "woman on phone asking surprised close up",
+   "fallback": "/home/claude/xr066w/emotionally-talking-by-mobile-phone-rpkkoummqw.mp4, 6.1-7.9 s"
+  },
+  {
+   "id": "r24",
+   "t0": 57.75,
+   "t1": 62.65,
+   "words": "This is Stories X-Ray, where we look inside the moment.",
+   "kind": "augmented",
+   "see": "three friends hold each other on a hill at dusk; the channel name over them",
+   "sound": "Plate sound of its own; under it glass starting to roll, slow and heavy.",
+   "music": "Brand motif, short, over the restarted low pulse.",
+   "transition": "Cut in; the plate rides 57.36-61.4 by hf_build.py. Out: when the name leaves (61.4) the marbles are already moving faster: hard cut to the top view.",
+   "search": "person thinking close up",
+   "fallback": "none needed: clip in hand"
+  },
+  {
+   "id": "s25",
+   "t0": 62.65,
+   "t1": 67.1,
+   "words": "Yes, the sad face. 91 percent picked it.",
+   "kind": "ours",
+   "see": "67 close gently round the bowed head, 7 go up",
+   "sound": "Soft clicks, fewer and rounder than in s21; the last at 64.3.",
+   "music": "The held note from s19 returns, now with a full warm chord underneath.",
+   "transition": "Cut out of the brand shot on motion. Out: cut on 'So'."
+  },
+  {
+   "id": "f26",
+   "t0": 67.1,
+   "t1": 69.5,
+   "words": "So the yell says, keep going.",
+   "kind": "augmented",
+   "see": "he points forward, the gold runs along his arm and out",
+   "sound": "His laugh short, whoosh along the arm at 66.7.",
+   "music": "Drum and rising line: the 'yell' voice of s14.",
+   "transition": "Cut on the end of the arm movement; the light leaves left and the drop of s27 is lit from that side.",
+   "search": "man celebrating pointing excited couch",
+   "fallback": "/home/claude/xr066w/happy-couple-win-at-a-video-game-jmfhvoqfkg.mp4, 13.4-15.4 s"
+  },
+  {
+   "id": "s27",
+   "t0": 69.5,
+   "t1": 73.35,
+   "words": "The tears may say, wait. Let me stay here.",
+   "kind": "ours",
+   "see": "the drop nearly falls, stops on wait, and stays",
+   "sound": "A stretching water sound, tension; cut dead on 'wait'; then a soft glass hum and, inside it, the hug's cloth and breath very close.",
+   "music": "Music hangs with the drop: a fermata on 'wait', then the theme quietly on 'stay'.",
+   "transition": "Cut in. Out: 8-frame dissolve on the end of 'here' (71.3)."
+  },
+  {
+   "id": "r28",
+   "t0": 73.35,
+   "t1": 75.3,
+   "words": "Okay. That's me",
+   "kind": "real",
+   "see": "Mia leans back and laughs: caught",
+   "sound": "Dusk hum, chair creak.",
+   "music": "Theme lighter, a smile in it.",
+   "transition": "Dissolve out of the drop. Cut on her laugh.",
+   "search": "woman laughing on phone leaning back",
+   "fallback": "/home/claude/xr066w/emotionally-talking-by-mobile-phone-rpkkoummqw.mp4, 12.4-14.1 s"
+  },
+  {
+   "id": "r29",
+   "t0": 75.3,
+   "t1": 77.65,
+   "words": "every time my family comes home.",
+   "kind": "real",
+   "see": "a daughter laughs in her mother's arms at the door",
+   "sound": "Steps, keys on wood, two laughs overlapping (library).",
+   "music": "Theme opens, the brightest bar of the video on 'home'.",
+   "transition": "Cut on the spin.",
+   "search": "family arrives home hug at the door",
+   "fallback": "/home/claude/xr066w/mom-picking-her-daughter-up-and-spinning-her-around-tocdgm8wgq.mp4, 0.25-1.2 s then 10.3-11.0 s"
+  },
+  {
+   "id": "f30",
+   "t0": 77.65,
+   "t1": 79.9,
+   "words": "And coming home has another clue.",
+   "kind": "augmented",
+   "see": "the mint line crosses the hug: gold, and one blue thread",
+   "sound": "Cloth, breath; scan sweep at 77.2, softer than the first.",
+   "music": "Theme slows; the thin high violin note of the blue returns.",
+   "transition": "Cut from movement to rest. Out on 'You're'.",
+   "search": "mother daughter long hug close eyes closed",
+   "fallback": "/home/claude/xr066w/mother-and-daughter-hugging-each-other-ge49dshhap.mp4, 11.4-13.4 s"
+  },
+  {
+   "id": "f31",
+   "t0": 79.9,
+   "t1": 84.95,
+   "words": "You hug them, and you're happy. But you also feel how much you missed them.",
+   "kind": "augmented",
+   "see": "one place, two times: the line wipes her away and he is alone, then she is back",
+   "sound": "Wind on the hill; when the line passes the warm air goes dead and only wind stays; on the way back her steps in the grass and the thud of the hug.",
+   "music": "Warm chord -> the single violin note -> warm chord again on 'them'.",
+   "transition": "Cut in; the two times are joined only by the mint line. Out: cut on 'So it IS'.",
+   "search": "couple hugging golden hour; man waiting alone looking at horizon same series",
+   "fallback": "/home/claude/xr066w/friends-hugging-pvmicnbkq4.mp4: together 2.4-5.6 s, alone 0.0-1.2 s"
+  },
+  {
+   "id": "r32",
+   "t0": 84.95,
+   "t1": 87.1,
+   "words": "So it IS a little sad?",
+   "kind": "real",
+   "see": "Mia, serious for a second",
+   "sound": "Dusk hum only.",
+   "music": "Violin note alone, unresolved.",
+   "transition": "Hard cut.",
+   "search": "woman on phone thoughtful serious close up",
+   "fallback": "/home/claude/xr066w/emotionally-talking-by-mobile-phone-rpkkoummqw.mp4, 1.9-3.6 s"
+  },
+  {
+   "id": "f33",
+   "t0": 87.1,
+   "t1": 92.7,
+   "words": "Some scientists think happy tears hide a little sadness. Others don't.",
+   "kind": "augmented",
+   "see": "inside a hug the blue thread grows, then almost disappears",
+   "sound": "Wind, cloth. The violin note slides up and down a semitone with the blue.",
+   "music": "Question left open, no cadence.",
+   "transition": "Cut in on her arms landing. Out: cut on 'But'.",
+   "search": "couple hugging from behind hands on back golden hour",
+   "fallback": "/home/claude/xr066w/girl-jumping-up-and-hugging-her-boyfriend-pej7s8ei02.mp4, 10.6-14.0 s, window x=760"
+  },
+  {
+   "id": "f34",
+   "t0": 92.7,
+   "t1": 95.2,
+   "words": "But if someone cries on their best day,",
+   "kind": "augmented",
+   "see": "two friends collapse into a hug, gold inside",
+   "sound": "Small happy crowd far away, one sniff at 89.8.",
+   "music": "Theme returns, piano only.",
+   "transition": "Straight cut.",
+   "search": "graduation crying happy hug; groom crying seeing bride",
+   "fallback": "/home/claude/xr066w/girl-surprises-her-friend-on-school-campus-mewd9kyqhj.mp4, 7.6-9.72 s of the source at 0.8x (24 fps conformed frame-for-frame to 30), 9:16 window of 608x1080, left edge x=560 sliding to 640"
+  },
+  {
+   "id": "f35",
+   "t0": 95.2,
+   "t1": 97.85,
+   "words": "you may not need to ask what's wrong.",
+   "kind": "augmented",
+   "see": "she holds his head with both hands; gold between them",
+   "sound": "Wind drops to nothing, cloth, breath.",
+   "music": "Harmony resolves half way.",
+   "transition": "Cut in. Out: at 93.8 the frame begins to round and shrink into the drop.",
+   "search": "person comforting hug holding head close",
+   "fallback": "/home/claude/xr066w/girl-jumping-up-and-hugging-her-boyfriend-pej7s8ei02.mp4, 11.0-13.1 s"
+  },
+  {
+   "id": "s36",
+   "t0": 97.85,
+   "t1": 101.733,
+   "words": "They might just want the moment to stay.",
+   "kind": "ours",
+   "see": "the drop hangs, the hug alive inside; we drift into it",
+   "sound": "Everything soft; one breath in at 97.3, the same breath that opens the video.",
+   "music": "Theme ends on the note that starts the video.",
+   "transition": "In: 0.35 s match from s35 (circular soft mask to the drop's outline). Out: last frame matches frame 0 in scale, light and position of the face."
+  }
+ ],
+ "mix": {
+  "real": 27.7,
+  "augmented": 38.5,
+  "ours": 33.8
+ },
+ "attacks": [
+  {
+   "problem": "0-4 s: without real tears the first sentence is only a claim, and a hug alone looks like any stock video.",
+   "fix": "Primary opener is a face with smile and tears in one frame; written rule for when to accept it, and an on-hand version in which a smile visibly turns into a pinched brow inside one hug. A tear is never painted on anyone."
+  },
+  {
+   "problem": "Mia could be a different face each time and the dialogue would fall apart.",
+   "fix": "Mia is always the woman on the phone (7 separate parts of one 19 s take, none repeated). A call explains why she talks, to whom, and why lips do not have to match; parts were chosen by expression."
+  },
+  {
+   "problem": "The study photos could look like clip art or imitate the real player.",
+   "fix": "Real silhouettes cut from footage of an anonymous man, tested by the director; both are readable at 250 px. No tears, no name, no likeness. The female tennis clip only says 'tennis win' and comes before the photos are described."
+  },
+  {
+   "problem": "Marbles are a metaphor nobody explained.",
+   "fix": "They enter exactly on 'Some people', stop on 'told', and split on the result, so the sentence explains them; 73 and 74 are the real group sizes and 68/67 the real counts."
+  },
+  {
+   "problem": "Eight table shots in a row would be slow and samey (32-65 s).",
+   "fix": "Three visits broken by real tennis and Mia; every shot changes height, distance and action; group 1 is told with speed and noise, group 2 from the inside with braking and silence, so they never look like a repeat."
+  },
+  {
+   "problem": "The logo right before the answer is where people leave.",
+   "fix": "It lies over marbles that have already started to roll and have not chosen; the 91 % lands 0.3 s after it goes. No readable face at that grazing angle."
+  },
+  {
+   "problem": "Gold and blue light could be read as a real scan or as measured percentages.",
+   "fix": "No labels, scales or anatomy; blue is a hair, not '3 %'; the words 'probably', 'maybe', 'may', 'some scientists think so' stay in the captions; nothing says tears help you recover."
+  },
+  {
+   "problem": "Too much gold glow on every real shot would look cheap, like a filter.",
+   "fix": "Only s05, s09, s10, s13-14, s26, s30, s33-35, always under the clothes and with the cloth texture on top, never a halo outside the body; reviewers may drop it from s26 or s35 first."
+  },
+  {
+   "problem": "75-94 s has no more experiment: a bored viewer swipes.",
+   "fix": "s31 opens a new mystery (what is missing in the hug) with the strongest transition of the video, s33 admits scientists disagree, and the drop's fate (will it fall?) stays open until the last frame."
+  },
+  {
+   "problem": "The drop could look like the rain drops of xr062 (upside-down street) or a CGI perfume ad.",
+   "fix": "xr062 was never released; here it is one single drop, upright living picture, warm dark background, no star glints, and it acts: it nearly falls and holds."
+  },
+  {
+   "problem": "'Tears' is said in s23 although the photo is a sad face.",
+   "fix": "The script's next sentence and its caption say 'sad face'; the picture never shows tears."
+  }
+ ],
+ "directed_by": "independent agent",
+ "shots_director": [
+  {
    "id": "s01",
    "t0": 0,
    "t1": 2.465,
@@ -676,56 +1191,5 @@
    "caption": "bottom, y 1386-1470, gone by 97.2"
   }
  ],
- "mix": {
-  "real": 26.8,
-  "augmented": 33.6,
-  "ours": 39.6
- },
- "attacks": [
-  {
-   "problem": "0-4 s: without real tears the first sentence is only a claim, and a hug alone looks like any stock video.",
-   "fix": "Primary opener is a face with smile and tears in one frame; written rule for when to accept it, and an on-hand version in which a smile visibly turns into a pinched brow inside one hug. A tear is never painted on anyone."
-  },
-  {
-   "problem": "Mia could be a different face each time and the dialogue would fall apart.",
-   "fix": "Mia is always the woman on the phone (7 separate parts of one 19 s take, none repeated). A call explains why she talks, to whom, and why lips do not have to match; parts were chosen by expression."
-  },
-  {
-   "problem": "The study photos could look like clip art or imitate the real player.",
-   "fix": "Real silhouettes cut from footage of an anonymous man, tested by the director; both are readable at 250 px. No tears, no name, no likeness. The female tennis clip only says 'tennis win' and comes before the photos are described."
-  },
-  {
-   "problem": "Marbles are a metaphor nobody explained.",
-   "fix": "They enter exactly on 'Some people', stop on 'told', and split on the result, so the sentence explains them; 73 and 74 are the real group sizes and 68/67 the real counts."
-  },
-  {
-   "problem": "Eight table shots in a row would be slow and samey (32-65 s).",
-   "fix": "Three visits broken by real tennis and Mia; every shot changes height, distance and action; group 1 is told with speed and noise, group 2 from the inside with braking and silence, so they never look like a repeat."
-  },
-  {
-   "problem": "The logo right before the answer is where people leave.",
-   "fix": "It lies over marbles that have already started to roll and have not chosen; the 91 % lands 0.3 s after it goes. No readable face at that grazing angle."
-  },
-  {
-   "problem": "Gold and blue light could be read as a real scan or as measured percentages.",
-   "fix": "No labels, scales or anatomy; blue is a hair, not '3 %'; the words 'probably', 'maybe', 'may', 'some scientists think so' stay in the captions; nothing says tears help you recover."
-  },
-  {
-   "problem": "Too much gold glow on every real shot would look cheap, like a filter.",
-   "fix": "Only s05, s09, s10, s13-14, s26, s30, s33-35, always under the clothes and with the cloth texture on top, never a halo outside the body; reviewers may drop it from s26 or s35 first."
-  },
-  {
-   "problem": "75-94 s has no more experiment: a bored viewer swipes.",
-   "fix": "s31 opens a new mystery (what is missing in the hug) with the strongest transition of the video, s33 admits scientists disagree, and the drop's fate (will it fall?) stays open until the last frame."
-  },
-  {
-   "problem": "The drop could look like the rain drops of xr062 (upside-down street) or a CGI perfume ad.",
-   "fix": "xr062 was never released; here it is one single drop, upright living picture, warm dark background, no star glints, and it acts: it nearly falls and holds."
-  },
-  {
-   "problem": "'Tears' is said in s23 although the photo is a sad face.",
-   "fix": "The script's next sentence and its caption say 'sad face'; the picture never shows tears."
-  }
- ],
- "directed_by": "independent agent"
+ "production_note": "Shots retimed to the final recording after two cold readings of the script; real people added inside the experiment (never more than 8 s without a person or place). shots_director keeps the first plan."
 }

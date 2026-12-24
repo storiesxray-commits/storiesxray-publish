@@ -1,0 +1,1085 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md.",
+ "idea_id": "H27",
+ "topic": "Happy tears",
+ "central_question": "If you are happy, why does your face look heartbroken?",
+ "duration_estimated_s": 98,
+ "duration_real_s": 101.733,
+ "hook_lab": {
+  "chosen": "Best day of your life.",
+  "why": "Five plain words that anyone can fill with their own day, answered at once by the contradiction (So why are you crying?) over a real hug whose smile disappears.",
+  "hooks": [
+   {
+    "text": "Best day of your life.",
+    "architecture": "emotional_inversion"
+   },
+   {
+    "text": "You're crying. You're not sad. Explain.",
+    "architecture": "paradox"
+   },
+   {
+    "text": "Your face can't tell joy from grief.",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "91 percent read these tears the same way.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "What do your happy tears actually say?",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "Two photos. One sentence. Everyone agreed.",
+    "architecture": "visual_demo"
+   },
+   {
+    "text": "She won. Then her face fell apart.",
+    "architecture": "true_story"
+   },
+   {
+    "text": "Tears don't always mean what's wrong.",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "Don't ask a crying bride what's wrong.",
+    "architecture": "contextual_warning"
+   },
+   {
+    "text": "Imagine crying and feeling hardly any sadness.",
+    "architecture": "impossible_scenario"
+   },
+   {
+    "text": "Joy has two exits.",
+    "architecture": "new:metaphor"
+   },
+   {
+    "text": "A yell says go. What does a tear say?",
+    "architecture": "extreme_comparison"
+   },
+   {
+    "text": "Scientists can't agree on happy tears.",
+    "architecture": "humanity_unknown"
+   },
+   {
+    "text": "Airport arrivals are full of weird faces.",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "The happiest people in the room look devastated.",
+    "architecture": "unsettling_reveal"
+   },
+   {
+    "text": "Try this: remember your last happy cry.",
+    "architecture": "instant_experiment"
+   },
+   {
+    "text": "Dad cried at your graduation. Here's his message.",
+    "architecture": "childhood_identification"
+   },
+   {
+    "text": "Your body hits pause when life gets too good.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "An alien would think weddings are funerals.",
+    "architecture": "alien_perspective"
+   },
+   {
+    "text": "Why does winning look like losing?",
+    "architecture": "existential_question"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "a daughter's huge smile over her mother's shoulder, already sinking into the hug",
+  "verbal": "'Best day of your life' readable from frame 0",
+  "audio": "a breath and cloth against cloth",
+  "emotional": "tenderness that every family knows",
+  "cognitive": "a happy face that is about to look like grief",
+  "motion": "she falls into the hug and the camera follows her face"
+ },
+ "windows": {
+  "0-0.3": "the big smile, already moving",
+  "0.3-1": "she sinks into the red sweater",
+  "1-2": "the hand arrives on her hair, the smile disappears",
+  "2-3": "So why are you crying?: shut eyes, pressed face",
+  "3-5": "Mia laughs on the phone: not sad, I swear",
+  "first_reward_s": 4.9
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "Why does a happy face look heartbroken?",
+   "open_s": 16.92,
+   "close_s": 72.9,
+   "promise": "Then why does my face look heartbroken?",
+   "reward": "tears may say wait, let me stay here"
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "Which photo will people pick?",
+   "open_s": 42.2,
+   "close_s": 49.6,
+   "promise": "Which photo is it?",
+   "reward": "93% the roar"
+  },
+  {
+   "id": "L2",
+   "type": "micro",
+   "question": "And when he wanted to stop?",
+   "open_s": 50.0,
+   "close_s": 66.8,
+   "promise": "Which photo now?",
+   "reward": "91% the sad face"
+  },
+  {
+   "id": "L3",
+   "type": "emotional",
+   "question": "Is it a little sad after all?",
+   "open_s": 77.9,
+   "close_s": 92.1,
+   "promise": "coming home has another clue",
+   "reward": "scientists disagree, said plainly"
+  },
+  {
+   "id": "L4",
+   "type": "visual",
+   "question": "Will the drop fall?",
+   "open_s": 69.5,
+   "close_s": 101.0,
+   "promise": "the drop is about to fall",
+   "reward": "it stays"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": 3,
+   "claim": "You're probably telling the truth.",
+   "source_url": "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf",
+   "evidence": "Studies 1-2: people imagined or recalled wins/happy events with crying; happiness was rated strong, sadness near 'not at all'",
+   "study_type": "self-report experiments (N=294, 238)",
+   "quality": "medium",
+   "limitations": "imagined or recalled, online samples",
+   "interpretation": "'probably' because it is self-report",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": 4,
+   "claim": "People were asked to remember a happy moment that made them cry. They felt very happy. And hardly sad at all.",
+   "source_url": "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf",
+   "evidence": "Study 2 (N=238): participants recalled a real positive event in which they cried; high happiness, sadness near 'not at all'",
+   "study_type": "self-report experiment",
+   "quality": "medium",
+   "limitations": "recalled feelings, not measured live",
+   "interpretation": "said as what they reported",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": 6,
+   "claim": "Because big joy can come out two ways. Some people yell. Some people cry.",
+   "source_url": "https://www.psychologicalscience.org/journals/psychological-science/0956797614561044/",
+   "evidence": "Aragon et al. 2015: intense positive emotion often shows expressions normally reserved for negative ones (tears, clenched teeth)",
+   "study_type": "definition + surveys",
+   "quality": "medium",
+   "limitations": "other expressions exist",
+   "interpretation": "two of the ways, not the only ones",
+   "epistemic": "TEORÍA CIENTÍFICA",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "line": 8,
+   "claim": "Same joy. Maybe a different message.",
+   "source_url": "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf",
+   "evidence": "Happiness rated high with every expression; the expressions were linked to different motives (go / pause)",
+   "study_type": "8 studies",
+   "quality": "medium",
+   "limitations": "inference by observers",
+   "interpretation": "'maybe'",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": [
+    9,
+    10
+   ],
+   "claim": "researchers showed two photos of tennis players right after real wins; one is roaring, the other looks about to cry",
+   "source_url": "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf",
+   "evidence": "Study 6 (N=148): two headshots side by side, presented as taken at real wins at different times: an aggressive face and a sad face",
+   "study_type": "forced-choice experiment",
+   "quality": "medium",
+   "limitations": "photos of famous players; ours are anonymous silhouettes",
+   "interpretation": "description of the stimuli",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "line": [
+    11,
+    12
+   ],
+   "claim": "One group was told: this player wanted to keep GOING. 93 percent picked the roar.",
+   "source_url": "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf",
+   "evidence": "68 of 73 (93%) told he 'just wanted to GO' chose the aggressive photo",
+   "study_type": "forced-choice experiment",
+   "quality": "medium",
+   "limitations": "two options only",
+   "interpretation": "direct result",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C7",
+   "line": [
+    13,
+    14,
+    16
+   ],
+   "claim": "Another group was told: this player wanted to stop and be still. 91 percent picked the sad face.",
+   "source_url": "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf",
+   "evidence": "67 of 74 (91%) told he wanted to pause, stop and be still chose the sad photo",
+   "study_type": "forced-choice experiment",
+   "quality": "medium",
+   "limitations": "a sad face, not visible tears",
+   "interpretation": "direct result; the voice says sad face",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C8",
+   "line": 17,
+   "claim": "So the yell says, keep going. The tears may say, wait. Let me stay here.",
+   "source_url": "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf",
+   "evidence": "The authors link aggressive displays with wanting to go and sad displays with wanting to pause",
+   "study_type": "interpretation of 8 studies",
+   "quality": "medium",
+   "limitations": "what others read in the face",
+   "interpretation": "'may'; 'let me stay here' is our plain wording of pause",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C9",
+   "line": 19,
+   "claim": "You hug them, and you're happy. But you also feel how much you missed them.",
+   "source_url": "https://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning",
+   "evidence": "Vingerhoets: happy events also bring up negative feelings, for example a reunion and how much the person was missed",
+   "study_type": "expert interview",
+   "quality": "medium",
+   "limitations": "an expert view, not one experiment",
+   "interpretation": "told as a feeling",
+   "epistemic": "TEORÍA CIENTÍFICA",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C10",
+   "line": 21,
+   "claim": "Some scientists think happy tears hide a little sadness. Others don't.",
+   "source_url": "https://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning",
+   "evidence": "Vingerhoets says people do not cry simply because they are happy; Aragon and Bargh report hardly any sadness",
+   "study_type": "two published positions",
+   "quality": "medium",
+   "limitations": "open debate",
+   "interpretation": "both sides said",
+   "epistemic": "INCÓGNITA ABIERTA",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C11",
+   "line": [
+    22,
+    23
+   ],
+   "claim": "if someone cries on their best day, you may not need to ask what's wrong. They might just want the moment to stay.",
+   "source_url": "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf",
+   "evidence": "follows from C2 and C8, worded as may / might",
+   "study_type": "interpretation",
+   "quality": "medium",
+   "limitations": "not a rule for every tear",
+   "interpretation": "a kind suggestion, not advice",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "medium",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0.0,
+   "t1": 2.27,
+   "sees": "a daughter with a huge smile sinks into her mother's arms",
+   "hears": "Best day of your life.",
+   "understands": "a daughter with a huge smile sinks into her mother's arms",
+   "open_question": "why does it matter?",
+   "new_info": "a daughter with a huge smile sinks into her mother's arms",
+   "emotion": "joy",
+   "visual_aid": "real",
+   "device": "real shot r01",
+   "exit_risk": "low",
+   "reward": "joy"
+  },
+  {
+   "t0": 2.27,
+   "t1": 4.1,
+   "sees": "the smile is gone: eyes shut, face pressed on her mother, a hand strokes her hair",
+   "hears": "So why are you crying?",
+   "understands": "the smile is gone: eyes shut, face pressed on her mother, a hand strokes her hair",
+   "open_question": "is she sad?",
+   "new_info": "the smile is gone: eyes shut, face pressed on her mother, a hand strokes her hair",
+   "emotion": "surprise",
+   "visual_aid": "real",
+   "device": "real shot r02",
+   "exit_risk": "low",
+   "reward": "surprise"
+  },
+  {
+   "t0": 4.1,
+   "t1": 5.0,
+   "sees": "Mia laughs on the phone at dusk",
+   "hears": "(laughs)",
+   "understands": "Mia laughs on the phone at dusk",
+   "open_question": "who is she?",
+   "new_info": "Mia laughs on the phone at dusk",
+   "emotion": "relief",
+   "visual_aid": "real",
+   "device": "real shot r03",
+   "exit_risk": "low",
+   "reward": "relief"
+  },
+  {
+   "t0": 5.0,
+   "t1": 7.1,
+   "sees": "Mia, eyes wide, guilty grin: honest!",
+   "hears": "I'm not sad! I swear!",
+   "understands": "Mia, eyes wide, guilty grin: honest!",
+   "open_question": "is that true?",
+   "new_info": "Mia, eyes wide, guilty grin: honest!",
+   "emotion": "denial",
+   "visual_aid": "real",
+   "device": "real shot r04",
+   "exit_risk": "low",
+   "reward": "denial"
+  },
+  {
+   "t0": 7.1,
+   "t1": 9.3,
+   "sees": "the mint line goes down her; behind her ribs a warm gold light: joy",
+   "hears": "You're probably telling the truth.",
+   "understands": "the mint line goes down her; behind her ribs a warm gold light: joy",
+   "open_question": "how do they know?",
+   "new_info": "the mint line goes down her; behind her ribs a warm gold light: joy",
+   "emotion": "wonder",
+   "visual_aid": "augmented",
+   "device": "augmented shot f05",
+   "exit_risk": "low",
+   "reward": "wonder"
+  },
+  {
+   "t0": 9.3,
+   "t1": 11.25,
+   "sees": "a young woman smiles, looks down and goes inward",
+   "hears": "People were asked to remember",
+   "understands": "a young woman smiles, looks down and goes inward",
+   "open_question": "remember what?",
+   "new_info": "a young woman smiles, looks down and goes inward",
+   "emotion": "tenderness",
+   "visual_aid": "real",
+   "device": "real shot r06",
+   "exit_risk": "low",
+   "reward": "tenderness"
+  },
+  {
+   "t0": 11.25,
+   "t1": 13.05,
+   "sees": "a hug between two people who had not seen each other",
+   "hears": "a happy moment that made them cry.",
+   "understands": "a hug between two people who had not seen each other",
+   "open_question": "what did they feel?",
+   "new_info": "a hug between two people who had not seen each other",
+   "emotion": "tenderness",
+   "visual_aid": "real",
+   "device": "real shot r07",
+   "exit_risk": "low",
+   "reward": "tenderness"
+  },
+  {
+   "t0": 13.05,
+   "t1": 14.925,
+   "sees": "that hug lives inside a hanging drop; gold fills it; one blue hair of sadness",
+   "hears": "They felt very happy. And hardly sad at all.",
+   "understands": "that hug lives inside a hanging drop; gold fills it; one blue hair of sadness",
+   "open_question": "then why the face?",
+   "new_info": "that hug lives inside a hanging drop; gold fills it; one blue hair of sadness",
+   "emotion": "awe",
+   "visual_aid": "ours",
+   "device": "ours shot s08",
+   "exit_risk": "low",
+   "reward": "awe"
+  },
+  {
+   "t0": 14.925,
+   "t1": 16.8,
+   "sees": "that hug lives inside a hanging drop; gold fills it; one blue hair of sadness",
+   "hears": "They felt very happy. And hardly sad at all.",
+   "understands": "that hug lives inside a hanging drop; gold fills it; one blue hair of sadness",
+   "open_question": "then why the face?",
+   "new_info": "that hug lives inside a hanging drop; gold fills it; one blue hair of sadness",
+   "emotion": "awe",
+   "visual_aid": "ours",
+   "device": "ours shot s08",
+   "exit_risk": "low",
+   "reward": "awe"
+  },
+  {
+   "t0": 16.8,
+   "t1": 20.05,
+   "sees": "a face that looks like grief; the mint line passes and gold glows under the sweater",
+   "hears": "Then why does my face look heartbroken?",
+   "understands": "a face that looks like grief; the mint line passes and gold glows under the sweater",
+   "open_question": "why two faces?",
+   "new_info": "a face that looks like grief; the mint line passes and gold glows under the sweater",
+   "emotion": "puzzle",
+   "visual_aid": "augmented",
+   "device": "augmented shot f09",
+   "exit_risk": "low",
+   "reward": "puzzle"
+  },
+  {
+   "t0": 20.05,
+   "t1": 23.15,
+   "sees": "her X-ray: the gold grows, climbs and splits, mouth and eyes",
+   "hears": "Because big joy can come out two ways.",
+   "understands": "her X-ray: the gold grows, climbs and splits, mouth and eyes",
+   "open_question": "which two?",
+   "new_info": "her X-ray: the gold grows, climbs and splits, mouth and eyes",
+   "emotion": "discovery",
+   "visual_aid": "augmented",
+   "device": "augmented shot f10",
+   "exit_risk": "low",
+   "reward": "discovery"
+  },
+  {
+   "t0": 23.15,
+   "t1": 24.45,
+   "sees": "a woman shouts with joy at a game",
+   "hears": "Some people yell.",
+   "understands": "a woman shouts with joy at a game",
+   "open_question": "and the others?",
+   "new_info": "a woman shouts with joy at a game",
+   "emotion": "energy",
+   "visual_aid": "real",
+   "device": "real shot r11",
+   "exit_risk": "low",
+   "reward": "energy"
+  },
+  {
+   "t0": 24.45,
+   "t1": 26.05,
+   "sees": "a face hidden in a sweater, holding on",
+   "hears": "Some people cry.",
+   "understands": "a face hidden in a sweater, holding on",
+   "open_question": "is it the same?",
+   "new_info": "a face hidden in a sweater, holding on",
+   "emotion": "quiet",
+   "visual_aid": "real",
+   "device": "real shot r12",
+   "exit_risk": "low",
+   "reward": "quiet"
+  },
+  {
+   "t0": 26.05,
+   "t1": 28.7,
+   "sees": "two rooms, one light in both; then above it shoots out and below it gathers in",
+   "hears": "But it's the same joy? Same joy. Maybe a different message.",
+   "understands": "two rooms, one light in both; then above it shoots out and below it gathers in",
+   "open_question": "what message?",
+   "new_info": "two rooms, one light in both; then above it shoots out and below it gathers in",
+   "emotion": "insight",
+   "visual_aid": "augmented",
+   "device": "augmented shot f13",
+   "exit_risk": "low",
+   "reward": "insight"
+  },
+  {
+   "t0": 28.7,
+   "t1": 31.35,
+   "sees": "two rooms, one light in both; then above it shoots out and below it gathers in",
+   "hears": "But it's the same joy? Same joy. Maybe a different message.",
+   "understands": "two rooms, one light in both; then above it shoots out and below it gathers in",
+   "open_question": "what message?",
+   "new_info": "two rooms, one light in both; then above it shoots out and below it gathers in",
+   "emotion": "insight",
+   "visual_aid": "augmented",
+   "device": "augmented shot f13",
+   "exit_risk": "low",
+   "reward": "insight"
+  },
+  {
+   "t0": 31.35,
+   "t1": 34.6,
+   "sees": "two backlit photos wake on a black glass table: one roars, one bows his head",
+   "hears": "To test that, researchers showed two photos",
+   "understands": "two backlit photos wake on a black glass table: one roars, one bows his head",
+   "open_question": "photos of whom?",
+   "new_info": "two backlit photos wake on a black glass table: one roars, one bows his head",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s15",
+   "exit_risk": "low",
+   "reward": "curiosity"
+  },
+  {
+   "t0": 34.6,
+   "t1": 36.3,
+   "sees": "a tennis player sees the last ball go out",
+   "hears": "of tennis players, right after",
+   "understands": "a tennis player sees the last ball go out",
+   "open_question": "did she win?",
+   "new_info": "a tennis player sees the last ball go out",
+   "emotion": "tension",
+   "visual_aid": "real",
+   "device": "real shot r16",
+   "exit_risk": "low",
+   "reward": "tension"
+  },
+  {
+   "t0": 36.3,
+   "t1": 37.6,
+   "sees": "her smile breaks open",
+   "hears": "real wins.",
+   "understands": "her smile breaks open",
+   "open_question": "what about the photos?",
+   "new_info": "her smile breaks open",
+   "emotion": "joy",
+   "visual_aid": "real",
+   "device": "real shot r17",
+   "exit_risk": "low",
+   "reward": "joy"
+  },
+  {
+   "t0": 37.6,
+   "t1": 39.3,
+   "sees": "a glass marble rolls past the open mouth like a lens",
+   "hears": "One is roaring.",
+   "understands": "a glass marble rolls past the open mouth like a lens",
+   "open_question": "and the other?",
+   "new_info": "a glass marble rolls past the open mouth like a lens",
+   "emotion": "power",
+   "visual_aid": "ours",
+   "device": "ours shot s18",
+   "exit_risk": "low",
+   "reward": "power"
+  },
+  {
+   "t0": 39.3,
+   "t1": 42.0,
+   "sees": "the marble stops beside the bowed head",
+   "hears": "The other looks like he's about to cry.",
+   "understands": "the marble stops beside the bowed head",
+   "open_question": "what did they ask?",
+   "new_info": "the marble stops beside the bowed head",
+   "emotion": "quiet",
+   "visual_aid": "ours",
+   "device": "ours shot s19",
+   "exit_risk": "low",
+   "reward": "quiet"
+  },
+  {
+   "t0": 42.0,
+   "t1": 43.4,
+   "sees": "a volunteer looks closely",
+   "hears": "One group was told:",
+   "understands": "a volunteer looks closely",
+   "open_question": "told what?",
+   "new_info": "a volunteer looks closely",
+   "emotion": "focus",
+   "visual_aid": "real",
+   "device": "real shot r20",
+   "exit_risk": "low",
+   "reward": "focus"
+  },
+  {
+   "t0": 43.4,
+   "t1": 45.2,
+   "sees": "73 marbles, one per person, listen between the two photos and shoot off",
+   "hears": "this player wanted to keep GOING. Which photo is it?",
+   "understands": "73 marbles, one per person, listen between the two photos and shoot off",
+   "open_question": "where will they go?",
+   "new_info": "73 marbles, one per person, listen between the two photos and shoot off",
+   "emotion": "suspense",
+   "visual_aid": "ours",
+   "device": "ours shot s20",
+   "exit_risk": "low",
+   "reward": "suspense"
+  },
+  {
+   "t0": 45.2,
+   "t1": 47.0,
+   "sees": "73 marbles, one per person, listen between the two photos and shoot off",
+   "hears": "this player wanted to keep GOING. Which photo is it?",
+   "understands": "73 marbles, one per person, listen between the two photos and shoot off",
+   "open_question": "where will they go?",
+   "new_info": "73 marbles, one per person, listen between the two photos and shoot off",
+   "emotion": "suspense",
+   "visual_aid": "ours",
+   "device": "ours shot s20",
+   "exit_risk": "low",
+   "reward": "suspense"
+  },
+  {
+   "t0": 47.0,
+   "t1": 49.8,
+   "sees": "68 lock round the roaring photo, 5 stay by the other",
+   "hears": "93 percent picked the roar.",
+   "understands": "68 lock round the roaring photo, 5 stay by the other",
+   "open_question": "and if the sentence changes?",
+   "new_info": "68 lock round the roaring photo, 5 stay by the other",
+   "emotion": "satisfaction",
+   "visual_aid": "ours",
+   "device": "ours shot s21",
+   "exit_risk": "low",
+   "reward": "satisfaction"
+  },
+  {
+   "t0": 49.8,
+   "t1": 51.5,
+   "sees": "another volunteer thinks, hand to her head",
+   "hears": "Another group was told:",
+   "understands": "another volunteer thinks, hand to her head",
+   "open_question": "told what?",
+   "new_info": "another volunteer thinks, hand to her head",
+   "emotion": "focus",
+   "visual_aid": "real",
+   "device": "real shot r22",
+   "exit_risk": "low",
+   "reward": "focus"
+  },
+  {
+   "t0": 51.5,
+   "t1": 53.7,
+   "sees": "74 marbles rush past, brake and stay perfectly still",
+   "hears": "this player wanted to stop, and be still. Which photo now?",
+   "understands": "74 marbles rush past, brake and stay perfectly still",
+   "open_question": "which one now?",
+   "new_info": "74 marbles rush past, brake and stay perfectly still",
+   "emotion": "stillness",
+   "visual_aid": "ours",
+   "device": "ours shot s22",
+   "exit_risk": "low",
+   "reward": "stillness"
+  },
+  {
+   "t0": 53.7,
+   "t1": 55.9,
+   "sees": "74 marbles rush past, brake and stay perfectly still",
+   "hears": "this player wanted to stop, and be still. Which photo now?",
+   "understands": "74 marbles rush past, brake and stay perfectly still",
+   "open_question": "which one now?",
+   "new_info": "74 marbles rush past, brake and stay perfectly still",
+   "emotion": "stillness",
+   "visual_aid": "ours",
+   "device": "ours shot s22",
+   "exit_risk": "low",
+   "reward": "stillness"
+  },
+  {
+   "t0": 55.9,
+   "t1": 57.75,
+   "sees": "Mia guesses",
+   "hears": "The one about to cry?",
+   "understands": "Mia guesses",
+   "open_question": "is she right?",
+   "new_info": "Mia guesses",
+   "emotion": "suspense",
+   "visual_aid": "real",
+   "device": "real shot r23",
+   "exit_risk": "low",
+   "reward": "suspense"
+  },
+  {
+   "t0": 57.75,
+   "t1": 60.2,
+   "sees": "three friends hold each other on a hill at dusk; the channel name over them",
+   "hears": "This is Stories X-Ray, where we look inside the moment.",
+   "understands": "three friends hold each other on a hill at dusk; the channel name over them",
+   "open_question": "was she right?",
+   "new_info": "three friends hold each other on a hill at dusk; the channel name over them",
+   "emotion": "anticipation",
+   "visual_aid": "augmented",
+   "device": "augmented shot r24",
+   "exit_risk": "medium: brand line",
+   "reward": "anticipation"
+  },
+  {
+   "t0": 60.2,
+   "t1": 62.65,
+   "sees": "three friends hold each other on a hill at dusk; the channel name over them",
+   "hears": "This is Stories X-Ray, where we look inside the moment.",
+   "understands": "three friends hold each other on a hill at dusk; the channel name over them",
+   "open_question": "was she right?",
+   "new_info": "three friends hold each other on a hill at dusk; the channel name over them",
+   "emotion": "anticipation",
+   "visual_aid": "augmented",
+   "device": "augmented shot r24",
+   "exit_risk": "medium: brand line",
+   "reward": "anticipation"
+  },
+  {
+   "t0": 62.65,
+   "t1": 64.875,
+   "sees": "67 close gently round the bowed head, 7 go up",
+   "hears": "Yes, the sad face. 91 percent picked it.",
+   "understands": "67 close gently round the bowed head, 7 go up",
+   "open_question": "so what do tears say?",
+   "new_info": "67 close gently round the bowed head, 7 go up",
+   "emotion": "answer",
+   "visual_aid": "ours",
+   "device": "ours shot s25",
+   "exit_risk": "low",
+   "reward": "answer"
+  },
+  {
+   "t0": 64.875,
+   "t1": 67.1,
+   "sees": "67 close gently round the bowed head, 7 go up",
+   "hears": "Yes, the sad face. 91 percent picked it.",
+   "understands": "67 close gently round the bowed head, 7 go up",
+   "open_question": "so what do tears say?",
+   "new_info": "67 close gently round the bowed head, 7 go up",
+   "emotion": "answer",
+   "visual_aid": "ours",
+   "device": "ours shot s25",
+   "exit_risk": "low",
+   "reward": "answer"
+  },
+  {
+   "t0": 67.1,
+   "t1": 69.5,
+   "sees": "he points forward, the gold runs along his arm and out",
+   "hears": "So the yell says, keep going.",
+   "understands": "he points forward, the gold runs along his arm and out",
+   "open_question": "and the tears?",
+   "new_info": "he points forward, the gold runs along his arm and out",
+   "emotion": "energy",
+   "visual_aid": "augmented",
+   "device": "augmented shot f26",
+   "exit_risk": "low",
+   "reward": "energy"
+  },
+  {
+   "t0": 69.5,
+   "t1": 71.425,
+   "sees": "the drop nearly falls, stops on wait, and stays",
+   "hears": "The tears may say, wait. Let me stay here.",
+   "understands": "the drop nearly falls, stops on wait, and stays",
+   "open_question": "is that me?",
+   "new_info": "the drop nearly falls, stops on wait, and stays",
+   "emotion": "awe",
+   "visual_aid": "ours",
+   "device": "ours shot s27",
+   "exit_risk": "low",
+   "reward": "awe"
+  },
+  {
+   "t0": 71.425,
+   "t1": 73.35,
+   "sees": "the drop nearly falls, stops on wait, and stays",
+   "hears": "The tears may say, wait. Let me stay here.",
+   "understands": "the drop nearly falls, stops on wait, and stays",
+   "open_question": "is that me?",
+   "new_info": "the drop nearly falls, stops on wait, and stays",
+   "emotion": "awe",
+   "visual_aid": "ours",
+   "device": "ours shot s27",
+   "exit_risk": "low",
+   "reward": "awe"
+  },
+  {
+   "t0": 73.35,
+   "t1": 75.3,
+   "sees": "Mia leans back and laughs: caught",
+   "hears": "Okay. That's me",
+   "understands": "Mia leans back and laughs: caught",
+   "open_question": "when?",
+   "new_info": "Mia leans back and laughs: caught",
+   "emotion": "recognition",
+   "visual_aid": "real",
+   "device": "real shot r28",
+   "exit_risk": "low",
+   "reward": "recognition"
+  },
+  {
+   "t0": 75.3,
+   "t1": 77.65,
+   "sees": "a daughter laughs in her mother's arms at the door",
+   "hears": "every time my family comes home.",
+   "understands": "a daughter laughs in her mother's arms at the door",
+   "open_question": "is that all?",
+   "new_info": "a daughter laughs in her mother's arms at the door",
+   "emotion": "joy",
+   "visual_aid": "real",
+   "device": "real shot r29",
+   "exit_risk": "low",
+   "reward": "joy"
+  },
+  {
+   "t0": 77.65,
+   "t1": 79.9,
+   "sees": "the mint line crosses the hug: gold, and one blue thread",
+   "hears": "And coming home has another clue.",
+   "understands": "the mint line crosses the hug: gold, and one blue thread",
+   "open_question": "what is the blue?",
+   "new_info": "the mint line crosses the hug: gold, and one blue thread",
+   "emotion": "intrigue",
+   "visual_aid": "augmented",
+   "device": "augmented shot f30",
+   "exit_risk": "low",
+   "reward": "intrigue"
+  },
+  {
+   "t0": 79.9,
+   "t1": 82.425,
+   "sees": "one place, two times: the line wipes her away and he is alone, then she is back",
+   "hears": "You hug them, and you're happy. But you also feel how much you missed them.",
+   "understands": "one place, two times: the line wipes her away and he is alone, then she is back",
+   "open_question": "so it is sad?",
+   "new_info": "one place, two times: the line wipes her away and he is alone, then she is back",
+   "emotion": "ache",
+   "visual_aid": "augmented",
+   "device": "augmented shot f31",
+   "exit_risk": "low",
+   "reward": "ache"
+  },
+  {
+   "t0": 82.425,
+   "t1": 84.95,
+   "sees": "one place, two times: the line wipes her away and he is alone, then she is back",
+   "hears": "You hug them, and you're happy. But you also feel how much you missed them.",
+   "understands": "one place, two times: the line wipes her away and he is alone, then she is back",
+   "open_question": "so it is sad?",
+   "new_info": "one place, two times: the line wipes her away and he is alone, then she is back",
+   "emotion": "ache",
+   "visual_aid": "augmented",
+   "device": "augmented shot f31",
+   "exit_risk": "low",
+   "reward": "ache"
+  },
+  {
+   "t0": 84.95,
+   "t1": 87.1,
+   "sees": "Mia, serious for a second",
+   "hears": "So it IS a little sad?",
+   "understands": "Mia, serious for a second",
+   "open_question": "is it?",
+   "new_info": "Mia, serious for a second",
+   "emotion": "doubt",
+   "visual_aid": "real",
+   "device": "real shot r32",
+   "exit_risk": "low",
+   "reward": "doubt"
+  },
+  {
+   "t0": 87.1,
+   "t1": 89.9,
+   "sees": "inside a hug the blue thread grows, then almost disappears",
+   "hears": "Some scientists think happy tears hide a little sadness. Others don't.",
+   "understands": "inside a hug the blue thread grows, then almost disappears",
+   "open_question": "who is right?",
+   "new_info": "inside a hug the blue thread grows, then almost disappears",
+   "emotion": "honesty",
+   "visual_aid": "augmented",
+   "device": "augmented shot f33",
+   "exit_risk": "low",
+   "reward": "honesty"
+  },
+  {
+   "t0": 89.9,
+   "t1": 92.7,
+   "sees": "inside a hug the blue thread grows, then almost disappears",
+   "hears": "Some scientists think happy tears hide a little sadness. Others don't.",
+   "understands": "inside a hug the blue thread grows, then almost disappears",
+   "open_question": "who is right?",
+   "new_info": "inside a hug the blue thread grows, then almost disappears",
+   "emotion": "honesty",
+   "visual_aid": "augmented",
+   "device": "augmented shot f33",
+   "exit_risk": "low",
+   "reward": "honesty"
+  },
+  {
+   "t0": 92.7,
+   "t1": 95.2,
+   "sees": "two friends collapse into a hug, gold inside",
+   "hears": "But if someone cries on their best day,",
+   "understands": "two friends collapse into a hug, gold inside",
+   "open_question": "what do I do?",
+   "new_info": "two friends collapse into a hug, gold inside",
+   "emotion": "tenderness",
+   "visual_aid": "augmented",
+   "device": "augmented shot f34",
+   "exit_risk": "low",
+   "reward": "tenderness"
+  },
+  {
+   "t0": 95.2,
+   "t1": 97.85,
+   "sees": "she holds his head with both hands; gold between them",
+   "hears": "you may not need to ask what's wrong.",
+   "understands": "she holds his head with both hands; gold between them",
+   "open_question": "what is it then?",
+   "new_info": "she holds his head with both hands; gold between them",
+   "emotion": "warmth",
+   "visual_aid": "augmented",
+   "device": "augmented shot f35",
+   "exit_risk": "low",
+   "reward": "warmth"
+  },
+  {
+   "t0": 97.85,
+   "t1": 99.791,
+   "sees": "the drop hangs, the hug alive inside; we drift into it",
+   "hears": "They might just want the moment to stay.",
+   "understands": "the drop hangs, the hug alive inside; we drift into it",
+   "open_question": "none: closed",
+   "new_info": "the drop hangs, the hug alive inside; we drift into it",
+   "emotion": "peace",
+   "visual_aid": "ours",
+   "device": "ours shot s36",
+   "exit_risk": "low",
+   "reward": "peace"
+  },
+  {
+   "t0": 99.791,
+   "t1": 101.733,
+   "sees": "the drop hangs, the hug alive inside; we drift into it",
+   "hears": "They might just want the moment to stay.",
+   "understands": "the drop hangs, the hug alive inside; we drift into it",
+   "open_question": "none: closed",
+   "new_info": "the drop hangs, the hug alive inside; we drift into it",
+   "emotion": "peace",
+   "visual_aid": "ours",
+   "device": "ours shot s36",
+   "exit_risk": "low",
+   "reward": "peace"
+  }
+ ],
+ "payoff": {
+  "type": "explanation + image",
+  "answers_macroloop": "The face of happy tears may carry a different message from a shout: pause, let me stay in this",
+  "text": "The tears may say, wait. Let me stay here."
+ },
+ "rewatch": {
+  "used": true,
+  "how": "the last shot goes into the drop where the hug of the first shot is alive with the same smile"
+ },
+ "share_reason": "People send it to whoever cries at weddings, airports and graduations: it gives them a kind sentence.",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 12,
+   "verbal_hook": 13,
+   "curiosity": 13,
+   "universal_identification": 10,
+   "originality": 9,
+   "microhook_capacity": 9,
+   "payoff": 9,
+   "educational_depth": 5,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 5
+  },
+  "penalties": [],
+  "total": 90
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "No visible tears in the opening shot, only a hug",
+   "change": "The face visibly turns from a smile to a pinched brow, and the line names the crying"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "The popular claim says happy tears calm you down faster",
+   "change": "Removed: that was measured with playful aggression toward cute babies; the script uses the 2017 study that compares yelling and crying"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "The experiment is long",
+   "change": "Real volunteers open each group, every table shot changes height and speed, never 8 s without a person"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "The first sentence alone is soft",
+   "change": "It is five words and the contradiction arrives at 2.3 s"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "Two cold readers did not get what was picked",
+   "change": "The question is now asked aloud: Which photo is it?"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "Gold glow could look like a filter",
+   "change": "It lives under cloth texture, only where the voice speaks of joy"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "Too sentimental for an X-ray channel",
+   "change": "Mint line, X-ray of Mia, light inside bodies, exact counts of marbles"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "Drops with scenes inside are common",
+   "change": "Here the drop acts: it nearly falls on wait and stays; it also returns as the last image"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "57.8-62.7 s channel name before the answer",
+  "31-42 s set-up of the experiment"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "04_first_frame": "pass",
+  "05_first_second": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "17_audiovisual": "pending",
+  "18_sound": "pending",
+  "19_sync": "pending",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "22_technical": "pending",
+  "23_identity": "pass",
+  "24_final_editorial": "pending"
+ }
+}
