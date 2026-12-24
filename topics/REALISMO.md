@@ -14,6 +14,25 @@ un rótulo. Más detalle sobre ese dibujo no lo vuelve real: cambia la materia p
    pantallas de celular reemplazadas por las nuestras, grano, subtítulos v2, placa, sonido.
 **Nada de personajes dibujados** (`XR.person`, `XR.arm`, `XR.hand`) en videos nuevos, ni un dibujo pegado sobre una filmación.
 
+## Primero el tema, después la forma (dueño, 24/12/2026: "diferentes tipos de temas… muchos videos no tienen personas, tienen objetos, otras cosas o escenas… tenés que ver muy bien cómo lo desarrollamos… iniciar perfecto")
+Antes de buscar tomas o escribir código, anotar en `meta.json` → `experiment.subject` el tipo y en `experiment.why_this_form` por qué esa forma cuenta mejor ESTE tema.
+| Tipo (`subject`) | Lo real | Lo nuestro | Entrada a lo de adentro |
+|---|---|---|---|
+| `body` cuerpo, sueño, miedo | una persona en el gesto exacto | esqueleto que sigue el cuerpo, cerebro, nervios | la línea menta la cruza |
+| `object` cosas, comida, aparatos | el objeto en acción, muy de cerca | su interior pegado al objeto (`--object`), corte, calor, fuerzas | se abre y se ve cómo funciona |
+| `place` lugar, viaje, espacio, historia | el lugar con vida (gente lejos, clima, luz) | reconstrucción, escala, mapa con relieve, línea de tiempo | la cámara baja o retrocede en el tiempo |
+| `social` pareja, amigos, trabajo, celular | dos personas o las manos con la pantalla | chat propio, lo que piensa cada uno, el experimento | se entra a la pantalla o a la cabeza |
+| `number` plata, azar, probabilidades | el objeto que representa el número (moneda, billete) | cientos de copias que se mueven y se cuentan solas | una se vuelve miles |
+| `invisible` tiempo, universo, partículas | algo cotidiano que lo hace sentir | casi todo nuestro | el objeto cotidiano se transforma |
+- Los porcentajes de abajo valen para `body`, `object` y `social`. En `place`, `number` e `invisible` lo nuestro puede llegar al 85 %, con al menos una escena real al principio.
+- **No poner una persona porque sí.** Si la historia es de un objeto, el protagonista es el objeto.
+- Dos videos seguidos nunca con el mismo `subject` y la misma entrada a la vez.
+
+## Inicio perfecto (los primeros 2 segundos)
+- **Cuadro 0:** algo reconocible, ya en movimiento y con algo que no cierra. Se entiende sin sonido y en miniatura. Nada de negro, logo, título solo ni plano general.
+- **0,0 a 0,3 s:** primer sonido real de lo que se ve + primera palabra. **≤ 1,5 s:** la contradicción completa. **≤ 2,5 s:** primer cambio de imagen, que sube la intriga.
+- Probar 3 aperturas distintas en cuadros sueltos, verlas a 270 px de ancho y elegir una; anotar en `xr3.json` por qué ganó.
+
 ## La mezcla (dueño, 24/12/2026: "escenas reales para generar mucho interés y la gente se quede, pero todo lo otro sea nuestro")
 **Principalmente nuestro; lo real es el gancho.** Medido en segundos de pantalla:
 - **Escena real sola: 20 a 30 %, nunca más.** Abre el video (cuadro 0 = una persona real en pleno gesto), vuelve en un giro y cierra. Tomas de 1,5 a 3 s.

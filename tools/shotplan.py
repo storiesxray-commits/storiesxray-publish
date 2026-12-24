@@ -31,7 +31,7 @@ def footage_check(vid):
             if not str(c.get(k) or "").strip(): e.append(f"{i}:{k}_missing")
         if not str(c.get("page", "")).startswith("https://"): e.append(f"{i}:page_not_https")
         for w in c.get("warnings") or []:
-            if w.split(":")[0] in ("soft_source", "short_source") or (c.get("xray") and w.split(":")[0] in ("body_lost", "body_jump")): e.append(f"{i}:{w.split(':')[0]}")
+            if w.split(":")[0] in ("soft_source", "short_source") or (c.get("xray") and w.split(":")[0] in ("body_lost", "body_jump", "object_lost", "object_cut")): e.append(f"{i}:{w.split(':')[0]}")
     mx = json.load(open(fp)).get("mix") or {}
     try: r, g, o = (float(mx[k]) for k in ("real", "augmented", "ours"))
     except (KeyError, TypeError, ValueError): e.append("mix_missing(real, augmented, ours in % of screen time)")

@@ -5,6 +5,9 @@ Licensed stock clips of real people become ours: one grade, and an X-ray twin wh
   /opt/fv/bin/python tools/footage.py <clip.mp4> <out_dir> <name> [--start 0] [--dur 4] [--focus 0.5] [--look night|warm|day|clean] [--stills 0.5,2]
 
 Writes <name>.mp4 (graded, 1080x1920, 30 fps) and <name>_x.mp4 (its X-ray twin, frame-aligned), and <name>.json (checks).
+Objects (cup, coin, microwave, plane...): add --object x,y,w,h (box in 1080x1920 pixels at the first frame). The object is cut out, followed
+through the shot, and <name>_track.json gives one 2x3 matrix per frame (first-frame pixels -> this frame) so that what we draw inside it in
+HyperFrames (matrix(a c b d tx ty)) stays glued to the real thing. For places or scenes without a subject use --no-xray.
 In index.html stack both as <video class="clip"> and reveal the twin with clip-path along the Mint scan line.
 Audio of the source is always dropped. Every clip needs its entry in videos/<id>/footage.json (see topics/REALISMO.md)."""
 import argparse, json, math, os, subprocess, sys
@@ -100,11 +103,14 @@ def skeleton(P):
     s1, s2 = max(1.2, unit * .006), max(3.0, unit * .022)
     return cv2.add(cv2.convertScaleAbs(cv2.GaussianBlur(a, (0, 0), s1), alpha=.50), cv2.convertScaleAbs(cv2.GaussianBlur(a, (0, 0), s2), alpha=.42))
 
-def xray(g, mask, sk):
+def xray(g, mask, sk, obj=False):
     """graphite world, translucent mint body made of the REAL image (folds, hair, face), glowing bones on top"""
     gray = cv2.cvtColor(g, cv2.COLOR_BGR2GRAY); inv = cv2.GaussianBlur(255 - gray, (0, 0), 2)
     ed = cv2.convertScaleAbs(cv2.Laplacian(cv2.GaussianBlur(gray, (0, 0), 1.6), cv2.CV_16S, ksize=5), alpha=.9)
-    back = cv2.addWeighted(gray, .10, ed, .10, 0); body = cv2.addWeighted(inv, .30, ed, .55, 6); m = cv2.GaussianBlur(mask, (0, 0), 2.5)
+    if obj:                                                    # things: smooth translucent volume, contours without speckle
+        sm = cv2.bilateralFilter(gray, 9, 38, 7); loc = cv2.createCLAHE(2.2, (6, 6)).apply(sm); gx, gy = cv2.Sobel(sm, cv2.CV_16S, 1, 0), cv2.Sobel(sm, cv2.CV_16S, 0, 1)
+        ed = cv2.GaussianBlur(cv2.addWeighted(cv2.convertScaleAbs(gx), .9, cv2.convertScaleAbs(gy), .9, -14), (0, 0), 1.3); inv = cv2.GaussianBlur(255 - loc, (0, 0), 3)
+    back = cv2.addWeighted(gray, .10, ed, .10, 0); body = cv2.addWeighted(inv, .42 if obj else .30, ed, 1.0 if obj else .55, 16 if obj else 6); m = cv2.GaussianBlur(mask, (0, 0), 2.5)
     rim = cv2.GaussianBlur(cv2.morphologyEx((m > 127).astype(np.uint8) * 255, cv2.MORPH_GRADIENT, np.ones((5, 5), np.uint8)), (0, 0), 2)
     v = cv2.add(cv2.multiply(back, 255 - m, scale=1 / 255), cv2.multiply(body, m, scale=1 / 255)); v = cv2.add(v, cv2.convertScaleAbs(rim, alpha=.55))
     q = cv2.resize(sk, (W // 4, H // 4), interpolation=cv2.INTER_AREA); gl = cv2.resize(cv2.GaussianBlur(q, (0, 0), 6), (W, H)); v = cv2.add(cv2.subtract(v, cv2.convertScaleAbs(gl, alpha=.12)), cv2.add(sk, cv2.convertScaleAbs(gl, alpha=.30)))
@@ -112,19 +118,42 @@ def xray(g, mask, sk):
     lut[0] = np.clip(np.where(x < .75, ink * .55 * (1 - x / .75) + mint * (x / .75) ** 1.15, mint + (np.array([255., 255, 250]) - mint) * (x - .75) / .25), 0, 255)
     return cv2.LUT(cv2.merge([v, v, v]), lut)
 
+def follow(path, box, n):
+    """cut the object on the first frame (GrabCut) and follow it with optical flow + similarity transform, drift-free against frame 0"""
+    cap = cv2.VideoCapture(path); ok, f0 = cap.read(); x, y, w, h = box; sm = cv2.resize(f0, (W // 2, H // 2)); m = np.zeros((H // 2, W // 2), np.uint8)
+    cv2.setRNGSeed(7); cv2.grabCut(sm, m, (x // 2, y // 2, w // 2, h // 2), np.zeros((1, 65)), np.zeros((1, 65)), 5, cv2.GC_INIT_WITH_RECT)
+    m = ((m == 1) | (m == 3)).astype(np.uint8) * 255; k = np.ones((9, 9), np.uint8); m = cv2.morphologyEx(cv2.morphologyEx(m, cv2.MORPH_OPEN, k), cv2.MORPH_CLOSE, k)
+    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); m[:] = 0
+    if cs: cv2.drawContours(m, [max(cs, key=cv2.contourArea)], -1, 255, -1)
+    g0 = cv2.cvtColor(sm, cv2.COLOR_BGR2GRAY); p0 = cv2.goodFeaturesToTrack(g0, 400, .005, 6, mask=cv2.dilate(m, k)); fill = float((m > 0).sum()) / max(1, w * h / 4)
+    M = [np.float32([[1, 0, 0], [0, 1, 0]])]; q = [1.0]; prev, pp, keep = g0, p0, np.arange(0 if p0 is None else len(p0))
+    for i in range(1, n):
+        ok, f = cap.read()
+        if not ok: break
+        g = cv2.cvtColor(cv2.resize(f, (W // 2, H // 2)), cv2.COLOR_BGR2GRAY); A = None
+        if pp is not None and len(pp) >= 6:
+            nx, st, _ = cv2.calcOpticalFlowPyrLK(prev, g, pp, None, winSize=(31, 31), maxLevel=4); st = st[:, 0] == 1; pp, keep = nx[st], keep[st]
+            if len(pp) >= 6: A, inl = cv2.estimateAffinePartial2D(p0[keep], pp, ransacReprojThreshold=2.0)
+        if A is None: M.append(M[-1]); q.append(0.0)
+        else: M.append(np.float32(A)); q.append(float(inl.mean()))
+        prev = g
+    M = np.array(M); s_ = max(1, int(.10 * FPS)); ke = np.exp(-.5 * (np.arange(-2 * s_, 2 * s_ + 1) / s_) ** 2); ke /= ke.sum(); P_ = np.pad(M, ((2 * s_, 2 * s_), (0, 0), (0, 0)), "edge")
+    M = np.stack([np.stack([np.convolve(P_[:, r, c], ke, "valid") for c in range(3)], -1) for r in range(2)], 1); M[:, :, 2] *= 2
+    return cv2.resize(m, (W, H), interpolation=cv2.INTER_CUBIC), M.astype(np.float32), q, fill
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("clip"); ap.add_argument("out"); ap.add_argument("name"); ap.add_argument("--start", type=float, default=0); ap.add_argument("--dur", type=float, default=4)
-    ap.add_argument("--focus", type=float, default=.5); ap.add_argument("--look", choices=LOOK, default="night"); ap.add_argument("--no-xray", action="store_true"); a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
+    ap.add_argument("--focus", type=float, default=.5); ap.add_argument("--look", choices=LOOK, default="night"); ap.add_argument("--no-xray", action="store_true"); ap.add_argument("--object", help="x,y,w,h"); a = ap.parse_args(); body = not a.no_xray and not a.object; os.makedirs(a.out, exist_ok=True)
     st = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height,r_frame_rate", "-of", "json", a.clip]))["streams"][0]
     up = max(W / st["width"], H / st["height"]); lut, sat = grade_lut(a.look); w = writer(f"{a.out}/{a.name}.mp4"); F = []; warns = []
-    import mediapipe as mp
+    if body: import mediapipe as mp
     P, n, last = [], 0, None; tmp = f"{a.out}/_{a.name}_mask.mkv"
-    mk = None if a.no_xray else subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "gray", "-s", "270x480", "-r", str(FPS), "-i", "-", "-c:v", "ffv1", tmp], stdin=subprocess.PIPE)
-    pose = None if a.no_xray else mp.solutions.pose.Pose(model_complexity=1, enable_segmentation=True, smooth_segmentation=True, min_detection_confidence=.4)
+    mk = None if not body else subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "gray", "-s", "270x480", "-r", str(FPS), "-i", "-", "-c:v", "ffv1", tmp], stdin=subprocess.PIPE)
+    pose = None if not body else mp.solutions.pose.Pose(model_complexity=1, enable_segmentation=True, smooth_segmentation=True, min_detection_confidence=.4)
     seen = 0
     for f in reader(a.clip, a.start, a.dur, a.focus):
         g = grade(f, lut, sat); w.stdin.write(g.tobytes()); n += 1
-        if a.no_xray: continue
+        if not body: continue
         r = pose.process(cv2.cvtColor(cv2.resize(f, (540, 960), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB))
         if r.pose_landmarks: last = np.array([[q.x * W, q.y * H, 0, q.visibility] for q in r.pose_landmarks.landmark]); seen += 1; P.append(last)
         else: P.append(np.where(np.arange(4) == 3, 0, last) if last is not None else np.zeros((33, 4)))
@@ -133,7 +162,7 @@ def main():
     if up > 1.35: warns.append(f"soft_source: enlarged {up:.2f}x, choose a bigger clip or a tighter shot in the edit")
     if n < a.dur * FPS - 2: warns.append(f"short_source: only {n / FPS:.2f} s")
     rep = dict(source=os.path.basename(a.clip), frames=n, fps=FPS, look=a.look, upscale=round(up, 2))
-    if not a.no_xray:
+    if body:
         mk.stdin.close(); mk.wait(); rep["body_tracked_share"] = round(seen / max(n, 1), 3)
         if seen < .95 * n: warns.append(f"body_lost: tracked in {seen / max(n, 1) * 100:.0f} % of the frames; do not use the X-ray twin where it is missing")
         C = np.array([p[[11, 12, 23, 24], :2].mean(0) for p in P]); j = np.linalg.norm(np.diff(C, axis=0), axis=1) if n > 1 else np.zeros(1)
@@ -142,6 +171,16 @@ def main():
         for i in range(n):
             ok, g = cap.read(); _, m = mc.read(); m = cv2.resize(m[..., 0], (W, H), interpolation=cv2.INTER_CUBIC); pm = m if pm is None else cv2.addWeighted(m, .6, pm, .4, 0); w.stdin.write(xray(g, pm, skeleton(S[i])).tobytes())
         w.stdin.close(); w.wait(); os.remove(tmp)
+    if a.object:
+        m0, M, q, fill = follow(f"{a.out}/{a.name}.mp4", [int(v) for v in a.object.split(",")], n); bad = sum(v < .4 for v in q)
+        rep["object_followed_share"] = round(1 - bad / max(n, 1), 3); rep["box_fill"] = round(fill, 2)
+        if (m0[:, :4] > 127).sum() + (m0[:, -4:] > 127).sum() + (m0[:4] > 127).sum() + (m0[-4:] > 127).sum() > 40: warns.append("object_cut: the object leaves the frame, its X-ray would end in a straight edge; choose a shot where it is whole")
+        if bad: warns.append(f"object_lost: badly followed in {bad} frames; use a steadier or shorter shot")
+        if not .2 < fill < .98: warns.append(f"object_cut: the cut-out fills {fill * 100:.0f} % of the box; fix the box or choose a cleaner background")
+        json.dump({"fps": FPS, "m": [[round(float(v), 4) for v in A.ravel()] for A in M]}, open(f"{a.out}/{a.name}_track.json", "w"))
+        cap = cv2.VideoCapture(f"{a.out}/{a.name}.mp4"); w = writer(f"{a.out}/{a.name}_x.mp4"); none = np.zeros((H, W), np.uint8)
+        for i in range(n): ok, g = cap.read(); w.stdin.write(xray(g, cv2.warpAffine(m0, M[min(i, len(M) - 1)], (W, H)), none, True).tobytes())
+        w.stdin.close(); w.wait()
     rep["warnings"] = warns; json.dump(rep, open(f"{a.out}/{a.name}.json", "w"), indent=1); print(json.dumps(rep))
 
 if __name__ == "__main__": main()

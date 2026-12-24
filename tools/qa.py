@@ -94,7 +94,8 @@ if _n >= 61:
     if margin is not None and margin < 10: errs.append(f"voice_not_clear_margin_{margin}(min 10 dB)")
     # protocolo maestro (owner 22/12/2026): shot sheets + scene/frame audits, frame audit of the exported file, 10-reviewer gate
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import shotplan, review_gate, frame_audit
+    import shotplan, frame_audit, director
+    errs += [f"director:{e}" for e in director.check(VID)]
     # owner 24/12/2026: production is HyperFrames again. The Blender protocol (shot sheets, scene audits, 1000-point review)
     # only binds videos made of Blender shots; HyperFrames videos keep every other gate + the CRAFT section 10 reviewer.
     BL = shotplan.is_blender(VID)
