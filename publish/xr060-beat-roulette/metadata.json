@@ -222,6 +222,7 @@
   },
   "id": "xr060-beat-roulette",
   "duration_s": 45.97,
-  "status": "ready",
-  "publish_time_local": "20:43"
+  "status": "hold",
+  "publish_time_local": "20:43",
+  "hold_reason": "24/12/2026 (owner): nothing in the old format goes out. Unscheduled on YouTube, kept private, never deleted. If the topic returns, it is a new video in the new format (topics/REALISMO.md)."
 }

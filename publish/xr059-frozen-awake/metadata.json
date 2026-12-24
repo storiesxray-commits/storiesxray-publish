@@ -213,6 +213,7 @@
   },
   "id": "xr059-frozen-awake",
   "duration_s": 31.45,
-  "status": "ready",
-  "publish_time_local": "16:40"
+  "status": "hold",
+  "publish_time_local": "16:40",
+  "hold_reason": "24/12/2026 (owner): nothing in the old format goes out. Unscheduled on YouTube, kept private, never deleted. If the topic returns, it is a new video in the new format (topics/REALISMO.md)."
 }
