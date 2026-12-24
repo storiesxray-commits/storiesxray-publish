@@ -13,14 +13,14 @@
     "seen"
    ],
    "camera": {
-    "start": "low by the bed",
+    "start": "low, right of the phone",
     "end": "over the screen",
     "lens": "36 mm",
-    "fstop": "f/0.42",
-    "move": "slow sink toward the phone"
+    "fstop": "f/1.1",
+    "move": "slow arc in toward 'Seen'"
    },
    "light": "phone glow, blue window",
-   "materials": "fabric, glass",
+   "materials": "simulated cotton, glass, emissive chat (sharp UI pass)",
    "sound": "room tone, soft pops for the dots",
    "transition_in": "frame 0 moving",
    "transition_out": "cut on 'Minutes'",
@@ -45,10 +45,10 @@
     "end": "close on the page",
     "lens": "34 mm",
     "fstop": "f/0.7",
-    "move": "push in"
+    "move": "push in, drifting with the carriage"
    },
    "light": "tungsten lamp",
-   "materials": "painted steel, paper, chrome",
+   "materials": "painted steel, paper, chrome type bars",
    "sound": "typewriter keys, bell",
    "transition_in": "cut",
    "transition_out": "cut to the stamp",
@@ -62,7 +62,7 @@
    "end": 18.1,
    "narration": "Here's the strange part. A clear no might stress you less. No way.",
    "objective": "Certain vs unknown",
-   "protagonist": "the NO and the envelope",
+   "protagonist": "the NO and the sealed envelope",
    "source": "anim:seen:anim_letters",
    "fps": 30,
    "focus": [
@@ -72,12 +72,12 @@
     "start": "above left",
     "end": "above right",
     "lens": "34 mm",
-    "fstop": "f/0.9",
+    "fstop": "f/0.8",
     "move": "slow drift, focus passes from NO to the envelope"
    },
    "light": "soft key, warm glow from inside",
-   "materials": "paper, wax, wood",
-   "sound": "stamp thud, paper tremble",
+   "materials": "paper, uneven ink, wax, wood",
+   "sound": "ink pad press, stamp thud, paper tremble",
    "transition_in": "cut",
    "transition_out": "cut to the lab",
    "risks": "gratuitous shake",
@@ -90,7 +90,7 @@
    "end": 34.98,
    "narration": "In one study, people waited for an electric shock... Not knowing was worse than knowing it would hurt.",
    "objective": "The proof",
-   "protagonist": "the two needles and the coin",
+   "protagonist": "the two needles, the coin, the people waiting",
    "source": "anim:seen:anim_lab",
    "fps": 30,
    "focus": [
@@ -99,13 +99,13 @@
    "camera": {
     "start": "wide",
     "end": "close on the 50/50",
-    "lens": "30 mm",
-    "fstop": "f/0.9",
+    "lens": "32 mm",
+    "fstop": "f/1.1",
     "move": "left, right, wide, close, following the words"
    },
    "light": "warm key, cool side, red lamp",
-   "materials": "slate, brass, gold",
-   "sound": "lamp click, coin whirr, needle tick",
+   "materials": "slate, brass, gold, frosted glass",
+   "sound": "arc crackle, lamp click, coin whirr, needle tick",
    "transition_in": "cut",
    "transition_out": "blur to brand card",
    "risks": "reads as real footage of a person",
@@ -151,14 +151,14 @@
     "fo"
    ],
    "camera": {
-    "start": "low by the coin",
+    "start": "low, right of the coin",
     "end": "over the blank bubble",
     "lens": "36 mm",
-    "fstop": "f/0.5",
-    "move": "rises to see the fears, comes down on the blank"
+    "fstop": "f/1.2",
+    "move": "arcs over the phone as the guesses pile up, then comes down on the blank"
    },
    "light": "phone glow, blue night",
-   "materials": "glass, gold, paper",
+   "materials": "glass with the coin's reflection, gold, curled paper",
    "sound": "coin on glass, paper, silence",
    "transition_in": "dissolve",
    "transition_out": "ends still but breathing",

@@ -97,7 +97,7 @@
   "audio": "a soft low hit, room tone, rain far away",
   "emotional": "dread everyone recognises",
   "cognitive": "someone read it and said nothing",
-  "motion": "the camera is already sinking toward the phone; city lights out of focus behind"
+  "motion": "the camera is already moving around the phone; city lights reflect in the glass"
  },
  "windows": {
   "0-0.3": "phone, message, Seen",
@@ -304,13 +304,13 @@
   {
    "t0": 18.1,
    "t1": 21.4,
-   "sees": "a lab bench with two stress gauges",
+   "sees": "a lab bench with two stress gauges; people wait behind frosted glass; one blue arc",
    "hears": "'people waited for an electric shock'",
    "understands": "an experiment",
    "open_question": "what happened?",
    "new_info": "the setup",
    "emotion": "curiosity",
-   "visual_aid": "a lab bench with two stress gauges",
+   "visual_aid": "a lab bench with two stress gauges; people wait behind frosted glass; one blue arc",
    "device": "real 3D animation",
    "exit_risk": "low",
    "reward": "the setup"
@@ -318,13 +318,13 @@
   {
    "t0": 21.4,
    "t1": 24.1,
-   "sees": "the red lamp turns on, its needle jumps and settles",
+   "sees": "the red lamp turns on, its needle jumps and holds",
    "hears": "'Sometimes it was certain.'",
    "understands": "sure pain",
    "open_question": "and the other?",
    "new_info": "100%",
    "emotion": "tension",
-   "visual_aid": "the red lamp turns on, its needle jumps and settles",
+   "visual_aid": "the red lamp turns on, its needle jumps and holds",
    "device": "real 3D animation",
    "exit_risk": "low",
    "reward": "100%"
@@ -346,13 +346,13 @@
   {
    "t0": 26.9,
    "t1": 30.2,
-   "sees": "both gauges side by side",
+   "sees": "both gauges side by side, needles level",
    "hears": "'stressed them more. The certain one?'",
    "understands": "I would say the certain one",
    "open_question": "am I right?",
    "new_info": "the viewer guesses",
    "emotion": "expectation",
-   "visual_aid": "both gauges side by side",
+   "visual_aid": "both gauges side by side, needles level",
    "device": "real 3D animation",
    "exit_risk": "low",
    "reward": "the viewer guesses"
@@ -402,13 +402,13 @@
   {
    "t0": 38.2,
    "t1": 41.6,
-   "sees": "the same coin spinning on the word Seen",
+   "sees": "the same coin spinning on the glass, next to the word Seen",
    "hears": "'that screen again. Seen, with no answer'",
    "understands": "Seen is the coin",
    "open_question": "so that's it?",
    "new_info": "the two halves meet",
    "emotion": "click",
-   "visual_aid": "the same coin spinning on the word Seen",
+   "visual_aid": "the same coin spinning on the glass, next to the word Seen",
    "device": "real 3D animation",
    "exit_risk": "low",
    "reward": "the two halves meet"
@@ -430,13 +430,13 @@
   {
    "t0": 44.4,
    "t1": 46.5,
-   "sees": "nine fears around one phone",
+   "sees": "eleven fears around one phone",
    "hears": "'the silence with guesses.'",
    "understands": "none of it is an answer",
    "open_question": "so they don't hate me?",
    "new_info": "they are only guesses",
    "emotion": "relief",
-   "visual_aid": "nine fears around one phone",
+   "visual_aid": "eleven fears around one phone",
    "device": "real 3D animation",
    "exit_risk": "low",
    "reward": "they are only guesses"
@@ -458,13 +458,13 @@
   {
    "t0": 49.6,
    "t1": 52.2,
-   "sees": "the slips blow away",
+   "sees": "one gust takes the slips and the coin",
    "hears": "'And that's what hurts.'",
    "understands": "it's the not knowing",
    "open_question": "what's left?",
    "new_info": "the cause",
    "emotion": "stillness",
-   "visual_aid": "the slips blow away",
+   "visual_aid": "one gust takes the slips and the coin",
    "device": "real 3D animation",
    "exit_risk": "low",
    "reward": "the cause"
@@ -549,7 +549,7 @@
   {
    "role": "originality_editor",
    "objection": "'Uncertainty is stressful' has been said",
-   "change": "The coin spinning on the word Seen and the blank bubble are ours"
+   "change": "The coin spinning next to the word Seen and the blank bubble are ours"
   }
  ],
  "audience_simulation": "editorial simulation only, not real audience data",
