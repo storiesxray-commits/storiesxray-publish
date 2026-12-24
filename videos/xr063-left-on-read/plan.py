@@ -30,8 +30,8 @@ alarm|46.50|50.80|One idea: stress is an alarm. It stays on|augmented|the volunt
 puzzle|50.80|53.25|while there's still something to figure out.|real|hundreds of loose puzzle pieces, nothing solved yet|restlessness|does it help?
 graph|53.25|56.55|And the people whose stress rose and fell with the doubt|augmented|over the volunteer, two lines rise and fall together: doubt and stress|insight|and then?
 screen2|56.55|58.60|made better guesses.|augmented|on the monitor he picks two rocks and both hide a snake|satisfaction|and my phone?
-back1|58.60|61.50|This is Stories X-Ray.|augmented|the channel name over her, looking at her phone|anticipation|what will I see now?
-back2|61.50|63.50|Now, back to your phone.|real|she keeps looking at her phone|anticipation|what changed?
+back|58.60|61.47|This is Stories X-Ray.|augmented|the channel name over her, looking at her phone|anticipation|what will I see now?
+p17|61.47|63.50|Now, back to your phone.|augmented|her phone on the desk: the same message, still only Seen|anticipation|what changed?
 home|63.50|64.87|They saw it.|real|the other side: a man at home at night reads his phone|suspense|what is he thinking?
 p16|64.87|67.25|Maybe it's fine. Maybe it's over.|augmented|where the reply should be, two dotted guesses: All good! / It's over.|doubt|which one?
 half|67.25|69.67|That's your 50-50.|augmented|the screen in halves, like the two rocks: All good! / It's over.|click|so that is the shock?
@@ -63,7 +63,7 @@ C["C5"] = dict(id="C5", line=[19, 20], claim="People whose stress tracked the un
 x["claims"] = list(C.values()); json.dump(x, open(f"{V}/xr3.json", "w"), indent=1, ensure_ascii=False)
 f = json.load(open(f"{V}/footage.json")); f["mix"] = mix; LM = "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)"; LC = "Coverr License (coverr.co/license: free for commercial use, no attribution; record read: isPremium false, isAiGenerated false)"
 old = {c["name"]: c for c in f["clips"]}; K = {
- "100080": ("p01, p02, p05, p06, p16, half, p20: her phone (our chat on the screen)", "the hands land the phone in the first quarter second; afterwards the empty desk lets the chat act"),
+ "100080": ("p01, p02, p05, p06, p17, p16, half, p20: her phone (our chat on the screen)", "the hands land the phone in the first quarter second; afterwards the empty desk lets the chat act"),
  "51395": ("s03", "eyes open on the phone, before she rolls over"), "51396": ("s04, back, s27", "eyes open, phone in hand, no smile"), "51401": ("s05: 'But why?'", "looking out, mouth closed, before the yawn"),
  "51402": ("s06 and alarm2: her X-ray", "clean profile, almost still: the brain can be glued to her head"), "51398": ("s08", "she turns towards us"), "51391": ("s11", "the disbelieving smile"), "51393": ("screen, screen2 (from behind, our monitor in front) and s29", "the back of the head; later the hands go to the face")}
 for n, (u, w) in K.items(): old[n]["used_for"] = u; old[n]["why_this_part"] = w

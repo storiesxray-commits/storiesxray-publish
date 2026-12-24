@@ -1,7 +1,7 @@
 {
  "mix": {
-  "real": 29.4,
-  "augmented": 39.2,
+  "real": 27.0,
+  "augmented": 41.6,
   "ours": 31.4
  },
  "clips": [
@@ -12,7 +12,7 @@
    "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
    "downloaded": "2026-12-24",
    "shows": "two hands put a green-screen phone on a desk",
-   "used_for": "p01, p02, p05, p06, p16, half, p20: her phone (our chat on the screen)",
+   "used_for": "p01, p02, p05, p06, p17, p16, half, p20: her phone (our chat on the screen)",
    "xray": false,
    "warnings": [],
    "why_this_part": "the hands land the phone in the first quarter second; afterwards the empty desk lets the chat act"

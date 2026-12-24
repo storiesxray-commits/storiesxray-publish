@@ -666,7 +666,7 @@
   },
   {
    "t0": 58.6,
-   "t1": 61.5,
+   "t1": 61.47,
    "sees": "the channel name over her, looking at her phone",
    "hears": "This is Stories X-Ray.",
    "understands": "the channel name over her, looking at her phone",
@@ -679,18 +679,18 @@
    "reward": "the channel name over her, looking at her phone"
   },
   {
-   "t0": 61.5,
+   "t0": 61.47,
    "t1": 63.5,
-   "sees": "she keeps looking at her phone",
+   "sees": "her phone on the desk: the same message, still only Seen",
    "hears": "Now, back to your phone.",
-   "understands": "she keeps looking at her phone",
+   "understands": "her phone on the desk",
    "open_question": "what changed?",
    "new_info": "Now, back to your phone.",
    "emotion": "anticipation",
-   "visual_aid": "she keeps looking at her phone",
-   "device": "real footage",
+   "visual_aid": "her phone on the desk: the same message, still only Seen",
+   "device": "real footage + X-ray / our screen",
    "exit_risk": "low",
-   "reward": "she keeps looking at her phone"
+   "reward": "her phone on the desk: the same message, still only Seen"
   },
   {
    "t0": 63.5,

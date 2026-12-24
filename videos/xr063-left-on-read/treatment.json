@@ -442,9 +442,9 @@
    "fallback": "another part of the same series"
   },
   {
-   "id": "back1",
+   "id": "back",
    "t0": 58.6,
-   "t1": 61.5,
+   "t1": 61.47,
    "words": "This is Stories X-Ray.",
    "kind": "augmented",
    "see": "the channel name over her, looking at her phone",
@@ -455,13 +455,13 @@
    "fallback": "another part of the same series"
   },
   {
-   "id": "back2",
-   "t0": 61.5,
+   "id": "p17",
+   "t0": 61.47,
    "t1": 63.5,
    "words": "Now, back to your phone.",
-   "kind": "real",
-   "see": "she keeps looking at her phone",
-   "sound": "see sound.py at 61.50 s",
+   "kind": "augmented",
+   "see": "her phone on the desk: the same message, still only Seen",
+   "sound": "see sound.py at 61.47 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
@@ -586,8 +586,8 @@
   }
  ],
  "mix": {
-  "real": 29.4,
-  "augmented": 39.2,
+  "real": 27.0,
+  "augmented": 41.6,
   "ours": 31.4
  },
  "attacks": [

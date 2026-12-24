@@ -105,7 +105,7 @@
  },
  {
   "id": "puzzle",
-  "start": 49.9
+  "start": 50.8
  },
  {
   "id": "graph",
@@ -117,7 +117,12 @@
  },
  {
   "id": "back",
-  "start": 58.6
+  "start": 58.6,
+  "transition": 3.1
+ },
+ {
+  "id": "p17",
+  "start": 61.47
  },
  {
   "id": "home",

@@ -68,7 +68,7 @@ FPS = 60 if Q2 else 30
 if v["r_frame_rate"] != f"{FPS}/1" or abs(int(v.get("nb_frames", 0)) / float(v["duration"]) - FPS) > 0.3: errs.append(f"not_{FPS}fps")
 if v["codec_name"] != "h264": errs.append("not_h264")
 if not a or a["codec_name"] != "aac" or int(a["sample_rate"]) != 48000: errs.append("audio_not_aac_48k")
-if dur >= 59: errs.append("over_59s")
+if dur >= 125: errs.append("over_125s")      # owner 24/12/2026: up to 2 minutes if the explanation needs it (was 59 s)
 if not Q2 and int(v.get("bit_rate") or 0) > 5_000_000: errs.append("video_bitrate_over_5mbps")
 if Q2:
     if int(v.get("bit_rate") or 0) > 13_500_000: errs.append("video_bitrate_over_13.5mbps")
