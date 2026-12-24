@@ -116,5 +116,11 @@ payload = {
     "publishing_targets": meta["platforms"], "publish_time_local": publish_time, "checks_failed": errs,
 }
 json.dump(payload, open(f"{P}/xr_payload.json", "w"), indent=2, ensure_ascii=False)
+# Owner 24/12/2026: every video also goes to Instagram @storiesxrayok (XR-03 posts publish/<id>/video_social.mp4). Never blocks YouTube.
+if not errs and not _mirror:
+    import subprocess
+    if subprocess.run([sys.executable, f"{ROOT}/tools/social_reel.py", VID]).returncode:
+        print("WARNING: Instagram version failed -> fix it and run: python tools/social_reel.py " + VID)
+    else: print("LOOK at", f"{P}/cover_social.jpg", "(title inside rows 240..1680; tune with social_cover_shift) and commit video_social.mp4")
 print(("OK" if not errs else "PROBLEMS: " + ", ".join(errs)), f"{P}/xr_payload.json", payload["sha256"][:16])
 sys.exit(1 if errs else 0)
