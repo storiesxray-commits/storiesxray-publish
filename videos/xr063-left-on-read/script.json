@@ -38,11 +38,25 @@
   ],
   [
    "In one study, people watched rocks on a screen.",
-   0.35
+   0.35,
+   null,
+   "drop"
   ],
   [
    "Under some rocks, there was a snake.",
-   0.35
+   0.35,
+   null,
+   "drop"
+  ],
+  [
+   "In one study, people looked at rocks on a screen.",
+   0.35,
+   "narrator_d"
+  ],
+  [
+   "Their job: guess which ones were hiding a snake.",
+   0.4,
+   "narrator_d"
   ],
   [
    "And every snake meant a real electric shock, on the hand.",
@@ -137,7 +151,8 @@
   "maya": "xr2",
   "narrator_b": "xr10",
   "maya_b": "xr2",
-  "narrator_c": "xr10"
+  "narrator_c": "xr10",
+  "narrator_d": "xr10"
  },
  "max_gap": 0.35,
  "max_pause": 0.45,
