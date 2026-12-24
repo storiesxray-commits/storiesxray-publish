@@ -1072,6 +1072,101 @@
    "video_id": "xr064-time-with-parents"
   },
   {
+   "rank": 5.9,
+   "lab_id": "H26",
+   "title_es": "Déjà vu: tu cerebro te jura que ya lo viviste",
+   "hook": "You've been here before. Except you haven't.",
+   "first_frame": "",
+   "mechanism": "Un lugar nuevo con la misma disposición que otro que viste y no recordás dispara familiaridad sin recuerdo (Cleary 2012). Durante el déjà vu, cerca de la mitad siente que sabe lo que viene, pero acierta lo mismo que el azar (Cleary y Claxton 2018). Lo que no se sabe: por qué a veces aparece sin ningún parecido",
+   "visual": "",
+   "score": 96,
+   "verification": "confirmada",
+   "sources_checked": [
+    "https://psychologicalscience.org/?p=142090",
+    "https://www.scientificamerican.com/article/deja-vu-found-originate-similar-scenes/"
+   ],
+   "note": "Elegido por el dueño 24/12/2026, en este orden; va antes que H14 a H25. Contar lo que la ciencia sabe y decir claro lo que no.",
+   "status": "todo",
+   "novelty": 4,
+   "added_by": "dueño 24/12/2026"
+  },
+  {
+   "rank": 5.91,
+   "lab_id": "H27",
+   "title_es": "Llorás cuando estás feliz",
+   "hook": "Best day of your life. So why are you crying?",
+   "first_frame": "",
+   "mechanism": "Expresiones dimorfas: una emoción positiva enorme sale con la señal de la opuesta; quienes las muestran parecen recuperar antes el equilibrio (Aragón 2015). Es una asociación, no una causa probada: decirlo",
+   "visual": "",
+   "score": 94,
+   "verification": "confirmada",
+   "sources_checked": [
+    "https://www.psychologicalscience.org/news/releases/tears-of-joy-may-help-us-maintain-emotional-balance.html",
+    "https://www.pubmed.gov/25626441/"
+   ],
+   "note": "Elegido por el dueño 24/12/2026, en este orden; va antes que H14 a H25. Contar lo que la ciencia sabe y decir claro lo que no.",
+   "status": "todo",
+   "novelty": 4,
+   "added_by": "dueño 24/12/2026"
+  },
+  {
+   "rank": 5.92,
+   "lab_id": "H28",
+   "title_es": "Soñaste con alguien que ya no está",
+   "hook": "They died. Last night, they talked to you.",
+   "first_frame": "",
+   "mechanism": "En 278 personas en duelo, ~58 % soñó con su ser querido; la mayoría, sueños lindos o mezclados, pocos solo perturbadores; ~60 % sintió que influyeron en su duelo (Wright 2014, encuesta a cuidadores de hospice)",
+   "visual": "",
+   "score": 97,
+   "verification": "confirmada",
+   "sources_checked": [
+    "https://pubmed.ncbi.nlm.nih.gov/23449603/",
+    "https://www.psypost.org/most-bereaved-people-dream-of-or-sense-the-deceased-study-finds-and-the-two-may-be-linked/"
+   ],
+   "note": "Elegido por el dueño 24/12/2026, en este orden; va antes que H14 a H25. Contar lo que la ciencia sabe y decir claro lo que no. SENSIBLE: con mucho respeto, sin prometer mensajes del más allá ni negarle a nadie lo que sintió. Es una encuesta, no un experimento.",
+   "status": "todo",
+   "novelty": 4,
+   "added_by": "dueño 24/12/2026"
+  },
+  {
+   "rank": 5.93,
+   "lab_id": "H29",
+   "title_es": "La última charla (lucidez terminal)",
+   "hook": "She hadn't known his name in years. Then she said it.",
+   "first_frame": "",
+   "mechanism": "Personas con demencia avanzada que recuperan claridad de golpe: en una encuesta a personal de salud, 124 casos y 97 % murió dentro de los 7 días (Batthyány y Greyson 2021). NO decir que siempre anuncia la muerte: otros estudios vieron episodios sin muerte cercana, y los casos los eligió quien respondió. El mecanismo no se conoce",
+   "visual": "",
+   "score": 98,
+   "verification": "confirmada",
+   "sources_checked": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11100277",
+    "https://med.virginia.edu/perceptual-studies/wp-content/uploads/sites/360/2021/04/terminal-lucidity-PC.pdf"
+   ],
+   "note": "Elegido por el dueño 24/12/2026, en este orden; va antes que H14 a H25. Contar lo que la ciencia sabe y decir claro lo que no. SENSIBLE: respeto total, sin asustar a familias. La escena es un caso típico, no una persona real.",
+   "status": "todo",
+   "novelty": 4,
+   "added_by": "dueño 24/12/2026"
+  },
+  {
+   "rank": 5.94,
+   "lab_id": "H30",
+   "title_es": "Un olor y volvés a tener 6 años",
+   "hook": "One smell, and you're six years old again.",
+   "first_frame": "",
+   "mechanism": "Los recuerdos que despierta un olor tienden a venir de la primera década de vida, antes que los de palabras o fotos (Willander y Larsson 2006); el olfato está muy cerca de las zonas de emoción y memoria",
+   "visual": "",
+   "score": 94,
+   "verification": "pendiente",
+   "sources_checked": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3990043",
+    "https://pubmed.ncbi.nlm.nih.gov/16892988/"
+   ],
+   "note": "Elegido por el dueño 24/12/2026, en este orden; va antes que H14 a H25. Contar lo que la ciencia sabe y decir claro lo que no. Volver a abrir la fuente antes del guion para citar cifras exactas.",
+   "status": "todo",
+   "novelty": 4,
+   "added_by": "dueño 24/12/2026"
+  },
+  {
    "rank": 6.002,
    "lab_id": "H14",
    "title_es": "¿Cerré la puerta? Cuanto más revisás, menos te acordás",
