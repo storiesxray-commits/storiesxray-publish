@@ -26,7 +26,33 @@ if __name__ == "__main__":
     sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = kw.pop("shutter", 0.5)
     sc.render.use_persistent_data = os.environ.get('XRB_PERSIST', '1') == '1'   # static meshes stay in the BVH between frames
     os.makedirs(out, exist_ok=True)
-    for f in range(f0, f1 + 1):
+    ui = getattr(M, "UI", [])                       # sharp text pass: base frames without it + a full-resolution RGBA layer (no denoiser)
+    PASS = os.environ.get("XRB_PASS", "")
+    if ui and PASS == "base":
+        for o in ui: o.hide_render = True
+    elif PASS == "ui":
+        for o in sc.objects:
+            if o.type == "LIGHT": o.hide_render = True
+            elif o.type in ("MESH", "CURVE", "FONT") and o not in ui:
+                o.is_holdout = True
+                if not o.name.startswith(getattr(M, "UI_OCCLUDERS", ("",))): o.hide_render = True      # only what can cover the text stays
+        sc.cycles.adaptive_threshold = .04; sc.cycles.adaptive_min_samples = 4
+        for m in bpy.data.materials:                      # plain emitters: same look, a third of the time
+            nt = m.node_tree if m.use_nodes else None; b = nt and nt.nodes.get("Principled BSDF"); mo = nt and nt.nodes.get("Material Output")
+            if not b or not mo or (nt.animation_data and nt.animation_data.action): continue
+            e = nt.nodes.new("ShaderNodeEmission"); e.inputs[0].default_value = b.inputs["Emission Color"].default_value; e.inputs[1].default_value = b.inputs["Emission Strength"].default_value
+            nt.links.new(e.outputs[0], mo.inputs["Surface"]); m.cycles.emission_sampling = "NONE"
+        xrb.world((0, 0, 0), 0); kw.update(transparent=True, bounces=0)
+    FR = [int(x) for x in os.environ["XRB_FRAMES"].split(",")] if os.environ.get("XRB_FRAMES") else range(f0, f1 + 1)
+    sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
+    for f in FR:
         p = f"{out}/{f:04d}.png"
         if os.path.exists(p): continue
-        sc.frame_set(f); xrb.render(p, samples=S, scale=SC, **kw)
+        sc.frame_set(f)
+        if PASS == "ui":                                  # only the part of the frame that holds text
+            from bpy_extras.object_utils import world_to_camera_view as w2c
+            from mathutils import Vector
+            Q = [w2c(sc, sc.camera, o.matrix_world @ Vector(c)) for o in ui for c in o.bound_box]; X = [q.x for q in Q if q.z > 0]; Y = [1 - q.y for q in Q if q.z > 0]; cl = lambda v: min(1.0, max(0.0, v))
+            kw["region"] = (cl(min(X) - .05), cl(min(Y) - .03), max(.02, cl(max(X) + .05)), max(.02, cl(max(Y) + .03)))
+            if kw["region"][0] >= kw["region"][2] or kw["region"][1] >= kw["region"][3]: kw["region"] = (0, 0, .02, .02)
+        xrb.render(p, samples=S, scale=SC, denoise=PASS != 'ui', **kw)

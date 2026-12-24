@@ -159,14 +159,14 @@ def only(objs_visible):
 def hide(objs, shadow=True):
     for o in objs: o.visible_camera = False; o.visible_shadow = not shadow and o.visible_shadow
 
-def render(out, samples=40, scale=1.25, transparent=False, exposure=0.0, look="AgX - Medium High Contrast", region=None, vol_step=4.0, bounces=6):
+def render(out, samples=40, scale=1.25, transparent=False, exposure=0.0, look="AgX - Medium High Contrast", region=None, vol_step=4.0, bounces=6, denoise=True):
     """region = (x0, y0, x1, y1) in 0..1 of the frame (border render for animated crops; output keeps full frame size)."""
     sc = bpy.context.scene
     sc.render.resolution_x, sc.render.resolution_y = int(round(1080 * scale)), int(round(1920 * scale)); sc.render.resolution_percentage = 100
     sc.render.film_transparent = transparent
     sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA" if transparent else "RGB"; sc.render.filepath = out
     sc.view_settings.view_transform = "AgX"; sc.view_settings.look = look; sc.view_settings.exposure = exposure
-    sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = samples; sc.cycles.use_denoising = True; sc.cycles.denoiser = "OPENIMAGEDENOISE"
+    sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = samples; sc.cycles.use_denoising = denoise; sc.cycles.denoiser = "OPENIMAGEDENOISE"
     sc.cycles.max_bounces = bounces; sc.cycles.volume_bounces = 1; sc.cycles.volume_step_rate = vol_step; sc.cycles.use_adaptive_sampling = True
     sc.cycles.use_light_tree = os.environ.get('XRB_LIGHTTREE', '0') == '1'   # xr062: many small emitters -> plain sampling is ~2x faster, same image after OIDN
     for k_ in ('denoising_prefilter:FAST', 'denoising_quality:' + os.environ.get('XRB_DNQ', 'HIGH')): setattr(sc.cycles, *k_.split(':'))
