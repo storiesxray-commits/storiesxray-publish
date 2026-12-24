@@ -71,7 +71,7 @@ def nerve(t):   # between nerve fibres, like roots at night
 SH=dict(s21=(s21,3.25),s22=(s22,2.95),s24=(s24,3.8),s10b=(s10b,3.75),s27=(s27,3.55),s31=(nerve,2.3),tt=(s28t,1))
 def tube(t,cam,aim,fov,lens,foc,sl,gw): return f([t,*cam,*aim,fov,lens,foc,sl,*gw])+'\n'
 def s09(t):   # slide along the glass while the last one settles; ends on exactly eight ("eight" = 3.0)
-    k=io(0,3.25,t); cam=mix((-4.6,1.9,-4.4),(-.45,4.5,-15.6),k); aim=mix((-2.0,1.75,.4),(-.02,2.15,.6),io(0,3.0,t)); return tube(t,cam,aim,mix(.74,.82,k),.05,np.linalg.norm(cam-np.array([-1.5+1.5*k,1.8,.3])),.42*np.exp(-t*1.1)*np.sin(t*7.5),[0]*8)
+    k=io(-.45,3.1,t)*.86+.14*np.clip(t/4.7,0,1); cam=mix((-4.6,1.9,-4.4),(-.45,4.5,-15.9),k); aim=mix((-2.0,1.75,.4),(-.02,2.15,.6),k); return tube(t,cam,aim,mix(.74,.82,k),.05,np.linalg.norm(cam-np.array([-1.5+1.5*k,1.8,.3])),.42*np.exp(-t*1.1)*np.sin(t*7.5),[0]*8)
 def s12(t):   # one after another, exactly six (0.55 .. 1.9); two stay dark
     k=io(0,3.4,t); o=[.62,1.5,None,.84,1.72,1.06,None,1.28]; g=[0 if a is None else ss(a,a+.42,t)*(1+.10*np.sin(t*2.6+i)) for i,a in enumerate(o)]; cam=mix((-.45,4.5,-15.6),(-.75,4.4,-14.9),k); return tube(t+4,cam,(-.02,2.15,.6),.82,.05,float(np.linalg.norm(cam-np.array([0,1.8,.7]))),0,g)
 SH.update(s09=(s09,4.75),s12=(s12,3.55))

@@ -52,8 +52,8 @@ def s02():
 def s29():
     A=[grade(f,'now') for f in vid(f'{W0}/m29.mp4')]; X=[f for f in vid(f'{W0}/m29_x.mp4')]; P=np.load(f'{W0}/m29_p.npy'); BR=cv2.imread(f'{FL}/b_020.png',-1).astype(np.float32)
     for i,(f,x) in enumerate(zip(A,X)):
-        t=i/30; x=cool(x); (ex,ey),(mx,my)=P[i,:2],P[i,2:4]; L=np.hypot(mx-ex,my-ey); an=np.degrees(np.arctan2(mx-ex,my-ey)); s=L*3.05/400; T=cv2.getRotationMatrix2D((240,232),-an*-1.,s); T[:,2]+=np.float32([ex-(mx-ex)*.80,ey-(my-ey)*.80])-np.float32([240,232]); w=cv2.warpAffine(BR,T,(W,H),flags=cv2.INTER_CUBIC); a=np.clip(w[...,3:]/255,0,1)*(1-ss(ey+(my-ey)*.05,ey+(my-ey)*.45,yy))[...,None]; x=np.clip(x*(1-.80*a)+w[...,:3].clip(0,255)*a*.86,0,255).astype(np.uint8)
-        q=(ex-(mx-ex)*.75+L*.35,ey-(my-ey)*.70); x=light(x,q,34*(1+.12*np.sin(t*9)),1.5*ss(1.0,1.35,t)); y=-60+1250*io(.55,1.35,t); band=(yy<y)&(yy>-1); o=np.where(band[...,None],x,f) if y>0 else f; o=scanline(o,y,ss(-40,60,y)*(1-ss(1000,1180,y))) if y>-50 else o
+        t=i/30; x=cool(x); (ex,ey),(mx,my)=P[i,:2],P[i,2:4]; L=np.hypot(mx-ex,my-ey); an=np.degrees(np.arctan2(mx-ex,my-ey)); s=L*2.02/451; T=cv2.getRotationMatrix2D((232,230),-an*-1.,s); T[:,2]+=np.float32([ex-(mx-ex)*.90,ey-(my-ey)*.90])-np.float32([232,230]); w=cv2.warpAffine(BR,T,(W,H),flags=cv2.INTER_CUBIC); a=np.clip(w[...,3:]/255,0,1)*(1-ss(ey-(my-ey)*.10,ey+(my-ey)*.12,yy))[...,None]; x0=x.astype(np.float32); x=np.clip(x0*(1-.80*a)+w[...,:3].clip(0,255)*a*.80+np.clip(x0-120,0,255)*a*.9,0,255).astype(np.uint8)
+        q=(ex-(mx-ex)*.95+L*.38,ey-(my-ey)*.95); g_=float(ss(1.0,1.35,t)); m_=np.exp(-((xx-q[0])**2+(yy-q[1])**2)/(2*30.**2))[...,None]*g_; x=np.clip(x*(1-.92*m_)+np.float32([200,240,60])*m_*.95,0,255).astype(np.uint8); x=light(x,q,30*(1+.12*np.sin(t*9)),.55*g_); y=-60+1250*io(.55,1.35,t); band=(yy<y)&(yy>-1); o=np.where(band[...,None],x,f) if y>0 else f; o=scanline(o,y,ss(-40,60,y)*(1-ss(1000,1180,y))) if y>-50 else o
         if y>0: e=np.clip((yy-(y-150))/150,0,1)[...,None]*float(ss(1000,1180,y)); o=np.where((yy<y)[...,None],(x*(1-e)+f*e),o).astype(np.uint8)
         k=1+.95*io(1.35,2.1,t); yield cv2.warpAffine(o,cv2.getRotationMatrix2D((float(q[0]),float(q[1])),0,k),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
 def s05r():   # the hand slides away; the mint line opens the belly: baby, cord, placenta
@@ -93,12 +93,12 @@ def s15():   # down over her own skin: the light pulses, small pale ones under t
         t=i/30; y=lerpK([(0,1560),(.5,1500),(1.0,1130),(1.5,800),(2.0,560),(2.6,470)],t)[0]; p=np.array([float(lerpK([(0,430),(1.5,415),(1.95,250),(2.6,320)],t)[0]),y+45]); f=light(f,p,46,(.95+.22*np.sin(t*6.3))*ss(.05,.4,t))
         for k in range(5): an=k*1.26+.4; r=520*(1-.62*io(.5,2.5,t+k*.06))+30*np.sin(k*2+t*2); q=p+(np.cos(an)*r*.8,np.sin(an)*r*.62); f=light(f,q,27,.34*ss(.5+.08*k,1.0+.08*k,t),np.float32([225,238,255])/255)
         yield f
-def incell(plate,src,a,d,crop,R,z=(1.,1.06)):   # a real take living inside a glowing cell, bent by its curve
+def incell(plate,src,a,d,crop,R,z=(1.,1.06),cy=860):   # a real take living inside a glowing cell, bent by its curve
     B=[f for f in read(plate,0,d,(0,0,1080))]; A=then(src,a,d,crop,z); r=np.hypot(xx-540,yy-960)
     for i,(b,f) in enumerate(zip(B,A)):
-        t=i/30; q=r/R; k=1/(1+.22*np.clip(q,0,1)**3); mx=(540+(xx-540)*1.0/k*.86).astype(np.float32); my=(860+(yy-960)/k*.86).astype(np.float32); g=cv2.remap(f,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT); m=(ss(1.0,.80,q)*float(ss(.0,.5,t)))[...,None]; tint=g.astype(np.float32)*np.float32([.93,1.0,.86])+np.float32([14,18,5]); o=b.astype(np.float32); sp=np.clip(o-150,0,255)*.5; o=o*(1-m*.90)+tint*m*.95+sp*m; yield np.clip(o,0,255).astype(np.uint8)
-def s18(): yield from incell(f'{FL}/s18.mp4',HAT,2.1,2.9,(395,20,560),545)
-def s31(): yield from incell(f'{FL}/s31.mp4',HUG,2.55,2.25,(330,0,608),490)
+        t=i/30; q=r/R; k=1/(1+.22*np.clip(q,0,1)**3); mx=(540+(xx-540)*1.0/k*.86).astype(np.float32); my=(cy+(yy-960)/k*.86).astype(np.float32); g=cv2.remap(f,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT); m=(ss(1.0,.80,q)*float(ss(.0,.5,t)))[...,None]; tint=g.astype(np.float32)*np.float32([1.08,1.18,1.06])+np.float32([16,20,8]); o=b.astype(np.float32); sp=np.clip(o-150,0,255)*.5; o=o*(1-m*.90)+tint*m*.95+sp*m; yield np.clip(o,0,255).astype(np.uint8)
+def s18(): yield from incell(f'{FL}/s18.mp4',HAT,2.1,2.9,(485,20,560),545)
+def s31(): yield from incell(f'{FL}/s31.mp4',HUG,2.55,2.25,(330,0,608),490,cy=560)
 def s25():   # the scan reaches her chest, slows and gives up; she stays there, thinking, under the channel name
     A=then(THINK,11.35,6.65,lambda u:(float(lerpK([(0,1130),(.10,1240),(.24,1080),(.45,1050),(.75,1130),(1,1090)],u)[0]),0,608),(1.,1.05)); P=track(A,(560,1330),200)
     for i,f in enumerate(A):

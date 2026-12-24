@@ -30,11 +30,11 @@ put(cloth(.7), 13.8, .012); put(zap(.95), 13.85, .012); put(sweep(300, 760, .95)
 for k in range(5): put(bubble(300 + 40 * k), 15.45 + .16 * k, .014, pan=-.3 + .15 * k)
 put(whoosh(.7), 16.2, .012); put(blood(2.2), 16.6, .045, -.35); put(blood(2.2), 16.6, .045, .35)
 # 6. one slips across
-put(blood(4.3), 18.72, .034); put(fibre(.5), 19.75, .012); put(squash(), 20.9, .030); put(squash(), 21.45, .024); put(his(1.8), 22.12, .034); put(whoosh(.6), 22.35, .008)
+put(blood(4.3), 18.72, .034); put(fibre(.5), 19.75, .012); put(squash(), 20.9, .030); put(squash(), 21.45, .009); put(his(1.8), 22.45, .024); put(whoosh(.6), 22.35, .008)
 # 7. he goes up into the light, and comes back
 put(cloth(.5), 23.0, .016); put(whoosh(.9), 24.7, .010); put(cloth(.6), 25.5, .014); put(warm(3.4), 22.95, .012)
 # 8. some stay
-put(blood(1.6), 26.42, .055); put(whoosh(.9), 26.4, .014); put(thump(70, .25), 27.12, .050); put(his(1.3), 27.15, .034)
+put(blood(1.6), 26.42, .036); put(whoosh(.9), 26.2, .007); put(thump(70, .25), 27.12, .050); put(his(1.3), 27.15, .034)
 # 9. eight tubes: glass, liquid settling
 put(warm(4.8), 27.95, .006); put(glass(), 28.0, .010, -.3); put(trickle(1.4), 28.0, .010)
 for k in range(8): put(glass(), 28.5 + .30 * k, .006 + .0008 * k, pan=-.4 + .11 * k)
@@ -72,7 +72,7 @@ for k in range(16): put(lp(thump(150, .10), 700), 63.8 + k / 3.2 * .625, .040)
 for k in range(10): put(beatm(), 66.88 + .6 * k, .13)
 put(whoosh(1.2), 68.6, .010)
 for k in range(8): put(his(.7, (880., 987.77, 1108.73, 1318.5)[k % 4]), 68.95 + .11 * k, .010, pan=-.4 + .1 * k)
-put(squash(), 71.3, .018); put(his(1.6), 71.9, .026)
+put(squash(), 71.3, .009); put(his(1.6), 72.6, .014)
 # 23. fixing her?
 put(cloth(.4), 73.2, .010); put(breath(.8), 74.5, .012); clock(73.1, 75.1, .007)
 # 24. the opposite: the same heart limps, the notes sink
