@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "24/12: remake in HyperFrames. treatment.json (director agent) PASS. Next: stills of s14 (X-ray rock) and s09 (chat gap), then all \"ours\" shots, then footage once the stock sites are reachable. Delete shotplan.json, render_queue.sh, encode_clips.sh and the Blender index.html when the new composition starts. Never show \"100 %\" as measured data.",
+ "hold_reason": "24/12: remake in HyperFrames. treatment.json (director agent) PASS. Done 24/12: s14 (hyperframes/rock.js) and s09 (hyperframes/gap.js), ray-marched in WebGL2 as pure functions of time, test stills in tests/ (still images only, motion not reviewed). Next:  all \"ours\" shots, then footage once the stock sites are reachable. Delete shotplan.json, render_queue.sh, encode_clips.sh and the Blender index.html when the new composition starts. Never show \"100 %\" as measured data.",
  "title": "Being left on read can stress you more than a no",
  "thumb_time": 44.6,
  "experiment": {
