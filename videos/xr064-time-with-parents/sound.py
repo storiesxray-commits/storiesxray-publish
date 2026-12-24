@@ -2,7 +2,7 @@
 # days like ten notes. Music stays out of the central question and falls silent just before 'end'.
 _put = put
 def put(x, t, g=1.0, pan=0.0): _put(x, t, g * 1.5, pan)
-MUSIC.update(tension_start=6.7, tension_len=38.0, resolve=50.3, dip=52.95, dip_w=0.4, gain=1.35, sfx_duck=1.0, sting_gain=0.6,
+MUSIC.update(tension_start=6.7, tension_len=38.0, resolve=50.3, dip=52.95, dip_w=0.4, gain=1.15, sfx_duck=1.0, sting_gain=0.6,
              motif=dict(start=0.0, bpm=60, minor=[220.0, 329.63, 440.0, 523.25, 440.0, 329.63], major=[220.0, 329.63, 440.0, 554.37, 659.25, 554.37], gain=0.22))
 def night(d): t = t_(d); return (lp(rng.standard_normal(len(t)), 420, 3) * 2.4 + bp(rng.standard_normal(len(t)), 700, 1900) * .10) * env(d, .25, .3) * (1 + .25 * np.sin(2 * np.pi * .23 * t))
 def flame(d): t = t_(d); x = bp(rng.standard_normal(len(t)), 900, 4200) * .10; k = rng.integers(0, len(t), int(d * 16)); c = np.zeros(len(t)); c[k] = rng.random(len(k)); return (x + hp(np.convolve(c, np.exp(-np.arange(240) / 28.), "same"), 1200) * .9) * env(d, .05, .2)
@@ -14,7 +14,7 @@ def ring(): t = t_(1.25); return (np.sin(2 * np.pi * 440 * t) + np.sin(2 * np.pi
 def sea(d): t = t_(d); return bp(rng.standard_normal(len(t)), 180, 1500) * env(d, .8, .5) * (.55 + .45 * np.sin(2 * np.pi * .31 * t - 1.2))
 P5 = [440.0, 523.25, 587.33, 659.25, 783.99, 880.0]
 # 1. her window: flames behind the glass, the night opens as the camera leaves
-put(thump(46, .6), 0, .10); put(note(440), .02, .016); put(flame(2.2), 0, .030); put(night(3.7), 0, .009); put(whoosh(1.5), 1.15, .006); put(whoosh(.9), 2.8, .005)
+put(thump(46, .6), 0, .10); put(note(440), .02, .016); put(flame(2.2), 0, .030); put(night(3.7), 0, .009); put(whoosh(1.5), 1.15, .006); put(whoosh(.7), 3.0, .004)
 # 2. Jess: sofa, cloth
 put(cloth(), 3.68, .012); put(night(3.0), 3.65, .003); put(cloth(.5), 5.2, .006)
 # 3. the full tower: a warm chord made of windows

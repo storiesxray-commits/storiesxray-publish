@@ -57,7 +57,7 @@
         prev: { line: "focus", key: "pop", big: "stack", num: "tick" },
         fx: { "4.5": { num: "drop" }, "45": { num: "drop" }, "26": { num: "drop" }, "15": { num: "drop" }, "10": { num: "drop" }, "30": { num: "drop" } } });
       // the lit towers are bright behind the caption: the top of the picture is graded down there, softly
-      X.life((t) => { document.getElementById("subs").style.opacity = (1 - X.sm(55.36, 55.48, t)).toFixed(3); const k = Math.max(X.sm(9.3, 10.0, t) * (1 - X.sm(11.35, 11.45, t)), t >= 13.2 && t < 14.9 ? 1 - .5 * X.sm(14.2, 14.8, t) : 0, X.sm(22.3, 22.9, t) * (1 - X.sm(24.0, 24.6, t)) * .8, t >= 33.6 && t < 39.3 ? .8 * X.sm(33.6, 34.4, t) : 0, t >= 43.6 && t < 48.25 ? .7 * X.sm(43.6, 44.2, t) : 0, X.sm(52.7, 53.3, t) * (t < 53.8 ? .45 : 0), t >= 53.8 && t < 55.5 ? .45 : 0); document.getElementById("shade").style.opacity = k.toFixed(3); });
+      X.life((t) => { document.getElementById("subs").style.opacity = (1 - X.sm(55.36, 55.48, t)).toFixed(3); const k = Math.max(X.sm(9.3, 10.0, t) * (1 - X.sm(11.35, 11.45, t)), t >= 13.2 && t < 14.9 ? 1 - .5 * X.sm(14.2, 14.8, t) : 0, X.sm(22.3, 22.9, t) * (1 - X.sm(24.0, 24.6, t)) * .8, t >= 33.6 && t < 39.3 ? .8 * X.sm(33.6, 34.4, t) : 0, t >= 43.6 && t < 48.25 ? .7 * X.sm(43.6, 44.2, t) : 0, t >= 51.5 && t < 53.8 ? .45 : 0, t >= 53.8 && t < 55.5 ? .45 : 0); document.getElementById("shade").style.opacity = k.toFixed(3); });
       const tl = gsap.timeline({ paused: true }), clock = { t: 0 };
       tl.to(clock, { t: 57.95, duration: 57.95, ease: "none", onUpdate: () => X.tick(clock.t) }, 0); X.tick(0);
       window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;

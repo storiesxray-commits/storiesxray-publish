@@ -66,7 +66,7 @@ def frame(k,t):
         k_=sm(49.86,50.10,t); x=x*(1-k_)+stv*k_
         line=-60+(W+160)*sm(48.62,49.30,t); m=np.clip((line-xx)/3+.5,0,1)[...,None]; out=real*(1-m)+x*m; d=(xx-line)[...,None]; out=out+np.exp(-(d/5)**2)*np.float32([219,232,134])*1.1+np.exp(-np.abs(d)/38)*np.float32([110,116,60])*.5; return np.clip(out,0,255).astype(np.uint8)
     if k=='R20':
-        w=1800; z=W/w; y0=H-2160*z; e=1-sm(53.8,54.35,t); M=np.float32([[z,0,W/2-1520*z+60*e],[0,z,y0+10+420*e**1.5]])
+        w=1800; z=W/w; y0=H-2160*z; e=1-(lambda q:1-(1-q)**3)(np.clip((t-53.78)/.62,0,1)); M=np.float32([[z,0,W/2-1520*z+60*e],[0,z,y0+10+1330*e]])
         fs=cv2.GaussianBlur(f,(0,0),.8); c=cv2.warpAffine(fs,M,(W,H),flags=cv2.INTER_AREA,borderValue=(0,0,0)); inb=cv2.warpAffine(np.ones(f.shape[:2],np.uint8)*255,M,(W,H)).astype(np.float32)/255
         b_,g_,r_=[q.astype(np.float32) for q in cv2.split(c)]; gk=np.clip((g_-np.maximum(r_,b_)-14)/48,0,1); al=(1-gk)*inb; bk=blue(c); c2=SC.despill(c)
         if k not in QS:                                    # corners of the blue screen on the source frames, smoothed

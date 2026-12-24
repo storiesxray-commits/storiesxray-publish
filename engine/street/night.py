@@ -18,8 +18,8 @@ while True:
         kx,ky=ox(1560),oy(1700); sat=(L[...,2]-L[...,0])/(L[...,2]+.02); ed=np.clip((.985-cv2.GaussianBlur(m,(0,0),13))/.04,0,1); m=m*(1-ed*np.clip((Y-.20)/.12,0,1)*np.clip((.22-sat)/.08,0,1)*(yy<600)); keep=np.maximum(cv2.GaussianBlur(m,(0,0),2.2),cb)
         d2=((xx-kx)/w)**2*.75+((yy-ky)/h)**2; key=1.25/(1+d2*5.2); hal=np.exp(-(((xx-kx)/250)**2+((yy-ky)/150)**2)); wall=.035+.50*hal+.10*np.exp(-d2*9)
         warm=np.float32([.40,.70,1.02]); per=L*(key[...,None]*warm+.10*np.float32([.8,.88,1.])); per=per*(1-.35*cb[...,None])
-        soft=.4*L+.6*cv2.GaussianBlur(L,(0,0),9); bg=(soft*(1-hal[...,None])+L*hal[...,None])*wall[...,None]*np.float32([.42,.72,1.05])
-        o=per*keep[...,None]+bg*(1-keep[...,None]); fl=np.clip((Y-.80)/.14,0,1)*np.clip(1-((xx-kx)/215)**8,0,1)*((yy>oy(1555))&(yy<oy(1880))); fl=cv2.GaussianBlur(fl.astype(np.float32),(0,0),1.); o=o*(1-fl[...,None])+fl[...,None]*L*np.float32([.62,.86,1.0])*1.05
+        soft=.4*L+.6*cv2.GaussianBlur(L,(0,0),9); Lc=L*np.minimum(1,.42/(Y[...,None]+1e-3)); soft=np.minimum(soft,.62); bg=(soft*(1-hal[...,None])+Lc*hal[...,None])*wall[...,None]*np.float32([.42,.72,1.05])
+        o=per*keep[...,None]+bg*(1-keep[...,None]); fl=np.clip((Y-.80)/.14,0,1)*np.clip(1-((xx-kx)/170)**12,0,1)*((yy>oy(1555))&(yy<oy(1880))); fl=cv2.GaussianBlur(fl.astype(np.float32),(0,0),1.); o=o*(1-fl[...,None])+fl[...,None]*L*np.float32([.62,.86,1.0])*1.05
     else:
         d2=((xx-w*.75)/w)**2*.9+((yy-h*.12)/h)**2; key=1.05/(1+d2*2.6); per=L*(key[...,None]*np.float32([.42,.70,1.04])+.07); bg=(.5*L+.5*cv2.GaussianBlur(L,(0,0),10))*(key[...,None]*.42*np.float32([.36,.66,1.04])+.01); o=per*m[...,None]+bg*(1-m[...,None])
     n+=1; o=np.clip(o,0,1)**(1/2.0)*255; cv2.imwrite(f'{out}/r{n:04d}.ppm',o.astype(np.uint8))
