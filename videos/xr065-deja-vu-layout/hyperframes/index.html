@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/lib.js"></script>
+    <style>
+      @font-face { font-family: "SGr"; src: url("assets/fonts/SpaceGrotesk-700.ttf"); font-weight: 700; }
+      @font-face { font-family: "SGr"; src: url("assets/fonts/SpaceGrotesk-500.ttf"); font-weight: 500; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #030405; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+      video.shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 60%, rgba(0,0,0,.36) 100%); }
+      #foot { position: absolute; left: 0; bottom: 0; width: 1080px; height: 860px; z-index: 28; background: linear-gradient(rgba(3,5,9,0), rgba(3,5,9,.52) 42%, rgba(3,5,9,.60)); }
+      #head { position: absolute; left: 0; top: 0; width: 1080px; height: 700px; z-index: 28; background: linear-gradient(rgba(3,5,9,.55), rgba(3,5,9,.40) 55%, rgba(3,5,9,0)); }
+      .c2l { text-wrap: balance; left: 50px !important; width: 980px !important; }
+      html.clean #subs { opacity: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="119.595" data-width="1080" data-height="1920">
+      <div id="clips"></div>
+      <audio id="mix" class="clip" data-start="0" data-duration="119.595" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="foot"></div><div id="head"></div><div id="vig"></div>
+      <div id="subs"></div>
+    </div>
+    <script>
+      const X = window.XR, sm = X.sm, D = 119.595, $ = (i) => document.getElementById(i), S = window.SHOTS.map((s) => [s.id, s.start, Math.min(s.end, D)]);
+      $("clips").outerHTML = S.map(([id, a, b], i) => `<div class="cam" id="c${id}" style="z-index:${1 + i % 19}"><video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${a}" data-duration="${(b - a + (i < S.length - 1 ? .02 : 0)).toFixed(3)}" data-track-index="${3 + i % 2}"></video></div>`).join("");
+      if (window.TIMING_FULL) TIMING_FULL.sentences[0].words[0].s = -0.3;   // frame 0 reads without sound
+      const at = (t) => (S.find((x) => t >= x[1] - .001 && t < x[2]) || S[S.length - 1])[0], TOP = new Set(["s19", "s39"]), DARKFOOT = new Set(["s09", "s13", "s14", "s16", "s17", "s21", "s22", "s23", "s24", "s34", "s35", "s36", "s37", "s08", "s10", "s17a", "s06"]);
+      X.captions2({ seed: "xr065-deja-vu-layout", size: 80, chars: 24, lockPos: true, cuts: S.map((x) => x[1]),
+        pos: (t) => (TOP.has(at(t)) ? "top" : "bottom"),
+        show: { percent: "", "27": "27%", "17.": "17%", "17": "17%" },
+        keys: ["before", "déjà", "vu", "vu.", "old", "next", "aquarium", "waiting", "alike", "layout", "skeleton", "couch", "shape", "memory", "turns", "left", "right", "half", "guessed", "future", "nobody", "where"], big: ["KNOW", "skeleton."],
+        look: { line: "mask", key: "ink", key2: "lift", big: "grow", num: "count", exit: "up" } });
+      X.life((t) => {
+        for (const [id, a, b] of S) $("c" + id).style.opacity = t >= a - .001 && t < b ? 1 : 0;
+        const id = at(t); $("head").style.opacity = TOP.has(id) ? 1 : 0; $("foot").style.opacity = TOP.has(id) ? 0 : DARKFOOT.has(id) ? .45 : 1;
+      });
+      const tl = gsap.timeline({ paused: true }), clock = { t: 0 };
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
+      window.__timelines["main"] = tl; X.tick(0); tl.seek(0);
+    </script>
+  </body>
+</html>

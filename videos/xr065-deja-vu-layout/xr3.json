@@ -1,0 +1,1078 @@
+{
+ "_doc": "System 3.0 production record",
+ "idea_id": "H26",
+ "topic": "Déjà vu from a forgotten layout",
+ "central_question": "Why does a new place feel like you've been there?",
+ "duration_estimated_s": 114,
+ "duration_real_s": 119.595,
+ "hook_lab": {
+  "chosen": "You've been here before.",
+  "why": "Four words everyone has felt, denied by the next three. The picture says it alone: his X-ray is already there.",
+  "hooks": [
+   {
+    "text": "You've been here before.",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "This room is lying to you.",
+    "architecture": "unsettling_reveal"
+   },
+   {
+    "text": "Why does a new place feel old?",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "Your brain just recognised a sofa.",
+    "architecture": "impossible_claim"
+   },
+   {
+    "text": "Half of them were sure. All guessing.",
+    "architecture": "surprising_probability"
+   },
+   {
+    "text": "Two rooms. One skeleton.",
+    "architecture": "visual_demo"
+   },
+   {
+    "text": "Déjà vu was built in a lab.",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "You remember the room, not the memory.",
+    "architecture": "paradox"
+   },
+   {
+    "text": "Look at this waiting room. Now the aquarium.",
+    "architecture": "instant_experiment"
+   },
+   {
+    "text": "What if déjà vu is furniture?",
+    "architecture": "perspective_shift"
+   },
+   {
+    "text": "You didn't see the future. You saw a couch.",
+    "architecture": "emotional_inversion"
+   },
+   {
+    "text": "Someone rebuilt a memory you lost.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "It happened again, didn't it?",
+    "architecture": "childhood_identification"
+   },
+   {
+    "text": "Every place you forgot is still in there.",
+    "architecture": "existential_question"
+   },
+   {
+    "text": "Turn left. You knew that, right?",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "27 beats 17, and that explains a shiver.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "The feeling of a memory with no memory.",
+    "architecture": "creepy_phenomenon"
+   },
+   {
+    "text": "Nobody can explain every déjà vu.",
+    "architecture": "documented_mystery"
+   },
+   {
+    "text": "A headset can give you déjà vu.",
+    "architecture": "tech_reveal"
+   },
+   {
+    "text": "You will swear you knew this ending.",
+    "architecture": "future_anticipation"
+   },
+   {
+    "text": "Your double got here first.",
+    "architecture": "new:double"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "a young man looks around; his own glowing X-ray already stands beside him",
+  "verbal": "You've been here before.",
+  "audio": "a big empty hall, a step, one low note that starts backwards",
+  "emotional": "unease: something about him was here first",
+  "cognitive": "that is him, twice",
+  "motion": "both heads turning, the X-ray a moment ahead"
+ },
+ "windows": {
+  "0-0.3": "a face and its luminous double",
+  "0.3-1": "the sentence addresses the viewer",
+  "1-2": "'Except you haven't': he is alone in the wide shot",
+  "2-3": "the contradiction is complete",
+  "3-5": "he KNOWS this moment",
+  "first_reward_s": 3.4
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "Why does a new place feel old?",
+   "open_s": 1.6,
+   "close_s": 102.93,
+   "promise": "Except you haven't",
+   "reward": "you may have seen this layout before and can't say where"
+  },
+  {
+   "id": "L1",
+   "type": "conceptual",
+   "question": "What do an aquarium and a waiting room share?",
+   "open_s": 27.67,
+   "close_s": 35.67,
+   "promise": "Those look nothing alike",
+   "reward": "the layout: every tank is a couch"
+  },
+  {
+   "id": "L2",
+   "type": "micro",
+   "question": "Which way?",
+   "open_s": 84.13,
+   "close_s": 96.43,
+   "promise": "Left, or right?",
+   "reward": "no better than guessing"
+  },
+  {
+   "id": "L3",
+   "type": "emotional",
+   "question": "Did he really know what was coming?",
+   "open_s": 66.6,
+   "close_s": 99.43,
+   "promise": "But I still knew what was COMING",
+   "reward": "the X-ray goes back into his body"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": [
+    0,
+    1,
+    3,
+    5,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14
+   ],
+   "claim": "In a VR study people looked around many places (one was an aquarium) and later stood in new places, some with the same layout; matching layouts gave more déjà vu even when the first place was not recalled: 27 percent of the time versus 17.",
+   "source_url": "https://cdn2.psychologytoday.com/assets/2024-01/Cleary%20et%20al.%20(2012)%20C%26C.pdf",
+   "evidence": "Exp. 1, 24 students, eMagin headset; study scene AQUARIUM and test scene doctor's reception with couches in the same positions; recall failed for 59 % of scenes ('often'); déjà vu with recall failure .27 similar vs .17 non-similar, t(23)=3.87, p=.001",
+   "study_type": "lab experiment",
+   "quality": "high",
+   "limitations": "students, self-report, scenes made with one software",
+   "interpretation": "layout alone can raise déjà vu",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": [
+    16,
+    25
+   ],
+   "claim": "The brain may recognise the shape of a place without recalling which place it was.",
+   "source_url": "https://www.psychologicalscience.org/news/releases/deja-vu-may-feel-like-a-premonition-but-its-not.html",
+   "evidence": "'the brain recognizes a similarity to an earlier scene without the memory being consciously recalled'",
+   "study_type": "authors' explanation",
+   "quality": "medium",
+   "limitations": "said with 'may'",
+   "interpretation": "familiarity without recollection",
+   "epistemic": "TEORÍA CIENTÍFICA",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": [
+    4,
+    17,
+    19,
+    20,
+    21,
+    23,
+    24
+   ],
+   "claim": "In a second study people watched tours with turns, then new tours with the same turns, stopped before the last one; about half strongly felt they knew during déjà vu, and they were no more accurate than guessing.",
+   "source_url": "https://www.sciencedaily.com/releases/2018/03/180301125046.htm",
+   "evidence": "'About half the respondents felt a strong premonition during déjà vu', no more likely to recall the correct turn than if they had chosen randomly",
+   "study_type": "lab experiment",
+   "quality": "high",
+   "limitations": "video tours, not daily life",
+   "interpretation": "the feeling of prediction is an illusion",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "line": [
+    27
+   ],
+   "claim": "The cause of every déjà vu is not known; layout is one tested cause.",
+   "source_url": "https://kids.frontiersin.org/articles/10.3389/frym.2015.00001",
+   "evidence": "'is also still a mystery'",
+   "study_type": "review for the public",
+   "quality": "medium",
+   "limitations": "it is a general statement",
+   "interpretation": "honest limit",
+   "epistemic": "INCÓGNITA ABIERTA",
+   "confidence": "high",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0.0,
+   "t1": 1.6,
+   "sees": "Sam looks around a hall he does not know; his own X-ray is already standing beside him, a moment ahead",
+   "hears": "You've been here before.",
+   "understands": "Sam looks around a hall he does not know; his own X-ray is already standing beside him, a moment ahead",
+   "open_question": "how could he have been here?",
+   "new_info": "You've been here before.",
+   "emotion": "unease",
+   "visual_aid": "Sam looks around a hall he does not know; his own X-ray is already standing beside him, a moment ahead",
+   "device": "real footage + our X-ray",
+   "exit_risk": "low",
+   "reward": "Sam looks around a hall he does not know"
+  },
+  {
+   "t0": 1.6,
+   "t1": 3.0,
+   "sees": "the same hall, wide: he is alone, looking up at the walls",
+   "hears": "Except you haven't.",
+   "understands": "the same hall, wide",
+   "open_question": "then why does it feel like it?",
+   "new_info": "Except you haven't.",
+   "emotion": "contradiction",
+   "visual_aid": "the same hall, wide: he is alone, looking up at the walls",
+   "device": "real footage",
+   "exit_risk": "low",
+   "reward": "the same hall, wide: he is alone, looking up at the walls"
+  },
+  {
+   "t0": 3.0,
+   "t1": 6.2,
+   "sees": "from behind in a tiled corridor, he snaps his head to the side on KNOW",
+   "hears": "Wait. I KNOW this moment.",
+   "understands": "from behind in a tiled corridor, he snaps his head to the side on KNOW",
+   "open_question": "what did he recognise?",
+   "new_info": "Wait. I KNOW this moment.",
+   "emotion": "recognition",
+   "visual_aid": "from behind in a tiled corridor, he snaps his head to the side on KNOW",
+   "device": "real footage",
+   "exit_risk": "low",
+   "reward": "from behind in a tiled corridor, he snaps his head to the side on KNOW"
+  },
+  {
+   "t0": 6.2,
+   "t1": 8.31,
+   "sees": "a brand-new empty room; on 'old', X-ray furniture fades in on the bare floor",
+   "hears": "That's déjà vu. A brand-new place that feels old.",
+   "understands": "a brand-new empty room; on 'old', X-ray furniture fades in on the bare floor",
+   "open_question": "where does the old feeling come from?",
+   "new_info": "That's déjà vu. A brand-new place that feels old.",
+   "emotion": "recognition",
+   "visual_aid": "a brand-new empty room; on 'old', X-ray furniture fades in on the bare floor",
+   "device": "real footage + our X-ray",
+   "exit_risk": "low",
+   "reward": "a brand-new empty room"
+  },
+  {
+   "t0": 8.31,
+   "t1": 10.43,
+   "sees": "a brand-new empty room; on 'old', X-ray furniture fades in on the bare floor",
+   "hears": "That's déjà vu. A brand-new place that feels old.",
+   "understands": "a brand-new empty room; on 'old', X-ray furniture fades in on the bare floor",
+   "open_question": "where does the old feeling come from?",
+   "new_info": "That's déjà vu. A brand-new place that feels old.",
+   "emotion": "recognition",
+   "visual_aid": "a brand-new empty room; on 'old', X-ray furniture fades in on the bare floor",
+   "device": "real footage + our X-ray",
+   "exit_risk": "low",
+   "reward": "a brand-new empty room"
+  },
+  {
+   "t0": 10.43,
+   "t1": 13.0,
+   "sees": "his X-ray leaves his body and turns first; he does the same a moment later",
+   "hears": "And I can tell what happens next!",
+   "understands": "his X-ray leaves his body and turns first; he does the same a moment later",
+   "open_question": "can he really tell?",
+   "new_info": "And I can tell what happens next!",
+   "emotion": "thrill",
+   "visual_aid": "his X-ray leaves his body and turns first; he does the same a moment later",
+   "device": "real footage + our X-ray",
+   "exit_risk": "low",
+   "reward": "his X-ray leaves his body and turns first"
+  },
+  {
+   "t0": 13.0,
+   "t1": 14.98,
+   "sees": "a mint floor grid; walls and a doorway rise out of it: a place being built",
+   "hears": "So scientists found a way to cause that feeling.",
+   "understands": "a mint floor grid; walls and a doorway rise out of it",
+   "open_question": "how?",
+   "new_info": "So scientists found a way to cause that feeling.",
+   "emotion": "curiosity",
+   "visual_aid": "a mint floor grid; walls and a doorway rise out of it: a place being built",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "a mint floor grid"
+  },
+  {
+   "t0": 14.98,
+   "t1": 16.97,
+   "sees": "a mint floor grid; walls and a doorway rise out of it: a place being built",
+   "hears": "So scientists found a way to cause that feeling.",
+   "understands": "a mint floor grid; walls and a doorway rise out of it",
+   "open_question": "how?",
+   "new_info": "So scientists found a way to cause that feeling.",
+   "emotion": "curiosity",
+   "visual_aid": "a mint floor grid; walls and a doorway rise out of it: a place being built",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "a mint floor grid"
+  },
+  {
+   "t0": 16.97,
+   "t1": 18.5,
+   "sees": "a volunteer settles a headset over his eyes",
+   "hears": "With virtual reality.",
+   "understands": "a volunteer settles a headset over his eyes",
+   "open_question": "what will he see?",
+   "new_info": "With virtual reality.",
+   "emotion": "curiosity",
+   "visual_aid": "a volunteer settles a headset over his eyes",
+   "device": "real footage",
+   "exit_risk": "low",
+   "reward": "a volunteer settles a headset over his eyes"
+  },
+  {
+   "t0": 18.5,
+   "t1": 19.37,
+   "sees": "the headset from the side, his head turning",
+   "hears": "People looked around",
+   "understands": "the headset from the side, his head turning",
+   "open_question": "which places?",
+   "new_info": "People looked around",
+   "emotion": "curiosity",
+   "visual_aid": "the headset from the side, his head turning",
+   "device": "real footage",
+   "exit_risk": "low",
+   "reward": "the headset from the side, his head turning"
+  },
+  {
+   "t0": 19.37,
+   "t1": 21.26,
+   "sees": "walking into a blue aquarium hall: five long tanks with fish, ripples on the ceiling",
+   "hears": "a lot of places. One was an aquarium.",
+   "understands": "walking into a blue aquarium hall",
+   "open_question": "what is special about it?",
+   "new_info": "a lot of places. One was an aquarium.",
+   "emotion": "wonder",
+   "visual_aid": "walking into a blue aquarium hall: five long tanks with fish, ripples on the ceiling",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "walking into a blue aquarium hall: five long tanks with fish, ripples on the ceiling"
+  },
+  {
+   "t0": 21.26,
+   "t1": 23.14,
+   "sees": "walking into a blue aquarium hall: five long tanks with fish, ripples on the ceiling",
+   "hears": "a lot of places. One was an aquarium.",
+   "understands": "walking into a blue aquarium hall",
+   "open_question": "what is special about it?",
+   "new_info": "a lot of places. One was an aquarium.",
+   "emotion": "wonder",
+   "visual_aid": "walking into a blue aquarium hall: five long tanks with fish, ripples on the ceiling",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "walking into a blue aquarium hall: five long tanks with fish, ripples on the ceiling"
+  },
+  {
+   "t0": 23.13,
+   "t1": 24.03,
+   "sees": "the face of the headset: the blue goes out, a warm light comes on",
+   "hears": "Later, they",
+   "understands": "the face of the headset",
+   "open_question": "where now?",
+   "new_info": "Later, they",
+   "emotion": "anticipation",
+   "visual_aid": "the face of the headset: the blue goes out, a warm light comes on",
+   "device": "real footage + our X-ray",
+   "exit_risk": "low",
+   "reward": "the face of the headset: the blue goes out, a warm light comes on"
+  },
+  {
+   "t0": 24.03,
+   "t1": 25.84,
+   "sees": "the same walk, now in a doctor's waiting room with five green couches",
+   "hears": "stepped into a place they'd never seen. A waiting room.",
+   "understands": "the same walk, now in a doctor's waiting room with five green couches",
+   "open_question": "what has this to do with fish?",
+   "new_info": "stepped into a place they'd never seen. A waiting room.",
+   "emotion": "calm",
+   "visual_aid": "the same walk, now in a doctor's waiting room with five green couches",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "the same walk, now in a doctor's waiting room with five green couches"
+  },
+  {
+   "t0": 25.84,
+   "t1": 27.66,
+   "sees": "the same walk, now in a doctor's waiting room with five green couches",
+   "hears": "stepped into a place they'd never seen. A waiting room.",
+   "understands": "the same walk, now in a doctor's waiting room with five green couches",
+   "open_question": "what has this to do with fish?",
+   "new_info": "stepped into a place they'd never seen. A waiting room.",
+   "emotion": "calm",
+   "visual_aid": "the same walk, now in a doctor's waiting room with five green couches",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "the same walk, now in a doctor's waiting room with five green couches"
+  },
+  {
+   "t0": 27.67,
+   "t1": 30.14,
+   "sees": "aquarium above, waiting room below, moving together",
+   "hears": "Those look nothing alike.",
+   "understands": "aquarium above, waiting room below, moving together",
+   "open_question": "or do they?",
+   "new_info": "Those look nothing alike.",
+   "emotion": "disbelief",
+   "visual_aid": "aquarium above, waiting room below, moving together",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "aquarium above, waiting room below, moving together"
+  },
+  {
+   "t0": 30.13,
+   "t1": 32.86,
+   "sees": "the mint line comes down from the ceiling and leaves only the X-ray of every couch",
+   "hears": "Now strip both rooms down.",
+   "understands": "the mint line comes down from the ceiling and leaves only the X-ray of every couch",
+   "open_question": "what is underneath?",
+   "new_info": "Now strip both rooms down.",
+   "emotion": "suspense",
+   "visual_aid": "the mint line comes down from the ceiling and leaves only the X-ray of every couch",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "the mint line comes down from the ceiling and leaves only the X-ray of every couch"
+  },
+  {
+   "t0": 32.87,
+   "t1": 35.67,
+   "sees": "five white fish-tank skeletons come down one by one and fit over the five couches",
+   "hears": "Where there was a fish tank, there's a couch.",
+   "understands": "five white fish-tank skeletons come down one by one and fit over the five couches",
+   "open_question": "all five?",
+   "new_info": "Where there was a fish tank, there's a couch.",
+   "emotion": "revelation",
+   "visual_aid": "five white fish-tank skeletons come down one by one and fit over the five couches",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "five white fish-tank skeletons come down one by one and fit over the five couches"
+  },
+  {
+   "t0": 35.67,
+   "t1": 38.74,
+   "sees": "from straight above: the aquarium becomes the waiting room, five mint rectangles do not move",
+   "hears": "Different room. Same layout.",
+   "understands": "from straight above",
+   "open_question": "so what did people feel?",
+   "new_info": "Different room. Same layout.",
+   "emotion": "click",
+   "visual_aid": "from straight above: the aquarium becomes the waiting room, five mint rectangles do not move",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "from straight above: the aquarium becomes the waiting room, five mint rectangles do not move"
+  },
+  {
+   "t0": 38.73,
+   "t1": 41.33,
+   "sees": "Sam stands inside the X-ray of both rooms and looks around",
+   "hears": "It's the same skeleton.",
+   "understands": "Sam stands inside the X-ray of both rooms and looks around",
+   "open_question": "did his brain notice?",
+   "new_info": "It's the same skeleton.",
+   "emotion": "awe",
+   "visual_aid": "Sam stands inside the X-ray of both rooms and looks around",
+   "device": "real footage + our X-ray",
+   "exit_risk": "low",
+   "reward": "Sam stands inside the X-ray of both rooms and looks around"
+  },
+  {
+   "t0": 41.33,
+   "t1": 42.76,
+   "sees": "the volunteer with the headset pushed up, eyes down, searching his memory",
+   "hears": "Often, they couldn't",
+   "understands": "the volunteer with the headset pushed up, eyes down, searching his memory",
+   "open_question": "what is missing?",
+   "new_info": "Often, they couldn't",
+   "emotion": "effort",
+   "visual_aid": "the volunteer with the headset pushed up, eyes down, searching his memory",
+   "device": "real footage",
+   "exit_risk": "low",
+   "reward": "the volunteer with the headset pushed up, eyes down, searching his memory"
+  },
+  {
+   "t0": 42.77,
+   "t1": 44.57,
+   "sees": "the aquarium seen from the far end: its tanks go dark one after another",
+   "hears": "remember the aquarium.",
+   "understands": "the aquarium seen from the far end",
+   "open_question": "is it all gone?",
+   "new_info": "remember the aquarium.",
+   "emotion": "loss",
+   "visual_aid": "the aquarium seen from the far end: its tanks go dark one after another",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "the aquarium seen from the far end: its tanks go dark one after another"
+  },
+  {
+   "t0": 44.57,
+   "t1": 46.75,
+   "sees": "the waiting room grows over the lines that survived; on 'déjà vu' the old layout glows through it",
+   "hears": "But the matching room still gave them more déjà vu.",
+   "understands": "the waiting room grows over the lines that survived; on 'déjà vu' the old layout glows through it",
+   "open_question": "how much more?",
+   "new_info": "But the matching room still gave them more déjà vu.",
+   "emotion": "recognition",
+   "visual_aid": "the waiting room grows over the lines that survived; on 'déjà vu' the old layout glows through it",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "the waiting room grows over the lines that survived"
+  },
+  {
+   "t0": 46.75,
+   "t1": 48.94,
+   "sees": "the waiting room grows over the lines that survived; on 'déjà vu' the old layout glows through it",
+   "hears": "But the matching room still gave them more déjà vu.",
+   "understands": "the waiting room grows over the lines that survived; on 'déjà vu' the old layout glows through it",
+   "open_question": "how much more?",
+   "new_info": "But the matching room still gave them more déjà vu.",
+   "emotion": "recognition",
+   "visual_aid": "the waiting room grows over the lines that survived; on 'déjà vu' the old layout glows through it",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "the waiting room grows over the lines that survived"
+  },
+  {
+   "t0": 48.93,
+   "t1": 51.53,
+   "sees": "the headset in profile; two identical floor plans light up in front of it",
+   "hears": "With the same layout, déjà vu came",
+   "understands": "the headset in profile; two identical floor plans light up in front of it",
+   "open_question": "how often?",
+   "new_info": "With the same layout, déjà vu came",
+   "emotion": "focus",
+   "visual_aid": "the headset in profile; two identical floor plans light up in front of it",
+   "device": "real footage + our X-ray",
+   "exit_risk": "low",
+   "reward": "the headset in profile"
+  },
+  {
+   "t0": 51.53,
+   "t1": 54.06,
+   "sees": "water rises to 27 in one glass tank and to 17 in the other, on a scale from empty to full",
+   "hears": "27 percent of the time. With a different one, 17.",
+   "understands": "water rises to 27 in one glass tank and to 17 in the other, on a scale from empty to full",
+   "open_question": "so part of us remembers?",
+   "new_info": "27 percent of the time. With a different one, 17.",
+   "emotion": "proof",
+   "visual_aid": "water rises to 27 in one glass tank and to 17 in the other, on a scale from empty to full",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "water rises to 27 in one glass tank and to 17 in the other, on a scale from empty to full"
+  },
+  {
+   "t0": 54.06,
+   "t1": 56.6,
+   "sees": "water rises to 27 in one glass tank and to 17 in the other, on a scale from empty to full",
+   "hears": "27 percent of the time. With a different one, 17.",
+   "understands": "water rises to 27 in one glass tank and to 17 in the other, on a scale from empty to full",
+   "open_question": "so part of us remembers?",
+   "new_info": "27 percent of the time. With a different one, 17.",
+   "emotion": "proof",
+   "visual_aid": "water rises to 27 in one glass tank and to 17 in the other, on a scale from empty to full",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "water rises to 27 in one glass tank and to 17 in the other, on a scale from empty to full"
+  },
+  {
+   "t0": 56.6,
+   "t1": 59.47,
+   "sees": "the mint line crosses Sam's head: inside it, the floor plan of the room",
+   "hears": "So some part of me remembered?",
+   "understands": "the mint line crosses Sam's head",
+   "open_question": "which part?",
+   "new_info": "So some part of me remembered?",
+   "emotion": "wonder",
+   "visual_aid": "the mint line crosses Sam's head: inside it, the floor plan of the room",
+   "device": "real footage + our X-ray",
+   "exit_risk": "low",
+   "reward": "the mint line crosses Sam's head: inside it, the floor plan of the room"
+  },
+  {
+   "t0": 59.47,
+   "t1": 62.94,
+   "sees": "walking around the skeleton of the room; colour tries to settle on it and slides off",
+   "hears": "Your brain may know the shape, but not the place.",
+   "understands": "walking around the skeleton of the room; colour tries to settle on it and slides off",
+   "open_question": "then what is that feeling?",
+   "new_info": "Your brain may know the shape, but not the place.",
+   "emotion": "insight",
+   "visual_aid": "walking around the skeleton of the room; colour tries to settle on it and slides off",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "walking around the skeleton of the room"
+  },
+  {
+   "t0": 62.93,
+   "t1": 64.77,
+   "sees": "an old frame under a warm lamp; we come closer and there is no picture in it",
+   "hears": "The feeling of a memory, without the memory.",
+   "understands": "an old frame under a warm lamp; we come closer and there is no picture in it",
+   "open_question": "and the future part?",
+   "new_info": "The feeling of a memory, without the memory.",
+   "emotion": "ache",
+   "visual_aid": "an old frame under a warm lamp; we come closer and there is no picture in it",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "an old frame under a warm lamp"
+  },
+  {
+   "t0": 64.77,
+   "t1": 66.6,
+   "sees": "an old frame under a warm lamp; we come closer and there is no picture in it",
+   "hears": "The feeling of a memory, without the memory.",
+   "understands": "an old frame under a warm lamp; we come closer and there is no picture in it",
+   "open_question": "and the future part?",
+   "new_info": "The feeling of a memory, without the memory.",
+   "emotion": "ache",
+   "visual_aid": "an old frame under a warm lamp; we come closer and there is no picture in it",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "an old frame under a warm lamp"
+  },
+  {
+   "t0": 66.6,
+   "t1": 70.1,
+   "sees": "walking down a dark corridor: mint lines draw each next door before we reach it",
+   "hears": "But I still knew what was COMING.",
+   "understands": "walking down a dark corridor",
+   "open_question": "did he?",
+   "new_info": "But I still knew what was COMING.",
+   "emotion": "tension",
+   "visual_aid": "walking down a dark corridor: mint lines draw each next door before we reach it",
+   "device": "real footage + our X-ray",
+   "exit_risk": "low",
+   "reward": "walking down a dark corridor: mint lines draw each next door before we reach it"
+  },
+  {
+   "t0": 70.1,
+   "t1": 72.47,
+   "sees": "the channel name over the same corridor, still moving",
+   "hears": "This is Stories X-Ray, where strange feelings get explained.",
+   "understands": "the channel name over the same corridor, still moving",
+   "open_question": "was the feeling right?",
+   "new_info": "This is Stories X-Ray, where strange feelings get explained.",
+   "emotion": "anticipation",
+   "visual_aid": "the channel name over the same corridor, still moving",
+   "device": "real footage + our X-ray",
+   "exit_risk": "low",
+   "reward": "the channel name over the same corridor, still moving"
+  },
+  {
+   "t0": 72.47,
+   "t1": 74.83,
+   "sees": "the channel name over the same corridor, still moving",
+   "hears": "This is Stories X-Ray, where strange feelings get explained.",
+   "understands": "the channel name over the same corridor, still moving",
+   "open_question": "was the feeling right?",
+   "new_info": "This is Stories X-Ray, where strange feelings get explained.",
+   "emotion": "anticipation",
+   "visual_aid": "the channel name over the same corridor, still moving",
+   "device": "real footage + our X-ray",
+   "exit_risk": "low",
+   "reward": "the channel name over the same corridor, still moving"
+  },
+  {
+   "t0": 74.83,
+   "t1": 76.43,
+   "sees": "the volunteer, full height, looks around a place we cannot see",
+   "hears": "They tested that too.",
+   "understands": "the volunteer, full height, looks around a place we cannot see",
+   "open_question": "how?",
+   "new_info": "They tested that too.",
+   "emotion": "curiosity",
+   "visual_aid": "the volunteer, full height, looks around a place we cannot see",
+   "device": "real footage",
+   "exit_risk": "low",
+   "reward": "the volunteer, full height, looks around a place we cannot see"
+  },
+  {
+   "t0": 76.43,
+   "t1": 78.55,
+   "sees": "a tour through brick corridors with paintings, a mint thread along every turn",
+   "hears": "People watched a video tour, turn after turn.",
+   "understands": "a tour through brick corridors with paintings, a mint thread along every turn",
+   "open_question": "and then?",
+   "new_info": "People watched a video tour, turn after turn.",
+   "emotion": "flow",
+   "visual_aid": "a tour through brick corridors with paintings, a mint thread along every turn",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "a tour through brick corridors with paintings, a mint thread along every turn"
+  },
+  {
+   "t0": 78.55,
+   "t1": 80.66,
+   "sees": "a tour through brick corridors with paintings, a mint thread along every turn",
+   "hears": "People watched a video tour, turn after turn.",
+   "understands": "a tour through brick corridors with paintings, a mint thread along every turn",
+   "open_question": "and then?",
+   "new_info": "People watched a video tour, turn after turn.",
+   "emotion": "flow",
+   "visual_aid": "a tour through brick corridors with paintings, a mint thread along every turn",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "a tour through brick corridors with paintings, a mint thread along every turn"
+  },
+  {
+   "t0": 80.67,
+   "t1": 84.14,
+   "sees": "a hedge garden from above: the same thread comes down and fits its path",
+   "hears": "Then a new place, same turns.",
+   "understands": "a hedge garden from above",
+   "open_question": "what will they be asked?",
+   "new_info": "Then a new place, same turns.",
+   "emotion": "recognition",
+   "visual_aid": "a hedge garden from above: the same thread comes down and fits its path",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "a hedge garden from above: the same thread comes down and fits its path"
+  },
+  {
+   "t0": 84.13,
+   "t1": 86.58,
+   "sees": "eye height in the garden: we stop before the last corner; light falls left, then right",
+   "hears": "The video stopped before the last turn. Left, or right?",
+   "understands": "eye height in the garden",
+   "open_question": "which way?",
+   "new_info": "The video stopped before the last turn. Left, or right?",
+   "emotion": "suspense",
+   "visual_aid": "eye height in the garden: we stop before the last corner; light falls left, then right",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "eye height in the garden: we stop before the last corner"
+  },
+  {
+   "t0": 86.58,
+   "t1": 89.03,
+   "sees": "eye height in the garden: we stop before the last corner; light falls left, then right",
+   "hears": "The video stopped before the last turn. Left, or right?",
+   "understands": "eye height in the garden",
+   "open_question": "which way?",
+   "new_info": "The video stopped before the last turn. Left, or right?",
+   "emotion": "suspense",
+   "visual_aid": "eye height in the garden: we stop before the last corner; light falls left, then right",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "eye height in the garden: we stop before the last corner"
+  },
+  {
+   "t0": 89.03,
+   "t1": 91.23,
+   "sees": "Sam and his X-ray, side by side again",
+   "hears": "During déjà vu,",
+   "understands": "Sam and his X-ray, side by side again",
+   "open_question": "are they sure?",
+   "new_info": "During déjà vu,",
+   "emotion": "recognition",
+   "visual_aid": "Sam and his X-ray, side by side again",
+   "device": "real footage + our X-ray",
+   "exit_risk": "low",
+   "reward": "Sam and his X-ray, side by side again"
+  },
+  {
+   "t0": 91.23,
+   "t1": 94.7,
+   "sees": "ten headsets on a shelf; on 'half' five light up, each with an arrow",
+   "hears": "about half of them really felt they knew.",
+   "understands": "ten headsets on a shelf; on 'half' five light up, each with an arrow",
+   "open_question": "were they right?",
+   "new_info": "about half of them really felt they knew.",
+   "emotion": "confidence",
+   "visual_aid": "ten headsets on a shelf; on 'half' five light up, each with an arrow",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "ten headsets on a shelf"
+  },
+  {
+   "t0": 94.7,
+   "t1": 96.43,
+   "sees": "Sam turns to look, waiting for the answer",
+   "hears": "And were they right?",
+   "understands": "Sam turns to look, waiting for the answer",
+   "open_question": "were they?",
+   "new_info": "And were they right?",
+   "emotion": "hope",
+   "visual_aid": "Sam turns to look, waiting for the answer",
+   "device": "real footage",
+   "exit_risk": "low",
+   "reward": "Sam turns to look, waiting for the answer"
+  },
+  {
+   "t0": 96.43,
+   "t1": 98.93,
+   "sees": "a coin spins between the two ways and falls flat on 'guessed'",
+   "hears": "No more than if they'd guessed.",
+   "understands": "a coin spins between the two ways and falls flat on 'guessed'",
+   "open_question": "so it isn't the future?",
+   "new_info": "No more than if they'd guessed.",
+   "emotion": "deflation",
+   "visual_aid": "a coin spins between the two ways and falls flat on 'guessed'",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "a coin spins between the two ways and falls flat on 'guessed'"
+  },
+  {
+   "t0": 98.93,
+   "t1": 100.93,
+   "sees": "from behind: his X-ray, one step ahead, goes back into his body",
+   "hears": "So I can't see the future.",
+   "understands": "from behind",
+   "open_question": "then what is it?",
+   "new_info": "So I can't see the future.",
+   "emotion": "acceptance",
+   "visual_aid": "from behind: his X-ray, one step ahead, goes back into his body",
+   "device": "real footage + our X-ray",
+   "exit_risk": "low",
+   "reward": "from behind: his X-ray, one step ahead, goes back into his body"
+  },
+  {
+   "t0": 100.93,
+   "t1": 102.93,
+   "sees": "a hotel bedroom for the first time; the mint line draws its shape",
+   "hears": "No. But you may have seen",
+   "understands": "a hotel bedroom for the first time; the mint line draws its shape",
+   "open_question": "seen what?",
+   "new_info": "No. But you may have seen",
+   "emotion": "curiosity",
+   "visual_aid": "a hotel bedroom for the first time; the mint line draws its shape",
+   "device": "real footage + our X-ray",
+   "exit_risk": "low",
+   "reward": "a hotel bedroom for the first time"
+  },
+  {
+   "t0": 102.93,
+   "t1": 106.0,
+   "sees": "that bedroom's skeleton becomes one of hundreds; a light searches and passes over the match",
+   "hears": "this layout before, and you can't say where.",
+   "understands": "that bedroom's skeleton becomes one of hundreds; a light searches and passes over the match",
+   "open_question": "is it always that?",
+   "new_info": "this layout before, and you can't say where.",
+   "emotion": "vertigo",
+   "visual_aid": "that bedroom's skeleton becomes one of hundreds; a light searches and passes over the match",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "that bedroom's skeleton becomes one of hundreds"
+  },
+  {
+   "t0": 106.0,
+   "t1": 107.93,
+   "sees": "a traveller at dusk turns to look around",
+   "hears": "Is it always that?",
+   "understands": "a traveller at dusk turns to look around",
+   "open_question": "is it?",
+   "new_info": "Is it always that?",
+   "emotion": "doubt",
+   "visual_aid": "a traveller at dusk turns to look around",
+   "device": "real footage",
+   "exit_risk": "low",
+   "reward": "a traveller at dusk turns to look around"
+  },
+  {
+   "t0": 107.93,
+   "t1": 109.3,
+   "sees": "a narrow alley, the far end too bright to make out",
+   "hears": "Nobody knows.",
+   "understands": "a narrow alley, the far end too bright to make out",
+   "open_question": "why not?",
+   "new_info": "Nobody knows.",
+   "emotion": "honesty",
+   "visual_aid": "a narrow alley, the far end too bright to make out",
+   "device": "real footage",
+   "exit_risk": "low",
+   "reward": "a narrow alley, the far end too bright to make out"
+  },
+  {
+   "t0": 109.3,
+   "t1": 112.5,
+   "sees": "the waiting room from outside, alone on the dark grid; its walls turn back into lines",
+   "hears": "This is one cause they could test.",
+   "understands": "the waiting room from outside, alone on the dark grid; its walls turn back into lines",
+   "open_question": "what do I do next time?",
+   "new_info": "This is one cause they could test.",
+   "emotion": "perspective",
+   "visual_aid": "the waiting room from outside, alone on the dark grid; its walls turn back into lines",
+   "device": "our own photoreal place",
+   "exit_risk": "low",
+   "reward": "the waiting room from outside, alone on the dark grid"
+  },
+  {
+   "t0": 112.5,
+   "t1": 115.87,
+   "sees": "Sam from behind walks towards a bright doorway",
+   "hears": "Next time, don't ask what happens next.",
+   "understands": "Sam from behind walks towards a bright doorway",
+   "open_question": "what should I ask?",
+   "new_info": "Next time, don't ask what happens next.",
+   "emotion": "resolve",
+   "visual_aid": "Sam from behind walks towards a bright doorway",
+   "device": "real footage",
+   "exit_risk": "low",
+   "reward": "Sam from behind walks towards a bright doorway"
+  },
+  {
+   "t0": 115.87,
+   "t1": 117.74,
+   "sees": "a room he has never been in: its layout draws itself, and his X-ray is already standing there",
+   "hears": "Ask where you've seen this layout before.",
+   "understands": "a room he has never been in",
+   "open_question": "where have I seen this?",
+   "new_info": "Ask where you've seen this layout before.",
+   "emotion": "chill",
+   "visual_aid": "a room he has never been in: its layout draws itself, and his X-ray is already standing there",
+   "device": "real footage + our X-ray",
+   "exit_risk": "low",
+   "reward": "a room he has never been in: its layout draws itself, and his X-ray is already standing there"
+  },
+  {
+   "t0": 117.74,
+   "t1": 119.6,
+   "sees": "a room he has never been in: its layout draws itself, and his X-ray is already standing there",
+   "hears": "Ask where you've seen this layout before.",
+   "understands": "a room he has never been in",
+   "open_question": "where have I seen this?",
+   "new_info": "Ask where you've seen this layout before.",
+   "emotion": "chill",
+   "visual_aid": "a room he has never been in: its layout draws itself, and his X-ray is already standing there",
+   "device": "real footage + our X-ray",
+   "exit_risk": "low",
+   "reward": "a room he has never been in: its layout draws itself, and his X-ray is already standing there"
+  }
+ ],
+ "payoff": {
+  "type": "reveal + reframing",
+  "answers_macroloop": "A forgotten place with the same layout can make a new one feel old",
+  "text": "But you may have seen this layout before, and you can't say where."
+ },
+ "rewatch": {
+  "used": true,
+  "how": "It ends with his X-ray already standing in a new room, which is how frame 0 begins"
+ },
+ "share_reason": "People send it to the friend who always says 'this already happened'",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 14,
+   "verbal_hook": 13,
+   "curiosity": 14,
+   "universal_identification": 10,
+   "originality": 9,
+   "microhook_capacity": 9,
+   "payoff": 9,
+   "educational_depth": 5,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 4
+  },
+  "penalties": [],
+  "total": 92
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "Déjà vu videos are everywhere",
+   "change": "Nobody shows the two rooms of the experiment: here you walk both and see one skeleton"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "27 vs 17 is a modest effect",
+   "change": "The numbers are shown to scale on a 0-100 tank and the script says 'one cause they could test'"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "Two experiments in one Short can drag",
+   "change": "Each has its own places and its own question; a person appears at least every 8 seconds"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "The hook could be about anything",
+   "change": "His X-ray is already standing there in frame 0"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "A cold reader got lost at the numbers",
+   "change": "Rewritten: 'With the same layout, déjà vu came 27 percent of the time. With a different one, 17.'"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "Graphics of a study look like slides",
+   "change": "Every graphic is a place: photoreal rooms, a gallery, a hedge garden, a shelf of headsets"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "Could be a film trailer",
+   "change": "The mint line, true X-rays and the channel name over a live corridor carry the look"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "The ghost double could read as paranormal",
+   "change": "It only exists while Sam claims to know, and goes back into his body when he accepts he can't"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "49-56 s the two numbers",
+  "70-75 s brand line"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "04_first_frame": "pass",
+  "05_first_second": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "17_audiovisual": "pending",
+  "18_sound": "pending",
+  "19_sync": "pending",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "22_technical": "pending",
+  "23_identity": "pass",
+  "24_final_editorial": "pending"
+ }
+}

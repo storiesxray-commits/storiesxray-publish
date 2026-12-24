@@ -1,25 +1,151 @@
 {
- "render_style": "hyperframes",
  "status": "hold",
- "hold_reason": "IN PRODUCTION 24/12 by the interactive session (claimed H26): narrator voice waits for the ElevenLabs daily reserve of XR-07 (free again 25/12 ~15:30 Cordoba); sam take done; worlds being rendered. Others: take H27.",
- "title": "deja vu (working title)",
+ "hold_reason": "IN PRODUCTION 24-25/12 by the xr065 session: voices, composition, sound and metadata done; photoreal shots rendering. Others: take the next topic.",
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "title": "déjà vu isn't the future. it's a room you forgot",
+ "thumb_time": 0.9,
  "experiment": {
+  "engine": "hyperframes",
+  "engine_note": "Real takes, two photoreal rooms with one layout (engine/rooms, own path tracing) and a true multi-layer X-ray of their furniture; HyperFrames cut, captions v2",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
   "lab_id": "H26",
-  "footage": true
+  "topic_type": "memory-mystery",
+  "duration_bucket": "long",
+  "duration_s": 119.595,
+  "duration_note": "owner 24/12: up to 2 minutes when the explanation needs it",
+  "x01": "none",
+  "hook_type": "statement_contradiction_with_double",
+  "technique": "His own X-ray is already standing where he arrives. An aquarium and a waiting room, walked with the same camera, turn out to share one skeleton: five tanks land on five couches. 27 and 17 are water levels; the second test ends at a junction and a coin",
+  "loop": true,
+  "cta": "none",
+  "voice": "xr11",
+  "tone": "mystery",
+  "voices": [
+   "xr11",
+   "xr1"
+  ],
+  "multi_voice": true,
+  "voice_tempo": 1.0,
+  "opening": "real_man_with_his_own_xray_already_there",
+  "ending": "his_xray_waiting_in_a_new_room",
+  "brand_line": "This is Stories X-Ray, where strange feelings get explained.",
+  "brand_line_family": "misterio",
+  "brand_position": "pre_key",
+  "footage": true,
+  "subject": "place",
+  "why_this_form": "The finding is about places: the only way to feel it is to walk both rooms and then see that they are one",
+  "caption_look": {
+   "line": "mask",
+   "key": "ink",
+   "key2": "lift",
+   "big": "grow",
+   "num": "count",
+   "exit": "up"
+  },
+  "cold_read": "24/12: a reader who did not know the topic retold it correctly; lines 5, 7, 10, 11, 13, 14, 19, 20, 21, 25 and 27 were rewritten from the comments"
  },
- "claims_note": "Cleary et al. 2012 (Consciousness and Cognition): VR headset; study scenes incl. an AQUARIUM (fish tanks) and a test scene = doctor's office reception with couches in the same positions; when recall failed deja vu .27 similar vs .17 non-similar (Exp 1, 24 students). Cleary & Claxton 2018 (Psych Science): video tours with turns, test tours spatially mapped to earlier ones, stopped before the final turn; about half felt a strong premonition during deja vu; accuracy no better than random. Causes of every deja vu: unknown.",
+ "description": "You walk into a place you've never seen and your brain swears you've been there. A déjà vu study found a neat reason that can happen: the room is laid out like another one you saw and forgot.\n\nPeople wore a VR headset and looked around a bunch of places, an aquarium for one. Later they stood in new ones, like a waiting room with couches exactly where the fish tanks had been. When they couldn't remember the first place, the matching layout still gave them déjà vu 27% of the time. A room that matched nothing got 17%.\n\nAnd that feeling of knowing what's next? They checked. It was a coin flip.\n\n(The two rooms and the tours here are our own rebuilds, not the originals.)\n\nSources:\nhttps://cdn2.psychologytoday.com/assets/2024-01/Cleary%20et%20al.%20(2012)%20C%26C.pdf\nhttps://www.psychologicalscience.org/news/releases/deja-vu-may-feel-like-a-premonition-but-its-not.html\nhttps://www.sciencedaily.com/releases/2018/03/180301125046.htm\nhttps://kids.frontiersin.org/articles/10.3389/frym.2015.00001\n\n#dejavu #memory #brain #psychology",
+ "tags": [
+  "deja vu",
+  "why do we get deja vu",
+  "deja vu explained",
+  "deja vu study",
+  "memory",
+  "virtual reality experiment",
+  "feeling of premonition",
+  "how memory works",
+  "brain",
+  "X-Ray Everyday"
+ ],
+ "pinned_comment": "Where were you the last time it happened? Try to picture where the furniture was. That's the part your brain might actually be remembering.",
+ "caption_instagram": "Finish the sentence: \"The weirdest déjà vu I ever had was in ______.\"\n\nBonus points if you can still draw where the door and the couch were. In one VR experiment the trick wasn't the place at all, it was where the furniture sat. Same layout, different room, and people's brains went \"wait, I know this.\"\n\nWhere was yours? 👇\n\n#dejavu #memory #psychology #brainfacts",
+ "human_angle": "Everybody explains déjà vu as a glitch. This one lets you walk through the two rooms of the actual experiment and see with your own eyes that they are the same room underneath, then tests the part everybody secretly believes: that you knew what was coming.",
+ "promise_check": "0:05 names déjà vu; 0:33-0:41 shows the two rooms share one layout; 0:49-0:56 27 vs 17 percent; 1:24-1:38 the prediction test: no better than guessing; 1:46-1:51 says nobody knows if every déjà vu is this.",
  "sources": [
   {
-   "url": "https://cdn2.psychologytoday.com/assets/2024-01/Cleary et al. (2012) C&C.pdf"
+   "title": "Cleary et al. (2012), Consciousness and Cognition: déjà vu from the layout of a place in virtual reality (aquarium / doctor's reception; .27 vs .17 when recall failed)",
+   "url": "https://cdn2.psychologytoday.com/assets/2024-01/Cleary%20et%20al.%20(2012)%20C%26C.pdf"
   },
   {
+   "title": "Association for Psychological Science: déjà vu may feel like a premonition, but it's not (Cleary & Claxton, 2018)",
    "url": "https://www.psychologicalscience.org/news/releases/deja-vu-may-feel-like-a-premonition-but-its-not.html"
   },
   {
+   "title": "ScienceDaily: the 2018 experiment with tours and turns",
    "url": "https://www.sciencedaily.com/releases/2018/03/180301125046.htm"
   },
   {
+   "title": "Frontiers for Young Minds: what is déjà vu? (its cause is still open)",
    "url": "https://kids.frontiersin.org/articles/10.3389/frym.2015.00001"
   }
- ]
+ ],
+ "sensitive_review": "Everyday memory experience. No diagnosis, no advice; the link with epilepsy is not mentioned. The volunteer and the young man are stock takes and nothing is said about them as people.",
+ "qa_words_ok": [
+  "déjà",
+  "vu",
+  "deja",
+  "dejavu",
+  "Cleary",
+  "Claxton",
+  "brainfacts"
+ ],
+ "writing": {
+  "title_form": "minúscula",
+  "desc_form": "(d) explicación charlada",
+  "desc_len": "media",
+  "pinned_type": "reto",
+  "ig_type": "completar la frase"
+ },
+ "brand": {
+  "score": 94,
+  "x01": "none",
+  "narrator": "xr11",
+  "voices": {
+   "narrator": "xr11",
+   "sam": "xr1"
+  },
+  "palette": "sunlit concrete hall, blue aquarium, green couches in morning light, brick gallery, hedge garden, mint skeletons on graphite",
+  "score_detail": {
+   "novelty": 5
+  }
+ },
+ "everyday": {
+  "concept": "Déjà vu can come from a layout you saw and forgot; the feeling of prediction is an illusion.",
+  "question": "Why do you feel you've been here before?",
+  "phenomenon": "Déjà vu / configural familiarity",
+  "evidence": [
+   "https://cdn2.psychologytoday.com/assets/2024-01/Cleary%20et%20al.%20(2012)%20C%26C.pdf",
+   "https://www.psychologicalscience.org/news/releases/deja-vu-may-feel-like-a-premonition-but-its-not.html"
+  ],
+  "closing_line": "Ask where you've seen this layout before.",
+  "human_angle": "The feeling of a memory, without the memory."
+ },
+ "seo": {
+  "keyword": "déjà vu",
+  "playlist": "X-Ray Everyday: your brain vs everyday life",
+  "questions": [
+   {
+    "q": "Why do we get déjà vu?",
+    "a": "One tested cause is layout: a new place arranged like another you saw and can't recall feels familiar. In a VR study, matching layouts gave déjà vu 27% of the time versus 17% without a match. It may not explain every case."
+   },
+   {
+    "q": "Can déjà vu predict the future?",
+    "a": "No. In a 2018 study about half of the people felt they knew the next turn during déjà vu, but they were no more accurate than guessing."
+   },
+   {
+    "q": "Is déjà vu a real memory?",
+    "a": "It can be the familiarity of a memory without the memory itself: the brain may recognise the shape of a place without recalling which place it was."
+   }
+  ]
+ }
 }

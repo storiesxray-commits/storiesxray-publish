@@ -1,0 +1,135 @@
+{
+ "mix": {
+  "real": 15.4,
+  "augmented": 29.7,
+  "ours": 54.9
+ },
+ "clips": [
+  {
+   "name": "looking-around-an-abandoned-house-t9oa6liehz",
+   "page": "https://coverr.co/videos/looking-around-an-abandoned-house-t9oa6liehz",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
+   "downloaded": "2026-12-24",
+   "shows": "a young man looks around a big empty hall",
+   "used_for": "s01, s02, s16, s20, s29a, s30 (Sam) and his X-ray in s39",
+   "why_this_part": "s01 8.85 s: face lit from behind, head turning, lips closed; s29a 3.0 s: chin up, looking around; s30 0.0 s: turns towards us",
+   "xray": true,
+   "warnings": [
+    "the print on his shirt is painted out, followed frame by frame",
+    "graffiti pillar left out (the take is cut before 16 s)"
+   ]
+  },
+  {
+   "name": "walking-down-a-hallway-nu9hwi6ehn",
+   "page": "https://coverr.co/videos/walking-down-a-hallway-nu9hwi6ehn",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
+   "downloaded": "2026-12-24",
+   "shows": "the same young man from behind in a tiled corridor",
+   "used_for": "s03, s05, s32, s38",
+   "why_this_part": "s03: the snap of the head lands on KNOW; s05: he turns to the bright door",
+   "xray": true,
+   "warnings": [
+    "marks on the tiles kept out of the crop where possible"
+   ]
+  },
+  {
+   "name": "empty-room-with-a-window-peegts0hp9",
+   "page": "https://coverr.co/videos/empty-room-with-a-window-peegts0hp9",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
+   "downloaded": "2026-12-24",
+   "shows": "a brand-new empty room, slow slide",
+   "used_for": "s04",
+   "why_this_part": "bare floor and corner visible the whole time, so the old furniture can stand on it",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "a-man-putting-a-vr-headset-on-ve43reixko",
+   "page": "https://coverr.co/videos/a-man-putting-a-vr-headset-on-ve43reixko",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
+   "downloaded": "2026-12-24",
+   "shows": "a man puts on a VR headset",
+   "used_for": "s08, s10, s17a",
+   "why_this_part": "s08: the headset arrives over the eyes on 'reality'; s17a: headset up, eyes down; s10: the front plate faces us",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "an-adult-man-using-his-vr-headset-agakexfagj",
+   "page": "https://coverr.co/videos/an-adult-man-using-his-vr-headset-agakexfagj",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
+   "downloaded": "2026-12-24",
+   "shows": "the same man in profile with the headset",
+   "used_for": "s08b, s19a",
+   "why_this_part": "his head turns slowly: 'looked around'",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "an-adult-man-using-vr-glasses-while-standing-gotnmu2dmz",
+   "page": "https://coverr.co/videos/an-adult-man-using-vr-glasses-while-standing-gotnmu2dmz",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
+   "downloaded": "2026-12-24",
+   "shows": "the same man standing, turning with the headset on",
+   "used_for": "s25",
+   "why_this_part": "the turn has already begun",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "scary-hallway-jjpk1jfe8u",
+   "page": "https://coverr.co/videos/scary-hallway-jjpk1jfe8u",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
+   "downloaded": "2026-12-24",
+   "shows": "walking down a long dark corridor",
+   "used_for": "s23, s24",
+   "why_this_part": "steady walk, doors on both sides, no face behind the channel name",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "hotel-room-tour-thlihgx1i6",
+   "page": "https://coverr.co/videos/hotel-room-tour-thlihgx1i6",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
+   "downloaded": "2026-12-24",
+   "shows": "walking into a hotel room",
+   "used_for": "s33, s39",
+   "why_this_part": "s33: bed and headboard side on; s39: the moment of entering",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "tourist-looks-around-a-hotel-v4lfv05en9",
+   "page": "https://coverr.co/videos/tourist-looks-around-a-hotel-v4lfv05en9",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
+   "downloaded": "2026-12-24",
+   "shows": "a traveller with a hat at dusk",
+   "used_for": "s35",
+   "why_this_part": "silhouette turning, nobody recognisable",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "an-alleyway-in-spain-ito9es58kx",
+   "page": "https://coverr.co/videos/an-alleyway-in-spain-ito9es58kx",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
+   "downloaded": "2026-12-24",
+   "shows": "a narrow alley",
+   "used_for": "s36",
+   "why_this_part": "moving forward, bright end",
+   "xray": false,
+   "warnings": []
+  }
+ ],
+ "models": "Poly Haven (CC0): furniture, plants, rocks, picture frame, textures and sky of the photoreal rooms; polyhaven.com/license"
+}
