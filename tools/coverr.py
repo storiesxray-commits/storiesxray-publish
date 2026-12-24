@@ -12,7 +12,9 @@ def flags(t):   # slug -> (premium, ai), from the page's own data
 if __name__=="__main__":
     if sys.argv[1]=="list":
         for tag in sys.argv[2:]:
-            t=get(f"https://coverr.co/stock-video-footage/{tag}"); f=flags(t); n=0
+            try: t=get(f"https://coverr.co/stock-video-footage/{tag}")
+            except Exception as e: print("#",tag,"no such tag",e); continue
+            f=flags(t); n=0
             for s in sorted(set(re.findall(r'href="/videos/([a-z0-9-]+)"',t))):
                 if s.isdigit(): continue
                 k=f.get(s); n+=1

@@ -167,7 +167,13 @@ def main():
         if seen < .95 * n: warns.append(f"body_lost: tracked in {seen / max(n, 1) * 100:.0f} % of the frames; do not use the X-ray twin where it is missing")
         C = np.array([p[[11, 12, 23, 24], :2].mean(0) for p in P]); j = np.linalg.norm(np.diff(C, axis=0), axis=1) if n > 1 else np.zeros(1)
         if (j > 140).any(): warns.append(f"body_jump: the skeleton jumps to another person at {(int(np.argmax(j)) + 1) / FPS:.2f} s; use a shot with one person")
-        S = smooth(P); w = writer(f"{a.out}/{a.name}_x.mp4"); cap = cv2.VideoCapture(f"{a.out}/{a.name}.mp4"); mc = cv2.VideoCapture(tmp); pm = None
+        A_ = np.array(P, float)                                     # trunk points that are in the picture most of the time never blink out (ribs disappeared when an arm crossed)
+        for j_ in (11, 12, 23, 24):
+            if np.median(A_[:, j_, 3]) > .35 or j_ < 23: A_[:, j_, 3] = np.maximum(A_[:, j_, 3], .8)
+        if min(np.median(A_[:, 23, 3]), np.median(A_[:, 24, 3])) < .5:   # hips below the frame: place them from the shoulders, so the chest is still drawn
+            sh_ = (A_[:, 11, :2] + A_[:, 12, :2]) / 2; wd_ = np.linalg.norm(A_[:, 11, :2] - A_[:, 12, :2], axis=1); wd_ = np.full(n, np.percentile(wd_, 80)); n_ = (A_[:, 11, :2] - A_[:, 12, :2]) / wd_[:, None]
+            for j_, sg in ((23, .30), (24, -.30)): A_[:, j_, :2] = sh_ + n_ * wd_[:, None] * sg * .9 + np.stack([np.zeros(n), wd_ * 1.45], 1); A_[:, j_, 3] = .8
+        S = smooth(A_); w = writer(f"{a.out}/{a.name}_x.mp4"); cap = cv2.VideoCapture(f"{a.out}/{a.name}.mp4"); mc = cv2.VideoCapture(tmp); pm = None
         for i in range(n):
             ok, g = cap.read(); _, m = mc.read(); m = cv2.resize(m[..., 0], (W, H), interpolation=cv2.INTER_CUBIC); pm = m if pm is None else cv2.addWeighted(m, .6, pm, .4, 0); w.stdin.write(xray(g, pm, skeleton(S[i])).tobytes())
         w.stdin.close(); w.wait(); os.remove(tmp)

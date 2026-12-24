@@ -15,17 +15,17 @@
  "thumb_time": 5.6,
  "experiment": {
   "engine": "hyperframes",
-  "engine_note": "Blender-first with real animation (owner 22/12/2026): every shot is an animated Cycles clip from engine/blender/chimera.py (camera moving inside the set, cells drifting with the blood, candles flickering); HyperFrames only cross-dissolves the clips, draws the X-ray Mint layer, captions v2 and mounts the 3D Blender brand sting",
+  "engine_note": "Real takes + our own ray-traced worlds (engine/flesh, C): blood, placenta wall, chromosomes, eight tubes, heart, sleeping mouse, baby in the womb, 59 brains of light. No Blender.",
   "universe": "X-Ray Everyday",
   "format": "lab",
   "lab_id": "H07",
   "topic_type": "body-biology-family",
   "duration_bucket": "long",
-  "duration_s": 40.76,
-  "duration_note": "Long bucket again after xr060: owner 23/12 allows slightly longer Shorts. 69 words; 115 words per minute over the spoken time (qa.py), natural pauses, well under the 150 wpm limit.",
+  "duration_s": 115.8,
+  "duration_note": "Owner 24/12: explain well, do not rush, up to 2 minutes. 248 words, 129 wpm.",
   "x01": "none",
-  "hook_type": "intimate_body_claim_over_evidence",
-  "technique": "Blender real animation: kitchen table at night (his baby bottle next to the grown son's sneaker), a flight down a blood vessel with one Mint cell riding the flow, the placenta's villi with Mint cells slipping into the mother's blood, Mint cells washing away while one holds on to the wall, a single blood tube under a lab lamp, his 27th birthday cake (candles 2 and 7), a brain specimen under a surgical light with Mint points lighting up, the villi again with the mother's warm cells going the other way; Echo Frame: the bottle and the sneaker; X-ray lock-on rings find the son's cells on 'INSIDE', 'Some stay', '27' and 'Male DNA'; Mint scan lines sweep the table and the brain",
+  "hook_type": "intimate_body_claim",
+  "technique": "A real woman at a mirror whose X-ray lights up with her son's cell; a real belly that opens into womb, cord and placenta; macro worlds of blood, wall, DNA, tubes, heart and brains; a colour code (mint = the son's cells, amber = the mother's)",
   "loop": true,
   "cta": "none",
   "voice": "xr1",
@@ -36,35 +36,35 @@
   ],
   "multi_voice": true,
   "voice_tempo": 1.0,
-  "opening": "baby_bottle_and_adult_sneaker_dolly",
-  "ending": "echo_bottle_and_sneaker",
+  "opening": "mother_rocking_baby_light_under_skin",
+  "ending": "loop_mother_rocking_baby_two_lights",
   "brand_line": "This is Stories X-Ray. The science of you.",
   "brand_line_family": "personal",
-  "brand_line_note": "New family 'personal' (the last 3 used misterio, científica, promesa)",
-  "brand_position": "mid",
-  "brand_sting_variant": "C",
-  "frame_note": "Every shot is real 30 fps Cycles frames (the slow shots k5 and k789 first rendered at 15 fps, those frames reused as the odd frames of the 30 fps take); the 60 fps edit adds one motion-compensated in-between per frame (minterpolate mci/aobmc).",
+  "brand_line_note": "Family 'personal' (not used in the last 3)",
+  "brand_position": "pre_key",
+  "brand_sting_variant": "C (transparent, over the live take)",
   "footage": true,
-  "subject": "body"
+  "subject": "body",
+  "why_this_form": "The claim is about cells hidden in a loved body, so the proof has to be seen inside a real one: a person first, then her inside."
  },
- "description": "27 years after giving birth, one mother still had her son's cells in her blood. That's fetal microchimerism. During pregnancy a few of the baby's cells cross the placenta into the mother, and some of them just stay.\n\nDiana Bianchi's team found male fetal cells in women who'd had sons up to 27 years earlier. Then in 2012 a Fred Hutch team checked the brains of 59 women after they died: 63 percent carried male DNA, most likely from carrying sons. The oldest was 94.\n\nIt runs the other way too. Some of your mom's cells crossed into you before you were born, and they can still be there when you're an adult. What all those cells are doing is still being worked out.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC40117\nhttps://www.fredhutch.org/en/news/releases/2012/09/men-on-the-mind--study-finds-male-dna-in-womens-brains.html\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3458919/\nhttps://fredhutch.org/en/news/releases/2008/04/mothers_cells.html\nhttps://www.scientificamerican.com/article/fetal-cells-microchimerism/\n\n#microchimerism #pregnancy #biology #mom",
+ "description": "Eight women who'd had sons gave blood for a study in 1996. Six still carried male DNA, and one had given birth 27 years before.\n\nIt's called fetal microchimerism. A few of a baby's cells slip through the placenta, and some stay. In 2012 a team tested the brains of 59 women: 63% had male DNA, most likely from sons.\n\nWhat those cells do in people is still unknown. The heart experiments were in mice, and they disagree.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC40117\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3458919/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3365532/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC11350564/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC408407/\n\n#microchimerism #pregnancy #mom #biology",
  "tags": [
   "fetal microchimerism",
   "microchimerism",
   "baby cells in mother",
   "fetal cells in mother's brain",
+  "male DNA in women's brains",
   "pregnancy facts",
   "mother and child cells",
-  "Diana Bianchi 27 years",
-  "male DNA in women's brains",
-  "X-Ray Everyday",
-  "3D animated science short"
+  "placenta",
+  "Y chromosome in women",
+  "human body explained"
  ],
  "pinned_comment": "Moms: did you know a few of your kids' cells might still be in you right now?",
  "caption_instagram": "A piece of you never left your mom. Literally. #microchimerism #pregnancy",
  "human_angle": "Instead of a generic 'amazing pregnancy facts' list, it follows one question a mom would actually ask (my son is still inside me?) through the two measured findings: fetal cells in a mother's blood 27 years after the birth (Bianchi 1996) and male DNA in 63 % of 59 women's brains (Chan 2012), and ends on the reverse: your mom's cells in you.",
- "promise_check": "0:00 the hook 'A piece of you never left your mom' over the baby bottle and the son's sneaker; 0:08-0:11 how: fetal cells cross during pregnancy; 0:13-0:19 they stay: still in a mother's blood 27 years later; 0:25-0:35 even in the brain: male DNA in 63 % of women studied; 0:35-0:40 it works both ways.",
- "sensitive_review": "Health/pregnancy: curiosity science only, no medical advice. It states two measured findings with their limits (the 63 % comes from 59 brains; male DNA most likely from pregnancies with sons) and says 'may' for maternal cells in adults. No disease claims (the Alzheimer's and cancer associations in the sources are left out on purpose because they are not established).",
+ "promise_check": "0:00 the claim over a real mother and baby; 0:11-0:23 how they cross the placenta; 0:26-0:45 the 1996 blood test, 6 of 8, 27 years; 0:48-1:01 why the body does not throw them out; 1:01-1:21 what they might do (mice, mixed results, unknown in people); 1:25-1:40 the 59 brains; 1:43-1:55 it goes both ways.",
+ "sensitive_review": "Health/pregnancy, curiosity science only, no medical advice. Limits are spoken: 8 women, 59 brains, 'most likely', mouse results that disagree, 'in people, nobody knows yet', 'in some adults'. No disease claims. Babies appear only in loving, ordinary scenes with their mother; no fear attached to them. The filmed people are not said to have any condition.",
  "qa_words_ok": [
   "microchimerism",
   "bianchi",
@@ -73,8 +73,8 @@
  ],
  "writing": {
   "title_form": "minúscula",
-  "desc_form": "(c) arranca con una cifra",
-  "desc_len": "media",
+  "desc_form": "arranca con una escena del estudio",
+  "desc_len": "corta",
   "pinned_type": "pregunta"
  },
  "brand": {
@@ -85,7 +85,7 @@
    "narrator": "xr1",
    "mom": "xr7"
   },
-  "palette": "warm kitchen night (tungsten pool, walnut table, blue window), deep blood reds inside the body, cold steel lab blues; X-Ray Mint is the son's cells (warm amber for the mother's)",
+  "palette": "cool window light (now), warm window light (then), deep blood reds inside; mint = the son's cells, amber = the mother's",
   "score_detail": {
    "novelty": 4
   }
@@ -101,23 +101,31 @@
  },
  "sources": [
   {
-   "title": "Bianchi et al. 1996, PNAS: 'Male fetal progenitor cells persist in maternal blood for as long as 27 years postpartum' (6 of 8 women who had sons 6 months to 27 years earlier)",
+   "title": "Bianchi et al. 1996, PNAS: male fetal progenitor cells persist in maternal blood for as long as 27 years postpartum (6 of 8 nonpregnant women who had sons)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC40117"
   },
   {
-   "title": "Fred Hutch news release 2012: male DNA in 63 % of 59 women's brains (aged 32-101 at death); the oldest with male DNA was 94; most likely from pregnancies with sons",
-   "url": "https://www.fredhutch.org/en/news/releases/2012/09/men-on-the-mind--study-finds-male-dna-in-womens-brains.html"
-  },
-  {
-   "title": "Chan et al. 2012, PLoS ONE: 'Male microchimerism in the human female brain'",
+   "title": "Chan et al. 2012, PLoS ONE: male microchimerism in the human female brain (37 of 59 women, 63 %)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3458919/"
   },
   {
-   "title": "Fred Hutch 2008: cells pass both ways between mother and fetus; maternal microchimerism persists into adulthood",
-   "url": "https://fredhutch.org/en/news/releases/2008/04/mothers_cells.html"
+   "title": "Kara et al. 2012: fetal cells home to the injured maternal heart in pregnant mice and become heart cells",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3365532/"
   },
   {
-   "title": "Scientific American: fetal cells cross the placenta; Bianchi found them 27 years after a birth",
+   "title": "Newer mouse study: a detrimental role of fetal cells after heart injury",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11350564/"
+  },
+  {
+   "title": "Maloney et al. 1999: microchimerism of maternal origin persists into adult life",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC408407/"
+  },
+  {
+   "title": "Nature Reviews Immunology 2017: immunological implications of pregnancy-induced microchimerism (tolerance)",
+   "url": "https://www.nature.com/articles/nri.2017.38"
+  },
+  {
+   "title": "Scientific American: fetal cells cross the placenta",
    "url": "https://www.scientificamerican.com/article/fetal-cells-microchimerism/"
   }
  ],
@@ -127,7 +135,7 @@
   "questions": [
    {
     "q": "Do a baby's cells stay in the mother after pregnancy?",
-    "a": "Some do. Fetal cells cross the placenta during pregnancy and a few persist for decades; one study found them in a mother's blood 27 years after the birth."
+    "a": "Some do. Fetal cells cross the placenta during pregnancy and a few persist for decades; a 1996 study found them in six of eight women who had had sons, one of them 27 years after the birth."
    },
    {
     "q": "Can a son's DNA be in his mother's brain?",

@@ -6,134 +6,43 @@
     <script src="assets/gsap.min.js"></script>
     <script src="assets/timing.js"></script>
     <script src="assets/lib.js"></script>
-    <script src="assets/px.js"></script>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #050506; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0a0507; }
       #root { position: relative; width: 100%; height: 100%; }
-      video.shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
-      #xr { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; pointer-events: none; }
+      video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
       #grain { position: absolute; inset: 0; z-index: 30; opacity: .05; mix-blend-mode: overlay; background: url(assets/grain.png); }
-      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%); }
-      html.clean #subs, html.clean .ttl { opacity: 0 !important; }
-      #xrsting3d { mix-blend-mode: screen; transform: translateY(-96px) scale(0.86); transform-origin: 50% 50%; }   /* the 3D sting rides over the dimmed, defocused cake instead of plain black */
+      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 58%, rgba(0,0,0,.36) 100%); }
+      #shade { position: absolute; left: 0; bottom: 0; width: 1080px; height: 860px; z-index: 28; opacity: 0; background: linear-gradient(0deg, rgba(8,4,6,.62) 0%, rgba(8,4,6,.58) 52%, rgba(8,4,6,0) 100%); }
+      html.clean #subs, html.clean #shade { opacity: 0 !important; }
     </style>
   </head>
   <body>
-    <svg id="gdefs" width="0" height="0" style="position:absolute"><g id="defsHost"></g>
-      <defs>
-        <filter id="mglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        <filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="14"/></filter>
-        <radialGradient id="lensG" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#86E8DB" stop-opacity="0"/><stop offset=".92" stop-color="#86E8DB" stop-opacity=".22"/><stop offset="1" stop-color="#86E8DB" stop-opacity=".5"/></radialGradient>
-        <linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86E8DB" stop-opacity="0"/><stop offset="1" stop-color="#86E8DB" stop-opacity=".22"/></linearGradient>
-      </defs>
-    </svg>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="40.88" data-width="1080" data-height="1920">
-      <div id="clips"></div>
-      <svg id="xr" viewBox="0 0 1080 1920" class="ttl"></svg>
-      <audio id="mix" class="clip" data-start="0" data-duration="40.88" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+    <!-- xr061 "The Woman in the Mirror". Worlds: engine/flesh (ray traced, ours). People: licensed takes (footage.json). The caption is the only text. Built by build_index.py -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="115.8" data-width="1080" data-height="1920" data-motion-blur="off">
+      <video id="vs03" class="clip" data-start="7.1" data-duration="3.85" data-track-index="0" src="assets/s03.mp4" muted playsinline></video>
+      <audio id="mix" class="clip" data-start="0" data-duration="115.8" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="shade"></div>
       <div id="subs"></div>
       <div id="vig"></div>
       <div id="grain"></div>
     </div>
-
     <script>
-      const X = window.XR, T = X.tf, A = X.attr, sm = X.sm, cl = X.clamp;
-      const D = 40.88;
-      // every picture is an animated Blender clip (engine/blender/chimera.py); [id, start, clip length, fade-in seconds]
-      // fade 0 = cut (motivated: the X-ray scan into the body, the mom's shout on the cake); 0.3 = dissolve between places
-      const S = [["k1", 0, 4.3, 0], ["k2", 4.0, 4.15, 0], ["k3", 7.85, 3.9, 0.3], ["k4", 11.45, 3.85, 0.3], ["k5", 15.0, 4.55, 0.3],
-                 ["k6", 19.25, 3.9, 0], ["k789", 22.8, 12.95, 0], ["k10", 35.45, 1.85, 0.3], ["k11", 37.0, 3.95, 0.3]];
-      { let h = ""; S.forEach(([id, st, len], i) => {
-          h += `<video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${st}" data-duration="${len}" data-track-index="${3 + i}" data-motion-blur="off" style="z-index:${1 + i}"></video>`; });
-        document.getElementById("clips").outerHTML = h; }
-      document.getElementById("defsHost").outerHTML = X.defs();
-      const H = { hook: 0.09, never: 1.02, mom: 2.26, son: 4.46, inside: 5.98, cells: 8.59, crossed: 9.59, pregnancy: 10.26, left: 11.93, right: 12.57,
-        stay: 14.08, one: 14.56, n27: 16.68, later: 18.27, twenty: 19.31, years: 20.02, this: 21.24, science: 23.83, scientists: 26.01, brains: 27.77,
-        brain: 28.93, dna: 31.04, sons: 32.37, n63: 33.31, percent: 34.27, ways: 36.22, moms: 37.23, still: 38.43, you: 39.4 };
-      if (window.TIMING_FULL) TIMING_FULL.sentences[0].words[0].s = -0.3;   // frame 0 reads without sound
-      const POS = [[0, "bottom"], [4.0, "bottom"], [7.85, "bottom"], [11.45, "top"], [15.0, "top"], [19.25, "top"], [21.0, "top"], [22.9, "top"], [35.45, "bottom"], [37.0, "top"]];
-      X.captions2({ seed: "xr061-piece-of-you", chars: 21,
-        pos: (t) => { let p = "top"; for (const [a, v] of POS) if (t >= a) p = v; return p; },
-        show: { "63": "63%", percent: "", "Twenty-seven": "27" },
-        keys: ["piece", "cells", "pregnancy", "stay", "brains", "DNA", "sons", "both"],
-        big: ["BRAIN", "63%"],
-        look: { line: "scale", key: "pop", key2: "settle", big: "grow", num: "drop", exit: "fade" },
-        fx: { "27": { num: "drop" } } });
-
-      // ===== X-RAY MINT LAYER =====
-      // Every mark follows its object frame by frame: per-frame screen tracks exported from the Blender cameras (px.py -> px.js)
-      const TR = window.XR061_TRACK || {}, START = Object.fromEntries(S.map(([id, st]) => [id, st]));
-      const R = (key, t, def) => { const tr = TR[key]; if (!tr || !tr.r) return def; const f = cl((t - START[tr.shot]) * tr.fps, 0, tr.r.length - 1), i = Math.floor(f), j = Math.min(i + 1, tr.r.length - 1);
-        return 1.3 * (tr.r[i] + (tr.r[j] - tr.r[i]) * (f - i)) + 8; };   // ring sits just outside the cell's real apparent size
-      const P = (key, t) => { const tr = TR[key]; if (!tr) return [540, 960]; const f = cl((t - START[tr.shot]) * tr.fps, 0, tr.xy.length - 1), i = Math.floor(f), j = Math.min(i + 1, tr.xy.length - 1), u = f - i;
-        return [tr.xy[i][0] + (tr.xy[j][0] - tr.xy[i][0]) * u, tr.xy[i][1] + (tr.xy[j][1] - tr.xy[i][1]) * u]; };
-      // INSERTS (cut-ins): a dry reframe of the clip onto the detail the line names, held until the next cut (no bounce, no
-      // zoom back unless the story moves on) [shot, from, to, scale, track key the reframe centres on]
-      const INS = [["k1", 1.66, 4.3, 1.14, "k1_cap"], ["k6", H.years - 0.05, 23.2, 1.18, ["k6_f2", "k6_f7"]], ["k2", H.inside - 0.03, 8.15, 1.22, "k2_you"], ["k4", H.stay - 0.03, 15.3, 1.2, "k4_stay"], ["k5", H.n27 - 0.08, 19.25, 1.2, "k5_tube"], ["k789", 27.78, 30.92, 1.16, "k789_dna"]];
-      const insAt = (shot, t) => { for (const [sh, a, b, z, key] of INS) if (sh === shot && t >= a && t < b) { const ks = Array.isArray(key) ? key : [key], ps = ks.map((k) => P(k, a)); const o = [ps.reduce((m, p) => m + p[0], 0) / ps.length, ps.reduce((m, p) => m + p[1], 0) / ps.length]; return { z, o }; } return null; };
-      const shotAt = (t) => { let cur = S[0][0]; for (const [id, st] of S) if (t >= st) cur = id; return cur; };
-      const zmap = (xy, t, shot) => { const q = insAt(shot || shotAt(t), t); return q ? [q.o[0] + (xy[0] - q.o[0]) * q.z, q.o[1] + (xy[1] - q.o[1]) * q.z] : xy; };
-      const at = (id, xy, t, shot) => { const p2 = t == null ? xy : zmap(xy, t, shot); T(id, `translate(${p2[0].toFixed(1)} ${p2[1].toFixed(1)})`); };
-      const MINT = "#86E8DB", AMBER = "#FFB877";
-      // X-ray lock-on: the Mint layer finds the son's cell on the words that name it [id, start, track key, final radius]
-      const LOCKS = [["lk1", H.inside - 0.05, "k2_you", 100, 7.85], ["lk2", H.stay - 0.05, "k4_stay", 58, 15.0], ["lk3", H.n27 - 0.15, "k5_tube", 38, 19.25], ["lk4", H.dna - 0.1, "k789_dna", 30, 35.45]];   // [id, start, track, radius, the cut that ends its shot]
-      // X-ray scans over the brain [id, start, duration, direction]
-      const SCANS = [["sc1", 23.7, 1.4, 1], ["sc2", H.brain - 0.1, 1.1, -1], ["sc3", H.sons - 0.85, 1.3, 1]];
-      const cellMark = (id, col, rr, r0) => `<g id="${id}" opacity="0"><g id="${id}p"><circle r="${rr}" fill="${col}" opacity=".45" filter="url(#soft)"/><circle id="${id}c" r="${r0}" fill="${col}" filter="url(#mglow)"/></g></g>`;
-      X.put("xr", `
-        <g id="scan1" opacity="0"><rect id="scan1r" x="0" y="0" width="1080" height="170" fill="url(#scanG)"/><rect id="scan1l" x="0" y="0" width="1080" height="4" fill="${MINT}" filter="url(#mglow)"/></g>
-        ${cellMark("cell1", MINT, 70, 11)}
-        ${["f2", "f7"].map((k) => `<g id="halo${k}" opacity="0"><g id="halo${k}p"><circle r="110" fill="${AMBER}" opacity=".09" filter="url(#soft)"/><circle r="40" fill="#FFD9A0" opacity=".16" filter="url(#soft)"/></g></g>`).join("")}
-        ${LOCKS.map(([id, t0, key, r1]) => `<g id="${id}" opacity="0"><g id="${id}p"><circle id="${id}f" r="500" fill="url(#lensG)"/><circle id="${id}c" r="500" fill="none" stroke="${MINT}" stroke-width="3.5" filter="url(#mglow)"/>
-          ${[0, 90, 180, 270].map((a) => `<rect class="${id}t" x="-2" y="${-r1 - 30}" width="4" height="18" fill="${MINT}" transform="rotate(${a})"/>`).join("")}</g></g>`).join("")}
-        ${SCANS.map(([id]) => `<g id="${id}" opacity="0"><rect id="${id}r" x="0" y="0" width="1080" height="170" fill="url(#scanG)"/><rect id="${id}l" x="0" y="0" width="1080" height="4" fill="${MINT}" filter="url(#mglow)"/></g>`).join("")}
-        <g id="scan2" opacity="0"><rect id="scan2r" x="0" y="0" width="1080" height="170" fill="url(#scanG)"/><rect id="scan2l" x="0" y="0" width="1080" height="4" fill="${MINT}" filter="url(#mglow)"/></g>
-        ${cellMark("cell2", AMBER, 64, 9)}`);
-
-      X.life((t) => {
-        // dissolves: each clip fades in over its own head; the one under it keeps playing (clips carry a 0.3 s tail)
-        S.forEach(([id, st, len, fade], i) => { const el = document.getElementById("v" + id); if (!el) return;
-          el.style.opacity = id === "k789" ? (t >= 22.92 ? 1 : 0) : fade ? sm(st, st + fade, t).toFixed(3) : (t >= st ? 1 : 0); });
-        for (const [id] of S) { if (id === "k11") continue; const el = document.getElementById("v" + id), q = insAt(id, t); if (!el) continue;
-          if (q) { el.style.transformOrigin = `${(q.o[0] / 10.8).toFixed(2)}% ${(q.o[1] / 19.2).toFixed(2)}%`; el.style.transform = `scale(${q.z})`; } else el.style.transform = "none"; }
-        // under the brand sting the cake keeps burning, dimmed and out of focus (21.04-22.92 s)
-        { const v6 = document.getElementById("vk6"), k = sm(20.95, 21.35, t); if (v6) v6.style.filter = k > 0.001 ? `brightness(${(1 - 0.62 * k).toFixed(3)}) blur(${(9 * k).toFixed(2)}px)` : "none"; }
-        // Echo Frame: the Blender camera settles at the end of its move; a slow push that keeps gaining speed carries the
-        // last seconds so the picture never stands still before the loop back to frame 0
-        { const q = cl((t - 38.5) / 2.4, 0, 1); const v11 = document.getElementById("vk11"); if (v11) v11.style.transform = `scale(${(1 + 0.03 * q * q).toFixed(4)})`; }
-        // S1 -> S2: the X-ray scan runs down the table and finds a Mint cell in his sneaker; cut inside her blood on 'My son'
-        const s1 = sm(2.55, 3.85, t); A("scan1", "opacity", (t > 2.5 && t < 4.0 ? 1 : 0)); A("scan1l", "y", (1920 * s1 - 2).toFixed(1));
-        A("scan1r", "y", (1920 * s1 - 170).toFixed(1));
-        // frame 0 already shows the evidence: a faint Mint cell glowing inside his cap; the scan confirms it at 3.3 s
-        const c1 = (0.35 + 0.65 * sm(3.05, 3.5, t)) * (t < 4.0 ? 1 : 0); A("cell1", "opacity", c1.toFixed(3));
-        { const go = sm(3.35, 4.0, t), cap = zmap(P("k1_cap", t), t, "k1"), p1 = [cap[0] + (540 - cap[0]) * go, cap[1] + (960 - cap[1]) * go];   // leaves the son, travels to her
-          A("cell1c", "r", ((13 + 3 * Math.sin(t * 7)) * (1 - go) + 62 * go).toFixed(2)); T("cell1p", `translate(${p1[0].toFixed(1)} ${p1[1].toFixed(1)})`); }
-        // candle halos ride the real flames (19.25-21.35 s), breathing with their flicker
-        for (const k of ["f2", "f7"]) { A("halo" + k, "opacity", (t >= 19.25 && t < 21.35 ? 0.85 + 0.15 * Math.sin(t * 9 + (k === "f2" ? 0 : 2)) : 0).toFixed(3)); at("halo" + k + "p", P("k6_" + k, t), t, "k6"); }
-        // lock-on rings: shrink fast from a wide lens onto the cell, hold as a thin ring with ticks, fade
-        for (const [id, t0, key, r0, cut] of LOCKS) { const r1 = R(key, t, r0), u = cl((t - t0) / 0.42, 0, 1), e = 1 - Math.pow(1 - u, 3), r = 500 + (r1 - 500) * e;
-          const t1 = Math.min(t0 + 1.5, cut - 0.35), op = (t >= t0 && t < cut ? 1 : 0) * (1 - sm(t1, t1 + 0.3, t)); A(id, "opacity", op.toFixed(3)); const q = insAt(TR[key] && TR[key].shot, t), zz = q ? q.z : 1; if (op > 0) at(id + "p", P(key, t), t, TR[key] && TR[key].shot);
-          document.querySelectorAll("." + id + "t").forEach((el) => el.setAttribute("y", (-r1 * zz - 30).toFixed(1)));
-          A(id + "c", "r", (r * zz).toFixed(1)); A(id + "f", "r", (r * zz).toFixed(1)); A(id + "f", "opacity", (sm(t0, t0 + 0.15, t) * (1 - sm(t0 + 0.3, t0 + 0.6, t))).toFixed(3)); A(id + "c", "opacity", sm(t0, t0 + 0.12, t).toFixed(3));
-          document.querySelectorAll("." + id + "t").forEach((el) => el.setAttribute("opacity", sm(t0 + 0.3, t0 + 0.5, t).toFixed(3))); }
-        for (const [id, t0, dur, dir] of SCANS) { const u = sm(t0, t0 + dur, t), y = dir > 0 ? 1920 * u : 1920 * (1 - u);
-          A(id, "opacity", (t > t0 && t < t0 + dur + 0.05 ? 1 : 0)); A(id + "l", "y", (y - 2).toFixed(1));
-          A(id + "r", "y", (dir > 0 ? y - 170 : y).toFixed(1)); A(id + "r", "transform", dir > 0 ? "" : `rotate(180 540 ${(y + 85).toFixed(1)})`); }
-        // S11 (Echo Frame): a scan passes over the table again and finds a warm cell of the mother in his sneaker on 'you'
-        const s2 = sm(H.still - 0.3, H.you + 0.1, t); A("scan2", "opacity", (t > H.still - 0.35 && t < H.you + 0.2 ? 1 : 0)); A("scan2l", "y", (1920 * s2 - 2).toFixed(1)); A("scan2r", "y", (1920 * s2 - 170).toFixed(1));
-        A("cell2", "opacity", sm(H.you - 0.15, H.you + 0.2, t).toFixed(3)); A("cell2c", "r", (12 + 3 * Math.sin(t * 6)).toFixed(2));
-        { const q = cl((t - 38.5) / 2.4, 0, 1), z = 1 + 0.03 * q * q, xy = P("k11_cap", t); at("cell2p", [540 + (xy[0] - 540) * z, 960 + (xy[1] - 960) * z]); }   // follows the closing push too
-      });
-
-      const tl = gsap.timeline({ paused: true });
-      const clock = { t: 0 };
-      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
-      const gr = { k: 0 };
-      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); document.getElementById("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
-      window.__timelines["main"] = tl;
-      X.tick(0);
-      tl.seek(0);
+      const X = window.XR;
+      if (window.TIMING_FULL) TIMING_FULL.sentences[0].words[0].s = -0.3;             // frame 0 reads without sound
+      const inn = (t, a) => a.some(([p, q]) => t >= p && t < q), CUT = (window.SHOTS || []).map((x) => x.start).filter((x) => x > 0);
+      // tubes, sleeping mouse, the brain of light and the fifty-nine: their upper part is dark and empty, the caption goes there
+      const TOP = [[27.9, 32.62], [38.75, 42.24], [63.65, 66.98], [85.4, 92.12], [94.15, 97.46]];
+      X.captions2({ seed: "xr061-piece-of-you", size: 82, chars: 20, lockPos: true, cuts: CUT, pos: (t) => (inn(t, TOP) ? "top" : "bottom"),
+        show: { "twenty-seven": "27", eight: "8", Six: "6", "fifty-nine": "59", "Sixty-three": "63%", percent: "" },
+        keys: ["you", "never", "actual", "placenta", "wall", "slip", "stay", "y", "chromosome", "strangers", "tolerate", "truce", "heart", "wound", "opposite", "nobody", "sons", "both", "still", "her", "mind"],
+        big: ["63%", "inside"], prev: { line: "scale", key: "pop", big: "grow", num: "count" } });
+      // tissue behind the caption is bright and busy: the lower part of our own worlds is graded down, softly
+      const DARK = [[7.1, 10.95, .8], [16.65, 22.95, .95], [26.45, 27.95, .8], [32.65, 33.85, .7], [50.65, 58, .75], [58, 60.85, .6], [67, 73, .9], [75.15, 78.85, .9], [103.05, 105.15, .95], [105.15, 115.8, .55], [13.75, 16.65, .7], [0, 2.55, .5]];
+      X.life((t) => { let k = 0; for (const [a, b, g] of DARK) if (t >= a && t < b) k = g; document.getElementById("shade").style.opacity = k.toFixed(3); });
+      const tl = gsap.timeline({ paused: true }), clock = { t: 0 };
+      tl.to(clock, { t: 115.8, duration: 115.8, ease: "none", onUpdate: () => X.tick(clock.t) }, 0); X.tick(0);
+      window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
     </script>
   </body>
 </html>

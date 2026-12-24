@@ -1,0 +1,49 @@
+{
+ "licence_check": "24/12/2026. Mixkit: the download button of each item page was read with tools/mixkit.py (data-license=videoFree). Coverr: flags isPremium=false and isAiGenerated=false read with tools/coverr.py. 'pending' = not read yet, not in the edit.",
+ "mix": {
+  "real": 15.9,
+  "augmented": 28.8,
+  "ours": 55.3
+ },
+ "clips": [
+  {
+   "name": "mirror-woman",
+   "page": "https://mixkit.co/free-stock-video/adult-woman-looking-in-the-mirror-4573/",
+   "author": "no author named on the page",
+   "license": "Mixkit Stock Video Free License",
+   "downloaded": "2026-12-24",
+   "shows": "a woman alone in front of a mirror, touching her face and chest while she looks at herself",
+   "used_for": "s02, s11, s14, s19, s23, s29, s32",
+   "timecodes": "0-4.55, 18.15-19.5, 15.72-18.2, 12.85-15.75, 4.5-6.7, 7.0-9.1, 9.5-12.9",
+   "xray": true,
+   "warnings": [],
+   "why_this_part": "each line has its own gesture: both hands on the face for INSIDE, hand to the forehead for BRAIN, looks down at herself for 'what are they doing in there', palm on her chest for 'on my mind', the only smile for 'FIXING her'"
+  },
+  {
+   "name": "pregnant-belly",
+   "page": "https://coverr.co/videos/pregnant-couple-4y9klkr1hg",
+   "author": "no author named on the page",
+   "license": "Coverr License (free, commercial use, no attribution; not premium, not AI: flags read on the page)",
+   "downloaded": "2026-12-24",
+   "shows": "a pregnant belly in a yellow dress, two hands resting on it",
+   "used_for": "s05r",
+   "timecodes": "2.55-5.55",
+   "xray": true,
+   "warnings": [],
+   "why_this_part": "the only seconds where the hand slides away and the whole belly is in view, so our womb can open in it"
+  },
+  {
+   "name": "student-call",
+   "page": "https://coverr.co/videos/student-answers-phone-call-on-school-campus-km73aky6sz",
+   "author": "no author named on the page",
+   "license": "Coverr License (free, commercial use, no attribution; not premium, not AI: flags read on the page)",
+   "downloaded": "2026-12-24",
+   "shows": "a young woman on a phone call: she listens, looks down and smiles",
+   "used_for": "s35",
+   "timecodes": "11.85-16.5",
+   "xray": true,
+   "warnings": [],
+   "why_this_part": "serious and eyes open for 'still there', then the smile opens on 'a little of her'; chosen over 3 other calls (closed eyes, branded shirt, back to camera)"
+  }
+ ]
+}
