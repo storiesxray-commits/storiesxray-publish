@@ -1,0 +1,525 @@
+{
+ "about": "You already feel a small guilt about not seeing your parents enough, and you calm it with 'I see them on holidays'. By the end you know two things: that at ten days a year thirty years do not add up to one, and that your brain hides this because it treats the time as endless until an ending is in sight.",
+ "subject": "number",
+ "why_this_form": "The story is a quantity nobody can picture, so the quantity becomes a place: one lit window is one day with them, one tower is one year. A lit window at night already means 'someone is home', so the number is felt before it is explained. Real people live behind the glass (hook, holiday visit, the call); everything that cannot be filmed (thirty years, 300 days, the choices of the study, a time that seems endless) is built by us. Colour keeps one meaning all along: amber is time with family. The last video was 'social' and entered through a failing line; this one is 'number' and enters by pulling back from a window.",
+ "treatments": [
+  {
+   "name": "The Street of Years",
+   "idea": "Every day with your parents is a lit window and every year is a tower. We leave the bright street of childhood, fly past thirty nearly dark years and collect their lights into one tower that they cannot fill.",
+   "frame0": "From the dark outside: a real mother smiling at a cake full of burning candles, nobody beside her.",
+   "first_2_5s": "0.00 flames and hands move, camera already pulling back. 0.10 'You've probably'. 1.12 'used up': dark windows enter on both sides, she is the only light. 2.35 her window is one of hundreds and the turn to the dark street begins.",
+   "way_in": "Out through her window into the street; later the mint line X-rays a whole tower and then Jess's head, where the same street has no end.",
+   "memorable_image": "300 lit windows settle in one tower and the top floors stay dark.",
+   "ending": "The fog lifts, the street ends at a morning sea with her window lit. Jess calls. One more window goes on.",
+   "risk": "The city can look like a game or a screensaver, and the study needs a second object with another unit.",
+   "scores": {
+    "stops_scroll": 9,
+    "clarity": 9,
+    "curiosity_to_the_end": 9,
+    "explains_the_science": 8,
+    "feasible_perfectly": 8,
+    "originality_vs_last_5": 10
+   }
+  },
+  {
+   "name": "The Table That Empties",
+   "idea": "A single family table, filmed from the same spot while the years pass: places vanish, chairs move away, light travels across the wood. The table is the protagonist and never leaves the room.",
+   "frame0": "Overhead: many real hands reach across a table; one plate is already being taken away.",
+   "first_2_5s": "0.0 hands reach. 0.7 one plate slides out. 1.5 a chair is empty. 2.3 another; the food is still warm.",
+   "way_in": "Through the wood rings of the table: rings as years.",
+   "memorable_image": "A long table set for 365 with 65 places missing.",
+   "ending": "A second plate is put down.",
+   "risk": "Empty chairs read as death at once, which the brief forbids; overhead family footage in true HD without small children is hard to match; it is close to the rejected Blender version.",
+   "scores": {
+    "stops_scroll": 8,
+    "clarity": 8,
+    "curiosity_to_the_end": 7,
+    "explains_the_science": 6,
+    "feasible_perfectly": 6,
+    "originality_vs_last_5": 7
+   }
+  },
+  {
+   "name": "Hundred Phones",
+   "idea": "Told only through the experiment: a hundred phones on a table, a hundred answers. The viewer answers with them, then hears about the move and sees the table change its mind.",
+   "frame0": "A hundred phones ring at once on a dark table. All of them say 'Mom'. Nobody picks up.",
+   "first_2_5s": "0.0 all vibrate and crawl on the wood. 0.8 the ring stops row by row. 1.6 only one still rings. 2.4 it stops too.",
+   "way_in": "Under the glass of one phone into the answer.",
+   "memorable_image": "The table going from blue to amber.",
+   "ending": "One phone is picked up.",
+   "risk": "Thirty years and 300 days have no picture here; two phone videos in a row after xr063; cold for a tender subject.",
+   "scores": {
+    "stops_scroll": 9,
+    "clarity": 7,
+    "curiosity_to_the_end": 7,
+    "explains_the_science": 10,
+    "feasible_perfectly": 8,
+    "originality_vs_last_5": 6
+   }
+  }
+ ],
+ "chosen": "The Street of Years",
+ "stolen_from_others": [
+  "From 'Hundred Phones': the table of 100 for the study only (s13-s14, s16-s17), with amber keeping the meaning it has in the street.",
+  "From 'The Table That Empties': the return to the same spot with one difference. The mother's window is seen alone (s01), with her son (s08), and with a new light beside it (s22)."
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "t0": 0,
+   "t1": 2.35,
+   "words": "You've probably already used up most of your time",
+   "kind": "augmented",
+   "see": "Night, from OUTSIDE a window. Frame 0: a real mother in her sixties fills the glass, smiling down at a cake crowded with burning candles, and there is nobody next to her. Flames move, her hands come up to her chin. Our window frame, dark brick edges and a faint reflection of the night street sit in front of her (parallax). Daylight in the take is graded down to lamp light: amber highlights, dark corners. The camera is already easing backwards at 0.00. On 'used up' (1.12) the empty dark windows at both sides start to enter frame: she is the only light. The contradiction reads without sound: a party for one. No sadness on her face; she is expecting someone.",
+   "sound": "0.00 a match-like flame flutter and muffled room behind glass; 1.12 the room falls further away and night air opens",
+   "music": "one held felt-piano note from 0.10, nothing else",
+   "transition": "one continuous pull back, no cut: the plate shrinks inside our window",
+   "search": "grandmother on her birthday with a cake with candles (Mixkit 4781, 2160 checked)",
+   "fallback": "family dinner at home seen through window; or Mixkit 4549 (mother and daughters on sofa) as the first window",
+   "clip": {
+    "page": "https://mixkit.co/free-stock-video/grandmother-on-her-birthday-with-a-cake-with-candles-4781/",
+    "id": 4781,
+    "url": "https://assets.mixkit.co/videos/4781/4781-2160.mp4",
+    "width": 3840,
+    "height": 2160,
+    "in": 0,
+    "out": 2.35,
+    "crop_x": 1110,
+    "crop_w": 1728,
+    "note": "4:5 crop shown inside our window frame. Crop hides the party hat. Real frames viewed at 0.0 and 2.2 s: mother alone, all candles lit"
+   }
+  },
+  {
+   "id": "s02",
+   "t0": 2.35,
+   "t1": 3.65,
+   "words": "with your parents.",
+   "kind": "ours",
+   "see": "The pull back goes on and accelerates softly: her window is ONE window of a tower. On 'parents' (2.71) the camera turns along the street. Behind us: towers with every window burning, golden haze between them. Ahead: a long street of dark towers with a scattered light here and there. The bright part is the part we are leaving. Wet asphalt mirrors both.",
+   "sound": "wide night air; the warm hum of hundreds of rooms on one side, near silence on the other (panned)",
+   "music": "second note, a fifth lower, as the dark side enters",
+   "transition": "cut on the turn: dark street to a warm close face",
+   "world": "A: the street of years (ray-marched). One tower = one year, 365 windows (24 floors x 15 + a top floor of 5). One warm window = one day with your parents."
+  },
+  {
+   "id": "s03",
+   "t0": 3.65,
+   "t1": 6.7,
+   "words": "What? I'm twenty-six. They're fine!",
+   "kind": "real",
+   "see": "JESS. Warm lamp evening on a sofa, very close. Her eyes are down on her phone (out of frame); the amused smile opens to a laugh. It is her natural take: she never mouths the line, and lips are only slightly parted. Slow 4 % push. She is relief and denial, the viewer's own reaction.",
+   "sound": "3.65 street air shuts off; sofa cloth, small nose laugh at 5.6",
+   "music": "notes stop; a light two-note pulse (72 bpm) under her",
+   "transition": "her glance down cuts to the lit window",
+   "search": "woman lying on a sofa sending messages on her cell phone (Mixkit 39788, 2160 checked)",
+   "fallback": "girl on a sofa laughing during a phone call (Mixkit 39778, same actress, 2160)",
+   "clip": {
+    "page": "https://mixkit.co/free-stock-video/woman-lying-on-a-sofa-sending-messages-on-her-cell-39788/",
+    "id": 39788,
+    "url": "https://assets.mixkit.co/videos/39788/39788-2160.mp4",
+    "width": 3840,
+    "height": 2160,
+    "in": 9.2,
+    "out": 12.25,
+    "crop_x": 1966,
+    "crop_w": 1215,
+    "note": "Face crop only: pillow label near the top left must be cropped or blurred"
+   }
+  },
+  {
+   "id": "s04",
+   "t0": 6.7,
+   "t1": 9.5,
+   "words": "At fifteen, kids spend about four and a half hours",
+   "kind": "augmented",
+   "see": "Another window, same frame and glass as s01, but now the tower is full of light. Inside: a real mother pulls her daughters close on a sofa and kisses one on the head. '4.5 HOURS' arrives inside the caption line on 8.76-9.85, counting 0 to 4.5. From 8.6 the camera starts to back out so the girls get small quickly: the subject is the embrace, not a child's face.",
+   "sound": "room behind glass: sofa springs, muffled laugh, a pan somewhere; each unit of the count is a soft lamp click",
+   "music": "the pulse becomes a warm waltz figure",
+   "transition": "continuous pull back from the glass",
+   "search": "mother with her happy daughters on sofa (Mixkit 4549, 2160 checked)",
+   "fallback": "mother and daughters in a kitchen dancing (Mixkit 4565, same family, 2160)",
+   "clip": {
+    "page": "https://mixkit.co/free-stock-video/mother-with-her-happy-daughters-4549/",
+    "id": 4549,
+    "url": "https://assets.mixkit.co/videos/4549/4549-2160.mp4",
+    "width": 3840,
+    "height": 2160,
+    "in": 3.4,
+    "out": 6.2,
+    "crop_x": 900,
+    "crop_w": 1728,
+    "note": "4:5 crop inside our window. Do not label anyone as fifteen: these girls look younger, the number is an average"
+   }
+  },
+  {
+   "id": "s05",
+   "t0": 9.5,
+   "t1": 11.45,
+   "words": "a day with family.",
+   "kind": "ours",
+   "see": "The window joins its tower: one whole year, all 365 windows warm, laundry-soft differences in colour, curtains, a lamp being moved, one shadowless flicker of a TV. On 'day' (10.07) one window after another pulses in order along a floor: day, day, day. The rule is learned: a window is a day.",
+   "sound": "10.07 a run of tiny lamp clicks along the floor, left to right; a murmur of homes",
+   "music": "waltz at its fullest, still soft",
+   "transition": "camera slides past the tower's corner; the corner edge wipes to brown cardboard",
+   "world": "A: the street of years (ray-marched). One tower = one year, 365 windows (24 floors x 15 + a top floor of 5). One warm window = one day with your parents."
+  },
+  {
+   "id": "s06",
+   "t0": 11.45,
+   "t1": 13.2,
+   "words": "Then you move out.",
+   "kind": "real",
+   "see": "Real hands with a tape roll run tape across a cardboard box and press it down on 'out' (12.57). Only arms and box in frame, no face. Low warm sun on the blinds goes a little colder in the grade.",
+   "sound": "tape shriek starting at 11.6, palm slap on cardboard at 12.57",
+   "music": "waltz loses its bass",
+   "transition": "the palm pressing down cuts to the lights going out",
+   "search": "man in his living room finishes packing a box (Mixkit 31218, 2160 checked)",
+   "fallback": "couple arranging moving boxes (Mixkit 42127, 2160)",
+   "clip": {
+    "page": "https://mixkit.co/free-stock-video/man-in-his-living-room-finishes-packing-a-box-to-31218/",
+    "id": 31218,
+    "url": "https://assets.mixkit.co/videos/31218/31218-2160.mp4",
+    "width": 3840,
+    "height": 2160,
+    "in": 8.6,
+    "out": 10.35,
+    "crop_x": 1300,
+    "crop_w": 1215,
+    "note": "No brand on the box, only an arrow. His hand presses the tape down at about 9.7. Frames 5.6 to 9.6 viewed"
+   }
+  },
+  {
+   "id": "s07",
+   "t0": 13.2,
+   "t1": 14.9,
+   "words": "And it crashes.",
+   "kind": "ours",
+   "see": "The next tower along the street. On 'crashes' (13.69) its windows shut off floor by floor from the top down, like a falling curtain, and the camera falls with the edge of the dark, braking softly at street level. Not a flash and not black: moonlit concrete, glass that still mirrors the bright tower behind us. A single window stays lit.",
+   "sound": "24 breaker clunks that run downwards and end in one deep building thud at 14.6; then air",
+   "music": "music falls away with the floors, one low note left at 14.6",
+   "transition": "push toward the single lit window",
+   "world": "A: the street of years (ray-marched). One tower = one year, 365 windows (24 floors x 15 + a top floor of 5). One warm window = one day with your parents."
+  },
+  {
+   "id": "s08",
+   "t0": 14.9,
+   "t1": 17.4,
+   "words": "I see them on holidays!",
+   "kind": "augmented",
+   "see": "We are back at the FIRST window, same mother, same cake: this time the grown-up son bursts in from the left, throws an arm round her, she opens both hands and laughs. It pays off frame 0: she was waiting for this. Her joy is real, that is why the next number hurts. Camera drifts in close to the glass, then holds as both heads touch.",
+   "sound": "15.2 door and quick steps behind glass, 15.9 laugh of two people, flames shiver",
+   "music": "solo waltz phrase, bright, short",
+   "transition": "the drift reverses; the window shrinks into its dark tower",
+   "search": "grandmother on her birthday with a cake with candles (Mixkit 4781, second part)",
+   "fallback": "Mixkit 4781 from 6.0 to 8.5 s, son and mother already embraced",
+   "clip": {
+    "page": "https://mixkit.co/free-stock-video/grandmother-on-her-birthday-with-a-cake-with-candles-4781/",
+    "id": 4781,
+    "url": "https://assets.mixkit.co/videos/4781/4781-2160.mp4",
+    "width": 3840,
+    "height": 2160,
+    "in": 2.9,
+    "out": 5.4,
+    "crop_x": 800,
+    "crop_w": 1728,
+    "note": "4:5 crop inside our window. Son enters at about 3.0, hug by 4.0. If the pan of crop_x is animated go 1110 to 800 on his entry"
+   }
+  },
+  {
+   "id": "s09",
+   "t0": 17.4,
+   "t1": 21.35,
+   "words": "Say ten days a year. In thirty years,",
+   "kind": "ours",
+   "see": "One dark tower, whole. The caption keeps the word 'Say': this is an example. On 'ten' (18.13) the mint line climbs the facade and turns concrete to X-ray glass: empty rooms, stairwells, pipes, all in fine mint, and exactly TEN rooms glow warm. '10 DAYS' in the caption. At 19.60 the camera lifts away and flies down the street: thirty towers, ten warm windows each, evenly dark between them, floors sliding past with real parallax. It counts years by passing buildings, no calendar.",
+   "sound": "scan sweep rising 18.1-18.9; ten small glass notes as rooms are found; from 19.6 air rush, one soft whoomp per tower",
+   "music": "low pulse returns, one step up per few towers",
+   "transition": "continuous flight that climbs above the roofs",
+   "world": "A: the street of years (ray-marched). One tower = one year, 365 windows (24 floors x 15 + a top floor of 5). One warm window = one day with your parents."
+  },
+  {
+   "id": "s10",
+   "t0": 21.35,
+   "t1": 25.2,
+   "words": "that's three hundred days. That's not even one year?!",
+   "kind": "ours",
+   "see": "From above the street: on 'three hundred' (21.40) the warm windows let go of all thirty towers as small rectangles of light, drift in long arcs and slot into ONE empty tower, bottom floor first. They fill twenty floors and stop (22.42 '300 DAYS'). The camera glides up the lit floors, passes the last warm row at 23.4 and reaches the top on 'year' (24.51): four floors and the top five windows stay dark. 65 empty days. The hole is the punchline; the caption stays out of it.",
+   "sound": "hundreds of soft lamp clicks like rain that thin out and stop at 22.9; on the dark floors only wind; 24.5 one hollow wood knock",
+   "music": "rises with the filling, stops half a bar early at 23.0 and leaves the bar unfinished",
+   "transition": "hold on the dark windows; their reflection becomes her lashes",
+   "world": "A: the street of years (ray-marched). One tower = one year, 365 windows (24 floors x 15 + a top floor of 5). One warm window = one day with your parents."
+  },
+  {
+   "id": "s11",
+   "t0": 25.2,
+   "t1": 27.95,
+   "words": "So why doesn't it feel that way?",
+   "kind": "real",
+   "see": "JESS, same sofa, closer. The laugh has settled into almost nothing, eyes low, she is thinking. The light is one notch cooler. Almost nothing moves but her breath and lashes: the calmest shot so far, right on the central question.",
+   "sound": "room tone, one slow breath, fabric",
+   "music": "only the unfinished chord, very low",
+   "transition": "slow push to the dark of her hair; the chrome bars enter from that dark",
+   "search": "woman lying on a sofa sending messages on her cell phone (Mixkit 39788)",
+   "fallback": "woman in her bed talking on the phone (Mixkit 39785), hands and hair only, no face",
+   "clip": {
+    "page": "https://mixkit.co/free-stock-video/woman-lying-on-a-sofa-sending-messages-on-her-cell-39788/",
+    "id": 39788,
+    "url": "https://assets.mixkit.co/videos/39788/39788-2160.mp4",
+    "width": 3840,
+    "height": 2160,
+    "in": 5.6,
+    "out": 8.35,
+    "crop_x": 1966,
+    "crop_w": 1215,
+    "note": "Calmest part of the take: lips closed, only a trace of a smile. She is never sad in this clip, so the change of mood comes from light, size and silence. Different part from s03"
+   }
+  },
+  {
+   "id": "s12",
+   "t0": 27.95,
+   "t1": 31.25,
+   "words": "This is Stories X-Ray, where science explains",
+   "kind": "ours",
+   "see": "Brand sting, the approved rendered X (sting_A, 3.28 s): bars lock, right half turns to X-ray, red dot, STORIES X-RAY readable by 'X-Ray' (29.53). It stands right before the study, which is the answer. Caption under the logo.",
+   "sound": "bars, metal lock, scan, blip on the dot, exact to the picture",
+   "music": "music silent, one held sub note",
+   "transition": "the logo's dark background is the oak table before the phones wake",
+   "world": "approved sting_A.mp4"
+  },
+  {
+   "id": "s13",
+   "t0": 31.25,
+   "t1": 36.45,
+   "words": "everything. Young people were asked who they'd spend free time with.",
+   "kind": "ours",
+   "see": "A dark oak table seen from very low, black glass slabs in rows like a small city at night. On 'Young' (32.74) phones start to wake in a wave coming towards us, each with one white question mark; reflections run across the wood and dust turns in the light. The camera glides between the rows and rises, so at 'spend' (34.92) the viewer understands there are a hundred, 10 x 10. On 'free time' the question marks turn to two choices side by side: FAMILY / SOMEONE ELSE. Three events, no still moment.",
+   "sound": "31.3 wood creak; from 32.74 a hundred quiet glass taps panned with the wave; 35.3 all screens breathe together",
+   "music": "new colour: plucked strings, curious, 72 bpm",
+   "transition": "the rise continues into the next shot",
+   "world": "B: the table of 100 (ray-marched). 100 phones in a 10 x 10 grid on dark oak. One phone = one percent of the answers. Amber = family, blue = someone else."
+  },
+  {
+   "id": "s14",
+   "t0": 36.45,
+   "t1": 39.3,
+   "words": "Only 35 percent picked family.",
+   "kind": "ours",
+   "see": "Seen from above at 60 degrees. The answers land: phones settle to calm blue, and exactly 35 turn amber, scattered as people are, not in a block. '35%' in the caption counts with them and stops on 37.33. On 'family' (38.29) the camera slides toward one lonely amber phone in a blue neighbourhood.",
+   "sound": "35 low warm wooden ticks among soft glass ones; last one alone at 38.3",
+   "music": "strings stay cool, one warm note per amber cluster",
+   "transition": "blue table light to blue-shirt arms: colour and hand match",
+   "world": "B: the table of 100 (ray-marched). 100 phones in a 10 x 10 grid on dark oak. One phone = one percent of the answers. Amber = family, blue = someone else."
+  },
+  {
+   "id": "s15",
+   "t0": 39.3,
+   "t1": 41.9,
+   "words": "Then they imagined moving across the country,",
+   "kind": "real",
+   "see": "The young man from the box in s06, now with his face: he looks down into the box at what he is taking with him, holds the flap, and reaches for the tape. He is one mover through the whole video, so the box is already known. Dusty side light, cold grade.",
+   "sound": "cardboard creak, fingers on the flap, an empty-room echo",
+   "music": "strings drop out one by one",
+   "transition": "the brown of the flap, pushed closer, becomes the wood of the table",
+   "search": "man in his living room finishes packing a box (Mixkit 31218, earlier part)",
+   "fallback": "couple arranging moving boxes (Mixkit 42127) framed on the woman's hands and the box",
+   "clip": {
+    "page": "https://mixkit.co/free-stock-video/man-in-his-living-room-finishes-packing-a-box-to-31218/",
+    "id": 31218,
+    "url": "https://assets.mixkit.co/videos/31218/31218-2160.mp4",
+    "width": 3840,
+    "height": 2160,
+    "in": 4.6,
+    "out": 7.2,
+    "crop_x": 1300,
+    "crop_w": 1215,
+    "note": "Real frame at 6.5 s viewed: face, flap, no logo. Native speed. Ends before he starts taping (s06), no overlap"
+   }
+  },
+  {
+   "id": "s16",
+   "t0": 41.9,
+   "t1": 45.85,
+   "words": "alone, in a few weeks. 80 percent picked family.",
+   "kind": "ours",
+   "see": "The table again, low. On 'alone' (41.93) every screen dims and one thin white line, the same on all, begins to shorten: the few weeks left. On 'weeks' (43.05) the first blue phone near us turns amber, then its neighbour; the change runs through the rows. '80%' lands with 43.93-44.65 and exactly 80 are amber when the camera reaches the top view at 45.1. The same table, the same people's question, another colour: amber light now reaches the edges of the wood.",
+   "sound": "41.93 near silence; one tick, then ticks like rain gathering, all resolved by 45.0; warm room tone returns",
+   "music": "first full chord of the video at 45.11 on 'family'",
+   "transition": "the camera sinks from the top view back to screen height",
+   "world": "B: the table of 100 (ray-marched). 100 phones in a 10 x 10 grid on dark oak. One phone = one percent of the answers. Amber = family, blue = someone else."
+  },
+  {
+   "id": "s17",
+   "t0": 45.85,
+   "t1": 48.25,
+   "words": "Because time was running out.",
+   "kind": "ours",
+   "see": "Glass height, one amber phone in focus and dozens glowing behind it. The white line on its screen shrinks steadily and stops just before the end on 'out' (47.66): almost no time, never zero. The amber behind it brightens as the line gets shorter: less time, more family, in one picture.",
+   "sound": "one fine thread being pulled, thinner and higher, stops at 47.7",
+   "music": "chord thins to a single string",
+   "transition": "rack focus to the amber blur; the blur becomes lamp light on her cheek",
+   "world": "B: the table of 100 (ray-marched). 100 phones in a 10 x 10 grid on dark oak. One phone = one percent of the answers. Amber = family, blue = someone else."
+  },
+  {
+   "id": "s18",
+   "t0": 48.25,
+   "t1": 50.3,
+   "words": "Your brain treats time with them",
+   "kind": "augmented",
+   "see": "JESS, a small closed smile, at ease. On 'brain' (48.79) the mint line crosses her face from phone side to ear and opens the X-ray twin behind it: her skull in mint on graphite, following her head, and inside our volumetric brain with the street of towers lit through it, tiny, stretching away without an end. Beautiful, not medical.",
+   "sound": "scan sweep left to right 48.8-49.4; the hum of homes from s05, inside her head",
+   "music": "waltz figure returns, looped, dreamlike",
+   "transition": "push through the temple into the tiny street",
+   "search": "woman lying on a sofa sending messages on her cell phone (Mixkit 39788, calm closed smile)",
+   "fallback": "profile of the same actress in Mixkit 39778, head tracked by hand; or mint line only, without skull",
+   "clip": {
+    "page": "https://mixkit.co/free-stock-video/woman-lying-on-a-sofa-sending-messages-on-her-cell-39788/",
+    "id": 39788,
+    "url": "https://assets.mixkit.co/videos/39788/39788-2160.mp4",
+    "width": 3840,
+    "height": 2160,
+    "in": 3.4,
+    "out": 5.45,
+    "crop_x": 1966,
+    "crop_w": 1215,
+    "note": "Head lies tilted and nearly still. The automatic body twin may fail on it: glue skull and brain to a hand-checked track of eye corner, nose and ear"
+   }
+  },
+  {
+   "id": "s19",
+   "t0": 50.3,
+   "t1": 53.8,
+   "words": "as endless. Until it sees the end.",
+   "kind": "ours",
+   "see": "THE STREET OF YEARS inside her head: warm towers and wet road repeating into golden fog, no far end, camera gliding fast and smooth ('endless', 50.65). On 'Until' (51.56) the fog thins. The repeats were only reflections in the haze. On 'end' (53.08) the street simply opens onto a calm sea under the first blue light of morning. A last tower stands there, a few warm windows, HER window among them, with the candles. Tender and quiet: an open horizon, no black, no fall, nothing breaks.",
+   "sound": "city hum loops; 51.56 it unloops into real wind; 52.9 small waves",
+   "music": "loop dissolves into the piano note of frame 0 at 53.08",
+   "transition": "camera comes to rest facing her window; a hand rises into frame",
+   "world": "A: the street of years (ray-marched). One tower = one year, 365 windows (24 floors x 15 + a top floor of 5). One warm window = one day with your parents."
+  },
+  {
+   "id": "s20",
+   "t0": 53.8,
+   "t1": 55.5,
+   "words": "I'm calling my mom.",
+   "kind": "augmented",
+   "see": "A real hand lifts a real phone in front of the sea street, the warm window glowing behind it, out of focus. Our screen: 'Mom' in huge letters, 'calling...' and a green-free, brandless plain call layout. At 54.75, on 'mom', the ring pulses once and the window behind answers with the same rhythm. Dawn edge light and amber spill on the fingers so hand and world share one light.",
+   "sound": "53.85 sleeve; ring tone 54.1 and again 55.2, soft",
+   "music": "piano alone, hopeful step up",
+   "transition": "ring continues over the cut",
+   "search": "chroma on a smartphone with a green screen background (Mixkit 42636, 2160 checked: blue screen, green around)",
+   "fallback": "hand reaches for mobile phone with green screen (Mixkit 100070, 2160)",
+   "clip": {
+    "page": "https://mixkit.co/free-stock-video/chroma-on-a-smartphone-with-a-green-screen-background-42636/",
+    "id": 42636,
+    "url": "https://assets.mixkit.co/videos/42636/42636-2160.mp4",
+    "width": 3840,
+    "height": 2160,
+    "in": 2.2,
+    "out": 3.9,
+    "crop_x": 900,
+    "crop_w": 1215,
+    "note": "Two keys: green = our world, blue = our screen. Leave before the bracelet appears (after about 5 s). tools/screen.py keys green, so swap channels for the blue screen"
+   }
+  },
+  {
+   "id": "s21",
+   "t0": 55.5,
+   "t1": 56.95,
+   "words": "mom. (held)",
+   "kind": "real",
+   "see": "JESS on the call: phone at her ear, eyes up, her whole face opens in a laugh. Mom has answered; we never need to see it said. Warmest frame in the video.",
+   "sound": "55.55 ring stops mid-tone: picked up; a small happy breath",
+   "music": "full waltz phrase, finally resolved",
+   "transition": "her upward look leads up to the window",
+   "search": "young happy woman laughing during a phone call (Mixkit 39791, vertical 1080x1920 checked)",
+   "fallback": "girl on a sofa laughing during a phone call (Mixkit 39778, same actress, 2160)",
+   "clip": {
+    "page": "https://mixkit.co/free-stock-video/young-happy-woman-laughing-during-a-phone-call-39791/",
+    "id": 39791,
+    "url": "https://assets.mixkit.co/videos/39791/39791-1080.mp4",
+    "width": 1080,
+    "height": 1920,
+    "in": 3.4,
+    "out": 4.85,
+    "crop_x": 0,
+    "crop_w": 1080,
+    "note": "Same actress, sweater and sofa as 39788"
+   }
+  },
+  {
+   "id": "s22",
+   "t0": 56.95,
+   "t1": 57.835,
+   "words": "(pause)",
+   "kind": "ours",
+   "see": "The last tower at dawn. Next to the mother's window one more window lights up: a new day, added. The camera is already easing toward the glass and the candles, so the last frame flows into frame 0.",
+   "sound": "57.05 one lamp click, the same as in s05; flame flutter that joins 0.00",
+   "music": "last note rings, no tail effect",
+   "transition": "loop into frame 0 through the window",
+   "world": "A: the street of years (ray-marched). One tower = one year, 365 windows (24 floors x 15 + a top floor of 5). One warm window = one day with your parents."
+  }
+ ],
+ "mix": {
+  "real": 20.1,
+  "augmented": 19.7,
+  "ours": 60.2
+ },
+ "production": {
+  "worlds": [
+   "A: the street of years (ray-marched). One tower = one year, 365 windows (24 floors x 15 + a top floor of 5). One warm window = one day with your parents.",
+   "B: the table of 100 (ray-marched). 100 phones in a 10 x 10 grid on dark oak. One phone = one percent of the answers. Amber = family, blue = someone else."
+  ],
+  "clips": "6 different clips: 4781, 39788, 31218, 4549, 42636, 39791. All masters measured with ffprobe and real frames of each viewed at full size. xr063 uses none of them.",
+  "licence": "Mixkit Stock Video Free License, to be read again on each clip page when footage.json is written. Author not recorded yet.",
+  "rejected_for_720": "48157, 48158, 48159 (older mother and daughter), 23046, 23404, 24240 (family dinner), 23316, 36091, 21304, 15149: only 720 is served. 9078, 9083, 36802 (green-screen phones): no file of 1080 or more is served.",
+  "first_tests": [
+   "s01 at 0.0 at 270 px and full size: does it read as a window at night, not as a picture pasted in a frame?",
+   "s09 tower in X-ray and s10 with 300 of 365 windows: photographic night, or a video game?",
+   "s18 skull and brain on the reclined head."
+  ],
+  "cast_rule": "Jess = the actress of 39788 / 39791 only. The mover = the man of 31218 only. The mother = the woman of 4781 only. The family of 4549 is 'kids and family' in general, never Jess as a child."
+ },
+ "attacks": [
+  {
+   "problem": "A cake with nobody next to it, dark windows and a street that ends can be read as death.",
+   "fix": "The mother smiles and is expecting someone; the son arrives at 14.9; she is never shown in a dark window. The end of the street is a morning sea with her light on, no black and nothing falling, and the last event is a light going ON."
+  },
+  {
+   "problem": "A dark window could mean both 'day used up' and 'day without them'.",
+   "fix": "One rule everywhere: warm = a day with them. 'Used up' is told by leaving the bright towers behind, never by switching off days already lived. In s07 it is the NEXT year that has few lights."
+  },
+  {
+   "problem": "A bored viewer leaves at 17-25 s if this is arithmetic on a wall.",
+   "fix": "It is one flight with four different events: X-ray finds ten rooms, thirty towers pass, lights fly, the tower stays unfinished. The answer is seen at 23.4 before it is said."
+  },
+  {
+   "problem": "31-39 s is a lab block with a long 5.2 s shot, right after the logo.",
+   "fix": "The table wakes in a wave, rises to show 100, then offers the choice: a new event about every 1.5 s. If the draft feels long, cut on 'spend' (34.92) to the top view."
+  },
+  {
+   "problem": "Pictures could claim more than the sources: thirty years as a fact, 300 as measured, 100 phones as 100 participants, girls of eleven as fifteen, phone calls as the experiment.",
+   "fix": "'Say' stays in the caption. Bright towers are never counted or labelled with ages. One phone is one percent; blue says SOMEONE ELSE because the split between the other two options is not given. No phone of the table rings or shows 'Mom'; the first call is Jess's. '4.5 hours' is spoken as an average with family, not parents only."
+  },
+  {
+   "problem": "The mother's take is bright daylight and stock-like; pasted in a night wall it would look fake.",
+   "fix": "Strong night-lamp grade, white window at the left pulled down or covered by our curtain, our frame, glass dirt, reflection and parallax in front, amber spill on the brick taken from the clip's own colour. First test still. If it fails, keep the same action as a day window at dusk; do not put a filter on top."
+  },
+  {
+   "problem": "Ray-marched towers with regular windows look like a screensaver.",
+   "fix": "Few towers at human scale, wet road, haze, curtains, different lamp temperatures, balconies, slow wide lens and depth blur. Rooms get parallax (interior mapping). No neon, no grid lines, no flying logos of light."
+  },
+  {
+   "problem": "Skull twin on a reclined, half-hidden head can slide or look morbid.",
+   "fix": "Brain and street lead, the skull is faint; track checked by hand on every frame. If a bone leaves the head, use only the mint line and the street seen through her temple."
+  },
+  {
+   "problem": "Two phone videos in a row, and the same take of Jess three times.",
+   "fix": "No chat and no message here; phones appear as abstract answers and one call. The three Jess parts do not overlap (9.2-12.25, 5.6-8.35, 3.4-5.45), each with its own crop, light and size, and the final shot is another clip of the same actress."
+  },
+  {
+   "problem": "All 300 lights leaving at once could look like a swarm of particles, and the count could be wrong.",
+   "fix": "Rectangles keep their size and light, travel in slow arcs tower by tower. The shader takes exact indices: 30 x 10 = 300 lights, 20 floors x 15 = 300 filled, 4 x 15 + 5 = 65 dark. Check by counting pixels of a still."
+  }
+ ],
+ "directed_by": "independent agent"
+}
