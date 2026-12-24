@@ -161,6 +161,7 @@ class Film:
         return e,nl,R
     def __call__(s,cam,seed=None,extra=None,every=4,gain=None):
         """each frame is denoised on its own, then averaged over time along the real surfaces (independent blotches cancel out)"""
+        full=cam;OV=1.10;cam=(cam[0],cam[1],math.degrees(2*math.atan(OV*math.tan(math.radians(cam[2])/2))),*cam[3:])   # the light is kept a little wider than the picture: nothing enters unlit
         S,w,h=s.S,s.w,s.h;s.n+=1;key=s.p is None or s.n%every==0
         if key:
             q=[s.light(cam,s.spp,1000*s.n+j) for j in range(1 if s.p is not None else s.warm)];e,nl,R=[np.ascontiguousarray(np.mean([x[k] for x in q],0,dtype='f4')) for k in range(3)]
@@ -171,7 +172,7 @@ class Film:
             pc,pP,pA,pN=s.p;x,y,z=proj(pc,P.reshape(-1,3),w,h);x=x.reshape(h,w).astype('f4');y=y.reshape(h,w).astype('f4')
             q=cv2.remap(pP,x,y,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=(1e5,1e5,1e5));d=np.linalg.norm(P-np.array(cam[0],'f4'),axis=-1);good=(np.linalg.norm(q-P,axis=-1)<.012*d+.004)&(z.reshape(h,w)>0)
             good|=(P[...,0]>5e3)&(q[...,0]>5e3)&(q[...,0]<5e4)
-            n=np.where(good,cv2.remap(pN,x,y,cv2.INTER_NEAREST),0);pa=np.maximum(cv2.remap(pA,x,y,cv2.INTER_CUBIC),0)
+            n=np.where(good,cv2.remap(pN,x,y,cv2.INTER_NEAREST),0);pa=cv2.remap(pA,x,y,cv2.INTER_CUBIC);k_=np.ones((2,2),np.uint8);x0,y0=np.floor(x),np.floor(y);f_=lambda q:cv2.remap(q,x0,y0,cv2.INTER_NEAREST);pa=np.clip(pa,f_(cv2.erode(pA,k_,anchor=(0,0))),f_(cv2.dilate(pA,k_,anchor=(0,0))))   # never past its four neighbours: no halo builds up
             if key:
                 lo=cv2.blur(e,(9,9));dv=cv2.sqrt(cv2.blur((e-lo)**2,(9,9)));pa=np.clip(pa,lo-2.2*dv-.03*lo,lo+2.2*dv+.03*lo)
                 a=np.maximum(1/(n+1),s.amin)[...,None];A=np.where(good[...,None],pa*(1-a)+e*a,e).astype('f4');N=(n+1).astype('f4')
@@ -183,8 +184,8 @@ class Film:
                 A=np.where(good[...,None],pa,acc_/np.maximum(wt,1e-9)[...,None]).astype('f4');N=np.where(good,n,1).astype('f4')
         A[P[...,0]>5e3]=np.asarray(getattr(S,'sky',(0,0,0)),'f4');s.p=(cam,P,A,N);D=A
         # full resolution surface
-        sc=S.sc;W,H,k=s.W,s.H,s.hs;ray,sm,i=rays(cam,W,H,k,7);si=sc.ray_intersect(ray);ok=si.is_valid();ft=si.bsdf().eval_features(si,ok);al=dr.select(ok,ft.diffuse_albedo+ft.specular_reflectance,1);em=si.emitter(sc).eval(si,ok);al=dr.select(dr.max(em)>0,1,dr.maximum(al,.02))
-        sx=(mi.Float(i%W)+.5)*w/W-.5;sy=(mi.Float(i//W)+.5)*h/H-.5;x0=dr.floor(sx);y0=dr.floor(sy);fx,fy=sx-x0,sy-y0
+        sc=S.sc;W,H,k=s.W,s.H,s.hs;ray,sm,i=rays(full,W,H,k,7);si=sc.ray_intersect(ray);ok=si.is_valid();ft=si.bsdf().eval_features(si,ok);al=dr.select(ok,ft.diffuse_albedo+ft.specular_reflectance,1);em=si.emitter(sc).eval(si,ok);al=dr.select(dr.max(em)>0,1,dr.maximum(al,.02))
+        sx=(((mi.Float(i%W)+.5)*2/W-1)/OV+1)*w/2-.5;sy=(((mi.Float(i//W)+.5)*2/H-1)/OV+1)*h/2-.5;x0=dr.floor(sx);y0=dr.floor(sy);fx,fy=sx-x0,sy-y0
         b=lambda q:mi.Float(np.ascontiguousarray(q,dtype='f4').ravel());Db,Pb,Nb=b(D),b(P),b(nc);Rb=b(R) if R is not None else None
         ac=mi.Color3f(0);wt=mi.Float(0);rr=mi.Color3f(0);tol=.006*si.t+.002
         for dx in range(-1,3):
