@@ -79,9 +79,15 @@ exec(compile(code, f"{ROOT}/videos/{VID}/sound.py", "exec"), ns); MUSIC = ns["MU
 if os.path.exists(f"{OUT}/sting.json"):
     _s = json.load(open(f"{OUT}/sting.json")); _a = _s["at"]; _k = min(1.45, max(1.0, _s["dur"] / 1.3))   # same pace as sting.js
     _sg = MUSIC.get("sting_gain", 1.0); _put0 = put; put = lambda x, t0, g=1.0, pan=0.0: _put0(x, t0, g * _sg, pan)   # per-video level of the sting sounds
-    put(whoosh(0.3 * _k), _a - 0.06, 0.045, pan=-0.35); put(whoosh(0.3 * _k), _a - 0.02, 0.035, pan=0.35)
-    put(thump(58, 0.45), _a + 0.24 * _k, 0.09); put(glass(), _a + 0.25 * _k, 0.010); put(zap(0.38 * _k), _a + 0.30 * _k, 0.022)
-    put(thump(74, 0.3), _a + 0.62 * _k, 0.05); put(blip(1900, 0.08), _a + 0.59 * _k, 0.014); put(whoosh(0.35), _a + _s["dur"] - 0.34 * _k, 0.04)
+    if _s.get("blender") == "C" or os.path.exists(f"{ROOT}/engine/sting3/sting_C.mp4"):     # sting v3: every sound on its frame (clip of 4.0 s, stretched to the length of the brand line)
+        _r = _s["dur"] / 4.0; _at = lambda x: _a + x * _r
+        put(whoosh(.42), _at(0), .045, pan=-.4); put(whoosh(.42), _at(.02), .036, pan=.4); put(thump(52, .6), _at(.42), .14); put(glass(), _at(.42), .012)
+        for _i in range(4): put(whoosh(.28), _at(.48 + .085 * _i), .016, pan=-.3 + .2 * _i); put(thump(90 + 12 * _i, .2), _at(.86 + .085 * _i), .035)
+        put(bell(784), _at(1.12), .012); put(blip(1900, .08), _at(1.12), .012); put(zap(1.3 * _r), _at(1.15), .010); put(sweep(300, 1100, 1.3 * _r), _at(1.15), .006); put(airin(2.2), _at(1.0), .016); put(whoosh(.35), _at(3.62), .018)
+    else:
+        put(whoosh(0.3 * _k), _a - 0.06, 0.045, pan=-0.35); put(whoosh(0.3 * _k), _a - 0.02, 0.035, pan=0.35)
+        put(thump(58, 0.45), _a + 0.24 * _k, 0.09); put(glass(), _a + 0.25 * _k, 0.010); put(zap(0.38 * _k), _a + 0.30 * _k, 0.022)
+        put(thump(74, 0.3), _a + 0.62 * _k, 0.05); put(blip(1900, 0.08), _a + 0.59 * _k, 0.014); put(whoosh(0.35), _a + _s["dur"] - 0.34 * _k, 0.04)
     put = _put0
 sfxL, sfxR = L.copy() * 0.42, R.copy() * 0.42
 t = np.arange(N) / SR

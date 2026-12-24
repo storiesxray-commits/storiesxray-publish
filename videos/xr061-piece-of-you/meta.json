@@ -10,12 +10,11 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "Owner 24/12/2026 (CLAUDE.md 'VOLVEMOS A HYPERFRAMES' / 'TODO CON EL FORMATO NUEVO'): Blender videos are not released; xr061 is remade in the new real-footage + X-ray format in HyperFrames (topics/REALISMO.md) with the SAME script and voices, after xr063, xr064 and xr062. This Blender version is archived: round 3 build passed every automatic gate (dynamics 4.2 events/10 s, frame and scene audits, xr3, voice margins >= 11 dB per word) after reviews of 728 and 827/1000; it was not submitted to a round-3 review because the format changed. Reusable for the remake: script.json, the ElevenLabs takes, xr3.json, meta texts/SEO, sound.py, the per-word audio checks and the caption fixes (acronyms, centred build) in lib.js.",
+ "hold_reason": "IN PRODUCTION since 24/12 08:00 Cordoba by the xr064 session (others take H14 onwards). New 1:56 script and voices done; treatment.json PASS (The Woman in the Mirror). Next: read the licence of clips 4573, 49971, 49970, 49944, 50044, 49955, 49957 one by one with tools/mixkit.py (Mixkit answered 429 at 08:12: wait one hour); replace 39803 (branded earbud) in s35; worlds in engine/flesh (blood.c ready: red cells + glowing cell with Y), then placenta wall, tubes, heart, 59 brains; index.html, sound, footage.json, xr3.json; qa and independent review.",
  "title": "a piece of you never left your mom. literally",
  "thumb_time": 5.6,
  "experiment": {
   "engine": "hyperframes",
-  "blender": true,
   "engine_note": "Blender-first with real animation (owner 22/12/2026): every shot is an animated Cycles clip from engine/blender/chimera.py (camera moving inside the set, cells drifting with the blood, candles flickering); HyperFrames only cross-dissolves the clips, draws the X-ray Mint layer, captions v2 and mounts the 3D Blender brand sting",
   "universe": "X-Ray Everyday",
   "format": "lab",
@@ -43,8 +42,10 @@
   "brand_line_family": "personal",
   "brand_line_note": "New family 'personal' (the last 3 used misterio, científica, promesa)",
   "brand_position": "mid",
-  "brand_sting_variant": "A",
-  "frame_note": "Every shot is real 30 fps Cycles frames (the slow shots k5 and k789 first rendered at 15 fps, those frames reused as the odd frames of the 30 fps take); the 60 fps edit adds one motion-compensated in-between per frame (minterpolate mci/aobmc)."
+  "brand_sting_variant": "C",
+  "frame_note": "Every shot is real 30 fps Cycles frames (the slow shots k5 and k789 first rendered at 15 fps, those frames reused as the odd frames of the 30 fps take); the 60 fps edit adds one motion-compensated in-between per frame (minterpolate mci/aobmc).",
+  "footage": true,
+  "subject": "body"
  },
  "description": "27 years after giving birth, one mother still had her son's cells in her blood. That's fetal microchimerism. During pregnancy a few of the baby's cells cross the placenta into the mother, and some of them just stay.\n\nDiana Bianchi's team found male fetal cells in women who'd had sons up to 27 years earlier. Then in 2012 a Fred Hutch team checked the brains of 59 women after they died: 63 percent carried male DNA, most likely from carrying sons. The oldest was 94.\n\nIt runs the other way too. Some of your mom's cells crossed into you before you were born, and they can still be there when you're an adult. What all those cells are doing is still being worked out.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC40117\nhttps://www.fredhutch.org/en/news/releases/2012/09/men-on-the-mind--study-finds-male-dna-in-womens-brains.html\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3458919/\nhttps://fredhutch.org/en/news/releases/2008/04/mothers_cells.html\nhttps://www.scientificamerican.com/article/fetal-cells-microchimerism/\n\n#microchimerism #pregnancy #biology #mom",
  "tags": [
@@ -139,8 +140,9 @@
   ]
  },
  "brand_sting": {
-  "blender": "A",
-  "dur": 1.88
+  "blender": "C",
+  "at": 81.45,
+  "dur": 4.0
  },
  "thumbnail": {
   "time": 5.6,
