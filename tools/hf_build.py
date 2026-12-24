@@ -29,6 +29,9 @@ def assemble(dst, clean=False):
         html = html.replace('id="root"', 'id="root" data-motion-blur="on" data-motion-blur-shutter="180" data-motion-blur-events="on"', 1)
     st = None if clean or not os.path.exists(f"{OUT}/sting.json") else json.load(open(f"{OUT}/sting.json"))
     s3d = st and st.get("blender") and f"{ROOT}/engine/blender/sting/sting_{st['blender']}.mp4"
+    C3 = f"{ROOT}/engine/sting3/sting_C.mp4"                      # v3 (owner 24/12/2026: readable, better quality); wins over A in every new build
+    if st and os.path.exists(C3): s3d = C3; st["blender"] = "C"
+    if s3d: html = html.replace("<head>", "<head><script>window.XR_STING=" + json.dumps({"at": st["at"], "dur": st["dur"]}) + ";</script>", 1)   # captions2: the name is not repeated over the logo
     if s3d and os.path.exists(s3d):   # Blender brand sting (owner 22/12/2026): a rendered clip, full frame, under the subtitles
         rate = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", s3d], capture_output=True, text=True).stdout) / float(st["dur"])
         vid = (f'<video id="xrsting3d" class="clip" src="assets/sting3d.mp4" muted playsinline data-start="{st["at"]}" data-duration="{st["dur"]}" '

@@ -454,6 +454,9 @@
     // "stack": the phrase right before a hero word (same sentence) stays on screen, smaller, above it
     chunks.forEach((c, i) => { const b = chunks[i + 1]; if (b && b.ws.length === 1 && b.ws[0].b && b.ws[0].bfx === "stack" && b.sent === c.sent && b.s - c.ws[c.ws.length - 1].e < 0.9) { c.stackOn = b; b.stackUnder = c; } });
     chunks.forEach((c) => { c.z = (c.stackOn ? c.stackOn.next : c.next) - 0.08; });
+    // over the brand sting the logo already says the name: those words are not repeated, and the rest of the brand line sits under the logo
+    const BS = window.XR_STING; if (BS) for (const c of chunks) { if (c.s < BS.at - 0.3 || c.s > BS.at + BS.dur) continue; const S = tm.sentences.find((x) => x.i === c.sent); if (!S || !/stories\W*x\W*ray/i.test(S.text || S.words.map((w) => w.w).join(" "))) continue;
+      const nm = S.words.find((w) => /x\W*ray/i.test(w.w)); c.brand = nm && c.s <= nm.s + 0.01 ? "hide" : "under"; }
     // opt.cuts: a phrase that would fade over a cut leaves just before it (reviewer 24/12: old words flashed on the next face)
     if (opt.cuts) chunks.forEach((c) => { const l = c.ws[c.ws.length - 1].s; for (const k of opt.cuts) if (k > l + 0.2 && k < c.z + 0.05) { c.z = k - 0.02; break; } });
     const place = (el, pos, ht) => { el.style.top = (pos === "bottom" ? 1470 - ht : typeof pos === "number" ? pos : 300) + "px"; };
@@ -463,8 +466,8 @@
       if (window.XR_CLEAN) { host.style.opacity = 0; return; }
       let pos = opt.pos ? opt.pos(t) : "bottom";
       for (const c of chunks) { const z = c.z, vis = t >= c.s - 0.1 && t < z;
-        if (!vis) { c.el.style.opacity = 0; continue; }
-        if (opt.lockPos && opt.pos) pos = opt.pos(c.s + 0.02);   // a phrase never changes side, not even while it fades over a cut
+        if (!vis || c.brand === "hide") { c.el.style.opacity = 0; continue; }
+        if (opt.lockPos && opt.pos) pos = opt.pos(c.s + 0.02); if (c.brand === "under") pos = "bottom";   // a phrase never changes side, not even while it fades over a cut
         const ht = c.el.offsetHeight || 90; let top = pos === "bottom" ? 1470 - ht : typeof pos === "number" ? pos : 300, sc = 1;
         if (c.stackOn && t >= c.stackOn.s - 0.1) { const b = c.stackOn, bh = b.el.offsetHeight || 120, k = eo((t - (b.s - 0.1)) / 0.3); sc = 1 - 0.2 * k;   // move up/shrink to make room
           if (pos === "bottom") top = (1470 - ht) * (1 - k) + (1470 - bh - ht * 0.8 - 2) * k; }

@@ -2,54 +2,116 @@
  "lang": "en-us",
  "tone": "awe",
  "voice": "xr1",
- "seed": 6101,
+ "seed": 6111,
  "sentences": [
   [
    "A piece of you never left your mom.",
-   0.1
+   0.35
   ],
   [
    "[gasps] My son is still INSIDE me?!",
-   0.12,
+   0.35,
    "mom"
   ],
   [
-   "A few of his cells. They crossed over in pregnancy.",
-   0.1
+   "A few of his cells. Not a memory. Actual cells.",
+   0.35
   ],
   [
-   "And then they left. Right?",
-   0.1,
+   "How did they even get there?",
+   0.35,
    "mom"
   ],
   [
-   "Some stay. One mom still had them 27 years later.",
-   0.1
+   "Through the placenta. It feeds the baby, and it keeps two bloodstreams apart.",
+   0.35
+  ],
+  [
+   "But that wall isn't perfect. A few cells slip across.",
+   0.4
+  ],
+  [
+   "And after he's born, they leave. Right?",
+   0.35,
+   "mom"
+  ],
+  [
+   "Some stay.",
+   0.35
+  ],
+  [
+   "In 1996, scientists tested eight women who'd had sons. They looked for something a woman's body doesn't make. A Y chromosome.",
+   0.35
+  ],
+  [
+   "And?",
+   0.35,
+   "mom"
+  ],
+  [
+   "Six of the eight still had it in their blood. One gave birth twenty-seven years earlier.",
+   0.35
   ],
   [
    "[shouting] Twenty-seven YEARS?!",
-   0.12,
+   0.35,
    "mom"
+  ],
+  [
+   "Why doesn't my body throw them out?",
+   0.35,
+   "mom"
+  ],
+  [
+   "Normally, it would. Your body attacks strangers. But in pregnancy, it learns to tolerate these ones. That truce may last for years.",
+   0.4
+  ],
+  [
+   "So what are they DOING in there?",
+   0.35,
+   "mom"
+  ],
+  [
+   "That's the strange part. In pregnant mice with a damaged heart, the babies' cells traveled to the wound. Some even turned into heart cells.",
+   0.4
+  ],
+  [
+   "They were FIXING her?",
+   0.35,
+   "mom"
+  ],
+  [
+   "Maybe. A newer mouse study found the opposite. In people, nobody knows yet.",
+   0.45
   ],
   [
    "This is Stories X-Ray. The science of you.",
-   0.12
+   0.4
   ],
   [
-   "Then scientists looked inside women's brains.",
-   0.1
+   "Then researchers looked where nobody expected. Inside the brains of fifty-nine women.",
+   0.35
   ],
   [
    "My BRAIN?!",
-   0.12,
+   0.35,
    "mom"
   ],
   [
-   "Male DNA, likely from sons, in 63 percent.",
-   0.12
+   "Sixty-three percent carried male DNA. Most likely, from their sons.",
+   0.45
   ],
   [
-   "And it works both ways. Your mom's cells may still be in you. [pause]",
+   "So he really is on my mind.",
+   0.35,
+   "mom"
+  ],
+  [
+   "And it goes both ways. Your mom's cells crossed into you, too. In some adults, they're still there.",
+   0.45
+  ],
+  [
+   "You carry a little of her. She carries a little of you. [pause]",
    0.1
   ]
  ],
