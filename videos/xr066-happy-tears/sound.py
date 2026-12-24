@@ -31,9 +31,9 @@ put(dusk(3.2), 20.05, .010); put(scan(.85), 20.28, .022); put(gold(2.2), 20.95, 
 put(crowd(1.1), 23.75, .030); put(cloth(.4), 23.3, .012); put(thump(64, .3), 23.92, .05)
 put(room(1.6), 24.45, .008); put(cloth(.8), 24.6, .018)
 # 6. two rooms, one light; then out and in
-put(whoosh(.35), 26.0, .010); put(gold(2.0), 26.7, .020); put(gold(1.4), 28.75, .018); put(whoosh(1.2), 30.0, .016, pan=-.4); put(hum2(1.3), 30.1, .006, pan=.4)
+put(whoosh(.35), 26.0, .010); put(gold(2.0), 26.7, .020); put(drip(520), 27.97, .022, pan=-.3); put(drip(470), 28.05, .022, pan=.3); put(gold(1.6), 28.05, .018); put(sweep(330, 200, .8), 29.65, .010, pan=-.5); put(drip(760), 30.42, .040, pan=-.5); put(whoosh(.6), 30.45, .022, pan=-.5); put(hum2(1.0), 30.4, .005, pan=.4)
 # 7. the light table wakes
-put(hum2(3.0), 31.5, .0035); put(click(700, .04), 33.8, .030); put(click(620, .04), 34.05, .030); put(hum2(1.2), 33.9, .006)
+put(hum2(3.0), 31.5, .0035); put(whoosh(1.7), 31.7, .010); put(click(700, .04), 33.38, .030); put(click(620, .04), 33.78, .030); put(hum2(1.2), 33.4, .006)
 # 8. the real court
 put(garden(3.0), 34.6, .012); put(thump(150, .10), 34.95, .06); put(cloth(.35), 35.7, .022); put(claps(1.7), 36.3, .020)
 # 9. one glass marble as a lens
@@ -47,14 +47,14 @@ put(thump(54, .5), 49.2, .06)
 # 11. group two: rushing past, braking, silence
 put(garden(1.7), 49.8, .009); put(roll(1.55, 820, 860), 51.5, .026, pan=-.3); put(roll(1.5, 760, 800), 51.6, .022, pan=.4); put(roll(1.05, 760, 180), 52.95, .022)
 # 12. Mia asks; the hill; the name
-put(dusk(1.85), 55.9, .010); put(wind(4.9), 57.75, .018)
+put(dusk(1.85), 55.9, .010); put(wind(2.2), 57.75, .018); put(hum2(2.8), 59.8, .004); put(roll(2.3, 300, 420), 60.3, .012)
 # 13. they close round the bowed head, gently
 put(roll(3.3, 420, 380), 62.7, .009)
 for k in range(46): put(clink(), 64.3 + 2.0 * (k / 45.), .0042 + .002 * rng.random(), pan=.5 * np.sin(k * 1.7))
 put(gold(1.8), 65.1, .012)
 # 14. keep going / wait
 put(room(2.4), 67.1, .007); put(whoosh(.7), 68.65, .020, pan=-.4); put(crowd(.8), 68.8, .014)
-put(hum2(3.8), 69.5, .003); put(sweep(330, 196, 1.5), 69.55, .010); put(drip(420), 71.06, .040); put(gold(1.9), 71.45, .020)
+put(hum2(3.8), 69.5, .003); put(sweep(330, 196, 1.5), 69.55, .010); put(drip(420), 71.06, .040); put(whoosh(.3), 70.92, .010); put(gold(1.9), 71.45, .020)
 # 15. home
 put(dusk(1.95), 73.35, .010); put(room(2.3), 75.3, .008); put(cloth(.7), 75.4, .022); put(cloth(.5), 76.2, .012)
 put(room(2.3), 77.65, .008); put(cloth(.8), 77.8, .014); put(scan(1.1), 78.6, .018); put(gold(1.2), 78.75, .012); put(bluen(1.0), 79.1, .0042)

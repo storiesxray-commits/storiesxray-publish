@@ -5,7 +5,7 @@ from scipy.optimize import linear_sum_assignment as LSA
 from scipy.interpolate import PchipInterpolator as PI
 FPS=30; W0=sys.argv[1]; rng=np.random.default_rng(66)
 sm=lambda a,b,t:(lambda u:u*u*(3-2*u))(np.clip((t-a)/(b-a),0,1)); so=lambda a,b,t:(lambda u:1-(1-u)**3)(np.clip((t-a)/(b-a),0,1))
-SPAN=dict(s15=(31.35,34.6),s18=(37.6,39.3),s19=(39.3,42.0),s20=(43.4,47.0),s21=(47.0,49.8),s22=(51.5,55.9),s25=(62.65,67.1))
+SPAN=dict(s15=(31.35,34.6),s18=(37.6,39.3),s19=(39.3,42.0),s20=(43.4,47.0),s21=(47.0,49.8),s22=(51.5,55.9),s24=(59.8,62.65),s25=(62.65,67.1))
 P=2.2
 def grid(n):                                                       # 5 rows x 15 columns in the gap between the photos
     g=np.array([((c-7)*P*1.02,(r-2)*P*1.02) for r in range(5) for c in range(15)],float); k=[0,14,74,60][:75-n]; g=np.delete(g,k,0); return g+rng.uniform(-.045,.045,g.shape)
@@ -76,7 +76,8 @@ class K:
     def __init__(s,*k): s.T=[a[0] for a in k]; s.c=PI(s.T,np.array([[*a[1],*a[2],a[3],a[4],a[5]] for a in k]))
     def __call__(s,t): return s.c(np.clip(t,s.T[0],s.T[-1]))
 #        t   camera          target         vfov aperture focus
-C=dict(s15=K((31.35,(0,95,-40),(0,0,4),50,.0,95),(34.6,(0,86,-35),(0,0,5),50,.0,88)),
+C=dict(s15=K((31.35,(-17,13,-41),(1,0,-14),50,.20,34),(32.4,(-10,34,-44),(0,0,-6),50,.12,56),(33.7,(-1,80,-37),(0,0,4),50,.0,84),(34.6,(0,84,-34),(0,0,5),50,.0,86)),
+ s24=K((59.8,(-36,6.2,.4),(4,0,0),44,.25,20),(62.65,(-31,7.4,.2),(4,0,0),44,.25,16)),
  s18=K((37.6,(-7,21,-7),(-2.5,0,17),46,.22,28),(39.3,(-2.5,20,-3.5),(-1.5,0,18.5),46,.22,28)),
  s19=K((39.3,(-3,21,-43),(-1,0,-18.5),46,.22,28),(41.0,(-.5,20,-41.5),(-1.5,0,-18),46,.22,27.5),(42.0,(.5,19.4,-40.8),(-1.8,0,-17.8),46,.22,27)),
  s20=K((43.4,(0,38,-46),(0,0,3),52,.10,60),(47.0,(0,46,-44),(0,0,6.5),52,.10,64)),
@@ -84,16 +85,18 @@ C=dict(s15=K((31.35,(0,95,-40),(0,0,4),50,.0,95),(34.6,(0,86,-35),(0,0,5),50,.0,
  s22=K((51.5,(-21,10.5,-15),(0,0,1),46,.28,24),(53.8,(-16.5,11,-15.5),(0,0,1.5),46,.28,23),(54.6,(-16,11,-15.5),(0,0,1.6),46,.28,23),(55.9,(-15.8,11.05,-15.5),(0,0,1.6),46,.28,23)),
  s25=K((62.65,(0,74,-56),(0,0,-17),50,.0,82),(67.1,(0,64,-50),(0,0,-19),50,.0,74)))
 def plates(s,t):
-    if s=='s15': return sm(33.75,34.35,t),sm(34.0,34.6,t)
+    if s=='s15': return .10+.90*sm(33.35,33.9,t),.16+.84*sm(33.75,34.25,t)
     if s=='s22': return .85,.85
     return 1.,1.
 def frame(R,s,t,spp):
     c=C[s](t); d=(C[s](t+.5/FPS)-C[s](t-.5/FPS))[:3]*FPS; a,b=plates(s,t); key=-40+30*sm(31.3,34.8,t) if s=='s15' else -44.+2*np.sin(t*.5)
-    g={'s18':'m0','s19':'m0','s20':'g1','s21':'g1','s22':'g2','s25':'g2'}.get(s); M=np.zeros((0,12),np.float32)
+    g={'s18':'m0','s19':'m0','s20':'g1','s21':'g1','s22':'g2','s24':'g2','s25':'g2'}.get(s); M=np.zeros((0,12),np.float32)
     if g:
         T,Q,q,rad=R[g]; k=int(round((t-T[0])*FPS)); k=min(max(k,1),len(T)-2); v=(Q[k+1]-Q[k-1])*FPS/2; n=Q.shape[1]
         if g=='m0' and abs(t-39.3)<.05: v=v*0
         M=np.concatenate([Q[k][:,:1],np.full((n,1),rad),Q[k][:,1:],np.full((n,1),rad),v[:,:1],np.zeros((n,1)),v[:,1:],q[k],(np.arange(n)%8==3).astype(float)[:,None]],1).astype(np.float32)
+        if s=='s24':                                                # the crowd starts to roll towards us, very slowly, before anyone has chosen
+            u=max(t-60.2,0); dx=-.55*u*u; M[:,0]+=dx; M[:,4]=-1.1*u; a=-dx/2; M[:,7]=q[k][:,0]*np.cos(a)-q[k][:,3]*np.sin(a); M[:,8]=q[k][:,1]*np.cos(a)-q[k][:,2]*np.sin(a); M[:,9]=q[k][:,2]*np.cos(a)+q[k][:,1]*np.sin(a); M[:,10]=q[k][:,3]*np.cos(a)+q[k][:,0]*np.sin(a)
         vis=np.abs(M[:,0])<34; M=M[vis]
     return np.array([t,*c[:6],c[6],c[7],c[8],*d,a,b,key,spp,len(M)],np.float32).tobytes()+M.tobytes()
 if __name__=='__main__':
@@ -102,7 +105,7 @@ if __name__=='__main__':
     for g in('g1','g2'):
         T,Q=R[g][:2]; m=min((np.hypot(*(q[:,None]-q[None]).transpose(2,0,1))+np.eye(q.shape[0])*9).min() for q in [z[np.abs(z[:,0])<24] for z in Q[::3]] if len(q)>1); print(g,'closest pair',round(float(m),2))
     e=R['g1'][1][-1]; print('round the roar',int((e[:,1]>-1).sum()),'left',int((e[:,1]<=-1).sum())); e=R['g2'][1][-1]; print('round the sad face',int((e[:,1]<0).sum()),'up',int((e[:,1]>0).sum()))
-    SPP=dict(s15=4,s18=12,s19=12,s20=6,s21=5,s22=14,s25=5)
+    SPP=dict(s24=8,s15=5,s18=12,s19=12,s20=6,s21=5,s22=14,s25=5)
     for s in (SPAN if which=='all' else which.split(',')):
         a,b=SPAN[s]; TT=[t for t in st if a<=t<b] if st else np.arange(int(round(a*FPS)),int(round(b*FPS))+1)/FPS
         if len(TT)==0: continue

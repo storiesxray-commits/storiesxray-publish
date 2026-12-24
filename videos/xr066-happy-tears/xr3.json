@@ -396,7 +396,7 @@
   },
   {
    "t0": 9.3,
-   "t1": 11.25,
+   "t1": 11.12,
    "sees": "a young woman smiles, looks down and goes inward",
    "hears": "People were asked to remember",
    "understands": "a young woman smiles, looks down and goes inward",
@@ -409,7 +409,7 @@
    "reward": "tenderness"
   },
   {
-   "t0": 11.25,
+   "t0": 11.12,
    "t1": 13.05,
    "sees": "a hug between two people who had not seen each other",
    "hears": "a happy moment that made them cry.",
@@ -424,7 +424,7 @@
   },
   {
    "t0": 13.05,
-   "t1": 14.925,
+   "t1": 14.935,
    "sees": "that hug lives inside a hanging drop; gold fills it; one blue hair of sadness",
    "hears": "They felt very happy. And hardly sad at all.",
    "understands": "that hug lives inside a hanging drop; gold fills it; one blue hair of sadness",
@@ -437,8 +437,8 @@
    "reward": "awe"
   },
   {
-   "t0": 14.925,
-   "t1": 16.8,
+   "t0": 14.935,
+   "t1": 16.82,
    "sees": "that hug lives inside a hanging drop; gold fills it; one blue hair of sadness",
    "hears": "They felt very happy. And hardly sad at all.",
    "understands": "that hug lives inside a hanging drop; gold fills it; one blue hair of sadness",
@@ -451,7 +451,7 @@
    "reward": "awe"
   },
   {
-   "t0": 16.8,
+   "t0": 16.82,
    "t1": 20.05,
    "sees": "a face that looks like grief; the mint line passes and gold glows under the sweater",
    "hears": "Then why does my face look heartbroken?",
@@ -508,12 +508,12 @@
   },
   {
    "t0": 26.05,
-   "t1": 28.7,
-   "sees": "two rooms, one light in both; then above it shoots out and below it gathers in",
-   "hears": "But it's the same joy? Same joy. Maybe a different message.",
-   "understands": "two rooms, one light in both; then above it shoots out and below it gathers in",
-   "open_question": "what message?",
-   "new_info": "two rooms, one light in both; then above it shoots out and below it gathers in",
+   "t1": 27.95,
+   "sees": "two rooms, a shout above and a hug below, and the same light in both",
+   "hears": "But it's the same joy?",
+   "understands": "two rooms, a shout above and a hug below, and the same light in both",
+   "open_question": "is it?",
+   "new_info": "two rooms, a shout above and a hug below, and the same light in both",
    "emotion": "insight",
    "visual_aid": "augmented",
    "device": "augmented shot f13",
@@ -521,16 +521,30 @@
    "reward": "insight"
   },
   {
-   "t0": 28.7,
-   "t1": 31.35,
-   "sees": "two rooms, one light in both; then above it shoots out and below it gathers in",
-   "hears": "But it's the same joy? Same joy. Maybe a different message.",
-   "understands": "two rooms, one light in both; then above it shoots out and below it gathers in",
+   "t0": 27.95,
+   "t1": 29.65,
+   "sees": "two drops fill with the same gold; the one with the shout lets go and falls, the one with the hug stays",
+   "hears": "Same joy. Maybe a different message.",
+   "understands": "two drops fill with the same gold; the one with the shout lets go and falls, the one with the hug stays",
    "open_question": "what message?",
-   "new_info": "two rooms, one light in both; then above it shoots out and below it gathers in",
+   "new_info": "two drops fill with the same gold; the one with the shout lets go and falls, the one with the hug stays",
    "emotion": "insight",
-   "visual_aid": "augmented",
-   "device": "augmented shot f13",
+   "visual_aid": "ours",
+   "device": "ours shot s14",
+   "exit_risk": "low",
+   "reward": "insight"
+  },
+  {
+   "t0": 29.65,
+   "t1": 31.35,
+   "sees": "two drops fill with the same gold; the one with the shout lets go and falls, the one with the hug stays",
+   "hears": "Same joy. Maybe a different message.",
+   "understands": "two drops fill with the same gold; the one with the shout lets go and falls, the one with the hug stays",
+   "open_question": "what message?",
+   "new_info": "two drops fill with the same gold; the one with the shout lets go and falls, the one with the hug stays",
+   "emotion": "insight",
+   "visual_aid": "ours",
+   "device": "ours shot s14",
    "exit_risk": "low",
    "reward": "insight"
   },
@@ -718,9 +732,9 @@
   },
   {
    "t0": 57.75,
-   "t1": 60.2,
+   "t1": 59.8,
    "sees": "three friends hold each other on a hill at dusk; the channel name over them",
-   "hears": "This is Stories X-Ray, where we look inside the moment.",
+   "hears": "This is Stories X-Ray,",
    "understands": "three friends hold each other on a hill at dusk; the channel name over them",
    "open_question": "was she right?",
    "new_info": "three friends hold each other on a hill at dusk; the channel name over them",
@@ -731,17 +745,17 @@
    "reward": "anticipation"
   },
   {
-   "t0": 60.2,
+   "t0": 59.8,
    "t1": 62.65,
-   "sees": "three friends hold each other on a hill at dusk; the channel name over them",
-   "hears": "This is Stories X-Ray, where we look inside the moment.",
-   "understands": "three friends hold each other on a hill at dusk; the channel name over them",
-   "open_question": "was she right?",
-   "new_info": "three friends hold each other on a hill at dusk; the channel name over them",
+   "sees": "at table height the 74 marbles start to roll towards us, before anyone has chosen",
+   "hears": "where we look inside the moment.",
+   "understands": "at table height the 74 marbles start to roll towards us, before anyone has chosen",
+   "open_question": "which one will they choose?",
+   "new_info": "at table height the 74 marbles start to roll towards us, before anyone has chosen",
    "emotion": "anticipation",
-   "visual_aid": "augmented",
-   "device": "augmented shot r24",
-   "exit_risk": "medium: brand line",
+   "visual_aid": "ours",
+   "device": "ours shot s24",
+   "exit_risk": "low",
    "reward": "anticipation"
   },
   {
@@ -788,7 +802,7 @@
   },
   {
    "t0": 69.5,
-   "t1": 71.425,
+   "t1": 71.475,
    "sees": "the drop nearly falls, stops on wait, and stays",
    "hears": "The tears may say, wait. Let me stay here.",
    "understands": "the drop nearly falls, stops on wait, and stays",
@@ -801,8 +815,8 @@
    "reward": "awe"
   },
   {
-   "t0": 71.425,
-   "t1": 73.35,
+   "t0": 71.475,
+   "t1": 73.45,
    "sees": "the drop nearly falls, stops on wait, and stays",
    "hears": "The tears may say, wait. Let me stay here.",
    "understands": "the drop nearly falls, stops on wait, and stays",
@@ -815,7 +829,7 @@
    "reward": "awe"
   },
   {
-   "t0": 73.35,
+   "t0": 73.45,
    "t1": 75.3,
    "sees": "Mia leans back and laughs: caught",
    "hears": "Okay. That's me",
@@ -942,7 +956,7 @@
   },
   {
    "t0": 95.2,
-   "t1": 97.85,
+   "t1": 97.72,
    "sees": "she holds his head with both hands; gold between them",
    "hears": "you may not need to ask what's wrong.",
    "understands": "she holds his head with both hands; gold between them",
@@ -955,8 +969,8 @@
    "reward": "warmth"
   },
   {
-   "t0": 97.85,
-   "t1": 99.791,
+   "t0": 97.72,
+   "t1": 99.727,
    "sees": "the drop hangs, the hug alive inside; we drift into it",
    "hears": "They might just want the moment to stay.",
    "understands": "the drop hangs, the hug alive inside; we drift into it",
@@ -969,7 +983,7 @@
    "reward": "peace"
   },
   {
-   "t0": 99.791,
+   "t0": 99.727,
    "t1": 101.733,
    "sees": "the drop hangs, the hug alive inside; we drift into it",
    "hears": "They might just want the moment to stay.",

@@ -53,7 +53,7 @@
   "subject": "social",
   "why_this_form": "The feeling is in real hugs; what cannot be filmed (what a whole group chose, a moment that refuses to end) is made of glass and light"
  },
- "description": "Happy tears look exactly like sad ones, which is why someone always asks if you're okay.\n\nWhen people think back to a happy cry, they say they felt really happy and barely sad. So two psychologists tried something with photos of tennis wins. Tell people the player wanted to keep going and they point at the one roaring. Tell them he wanted to stop for a second and they point at the one about to cry.\n\nNot everyone agrees, by the way. Some researchers think there's a bit of missing-you in there too.\n\nSources:\nhttps://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf\nhttps://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning\nhttps://www.psychologicalscience.org/journals/psychological-science/0956797614561044/\n\n#happytears #emotions #psychology #family",
+ "description": "Happy tears look exactly like sad ones, which is why someone always asks if you're okay.\n\nWhen people think back to a happy cry, they say they felt really happy and barely sad. So two psychologists tried something with photos of tennis wins. Tell people the player wanted to keep going and they point at the one roaring. Tell them he wanted to stop for a second and they point at the one about to cry.\n\nNot everyone agrees, by the way. Some researchers think there's a bit of missing-you in there too.\n\nThe hugs and the phone call are real clips from Coverr. We built the marble table, the drops and the light inside people for this video.\n\nSources:\nhttps://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf\nhttps://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning\nhttps://www.psychologicalscience.org/journals/psychological-science/0956797614561044/\n\n#happytears #emotions #psychology #family",
  "tags": [
   "happy tears",
   "why do we cry when we are happy",
@@ -146,17 +146,17 @@
   ]
  },
  "thumbnail": {
-  "time": 71.0,
+  "time": 70.6,
   "zoom": 1.0,
   "focus": [
    0.5,
    0.5
   ],
   "protect": [
-   190,
-   330,
-   890,
-   1330
+   250,
+   470,
+   840,
+   1240
   ],
   "circle": false,
   "rays": false,
@@ -164,11 +164,11 @@
   "glow": false,
   "font": "anton",
   "tilt": 0,
-  "text_y": 1430,
+  "text_y": 1290,
   "band": 0,
   "lines": [
    {
-    "text": "SHE'S NOT SAD"
+    "text": "NOT SAD"
    }
   ],
   "variants": [
@@ -179,7 +179,8 @@
       "text": "HAPPY TEARS?",
       "color": "#86E8DB"
      }
-    ]
+    ],
+    "text_y": 1290
    },
    {
     "lines": [
@@ -194,5 +195,9 @@
   "saturation": 1.08,
   "contrast": 1.06,
   "design_note": "Element: the drop that nearly falls, with the hug alive inside"
+ },
+ "brand_sting": {
+  "at": 57.78,
+  "dur": 4.45
  }
 }
