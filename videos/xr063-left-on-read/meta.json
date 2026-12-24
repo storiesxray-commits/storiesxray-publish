@@ -15,17 +15,17 @@
  "thumb_time": 0.9,
  "experiment": {
   "engine": "hyperframes",
-  "engine_note": "Real licensed 4K footage of one actress (Mixkit Free License) + our chat on a tracked phone + X-ray twin with a ray-marched brain glued to her head + our own places (the wall with the gap, the boulder with a snake skeleton) ray-marched in WebGL2",
+  "engine_note": "Real licensed footage (Mixkit and Coverr) + our chat tracked on a phone + X-ray of a head and a hand + our own places ray-marched in WebGL2",
   "universe": "X-Ray Everyday",
   "format": "lab",
   "lab_id": "H12",
   "topic_type": "social-anxiety",
   "duration_bucket": "long",
-  "duration_s": 68.37,
+  "duration_s": 83.83,
   "duration_note": "Calm pace, owner 23/12 allows slightly longer Shorts",
   "x01": "none",
   "hook_type": "everyday_dread_over_evidence",
-  "technique": "A phone put down by someone who leaves; an X-ray that opens a head and a rock but not the 50-50 rock; a wall with a gap where the answer should be, filled by falling stones",
+  "technique": "One phone and one chat from the sender's side; each phrase shows what it says; a rock that opens and a rock that will not; a hand and two heads seen through; stones falling into the gap",
   "loop": true,
   "cta": "none",
   "voice": "xr10",
@@ -36,7 +36,7 @@
   ],
   "multi_voice": true,
   "voice_tempo": 1.0,
-  "opening": "reader_puts_phone_down",
+  "opening": "phone_seen_dots_stop",
   "ending": "slow push into the empty gap",
   "brand_line": "This is Stories X-Ray. Now, back to your phone.",
   "brand_line_family": "promesa",
@@ -52,9 +52,9 @@
   },
   "footage": true,
   "subject": "social",
-  "why_this_form": "The story lives between two people and one screen: we start on the desk of the person who read it, and the X-ray opens everything except the one thing she wants to know"
+  "why_this_form": "The feeling is real footage, the study is its own game (rocks on a screen), and the X-ray opens everything except the one thing she wants to know"
  },
- "description": "Left on read. Two words under your message and suddenly you're rereading everything you've said since Tuesday.\n\nThere's a reason it eats at you. In a University College London experiment, people were most stressed when they had a 50% chance of getting an electric shock. More than when the shock was guaranteed. A sure bad thing, the brain can put down. A maybe, it keeps holding.\n\n\"Seen\" and no answer is that maybe. So you fill in the rest yourself, and you're rarely kind about it. Another team followed 214 people for a week and found that unanswered messages went along with feeling less in control and less like you belong.\n\nHonestly, \"can't talk now, call you later\" might be the nicest text you can send someone.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4820542\nhttps://www.ucl.ac.uk/news/2016/mar/uncertainty-can-cause-more-stress-inevitable-pain\nhttps://www.tandfonline.com/doi/abs/10.1080/15213269.2022.2101008\n\n#leftonread #anxiety #psychology #texting",
+ "description": "Left on read. Two words under your message and suddenly you're rereading everything you've said since Tuesday.\n\nThere's a reason it eats at you. In a University College London experiment, people looked at rocks on a screen, and any rock could hide a snake. Snake meant a real shock on the hand. They were most stressed when they had a 50% chance of getting an electric shock. More than when the shock was almost certain. One idea is that stress is a kind of alarm that stays on while there's still something to figure out. A sure bad thing, the brain can put down. A maybe, it keeps holding.\n\n\"Seen\" and no answer is that maybe. So you fill in the rest yourself, and you're rarely kind about it. Another team followed 214 people for a week and found that unanswered messages went along with feeling less in control and less like you belong.\n\nHonestly, \"can't talk now, call you later\" might be the nicest text you can send someone.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4820542\nhttps://www.ucl.ac.uk/news/2016/mar/uncertainty-can-cause-more-stress-inevitable-pain\nhttps://www.tandfonline.com/doi/abs/10.1080/15213269.2022.2101008\n\n#leftonread #anxiety #psychology #texting",
  "tags": [
   "left on read",
   "why does being left on read hurt",
@@ -67,10 +67,10 @@
   "X-Ray Everyday",
   "why no reply hurts"
  ],
- "pinned_comment": "The wild part of that study: people were calmer when they knew for sure the shock was coming.",
+ "pinned_comment": "The wild part of that study: people were calmer when the shock was almost certain than when it was a coin flip.",
  "caption_instagram": "Seen 11:42 PM. No reply. Your brain writes the rest. #leftonread #overthinking",
  "human_angle": "It links the most ordinary modern dread, 'Seen' with no answer, to a lab experiment about electric shocks, and shows that what hurts isn't rejection but not knowing. It refuses the comforting ending: you don't know, and that's the point.",
- "promise_check": "0:00 the message is read and the reader leaves; 0:13 a clear no might stress you less; 0:18-0:35 the study (a game of rocks that may hide a snake); 0:39 why Seen works like the 50-50.",
+ "promise_check": "0:00 the message is seen and nobody replies; 0:13 a clear no might stress you less; 0:17-0:45 the study, step by step; 0:45 why it happens; 1:04 why Seen works like the 50-50.",
  "sources": [
   {
    "title": "de Berker et al. (2016), Nature Communications: stress tracks uncertainty, which peaks at a 50% chance of a shock (45 adults)",
@@ -85,7 +85,7 @@
    "url": "https://www.tandfonline.com/doi/abs/10.1080/15213269.2022.2101008"
   }
  ],
- "sensitive_review": "Everyday anxiety, not a diagnosis: no advice, no clinical terms. No shock is shown on anyone. The actress is never said to have a condition. The step from the lab to texting is worded as 'might' and 'is your 50-50' (an analogy).",
+ "sensitive_review": "Everyday anxiety, not a diagnosis: no advice, no clinical terms. The shock is shown only as a line of light in an X-ray of a hand, nobody in pain. The people in the footage are never said to have a condition. The step from the lab to texting is worded as 'might' and 'your 50-50' (an analogy); 'stress is an alarm' is said as 'one idea'.",
  "qa_words_ok": [
   "leftonread",
   "berker"
@@ -139,9 +139,9 @@
   ]
  },
  "brand_sting": {
-  "blender": "A",
-  "at": 44.98,
-  "dur": 2.75
+  "at": 58.72,
+  "dur": 2.9,
+  "blender": "A"
  },
  "thumbnail": {
   "time": 0.9,

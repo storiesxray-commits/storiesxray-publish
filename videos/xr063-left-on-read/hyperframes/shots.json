@@ -73,67 +73,86 @@
  },
  {
   "id": "s15",
-  "start": 31.9
+  "start": 31.45
  },
  {
   "id": "s16",
-  "start": 34.6
+  "start": 34.15
  },
  {
   "id": "s17",
-  "start": 37.3
+  "start": 36.85
  },
  {
   "id": "s18",
-  "start": 38.7
+  "start": 38.25
  },
  {
   "id": "anx",
-  "start": 40.65
+  "start": 40.55
  },
  {
   "id": "s19",
-  "start": 42.95
+  "start": 42.85
  },
  {
-  "id": "dim",
-  "start": 44.95,
-  "transition": 2.75
+  "id": "s05",
+  "start": 45.1
  },
  {
-  "id": "reach",
-  "start": 47.8
+  "id": "alarm",
+  "start": 46.5
+ },
+ {
+  "id": "puzzle",
+  "start": 49.9
+ },
+ {
+  "id": "graph",
+  "start": 53.25
+ },
+ {
+  "id": "screen2",
+  "start": 56.55
+ },
+ {
+  "id": "back",
+  "start": 58.6
  },
  {
   "id": "home",
-  "start": 49.95
+  "start": 63.5
  },
  {
   "id": "p16",
-  "start": 51.2
+  "start": 64.87
  },
  {
   "id": "half",
-  "start": 53.58
+  "start": 67.25
+ },
+ {
+  "id": "alarm2",
+  "start": 69.67
  },
  {
   "id": "s23",
-  "start": 56.0
+  "start": 71.45
  },
  {
   "id": "s27",
-  "start": 59.45
+  "start": 74.9
  },
  {
   "id": "p20",
-  "start": 61.62
+  "start": 77.1
  },
  {
   "id": "s29",
-  "start": 63.25
+  "start": 78.73
  },
  {
   "id": "s30",
-  "start": 65.0
+  "start": 80.48
  }
 ]

@@ -10,3 +10,7 @@ c calm  girl-waking-up-and-using-phone-rpv1qpabdn.mp4 0.6 1.7 608:1080:800:0 "eq
 c face  a-guy-anxiously-watching-football-dvjijpbein.mp4 0.3 1.7 608:1080:700:0 "eq=contrast=1.05:saturation=.72,$N"
 c anx   a-guy-anxiously-watching-football-dvjijpbein.mp4 5.4 2.6 608:1080:730:0 "eq=contrast=1.05:saturation=.72,$N"
 c home  a-man-looking-at-his-phone-in-his-home-late-at-night-d7asxhulmu.mp4 4 1.6 608:1080:650:0 "eq=contrast=1.05:brightness=.02:saturation=.8"
+c puzzle puzzle-pieces-on-a-table-gkyqmuine8.mp4 9.5 2.7 608:1080:620:0 "eq=contrast=1.12:brightness=-.17:saturation=.55,$N"
+c back  51396.mp4 4.7 5.1 1215:2160:1330:0 "eq=contrast=1.05:brightness=.03:gamma=1.35:saturation=.75,$N"
+c s04   51396.mp4 2.55 1.4 1215:2160:1500:0 "eq=contrast=1.05:brightness=.02:gamma=1.3:saturation=.75,$N"
+c s29   51393.mp4 10.22 1.95 1215:2160:1950:0 "eq=contrast=1.08:brightness=.03:gamma=1.7:saturation=.8,$N"

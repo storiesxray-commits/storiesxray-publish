@@ -42,7 +42,7 @@ def load():
             continue
         yt = json.load(open(yj)); m = json.load(open(mp))
         sp = f"{ROOT}/videos/{vid}/script.json"
-        script = [TAG.sub("", s[0]).strip() for s in json.load(open(sp))["sentences"]] if os.path.exists(sp) else []
+        script = [TAG.sub("", s[0]).strip() for s in json.load(open(sp))["sentences"] if not (len(s) > 3 and s[3] == "drop")] if os.path.exists(sp) else []
         pm = f"{ROOT}/publish/{vid}/metadata.json"
         dur = json.load(open(pm)).get("duration_s") if os.path.exists(pm) else m.get("duration_s")
         seo = m.get("seo") or {}

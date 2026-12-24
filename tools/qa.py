@@ -42,7 +42,7 @@ if STYLE not in ("cartoon", "hyperframes"): errs.append("style_not_cartoon_or_hy
 tm = json.load(open(f"{OUT}/timing.json"))
 if not str(tm.get("engine", "")).startswith("elevenlabs"): errs.append("voice_not_elevenlabs")
 TAG = re.compile(r"\[[^\]]*\]")
-words_script = [w for s in script["sentences"] for w in TAG.sub(" ", s[0]).split()]
+words_script = [w for s in script["sentences"] if not (len(s) > 3 and s[3] == "drop") for w in TAG.sub(" ", s[0]).split()]
 words_tm = [w["w"] for s in tm["sentences"] for w in s["words"]]
 if words_script != words_tm: errs.append("timing_words_differ_from_script")
 prev = -1
@@ -198,7 +198,7 @@ for c in chunks:
 if [w["w"] for c in chunks for w in c] != words_tm: errs.append("captions_do_not_cover_all_words")
 from spellchecker import SpellChecker
 sp = SpellChecker(); ok = {w.lower() for w in meta.get("qa_words_ok", [])} | {"x-ray", "xray", "storiesxray", "everydayxray", "youtube", "shorts", "stories"}
-texts = {"script": " ".join(TAG.sub(" ", s[0]) for s in script["sentences"]), "title": meta.get("title", ""), "description": re.sub(r"https?://\S+", " ", meta.get("description", "")),
+texts = {"script": " ".join(TAG.sub(" ", s[0]) for s in script["sentences"] if not (len(s) > 3 and s[3] == "drop")), "title": meta.get("title", ""), "description": re.sub(r"https?://\S+", " ", meta.get("description", "")),
          "caption_instagram": meta.get("caption_instagram", ""), "pinned_comment": meta.get("pinned_comment", "")}
 for k, t in texts.items():
     t = re.sub(r"#\w+", " ", t)

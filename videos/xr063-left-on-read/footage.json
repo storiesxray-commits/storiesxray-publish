@@ -1,8 +1,8 @@
 {
  "mix": {
-  "real": 21.2,
-  "augmented": 16.6,
-  "ours": 62.2
+  "real": 29.4,
+  "augmented": 39.2,
+  "ours": 31.4
  },
  "clips": [
   {
@@ -12,9 +12,10 @@
    "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
    "downloaded": "2026-12-24",
    "shows": "two hands put a green-screen phone on a desk",
-   "used_for": "s01: the reader puts the phone down (our chat on the screen); s21: the same screen wakes up again",
+   "used_for": "p01, p02, p05, p06, p16, half, p20: her phone (our chat on the screen)",
    "xray": false,
-   "warnings": []
+   "warnings": [],
+   "why_this_part": "the hands land the phone in the first quarter second; afterwards the empty desk lets the chat act"
   },
   {
    "name": "51395",
@@ -23,9 +24,10 @@
    "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
    "downloaded": "2026-12-24",
    "shows": "woman lying down looking at her phone",
-   "used_for": "s03 with our message in the room; s22 her hands on the phone",
+   "used_for": "s03",
    "xray": false,
-   "warnings": []
+   "warnings": [],
+   "why_this_part": "eyes open on the phone, before she rolls over"
   },
   {
    "name": "51396",
@@ -34,9 +36,10 @@
    "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
    "downloaded": "2026-12-24",
    "shows": "her face, a half smile that goes flat",
-   "used_for": "s04 and s27",
+   "used_for": "s04, back, s27",
    "xray": false,
-   "warnings": []
+   "warnings": [],
+   "why_this_part": "eyes open, phone in hand, no smile"
   },
   {
    "name": "51401",
@@ -45,9 +48,10 @@
    "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
    "downloaded": "2026-12-24",
    "shows": "profile at a night window",
-   "used_for": "s05",
+   "used_for": "s05: 'But why?'",
    "xray": false,
-   "warnings": []
+   "warnings": [],
+   "why_this_part": "looking out, mouth closed, before the yawn"
   },
   {
    "name": "51402",
@@ -56,9 +60,10 @@
    "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
    "downloaded": "2026-12-24",
    "shows": "profile in a lamp-lit room",
-   "used_for": "s06: X-ray twin with our tracked brain",
+   "used_for": "s06 and alarm2: her X-ray",
    "xray": false,
-   "warnings": []
+   "warnings": [],
+   "why_this_part": "clean profile, almost still: the brain can be glued to her head"
   },
   {
    "name": "51398",
@@ -69,7 +74,8 @@
    "shows": "she turns her head on the pillow",
    "used_for": "s08",
    "xray": false,
-   "warnings": []
+   "warnings": [],
+   "why_this_part": "she turns towards us"
   },
   {
    "name": "51391",
@@ -80,7 +86,8 @@
    "shows": "she breaks into a smile",
    "used_for": "s11",
    "xray": false,
-   "warnings": []
+   "warnings": [],
+   "why_this_part": "the disbelieving smile"
   },
   {
    "name": "51393",
@@ -89,7 +96,92 @@
    "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
    "downloaded": "2026-12-24",
    "shows": "woman from behind at a window, hands to her face",
-   "used_for": "s13 (our monitor in front of her) and s29",
+   "used_for": "screen, screen2 (from behind, our monitor in front) and s29",
+   "xray": false,
+   "warnings": [],
+   "why_this_part": "the back of the head; later the hands go to the face"
+  },
+  {
+   "name": "39838",
+   "page": "https://mixkit.co/free-stock-video/man-working-in-an-office-at-night-39838/",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
+   "downloaded": "2026-12-24",
+   "shows": "a man sits down and works at a computer at night",
+   "used_for": "busy",
+   "why_this_part": "he is already typing: 'busy' reads without sound",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "watch-timelapse",
+   "page": "https://coverr.co/videos/watch-timelapse-pwia6ge0zd",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read: isPremium false, isAiGenerated false)",
+   "downloaded": "2026-12-24",
+   "shows": "the hands of a watch in fast motion",
+   "used_for": "clock",
+   "why_this_part": "the hands visibly move",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "girl-waking-up",
+   "page": "https://coverr.co/videos/girl-waking-up-and-using-phone-rpv1qpabdn",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read: isPremium false, isAiGenerated false)",
+   "downloaded": "2026-12-24",
+   "shows": "a woman asleep under a blanket",
+   "used_for": "calm",
+   "why_this_part": "before she wakes: calm breathing",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "guy-anxiously-watching",
+   "page": "https://coverr.co/videos/a-guy-anxiously-watching-football-dvjijpbein",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read: isPremium false, isAiGenerated false)",
+   "downloaded": "2026-12-24",
+   "shows": "a young man watches a screen, tense, hands to his mouth (screen cropped out)",
+   "used_for": "face, anx, alarm, graph",
+   "why_this_part": "first still and attentive, then hands clasped: the gesture of waiting",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "raindrops-hand",
+   "page": "https://coverr.co/videos/raindrops-falling-on-a-hand-mzihag1en5",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read: isPremium false, isAiGenerated false)",
+   "downloaded": "2026-12-24",
+   "shows": "an open hand",
+   "used_for": "hand: cut out, X-ray bones follow its joints",
+   "why_this_part": "the hand is open and complete",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "puzzle-pieces",
+   "page": "https://coverr.co/videos/puzzle-pieces-on-a-table-gkyqmuine8",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read: isPremium false, isAiGenerated false)",
+   "downloaded": "2026-12-24",
+   "shows": "loose puzzle pieces on a dark table",
+   "used_for": "puzzle",
+   "why_this_part": "the camera travels over many loose pieces",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "man-home-night",
+   "page": "https://coverr.co/videos/a-man-looking-at-his-phone-in-his-home-late-at-night-d7asxhulmu",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read: isPremium false, isAiGenerated false)",
+   "downloaded": "2026-12-24",
+   "shows": "a man reads his phone at home at night",
+   "used_for": "home",
+   "why_this_part": "eyes on the phone, unreadable face",
    "xray": false,
    "warnings": []
   }

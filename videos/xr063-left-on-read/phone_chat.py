@@ -39,7 +39,7 @@ def state(t):                                      # what the conversation shows
     if t < 3: return dict(seen=ez(.30, .48, t), typing=ez(1.12, 1.28, t) * (1 - ez(2.02, 2.16, t)), hi=-1)
     if NM == "p06": return dict(seen=1, typing=1 - ez(14.02, 14.12, t), hi=-1, reply=("No.", ez(14.12, 14.30, t), 0))
     if NM == "p16": return dict(seen=1, typing=(1 - ez(51.62, 51.72, t)) + ez(52.62, 52.72, t) * (1 - ez(52.96, 53.06, t)), hi=-1, reply=("All good!", ez(51.70, 51.86, t) * (1 - ez(52.52, 52.64, t)), 1) if t < 52.7 else ("It's over.", ez(53.04, 53.20, t), 1))
-    if NM in ("h1", "h2"): return dict(seen=1, typing=0, hi=-1, reply=("All good!" if NM == "h1" else "It's over.", 1, 1))
+    if NM in ("h1", "h2"): return dict(seen=0, typing=0, hi=-1, reply=("All good!" if NM == "h1" else "It's over.", 1, 1))
     if NM == "p20": return dict(seen=1, typing=ez(61.62, 61.74, t) * (1 - ez(62.80, 62.98, t)), hi=-1)
     return dict(seen=1, typing=0, hi=0 if t < 10.38 else 1 if t < 10.72 else 2)
 def chat(t):

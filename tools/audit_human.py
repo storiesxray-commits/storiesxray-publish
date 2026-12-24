@@ -83,7 +83,7 @@ def items(limit, only=None):
             continue
         vm = load(os.path.join(ROOT, "videos", vid, "meta.json")) or {}
         sc = load(os.path.join(ROOT, "videos", vid, "script.json")) or {}
-        sents = [s[0] if isinstance(s, list) else str(s) for s in sc.get("sentences", [])]
+        sents = [s[0] if isinstance(s, list) else str(s) for s in sc.get("sentences", []) if not (isinstance(s, list) and len(s) > 3 and s[3] == "drop")]
         out.append({
             "id": vid, "title": m.get("title", ""), "pinned": m.get("pinned_comment", ""),
             "desc": m.get("description", ""), "tags": m.get("tags", []),
