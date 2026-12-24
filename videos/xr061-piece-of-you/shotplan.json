@@ -83,7 +83,7 @@
     "move": "slow rising dolly, aim follows the lead cell"
    },
    "light": "strong warm backlight behind the villi (translucent glow) + soft key",
-   "materials": "villus tissue with fetal capillary voronoi + SSS, red cells, Mint cells",
+   "materials": "fleshy villi with buds and capillaries, maternal side (decidua) floor, dark-red maternal blood behind, red cells, Mint cells (one squeezing out of a villus)",
    "sound": "underwater bed, soft bubbles as cells slip out",
    "transition_in": "0.3 s dissolve",
    "transition_out": "0.3 s dissolve",
@@ -145,7 +145,7 @@
     "move": "slow push-in"
    },
    "light": "warm desk-lamp spot, cool fill, rim light behind",
-   "materials": "steel rack, glass tubes, dark blood, lavender cap, paper label, out-of-focus glassware and LEDs",
+   "materials": "steel rack standing on the bench (base plate, top deck), her tube with whole blood and lavender cap, other spun-down samples (red cells under straw plasma)",
    "sound": "fluorescent hum, glass tick, beat + near silence on 27",
    "transition_in": "0.3 s dissolve",
    "transition_out": "cut on the mom's shout",
@@ -159,7 +159,7 @@
   {
    "id": "k6",
    "start": 19.25,
-   "end": 21.35,
+   "end": 23.15,
    "narration": "Twenty-seven YEARS?!",
    "objective": "'Twenty-seven YEARS?!': his 27th birthday cake on the same kitchen table, candles 2 and 7 burning",
    "protagonist": "flames",
@@ -176,16 +176,16 @@
     "fstop": "f/2.2 on the candles",
     "move": "slow push-in"
    },
-   "light": "dimmed pendant, two candle flames (flickering point lights)",
+   "light": "dimmed pendant, two candle flames (core + outer glow + blue base) with flickering point lights; halos in the edit",
    "materials": "frosting with bump, piped rim, Mint wax number candles, white plate",
    "sound": "match strike, flame breath, beat on YEARS",
    "transition_in": "cut on the shout",
-   "transition_out": "the 3D brand sting covers the frame",
+   "transition_out": "the 3D brand sting rides over the dimmed, defocused cake (screen blend), cut to the brain lab at 22.92",
    "risks": "cake reading as a bowl; real 30 fps Blender frames, completed to the 60 fps edit with one motion-compensated in-between per frame (encode_clips.sh): check in-betweens",
    "approval": "27 candles readable, flames alive",
    "frames_used": [
     1,
-    54
+    117
    ]
   },
   {
@@ -218,7 +218,7 @@
    "start": 22.8,
    "end": 35.7,
    "narration": "The science of you. Then scientists looked inside women's brains. My BRAIN?! Male DNA, likely from sons, in 63 percent.",
-   "objective": "One continuous take in the brain lab: dolly in to the specimen, the Mint points (male DNA) light up on 'My BRAIN?!', slow orbit for '63 percent' + X-ray scans on 'looked inside' and '63', lock-on ring on 'Male DNA'",
+   "objective": "One continuous take: dolly in to the brain specimen (gyri from a reaction-diffusion labyrinth, fissure, wet tissue), Mint points (male DNA) light up on 'My BRAIN?!', then the camera eases back to reveal the study's 59 samples on the wall shelf: 37 light up ('63 percent' = 37/59)",
    "protagonist": "brain",
    "source": "anim:chimera:anim_k789",
    "fps": 30,
@@ -227,13 +227,13 @@
    ],
    "camera": {
     "start": "(0.62,-0.95,1.30) wide on the tray",
-    "end": "orbit at r 0.36, 52 degrees round",
+    "end": "(0.12,-1.15,1.30) wide on the shelf with the brain in the foreground",
     "lens": "45 mm",
     "fstop": "f/3.2 on the cortex",
     "move": "one quintic dolly-in blending into an orbit, no stop"
    },
    "light": "cool surgical spot from above, blue fill, Mint rim from behind",
-   "materials": "cortex with displaced folds + SSS, steel tray, dark lab, out-of-focus jars and LEDs, emissive Mint points",
+   "materials": "cortex with displaced reaction-diffusion gyri + SSS + coat, steel tray, wall shelf of 59 glass specimen jars (formalin, tissue), Mint glow in the positive samples",
    "sound": "cold lab hum, low sweep, a blip per point, beat on 63",
    "transition_in": "cut after the logo",
    "transition_out": "0.3 s dissolve to the placenta",
