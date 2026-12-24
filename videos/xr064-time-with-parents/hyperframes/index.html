@@ -44,7 +44,7 @@
       document.getElementById("clips").outerHTML = S.map(([id, st, len, f, scr], i) => `<video id="v${id}" class="clip shot${scr ? " scr" : ""}" src="assets/${id}.mp4" muted playsinline data-start="${st}" data-duration="${len}" data-track-index="${3 + i}" style="z-index:${1 + i}"></video>`).join("");
       document.getElementById("defsHost").outerHTML = X.defs();
       if (window.TIMING_FULL) TIMING_FULL.sentences[0].words[0].s = -0.3;   // frame 0 reads without sound
-      const POS = [[0, "top"], [6.7, "bottom"], [14.9, "top"], [32.55, "top"], [45.85, "bottom"], [53.75, "top"]];
+      const POS = [[0, "top"], [6.7, "bottom"], [14.9, "top"], [32.55, "top"], [45.85, "top"], [53.75, "top"]];
       X.captions2({ seed: "xr064-time-with-parents",
         pos: (t) => { let p = "top"; for (const [a, v] of POS) if (t >= a) p = v; return p; },
         show: { fifteen: "15", "twenty-six": "26", ten: "10", thirty: "30", three: "300", hundred: "", "35": "35%", "80": "80%", percent: "" },

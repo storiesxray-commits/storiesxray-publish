@@ -1,7 +1,7 @@
 # xr064: a quiet kitchen at night. Frame 0 hits with the phone buzzing on wood (Mom calling) until it gives up; the family
 # table: a clock ticking too fast, cutlery, places lifting away; thirty years of days: one soft tick per lit day, then the 300
 # fly with air and settle with a hollow click; the hourglass: sand trickle and a low drone, the sting; the study: marbles clicking
-# into glass, a cardboard box sliding, marbles hopping; the payoff: the music drops out just before 'end'; outgoing ring tone.
+# into glass, a cardboard box sliding, marbles hopping; the payoff: the music drops out just before 'end'; outgoing ring tone, the call connects.
 C = [0, 6.75, 14.95, 25.2, 32.6, 45.9, 53.8, TOT]
 _put = put
 def put(x, t, g=1.0, pan=0.0): _put(x, t, g * 1.5, pan)   # effects present but well under the voice
@@ -29,7 +29,7 @@ put(sweep(300, 900, 1.2), 19.9, .004); put(whoosh(1.4), 21.25, .014)
 for k in range(12): put(click(1500 + 60 * k, .03), 22.4 + k * .045, .006)
 put(thump(52, .5), 23.6, .05)
 # 4. hourglass in the dark: sand and a drone under the sting
-put(trickle(C[4] - C[3]), C[3], .0025); put(hum(C[4] - C[3]), C[3], .003); put(whoosh(.35), C[3] - .1, .010)
+put(trickle(C[4] - C[3]), C[3], .0025); put(hum(C[4] - C[3]), C[3], .003)
 # 5. study: marbles falling into the tubes, the box, the hop
 put(under(C[5] - C[4]), C[4], .006); put(whoosh(.35), C[4] - .1, .010)
 for i in range(100): put(marble(), C[4] + .5 + (36.6 - C[4] - .5) * (i / 99) ** .8, .006 + .002 * (i % 3), pan=(-.3 if i % 2 else .3))
@@ -37,7 +37,7 @@ put(thump(50, .4), 36.85, .04); put(slide(1.1), 40.2, .010); put(thud(), 41.3, .
 for j in range(45): put(marble(), 43.75 + j * .026 + .55, .005, pan=-.2)
 put(bell(784), 45.1, .003)
 # 6. sand: trickle, riser, then the music and the room drop away just before 'end'
-put(whoosh(.35), C[5] - .1, .010); put(trickle(C[6] - C[5]), C[5], .003); put(sweep(200, 520, 3.2), 48.3, .003)
+put(trickle(C[6] - C[5]), C[5], .003); put(sweep(200, 520, 3.2), 48.3, .003)
 put(airin(1.6), 51.4, .006)
-# 7. calling back: outgoing ring, the phone picked up
-put(under(TOT - C[6]), C[6], .006); put(whoosh(.3), C[6] - .1, .008); put(ring(), 54.0, .004); put(slide(.4), 55.95, .006)
+# 7. calling back: outgoing ring, then the call connects (soft two-note chime)
+put(under(TOT - C[6]), C[6], .006); put(ring(), 54.0, .004); put(blip(880, .08), 55.95, .006); put(blip(1320, .08), 56.05, .005)
