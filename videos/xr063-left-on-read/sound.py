@@ -12,7 +12,7 @@ def wind(d): t = t_(d); return bp(rng.standard_normal(len(t)), 180, 900) * (.6 +
 # the reader's desk
 put(air(2.95), 0, .010); put(cloth(.3), 0.0, .018); put(thump(120, .16), .26, .10); put(click(900, .05), .26, .05); put(cloth(.5), 1.30, .016); put(step(), 1.95, .055, pan=.4); put(step(), 2.45, .035, pan=.6); put(click(1500, .03), 2.36, .030)
 # her room
-put(air(8.4, .3), 2.95, .008); put(cloth(.4), 2.95, .010); put(blip(1180, .09), 3.52, .010); put(cloth(.3), 5.0, .008); put(wind(1.6), 6.15, .006)
+put(air(2.0, .3), 2.95, .007); put(air(3.0, .3), 6.3, .006); put(cloth(.4), 2.95, .010); put(blip(1180, .09), 3.52, .010); put(wind(1.6), 6.15, .006)
 put(scan(.95), 8.05, .020); put(sweep(300, 760, .9), 8.75, .005); [put(tick(k % 2 == 0), 8.95 + k * .12, .003) for k in range(8)]
 # the sentence changes its tone
 put(whoosh(.45), 9.95, .014); [put(glass(), a, .010) for a in (10.05, 10.36, 10.70)]; put(thump(60, .4), 10.70, .05); put(wind(1.2), 10.05, .009)
@@ -28,7 +28,7 @@ put(beads(1.1, 30), 28.45, .007); put(whoosh(.5), 28.4, .010)
 [put(scan(.55), 30.4 + .74 * k, .014) for k in range(3)]; put(thump(44, .7), 30.54, .09); [put(zap(.15), 30.98 + .74 * k, .009) for k in range(3)]
 put(wind(2.5), 32.5, .010); put(scan(1.9), 32.75, .010); put(thump(50, .5), 34.35, .05)
 # back to the wall: a question of stone, three guesses, then nothing
-put(wind(4.2), 38.2, .013); put(whoosh(.42), 41.92, .018); put(stone(), 42.32, .13); put(grit(), 42.34, .026)
+put(wind(1.5), 38.2, .012); put(cloth(.5), 39.6, .012); put(tick(), 40.1, .004); put(wind(2.2), 41.1, .013); put(whoosh(.42), 41.92, .018); put(stone(), 42.32, .13); put(grit(), 42.34, .026)
 for a, o in ((43.90, 44.42), (44.92, 45.18), (45.66, None)):
     put(whoosh(.36), a - .36, .012); put(stone(), a, .085); put(grit(.6), a + .02, .018)
     if o: put(whoosh(.3), o, .008)

@@ -1,8 +1,8 @@
 {
  "mix": {
-  "real": 17.9,
+  "real": 21.2,
   "augmented": 16.6,
-  "ours": 65.5
+  "ours": 62.2
  },
  "clips": [
   {
@@ -23,7 +23,7 @@
    "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
    "downloaded": "2026-12-24",
    "shows": "woman lying down looking at her phone",
-   "used_for": "s03, with our message in the room",
+   "used_for": "s03 with our message in the room; s22 her hands on the phone",
    "xray": false,
    "warnings": []
   },

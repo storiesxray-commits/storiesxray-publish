@@ -54,15 +54,16 @@ for i in range(n):
     if B_[i] is None: lo = max([j for j in kn if j < i] or [kn[0]]); hi = min([j for j in kn if j > i] or [kn[-1]]); t = (i - lo) / max(1, hi - lo); B_[i] = B_[lo] * (1 - t) + B_[hi] * t
 warm = np.exp(-(((X - W * .10) / 620.) ** 2 + ((Y - H * .30) / 900.) ** 2)).astype(np.float32)
 for k in range(n):
-    t = k / FPS; f = FR[min(len(FR) - 1, int(round((T0 * FPS) + k)))]; q = cv2.transform(B_[k][None], M)[0].astype(np.float32)
+    t = k / FPS; f = FR[min(len(FR) - 1, int(round((T0 * FPS) + k)) + (18 if t >= 1.30 else 0))]; q = cv2.transform(B_[k][None], M)[0].astype(np.float32)
     im = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_AREA if S < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT).astype(np.float32) / 255; K = cv2.GaussianBlur(cv2.warpAffine(key(f), M, (W, H), flags=cv2.INTER_LINEAR), (0, 0), 1.1)
     hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); ty = ((hsv[..., 1] > .42) & (((hsv[..., 0] > 150) & (hsv[..., 0] < 265)) | ((hsv[..., 0] > 38) & (hsv[..., 0] < 70)) | ((hsv[..., 0] < 8) & (hsv[..., 1] > .7))) & (K < .02)).astype(np.float32); ty = cv2.GaussianBlur(cv2.dilate(ty, np.ones((7, 7))), (0, 0), 3)[..., None]; im = im * (1 - ty) + np.clip(cv2.GaussianBlur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (0, 0), 2)[..., None] * np.array([.50, .74, 1.0], np.float32) * 1.1, 0, .9) * ty      # coloured desk toys -> wood brown
     spill = np.maximum(0, im[..., 1] - np.maximum(im[..., 0], im[..., 2])); im[..., 1] -= spill * .95
     on = 1 - sm(OFF, OFF + .42, t); P = cv2.getPerspectiveTransform(np.float32([[0, 0], [cw, 0], [cw, ch], [0, ch]]), q); s = cv2.warpPerspective(C, P, (W, H), flags=cv2.INTER_AREA).astype(np.float32) / 255
     lum = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)[..., None]; bg = (im * .62 + lum * .38); bg = np.power(np.clip(bg, 0, 1), 1.55) * np.array([.60, .60, .66]) * (.20 + 1.05 * warm[..., None] * np.array([.62, .86, 1.12]))      # the desk at night, one warm lamp on the left
+    sh = 1 - .62 * np.exp(-((X - (W * 1.25 - (t - 1.55) * 1500 + Y * .22)) / 330.) ** 2) if t > 1.5 else 1.0; bg = bg * (sh[..., None] if t > 1.5 else 1)      # the reader walks away: the lamp loses them
     gl = np.zeros((H, W), np.float32); cv2.fillConvexPoly(gl, q.astype(np.int32), 1.0); gl = cv2.resize(cv2.GaussianBlur(cv2.resize(gl, (W // 8, H // 8)), (0, 0), 13), (W, H)); bg += np.power(im, 1.2) * gl[..., None] * np.array([.62, .50, .40]) * .42 * on      # the screen lights the wood and the fingers
-    glass = np.array([.030, .026, .024]) + .05 * warm[..., None] * np.array([.6, .85, 1.1]) + .035 * np.exp(-((X * .8 + Y * .35 - 760) / 90.) ** 2)[..., None]; s = s * (1.02 * on) + glass
+    glass = np.array([.036, .031, .029]) + .085 * (sh[..., None] if t > 1.5 else 1) * warm[..., None] * np.array([.6, .85, 1.1]) + .035 * np.exp(-((X * .8 + Y * .35 - 760) / 90.) ** 2)[..., None]; s = s * (1.02 * on) + glass
     o = bg * (1 - K[..., None]) + s * K[..., None]; z = 1 + .035 * sm(0, 3, t)
-    if t >= 1.42: z *= 1.17                                         # s02: closer
+    if t >= 1.30: z *= 1.17                                         # s02: closer
     o = cv2.warpAffine(np.clip(o, 0, 1), cv2.getRotationMatrix2D((W * .515, H * .56), 0, z), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT); w.stdin.write((np.clip(o, 0, 1) * 255).astype(np.uint8).tobytes())
 w.stdin.close(); w.wait(); print("ok")

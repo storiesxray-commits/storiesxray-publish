@@ -47,7 +47,7 @@
    "key": "pop",
    "key2": "underline",
    "big": "stack",
-   "num": "tick",
+   "num": "drop",
    "exit": "blur"
   },
   "footage": true,
