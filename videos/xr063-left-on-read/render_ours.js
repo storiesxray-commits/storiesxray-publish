@@ -1,0 +1,11 @@
+/* node render_ours.js <outdir> <shot,...|all> [stills t1,t2]  -> frames (jpg q97) per shot at 30 fps; resumes. Software WebGL2: gap ~7 s, rock ~14 s a frame. */
+const { chromium } = require("playwright"), fs = require("fs"), path = require("path"); (async () => {
+  const [, , out, which, st] = process.argv, H = path.join(__dirname, "hyperframes"), font = fs.readFileSync(path.join(__dirname, "../../assets/fonts/SpaceGrotesk-700.ttf")).toString("base64");
+  const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }), p = await b.newPage(); p.setDefaultTimeout(0);
+  await p.setContent("<canvas id=gap width=1080 height=1920></canvas><canvas id=rock width=756 height=1344></canvas>"); await p.evaluate(async (f) => { const x = new FontFace("C2", `url(data:font/ttf;base64,${f})`, { weight: "700" }); await x.load(); document.fonts.add(x); }, font);
+  for (const f of ["rock.js", "gap.js", "ours.js"]) await p.addScriptTag({ path: path.join(H, f) }); const L = await p.evaluate(() => Object.fromEntries(Object.entries(OURS).map(([k, v]) => [k, [v.t0, v.t1, v.k]]))); const ready = {};
+  for (const id of which === "all" ? Object.keys(L) : which.split(",")) { const [t0, t1, k] = L[id]; if (!ready[k]) { await p.evaluate((k) => (k === "gap" ? GAP : ROCK).init(document.getElementById(k), 2), k); ready[k] = 1; } const d = `${out}/${id}`; fs.mkdirSync(d, { recursive: true });
+    const T = st ? st.split(",").map(Number).filter((t) => t >= t0 && t <= t1) : Array.from({ length: Math.ceil((t1 - t0) * 30) + 1 }, (_, i) => t0 + i / 30);
+    for (let i = 0; i < T.length; i++) { const f = st ? `${d}/t_${T[i]}.jpg` : `${d}/${String(i + 1).padStart(4, "0")}.jpg`; if (fs.existsSync(f)) continue; const u = await p.evaluate(([id, t, k]) => { (k === "gap" ? GAP : ROCK).draw(OURS[id].f(t)); return document.getElementById(k).toDataURL("image/jpeg", .97); }, [id, T[i], k]); fs.writeFileSync(f, Buffer.from(u.split(",")[1], "base64")); }
+    console.log(id, T.length, new Date().toISOString().slice(11, 19)); }
+  await b.close(); console.log("END"); })().catch((e) => { console.log(String(e).slice(0, 1200)); process.exit(1); });

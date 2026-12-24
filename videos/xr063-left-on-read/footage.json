@@ -1,0 +1,97 @@
+{
+ "mix": {
+  "real": 17.9,
+  "augmented": 16.6,
+  "ours": 65.5
+ },
+ "clips": [
+  {
+   "name": "100080",
+   "page": "https://mixkit.co/free-stock-video/the-hands-place-a-mobile-phone-featuring-a-green-screen-100080/",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
+   "downloaded": "2026-12-24",
+   "shows": "two hands put a green-screen phone on a desk",
+   "used_for": "s01: the reader puts the phone down (our chat on the screen)",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "51395",
+   "page": "https://mixkit.co/free-stock-video/girl-using-her-cell-phone-in-her-bed-waiting-to-51395/",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
+   "downloaded": "2026-12-24",
+   "shows": "woman lying down looking at her phone",
+   "used_for": "s03, with our message in the room",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "51396",
+   "page": "https://mixkit.co/free-stock-video/face-of-a-sleepy-girl-using-her-cell-phone-51396/",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
+   "downloaded": "2026-12-24",
+   "shows": "her face, a half smile that goes flat",
+   "used_for": "s04 and s27",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "51401",
+   "page": "https://mixkit.co/free-stock-video/profile-face-of-a-sleepy-girl-looking-out-the-window-51401/",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
+   "downloaded": "2026-12-24",
+   "shows": "profile at a night window",
+   "used_for": "s05",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "51402",
+   "page": "https://mixkit.co/free-stock-video/sleepy-girl-approaches-to-look-out-the-window-51402/",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
+   "downloaded": "2026-12-24",
+   "shows": "profile in a lamp-lit room",
+   "used_for": "s06: X-ray twin with our tracked brain",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "51398",
+   "page": "https://mixkit.co/free-stock-video/face-of-a-girl-lying-down-using-her-cell-phone-51398/",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
+   "downloaded": "2026-12-24",
+   "shows": "she turns her head on the pillow",
+   "used_for": "s08",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "51391",
+   "page": "https://mixkit.co/free-stock-video/close-up-shot-of-a-girl-on-her-cell-phone-51391/",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
+   "downloaded": "2026-12-24",
+   "shows": "she breaks into a smile",
+   "used_for": "s11",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "51393",
+   "page": "https://mixkit.co/free-stock-video/sleepy-woman-looking-out-the-window-at-night-51393/",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
+   "downloaded": "2026-12-24",
+   "shows": "woman from behind at a window, hands to her face",
+   "used_for": "s13 (our monitor in front of her) and s29",
+   "xray": false,
+   "warnings": []
+  }
+ ]
+}

@@ -6,63 +6,54 @@
     <script src="assets/gsap.min.js"></script>
     <script src="assets/timing.js"></script>
     <script src="assets/lib.js"></script>
-    
     <style>
+      @font-face { font-family: "SGr"; src: url("assets/fonts/SpaceGrotesk-700.ttf"); font-weight: 700; }
+      @font-face { font-family: "SGr"; src: url("assets/fonts/SpaceGrotesk-500.ttf"); font-weight: 500; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #030405; }
       #root { position: relative; width: 100%; height: 100%; }
+      .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 45%; }
       video.shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
-      video.scr { mix-blend-mode: screen; }
-      #xr { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; pointer-events: none; }
-      #grain { position: absolute; inset: 0; z-index: 30; opacity: .045; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 56%, rgba(0,0,0,.45) 100%); }
+      #grain { position: absolute; inset: 0; z-index: 30; opacity: .05; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      #foot { position: absolute; left: 0; bottom: 0; width: 1080px; height: 860px; z-index: 28; background: linear-gradient(rgba(3,5,9,0), rgba(3,5,9,.55) 42%, rgba(3,5,9,.62)); }
+      /* her message, floating in the room between her and the phone */
+      #msg { position: absolute; left: 500px; top: 196px; width: 500px; z-index: 21; transform-origin: 100% 100%; opacity: 0; }
+      #msg .b { padding: 30px 40px 34px; border-radius: 52px 52px 14px 52px; background: linear-gradient(160deg, rgba(134,232,219,.86), rgba(66,168,156,.78)); box-shadow: 0 24px 60px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.45), inset 0 -10px 30px rgba(8,60,56,.35); font: 700 66px/1.06 "SGr"; letter-spacing: -1.5px; color: #06211f; }
+      #msg .s { margin: 14px 18px 0 0; text-align: right; font: 700 46px/1 "SGr"; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.7); opacity: 0; }
       .c2l { text-wrap: balance; }
-      #grade { position: absolute; left: 0; top: 0; width: 1080px; height: 760px; z-index: 28; background: linear-gradient(rgba(4,6,10,.62), rgba(4,6,10,.50) 55%, rgba(4,6,10,0)); }
-      #vig { position: absolute; inset: 0; z-index: 29; background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 58%, rgba(0,0,0,.42) 100%); }
-      html.clean #subs, html.clean .ttl { opacity: 0 !important; }
+      html.clean #subs { opacity: 0 !important; }
       #xrsting3d { mix-blend-mode: screen; }
     </style>
   </head>
   <body>
-    <svg id="gdefs" width="0" height="0" style="position:absolute"><g id="defsHost"></g>
-      <defs>
-        <filter id="mglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        <linearGradient id="scanG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86E8DB" stop-opacity="0"/><stop offset="1" stop-color="#86E8DB" stop-opacity=".20"/></linearGradient>
-        <linearGradient id="scanG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#86E8DB" stop-opacity="0"/><stop offset="1" stop-color="#86E8DB" stop-opacity=".20"/></linearGradient>
-      </defs>
-    </svg>
     <div id="root" data-composition-id="main" data-start="0" data-duration="54.79" data-width="1080" data-height="1920">
       <div id="clips"></div>
-      <svg id="xr" viewBox="0 0 1080 1920" class="ttl"></svg>
+      <div id="msg"><div class="b">Are we okay?</div><div class="s" id="seen">Seen</div></div>
       <audio id="mix" class="clip" data-start="0" data-duration="54.79" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="foot"></div><div id="vig"></div><div id="grain"></div>
       <div id="subs"></div>
-      <div id="grade"></div>
-      <div id="vig"></div>
-      <div id="grain"></div>
     </div>
     <script>
-      const X = window.XR, T = X.tf, A = X.attr, sm = X.sm, cl = X.clamp, D = 54.79;
-      // every picture is an animated Blender clip (engine/blender/seen.py). [id, start, length, fade-in, screen-blend]
-      const S = [["bed", 0, 6.22, 0], ["writer", 6.2, 5.27, 0], ["letters", 11.45, 6.67, 0], ["lab", 18.1, 17.0, 0], ["dim", 34.95, 3.4, .3], ["glass", 38.2, 16.59, .3]];
-      document.getElementById("clips").outerHTML = S.map(([id, st, len, f, scr], i) => `<video id="v${id}" class="clip shot${scr ? " scr" : ""}" src="assets/${id}.mp4" muted playsinline data-start="${st}" data-duration="${len}" data-track-index="${3 + i}" style="z-index:${1 + i}"></video>`).join("");
-      document.getElementById("defsHost").outerHTML = X.defs();
+      const X = window.XR, sm = X.sm, D = 54.79, $ = (i) => document.getElementById(i);
+      // [id, start, end, fade-in, camera from [scale, x, y], camera to]: real takes breathe with a slow push, our own shots already move
+      const S = [["s01", 0, 2.95, 0], ["s03", 2.95, 4.95, 0, [1.02, 0, 0], [1.09, -14, 10]], ["s04", 4.95, 6.15, 0, [1.05, 0, 0], [1.11, 8, -10]], ["s05", 6.15, 7.73, 0, [1.10, 10, 0], [1.03, -12, 0]], ["s06", 7.73, 10.05, 0],
+        ["s07", 10.05, 11.3, 0], ["s08", 11.3, 13.2, 0, [1.03, 0, 0], [1.10, 0, 14]], ["s09", 13.2, 16.55, 0], ["s11", 16.55, 18.05, 0, [1.03, 0, 0], [1.08, -8, 0]], ["s12", 18.05, 19.8, 0], ["s13", 19.8, 21.65, 0], ["s14", 21.65, 24.15, 0], ["s15", 24.15, 25.85, 0],
+        ["s16", 25.85, 28.45, 0], ["s17", 28.45, 30.35, 0], ["s18", 30.35, 32.55, 0], ["s19", 32.55, 35.0, 0], ["dim", 34.95, 38.35, .25], ["s21", 38.1, 43.25, .3], ["s24", 43.25, 46.45, 0], ["s27", 46.45, 48.15, 0, [1.09, 6, 0], [1.03, -6, 0]], ["s28", 48.15, 49.55, 0], ["s29", 49.55, 51.5, 0, [1.03, 0, 0], [1.10, -16, 0]], ["s30", 51.5, 54.79, 0]];
+      $("clips").outerHTML = S.map(([id, a, b], i) => `<div class="cam" id="c${id}" style="z-index:${1 + i % 19}"><video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${a}" data-duration="${(b - a + .02).toFixed(3)}" data-track-index="${3 + i % 2 * 1 + (i >> 1) * 0}"></video></div>`).join("");
       if (window.TIMING_FULL) TIMING_FULL.sentences[0].words[0].s = -0.3;   // frame 0 reads without sound
-      const POS = [[0, "top"], [6.15, "bottom"], [11.4, "top"]];
       X.captions2({ seed: "xr063-left-on-read", size: 88, chars: 24,
-        pos: (t) => { let p = "top"; for (const [a, v] of POS) if (t >= a) p = v; return p; },
-        show: { "50-50": "50-50" }, keys: ["saw", "reply", "hate", "ending", "no", "shock", "certain", "knowing", "seen", "silence", "guesses", "answer"],
-        big: ["SAY", "50-50", "blank"],
+        pos: (t) => (t >= 34.9 && t < 38.2 ? "top" : "bottom"), show: { "50-50": "50-50" },
+        keys: ["saw", "reply", "hate", "ending", "no", "shock", "certain", "knowing", "seen", "silence", "guesses", "answer"], big: ["SAY", "blank"],
         look: { line: "focus", key: "pop", key2: "underline", big: "stack", num: "tick", exit: "blur" } });
-      const MINT = "#86E8DB";
-      X.put("xr", `<g id="scan" opacity="0"><rect id="scanr" x="0" y="0" width="1080" height="170" fill="url(#scanG2)"/><rect id="scanl" x="0" y="0" width="1080" height="4" fill="${MINT}" filter="url(#mglow)"/></g>`);
       X.life((t) => {
-        S.forEach(([id, st, len, fade]) => { const el = document.getElementById("v" + id); if (el) el.style.opacity = (fade ? sm(st, st + fade, t) : t >= st ? 1 : 0).toFixed(3); });
-        document.getElementById("grade").style.opacity = (t < 6.2 ? .55 : t < 11.45 ? 0 : t < 18.1 ? .9 : t < 34.98 ? .75 : .45).toFixed(2);      // the top of each set falls into shadow, where the words sit
-        // the X-ray line reads the screen on 'Now look at that screen again'
-        const u = sm(38.35, 39.45, t), y = 1920 * u; A("scan", "opacity", t > 38.35 && t < 39.48 ? 1 : 0); A("scanl", "y", (y - 2).toFixed(1)); A("scanr", "y", (y - 170).toFixed(1));
+        for (const [id, a, b, f, p, q] of S) { const el = $("c" + id), on = t >= a - .001 && t < b; el.style.opacity = (on ? (f ? sm(a, a + f, t) : 1) : 0).toFixed(3); if (p && on) { const k = (t - a) / (b - a), v = p.map((x, i) => x + (q[i] - x) * k); el.style.transform = `translate(${v[1].toFixed(2)}px,${v[2].toFixed(2)}px) scale(${v[0].toFixed(4)})`; } }
+        const m = sm(2.95, 3.35, t), out = t < 4.95; $("msg").style.opacity = out && t >= 2.95 ? m.toFixed(3) : 0; $("msg").style.transform = `perspective(1300px) rotateY(${(-16 + 7 * sm(2.9, 5.1, t)).toFixed(2)}deg) rotateX(${(5 - 3 * m).toFixed(2)}deg) translateY(${(40 * (1 - m)).toFixed(1)}px) scale(${(.90 + .10 * m + .03 * sm(3.3, 5, t)).toFixed(4)})`; $("seen").style.opacity = sm(3.5, 3.8, t).toFixed(3);
+        $("foot").style.opacity = (t >= 34.9 && t < 38.2 ? 0 : t < 2.95 ? .55 : (t >= 21.65 && t < 24.15) || (t >= 28.45 && t < 30.35) ? 1.0 : .72).toFixed(2);
       });
       const tl = gsap.timeline({ paused: true }), clock = { t: 0 }, gr = { k: 0 };
       tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
-      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); document.getElementById("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
+      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); $("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
       window.__timelines["main"] = tl; X.tick(0); tl.seek(0);
     </script>
   </body>

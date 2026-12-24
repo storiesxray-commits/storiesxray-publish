@@ -10,12 +10,12 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "IN PRODUCTION since 24/12 01:50 Cordoba by the xr063 session (footage from Mixkit): other sessions take xr064, not this one. 24/12: remake in HyperFrames. treatment.json (director agent) PASS. Done 24/12: s14 (hyperframes/rock.js) and s09 (hyperframes/gap.js), ray-marched in WebGL2 as pure functions of time, test stills in tests/ (still images only, motion not reviewed). Next:  all \"ours\" shots, then footage once the stock sites are reachable. Delete shotplan.json, render_queue.sh, encode_clips.sh and the Blender index.html when the new composition starts. Never show \"100 %\" as measured data.",
+ "hold_reason": "In production 24/12 by the xr063 session: own shots rendering, then assembly, qa and independent review.",
  "title": "Being left on read can stress you more than a no",
- "thumb_time": 44.6,
+ "thumb_time": 0.9,
  "experiment": {
   "engine": "hyperframes",
-  "engine_note": "Every shot is an animated Cycles clip (engine/blender/seen.py); HyperFrames cuts, captions v2, one Mint scan and the 3D sting",
+  "engine_note": "Real licensed 4K footage of one actress (Mixkit Free License) + our chat on a tracked phone + X-ray twin with a ray-marched brain glued to her head + our own places (the wall with the gap, the boulder with a snake skeleton) ray-marched in WebGL2",
   "universe": "X-Ray Everyday",
   "format": "lab",
   "lab_id": "H12",
@@ -25,7 +25,7 @@
   "duration_note": "Calm pace, owner 23/12 allows slightly longer Shorts",
   "x01": "none",
   "hook_type": "everyday_dread_over_evidence",
-  "technique": "Typing dots that give up; a typewriter that writes worse and worse endings by itself; a stamped NO that lies still next to a sealed envelope that trembles; a spinning coin that never lands as the 50-50; the fears fall as paper slips around the phone and it all empties to one blank bubble",
+  "technique": "A phone put down by someone who leaves; an X-ray that opens a head and a rock but not the 50-50 rock; a wall with a gap where the answer should be, filled by falling stones",
   "loop": true,
   "cta": "none",
   "voice": "xr10",
@@ -36,8 +36,8 @@
   ],
   "multi_voice": true,
   "voice_tempo": 1.0,
-  "opening": "phone_on_bed_typing_dots",
-  "ending": "blank_bubble",
+  "opening": "reader_puts_phone_down",
+  "ending": "slow push into the empty gap",
   "brand_line": "This is Stories X-Ray. Now look at that screen again.",
   "brand_line_family": "promesa",
   "brand_position": "pre_payoff",
@@ -51,7 +51,8 @@
    "exit": "blur"
   },
   "footage": true,
-  "subject": "social"
+  "subject": "social",
+  "why_this_form": "The story lives between two people and one screen: we start on the desk of the person who read it, and the X-ray opens everything except the one thing she wants to know"
  },
  "description": "Left on read. Two words under your message and suddenly you're rereading everything you've said since Tuesday.\n\nThere's a reason it eats at you. In a University College London experiment, people were most stressed when they had a 50% chance of getting an electric shock. More than when the shock was guaranteed. A sure bad thing, the brain can put down. A maybe, it keeps holding.\n\n\"Seen\" and no answer is that maybe. So you fill in the rest yourself, and you're rarely kind about it. Another team followed 214 people for a week and found that unanswered messages went along with feeling less in control and less like you belong.\n\nHonestly, \"can't talk now, tomorrow?\" might be the nicest text you can send someone.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4820542\nhttps://www.ucl.ac.uk/news/2016/mar/uncertainty-can-cause-more-stress-inevitable-pain\nhttps://www.tandfonline.com/doi/abs/10.1080/15213269.2022.2101008\n\n#leftonread #anxiety #psychology #texting",
  "tags": [
@@ -69,7 +70,7 @@
  "pinned_comment": "The wild part of that study: people were calmer when they knew for sure the shock was coming.",
  "caption_instagram": "Seen 11:42 PM. No reply. Your brain writes the rest. #leftonread #overthinking",
  "human_angle": "It links the most ordinary modern dread, 'Seen' with no answer, to a lab experiment about electric shocks, and shows that what hurts isn't rejection but not knowing. It refuses the comforting ending: you don't know, and that's the point.",
- "promise_check": "0:00 seen, no reply; 0:11 a clear no might stress you less; 0:18-0:35 the experiment that shows it; 0:39 why 'Seen' works like the 50-50.",
+ "promise_check": "0:00 the message is read and the reader leaves; 0:13 a clear no might stress you less; 0:18-0:35 the study (a game of rocks that may hide a snake); 0:39 why Seen works like the 50-50.",
  "sources": [
   {
    "title": "de Berker et al. (2016), Nature Communications: stress tracks uncertainty, which peaks at a 50% chance of a shock (45 adults)",
@@ -84,7 +85,7 @@
    "url": "https://www.tandfonline.com/doi/abs/10.1080/15213269.2022.2101008"
   }
  ],
- "sensitive_review": "Everyday anxiety, not a diagnosis: no advice, no clinical terms, no treatment. The shock experiment is described, not shown on a person. The step from the lab to texting is worded as 'might' and 'is your 50-50' (an analogy), and the description says what each study measured.",
+ "sensitive_review": "Everyday anxiety, not a diagnosis: no advice, no clinical terms. No shock is shown on anyone. The actress is never said to have a condition. The step from the lab to texting is worded as 'might' and 'is your 50-50' (an analogy).",
  "qa_words_ok": [
   "leftonread",
   "berker"
@@ -103,7 +104,7 @@
    "narrator": "xr10",
    "maya": "xr2"
   },
-  "palette": "blue bedroom at midnight lit by a phone; tungsten typewriter; slate lab with a red lamp and a gold coin",
+  "palette": "warm desk lamp for the reader, cold night for the sender, amber desert for the study, mint X-ray",
   "score_detail": {
    "novelty": 4
   }
@@ -143,17 +144,17 @@
   "dur": 2.75
  },
  "thumbnail": {
-  "time": 44.6,
+  "time": 0.9,
   "zoom": 1.0,
   "focus": [
    0.5,
    0.5
   ],
   "protect": [
-   250,
-   640,
-   830,
-   1330
+   60,
+   300,
+   900,
+   1000
   ],
   "circle": false,
   "rays": false,
@@ -161,7 +162,7 @@
   "glow": false,
   "font": "anton",
   "tilt": 0,
-  "text_y": 230,
+  "text_y": 1180,
   "band": 0,
   "lines": [
    {
@@ -200,6 +201,6 @@
   "pick": 0,
   "saturation": 1.05,
   "contrast": 1.05,
-  "design_note": "Element: the phone surrounded by paper slips with the fears"
+  "design_note": "Element: the read message on the reader's phone, a hand leaving"
  }
 }

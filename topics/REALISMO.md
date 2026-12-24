@@ -62,6 +62,7 @@ Antes de buscar tomas o escribir código, anotar en `meta.json` → `experiment.
 - La licencia no alcanza para monetizar: YouTube mira si el video aporta algo propio. Por eso cada video lleva guion investigado, voces, radiografía
   y gráficos hechos para ese tema. **Nunca un pase de tomas de banco con voz encima:** al menos 70 % del tiempo en pantalla con trabajo nuestro visible.
 - La persona filmada nunca queda mal: no decir ni insinuar que ELLA tiene un trastorno, una adicción, una enfermedad o hizo algo malo.
+- **Trampa de Mixkit (24/12):** muchas tomas son "Restricted License" (solo uso personal; prohíbe YouTube monetizado) aunque el código de la página diga Free. Verificar SIEMPRE con `python3 tools/mixkit.py info <toma>`, que lee el botón de descarga. La serie 51385–51406 (una misma actriz, de noche, 4K) es Free. Consultas espaciadas: ~30 seguidas activan su 429; no se saltea.
 - Sin marcas visibles, sin chicos en temas de miedo o angustia, sin audio original.
 
 ## Si todavía no hay acceso a los bancos
