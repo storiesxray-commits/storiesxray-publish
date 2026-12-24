@@ -1,0 +1,122 @@
+{
+ "lang": "en-us",
+ "tone": "mystery",
+ "voice": "xr11",
+ "seed": 7001,
+ "sentences": [
+  [
+   "One smell, and you're six years old again.",
+   0.4
+  ],
+  [
+   "[whispers] Whoa. That's my grandma's kitchen.",
+   0.35,
+   "ben"
+  ],
+  [
+   "When did you last think about that kitchen?",
+   0.35
+  ],
+  [
+   "[sighs] Years ago. So why is it so CLEAR?",
+   0.4,
+   "ben"
+  ],
+  [
+   "So scientists ran a test. They asked 93 older people for a memory from their life.",
+   0.35
+  ],
+  [
+   "Some were given a word. Some, a picture. And some, only a smell.",
+   0.45
+  ],
+  [
+   "And the smell people remembered more?",
+   0.35,
+   "ben"
+  ],
+  [
+   "Not more. OLDER.",
+   0.45
+  ],
+  [
+   "Words and pictures mostly brought back their teens. Smells mostly brought back life before age TEN.",
+   0.45
+  ],
+  [
+   "And they'd thought about those memories less often.",
+   0.45
+  ],
+  [
+   "But why childhood?",
+   0.4,
+   "ben"
+  ],
+  [
+   "Another team had an idea. Maybe it's not about being a kid. Maybe it's about being FIRST.",
+   0.45
+  ],
+  [
+   "First at what?",
+   0.35,
+   "ben"
+  ],
+  [
+   "Picture a chair that smells like lemon. Later, the same chair smells like fish.",
+   0.45
+  ],
+  [
+   "People learned pairs like that. A week later, scientists scanned their brains.",
+   0.4
+  ],
+  [
+   "This is Stories X-Ray, where we look inside a memory.",
+   0.35
+  ],
+  [
+   "The first smell lit up a memory area in its own way. Even if they remembered both smells.",
+   0.5
+  ],
+  [
+   "And with sounds?",
+   0.35,
+   "ben"
+  ],
+  [
+   "They tried that. With sounds, being first didn't do it.",
+   0.5
+  ],
+  [
+   "So I've smelled bread a thousand times. But grandma's was first.",
+   0.4,
+   "ben"
+  ],
+  [
+   "That may be why it's her kitchen you see. Not last week's bakery.",
+   0.45
+  ],
+  [
+   "Is it a perfect memory? Maybe not. But with a smell, people felt more like they were back there.",
+   0.5
+  ],
+  [
+   "[softly] I'd give anything to be back there.",
+   0.5,
+   "ben"
+  ],
+  [
+   "Then remember this, next time you cook with a kid around.",
+   0.4
+  ],
+  [
+   "You might be making their first. And one day, one smell could bring that kid right back to you. [pause]",
+   0.1
+  ]
+ ],
+ "cast": {
+  "ben": "xr8"
+ },
+ "max_gap": 0.35,
+ "max_pause": 0.45,
+ "tempo": 1.0
+}

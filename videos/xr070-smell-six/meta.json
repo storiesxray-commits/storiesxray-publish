@@ -1,0 +1,57 @@
+{
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "status": "hold",
+ "hold_reason": "IN PRODUCTION 24/12 (H30): voices, director, worlds, render, qa and review pending.",
+ "title": "",
+ "experiment": {
+  "engine": "hyperframes",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
+  "lab_id": "H30",
+  "topic_type": "smell-memory-childhood",
+  "duration_bucket": "long",
+  "x01": "none",
+  "loop": true,
+  "cta": "none",
+  "voice": "xr11",
+  "tone": "mystery",
+  "voices": [
+   "xr11",
+   "xr8"
+  ],
+  "multi_voice": true,
+  "voice_tempo": 1.0,
+  "brand_line": "This is Stories X-Ray, where we look inside a memory.",
+  "brand_line_family": "promesa",
+  "brand_position": "pre_key",
+  "footage": true
+ },
+ "sources": [
+  {
+   "title": "Willander & Larsson (2006), Psychonomic Bulletin & Review: 93 older adults; most smell-cued memories came from before age 10, word and picture ones peaked at 11 to 20; stronger feeling of being brought back, thought of less often",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16892988/"
+  },
+  {
+   "title": "Weizmann Institute: the first smell linked to an object left a distinctive brain pattern a week later, even when both smells were recalled equally; not with sounds",
+   "url": "https://wis-wander.weizmann.ac.il/node/1372"
+  },
+  {
+   "title": "Yeshurun, Lapid, Dudai & Sobel (2009), Current Biology: the privileged brain representation of first olfactory associations",
+   "url": "https://weizmann.elsevierpure.com/en/publications/the-privileged-brain-representation-of-first-olfactory-associatio/"
+  },
+  {
+   "title": "Larsson, Willander, Karlsson & Arshamian (2014), Frontiers in Psychology: review of smell-cued memories",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3990043"
+  }
+ ],
+ "sensitive_review": "Warm everyday memory, no medical claim. Hedges in the script: 'may be why', 'Is it a perfect memory? Maybe not'. The lemon/fish chair is introduced as an example ('Picture a chair')."
+}
