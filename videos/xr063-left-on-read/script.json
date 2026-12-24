@@ -95,8 +95,14 @@
   ],
   [
    "And the people whose stress followed the odds most closely made better guesses.",
+   0.5,
+   "narrator_b",
+   "drop"
+  ],
+  [
+   "And the people whose stress rose and fell with the doubt made better guesses.",
    0.55,
-   "narrator_b"
+   "narrator_c"
   ],
   [
    "This is Stories X-Ray. Now, back to your phone.",
@@ -130,7 +136,8 @@
  "cast": {
   "maya": "xr2",
   "narrator_b": "xr10",
-  "maya_b": "xr2"
+  "maya_b": "xr2",
+  "narrator_c": "xr10"
  },
  "max_gap": 0.35,
  "max_pause": 0.45,
