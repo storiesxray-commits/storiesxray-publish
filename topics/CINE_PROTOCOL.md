@@ -1,4 +1,6 @@
 # CINE GATE: protocolo de producción de las películas en Blender
+
+> **DADO DE BAJA (dueño, 24/12/2026): era solo para los largos, que no se hacen más. Ver CLAUDE.md.**
 Pedido del dueño, 22/12/2026. Vale para los largos (`lfNNN`), que no pasan por `qa.py`. Los Shorts usan `topics/BLENDER_PROTOCOL.md`. No reemplaza nada: se suma a CRAFT, SYSTEM_3, HUMAN, IDENTIDAD, BLINDAJE_YPP y `qa.py`.
 
 ## 1. Cómo se trabaja

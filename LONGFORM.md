@@ -1,5 +1,7 @@
 # Videos largos (horizontales) — Stories X-Ray
 
+> **DADO DE BAJA (dueño, 24/12/2026): no se hacen más videos horizontales ni largos. Ver CLAUDE.md.**
+
 Regla de la dueña (18/11/2026): **un video largo por semana**, a nivel extremo de calidad y sin un solo error. Este archivo es el estándar. Si un video no cumple algo de acá, se arregla o queda en `"status": "hold"`.
 
 ## 0. Para qué existen
