@@ -25,7 +25,7 @@ import re as _re; _n = _re.match(r"xr(\d+)", VID)
 _q2 = bool(_n) and int(_n.group(1)) >= 53   # QUALITY 2.0 (owner 14/12/2026)
 if vbr > (13_500_000 if _q2 else 5_000_000): errs.append("video_bitrate_over_limit")
 if not faststart: errs.append("moov_not_at_start")
-if float(pr["format"]["duration"]) > 59: errs.append("duration_over_59s")
+if float(pr["format"]["duration"]) > 125: errs.append("duration_over_125s")      # owner 24/12/2026: up to 2 minutes
 thumb = f"{P}/thumb.jpg"
 if not os.path.exists(thumb): errs.append("thumbnail_missing")
 else:
