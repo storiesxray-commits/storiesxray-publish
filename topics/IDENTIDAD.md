@@ -1,5 +1,7 @@
 # Identidad sin personaje + blindaje anti-plantilla (dueño, 14/12/2026)
 
+> **Identidad visual fija desde el 24/12/2026 (dueño): "Mundo real + radiografía", ver `topics/REALISMO.md` y la primera regla de CLAUDE.md. Donde este archivo hable de dibujos, personajes o Blender, vale lo nuevo.**
+
 Pedido: "Exi no quiero. El formato lo veo bien, pero quiero identidad… blindar lo más posible para que YouTube no baje nada… y automatizar todo esto." Gana sobre BRAND_BIBLE (sección Exi y "Motor de enganche" punto 5). HUMAN.md y BLINDAJE_YPP siguen ganando sobre todo.
 
 Idea central: YouTube castiga que el **contenido** parezca de molde, no que la **marca** sea consistente. Lo fijo es la marca; todo lo demás cambia en cada video.
