@@ -58,7 +58,7 @@ Antes de buscar tomas o escribir código, anotar en `meta.json` → `experiment.
   `experiment.footage: true` en `meta.json`. Nunca la misma toma en dos videos (`qa.py` lo frena).
 
 ## Licencia y monetización (no negociable)
-- Solo bancos con uso comercial gratis (Pexels, Pixabay, Mixkit "Free License"). Leer la licencia de CADA toma. Nada bajado de YouTube, TikTok o películas.
+- Solo bancos con uso comercial gratis (Coverr con `tools/coverr.py`, Mixkit "Free License", y los demás de CLAUDE.md "MÁS BANCOS"). Leer la licencia de CADA toma. Nada bajado de YouTube, TikTok o películas.
 - La licencia no alcanza para monetizar: YouTube mira si el video aporta algo propio. Por eso cada video lleva guion investigado, voces, radiografía
   y gráficos hechos para ese tema. **Nunca un pase de tomas de banco con voz encima:** al menos 70 % del tiempo en pantalla con trabajo nuestro visible.
 - La persona filmada nunca queda mal: no decir ni insinuar que ELLA tiene un trastorno, una adicción, una enfermedad o hizo algo malo.

@@ -79,7 +79,7 @@ exec(compile(code, f"{ROOT}/videos/{VID}/sound.py", "exec"), ns); MUSIC = ns["MU
 if os.path.exists(f"{OUT}/sting.json"):
     _s = json.load(open(f"{OUT}/sting.json")); _a = _s["at"]; _k = min(1.45, max(1.0, _s["dur"] / 1.3))   # same pace as sting.js
     _sg = MUSIC.get("sting_gain", 1.0); _put0 = put; put = lambda x, t0, g=1.0, pan=0.0: _put0(x, t0, g * _sg, pan)   # per-video level of the sting sounds
-    if _s.get("blender") == "C" or os.path.exists(f"{ROOT}/engine/sting3/sting_C.mp4"):     # sting v3: every sound on its frame (clip of 4.0 s, stretched to the length of the brand line)
+    if _s.get("blender") == "C" or os.path.exists(f"{ROOT}/engine/sting3/sting_C.webm"):     # sting v3: every sound on its frame (clip of 4.0 s, stretched to the length of the brand line)
         _r = _s["dur"] / 4.0; _at = lambda x: _a + x * _r
         put(whoosh(.42), _at(0), .045, pan=-.4); put(whoosh(.42), _at(.02), .036, pan=.4); put(thump(52, .6), _at(.42), .14); put(glass(), _at(.42), .012)
         for _i in range(4): put(whoosh(.28), _at(.48 + .085 * _i), .016, pan=-.3 + .2 * _i); put(thump(90 + 12 * _i, .2), _at(.86 + .085 * _i), .035)

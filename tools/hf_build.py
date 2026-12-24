@@ -29,14 +29,20 @@ def assemble(dst, clean=False):
         html = html.replace('id="root"', 'id="root" data-motion-blur="on" data-motion-blur-shutter="180" data-motion-blur-events="on"', 1)
     st = None if clean or not os.path.exists(f"{OUT}/sting.json") else json.load(open(f"{OUT}/sting.json"))
     s3d = st and st.get("blender") and f"{ROOT}/engine/blender/sting/sting_{st['blender']}.mp4"
-    C3 = f"{ROOT}/engine/sting3/sting_C.mp4"                      # v3 (owner 24/12/2026: readable, better quality); wins over A in every new build
+    C3 = f"{ROOT}/engine/sting3/sting_C.webm"                     # v3, transparent (owner 24/12/2026: readable, and OVER the real shot that is already playing); wins over A in every new build
     if st and os.path.exists(C3): s3d = C3; st["blender"] = "C"
     if s3d: html = html.replace("<head>", "<head><script>window.XR_STING=" + json.dumps({"at": st["at"], "dur": st["dur"]}) + ";</script>", 1)   # captions2: the name is not repeated over the logo
     if s3d and os.path.exists(s3d):   # Blender brand sting (owner 22/12/2026): a rendered clip, full frame, under the subtitles
         rate = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", s3d], capture_output=True, text=True).stdout) / float(st["dur"])
-        vid = (f'<video id="xrsting3d" class="clip" src="assets/sting3d.mp4" muted playsinline data-start="{st["at"]}" data-duration="{st["dur"]}" '
+        vid = (f'<video id="xrsting3d" class="clip" src="assets/sting3d{os.path.splitext(s3d)[1]}" muted playsinline data-start="{st["at"]}" data-duration="{st["dur"]}" '
                f'data-playback-rate="{rate:.4f}" data-track-index="9" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:31"></video>')
         head, tail = html.split('id="root"', 1); tag_end = tail.index(">") + 1
+        if s3d == C3:   # the shot underneath stays alive: it only goes out of focus and a little darker while the name is on (eased, never a flash)
+            vid = '<div id="xrstingbg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:30;opacity:0;background:rgba(4,12,16,.40);backdrop-filter:blur(9px)"></div>' + vid
+            t0, d0 = float(st["at"]), float(st["dur"])
+            js = (f'<script>(()=>{{const go=()=>{{const T=window.__timelines&&window.__timelines["main"];if(!T)return;T.fromTo("#xrstingbg",{{opacity:0}},{{opacity:1,duration:{d0*.12:.3f},ease:"sine.inOut"}},{t0:.3f});'
+                  f'T.to("#xrstingbg",{{opacity:0,duration:{d0*.08:.3f},ease:"sine.inOut"}},{t0+d0*.92:.3f});}};go();}})();</script>')
+            tail = tail.replace("</body>", js + "\n</body>", 1) if "</body>" in tail else tail + js
         html = head + 'id="root"' + tail[:tag_end] + vid + tail[tag_end:]
         st = None
     elif s3d: print("WARNING: Blender sting", s3d, "missing: falling back to the SVG sting")
@@ -52,7 +58,7 @@ def assemble(dst, clean=False):
             (shutil.copytree if os.path.isdir(s) else shutil.copy)(s, f"{dst}/assets/{extra}")
     shutil.copy(f"{ENG}/lib.js", f"{dst}/assets/lib.js"); shutil.copy(f"{ENG}/sting.js", f"{dst}/assets/sting.js"); shutil.copy(f"{ENG}/grain.png", f"{dst}/assets/grain.png")
     shutil.copy(f"{ENG}/hyperframes.json", f"{dst}/hyperframes.json")
-    if s3d and os.path.exists(s3d): shutil.copy(s3d, f"{dst}/assets/sting3d.mp4")
+    if s3d and os.path.exists(s3d): shutil.copy(s3d, f"{dst}/assets/sting3d{os.path.splitext(s3d)[1]}")
     shutil.copy(f"{ROOT}/node_modules/gsap/dist/gsap.min.js", f"{dst}/assets/gsap.min.js")
     shutil.copy(f"{ROOT}/assets/fonts/Anton-Regular.ttf", f"{dst}/assets/fonts/Anton-Regular.ttf")
     # Brand Bible (4/12/2026): X-01 3D character + brand typography

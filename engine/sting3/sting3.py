@@ -1,8 +1,8 @@
-"""Channel sting v3: python sting3.py <work> [--stills t,..] [--half] -> engine/sting3/sting_C.mp4 (60 fps, 4.0 s; the name is complete and readable from 1.1 to 3.8)"""
+"""Channel sting v3: python sting3.py <work> --alpha -> engine/sting3/sting_C.webm (transparent, goes OVER the footage: the one hf_build uses); without --alpha the old studio version -> engine/sting3/sting_C.mp4 (60 fps, 4.0 s; the name is complete and readable from 1.1 to 3.8)"""
 import sys,os,struct,subprocess,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from scipy.ndimage import distance_transform_edt as D
-H0=os.path.dirname(os.path.abspath(__file__)); R=os.path.dirname(os.path.dirname(H0)); W0=sys.argv[1]; os.makedirs(W0,exist_ok=True); half='--half' in sys.argv; st=[float(x) for x in sys.argv[sys.argv.index('--stills')+1].split(',')] if '--stills' in sys.argv else None
+H0=os.path.dirname(os.path.abspath(__file__)); R=os.path.dirname(os.path.dirname(H0)); W0=sys.argv[1]; os.makedirs(W0,exist_ok=True); half='--half' in sys.argv; alpha='--alpha' in sys.argv; st=[float(x) for x in sys.argv[sys.argv.index('--stills')+1].split(',')] if '--stills' in sys.argv else None
 FT=f'{R}/assets/fonts/SpaceGrotesk-700.ttf'; PX=.0125; CAP=3.96                      # cap height of X-RAY (same as the X)
 def field(text,cap,dep,track=0,fat=0.):
     s=4; f=ImageFont.truetype(FT,1000); b=f.getbbox('H'); size=cap/((b[3]-b[1])/1000)/PX*s; f=ImageFont.truetype(FT,int(size)); adv=[f.getlength(c) for c in text]; wd=sum(adv)+track/PX*s*(len(text)-1); hb=f.getbbox('H'); m=int(.35/PX)*s
@@ -32,10 +32,10 @@ def items(t):
 def frame(t):
     p=io((t-.12)/.95); dist=(19.+35.*p)-1.3*io((t-1.1)/3.0); cx=(PXs[0]*.92)*(1-p); yaw=.30*(1-io((t-.1)/1.35))-.035*np.sin((t-1.3)*.9)*io((t-1.2)/.6); ax=cx; cam=(ax-np.sin(yaw)*dist,YB+2.2-.6*(1-p),-np.cos(yaw)*dist); aim=(ax,YB+.95*p+.10,0)
     s0=(t-1.15)/1.35; scan=-tot/2-1.2+(tot+6.4)*io(s0)*1. if 0<s0<1 else -99; xr=io((t-.62)/.40); dot=float(np.clip((t-1.0)/.12,0,1))*(1+.22*np.exp(-((t-1.12)/.10)**2)); li=1-io((t-3.78)/.2)
-    return (t,*cam,*aim,.62,scan,xr,min(dot,1.2),li,0,0)
+    return (t,*cam,*aim,.62,scan,xr,min(dot,1.2),1 if alpha else li,li,0)
 line=lambda t: ' '.join(f'{x:.5f}' for x in frame(t))+' '+' '.join(' '.join(f'{x:.5f}' for x in it) for tt in(t,t+.5/60) for it in items(tt))+'\n'
 if __name__=='__main__':
     W,H,S=(540,960,6) if half else (1080,1920,8); T=st or list(np.arange(0,int(DUR*60))/60)
-    p=subprocess.Popen([f'{W0}/sting3',str(W),str(H),str(S),f'{W0}/fields.bin'],stdin=subprocess.PIPE,stdout=subprocess.PIPE); out=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','60','-i','-']
-    out+=[f'{W0}/s_%02d.jpg'] if st else ['-vf','scale=out_color_matrix=bt709','-c:v','libx264','-preset','slow','-crf','12','-pix_fmt','yuv420p','-g','30','-bf','0','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',f'{H0}/sting_C.mp4']
+    p=subprocess.Popen([f'{W0}/sting3',str(W),str(H),str(S),f'{W0}/fields.bin']+(['alpha'] if alpha else []),stdin=subprocess.PIPE,stdout=subprocess.PIPE); out=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgba' if alpha else 'rgb24','-s',f'{W}x{H}','-r','60','-i','-']
+    out+=[f'{W0}/s_%02d.png'] if st else ['-vf','scale=out_color_matrix=bt709','-c:v','libvpx-vp9','-pix_fmt','yuva420p','-crf','14','-b:v','0','-g','30','-auto-alt-ref','0','-deadline','good','-cpu-used','3','-row-mt','1','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',f'{H0}/sting_C.webm'] if alpha else ['-vf','scale=out_color_matrix=bt709','-c:v','libx264','-preset','slow','-crf','12','-pix_fmt','yuv420p','-g','30','-bf','0','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',f'{H0}/sting_C.mp4']
     q=subprocess.Popen(out,stdin=p.stdout); p.stdin.write(''.join(line(t) for t in T).encode()); p.stdin.close(); q.wait(); print(len(T),p.wait())

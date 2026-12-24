@@ -181,7 +181,11 @@
    "sound": "womb-like rumble; two flows, one in each ear, clearly separate at 17.1",
    "music": "warm strings, two lines that never touch",
    "transition": "continuous: camera keeps gliding along the wall",
-   "world": "A: THE WALL. Living placenta tissue between two bloodstreams. Mother's blood on the right, baby's on the left, light coming through the flesh."
+   "world": "A: THE WALL. Living placenta tissue between two bloodstreams. Mother's blood on the right, baby's on the left, light coming through the flesh.",
+   "add_real": {
+    "page": "https://coverr.co/videos/pregnant-couple-4y9klkr1hg",
+    "use": "real pregnant belly with a hand on it; the mint line opens our X-ray: baby, cord and placenta in place, then we travel into the placenta wall. First half of the line; world of the shot after it."
+   }
   },
   {
    "id": "s06",
@@ -398,7 +402,11 @@
    "sound": "54.9 near silence; touch like fingertips on a drum; 56.6 a breath out",
    "music": "growl melts into the warm strings of the wall",
    "transition": "the mint nucleus grows clear and something is moving inside it",
-   "world": "B: THE VESSEL. Inside a blood vessel: soft red cells with real depth, wet walls, pale guard cells (white blood cells)."
+   "world": "B: THE VESSEL. Inside a blood vessel: soft red cells with real depth, wet walls, pale guard cells (white blood cells).",
+   "add_real": {
+    "page": "https://coverr.co/videos/pregnant-couple-4y9klkr1hg",
+    "use": "real pregnant belly with a hand on it; the mint line opens our X-ray: baby, cord and placenta in place, then we travel into the placenta wall. First half of the line; world of the shot after it."
+   }
   },
   {
    "id": "s18",
@@ -560,7 +568,7 @@
    "t1": 85.45,
    "words": "This is Stories X-Ray. The science of you.",
    "kind": "ours",
-   "see": "Channel sting v3, sting_C.mp4, 4 s: STORIES on top, X-RAY huge in one word, the X half metal, half X-ray. Caption shows only 'The science of you.' below.",
+   "see": "Channel sting v3 transparent, OVER the take of s25 (49970), which keeps playing underneath, soft and darker, until 85.45.",
    "sound": "sting's own sound, bars, lock, scan",
    "music": "music silent, one sub note",
    "transition": "the X-ray half of the X opens into a dark tunnel",
@@ -731,21 +739,13 @@
    "sound": "108.5 scan; 109.77 amber note; 111.9 his laugh, breath only",
    "music": "full theme, soft",
    "transition": "his laugh to her face looking down",
-   "search": "young man smiling at home profile (39803)",
+   "search": "young man laughing on the phone (coverr)",
    "fallback": "portrait of dark haired man laughing at home; else 39803 without X-ray",
    "clip": {
-    "page": "https://mixkit.co/free-stock-video/man-in-his-apartment-during-a-phone-call-39803/",
-    "id": 39803,
-    "url": "https://assets.mixkit.co/videos/39803/39803-2160.mp4",
-    "width": 3840,
-    "height": 2160,
-    "crop_x": 1560,
-    "crop_w": 1215,
-    "licence_raw": "NOT READ: mixkit.co asked to slow down on 24/12 before any info call. Run `python3 tools/mixkit.py info` on this page before using the clip; if it says Restricted, the clip is out.",
-    "why_this_part": "Bowed profile for the X-ray, one person, clear outline; then a natural laugh from 11.9 that lands on 'her'. Out before the lamp covers him at 13.5.",
-    "in": 8.8,
-    "out": 13.4,
-    "note": "White earbud: paint it out or darken it; no logo visible. Same actor as the moving box in xr064 (another clip): if a different dark-haired man with a laugh is found, prefer him."
+    "page": "https://coverr.co/videos/young-man-takes-phone-out-of-pocket-and-answers-call",
+    "source": "coverr",
+    "in_hint": "from ~5 s, laughing on the phone by the window; frame above the shirt print",
+    "licence": "coverr.co/license, free, not premium, not AI (flags read 24/12)"
    }
   },
   {
