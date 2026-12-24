@@ -4,23 +4,110 @@
  "voice": "xr11",
  "seed": 6211,
  "sentences": [
-  ["Keep your eyes on the red light.", 0.3],
-  ["Okay... it's green. All clear!", 0.15, "driver"],
-  ["Clear? Did you see the motorcycle?", 0.12],
-  ["[gasps] WHAT motorcycle?!", 0.15, "driver"],
-  ["Rewind. Right there. Headlight on.", 0.12],
-  ["I looked RIGHT at it!", 0.12, "driver"],
-  ["Your eyes did. Your brain never told you.", 0.2],
-  ["In one study, 65 percent missed a motorcycle. A taxi, same spot? 31.", 0.12],
-  ["Because it's smaller!", 0.12, "driver"],
-  ["Nope. Both stood out the same.", 0.15],
-  ["This is Stories X-Ray. Here's what really happened.", 0.15],
-  ["Your eyes send too much. So your brain keeps what it expects, and drops the rest.", 0.12],
-  ["[gasps] It DELETES a motorcycle?!", 0.12, "driver"],
-  ["If you don't expect it, it can.", 0.2],
-  ["So at every crossing, don't just look. Look FOR the motorcycle. [pause]", 0.1]
+  [
+   "Keep your eyes on the red light.",
+   0.35
+  ],
+  [
+   "Okay... it's green. All clear!",
+   0.5,
+   "driver"
+  ],
+  [
+   "Clear? Did you see the motorcycle?",
+   0.8
+  ],
+  [
+   "[gasps] WHAT motorcycle?!",
+   0.35,
+   "driver"
+  ],
+  [
+   "Let's rewind. Left lane. Headlight on. Right in front of you.",
+   0.6
+  ],
+  [
+   "But I looked RIGHT at it!",
+   0.4,
+   "driver"
+  ],
+  [
+   "You did. Your eyes caught it. Your brain never told you.",
+   0.8
+  ],
+  [
+   "Oh, come on. That's just me, right?",
+   0.4,
+   "driver"
+  ],
+  [
+   "Nope. Scientists showed people photos of traffic, and asked: is it safe to drive?",
+   0.5
+  ],
+  [
+   "In the last photo, they hid nothing. They just added a motorcycle. 65 percent never noticed it.",
+   0.8
+  ],
+  [
+   "Because it's SMALL!",
+   0.35,
+   "driver"
+  ],
+  [
+   "Good guess. So other people got a taxi instead. Same spot. Almost the same size. Just as easy to see.",
+   0.5
+  ],
+  [
+   "Only 31 percent missed the taxi.",
+   0.8
+  ],
+  [
+   "So... what is going ON?!",
+   0.4,
+   "driver"
+  ],
+  [
+   "This is Stories X-Ray. Here's what really happened.",
+   0.5
+  ],
+  [
+   "Your eyes send your brain far more than it can handle. So it has to choose.",
+   0.5
+  ],
+  [
+   "It keeps what you expect to see. Cars. Lights. Lanes. And it lets the rest slip away.",
+   0.6
+  ],
+  [
+   "On the road, motorcycles are low on that list.",
+   0.5
+  ],
+  [
+   "[gasps] So my brain just DELETES it?!",
+   0.4,
+   "driver"
+  ],
+  [
+   "Pretty much. It's called inattentional blindness. You look straight at something... and never see it.",
+   0.8
+  ],
+  [
+   "That is terrifying. How do I fix it?",
+   0.4,
+   "driver"
+  ],
+  [
+   "You expect one. The researchers think that could make the difference.",
+   0.6
+  ],
+  [
+   "So at every crossing, don't just look. Look FOR the motorcycle. [pause]",
+   0.1
+  ]
  ],
- "cast": {"driver": "xr8"},
+ "cast": {
+  "driver": "xr8"
+ },
  "max_gap": 0.35,
  "max_pause": 0.45,
  "tempo": 1.0
