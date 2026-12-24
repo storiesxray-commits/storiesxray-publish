@@ -18,7 +18,7 @@ for f in F:
     except cv2.error: A=Ms[-1][1] if Ms else A
     Ms.append((None,A))
 As=np.array([a for _,a in Ms]); As=np.array([As[max(0,i-3):i+4].mean(0) for i in range(len(As))]); print(As[0][:,2],As[-1][:,2]); Ms=[cv2.warpAffine(base,a.astype(np.float32),(W,H),borderMode=cv2.BORDER_REPLICATE) for a in As]
-Q=[cv2.imread(f'{sys.argv[2]}/q{k}/t_0.5.jpg').astype(np.float32)/255 for k in range(6)]; ST=[float(x) for x in sys.argv[4].split(',')] if len(sys.argv)>4 and sys.argv[4]!='-' else None; SN=cv2.imread(sys.argv[5]).astype(np.float32)/255 if len(sys.argv)>5 else None; DY=520; N=int(2.35*60)
+Q=[cv2.imread(f'{sys.argv[2]}/q{k}/t_0.5.jpg').astype(np.float32)/255 for k in range(6)]; ST=[float(x) for x in sys.argv[4].split(',')] if len(sys.argv)>4 and sys.argv[4]!='-' else None; SN=cv2.imread(sys.argv[5]).astype(np.float32)/255 if len(sys.argv)>5 else None; DY=520; N=int((3.75 if len(sys.argv)<6 else 2.35)*60)
 w=None if ST else subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','60','-i','-','-c:v','libx264','-crf','12','-pix_fmt','yuv420p',sys.argv[3]],stdin=subprocess.PIPE); Y,X=np.mgrid[0:H,0:W].astype(np.float32); sm=lambda a,b,t:(lambda u:u*u*(3-2*u))(min(1,max(0,(t-a)/(b-a))))
 SW,SH=1500,1180; TW,TH=440,500; px=lambda c:50+c*(TW+40); py=lambda r:70+r*(TH+40); order=[0,4,2,3,1,5]
 def screen(t):

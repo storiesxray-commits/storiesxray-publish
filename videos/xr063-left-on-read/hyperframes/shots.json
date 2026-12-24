@@ -1,7 +1,7 @@
 [
  {
   "id": "p01",
-  "start": 0.0
+  "start": 0
  },
  {
   "id": "p02",
@@ -57,107 +57,107 @@
  },
  {
   "id": "s14",
-  "start": 21.5
+  "start": 22.837
  },
  {
   "id": "s10",
-  "start": 24.35
+  "start": 25.687
  },
  {
   "id": "hand",
-  "start": 26.95
+  "start": 28.287
  },
  {
   "id": "s11k",
-  "start": 28.75
+  "start": 30.087
  },
  {
   "id": "s15",
-  "start": 31.45
+  "start": 32.787
  },
  {
-  "id": "s16",
-  "start": 34.15
+  "id": "two",
+  "start": 35.487
  },
  {
   "id": "s17",
-  "start": 36.85
+  "start": 38.187
  },
  {
   "id": "s18",
-  "start": 38.25
+  "start": 39.587
  },
  {
   "id": "anx",
-  "start": 40.55
+  "start": 41.887
  },
  {
-  "id": "s19",
-  "start": 42.85
+  "id": "hand2",
+  "start": 44.267
  },
  {
   "id": "s05",
-  "start": 45.1
+  "start": 46.437
  },
  {
   "id": "alarm",
-  "start": 46.5
+  "start": 47.837
  },
  {
   "id": "puzzle",
-  "start": 50.8
+  "start": 52.137
  },
  {
   "id": "graph",
-  "start": 53.25
+  "start": 54.587
  },
  {
   "id": "screen2",
-  "start": 56.55
+  "start": 57.887
  },
  {
   "id": "back",
-  "start": 58.6,
+  "start": 59.937,
   "transition": 3.1
  },
  {
   "id": "p17",
-  "start": 61.47
+  "start": 62.807
  },
  {
-  "id": "home",
-  "start": 63.5
+  "id": "p18",
+  "start": 64.837
  },
  {
   "id": "p16",
-  "start": 64.87
+  "start": 66.207
  },
  {
   "id": "half",
-  "start": 67.25
+  "start": 68.587
  },
  {
   "id": "alarm2",
-  "start": 69.67
+  "start": 71.007
  },
  {
   "id": "s23",
-  "start": 71.45
+  "start": 73.037
  },
  {
   "id": "s27",
-  "start": 74.9
+  "start": 76.237
  },
  {
   "id": "p20",
-  "start": 77.1
+  "start": 78.437
  },
  {
   "id": "s29",
-  "start": 78.73
+  "start": 80.067
  },
  {
   "id": "s30",
-  "start": 80.48
+  "start": 81.817
  }
 ]

@@ -4,8 +4,8 @@ import cv2, numpy as np, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 SRC, OUTD, F7, F5, WHICH = sys.argv[1:6]; ST = [float(x) for x in sys.argv[6].split(",")] if len(sys.argv) > 6 else None; W, H, FPS = 1080, 1920, 30; T0, DUR = 1.50, 3.4
 # film clock of every phone-on-the-desk shot: (t0, t1, hands?, zoom from/to, look-at from/to in output pixels)
-SH = dict(p01=(0, 1.30, 1, 1.0, 1.04, (556, 1075), (556, 1075)), p02=(1.30, 2.80, 0, 1.21, 1.30, (500, 900), (505, 890)), p17=(61.47, 63.52, 0, 1.16, 1.27, (490, 900), (485, 890)), p05=(10.0, 11.42, 0, 1.21, 1.32, (470, 810), (478, 800)),
-  p06=(13.40, 14.90, 0, 1.12, 1.22, (500, 1010), (490, 1050)), p16=(51.20, 53.60, 0, 1.24, 1.36, (490, 1060), (480, 1080)), h1=(53.58, 56.02, 0, 1.0, 1.05, (470, 1080), (470, 1080)), h2=(53.58, 56.02, 0, 1.0, 1.05, (470, 1080), (470, 1080)), p20=(61.62, 63.27, 0, 1.28, 1.40, (480, 1040), (470, 1060)))
+SH = dict(p01=(0, 1.30, 1, 1.0, 1.04, (556, 1075), (556, 1075)), p02=(1.30, 2.80, 0, 1.21, 1.30, (500, 900), (505, 890)), p18=(63.50, 64.90, 0, 1.85, 2.15, (610, 850), (630, 835)), p17=(61.47, 63.52, 0, 1.21, 1.31, (490, 900), (485, 890)), p05=(10.0, 11.42, 0, 1.21, 1.32, (470, 810), (478, 800)),
+  p06=(13.40, 14.90, 0, 1.21, 1.30, (500, 1010), (490, 1050)), p16=(51.20, 53.60, 0, 1.24, 1.36, (490, 1060), (480, 1080)), h1=(53.58, 56.02, 0, 1.0, 1.05, (470, 1080), (470, 1080)), h2=(53.58, 56.02, 0, 1.0, 1.05, (470, 1080), (470, 1080)), p20=(61.62, 63.27, 0, 1.28, 1.40, (480, 1040), (470, 1060)))
 pr = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", "0", "-i", SRC, "-an", "-vf", f"fps={FPS}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE); FR = []
 while True:
     b = pr.stdout.read(3840 * 2160 * 3)
@@ -36,7 +36,7 @@ def cl(x): return max(0., min(1., x))
 def ez(a, b, t): u = cl((t - a) / (b - a)); return u * u * (3 - 2 * u)
 def blend(c, k, bg=(9, 12, 18)): return tuple(int(bg[i] + (c[i] - bg[i]) * k) for i in range(3))
 def state(t):                                      # what the conversation shows at film time t: seen, typing, hi (word being reread)
-    if NM == "p17": return dict(seen=1, typing=0, hi=-1)
+    if NM in ("p17", "p18"): return dict(seen=1, typing=0, hi=-1)
     if t < 3: return dict(seen=ez(.30, .48, t), typing=ez(1.12, 1.28, t) * (1 - ez(2.02, 2.16, t)), hi=-1)
     if NM == "p06": return dict(seen=1, typing=1 - ez(14.02, 14.12, t), hi=-1, reply=("No.", ez(14.12, 14.30, t), 0))
     if NM == "p16": return dict(seen=1, typing=(1 - ez(51.62, 51.72, t)) + ez(52.62, 52.72, t) * (1 - ez(52.96, 53.06, t)), hi=-1, reply=("All good!", ez(51.70, 51.86, t) * (1 - ez(52.52, 52.64, t)), 1) if t < 52.7 else ("It's over.", ez(53.04, 53.20, t), 1))

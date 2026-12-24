@@ -1,8 +1,8 @@
 {
  "mix": {
-  "real": 27.0,
-  "augmented": 41.6,
-  "ours": 31.4
+  "real": 25.1,
+  "augmented": 47.0,
+  "ours": 27.9
  },
  "clips": [
   {
@@ -12,7 +12,7 @@
    "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
    "downloaded": "2026-12-24",
    "shows": "two hands put a green-screen phone on a desk",
-   "used_for": "p01, p02, p05, p06, p17, p16, half, p20: her phone (our chat on the screen)",
+   "used_for": "p01, p02, p05, p06, p17, p18, p16, half, p20: her phone (our chat on the screen)",
    "xray": false,
    "warnings": [],
    "why_this_part": "the hands land the phone in the first quarter second; afterwards the empty desk lets the chat act"
@@ -156,7 +156,7 @@
    "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read: isPremium false, isAiGenerated false)",
    "downloaded": "2026-12-24",
    "shows": "an open hand",
-   "used_for": "hand: cut out, X-ray bones follow its joints",
+   "used_for": "hand, hand2: cut out, X-ray bones follow its joints",
    "why_this_part": "the hand is open and complete",
    "xray": false,
    "warnings": []
@@ -170,18 +170,6 @@
    "shows": "loose puzzle pieces on a dark table",
    "used_for": "puzzle",
    "why_this_part": "the camera travels over many loose pieces",
-   "xray": false,
-   "warnings": []
-  },
-  {
-   "name": "man-home-night",
-   "page": "https://coverr.co/videos/a-man-looking-at-his-phone-in-his-home-late-at-night-d7asxhulmu",
-   "author": "Coverr",
-   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read: isPremium false, isAiGenerated false)",
-   "downloaded": "2026-12-24",
-   "shows": "a man reads his phone at home at night",
-   "used_for": "home",
-   "why_this_part": "eyes on the phone, unreadable face",
    "xray": false,
    "warnings": []
   }

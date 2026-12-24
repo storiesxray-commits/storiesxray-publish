@@ -21,7 +21,7 @@
   "lab_id": "H12",
   "topic_type": "social-anxiety",
   "duration_bucket": "long",
-  "duration_s": 83.83,
+  "duration_s": 85.17,
   "duration_note": "Calm pace, owner 23/12 allows slightly longer Shorts",
   "x01": "none",
   "hook_type": "everyday_dread_over_evidence",
@@ -70,7 +70,7 @@
  "pinned_comment": "The wild part of that study: people were calmer when the shock was almost certain than when it was a coin flip.",
  "caption_instagram": "Seen 11:42 PM. No reply. Your brain writes the rest. #leftonread #overthinking",
  "human_angle": "It links the most ordinary modern dread, 'Seen' with no answer, to a lab experiment about electric shocks, and shows that what hurts isn't rejection but not knowing. It refuses the comforting ending: you don't know, and that's the point.",
- "promise_check": "0:00 the message is seen and nobody replies; 0:13 a clear no might stress you less; 0:17-0:45 the study, step by step; 0:45 why it happens; 1:04 why Seen works like the 50-50.",
+ "promise_check": "0:00 the message is seen and nobody replies; 0:13 a clear no might stress you less; 0:17-0:46 the study, step by step; 0:46 why it happens; 1:05 why Seen works like the 50-50.",
  "sources": [
   {
    "title": "de Berker et al. (2016), Nature Communications: stress tracks uncertainty, which peaks at a 50% chance of a shock (45 adults)",
@@ -139,7 +139,7 @@
   ]
  },
  "brand_sting": {
-  "at": 58.72,
+  "at": 60.057,
   "dur": 2.9,
   "blender": "A"
  },

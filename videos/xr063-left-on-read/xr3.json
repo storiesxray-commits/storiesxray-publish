@@ -4,7 +4,7 @@
  "topic": "Being left on read can stress you more than a no",
  "central_question": "Why does being left on read hurt so much?",
  "duration_estimated_s": 50,
- "duration_real_s": 83.83,
+ "duration_real_s": 85.17,
  "hook_lab": {
   "chosen": "They saw your message. They didn't reply.",
   "why": "It is the thought itself, in seven words, over the image everyone knows. No setup needed in any country.",
@@ -113,7 +113,7 @@
    "type": "macro",
    "question": "Why does no answer hurt this much?",
    "open_s": 1.5,
-   "close_s": 82.9,
+   "close_s": 84.2,
    "promise": "They didn't reply",
    "reward": "it's not the answer, it's the blank"
   },
@@ -122,7 +122,7 @@
    "type": "conceptual",
    "question": "How can a no be better?",
    "open_s": 13.5,
-   "close_s": 44.9,
+   "close_s": 46.2,
    "promise": "A clear no might stress you less",
    "reward": "the 50-50 was more stressful than an almost certain shock"
   },
@@ -130,8 +130,8 @@
    "id": "L2",
    "type": "micro",
    "question": "Which one stressed them more?",
-   "open_s": 34.3,
-   "close_s": 40.5,
+   "open_s": 35.6,
+   "close_s": 41.8,
    "promise": "Guess what stressed them more",
    "reward": "the 50-50"
   },
@@ -139,8 +139,8 @@
    "id": "L3",
    "type": "emotional",
    "question": "Do they hate me?",
-   "open_s": 75.2,
-   "close_s": 80.4,
+   "open_s": 76.5,
+   "close_s": 81.7,
    "promise": "So they DON'T hate me?!",
    "reward": "you don't know yet, and that is what hurts"
   }
@@ -158,7 +158,9 @@
     13,
     14,
     15,
-    16
+    16,
+    17,
+    18
    ],
    "claim": "In one study (rocks on a screen, a snake under some, every snake = a shock to the hand) a 50-50 chance was more stressful than an almost certain shock.",
    "source_url": "https://www.ucl.ac.uk/news/2016/mar/uncertainty-can-cause-more-stress-inevitable-pain",
@@ -192,10 +194,10 @@
    "line": [
     0,
     3,
-    22,
-    23,
     24,
-    26
+    25,
+    26,
+    28
    ],
    "claim": "Unanswered messages are linked to feeling less belonging, self-esteem and control; the reader fills the gap with guesses.",
    "source_url": "https://www.tandfonline.com/doi/abs/10.1080/15213269.2022.2101008",
@@ -211,8 +213,8 @@
   {
    "id": "C4",
    "line": [
-    18,
-    24
+    20,
+    26
    ],
    "claim": "One idea is that stress works like an alarm that stays on while something is still uncertain.",
    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4820542",
@@ -228,8 +230,8 @@
   {
    "id": "C5",
    "line": [
-    19,
-    20
+    21,
+    22
    ],
    "claim": "People whose stress tracked the uncertainty more closely predicted the snakes better.",
    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4820542",
@@ -401,16 +403,16 @@
   {
    "t0": 16.32,
    "t1": 17.8,
-   "sees": "her disbelieving smile",
+   "sees": "her serious face, not buying it",
    "hears": "No way.",
-   "understands": "her disbelieving smile",
+   "understands": "her serious face, not buying it",
    "open_question": "prove it",
    "new_info": "No way.",
    "emotion": "disbelief",
-   "visual_aid": "her disbelieving smile",
+   "visual_aid": "her serious face, not buying it",
    "device": "real footage",
    "exit_risk": "low",
-   "reward": "her disbelieving smile"
+   "reward": "her serious face, not buying it"
   },
   {
    "t0": 17.8,
@@ -428,26 +430,40 @@
   },
   {
    "t0": 19.2,
-   "t1": 21.5,
-   "sees": "from behind: six rocks on a monitor, one selected after another",
-   "hears": "watched rocks on a screen.",
+   "t1": 21.02,
+   "sees": "from behind: six rocks on a monitor; the volunteer moves from one to another, choosing",
+   "hears": "looked at rocks on a screen. Their job: guess",
    "understands": "from behind",
    "open_question": "what is in the rocks?",
-   "new_info": "watched rocks on a screen.",
+   "new_info": "looked at rocks on a screen. Their job: guess",
    "emotion": "curiosity",
-   "visual_aid": "from behind: six rocks on a monitor, one selected after another",
+   "visual_aid": "from behind: six rocks on a monitor; the volunteer moves from one to another, choosing",
    "device": "real footage + X-ray / our screen",
    "exit_risk": "low",
-   "reward": "from behind: six rocks on a monitor, one selected after another"
+   "reward": "from behind: six rocks on a monitor"
   },
   {
-   "t0": 21.5,
-   "t1": 24.35,
+   "t0": 21.02,
+   "t1": 22.84,
+   "sees": "from behind: six rocks on a monitor; the volunteer moves from one to another, choosing",
+   "hears": "looked at rocks on a screen. Their job: guess",
+   "understands": "from behind",
+   "open_question": "what is in the rocks?",
+   "new_info": "looked at rocks on a screen. Their job: guess",
+   "emotion": "curiosity",
+   "visual_aid": "from behind: six rocks on a monitor; the volunteer moves from one to another, choosing",
+   "device": "real footage + X-ray / our screen",
+   "exit_risk": "low",
+   "reward": "from behind: six rocks on a monitor"
+  },
+  {
+   "t0": 22.84,
+   "t1": 25.69,
    "sees": "the mint line opens a rock: a coiled snake inside",
-   "hears": "Under some rocks, there was a snake.",
+   "hears": "which ones were hiding a snake.",
    "understands": "the mint line opens a rock",
    "open_question": "and if there is one?",
-   "new_info": "Under some rocks, there was a snake.",
+   "new_info": "which ones were hiding a snake.",
    "emotion": "surprise",
    "visual_aid": "the mint line opens a rock: a coiled snake inside",
    "device": "our own place",
@@ -455,8 +471,8 @@
    "reward": "the mint line opens a rock: a coiled snake inside"
   },
   {
-   "t0": 24.35,
-   "t1": 26.95,
+   "t0": 25.69,
+   "t1": 28.29,
    "sees": "closer on the snake; a current climbs its spine",
    "hears": "And every snake meant a real electric",
    "understands": "closer on the snake; a current climbs its spine",
@@ -469,8 +485,8 @@
    "reward": "closer on the snake"
   },
   {
-   "t0": 26.95,
-   "t1": 28.75,
+   "t0": 28.29,
+   "t1": 30.09,
    "sees": "a real hand becomes its X-ray and the current runs through the bones",
    "hears": "shock, on the hand.",
    "understands": "a real hand becomes its X-ray and the current runs through the bones",
@@ -483,8 +499,8 @@
    "reward": "a real hand becomes its X-ray and the current runs through the bones"
   },
   {
-   "t0": 28.75,
-   "t1": 31.45,
+   "t0": 30.09,
+   "t1": 32.79,
    "sees": "a rock the line opens completely: the snake is there",
    "hears": "Sometimes, the shock was almost certain.",
    "understands": "a rock the line opens completely",
@@ -497,36 +513,36 @@
    "reward": "a rock the line opens completely: the snake is there"
   },
   {
-   "t0": 31.45,
-   "t1": 34.15,
-   "sees": "a rock the line cannot open: snake or nothing",
+   "t0": 32.79,
+   "t1": 35.49,
+   "sees": "the line stops exactly halfway: half snake, half closed rock",
    "hears": "And sometimes, it was 50-50.",
-   "understands": "a rock the line cannot open",
+   "understands": "the line stops exactly halfway",
    "open_question": "which is worse?",
    "new_info": "And sometimes, it was 50-50.",
    "emotion": "doubt",
-   "visual_aid": "a rock the line cannot open: snake or nothing",
+   "visual_aid": "the line stops exactly halfway: half snake, half closed rock",
    "device": "our own place",
    "exit_risk": "low",
-   "reward": "a rock the line cannot open: snake or nothing"
+   "reward": "the line stops exactly halfway: half snake, half closed rock"
   },
   {
-   "t0": 34.15,
-   "t1": 36.85,
-   "sees": "both rocks side by side",
+   "t0": 35.49,
+   "t1": 38.19,
+   "sees": "the two options one above the other, named: almost certain and 50-50",
    "hears": "Guess what stressed them more.",
-   "understands": "both rocks side by side",
+   "understands": "the two options one above the other, named",
    "open_question": "which one?",
    "new_info": "Guess what stressed them more.",
    "emotion": "suspense",
-   "visual_aid": "both rocks side by side",
+   "visual_aid": "the two options one above the other, named: almost certain and 50-50",
    "device": "our own place",
    "exit_risk": "low",
-   "reward": "both rocks side by side"
+   "reward": "the two options one above the other, named: almost certain and 50-50"
   },
   {
-   "t0": 36.85,
-   "t1": 38.25,
+   "t0": 38.19,
+   "t1": 39.59,
    "sees": "the snake's open mouth",
    "hears": "Knowing it was coming?",
    "understands": "the snake's open mouth",
@@ -539,22 +555,22 @@
    "reward": "the snake's open mouth"
   },
   {
-   "t0": 38.25,
-   "t1": 40.55,
-   "sees": "the closed rock, the line fails again",
+   "t0": 39.59,
+   "t1": 41.89,
+   "sees": "closer on the half-open rock: the line trembles in the middle",
    "hears": "No. The 50-50.",
-   "understands": "the closed rock, the line fails again",
+   "understands": "closer on the half-open rock",
    "open_question": "really?",
    "new_info": "No. The 50-50.",
    "emotion": "surprise",
-   "visual_aid": "the closed rock, the line fails again",
+   "visual_aid": "closer on the half-open rock: the line trembles in the middle",
    "device": "our own place",
    "exit_risk": "low",
-   "reward": "the closed rock, the line fails again"
+   "reward": "closer on the half-open rock: the line trembles in the middle"
   },
   {
-   "t0": 40.55,
-   "t1": 42.85,
+   "t0": 41.89,
+   "t1": 44.27,
    "sees": "the volunteer waits, hands clasped to his mouth",
    "hears": "Not knowing was more stressful",
    "understands": "the volunteer waits, hands clasped to his mouth",
@@ -567,22 +583,22 @@
    "reward": "the volunteer waits, hands clasped to his mouth"
   },
   {
-   "t0": 42.85,
-   "t1": 45.1,
-   "sees": "the closed rock and the open one: the line moves until the doubt fills the screen",
-   "hears": "than being almost sure it would hurt.",
-   "understands": "the closed rock and the open one",
+   "t0": 44.27,
+   "t1": 46.44,
+   "sees": "the hand seen through, waiting; the current arrives on 'hurt'",
+   "hears": "being almost sure it would hurt.",
+   "understands": "the hand seen through, waiting; the current arrives on 'hurt'",
    "open_question": "why?",
-   "new_info": "than being almost sure it would hurt.",
+   "new_info": "being almost sure it would hurt.",
    "emotion": "reversal",
-   "visual_aid": "the closed rock and the open one: the line moves until the doubt fills the screen",
-   "device": "our own place",
+   "visual_aid": "the hand seen through, waiting; the current arrives on 'hurt'",
+   "device": "real footage + X-ray / our screen",
    "exit_risk": "low",
-   "reward": "the closed rock and the open one: the line moves until the doubt fills the screen"
+   "reward": "the hand seen through, waiting"
   },
   {
-   "t0": 45.1,
-   "t1": 46.5,
+   "t0": 46.44,
+   "t1": 47.84,
    "sees": "her profile at the night window",
    "hears": "But why?",
    "understands": "her profile at the night window",
@@ -595,8 +611,8 @@
    "reward": "her profile at the night window"
   },
   {
-   "t0": 46.5,
-   "t1": 48.65,
+   "t0": 47.84,
+   "t1": 49.99,
    "sees": "the volunteer's head seen through: his brain pulses like an alarm",
    "hears": "One idea: stress is an alarm. It stays on",
    "understands": "the volunteer's head seen through",
@@ -609,8 +625,8 @@
    "reward": "the volunteer's head seen through: his brain pulses like an alarm"
   },
   {
-   "t0": 48.65,
-   "t1": 50.8,
+   "t0": 49.99,
+   "t1": 52.14,
    "sees": "the volunteer's head seen through: his brain pulses like an alarm",
    "hears": "One idea: stress is an alarm. It stays on",
    "understands": "the volunteer's head seen through",
@@ -623,8 +639,8 @@
    "reward": "the volunteer's head seen through: his brain pulses like an alarm"
   },
   {
-   "t0": 50.8,
-   "t1": 53.25,
+   "t0": 52.14,
+   "t1": 54.59,
    "sees": "hundreds of loose puzzle pieces, nothing solved yet",
    "hears": "while there's still something to figure out.",
    "understands": "hundreds of loose puzzle pieces, nothing solved yet",
@@ -637,8 +653,8 @@
    "reward": "hundreds of loose puzzle pieces, nothing solved yet"
   },
   {
-   "t0": 53.25,
-   "t1": 56.55,
+   "t0": 54.59,
+   "t1": 57.89,
    "sees": "over the volunteer, two lines rise and fall together: doubt and stress",
    "hears": "And the people whose stress rose and fell with the doubt",
    "understands": "over the volunteer, two lines rise and fall together",
@@ -651,8 +667,8 @@
    "reward": "over the volunteer, two lines rise and fall together: doubt and stress"
   },
   {
-   "t0": 56.55,
-   "t1": 58.6,
+   "t0": 57.89,
+   "t1": 59.94,
    "sees": "on the monitor he picks two rocks and both hide a snake",
    "hears": "made better guesses.",
    "understands": "on the monitor he picks two rocks and both hide a snake",
@@ -665,8 +681,8 @@
    "reward": "on the monitor he picks two rocks and both hide a snake"
   },
   {
-   "t0": 58.6,
-   "t1": 61.47,
+   "t0": 59.94,
+   "t1": 62.81,
    "sees": "the channel name over her, looking at her phone",
    "hears": "This is Stories X-Ray.",
    "understands": "the channel name over her, looking at her phone",
@@ -679,8 +695,8 @@
    "reward": "the channel name over her, looking at her phone"
   },
   {
-   "t0": 61.47,
-   "t1": 63.5,
+   "t0": 62.81,
+   "t1": 64.84,
    "sees": "her phone on the desk: the same message, still only Seen",
    "hears": "Now, back to your phone.",
    "understands": "her phone on the desk",
@@ -693,22 +709,22 @@
    "reward": "her phone on the desk: the same message, still only Seen"
   },
   {
-   "t0": 63.5,
-   "t1": 64.87,
-   "sees": "the other side: a man at home at night reads his phone",
+   "t0": 64.84,
+   "t1": 66.21,
+   "sees": "closer on her phone: Seen",
    "hears": "They saw it.",
-   "understands": "the other side",
-   "open_question": "what is he thinking?",
+   "understands": "closer on her phone",
+   "open_question": "what does it mean?",
    "new_info": "They saw it.",
    "emotion": "suspense",
-   "visual_aid": "the other side: a man at home at night reads his phone",
-   "device": "real footage",
+   "visual_aid": "closer on her phone: Seen",
+   "device": "real footage + X-ray / our screen",
    "exit_risk": "low",
-   "reward": "the other side: a man at home at night reads his phone"
+   "reward": "closer on her phone: Seen"
   },
   {
-   "t0": 64.87,
-   "t1": 67.25,
+   "t0": 66.21,
+   "t1": 68.59,
    "sees": "where the reply should be, two dotted guesses: All good! / It's over.",
    "hears": "Maybe it's fine. Maybe it's over.",
    "understands": "where the reply should be, two dotted guesses",
@@ -721,8 +737,8 @@
    "reward": "where the reply should be, two dotted guesses: All good! / It's over."
   },
   {
-   "t0": 67.25,
-   "t1": 69.67,
+   "t0": 68.59,
+   "t1": 71.01,
    "sees": "the screen in halves, like the two rocks: All good! / It's over.",
    "hears": "That's your 50-50.",
    "understands": "the screen in halves, like the two rocks",
@@ -735,8 +751,8 @@
    "reward": "the screen in halves, like the two rocks: All good! / It's over."
   },
   {
-   "t0": 69.67,
-   "t1": 71.45,
+   "t0": 71.01,
+   "t1": 73.04,
    "sees": "her head seen through, the same alarm in her brain",
    "hears": "So the alarm stays on,",
    "understands": "her head seen through, the same alarm in her brain",
@@ -749,8 +765,8 @@
    "reward": "her head seen through, the same alarm in her brain"
   },
   {
-   "t0": 71.45,
-   "t1": 74.9,
+   "t0": 73.04,
+   "t1": 76.24,
    "sees": "her message on a wall; stones fall into the gap under it: too much? wrong person? it's over",
    "hears": "and your brain fills the silence with guesses.",
    "understands": "her message on a wall; stones fall into the gap under it",
@@ -763,8 +779,8 @@
    "reward": "her message on a wall"
   },
   {
-   "t0": 74.9,
-   "t1": 77.1,
+   "t0": 76.24,
+   "t1": 78.44,
    "sees": "her face, close",
    "hears": "So they DON'T hate me?!",
    "understands": "her face, close",
@@ -777,8 +793,8 @@
    "reward": "her face, close"
   },
   {
-   "t0": 77.1,
-   "t1": 78.73,
+   "t0": 78.44,
+   "t1": 80.07,
    "sees": "the typing dots come back and stop",
    "hears": "You don't know yet.",
    "understands": "the typing dots come back and stop",
@@ -791,8 +807,8 @@
    "reward": "the typing dots come back and stop"
   },
   {
-   "t0": 78.73,
-   "t1": 80.48,
+   "t0": 80.07,
+   "t1": 81.82,
    "sees": "she covers her face at the window",
    "hears": "And that's what hurts.",
    "understands": "she covers her face at the window",
@@ -805,8 +821,8 @@
    "reward": "she covers her face at the window"
   },
   {
-   "t0": 80.48,
-   "t1": 83.83,
+   "t0": 81.82,
+   "t1": 85.17,
    "sees": "the stone No falls out; slow push into the empty gap",
    "hears": "Not the answer. The blank.",
    "understands": "the stone No falls out; slow push into the empty gap",

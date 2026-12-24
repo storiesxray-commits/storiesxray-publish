@@ -1,7 +1,7 @@
 """A real hand becomes its own radiograph: bones follow the 21 tracked joints of the take, then the current runs through them.
 /opt/fv/bin/python xray_hand.py <clip 1080x1920.mp4> <out.mp4> t_line t_shock [stills]   (times inside the clip)"""
 import cv2, numpy as np, subprocess, sys, mediapipe as mp
-src, out, TL, TS = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4]); ST = [float(x) for x in sys.argv[5].split(",")] if len(sys.argv) > 5 else None
+src, out, TL, TS = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4]); ST = [float(x) for x in sys.argv[5].split(",")] if len(sys.argv) > 5 and sys.argv[5] != '-' else None
 cap = cv2.VideoCapture(src); FPS = cap.get(5); F = []
 while True:
     ok, f = cap.read()
@@ -39,6 +39,7 @@ def arc(img, pts, amp, w, seed):
         for i in range(1, n + 1): q.append(a + (b - a) * i / n + nn * g.normal() * amp * (1 if i < n else .3))
     cv2.polylines(img, [np.int32(np.array(q) * 8)], False, 1.0, w, cv2.LINE_AA, 3)
 N = len(F); w = None if ST else subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
+HF = len(sys.argv) > 6 and sys.argv[6] == 'flip'
 for i in range(N):
     t = i / FPS
     if ST and not any(abs(t - s) < .5 / FPS for s in ST): continue
@@ -50,7 +51,7 @@ for i in range(N):
             path = [j[0] + (j[0] - j[9]) * 2.4, j[0], j[0] + (j[m] - j[0]) * .4, j[m], j[m + 1], j[m + 2], j[m + 3]]; kk = max(2, int(round(1 + go * 6))); arc(img, path[:kk], 9, 5, s * 13 + n)
             if (s + n) % 2: arc(img, path[:kk], 20, 2, s * 17 + n + 50)
         glow = cv2.resize(cv2.GaussianBlur(cv2.resize(img, (W // 4, H // 4)), (0, 0), 7), (W, H)) * 3.0 + cv2.GaussianBlur(img, (0, 0), 7) * 1.6; Xr = Xr + (np.clip(img, 0, 1)[..., None] * np.array([1., 1., .96]) + glow[..., None] * np.array([1., .80, .42]) * .75) * fade
-    y = 1180 - 1240 * sm(TL, TL + .60, t); a = np.clip((Y - y) / 2., 0, 1)[..., None]; ln = np.exp(-((Y - y) / 2.4) ** 2)[..., None] + .16 * np.exp(-np.abs(Y - y) / 34.)[..., None]; o = f / 255 * (1 - a) + Xr * a + ln * np.array([.91, .95, .67]) * (1 if 0 < y < H else 0); o = (np.clip(o, 0, 1) * 255).astype(np.uint8)
+    y = 1180 - 1240 * sm(TL, TL + .60, t); a = np.clip((Y - y) / 2., 0, 1)[..., None]; ln = np.exp(-((Y - y) / 2.4) ** 2)[..., None] + .16 * np.exp(-np.abs(Y - y) / 34.)[..., None]; o = f / 255 * (1 - a) + Xr * a + ln * np.array([.91, .95, .67]) * (1 if 0 < y < H else 0); o = (np.clip(o, 0, 1) * 255).astype(np.uint8); o = o[:, ::-1].copy() if HF else o
     if ST: cv2.imwrite(f"{out}_{t:.2f}.jpg", o)
     else: w.stdin.write(o.tobytes())
 if w: w.stdin.close(); w.wait()
