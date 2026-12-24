@@ -501,7 +501,14 @@ def anim_k5(fps, n):
         if k == 2:   # her sample: whole blood, lavender (EDTA) cap, label
             hero = xrb.cyl("bloodcol", (x, 0.02, z + 0.048), 0.0072, 0.075, blood, verts=32)
             xrb.cyl("tubecap", (x, 0.02, z + 0.124), 0.0095, 0.018, cap, verts=32)
-            xrb.cyl("label", (x, 0.02, z + 0.078), 0.0083, 0.04, xrb.mat("paper", (0.92, 0.9, 0.85), 0.8), verts=32)
+            lm = xrb.mat("paper", (0.97, 0.96, 0.93), 0.7, emit=(1.0, 1.0, 0.97), es=0.35); ntl = lm.node_tree; bl = ntl.nodes["Principled BSDF"]
+            wl = ntl.nodes.new("ShaderNodeTexWave"); wl.inputs["Scale"].default_value = 9; wl.bands_direction = "X"; wl.wave_profile = "SAW"
+            rl = ntl.nodes.new("ShaderNodeValToRGB"); rl.color_ramp.elements[0].position = 0.55; rl.color_ramp.elements[0].color = (0.97, 0.96, 0.93, 1); rl.color_ramp.elements[1].position = 0.6; rl.color_ramp.elements[1].color = (0.05, 0.05, 0.06, 1)
+            gz = ntl.nodes.new("ShaderNodeTexCoord"); sep = ntl.nodes.new("ShaderNodeSeparateXYZ"); ntl.links.new(gz.outputs["Generated"], sep.inputs["Vector"])
+            win = ntl.nodes.new("ShaderNodeMath"); win.operation = "COMPARE"; win.inputs[1].default_value = 0.5; win.inputs[2].default_value = 0.22; ntl.links.new(sep.outputs["Z"], win.inputs[0])   # barcode only in the middle band
+            mx2 = ntl.nodes.new("ShaderNodeMath"); mx2.operation = "MULTIPLY"; ntl.links.new(wl.outputs["Fac"], mx2.inputs[0]); ntl.links.new(win.outputs[0], mx2.inputs[1])
+            ntl.links.new(mx2.outputs[0], rl.inputs["Fac"]); ntl.links.new(rl.outputs["Color"], bl.inputs["Base Color"]); ntl.links.new(rl.outputs["Color"], bl.inputs["Emission Color"])
+            xrb.cyl("label", (x, 0.02, z + 0.078), 0.0083, 0.04, lm, verts=32)
         else:        # other samples already spun down: red cells settled under straw-coloured plasma
             lvl = 0.03 + 0.01 * (k % 2)
             xrb.cyl("cells", (x, 0.02, z + 0.012 + lvl / 2), 0.0072, lvl, blood, verts=32)
@@ -511,7 +518,7 @@ def anim_k5(fps, n):
     xrb.area((-0.6, 0.6, z + 0.5), (math.radians(70), 0, math.radians(-130)), 7, (0.5, 0.7, 1.0), 0.8, name="fill")
     xrb.area((0, 0.35, z + 0.25), (math.radians(-60), 0, 0), 2.5, (0.7, 0.85, 1.0), 0.4, name="rim")
     tgt = xrb.empty("cam_t", (0, 0, 0)); cam = xrb.camera((0.3, -0.5, z + 0.2), tgt, lens=60, fstop=2.8, focus=hero)
-    key_cam(cam, tgt, n, lambda u: (lerp((0.22, -0.62, z + 0.16), (0.05, -0.28, z + 0.10), ease(u)), lerp((0.0, 0.02, z + 0.08), (0.0, 0.02, z + 0.075), ease(u))))
+    key_cam(cam, tgt, n, lambda u: (lerp((0.22, -0.62, z + 0.18), (0.05, -0.30, z + 0.13), ease(u)), lerp((0.0, 0.02, z + 0.105), (0.0, 0.02, z + 0.10), ease(u))))   # tube a little lower: room for the caption above
     return dict(exposure=-0.3, shutter=SHUT)
 
 # ------------------------------------------------------------------ brain
@@ -542,14 +549,20 @@ def brain(loc=(0, 0, 0), scale=1.0):
             zn = (z * 0.19 if z > 0 else z * 0.11) - 0.025 * max(0.0, -z * 2) * max(0.0, -y * 2) - tb
             xn += s * tb * 0.6
             yn = y * 0.34 * (1 - 0.08 * max(0.0, z * 2))
+            zn *= 1 + 0.10 * max(0.0, -y * 2) * (1 if z > 0 else 0) - 0.06 * max(0.0, y * 2)   # high rounded frontal lobe, lower occipital
+            if x * s > 0.05 and -0.3 < y < 0.3:   # Sylvian fissure: a deep groove rising backwards along the side
+                zs = -0.06 + 0.45 * (y + 0.18); dd = abs(z - zs); fall = math.exp(-(dd / 0.035) ** 2) * min(1.0, (0.3 - abs(y)) / 0.12)
+                xn -= s * 0.011 * fall
             v.co = Vector((xn, yn, zn))
         bm.to_mesh(h.data); bm.free()
         ss = h.modifiers.new("ss0", "SUBSURF"); ss.levels = ss.render_levels = 2
         d = h.modifiers.new("gyri", "DISPLACE"); d.texture = tex; d.texture_coords = "UV"; d.strength = -0.0065; d.mid_level = 0.55
         xrb.smooth(h); h.parent = root; hemis.append(h)
-    cb = xrb.sphere("cerebellum", (0, 0.07, -0.05), 0.045, cortex, scale=(1.5, 0.8, 0.7), seg=64)
-    d = cb.modifiers.new("folia", "DISPLACE"); d.texture = tm; d.strength = 0.003; cb.parent = root
-    st = xrb.cyl("stem", (0, 0.04, -0.08), 0.014, 0.06, cortex, rot=(math.radians(25), 0, 0)); xrb.subsurf(st, 1); st.parent = root
+    cbm = xrb.mat("cerebellum", (0.66, 0.52, 0.47), 0.35, sss=0.4, coat=0.7)   # same tissue, its own fine parallel folia
+    ntc = cbm.node_tree; bc = ntc.nodes["Principled BSDF"]; wvc = ntc.nodes.new("ShaderNodeTexWave"); wvc.inputs["Scale"].default_value = 60; wvc.inputs["Distortion"].default_value = 1.5
+    bpc = ntc.nodes.new("ShaderNodeBump"); bpc.inputs["Strength"].default_value = 0.5; ntc.links.new(wvc.outputs["Fac"], bpc.inputs["Height"]); ntc.links.new(bpc.outputs["Normal"], bc.inputs["Normal"])
+    cb = xrb.sphere("cerebellum", (0, 0.07, -0.05), 0.045, cbm, scale=(1.5, 0.8, 0.7), seg=64); cb.parent = root
+    st = xrb.cyl("stem", (0, 0.04, -0.08), 0.014, 0.06, cbm, rot=(math.radians(25), 0, 0)); xrb.subsurf(st, 1); st.parent = root
     root.scale = (scale,) * 3
     return root, hemis
 
@@ -559,10 +572,12 @@ def brain_points(root, n=46, seed=5):
     hemis = [o for o in root.children if o.name.startswith("hemi")]
     for k in range(n):
         h = rng.choice(hemis); vs = h.data.vertices
-        while True:
-            v = vs[rng.randrange(len(vs))]
-            if v.normal.z > -0.2 and abs(v.co.x) > 0.02 and v.normal.dot(Vector((0.55, -0.6, 0.45))) > 0.15: break
-        p = xrb.sphere("dnapt", tuple(v.co + v.normal * 0.002), 0.0026, m, seg=16); p.parent = root; pts.append(p)
+        thr, tries = 0.55, 0
+        while True:   # a vertex on the cortex that faces the close-up camera (threshold relaxes if none is found)
+            v = vs[rng.randrange(len(vs))]; tries += 1
+            if tries % 400 == 0: thr -= 0.1
+            if v.normal.z > -0.2 and abs(v.co.x) > 0.02 and v.normal.dot(Vector((0.55, -0.6, 0.45)).normalized()) > thr: break
+        p = xrb.sphere("dnapt", tuple(v.co - v.normal * 0.0008), 0.0026, m, seg=16)   # set into the tissue, not on top; p.parent = root; pts.append(p)
     return pts
 
 def sample_shelf(n=59, cols=10):
@@ -570,10 +585,10 @@ def sample_shelf(n=59, cols=10):
     pale formalin, a small tissue piece and a Mint core hidden at scale 0 (it lights up when that sample carried male DNA)."""
     steel = xrb.mat("shelfsteel", (0.5, 0.52, 0.55), 0.3, metal=1.0)
     glass = xrb.mat("jarglass", (0.92, 0.97, 0.95), 0.03, trans=1.0)
-    fluid = xrb.mat("formalin", (0.95, 0.92, 0.78), 0.05, trans=0.85)
+    fluid = xrb.mat("formalin", (0.42, 0.34, 0.18), 0.1, trans=0.35)
     tissue = xrb.mat("tissue", (0.70, 0.55, 0.50), 0.5, sss=0.3)
     lid = xrb.mat("jarlid", (0.08, 0.09, 0.1), 0.4)
-    core_m = emit_mat("dnacore", (0.30, 0.95, 0.80), 2.6, (0.1, 0.6, 0.5))
+    core_m = emit_mat("dnacore", (0.30, 0.95, 0.80), 4.0, (0.1, 0.6, 0.5))
     rows = math.ceil(n / cols); jars = []
     for r in range(rows):
         z = 1.02 + 0.15 * r
@@ -646,7 +661,7 @@ def anim_k789(fps, n):
     root, jars = brain_lab(); pts = brain_points(root, 12); T = n / fps
     pop_points(pts, n, fps, 5.35, 7.4)
     rng = random.Random(63); lit = rng.sample(jars, 37)
-    pop_points(lit, n, fps, 8.6, 11.8, seed=5)
+    pop_points(lit, n, fps, 8.4, 10.3, seed=5)
     focus = xrb.empty("focus_pt", (0, 0, 0.97))
     tgt = xrb.empty("cam_t", (0, 0, 0)); cam = xrb.camera((0.62, -0.95, 1.3), tgt, lens=40, fstop=4.0, focus=focus)
     P0, P1, P2 = Vector((0.62, -0.95, 1.30)), Vector((0.24, -0.44, 1.08)), Vector((0.12, -1.15, 1.30))

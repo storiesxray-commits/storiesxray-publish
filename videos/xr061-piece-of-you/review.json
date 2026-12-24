@@ -1,0 +1,182 @@
+{
+ "round": 2,
+ "file_checked": {
+  "path": "out/xr061-piece-of-you/xr061-piece-of-you.mp4",
+  "sha256": "bb400b691edae366f3925699e6159edbf1471642ec64b56b7895675257755dbe",
+  "duration_s": 40.896,
+  "video": "h264 1080x1920 60fps ~12.2 Mbps",
+  "audio": "aac ~131 kbps, -13.5 LUFS integrated, -2.7 dBTP, LRA 5.8 LU (ffmpeg ebur128 run by reviewer)"
+ },
+ "round1_resolution": {
+  "typo 'Male dna' (30.5 s)": "RESOLVED: caption reads 'Male DNA,' at 31.0-31.6 s",
+  "lock-on ring offset (7.3 s)": "RESOLVED: full frame 6.6 s ring concentric with the Mint cell (centre ~528,940 both)",
+  "floating shoe laces (3.6/39.6 s)": "RESOLVED by replacement: shoe swapped for a graduation cap; new issue: the cap crown is a solid black hemisphere",
+  "63% shown over one studded brain (33.5 s)": "MOSTLY RESOLVED: camera eases back to a 59-jar shelf where jars light up; but the 37/59 ratio is not readable (lower three rows of clear jars look lit regardless; at 33.8 s about 25 lit jars are countable)",
+  "flat candle flames (20.2 s)": "RESOLVED: emissive flames with halos and warm light",
+  "placenta half-black frame, bone-like villi, stuck cell (9.5 s)": "RESOLVED: frame filled with maternal floor and blood cells, villi pink tissue; cells all move",
+  "first frame soft, milk block, caption on teat (0.0 s)": "RESOLVED: frame 0 sharp bottle + cap, milk has a surface, caption 'A' at y~1430 clear of objects",
+  "brain blob (28.5 s)": "PARTLY: now a fissure and a gyri labyrinth, but egg-shaped with no lobes, rainbow noise in the sulci",
+  "'Twenty-seven' spelled out (19.3 s)": "RESOLVED: '27 years?!' in figures",
+  "'in' never lit / left-anchored build (10.1 s)": "PARTLY: lines now build centred, but 'in' still only appears as a ghost (10.15-10.2 s) before the line fades",
+  "'them 13' count-up (16.5 s)": "RESOLVED: digits drop to 27 directly",
+  "missing evidence": "RESOLVED: dynamics.py run by reviewer (PASS), qa.py ran frame_audit on the final, mix_report now lists cues and per-word margins (but cue 'src' labels are empty)"
+ },
+ "reviewers": {
+  "director": {
+   "inspected": true,
+   "evidence": [
+    "0.0-4.0 k1: slow lateral dolly bottle -> graduation cap, mint scan line sweeps 2.5-3.75 s; calm, clear opening",
+    "4.0-7.9 k2: flight down the vessel behind the Mint cell, lock-on ring on 'INSIDE' at 5.95 s",
+    "7.85-11.4 k3: rising dolly under villi, Mint cells slip down into maternal blood; frame now full and readable",
+    "15.0-19.2 k5: rack of three tubes -> push to the single tube, lock-on on '27' (16.68 s)",
+    "19.97 k6_in: same-axis 2D punch-in on the cake (~18 %) reads as a jump cut rather than an insert",
+    "21.02 sting start: the k6_in punch-in is undone in one frame (cake jumps back to the wide framing, one blurred frame in between) exactly as the logo flies in",
+    "22.92-35.4 k789: one continuous take brain -> pull back to the 59-jar shelf; flows well",
+    "37.0-40.9 k11: echo frame of bottle + cap with warm cell glow on 'you' (39.4 s); loop closes"
+   ],
+   "notes": "Flows like continuous takes joined by dissolves; pace unhurried (78 words / 40.8 s = 115 wpm). Weak points: the zoom-back pop at the sting and the opening symbolism (the son's Mint cell glows in the son's own cap while the line says the piece is in the mom; nothing on screen stands for the mother)."
+  },
+  "animation": {
+   "inspected": true,
+   "evidence": [
+    "6.0-6.5 lock ring contracts with smooth ease (frame diffs decay 5.4 -> 0.6 with no spikes)",
+    "9.5-10.0 crossing cells move continuously (diffs 1.8-3.3, no jumps)",
+    "14.05 staying cell decelerates and holds, ring locks on 'stay'",
+    "21.0-21.2 sting glass bars fly in with motion blur and assemble; good weight",
+    "29.0-31.0 Mint points appear on the brain surface; several sit exactly on the silhouette edge (right rim ~x 920, 30.9 s) so they read as beads on the outline, not inside tissue",
+    "cells are rigid spheres with no deformation against the vessel wall or each other"
+   ],
+   "notes": "Motion is smooth inside shots; no robotic moves. Deductions: rigid cells, rim-hugging points, and a one-frame blended ghost at every insert cut (16.62, 21.02, 27.80, 30.93 s)."
+  },
+  "technical": {
+   "inspected": true,
+   "evidence": [
+    "29.6 full frame: iridescent rainbow speckle (orange/green/blue) in the brain sulci - denoiser/SSS noise",
+    "29.6: a grey striped blob pokes out under the brain at ~(880,1240) with a different material from the cortex (cerebellum mesh with mismatched shading)",
+    "16.62, 27.80, 30.93, 21.02: one interpolated frame blending pre- and post-insert framings (minterpolate across the crop change) - visible as a smeared frame",
+    "18.2: centre tube's upper layer is opaque flat grey (plasma should be translucent straw); side tubes yellowish - inconsistent",
+    "0.0 / 39.0: graduation cap crown is a solid black hemisphere, not a hollow skullcap",
+    "ffmpeg blackdetect/freezedetect on final mp4: no black or frozen segments; dynamics.py PASS (calm 19.9 %, max calm 1.18 s, max event gap 3.8 s, 4.2 events/10 s)"
+   ],
+   "notes": "Per-clip audits all 0 fails; qa_report only lacks the review. Real defects remain in the brain material and the insert seams."
+  },
+  "art": {
+   "inspected": true,
+   "evidence": [
+    "captions white + celeste only, thin outline, no boxes (e.g. 'pregnancy.' 10.6 s, '27 years?!' 20.2 s, 'brain?!' 29.6 s)",
+    "mint scan lines at 2.5-3.75, 23.0-24.0, 29.3, 31.4, 38.5-39.4 s; no flashes",
+    "21.1-22.9 Blender glass-X sting with x-rayed half and red dot - strong identity",
+    "warm amber mother cells (35.5-37 s) vs Mint son cells - clear colour logic",
+    "underline gesture from round 1 is gone; caption gestures vary (drop digits, big 'brain?!')"
+   ],
+   "notes": "Coherent palette and recognisable identity; nothing reads as an AI template. Props are cleaner than round 1 but the brain still looks like a rubber model."
+  },
+  "science": {
+   "inspected": true,
+   "evidence": [
+    "16.68 '27' + 18.2 'them 27 years later' matches Bianchi 1996 (cells up to 27 years postpartum)",
+    "33.3 '63 percent' with 59 jars on the shelf matches Chan 2012 (63 % of 59 women); counted 59 jars (9+10x5); at 33.8 s ~25 lit, at 35.2 s rows 4-6 are clear jars that all look lit - the 37/59 proportion cannot be read",
+    "8.0-11.0 fetal cells exit villi into maternal blood - consistent with sources",
+    "35.5-37 mother's warm cells go toward the baby - consistent with Fred Hutch 2008",
+    "0.0-3.9 the son's Mint cell glows on the son's graduation cap while the line says 'never left your mom' - symbol points to the wrong body",
+    "meta.json duration_note says 69 words / 106 wpm; the timing has 78 words / 115 wpm (metadata inaccurate, not on screen)"
+   ],
+   "notes": "No spoken claim is wrong. Visual mapping of 63 % is now right in concept but not legible; the opening symbol is confusing."
+  },
+  "retention": {
+   "inspected": true,
+   "evidence": [
+    "0.0 first frame: baby bottle next to a graduation cap with a faint mint glow - baby-to-adult contrast visible without sound",
+    "4.1-7.7 'My son is still INSIDE me?!' - strong turn",
+    "11.5-13.5 'And then they left. Right?' opens the question; 14.08 'Some stay.' answers partly",
+    "19.3 '27 years?!' and 28.9 'My BRAIN?!' escalate",
+    "35.5-39.7 'Your mom's cells may still be in you.' - personal payoff, echo frame loops"
+   ],
+   "notes": "Good escalation and loop. The first-frame meaning (whose cell is where) is unclear, softening the hook."
+  },
+  "mobile": {
+   "inspected": true,
+   "evidence": [
+    "360x640 sheets: every caption readable",
+    "22.0-22.9 sting wordmark 'X-RAY' spans y ~1380-1600, below the 1470 safe line (Shorts UI covers it)",
+    "17.0-18.8 caption 'them 27 years later.' sits on the lavender tube cap (y~300-500); white 'years' over lavender loses contrast",
+    "33.3-35.3 '63%' overlaps the top row of glowing jars",
+    "10.15-10.2 'in' only appears as a ghost before the line fades",
+    "19.98-20.03 '27years?!' renders without the space for ~3 frames during the word build"
+   ],
+   "notes": "Captions themselves between y 300 and 1470; the brand wordmark is not."
+  },
+  "audio": {
+   "inspected": true,
+   "evidence": [
+    "loudness -13.5 LUFS, true peak -2.7 dBTP: no clipping",
+    "smallest whole-shot voice margin 13.26 dB; lowest per-word margin 9.6 dB on 'mom.' at 2.26 s (< 10 dB rule); 'few' 10.4 dB at 8.06 s",
+    "sync: '27' word 16.68 / hit 16.73 (+50 ms); 'YEARS' 20.025 / hit 20.12 (+95 ms); 'BRAIN' 28.935 / hit 29.03 (+95 ms); '63' 33.315 / hit 33.36 (+45 ms); 'you.' 39.395 / bell 39.5 (+105 ms) while the cap glow is already visible at 39.25",
+    "jar-lighting ticks every 89 ms 31.4-34.6 s rising in level, matching jars lighting one by one",
+    "lock-on clicks at 6.35, 14.45, 16.95, 31.36 match the visible rings; scan sweeps 2.55, 23.7, 26.01, 28.83, 31.52, 38.13 match the mint lines",
+    "cue at 0.0 s peak -16.5 dBFS (0.6 s) on a nearly static first frame - no visible event motivates it",
+    "all cue 'src' fields empty and the sting cues carry a code fragment instead of a name - cue identities not documented",
+    "115 wpm, tempo 1.0, two voices (xr1, xr7)"
+   ],
+   "notes": "Judged from evidence only. Mix is clean and mostly synced; hits land ~50-105 ms late, one word under the 10 dB margin, and the cue list is unlabeled."
+  },
+  "adversarial": {
+   "inspected": true,
+   "evidence": [
+    "21.017 s: one blurred frame then the cake snaps from the tight k6_in framing back to the wide framing - unjustified scale change at the start of the sting",
+    "one-frame ghost blends at 16.62, 27.80, 30.93 s",
+    "29.6 rainbow noise in brain sulci",
+    "22.0-22.9 'X-RAY' wordmark below the safe zone",
+    "opening shows the son's cell in the son's object, not in the mother",
+    "63 % ratio not readable on the shelf",
+    "'mom.' voice margin 9.6 dB"
+   ],
+   "notes": "The scale pop at 21.02 s is a veto item on its own."
+  },
+  "final": {
+   "inspected": true,
+   "evidence": [
+    "duration 40.896 s, 1080x1920, 60 fps, 12.2 Mbps H.264; no banding seen in dark vessel or lab shots",
+    "no black/frozen frames (blackdetect/freezedetect); dynamics.py PASS",
+    "sha256 bb400b69... matches qa_report.json"
+   ],
+   "notes": "(1) Cinema or vector presentation? Cinema-leaning 3D: real Cycles sets, depth of field, motivated light and camera moves; not vector. The rubber-looking brain and the dome-shaped cap keep it short of cinema. (2) Any movement that bothers or makes no sense? Yes: at 21.02 s the cake jumps from close to wide with a smeared frame as the logo enters; the same-axis punch-ins at 19.97 and 27.78 s read as jump cuts. Everything else moves with purpose. (3) Any text or graphic like an AI template? No; captions vary and the sting is bespoke. (4) Is every image real animation? Yes: every shot is a moving Blender clip; insert moments are 2D re-crops of those clips."
+  }
+ },
+ "scores": {
+  "animation": 100,
+  "camera_direction": 84,
+  "modeling": 60,
+  "materials": 54,
+  "lighting": 68,
+  "composition": 68,
+  "science": 85,
+  "narrative_retention": 84,
+  "av_sync": 60,
+  "sound": 50,
+  "temporal_consistency": 38,
+  "render_quality": 34,
+  "mobile_legibility": 25,
+  "originality": 17
+ },
+ "total": 827,
+ "critical": [
+  "unjustified scale change + smeared frame: at 21.017 s (sting start, shot k6/sting) the cake snaps from the k6_in close framing back to the wide framing with one blurred blend frame"
+ ],
+ "verdict": "FAIL",
+ "fixes": [
+  {"t": 21.02, "shot": "k6/sting", "what": "Keep the k6_in crop (or ease it out over >= 0.8 s) under the sting; never reset scale on the frame the sting starts; render the sting over the same framing as the last k6 frame", "why": "critical: unjustified scale change and 1-frame blur pop"},
+  {"t": 16.62, "shot": "k5_in, k6_in, k789_in, k789_out (16.62, 19.97, 27.80, 30.93)", "what": "Run minterpolate per segment (split at every insert) or apply inserts after interpolation so no frame blends two framings; consider replacing same-axis 2D punch-ins with a short eased Blender push", "why": "ghost frame at each insert; same-axis punch-ins read as jump cuts"},
+  {"t": 28.5, "shot": "k789", "what": "Rebuild the brain: real lobe silhouette (frontal/temporal/occipital), cerebellum and stem with the same material, more samples or denoiser fix to remove the rainbow speckle in the sulci, wet SSS tissue", "why": "egg-shaped rubber look, iridescent noise, mismatched grey blob"},
+  {"t": 0.0, "shot": "k1", "what": "Make the opening symbol match the line: show the Mint cell inside something that stands for the mother (e.g. her mug/ring/hand at the table) rather than on the son's cap, or show the scan finding the Mint cell on her side", "why": "son's cell shown in son's object contradicts 'never left your mom'"},
+  {"t": 33.3, "shot": "k789", "what": "Make 37 of 59 jars clearly lit and 22 clearly dark: equalise shelf lighting so unlit clear jars stay dark, finish lighting before '63%' lands, and move '63%' off the top jar row", "why": "63 % proportion not readable"},
+  {"t": 22.0, "shot": "sting", "what": "Scale or raise the sting so the 'X-RAY' wordmark ends above y 1470", "why": "brand wordmark in the Shorts UI zone"},
+  {"t": 17.0, "shot": "k5", "what": "Move the caption to the bottom position for k5 or frame the tube cap lower so the text does not sit on the lavender cap", "why": "low contrast and object/caption collision"},
+  {"t": 2.26, "shot": "k1", "what": "Duck the bed/SFX ~1 dB more under 'mom.' (and check 'few' at 8.06 s); label every cue src in mix_report; drop or motivate the -16.5 dBFS hit at 0.0 s; pull the YEARS/BRAIN/'you' hits ~80 ms earlier", "why": "per-word margin 9.6 dB < 10; hits land ~95-105 ms late; undocumented cues"},
+  {"t": 39.0, "shot": "k1/k11", "what": "Model the cap crown as a hollow fabric skullcap (open underside, slight sag) instead of a solid hemisphere", "why": "reads as a black dome/ball"},
+  {"t": 18.2, "shot": "k5", "what": "Give the plasma layer a translucent straw material consistent across tubes", "why": "opaque grey layer looks like plastic"},
+  {"t": 10.15, "shot": "k3", "what": "Hold 'They crossed over in' fully lit for >= 0.2 s before 'pregnancy.'", "why": "'in' never fully readable"},
+  {"t": 19.98, "shot": "k6", "what": "Fix word-build spacing so '27 years?!' keeps its space during the entry", "why": "'27years?!' visible for ~3 frames"},
+  {"t": 30.9, "shot": "k789", "what": "Place the Mint points inside the cortex volume (slightly sunk, glow through tissue) rather than on the silhouette rim", "why": "points look stuck to the outline"}
+ ]
+}

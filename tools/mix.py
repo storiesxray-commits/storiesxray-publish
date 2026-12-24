@@ -20,7 +20,10 @@ CUES = []   # every sound effect placed: time, length, peak level (evidence for 
 def put(x,t0,g=1.0,pan=0.0):
     i=int(SR*t0); 
     try:
-        import inspect as _in; _src = _in.stack()[1].code_context; _src = (_src[0].strip() if _src else "")[:90]
+        import inspect as _in, linecache as _lc; _src = ""
+        for _fr in _in.stack()[1:6]:   # skip thin wrappers (a video's own put() that only scales the gain)
+            _l = _lc.getline(_fr.filename, _fr.lineno).strip()
+            if _l and "_put(" not in _l and "def put" not in _l: _src = _l[:90]; break
     except Exception: _src = ""
     CUES.append({"t": round(float(t0), 3), "dur": round(len(x) / SR, 3), "peak_dbfs": round(float(20 * np.log10(max(1e-9, np.max(np.abs(x)) * g))), 1), "src": _src})
     if i>=N: return
@@ -71,7 +74,7 @@ def paper(d=0.12): t=t_(d); return hp(rng.standard_normal(len(t)),3000)*np.exp(-
 MUSIC = dict(tension_start=10.0, tension_len=24.0, resolve=None, dip=None, dip_w=0.4)
 ns = dict(globals()); code = open(f"{ROOT}/videos/{VID}/sound.py").read()
 code = "\n".join(l for l in code.split("\n") if not l.startswith("cuts=["))   # cut times now come from the shot list
-exec(code, ns); MUSIC = ns["MUSIC"]
+exec(compile(code, f"{ROOT}/videos/{VID}/sound.py", "exec"), ns); MUSIC = ns["MUSIC"]   # compiled with its file name so mix_report.json can label every cue with its source line
 # brand sting (owner 18/12/2026, written by hf_build.py): bars fly in, crash, scan zap, red-dot blip, exit whoosh
 if os.path.exists(f"{OUT}/sting.json"):
     _s = json.load(open(f"{OUT}/sting.json")); _a = _s["at"]; _k = min(1.45, max(1.0, _s["dur"] / 1.3))   # same pace as sting.js
