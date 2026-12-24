@@ -38,6 +38,7 @@
       <video id="vR21" class="clip" data-start="55.5" data-duration="1.45" data-track-index="0" src="assets/R21.mp4" muted playsinline></video>
       <video id="vA22" class="clip" data-start="56.95" data-duration="1.0" data-track-index="0" src="assets/A22.mp4" muted playsinline></video>
       <audio id="mix" class="clip" data-start="0" data-duration="57.95" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="shade" style="position:absolute;left:0;top:0;width:1080px;height:760px;z-index:28;opacity:0;background:linear-gradient(180deg, rgba(4,6,12,.80) 0%, rgba(4,6,12,.74) 48%, rgba(4,6,12,0) 100%)"></div>
       <div id="subs"></div>
       <div id="vig"></div>
       <div id="grain"></div>
@@ -47,14 +48,16 @@
       if (window.TIMING_FULL) { const S = TIMING_FULL.sentences;
         S[0].words[0].s = -0.3;                                                        // frame 0 reads without sound
         const w = S[2].words, i = w.findIndex((x) => x.w === "four"); w[i].w = "4.5"; w[i].e = w[i + 3].e; w.splice(i + 1, 3); }   // "four and a half" is one number
-      X.captions2({ seed: "xr064-time-with-parents",
-        pos: (t) => ((t >= 3.6 && t < 6.7) || (t >= 25.2 && t < 31.6) || (t >= 39.3 && t < 41.9) || (t >= 48.25 && t < 50.3) || t >= 55.5 ? "bottom" : "top"),
+      X.captions2({ seed: "xr064-time-with-parents", size: 84, chars: 20, lockPos: true,
+        pos: (t) => ((t >= 3.6 && t < 6.7) || (t >= 25.2 && t < 27.96) || (t >= 39.3 && t < 41.9) || (t >= 48.25 && t < 51.5) ? "bottom" : "top"),
         show: { "twenty-six": "26.", fifteen: "15,", ten: "10", thirty: "30", three: "300", hundred: "", percent: "" , "35": "35%", "80": "80%" },
         keys: ["most", "crashes", "holidays", "why", "family", "alone", "running", "endless", "mom"],
         big: ["300", "end"],
         look: { line: "scale", key: "pop", key2: "lift", big: "grow", num: "count", exit: "fade" },
         prev: { line: "focus", key: "pop", big: "stack", num: "tick" },
         fx: { "4.5": { num: "drop" }, "45": { num: "drop" }, "26": { num: "drop" }, "15": { num: "drop" }, "10": { num: "drop" }, "30": { num: "drop" } } });
+      // the lit towers are bright behind the caption: the top of the picture is graded down there, softly
+      X.life((t) => { document.getElementById("subs").style.opacity = (1 - X.sm(55.36, 55.48, t)).toFixed(3); const k = Math.max(X.sm(9.3, 10.0, t) * (1 - X.sm(11.35, 11.45, t)), t >= 13.2 && t < 14.9 ? 1 - .5 * X.sm(14.2, 14.8, t) : 0, X.sm(22.3, 22.9, t) * (1 - X.sm(24.0, 24.6, t)) * .8, t >= 33.6 && t < 39.3 ? .8 * X.sm(33.6, 34.4, t) : 0, t >= 43.6 && t < 48.25 ? .7 * X.sm(43.6, 44.2, t) : 0, X.sm(52.7, 53.3, t) * (t < 53.8 ? .45 : 0), t >= 53.8 && t < 55.5 ? .45 : 0); document.getElementById("shade").style.opacity = k.toFixed(3); });
       const tl = gsap.timeline({ paused: true }), clock = { t: 0 };
       tl.to(clock, { t: 57.95, duration: 57.95, ease: "none", onUpdate: () => X.tick(clock.t) }, 0); X.tick(0);
       window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;

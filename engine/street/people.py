@@ -45,6 +45,7 @@ def frame(k,t):
     global bg
     n,t0=IN[k]; s=S.setdefault(n,Src(n)); a,b=SP[k]; u=(t-a)/(b-a); f=s.at(t0+t-a)
     if k=='R03': return grade(crop(f,1966+660-10*u,1130,1090-48*u),(.74,.92,1.04),.80,1.18,1.0,(480,820),(760,1150),.10)
+    if k=='R11' and t>=26.60: return grade(crop(f,2730+14*u,830,640-22*(t-26.6)/1.35),(.86,.88,.96),.68,1.22,.84,(540,960),(760,1200),.12)   # closer, on 'feel': only her eyes
     if k=='R11': return grade(crop(f,1966+640,1110,1010-50*u),(.86,.88,.96),.68,1.24,.80,(500,800),(700,1050),.07)
     if k=='R21': return grade(crop(f,540,955,1050-40*u),(.74,.93,1.06),.84,1.12,1.06,(520,820),(900,1350),.22)
     if k=='R06': return grade(crop(f,1300+608+10*u,1080,1190-50*u),(.98,.90,.90),.72,1.18,.92,(540,900),(860,1300),.20)
@@ -52,7 +53,7 @@ def frame(k,t):
     if k=='R18':
         if not TR: TR['m']=track()
         i=min(len(TR['m'])-1,int(round((t-a)*30))); M3=TR['m'][i]*np.float32([[1,1,3],[1,1,3]]); push=sm(49.55,50.30,t); cx,cy,w=2700+520*sm(48.55,49.6,t),1000,1190-30*u
-        bc=M3[:,:2]@np.array([3330,800])+M3[:,2]; cx=cx+(bc[0]-30-cx)*push**1.0; cy=cy+(bc[1]-cy)*push; w=w*np.exp(np.log(190/1190)*push**1.6); c=crop(f,cx,cy,w); real=grade(c,(.76,.93,1.02),.78,1.2,.92,(540,850),(800,1250),.10)
+        bc=M3[:,:2]@np.array([3330,800])+M3[:,2]; cx=cx+(bc[0]-30-cx)*push**1.0; cy=cy+(bc[1]-cy)*push; w=w*np.exp(np.log(110/1190)*push**1.6); c=crop(f,cx,cy,w); real=grade(c,(.76,.93,1.02),.78,1.2,.92,(540,850),(800,1250),.10)
         # her X-ray twin: hair strands and contours of the real take in mint on graphite
         g=cv2.cvtColor(c,cv2.COLOR_BGR2GRAY).astype(np.float32); hp=np.abs(g-cv2.GaussianBlur(g,(0,0),4)); e=cv2.GaussianBlur(np.hypot(cv2.Sobel(g,5,1,0,ksize=3),cv2.Sobel(g,5,0,1,ksize=3)),(0,0),1.2); v=np.clip(e/95,0,1)*.62+np.clip(hp/26,0,1)*.22+g/255*.10
         x=v[...,None]*np.float32([200,214,120])+np.float32([20,17,12])
@@ -62,7 +63,7 @@ def frame(k,t):
         if bg is None: cp=cv2.VideoCapture(f'{W0}/A19.mp4'); bg=cp.read()[1]
         q=.50+.50*push; stv=cv2.warpAffine(bg,np.float32([[q,0,(1-q)*540],[0,q,(1-q)*900]]),(W,H),borderMode=cv2.BORDER_REFLECT).astype(np.float32); on=sm(49.05,49.6,t); fold=bv[...,None]*np.float32([222,236,142])
         inside=fold*(.95-.50*on*stm)*(1-push**.7)+stm*(stv*(on*1.25)*(1-push)+stv*push); glow=cv2.resize(cv2.GaussianBlur(cv2.resize(ba,(270,480)),(0,0),14),(W,H)); x=x*(1-.45*glow[...,None])+glow[...,None]*np.float32([46,50,26])*(1-push); x=x*(1-ba[...,None])+inside*ba[...,None]
-        if push>.98: x=stv
+        k_=sm(49.86,50.10,t); x=x*(1-k_)+stv*k_
         line=-60+(W+160)*sm(48.62,49.30,t); m=np.clip((line-xx)/3+.5,0,1)[...,None]; out=real*(1-m)+x*m; d=(xx-line)[...,None]; out=out+np.exp(-(d/5)**2)*np.float32([219,232,134])*1.1+np.exp(-np.abs(d)/38)*np.float32([110,116,60])*.5; return np.clip(out,0,255).astype(np.uint8)
     if k=='R20':
         w=1800; z=W/w; y0=H-2160*z; e=1-sm(53.8,54.35,t); M=np.float32([[z,0,W/2-1520*z+60*e],[0,z,y0+10+420*e**1.5]])

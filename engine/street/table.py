@@ -55,6 +55,6 @@ if __name__=='__main__':
     for s in (SPAN if which=='all' else which.split(',')):
         a,b=SPAN[s]; TT=[t for t in st if a<=t<b] if st else np.arange(int(round(a*30)),int(np.ceil(b*30))+1)/30
         if len(TT)==0: continue
-        p=subprocess.Popen([f'{W0}/table',str(w),str(h),str(spp),f'{W0}/atlas.ppm'],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
+        p=subprocess.Popen([f'{W0}/table',str(w),str(h),str(8 if s in('B14','B16') else spp),f'{W0}/atlas.ppm'],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
         out=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r','30','-i','-']+([f'{W0}/tb_{s}_%02d.jpg'] if st else ['-c:v','libx264','-preset','veryfast','-crf','11','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',f'{W0}/{s}.mp4'])
         q=subprocess.Popen(out,stdin=p.stdout); p.stdin.write(''.join(line(s,t) for t in TT).encode()); p.stdin.close(); q.wait(); p.wait(); print(s,len(TT),p.returncode)

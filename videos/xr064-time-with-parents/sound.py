@@ -2,7 +2,7 @@
 # days like ten notes. Music stays out of the central question and falls silent just before 'end'.
 _put = put
 def put(x, t, g=1.0, pan=0.0): _put(x, t, g * 1.5, pan)
-MUSIC.update(tension_start=6.7, tension_len=38.0, resolve=50.3, dip=52.95, dip_w=0.4, gain=1.55, sfx_duck=1.0, sting_gain=0.6,
+MUSIC.update(tension_start=6.7, tension_len=38.0, resolve=50.3, dip=52.95, dip_w=0.4, gain=1.35, sfx_duck=1.0, sting_gain=0.6,
              motif=dict(start=0.0, bpm=60, minor=[220.0, 329.63, 440.0, 523.25, 440.0, 329.63], major=[220.0, 329.63, 440.0, 554.37, 659.25, 554.37], gain=0.22))
 def night(d): t = t_(d); return (lp(rng.standard_normal(len(t)), 420, 3) * 2.4 + bp(rng.standard_normal(len(t)), 700, 1900) * .10) * env(d, .25, .3) * (1 + .25 * np.sin(2 * np.pi * .23 * t))
 def flame(d): t = t_(d); x = bp(rng.standard_normal(len(t)), 900, 4200) * .10; k = rng.integers(0, len(t), int(d * 16)); c = np.zeros(len(t)); c[k] = rng.random(len(k)); return (x + hp(np.convolve(c, np.exp(-np.arange(240) / 28.), "same"), 1200) * .9) * env(d, .05, .2)
@@ -14,16 +14,16 @@ def ring(): t = t_(1.25); return (np.sin(2 * np.pi * 440 * t) + np.sin(2 * np.pi
 def sea(d): t = t_(d); return bp(rng.standard_normal(len(t)), 180, 1500) * env(d, .8, .5) * (.55 + .45 * np.sin(2 * np.pi * .31 * t - 1.2))
 P5 = [440.0, 523.25, 587.33, 659.25, 783.99, 880.0]
 # 1. her window: flames behind the glass, the night opens as the camera leaves
-put(thump(46, .6), 0, .10); put(note(440), .02, .016); put(flame(2.2), 0, .030); put(night(3.7), 0, .012); put(whoosh(1.5), 1.15, .012); put(whoosh(.9), 2.55, .016)
+put(thump(46, .6), 0, .10); put(note(440), .02, .016); put(flame(2.2), 0, .030); put(night(3.7), 0, .009); put(whoosh(1.5), 1.15, .006); put(whoosh(.9), 2.8, .005)
 # 2. Jess: sofa, cloth
 put(cloth(), 3.68, .012); put(night(3.0), 3.65, .003); put(cloth(.5), 5.2, .006)
 # 3. the full tower: a warm chord made of windows
 put(whoosh(.35), 6.6, .012); put(night(4.7), 6.7, .008)
 for k in range(9): put(note(P5[k % 6] * (1 if k < 6 else 2), 1.3), 9.95 + k * .115, .007, pan=-.4 + .1 * k)
 # 4. the box: tape, palm; then the lights go out floor by floor
-put(tape(.75), 11.52, .010); put(thud(), 12.57, .045); put(night(1.8), 13.2, .010); put(sweep(420, 110, 1.35), 13.45, .009)
+put(tape(.75), 11.52, .010); put(thud(), 12.57, .045); put(night(1.8), 13.2, .006); put(sweep(420, 110, 1.35), 13.45, .005)
 for k in range(24): put(switch(), 13.45 + 1.3 * (k / 23.) ** .85, .012, pan=.3 * np.sin(k * 2.1))
-put(thump(44, .8), 14.72, .09)
+put(thump(44, .8), 14.72, .05)
 # 5. the son arrives: chair, hug; the camera leaves again
 put(flame(2.4), 14.9, .024); put(cloth(.4), 15.0, .018); put(cloth(.5), 15.65, .016); put(night(6.4), 14.95, .010); put(whoosh(.8), 17.0, .014)
 # 6. X-ray up the tower: ten notes for ten rooms; flight over the avenue
@@ -51,7 +51,7 @@ for k in range(12): put(tick(k % 2 == 0), 42.0 + k * .5, .008)
 for k in range(26): put(note(P5[k % 6], .5), 43.05 + 1.5 * k / 25., .009, pan=.4 * np.sin(k))
 put(thump(52, .6), 44.6, .06)
 # 12. scan across her head, fall into the street
-put(zap(.75), 48.6, .014); put(sweep(300, 900, .7), 48.62, .006); put(whoosh(.9), 49.5, .022)
+put(zap(.75), 48.6, .014); put(sweep(300, 900, .7), 48.62, .006); put(whoosh(.9), 49.5, .012)
 # 13. endless street, then the sea
 put(airin(2.6), 50.3, .012); put(sea(5.3), 51.9, .020)
 # 14. the call: outgoing ring, connected; one more window

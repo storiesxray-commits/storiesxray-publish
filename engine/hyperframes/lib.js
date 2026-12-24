@@ -459,9 +459,10 @@
     L.life((t) => {
       if (window.XR_REAL_T != null) t = window.XR_REAL_T;
       if (window.XR_CLEAN) { host.style.opacity = 0; return; }
-      const pos = opt.pos ? opt.pos(t) : "bottom";
+      let pos = opt.pos ? opt.pos(t) : "bottom";
       for (const c of chunks) { const z = c.z, vis = t >= c.s - 0.1 && t < z;
         if (!vis) { c.el.style.opacity = 0; continue; }
+        if (opt.lockPos && opt.pos) pos = opt.pos(c.s + 0.02);   // a phrase never changes side, not even while it fades over a cut
         const ht = c.el.offsetHeight || 90; let top = pos === "bottom" ? 1470 - ht : typeof pos === "number" ? pos : 300, sc = 1;
         if (c.stackOn && t >= c.stackOn.s - 0.1) { const b = c.stackOn, bh = b.el.offsetHeight || 120, k = eo((t - (b.s - 0.1)) / 0.3); sc = 1 - 0.2 * k;   // move up/shrink to make room
           if (pos === "bottom") top = (1470 - ht) * (1 - k) + (1470 - bh - ht * 0.8 - 2) * k; }

@@ -139,7 +139,9 @@ sf.write(f"{OUT}/mix_raw.wav", out, SR)
 db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
 bed = np.stack([bedL, bedR], 1) / pk * 0.95; worst = 99
 for s in SHOTS:
-    a, b = int(s["start"] * SR), int(s["end"] * SR); gap = db(out[a:b]) - db(bed[a:b]); worst = min(worst, gap)
+    a, b = int(s["start"] * SR), int(s["end"] * SR)
+    if sum(max(0, min(s["end"], w_["e"]) - max(s["start"], w_["s"])) for s_ in tm["sentences"] for w_ in s_["words"]) < 0.25 or db(v[a:b]) < -45: print(f'{s["id"]:6s} no speech in this shot'); continue   # nothing to mask
+    gap = db(out[a:b]) - db(bed[a:b]); worst = min(worst, gap)
     print(f'{s["id"]:6s} mix {db(out[a:b]):6.1f} dB   bed {db(bed[a:b]):6.1f} dB   voice margin {gap:4.1f} dB{"   <-- LOW" if gap < 4 else ""}')
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{OUT}/mix_raw.wav", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", f"{OUT}/mix.wav"], check=True)
 # one-pass loudnorm can undershoot on calm, dynamic narration (xr025: -15.2 LUFS): measure and trim the gain if there is peak room
