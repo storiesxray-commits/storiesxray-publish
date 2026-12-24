@@ -2,25 +2,38 @@
  "role": "adversary",
  "sha256": "PENDING",
  "evidence": [
-  "66 s: mirrored fill changes shape as the frame moves",
-  "139.5 s burst: empty street stable, no flicker",
-  "506 s burst: impact rays stable over six frames",
-  "584-592 s: wings switch between clean, doubled and torn",
-  "586 s burst: consecutive frames clean, so the fault comes and goes",
-  "625 s burst: counter runs smoothly",
-  "737-740 s: antenna parts vanish and return",
-  "777.5-779.1 s: 1.6 s of black before 'Open your eyes' works as a deliberate pause"
+  "256.4-268 and 286.6-288.6 s: no more spike every fourth frame; largest value is 1.1 to 1.2 times the median (was about 1.6 to 2.1)",
+  "257.0, 260.5, 264.5 and 287.0 s, 13 consecutive frames each: legs always advance in order",
+  "257.0-257.2 and 264.5-264.8 s: planted feet slide backward 20 to 35 px per frame against a slab joint that moves 1 to 2 px",
+  "786.5 and 787.5 s, six consecutive frames each: ribs stable, no moire or shimmer; frame difference is flat at 1.2 from 796.6 to 799.1 s",
+  "129 and 796.5 s bursts: stable (earlier pass, not rechecked)",
+  "585.9-594 s and 621 s: dragonfly has no torn frames in those checked, except slight ragged lower wing edges at 588 and 594 s (earlier pass, not rechecked)",
+  "460.5 s burst: feeding shot stable (earlier pass, not rechecked)",
+  "563 s burst: whiskers stable (earlier pass, not rechecked)",
+  "609 s burst: log to millipede fade is smooth (earlier pass, not rechecked)"
  ],
  "scores": {
-  "temporal": 29
+  "temporal": 35
  },
  "vetoes": [
   {
    "t": 588.0,
-   "what": "Dragonfly wings tear, warp and double while flapping (also about 592 and 620 s)",
-   "why": "The insect is the only subject and fills the frame; the damage is plain to see",
-   "resolved": false
+   "what": "Dragonfly wings tore and doubled while it sat on the arm",
+   "why": "Was plain to see; now clean at 587-593 s and 621 s",
+   "resolved": true
+  },
+  {
+   "t": 586.4,
+   "what": "Dragonfly shreds while landing: abdomen splits in two, wings and legs break into strips (586.0-586.75 s)",
+   "why": "New location of the old fault. It is the entrance of the subject, in the middle of the frame, and is visible on pause and as a smear in motion | Third pass: seen fixed.",
+   "resolved": true
+  },
+  {
+   "t": 257.0,
+   "what": "Jerusalem walkers: leg poses are out of order. About every fourth frame the legs jump ahead and then step back a pose, while the bodies glide on (255.9-268 s and 286-289 s)",
+   "why": "Fourth pass: tearing is fixed, but the legs vibrate about six times a second in the largest moving part of the shot, for about 14 s. A normal viewer would see a glitch | Fifth pass: seen fixed, poses in order in four runs of 13 consecutive frames.",
+   "resolved": true
   }
  ],
- "notes": "Bursts are otherwise free of flicker. I sampled; I did not watch every frame."
+ "notes": "Fifth, focused pass: only the walkers, the chest shots and their dissolves were rechecked. Sound not judged."
 }

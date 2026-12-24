@@ -2,21 +2,21 @@
  "role": "sound",
  "sha256": "PENDING",
  "evidence": [
-  "whole film: integrated -14.0 LUFS, LRA 4.2 LU, true peak -1.7 dBTP; within the rules.",
-  "whole film: 1,742 words in 802.6 s = 130 wpm overall, 145 wpm inside sentences; within the rule.",
-  "whole film: voice over bed in all 143 sentences (bed channels averaged): minimum 10.1 dB (1:30 'A blister?'), median 11.5 dB. All pass, with almost no reserve.",
-  "local pace: 0:54 'See if you can find it' 248 wpm, 13:13 235 wpm, 1:31 'About a week later' 216 wpm.",
-  "6:42 'Blink.' voice -29.2 dB RMS and 0:57 'Ready? ... Blink.' -28.5, against about -22 typical: the two weakest lines.",
-  "12:57 (777 s): bed reaches -10.7 dB RMS over 1 s in the pause before 'Open your eyes' (voice -22.1); 6:43 (403 s) bed -13.3. The transitions are much louder than the voice.",
-  "whole film: no silence longer than 0.8 s below -50 dB; stems and mix align at 0 ms (correlation 0.97 on 0.1 s envelopes); no voice outside the listed sentences.",
-  "captions/sentence times lead the audible voice by a median 0.12 s, up to 0.96 s (10:29 'Nobody's coming', 11:39, 7:53, 12:59).",
-  "sync, matches (28): 0:17 bedroom/11:58; 0:22 TV; 1:03 1926; 1:20 tennis; 1:28 blister; 1:43 Penicillin 1928; 1:50 pills; 2:02 1349; 2:20 beak figure; 2:22 it is gone; 2:34 bacteria; 2:50 700+; 2:56 30-50%; 3:28 comb; 3:36 tweezers and spoon; 3:48 Saturday bath; 4:16 under the street; 4:24 coins; 4:34 Pilate; 5:06 3,800 years; 5:26 mammoths; 6:06 slip; 6:22 sloth stands; 7:14 missing right arm; 7:16 bones; 8:20 impact; 8:54 gills; 12:32 1%.",
-  "sync, mismatches: 3:06 'You're all alone' over a ship already filling the frame; 3:12 'Two. Four.' over two or three visible ships; 8:34 'river stops, runs backward' over a dinosaur and still water; 9:06-9:14 dinosaurs alive after the wave; 10:05 'The log?' over an animal with visible legs and antennae since 9:34."
+  "whole film, audio of master.mp4: -14.0 LUFS, LRA 4.2 LU, true peak -1.5 dBTP, no silence of 0.8 s or more below -50 dB. Passes.",
+  "whole film: 1,761 words in 803.45 s = 131.5 wpm; 147 wpm inside sentences. Passes.",
+  "voice over bed: all 143 sentences pass; minimum 10.05 dB at 1:30 'A blister?', median 11.5 dB. Almost no reserve.",
+  "re-recorded lines are fast: 7:10 man by the wall 209 wpm, 11:28 Moon 202 wpm. Others above 200: 0:54 248, 13:14 235, 1:31 216.",
+  "6:48 'Blink.' raised from -29.2 to -26.2 dB RMS; 0:57 'Ready? ... Blink.' still -28.7. Bed at 12:58 lowered from -10.7 to -13.2 dB; the loudest second is now 13:22 at -11.8.",
+  "master audio and stems align at 0 ms (correlation 0.97, 0.1 s envelopes).",
+  "captions: 41 entries after a pause lead the voice by a median 0.09 s, but 8 lead by 0.57-0.97 s: 7:43, 7:49, 7:57, 10:30, 12:15, 12:28, 12:41, 13:00.",
+  "sync fixed: 3:07 'all alone' over fog with only a barely visible ghost of a ship at left; 8:36 debris drifts nearer, slows and moves back as the river 'runs backward'; 9:35-10:08 a real log with no legs until 'The log is walking'; 9:07 no dinosaurs after the wave; 7:18 missing arm framed on its words.",
+  "sync, partly fixed: 3:14 (194-197 s) at 'Four' only three ships can be told apart; the fourth is hidden behind the big ship's neck. Four are distinguishable only about 191-192 s.",
+  "sync, new: 10:09 (608.9 s) the log dissolves into a smaller, thinner millipede in another position instead of starting to move, against 'The log is walking'."
  ],
  "scores": {
-  "sound": 53,
-  "sync": 59
+  "sound": 55,
+  "sync": 64
  },
  "vetoes": [],
- "notes": "Nobody listened to the audio; only levels, timing and words were measured. Sync was judged on frames 2 s apart, so finer picture timing was not checked."
+ "notes": "Nobody listened to the audio: it is measured, not heard. Changed passages were checked on about 120 frames at chosen times; unchanged passages rely on the first review."
 }

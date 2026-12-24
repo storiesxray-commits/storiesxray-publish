@@ -2,39 +2,50 @@
  "role": "technical",
  "sha256": "PENDING",
  "evidence": [
-  "66.5 s: mirrored building corner, awning and lamp fragments at the left edge",
-  "92 and 105 s: patient's head is an open shell with a hollow interior",
-  "151 s: glowing lantern hangs in the air below the raised hand, no handle",
-  "177 s: ragged detached piece beside the front right candle",
-  "330 s: second mammoth is a mirror image joined at the left edge",
-  "588 s: lower dragonfly wings torn, warped and semi-transparent",
-  "583 s: mirrored ferns at the left edge",
-  "740 s: antenna mast broken into pieces and cross-bars missing"
+  "786.5 and 797.5 s: sweater is an even rib knit, no blotches",
+  "786.5 s: right sleeve opening still gapes wide with a ragged lower lip",
+  "129.2, 131, 134, 141.5, 143.5 and 145 s: London lit windows are intact panes now (earlier pass, not rechecked)",
+  "460, 461.5 and 462.8 s: nose stays on the face in every frame checked (earlier pass, not rechecked)",
+  "433, 435.5, 448 and 451 s: scar strips gone, one clouded eye, clean skin (earlier pass, not rechecked)",
+  "563 and 568.9 s: whiskers are clean lines now (earlier pass, not rechecked)",
+  "178 s: the ragged fragment by the front right candle is gone (earlier pass, not rechecked)"
  ],
  "scores": {
-  "modeling": 45,
-  "materials": 46,
-  "render": 19
+  "modeling": 51,
+  "materials": 51,
+  "render": 24
  },
  "vetoes": [
   {
    "t": 92.0,
-   "what": "The patient's head is a broken hollow shell (seen again 98-109 s)",
-   "why": "Broken anatomy at the emotional centre of the 1926 story; looks like a cracked mask",
-   "resolved": false
+   "what": "Patient's head was a broken hollow shell",
+   "why": "Broken anatomy; no longer visible in the frames checked at 92.5, 101 and 107 s",
+   "resolved": true
   },
   {
    "t": 126.0,
-   "what": "The lantern floats below the woman's raised empty hand (all London cart shots, 28-180 s)",
-   "why": "Plainly unsupported and very bright, so the eye goes straight to it",
-   "resolved": false
+   "what": "Lantern floated below an empty hand",
+   "why": "Was unsupported; now held by a handle",
+   "resolved": true
   },
   {
    "t": 740.0,
-   "what": "Antenna mast breaks up and its cross-bars vanish and return between 737 and 740 s",
-   "why": "Visible glitch in the shot that sets up the final answer",
-   "resolved": false
+   "what": "Antenna mast broke up and cross-bars vanished",
+   "why": "Was a visible glitch; now complete",
+   "resolved": true
+  },
+  {
+   "t": 435.5,
+   "what": "Scar on the Neanderthal's face reads as loose strips or worms stuck on the skin, one beside the nose (close-up about 433-437 s, again 447-452 s)",
+   "why": "New. Broken-looking face in a tight close-up at the emotional centre of the chapter | Third pass: seen fixed.",
+   "resolved": true
+  },
+  {
+   "t": 461.5,
+   "what": "The seated man's nose tears off his face and floats in front of it, with jagged edges (about 460-463 s)",
+   "why": "New. Broken anatomy in profile exactly on 'They took care of him' | Third pass: seen fixed.",
+   "resolved": true
   }
  ],
- "notes": "Edge fill by mirroring and frame synthesis on thin geometry cause most of the serious faults. I infer those causes from the picture; I did not read the build code."
+ "notes": "Fifth, focused pass: only the walkers, the chest shots and their dissolves were rechecked. Sound not judged."
 }

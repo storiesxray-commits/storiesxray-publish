@@ -58,7 +58,7 @@ def street():
             if not hasattr(fr,'b'): fr.b={}
             b=fr.b.setdefault(e.name,e.location.y); e.location.y=b+d*v*t
         for e,v,p,dr,y in W_:
-            for c,sc in zip(sorted(e.children,key=lambda o:o['i']),sorted(WK[v][(p+int(round(t*12)))%NP].children,key=lambda o:o['i'])): c.data=sc.data
+            for c,sc in zip(sorted(e.children,key=lambda o:o['i']),sorted(WK[v][(p-int(round(t*12)))%NP].children,key=lambda o:o['i'])): c.data=sc.data
             e.location.y=y+dr*1.25*t
         C.location.y=-2.5+.5*t
     return fr
@@ -158,7 +158,7 @@ def sick():
     import bmesh
     for o in B.children:      # arms and legs would only push through the blanket; every cut edge lies under it
         if o.type!='MESH': continue
-        bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z<z-.66 or (abs(v.co.x)>.165 and v.co.z<z-.245)],context='VERTS'); bm.to_mesh(o.data); bm.free()
+        bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z<z-.30],context='VERTS'); bm.to_mesh(o.data); bm.free()
     B.rotation_euler=(-math.pi/2,0,0); B.location=(-.45,2.58-z,.735)
     # the father, from behind, hand on the rail
     D=person(lambda a:(rot(a,'spine05','x',7),rot(a,'neck01','x',22),limb(a,'L',34,6,8),limb(a,'R',34,4,8)),top=(.028,.026,.030),pants=(.025,.024,.028),skirt=(.028,.026,.030),skirtlen=.14,seed=15,age=.72,skin=(.60,.40,.31),hair=(.05,.04,.035),shoes=(.01,.01,.01)); D.location=(.62,1.25,0); D.rotation_euler[2]=-2.05

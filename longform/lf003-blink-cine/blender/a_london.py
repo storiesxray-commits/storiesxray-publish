@@ -61,10 +61,11 @@ def mourn(a): limb(a,'L',38,40,105); limb(a,'R',38,36,110); rot(a,'neck01','x',2
 NP=14
 def gait(base,k,am):
     def f(a):
-        base(a); s_=math.sin(2*math.pi*k/NP); c_=math.cos(2*math.pi*k/NP); leg(a,'L',24*s_*am,max(0,-c_)*38*am); leg(a,'R',-24*s_*am,max(0,c_)*38*am)
+        base(a); s_=math.sin(2*math.pi*k/NP); c_=math.cos(2*math.pi*k/NP); leg(a,'L',stride(2*math.pi*k/NP,17)*am,max(0,-c_)*38*am); leg(a,'R',stride(2*math.pi*k/NP+math.pi,17)*am,max(0,c_)*38*am)
     return f
 def carry(a): rot(a,'spine05','x',14); limb(a,'L',28,-22,12); limb(a,'R',28,-22,12); rot(a,'neck01','x',10)
-def lant(a): limb(a,'L',34,8,10); limb(a,'R',8,64,26); rot(a,'neck01','x',10)
+from people import fist
+def lant(a): limb(a,'L',34,8,10); limb(a,'R',26,50,34); fist(a,'R'); rot(a,'neck01','x',10)
 AA=[person(gait(carry,k,1.),top=(.075,.055,.04),skirt=(.075,.055,.04),skirtlen=.30,pants=(.05,.04,.03),hood=(.06,.045,.035),seed=61,skin=(.55,.34,.25),shoes=(.03,.02,.015)) for k in range(NP)]
 BB=[person(gait(lant,k,1.),top=(.13,.07,.04),skirt=(.13,.07,.04),skirtlen=.5,hood=(.10,.06,.04),seed=62,skin=(.55,.34,.25),shoes=(.03,.02,.015)) for k in range(NP)]
 CC=person(mourn,male=0.,top=(.20,.17,.13),skirt=(.20,.17,.13),skirtlen=.58,hood=(.30,.27,.22),seed=63,skin=(.6,.38,.28),shoes=(.03,.02,.015)); CC.location=(2.15,9.0,0); CC.rotation_euler[2]=-1.0
@@ -73,6 +74,11 @@ D[0].location=(-1.2,24,0); D[1].location=(1.1,33,0); D[1].rotation_euler[2]=3.1
 for e in AA+BB: e.location=(0,-300,0)
 A=copies(AA[0],(.35,6.4,0)); B=copies(BB[0],(-1.35,7.0,0),.12)
 LAN=box((-1.62,6.42,1.12),(.14,.14,.24),mat('lan',(0,0,0),1.,Emission_Color=(1,.5,.14,1),Emission_Strength=9.),0,.02); LL=light((-1.62,6.30,1.12),26,(1,.5,.18),.06)
+_cu=bpy.data.curves.new('hnd','CURVE'); _cu.dimensions='3D'; _cu.bevel_depth=.006; _sp=_cu.splines.new('POLY'); _pt=[(-.065,0,.12),(-.055,0,.19),(-.02,0,.235),(.02,0,.235),(.055,0,.19),(.065,0,.12)]; _sp.points.add(len(_pt)-1); [setattr(a,'co',(*b,1)) for a,b in zip(_sp.points,_pt)]; _im=mat('irn',(.05,.045,.04),.5,Metallic=1.); _cu.materials.append(_im); _h=bpy.data.objects.new('hnd',_cu); link(_h); _h.parent=LAN
+for _z in(-.125,.125): _b=box((0,0,0),(.165,.165,.02),_im,0,.004); _b.parent=LAN; _b.location=(0,0,_z)
+def palm(e):
+    b=next(o for o in e.children if o.name.startswith('body')); P=np.array([v.co[:] for v in b.data.vertices]); P=P[(P[:,2]>.55)]; tip=P[P[:,0].argmin()] if P[:,0].min()<-.45 else P[(P[:,0]<-.12)][P[(P[:,0]<-.12)][:,1].argmin()]; d=np.linalg.norm(P-tip,axis=1); return Vector(P[d<.10].mean(0))
+PM=[palm(e) for e in BB]; print('palms',[tuple(round(q,2) for q in p) for p in PM[:3]])
 world([(0,(.004,.006,.01)),(.5,(.055,.075,.115)),(.56,(.028,.042,.078)),(1,(.004,.008,.02))],1.,[((.10,1,.55),(.25,.32,.45),60)],1.)
 m=light((3.,70,60),42000,(.45,.6,1.),6.); 
 f=light((0,-1.5,5.5),70,(.35,.5,.95),3.,(0,8,.5),'AREA'); f.visible_camera=False
@@ -83,9 +89,9 @@ BC=CT.location.copy()
 def frame(t):
     mv=-.85*t
     for e,src,x,y in((A,AA,.35,6.4),(B,BB,-1.35,7.0)):
-        k=int(round(t*12))%NP
+        k=-int(round(t*12))%NP
         for c,sc in zip(sorted(e.children,key=lambda o:o['i']),sorted(src[k].children,key=lambda o:o['i'])): c.data=sc.data
         e.location=(x,y+mv,0)
-    CT.location=BC+Vector((.012*math.sin(t*9),mv,.012*math.sin(t*13))); LAN.location=(-1.62+.05*math.sin(t*5.5),6.42+mv,1.12); LL.location=(LAN.location.x,6.30+mv,1.12); LL.data.energy=26*(1+.12*math.sin(t*23)+.08*math.sin(t*37))
+    CT.location=BC+Vector((.012*math.sin(t*9),mv,.012*math.sin(t*13))); kk=-int(round(t*12))%NP; pw=Vector((-1.35,7.0+mv,0))+Matrix.Rotation(.12,3,'Z')@PM[kk]; LAN.location=pw+Vector((.012*math.sin(t*5.5),0,-.225)); LAN.rotation_euler=(0,.10*math.sin(t*5.5),0); LL.location=LAN.location+Vector((0,-.13,0)); LL.data.energy=26*(1+.12*math.sin(t*23)+.08*math.sin(t*37))
     for i,(q,p) in enumerate(TL): q.data.energy=p*(1+.16*math.sin(t*19+i*2)+.10*math.sin(t*31+i*5)+.06*math.sin(t*47+i))
     C.location=(-.55+.04*t,-.6+.30*t,1.55); C.rotation_euler=(Vector((.12,12,2.35-.05*t))-C.location).to_track_quat('-Z','Y').to_euler()

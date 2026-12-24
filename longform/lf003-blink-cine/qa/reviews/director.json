@@ -2,38 +2,37 @@
  "role": "director",
  "sha256": "PENDING",
  "evidence": [
-  "1.0 s: the eye with the bedroom reflected in the iris is a strong, clear first image",
-  "199-206 s: shields cover the belts, so the comb the viewer is told to look for cannot be seen",
-  "513-518 s: 'runs backward' is spoken over a still pond and grazing dinosaurs",
-  "539-547 s: a wall of water covers the dinosaurs, then the next shot shows them standing and grazing",
-  "574-606 s: the millipede, with head and antennae, is centred from the first swamp frame",
-  "745-752 s: return to the TV and the 1% static answer pays off the opening question well",
-  "102-109 s: the same sickroom set-up is held through several reframings",
-  "799-802 s: closing the eye is a satisfying last image"
+  "256-268 s: feet no longer stutter over the coin clue, but they skate on the slab",
+  "785-789 and 796-799 s: plain sweater lets the hand on the chest lead the picture near the ending",
+  "511.5-516 s: lead dinosaur keeps its head up through the quake lines; it now reads as alert (earlier pass, not rechecked)",
+  "513-516 s: the second dinosaur's beak rests against the lead one's chest (earlier pass, not rechecked)",
+  "542-547.5 s: lead dinosaur starts the wave shot head down, then lifts its head and stands still; it now reads as noticing (earlier pass, not rechecked)",
+  "603-609.5 s: the log fades to grey and the millipede shows through it in the same place; the reveal is clearer (earlier pass, not rechecked)",
+  "609 s: it still reads as a dissolve between two objects, not a log that moves (earlier pass, not rechecked)"
  ],
  "scores": {
-  "composition": 61,
-  "retention": 74
+  "composition": 65,
+  "retention": 80
  },
  "vetoes": [
   {
-   "t": 514.0,
-   "what": "'The river stops and runs backward' is spoken over a pond with no visible reversal in the sampled frames",
-   "why": "Wrong picture for one of the key events of the chapter",
-   "resolved": false
+   "t": 516.0,
+   "what": "'The river stops and runs backward' over a pond with no visible reversal",
+   "why": "Was: wrong picture for the words. Now floating debris reverses direction",
+   "resolved": true
   },
   {
-   "t": 546.0,
-   "what": "Dinosaurs stand and graze unharmed right after the wave has covered them",
-   "why": "The voice says the water buries everything; the next picture contradicts it",
-   "resolved": false
+   "t": 547.8,
+   "what": "Dinosaurs grazing unharmed right after the wave",
+   "why": "Was: picture contradicted the voice. Now the impact globe",
+   "resolved": true
   },
   {
-   "t": 574.0,
-   "what": "The 'hidden' animal is an obvious giant millipede in the centre of the frame for the whole scene",
-   "why": "The game says 'you haven't noticed it yet' and 'the log?'; nothing in the picture reads as a log, so the puzzle fails",
-   "resolved": false
+   "t": 574.8,
+   "what": "'Hidden' millipede in plain sight",
+   "why": "Was: puzzle failed. Now a log until the reveal",
+   "resolved": true
   }
  ],
- "notes": "Premise, guessing game and TV payoff are strong. Weakest stretches: 88-118 s (foot/sickroom reuse), 474-518 s (same grazing loop) and 574-622 s (two set-ups). Sound was not judged."
+ "notes": "Fifth, focused pass: only the walkers, the chest shots and their dissolves were rechecked. Sound not judged."
 }

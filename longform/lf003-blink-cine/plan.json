@@ -2122,9 +2122,9 @@
     "Who built this?"
    ],
    "beat": false,
-   "speed": 0.5099325159205367,
+   "speed": 0.973291512213662,
    "render": {
-    "have": 44,
+    "have": 83,
     "want": 44
    }
   },
@@ -2152,9 +2152,9 @@
     "100+ coins"
    ],
    "beat": false,
-   "speed": 0.5099325159205367,
+   "speed": 0.973291512213662,
    "render": {
-    "have": 44,
+    "have": 83,
     "want": 44
    }
   },
@@ -2299,9 +2299,9 @@
    "lids": [],
    "title": [],
    "beat": false,
-   "speed": 0.5099325159205367,
+   "speed": 0.973291512213662,
    "render": {
-    "have": 44,
+    "have": 83,
     "want": 44
    }
   },
@@ -3405,10 +3405,10 @@
    "purpose": "reveal",
    "lens_mm": 38,
    "framing": {
-    "zoom": 1.35,
+    "zoom": 1.1,
     "centre": [
-     -0.12,
-     -0.02
+     -0.03,
+     0
     ]
    },
    "camera": "slow push",
@@ -4182,7 +4182,8 @@
    "render": {
     "have": 30,
     "want": 30
-   }
+   },
+   "restarts": []
   },
   {
    "id": 151,
@@ -4303,16 +4304,16 @@
    "purpose": "reveal",
    "lens_mm": null,
    "framing": {
-    "zoom": 1.0,
+    "zoom": 1.42,
     "centre": [
      0,
-     0
+     -0.035
     ]
    },
    "camera": "camera moves inside the 3D scene",
    "curve": "constant slow drift",
    "transition": "dissolve",
-   "dissolve_f": 8,
+   "dissolve_f": 23,
    "lids": [],
    "title": [],
    "beat": false,
@@ -4841,7 +4842,7 @@
    "dissolve_f": 8,
    "lids": [],
    "title": [
-    "20× closer"
+    "Up to 20× closer"
    ],
    "beat": false
   },
@@ -6203,7 +6204,7 @@
    "beat": false
   },
   {
-   "t0": 546.7284999999998,
+   "t0": 546.0284999999999,
    "t1": 547.7844999999999,
    "text": "30 minutes",
    "box": [
@@ -6345,11 +6346,11 @@
   {
    "t0": 690.6839999999999,
    "t1": 693.0509999999998,
-   "text": "20× closer",
+   "text": "Up to 20× closer",
    "box": [
-    0.3119791666666667,
+    0.21067708333333335,
     0.7789814814814815,
-    0.6880208333333333,
+    0.7893229166666667,
     0.9410185185185185
    ],
    "card": false,
@@ -7742,8 +7743,8 @@
   },
   {
    "sentence": "14.16",
-   "text": "Spring, about 1,900 miles (Tanis to Chicxulub, great circle 1,886 miles) from the impact, 7+ mile asteroid",
-   "source": "https://www.cbc.ca/news/science/dinosaurs-doom-1.6362645",
+   "text": "Spring, about 1,900 miles from the impact (computed 1,886 miles, Tanis to Chicxulub), 7+ mile asteroid",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6486721",
    "status": "documented"
   },
   {

@@ -2,31 +2,31 @@
  "role": "camera",
  "sha256": "PENDING",
  "evidence": [
-  "28-34 s: gentle push into sets, stable",
-  "64-68 s: reframing to the left goes past the rendered image and exposes mirrored fill",
-  "326-330 s: reframing exposes a mirrored mammoth",
-  "197.5 s: dissolve overlays warriors on the ship and reads as a muddle for a moment",
-  "432-435 s: move to the missing forearm is well motivated but crops the face",
-  "510-518 s: move towards the river does not show any reversed flow",
-  "740 s: low angle on the antenna is a good idea",
-  "plan.json: 147 of 205 transitions are dissolves"
+  "255.9, 268, 286 and 288.7 s: dissolves around the walkers are clean",
+  "785.1, 788.6, 796.3 and 799.4 s: dissolves around the chest shots are clean",
+  "786.7-787.7 s: push on the chest is smooth",
+  "463.3-463.7 s: flying logo pieces are no longer cut at the left (earlier pass, not rechecked)",
+  "463.9-464.2 s: the faint outer ring is still cut flat along the top; very hard to see (earlier pass, not rechecked)",
+  "456.8-463.2 s: feeding push is gentler and no longer breaks the face (earlier pass, not rechecked)",
+  "554-569 s: mammal close-up holds up at the end of the push (earlier pass, not rechecked)",
+  "585.7-586.3 s: cut to the arm is clean over a short dissolve (earlier pass, not rechecked)"
  ],
  "scores": {
-  "camera": 71
+  "camera": 78
  },
  "vetoes": [
   {
    "t": 66.0,
-   "what": "Mirrored building, awning and floating lamp fragments at the left edge until about 69 s",
-   "why": "Impossible kaleidoscope geometry at the first stop of the journey",
-   "resolved": false
+   "what": "Mirrored building and lamp fragments at the left edge",
+   "why": "Was impossible geometry; now clean at 66.5 and 69 s and in a burst",
+   "resolved": true
   },
   {
    "t": 328.0,
-   "what": "The lead mammoth is joined to its own mirror image at the left edge until about 331 s",
-   "why": "Looks like a two-bodied animal during the biggest reveal of the chapter",
-   "resolved": false
+   "what": "Lead mammoth joined to its own mirror image",
+   "why": "Was a two-bodied animal; now clean at 328-332 s and in a burst",
+   "resolved": true
   }
  ],
- "notes": "Movement is smooth, but it is mostly a slow push. Reframing must stay inside rendered pixels."
+ "notes": "Fifth, focused pass: only the walkers, the chest shots and their dissolves were rechecked. Sound not judged."
 }

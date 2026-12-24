@@ -89,7 +89,7 @@ def plain(mode='walk'):
         NP=14; WK=[]
         for k in range(NP):
             q=2*math.pi*k/NP
-            def p(a,q=q): s_=math.sin(q); rot(a,'spine05','x',7); limb(a,'L',34,-14*s_,24); limb(a,'R',38,26,78); rot(a,'lowerarm01.R','z',62); fist(a,'R',26); leg(a,'L',31*s_,max(0,-math.cos(q))*46); leg(a,'R',-31*s_,max(0,math.cos(q))*46)
+            def p(a,q=q): s_=math.sin(q); rot(a,'spine05','x',7); limb(a,'L',34,-14*s_,24); limb(a,'R',38,26,78); rot(a,'lowerarm01.R','z',62); fist(a,'R',26); leg(a,'L',stride(q,31),max(0,-math.cos(q))*46); leg(a,'R',stride(q+math.pi,31),max(0,math.cos(q))*46)
             W=person(p,male=0.,top=hide_,skirt=hide_,skirtlen=.30,wild=2600,hair=(.03,.02,.015),seed=201,skin=(.40,.22,.13),age=.42,sleeve=.3,sub=0)
             def c(a): limb(a,'L',10,50,30); limb(a,'R',24,30,40); leg(a,'L',62,60); leg(a,'R',50,50); rot(a,'spine05','x',6)
             if k==0: K=person(c,top=(.24,.15,.09),skirt=(.24,.15,.09),skirtlen=.2,hair=(.015,.010,.008),seed=202,skin=(.40,.22,.13),age=.12,sub=0,sleeve=.4); K.location=(0,-700,0)
@@ -100,7 +100,7 @@ def plain(mode='walk'):
         C=cam((1.2,-.8,1.25),(-1.,9,1.3),62,4.,6.)
         rz=.55
         def fr(t):
-            k=int(round(t*12))%NP; src=sorted(WK[k].children,key=lambda o:o['i'])
+            k=-int(round(t*12))%NP; src=sorted(WK[k].children,key=lambda o:o['i'])
             for a,b in zip(sorted(E.children,key=lambda o:o['i']),src): a.data=b.data; a.matrix_local=b.matrix_local
             x,y=1.9-math.sin(-rz)*0-1.55*t*math.sin(rz)*1.,8.2-1.55*t*math.cos(rz); x=2.6-1.55*t*math.sin(rz); E.location=(x,y,gz(x,y)-.085); E.rotation_euler[2]=-rz; C.location=(.9-.25*t,-.8,1.2); C.rotation_euler=(Vector((x*.8,y,1.12))-C.location).to_track_quat('-Z','Y').to_euler(); C.data.dof.focus_distance=(Vector((x,y,1.2))-C.location).length
         return fr
@@ -185,14 +185,11 @@ def cave(mode='wide'):
     cut_arm.y=-.36
     M=man(sit(26,22,64,1)); cut_arm(M)
     if mode=='man':
-        irs=[o for o in M.children if o.name.startswith('iris')]; blind=min(irs,key=lambda o:sum(v.co.x for v in o.data.vertices)); blind.data=blind.data.copy(); blind.data.materials.clear(); blind.data.materials.append(mat('cloud',(.55,.56,.54),.35,Subsurface_Weight=.4))
+        irs=[o for o in M.children if o.name.startswith('iris')]; blind=max(irs,key=lambda o:sum(v.co.x for v in o.data.vertices)/len(o.data.vertices)); blind.data=blind.data.copy(); blind.data.materials.clear(); blind.data.materials.append(mat('cloud',(.55,.56,.54),.35,Subsurface_Weight=.4))
         c_=sum((v.co for v in blind.data.vertices),Vector())/len(blind.data.vertices); sc_=mat('scar',(.60,.34,.25),.5,Subsurface_Weight=.5)
         import mathutils
         b_=next(o for o in M.children if o.name.startswith('body')); kd=mathutils.kdtree.KDTree(len(b_.data.vertices)); [kd.insert(v.co,v.index) for v in b_.data.vertices]; kd.balance()
-        for dx,z0,z1,r_ in((.004,.040,.014,.0010),(-.007,-.012,-.036,.0011),(.012,-.014,-.028,.0008)):
-            pts=[]
-            for q in range(7): u_=q/6; p_=c_+Vector((dx+.007*u_,-.012,z0+(z1-z0)*u_)); co,ix,_d=kd.find(p_); pts.append(tuple(co+b_.data.vertices[ix].normal*.0006))
-            v_,f_=loft(pts,[r_*.5]+[r_]*5+[r_*.4],8); q_=mesh('scar',v_,f_,sc_); q_.parent=M
+        pass     # the clouded eye tells it; modelled scars looked like strips stuck to the face
     if mode in('wide','feed'):
         M.location=(-1.55,3.6,-.44); M.rotation_euler[2]=1.0; sph(.42,(-1.75,3.75,.12),rk,(1.2,1,.62))
         o1=person(sit(40,44),male=0.,top=T[1],skirt=T[1],skirtlen=.36,wild=3600,beard=0,hair=(.10,.05,.03),seed=302,skin=skn); o1.location=(1.9,4.2,-.40); o1.rotation_euler[2]=-1.0; o2=person(sit(30,50),top=T[2],skirt=T[2],skirtlen=.3,wild=3600,beard=1800,hair=(.13,.06,.03),seed=303,skin=skn); o2.location=(.75,4.75,-.40); o2.rotation_euler[2]=-.1; o3=person(sit(40,40),top=T[1],skirt=T[1],skirtlen=.3,wild=3600,beard=0,hair=(.12,.06,.03),seed=304,age=.16,skin=skn); o3.location=(1.45,4.65,-.14); o3.rotation_euler[2]=-.5

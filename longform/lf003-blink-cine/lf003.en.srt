@@ -158,11 +158,11 @@ The most powerful man in America
 couldn't buy what your pharmacy sells
 
 37
-00:01:51,536 --> 00:01:52,349
+00:01:51,536 --> 00:01:52,436
 today.
 
 38
-00:01:52,369 --> 00:01:54,432
+00:01:52,817 --> 00:01:54,432
 So... the shoes.
 
 39
@@ -208,7 +208,7 @@ You know the one. Where is he?
 Right behind me?
 
 49
-00:02:22,426 --> 00:02:26,926
+00:02:22,616 --> 00:02:26,926
 Nowhere. That costume won't exist
 for almost three hundred years.
 
@@ -232,12 +232,12 @@ than two centuries away.
 So people die without ever knowing why.
 
 54
-00:02:43,409 --> 00:02:47,889
+00:02:43,409 --> 00:02:47,959
 The cemeteries fill up so fast
 that London opens new ground.
 
 55
-00:02:47,909 --> 00:02:52,161
+00:02:47,979 --> 00:02:52,161
 Archaeologists dug one up. More
 than seven hundred people.
 
@@ -276,11 +276,11 @@ Is that a sail?
 Count them.
 
 64
-00:03:13,169 --> 00:03:17,924
+00:03:13,489 --> 00:03:17,939
 Two. Four. Oh, no.
 
 65
-00:03:17,944 --> 00:03:22,686
+00:03:17,974 --> 00:03:22,686
 Vikings. And here's your question. One
 of those men has something hanging
 
@@ -334,11 +334,11 @@ English women liked them way too much.
 So the scary guys are cleaner than my ex?
 
 77
-00:03:55,915 --> 00:03:59,260
+00:03:55,915 --> 00:03:59,317
 They also have axes. And they've seen you!
 
 78
-00:03:59,280 --> 00:04:00,277
+00:03:59,337 --> 00:04:00,277
 Blink!
 
 79
@@ -357,12 +357,12 @@ Somewhere in a crowd like this
 one walked a man named Jesus.
 
 82
-00:04:13,626 --> 00:04:16,908
+00:04:13,626 --> 00:04:17,036
 But the secret isn't in the
 crowd. It's under your feet.
 
 83
-00:04:16,928 --> 00:04:20,076
+00:04:17,241 --> 00:04:20,076
 Question: who built this street?
 
 84
@@ -384,7 +384,7 @@ The newest ones were from
 around the year thirty-one.
 
 88
-00:04:31,096 --> 00:04:34,039
+00:04:31,279 --> 00:04:34,039
 So who was in charge in thirty-one?
 
 89
@@ -413,11 +413,11 @@ the road the pilgrims walked on.
 Keep going. Blink.
 
 95
-00:04:52,733 --> 00:04:55,966
+00:04:52,733 --> 00:04:56,023
 Giza, Egypt. Forty-five hundred years ago.
 
 96
-00:04:55,986 --> 00:04:58,263
+00:04:56,408 --> 00:04:58,263
 Cover your eyes!
 
 97
@@ -439,21 +439,21 @@ be taller for thirty-eight hundred
 years.
 
 101
-00:05:09,572 --> 00:05:13,472
+00:05:09,652 --> 00:05:13,472
 Now, your question. While
 these men pull that block...
 
 102
-00:05:13,492 --> 00:05:16,212
+00:05:13,492 --> 00:05:16,323
 which of these is still
 alive somewhere on Earth?
 
 103
-00:05:16,232 --> 00:05:19,142
+00:05:16,343 --> 00:05:19,142
 Dinosaurs? Or woolly mammoths?
 
 104
-00:05:19,317 --> 00:05:23,082
+00:05:19,667 --> 00:05:23,082
 Neither! Mammoths are ice age.
 
 105
@@ -493,7 +493,7 @@ Don't move. Just look at the ground,
 and tell me what happened here.
 
 113
-00:05:49,821 --> 00:05:53,048
+00:05:50,058 --> 00:05:53,048
 Footprints. Somebody was in a hurry.
 
 114
@@ -506,16 +506,16 @@ walking fast on slippery mud.
 What else?
 
 116
-00:05:59,240 --> 00:06:03,743
+00:06:00,063 --> 00:06:03,743
 There's... a second set. They're tiny.
 
 117
-00:06:03,833 --> 00:06:07,137
+00:06:03,833 --> 00:06:07,148
 A toddler. She was carrying
 the child on her hip.
 
 118
-00:06:07,157 --> 00:06:11,193
+00:06:07,168 --> 00:06:11,193
 Here, she slipped. Here, she put
 the child down for a second.
 
@@ -586,12 +586,12 @@ The mud doesn't say.
 Blink.
 
 134
-00:06:50,892 --> 00:06:55,645
+00:06:50,892 --> 00:06:55,657
 Fifty thousand years ago.
 Mountains, in what's now Iraq.
 
 135
-00:06:55,665 --> 00:06:59,542
+00:06:55,677 --> 00:06:59,542
 There's a fire in that
 cave, and people around it.
 
@@ -600,7 +600,7 @@ cave, and people around it.
 Finally. People.
 
 137
-00:07:00,973 --> 00:07:06,237
+00:07:01,815 --> 00:07:06,237
 Almost. They're Neanderthals.
 Another kind of human.
 
@@ -609,7 +609,7 @@ Another kind of human.
 So here's the question: are you in danger?
 
 139
-00:07:09,687 --> 00:07:10,857
+00:07:09,737 --> 00:07:10,857
 Obviously!
 
 140
@@ -640,12 +640,12 @@ He lived like that for years.
 Out here? How?
 
 146
-00:07:32,063 --> 00:07:35,574
+00:07:32,167 --> 00:07:35,647
 Many scientists think he
 couldn't have done it alone.
 
 147
-00:07:35,594 --> 00:07:41,067
+00:07:35,667 --> 00:07:41,067
 Somebody brought him food. Somebody
 walked slower, so he could keep
 
@@ -658,16 +658,16 @@ up.
 They took care of him.
 
 150
-00:07:43,366 --> 00:07:47,842
+00:07:43,406 --> 00:07:47,936
 This is Stories X-Ray,
 where we X-ray everything.
 
 151
-00:07:47,862 --> 00:07:49,536
+00:07:47,966 --> 00:07:49,536
 Even time.
 
 152
-00:07:49,796 --> 00:07:53,396
+00:07:49,901 --> 00:07:53,396
 Now hold on to something.
 The next blink...
 
@@ -676,11 +676,11 @@ The next blink...
 is sixty-six million years.
 
 154
-00:07:57,831 --> 00:08:02,411
+00:07:58,319 --> 00:08:02,414
 North Dakota. Sixty-six million years ago.
 
 155
-00:08:02,431 --> 00:08:07,744
+00:08:02,444 --> 00:08:07,744
 It's spring. The river is full of
 fish, and something the size of a
 
@@ -731,11 +731,11 @@ Then the river stops.
 ... And runs backward.
 
 166
-00:08:39,547 --> 00:08:40,355
+00:08:39,547 --> 00:08:40,447
 Is that rain?
 
 167
-00:08:40,375 --> 00:08:47,107
+00:08:40,479 --> 00:08:47,107
 That isn't water. It's glass. Rock
 that melted in the impact, flew up
 
@@ -745,7 +745,7 @@ into space, and is falling
 back down as tiny beads.
 
 169
-00:08:51,659 --> 00:08:56,479
+00:08:51,764 --> 00:08:56,479
 How do we know? The fish.
 They were breathing it in.
 
@@ -769,11 +769,11 @@ Three out of every four species on
 Earth are finished.
 
 174
-00:09:12,762 --> 00:09:13,987
+00:09:12,762 --> 00:09:14,002
 Get me out of here!
 
 175
-00:09:14,007 --> 00:09:17,937
+00:09:14,682 --> 00:09:17,937
 Wait. Look down. In that hole.
 
 176
@@ -801,7 +801,7 @@ A swamp, close to the equator.
 Three hundred million years ago.
 
 181
-00:09:40,245 --> 00:09:45,402
+00:09:40,482 --> 00:09:45,402
 No birds. Not one flower,
 anywhere on the planet.
 
@@ -823,16 +823,16 @@ are more than two feet across.
 Get it off!
 
 186
-00:09:55,809 --> 00:09:58,061
+00:09:55,839 --> 00:09:58,219
 That's not the one I'd worry about.
 
 187
-00:09:58,081 --> 00:10:02,829
+00:09:58,264 --> 00:10:02,949
 Something else in this picture is
 alive, and you haven't noticed it
 
 188
-00:10:02,849 --> 00:10:05,579
+00:10:02,969 --> 00:10:05,579
 yet. You have three seconds.
 
 189
@@ -853,12 +853,12 @@ grow as long as a small car.
 Why is everything so big?
 
 193
-00:10:17,819 --> 00:10:22,108
+00:10:17,864 --> 00:10:22,269
 One theory is the air. It
 had more oxygen than yours.
 
 194
-00:10:22,128 --> 00:10:24,894
+00:10:22,349 --> 00:10:24,894
 Scientists still argue about it.
 
 195
@@ -866,11 +866,11 @@ Scientists still argue about it.
 Great! I'm blinking!
 
 196
-00:10:28,309 --> 00:10:30,492
+00:10:28,432 --> 00:10:30,492
 Hello? ... Hello?
 
 197
-00:10:30,752 --> 00:10:36,263
+00:10:31,423 --> 00:10:36,263
 Nobody's coming. Planet Earth,
 seven hundred million years ago.
 
@@ -889,15 +889,15 @@ fifty-six million years.
 Maybe with a few thaws.
 
 201
-00:10:46,985 --> 00:10:51,448
+00:10:47,523 --> 00:10:51,448
 So, question. Is anything here alive?
 
 202
-00:10:51,623 --> 00:10:54,460
+00:10:52,375 --> 00:10:54,460
 No. Nothing could be.
 
 203
-00:10:54,550 --> 00:11:00,130
+00:10:54,782 --> 00:11:00,130
 Look inside the ice. In a crack,
 in a little pool of meltwater...
 
@@ -914,12 +914,12 @@ How do you know it survived?
 Because you're here.
 
 207
-00:11:09,838 --> 00:11:14,426
+00:11:09,846 --> 00:11:14,456
 Four and a half billion years
 ago. Planet Earth, brand new.
 
 208
-00:11:14,446 --> 00:11:16,696
+00:11:14,601 --> 00:11:16,696
 Don't breathe.
 
 209
@@ -936,7 +936,7 @@ Mars just crashed into it.
 Now look up. What is that?
 
 212
-00:11:25,278 --> 00:11:28,141
+00:11:25,461 --> 00:11:28,141
 Is that... the Moon?
 
 213
@@ -959,33 +959,33 @@ inch and a half a year.
 It's still leaving tonight.
 
 217
-00:11:40,531 --> 00:11:44,251
+00:11:41,116 --> 00:11:44,321
 One more stop. The one I promised you.
 
 218
-00:11:44,271 --> 00:11:45,601
+00:11:44,661 --> 00:11:45,601
 Blink.
 
 219
-00:11:47,371 --> 00:11:50,177
+00:11:47,371 --> 00:11:50,189
 Thirteen point eight billion years ago.
 
 220
-00:11:50,197 --> 00:11:55,234
+00:11:50,209 --> 00:11:55,234
 There's no Earth. No
 Sun. Not a single star.
 
 221
-00:11:55,324 --> 00:11:58,022
+00:11:55,492 --> 00:11:58,022
 Then why is it so bright?
 
 222
-00:11:58,112 --> 00:12:01,250
+00:11:58,112 --> 00:12:01,272
 Because the whole universe
 is a glowing fog.
 
 223
-00:12:01,270 --> 00:12:06,068
+00:12:01,292 --> 00:12:06,068
 Light is trapped inside it, bouncing
 around, for three hundred and eighty
 
@@ -1003,7 +1003,7 @@ the first time ever...
 light gets out.
 
 227
-00:12:15,412 --> 00:12:19,120
+00:12:15,580 --> 00:12:19,120
 That light is still
 traveling. It's everywhere.
 
@@ -1012,7 +1012,7 @@ traveling. It's everywhere.
 And you've already seen it.
 
 229
-00:12:21,085 --> 00:12:25,179
+00:12:21,229 --> 00:12:25,179
 Remember what I asked you?
 Something in your bedroom.
 
@@ -1025,7 +1025,7 @@ Something in your bedroom.
 The TV.
 
 232
-00:12:28,524 --> 00:12:35,251
+00:12:28,809 --> 00:12:35,251
 The static. On an old TV, about one
 percent of that snow is the first
 
@@ -1039,11 +1039,11 @@ landing on your antenna.
 It was there the whole time.
 
 235
-00:12:41,232 --> 00:12:43,922
+00:12:41,657 --> 00:12:43,922
 There's one blink left.
 
 236
-00:12:44,012 --> 00:12:45,862
+00:12:44,042 --> 00:12:45,862
 What's behind it?
 
 237
@@ -1065,7 +1065,7 @@ And if I blink?
 Let's find out.
 
 241
-00:13:00,602 --> 00:13:02,900
+00:13:01,090 --> 00:13:02,900
 Open your eyes.
 
 242
@@ -1073,12 +1073,12 @@ Open your eyes.
 I'm home.
 
 243
-00:13:05,100 --> 00:13:09,700
+00:13:05,100 --> 00:13:09,745
 Put a hand on your chest. Most of
 the atoms in there are hydrogen.
 
 244
-00:13:09,720 --> 00:13:14,170
+00:13:09,765 --> 00:13:14,170
 And that hydrogen was made in the
 first minutes after the Big Bang.
 

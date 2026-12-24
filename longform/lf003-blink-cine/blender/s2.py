@@ -83,7 +83,7 @@ def warriors():
     gf=lambda x,y:.18*fbm(x*.2,y*.2,5)-.03*np.maximum(0,y-14)**.9; gz=lambda x,y:float(gf(np.array([[x]]),np.array([[y]]))[0,0]); terrain('g',-60,60,-6,90,300,gf,sand); mesh('w',[(-600,22,-.25),(600,22,-.25),(600,900,-.25),(-600,900,-.25)],[(0,1,2,3)],sea,False)
     NP=14; hairs=[(.36,.17,.05),(.12,.06,.03),(.50,.30,.13)]
     def gait(k):
-        def f(a): q=2*math.pi*k/NP; s_=math.sin(q); limb(a,'L',28,20,70); limb(a,'R',26,30-10*s_,60); leg(a,'L',30*s_,max(0,-math.cos(q))*42); leg(a,'R',-30*s_,max(0,math.cos(q))*42); rot(a,'spine05','x',6)
+        def f(a): q=2*math.pi*k/NP; s_=math.sin(q); limb(a,'L',28,20,70); limb(a,'R',26,30-10*s_,60); leg(a,'L',stride(q,24),max(0,-math.cos(q))*42); leg(a,'R',stride(q+math.pi,24),max(0,math.cos(q))*42); rot(a,'spine05','x',6)
         return f
     WK=[]
     for v in range(3):
@@ -114,7 +114,7 @@ def warriors():
     world([(0,(.05,.06,.07)),(.5,(.62,.52,.42)),(.54,(.46,.44,.42)),(.66,(.20,.24,.29)),(1,(.05,.07,.10))],.95,[((-.15,1,.12),(1.6,1.0,.55),50)]); sun((80,0,188),2.6,(1,.74,.52),.03); f=light((-3,-3,4),160,(.75,.85,1),2.5,(0,7,1),'AREA'); fogify(34,(.55,.46,.37),5,.95); C=cam((.25,.4,1.35),(-.1,8,1.42),34,4.,5.)
     def fr(t):
         for e,v,p,y in W:
-            for c,sc in zip(sorted(e.children,key=lambda o:o['i']),sorted(WK[v][(p+int(round(t*12)))%NP].children,key=lambda o:o['i'])): c.data=sc.data; c.matrix_local=sc.matrix_local.copy()
+            for c,sc in zip(sorted(e.children,key=lambda o:o['i']),sorted(WK[v][(p-int(round(t*12)))%NP].children,key=lambda o:o['i'])): c.data=sc.data; c.matrix_local=sc.matrix_local.copy()
             e.location.y=y-1.15*t; e.location.z=gz(e.location.x,e.location.y)-.012
         C.location.y=.4-.35*t
     return fr
@@ -200,7 +200,7 @@ def temple():
     for i in range(16): box((-18.5+i*2.47,130,Z+42.4),(1.2,.6,1.4),gd)
     cols=[(.52,.44,.32),(.34,.14,.08),(.15,.20,.26),(.42,.36,.20),(.60,.55,.46),(.22,.13,.20)]; NP=14; WK=[]
     for v in range(4):
-        WK.append([person(walk(2*math.pi*k/NP,33,18),male=0. if v%2 else 1.,top=cols[v],skirt=cols[v],skirtlen=.52,hood=cols[(v+3)%6] if v!=2 else None,long=(v==2),seed=160+v,skin=(.42,.25,.16),shoes=(.10,.06,.03),sub=0) for k in range(NP)])
+        WK.append([person(walk(2*math.pi*k/NP,33,18,16.),male=0. if v%2 else 1.,top=cols[v],skirt=cols[v],skirtlen=.52,hood=cols[(v+3)%6] if v!=2 else None,long=(v==2),seed=160+v,skin=(.42,.25,.16),shoes=(.10,.06,.03),sub=0) for k in range(NP)])
     for q in WK:
         for e in q: ground_lock(e,True); e.location=(0,-700,0)
     W=[]
@@ -211,7 +211,7 @@ def temple():
     world([(0,(.4,.3,.2)),(.5,(.95,.76,.52)),(.55,(.62,.66,.64)),(.68,(.24,.42,.62)),(1,(.07,.20,.44))],.85,[((-.5,1,.5),(1.3,.95,.55),25)]); sun((52,0,-32),5.2,(1,.82,.58),.01); fogify(210,(.86,.70,.50),12,.75); C=cam((.2,-.8,2.05),(.0,40,10.2),27)
     def fr(t):
         for e,v,p,y,sp in W:
-            for c,sc in zip(sorted(e.children,key=lambda o:o['i']),sorted(WK[v][(p+int(round(t*12)))%NP].children,key=lambda o:o['i'])): c.data=sc.data
+            for c,sc in zip(sorted(e.children,key=lambda o:o['i']),sorted(WK[v][(p-int(round(t*12)))%NP].children,key=lambda o:o['i'])): c.data=sc.data
             y2=y+sp*t; q=(y2-3)/1.35; k=math.floor(q); u=q-k; e.location.y=y2; e.location.z=max(0,k)*.17+(.17*min(1,max(0,(u-.72)/.28)) if k>=0 else 0)
         C.location=(.2,-.8+.5*t,2.05+.05*t)
     return fr
@@ -228,17 +228,17 @@ def under(anim=''):
     if not anim:
         for j,(x,y,p) in enumerate(((-1.7,.55,.8),(-.55,1.0,2.4),(.5,.45,3.9),(1.55,.9,5.2),(2.5,.6,1.4),(-2.7,1.1,4.4))): e=person(walk(p,33,18),male=j%2,top=cols[j%4],skirt=cols[j%4],skirtlen=.50,seed=170+j,skin=(.42,.25,.16),shoes=(.13,.07,.035),sub=1); e.location=(x,y,0); e.rotation_euler[2]=math.pi/2
     else:
-        NP=16; WK=[[person(walk(2*math.pi*k/NP,33,18),male=v%2,top=cols[v],skirt=cols[v],skirtlen=.50,seed=170+v,skin=(.42,.25,.16),shoes=(.13,.07,.035),sub=0 if v==3 else 1) for k in range(NP)] for v in range(4)]
+        NP=16; HP=float(__import__('os').environ.get('UH','0')); print('PHASE',HP); WK=[[person(walk(2*math.pi*(k+HP)/NP,33,18),male=v%2,top=cols[v],skirt=cols[v],skirtlen=.50,seed=170+v,skin=(.42,.25,.16),shoes=(.13,.07,.035),sub=0 if v==3 else 1) for k in range(NP)] for v in range(4)]
         for q in WK:
             for e in q: ground_lock(e,True); e.location=(0,-700,0)
         W=[]
-        for j,(x,y,p) in enumerate(((-1.7,.55,3),(-.55,1.0,7),(.5,.45,11),(1.55,.9,1),(2.5,.6,5),(-2.7,1.1,13),(-3.7,.5,9),(-4.8,.95,2),(-5.8,.55,6),(3.5,1.05,12))): v=j%4; W.append((copies(WK[v][0],(x,y,0),math.pi/2),v,p,x))
+        for j,(x,y,p) in enumerate(((-1.7,.55,3),(-.55,1.0,7),(.5,.45,11),(1.55,.9,1),(2.5,.6,5),(-2.7,1.1,13),(-3.7,.5,9),(-4.8,.95,2),(-5.8,.55,6),(3.5,1.05,12),(-6.9,1.0,10),(-7.8,.5,3),(-8.9,.9,14),(-9.9,.55,8),(-11.0,1.,1),(-12.1,.5,11))): v=j%4; W.append((copies(WK[v][0],(x,y,0),math.pi/2),v,p,x))
     world([(0,(.2,.15,.1)),(.5,(.9,.72,.5)),(1,(.4,.5,.6))],.7); sun((44,0,-30),4.,(1,.82,.58),.02); light((-1.2,-1.6,-.2),46,(1,.75,.45),.3,(0,0,-.5),'AREA'); light((1.6,-1.4,-.9),18,(1,.62,.3),.4,(0,0,-.6),'AREA'); C=cam((0,-2.75,-.18),(0,0,-.12),30,8.,2.7)
     if anim:
         def fr(t):
             for e,v,p,x in W:
-                for c,sc in zip(sorted(e.children,key=lambda o:o['i']),sorted(WK[v][(p+int(round(t*12)))%NP].children,key=lambda o:o['i'])): c.data=sc.data
-                e.location.x=x+.95*t
+                for c,sc in zip(sorted(e.children,key=lambda o:o['i']),sorted(WK[v][(p-int(round(t*12-HP))-(1 if HP else 0))%NP].children,key=lambda o:o['i'])): c.data=sc.data
+                e.location.x=x+1.25*t
             C.location=(-.10+.07*t,-2.75+.03*t,-.18)
         return fr
 def coin():

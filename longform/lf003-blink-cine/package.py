@@ -7,7 +7,8 @@ for (c,s),(p,sp) in U.POS.items():
     g=[]
     for i,q in enumerate(U.TM[c][s-1]['words']):
         if q['w'].startswith('['): continue
-        g.append((q['w'],U.w(c,s,i),U.w(c,s,i)+(q['e']-q['s'])/sp)); n=len(' '.join(x[0] for x in g))
+        st=U.w(c,s,i)+max(0,(q['e']-q['s'])/sp-.42-.045*len(q['w']))      # the aligner sometimes adds the pause before a word to the word
+        g.append((q['w'],st,U.w(c,s,i)+(q['e']-q['s'])/sp)); n=len(' '.join(x[0] for x in g))
         if n>66 or (q['w'][-1] in '.?!' and n>34): cues.append(g); g=[]
     if g: cues.append(g)
 L=[]

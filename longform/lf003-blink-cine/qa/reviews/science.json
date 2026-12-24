@@ -2,36 +2,27 @@
  "role": "science",
  "sha256": "PENDING",
  "evidence": [
-  "8:19 (499 s): '2,200 miles' is wrong. Computed great circle Bowman ND to Chicxulub = 3,028 km / 1,882 mi; 2,200 mi = 3,500 km, about 17% too far. DePalma 2019 (PMC6486721) uses about 3,050 km [K].",
-  "6:14-6:27: 'Why the hurry? / Turn around / giant sloth' implies the sloth caused the hurry. The sloth tracks were laid over hers after she had passed [K]; the reason for the hurry is unknown.",
-  "1:11-1:54: 'cars or a new pair of shoes? ... The shoes' is false as a general risk, and 'new' shoes was not confirmed by a targeted search. Blister, tennis, age 16 and death about a week later (30 June to 7 July 1924) agree [K].",
-  "5:13-5:27: 'Dinosaurs? Or mammoths?' treats dinosaurs as the wrong answer. AMNH and the Australian Museum present birds as living dinosaurs.",
-  "7:04: 'can barely see out of one eye' is stated as fact; the orbital injury makes impaired sight probable [K]. Age, right arm and healing are acceptable; the arm shown is the right one.",
-  "11:27: 'about twenty times closer' is the top of the range. Computed: 3 Earth radii = 20x, 5 radii = 12x.",
-  "11:32-11:37: 1.5 inches a year is today's rate; 'ever since' makes it sound constant.",
-  "12:08-12:14: a star field appears as the fog clears, against the narration 'not a single star' (11:49). First stars came roughly 100+ million years later [K].",
-  "8:18-8:24 and 8:42: the impact globe shows present-day continents for 66 million years ago.",
-  "9:00-9:14: the wave covers the dinosaurs, then they stand grazing unharmed from 9:06.",
-  "2:22: beak costume 1619 minus 1349 = 270 years; 'almost three hundred' is right.",
-  "2:36: microscope about 1590, 241 years later; right. 2:47: East Smithfield 700+ and layers; right [K].",
-  "3:39: chronicler is John of Wallingford, 13th century; 'writing centuries later' is right [K].",
-  "4:20-4:46: coins, date and disagreement are handled fairly. The coin is shown gold-coloured; these were bronze [K].",
-  "4:59-5:08: about 2560 BC to Lincoln Cathedral about AD 1311 is about 3,870 years; right. 5:31 mammoths outlasted Khufu by centuries; right [K].",
-  "6:14: 1.5 km = 0.93 mile; 'almost a mile' is right. 'More than ten thousand years ago' is safe.",
-  "9:38-10:14: no flowers or birds at 300 Ma, wings over 2 ft, Arthropleura about 2.6-2.7 m: acceptable [K].",
-  "10:39: Sturtian about 717-661 Ma = 56 million years, and 700 Ma falls inside it; right.",
-  "12:00 380,000 years, 12:27 about 1% of static, 13:04 most atoms hydrogen (about 62% by number), 13:08 first minutes: acceptable [K]."
+  "8:22 (502-506 s): line now 'About nineteen hundred miles from here', title '1,900 miles away'. Computed 1,882 mi. Veto fixed, seen in captions, plan and frames 503.5/505.",
+  "1:15 (75 s): 'Which one of these killed the president's son? ... cars... or a pair of shoes?' No false general risk, no unsupported 'new'. Accurate and answered at 1:51.",
+  "6:16-6:31: 'Nobody knows. But after she passed... something found her trail.' Order and unknown motive are now right.",
+  "7:10 (431 s): 'probably blind in one eye, or close to it' has the needed caution. NEW picture error 432-451 s: the scarred eye is on the viewer's left, his RIGHT eye. Shanidar 1's crushed orbit is the LEFT one [K]. The missing right arm is on the correct side.",
+  "11:31 (690 s): 'up to twenty times closer' and 'These days, about an inch and a half a year' are right. The title at 690.7-693.1 still says '20x closer', without 'up to'.",
+  "12:08-12:15 (728-735 s): fog clears to a plain orange glow in frames taken every second; no stars. Fixed. Stars appear at 736 s over 'That light is still traveling' (today), which is fine.",
+  "9:07-9:13 (547-553 s): globe and eye replace the unharmed dinosaurs after the wave. Fixed.",
+  "description: notes on birds as dinosaurs, Moon rate and modern coastlines are present and right.",
+  "claims.json 14.16: 1,900 miles is still sourced to CBC, which was the source of the old 2,200 figure; should cite PMC6486721.",
+  "4:28-4:44: the coin still looks gold; the real ones were bronze [K]. Minor."
  ],
  "scores": {
-  "accuracy": 84
+  "accuracy": 93
  },
  "vetoes": [
   {
    "t": 499.0,
-   "what": "'Twenty-two hundred miles from here' and the title '2,200 miles away' (500.5 s)",
-   "why": "The distance is about 1,900 miles (computed 1,882 mi; about 3,050 km in the site paper). Wrong number, both spoken and on screen.",
-   "resolved": false
+   "what": "'Twenty-two hundred miles from here' and the title '2,200 miles away'",
+   "why": "Distance is about 1,900 miles. Now corrected in voice line (captions) and title.",
+   "resolved": true
   }
  ],
- "notes": "WebSearch returned only page titles and links, no page text, and WebFetch was not allowed. Judgements marked [K] rest on the auditor's own knowledge plus a located source, not on text read in this review. 11 of 14 searches used."
+ "notes": "Second review, no web access used. [K] = auditor's own knowledge, not text read in either review. The re-recorded words were checked in captions and plan; nobody listened to the audio."
 }

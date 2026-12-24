@@ -2,19 +2,17 @@
  "role": "art",
  "sha256": "PENDING",
  "evidence": [
-  "28.5 s: London street, wet cobbles and lamps: best-lit set",
-  "190 s: ships in haze have real scale",
-  "317 s: pyramid reflected in the iris is a memorable image",
-  "354 s: mountains are one flat dark block behind the mother",
-  "412 s: cave mouth is a flat yellow disc with no interior",
-  "431 s: hair is sparse wire around a bald centre, plain young human face, not Neanderthal",
-  "531 s: fish gill is a red glossy rectangle",
-  "654 s: ice crevasse has convincing colour depth"
+  "786.5 and 797.5 s: blue and warm light now reads as light, not as stains",
+  "131 and 143.5 s: London is now clean and is the best set in the film (earlier pass, not rechecked)",
+  "435.5 s: the man's face is now readable and sympathetic (earlier pass, not rechecked)",
+  "520 and 529 s: red sky and silhouettes are strong (earlier pass, not rechecked)",
+  "576-608 s: log still nearly black with a saw-tooth outline (earlier pass, not rechecked)",
+  "729-734 s: plain blurred disc (earlier pass, not rechecked)"
  ],
  "scores": {
-  "lighting": 60,
+  "lighting": 63,
   "originality": 17
  },
  "vetoes": [],
- "notes": "Strong light in London, ships, dinosaurs and ice; dull or flat in the cave exterior and White Sands walk."
+ "notes": "Fifth, focused pass: only the walkers, the chest shots and their dissolves were rechecked. Sound not judged."
 }

@@ -130,9 +130,13 @@ def copies(e,loc,rz=0,sc=1.):
     for c in e.children:
         k=c.copy(); link(k); k.parent=n; k['i']=c.get('i',0)
     return n
-def walk(ph,arm=33,swing=25):
+def stride(p,A):
+    """leg angle: during contact (straight knee, cos(p)>0) the foot moves at constant speed, like the ground under a walking body. Cycles are PLAYED WITH FALLING PHASE: the bent leg is the one that swings forward"""
+    p=(p+math.pi/2)%(2*math.pi)-math.pi/2
+    return math.degrees(math.asin(p/(math.pi/2)*math.sin(math.radians(A)))) if p<=math.pi/2 else A*math.sin(p)
+def walk(ph,arm=33,swing=25,A=28.):
     def f(a):
-        s=math.sin(ph); limb(a,'L',arm,-swing*s,18); limb(a,'R',arm,swing*s,18); leg(a,'L',28*s,max(0,-math.cos(ph))*45); leg(a,'R',-28*s,max(0,math.cos(ph))*45)
+        s=math.sin(ph); limb(a,'L',arm,-swing*s,18); limb(a,'R',arm,swing*s,18); leg(a,'L',stride(ph,A),max(0,-math.cos(ph))*45); leg(a,'R',stride(ph+math.pi,A),max(0,math.cos(ph))*45)
     return f
 def pull(ph):
     def f(a):

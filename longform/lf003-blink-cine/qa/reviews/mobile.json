@@ -2,18 +2,16 @@
  "role": "mobile",
  "sha256": "PENDING",
  "evidence": [
-  "16 s: place and time title is large and clear",
-  "182.5 s: 1,150 counter crosses the opening lids, still readable",
-  "205.5 s: 'What is it?' sits next to the warrior's helmet, no face covered",
-  "229 s: 'Every Saturday' touches the bather's hair but not his face",
-  "547 s: '3 out of 4 species' lies across the lead dinosaur's neck and head",
-  "668 s: small 'NEWBORN EARTH' line is thin on the red background",
-  "752 s: '1% of the snow' stays readable over static",
-  "405-412 s: cave figures are tiny on a phone"
+  "788.9 s: 'Hydrogen' over the bright bubbles is readable once fully in",
+  "134 s: a lit window still touches the T of 'The plague', still readable (earlier pass, not rechecked)",
+  "267 s: '100+ coins' is clear (earlier pass, not rechecked)",
+  "546.5 and 547.5 s: '30 minutes' is complete and readable (earlier pass, not rechecked)",
+  "692.5 s: 'Up to 20x closer' is readable, with the lower part over busy lava (earlier pass, not rechecked)",
+  "594 s: '2+ feet across' is clear (earlier pass, not rechecked)"
  ],
  "scores": {
-  "mobile": 24
+  "mobile": 26
  },
  "vetoes": [],
- "notes": "Main titles read well. The small upper lines (BLINK n, place names) are too small on a phone."
+ "notes": "Fifth, focused pass: only the walkers, the chest shots and their dissolves were rechecked. Sound not judged."
 }

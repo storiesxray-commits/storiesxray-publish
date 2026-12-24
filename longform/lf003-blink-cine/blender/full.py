@@ -64,11 +64,11 @@ S(e(12,32)+JD-.25,'giza',o=0,bright=1); S(w(13,3)-.1,'giza',o=1.4); S(wd(13,3,'t
 # White Sands
 S(e(13,9)+JD-.25,'tracks'); S(w(13,11)-.1,'tracks',z=1.4,p=(-.14,.05)); S(w(13,12)-.1,'walk',o=0); S(wd(13,12,'What'),'tracks',z=1.2); S(w(13,13)-.1,'tracks',z=2.1,p=(.13,-.02)); S(w(13,14)-.1,'walk',o=.6,z=1.15); S(wd(13,14,'Here'),'slip',z=1.05); S(wd(13,14,'slipped',1,-.5),'slip'); S(wd(13,14,'put',1,-.6),'tracks',z=1.7,p=(.08,.0)); S(wd(13,14,'kept',1,-.4),'walk',o=1.8); S(w(13,15)-.1,'walk',o=2.6,z=1.2); S(w(13,16)-.1,'tracks',z=1.5,p=(.10,.02)); S(wd(13,16,'something',1,-.3),'ghost'); S(wd(13,16,'around',1,.35),'sloth',o=0,dark=1); S(w(13,17)-.1,'sloth',o=.35); S(wd(13,17,'like',1,-.1),'sloth',o=2.2,z=1.6,p=(.0,-.02)); S(wd(13,17,'mud',1,-.2),'slip',z=1.15); S(w(13,19)-.1,'alone'); S(wd(13,19,'Alone',1,-.2),'ghost'); S(w(13,20)-.1,'ghost',z=1.3); S(w(13,21)-.1,'alone',z=1.5,p=(.03,.04))
 # the cave
-S(e(13,22)+JD-.25,'out'); S(w(14,2)-.1,'wide'); S(wd(14,3,'So'),'wide',z=1.3,p=(.05,.02)); S(wd(14,5,'man',1,-.2),'man'); S(wd(14,5,'one',1,-.2),'man',z=1.9,p=(.0,-.14)); S(wd(14,5,'lower',1,-.2),'man',z=1.75,p=(-.11,.13)); S(w(14,6)-.1,'bones'); S(wd(14,6,'injuries',1,-.3),'bones',z=1.7,p=(.04,.09)); S(wd(14,6,'lived',1,-.2),'man',z=1.15); S(w(14,8)-.1,'wide',z=1.15); S(wd(14,8,'brought',1,-.2),'feed'); S(w(14,9)-.1,'feed',z=1.35,p=(-.12,-.02)); S(w(14,10)-.1,'wide',z=1.05,o=4); S(w(14,11)-.1,'eye',r='wide',z=1.4,v=.14)
+S(e(13,22)+JD-.25,'out'); S(w(14,2)-.1,'wide'); S(wd(14,3,'So'),'wide',z=1.3,p=(.05,.02)); S(wd(14,5,'man',1,-.2),'man'); S(wd(14,5,'one',1,-.2),'man',z=1.9,p=(.0,-.14)); S(wd(14,5,'lower',1,-.2),'man',z=1.75,p=(-.11,.13)); S(w(14,6)-.1,'bones'); S(wd(14,6,'injuries',1,-.3),'bones',z=1.7,p=(.04,.09)); S(wd(14,6,'lived',1,-.2),'man',z=1.15); S(w(14,8)-.1,'wide',z=1.15); S(wd(14,8,'brought',1,-.2),'feed'); S(w(14,9)-.1,'feed',z=1.10,p=(-.03,0)); S(w(14,10)-.1,'wide',z=1.05,o=4); S(w(14,11)-.1,'eye',r='wide',z=1.4,v=.14)
 # the last day
-S(e(14,11)+JD-.25,'dino',o=0); S(wd(14,12,'something',1,-.1),'dino',o=1.6,z=1.35,p=(-.12,.07)); S(w(14,14)-.1,'dino',o=2.4); S(wd(14,14,'Look'),'dino',o=3.,z=1.4,p=(.05,-.13)); S(w(14,15)-.1,'dino',o=3.6,z=1.5,p=(.05,-.14)); S(wd(14,16,'already',1,-.3),'impact'); S(wd(14,16,'rock',1,-.2),'impact',z=1.5,p=(-.05,.0)); S(wd(14,16,'not',1,-.2),'dino',o=4.2); S(w(14,17)-.1,'dino',o=.4,z=1.1,quake=1); S(wd(14,17,'river',1,-.3),'river',o=0); S(w(14,18)-.1,'rain'); S(wd(14,19,'Rock'),'impact',z=1.15,p=(-.02,.02)); S(wd(14,19,'falling',1,-.2),'rain',z=1.3,p=(0,-.05)); S(w(14,20)-.1,'fish'); S(wd(14,20,'stuck',1,-.4),'fish',z=1.9,p=(-.205,.03)); S(w(14,21)-.1,'wave'); S(wd(14,21,'Three',1,-.1),'three'); S(w(14,22)-.1,'eye',r='wave',z=1.5,v=.10); S(w(14,23)-.1,'burrow'); S(w(14,25)-.1,'burrow',z=1.35,p=(.02,.03)); S(wd(14,25,'lying',1,-.3),'bed'); S(wd(14,25,'about',1,-.2),'eye',r='bed',z=1.1,v=.08,bk=w(14,25,-1,.05))
+S(e(14,11)+JD-.25,'dino',o=0); S(wd(14,12,'something',1,-.1),'dino',o=1.6,z=1.35,p=(-.12,.07)); S(w(14,14)-.1,'dino',o=2.4); S(wd(14,14,'Look'),'dino',o=3.,z=1.4,p=(.05,-.13)); S(w(14,15)-.1,'dino',o=3.6,z=1.5,p=(.05,-.14)); S(wd(14,16,'already',1,-.3),'impact'); S(wd(14,16,'rock',1,-.2),'impact',z=1.5,p=(-.05,.0)); S(wd(14,16,'not',1,-.2),'dino',o=4.2); S(w(14,17)-.1,'dino',o=4.9,z=1.1,quake=1,creep=.04); S(wd(14,17,'river',1,-.3),'river',o=0); S(w(14,18)-.1,'rain'); S(wd(14,19,'Rock'),'impact',z=1.15,p=(-.02,.02)); S(wd(14,19,'falling',1,-.2),'rain',z=1.3,p=(0,-.05)); S(w(14,20)-.1,'fish'); S(wd(14,20,'stuck',1,-.4),'fish',z=1.9,p=(-.205,.03)); S(w(14,21)-.1,'wave'); S(wd(14,21,'Three',1,-.1),'three'); S(w(14,22)-.1,'eye',r='wave',z=1.5,v=.10); S(w(14,23)-.1,'burrow'); S(w(14,25)-.1,'burrow',z=1.35,p=(.02,.03)); S(wd(14,25,'lying',1,-.3),'bed'); S(wd(14,25,'about',1,-.2),'eye',r='bed',z=1.1,v=.08,bk=w(14,25,-1,.05))
 # the swamp
-S(e(14,25)+JD-.25,'logstill'); S(wd(15,1,'something',1,-.3),'fly',o=0); S(wd(15,1,'Not'),'logstill',z=1.5,p=(-.22,-.05)); S(w(15,3)-.1,'fly',o=.8); S(w(15,4)-.05,'fly',o=2.0,z=1.3); S(w(15,5)-.1,'logstill'); S(wd(15,5,'three',1,-.6),'logstill',z=1.12); S(w(15,7)-.1,'log',o=.5); S(w(15,9)-.1,'log',o=2.2,z=1.3,p=(.10,.03)); S(wd(15,10,'more',1,-.3),'fly',o=1.1,z=1.1); S(w(15,11)-.1,'log',o=3.0,z=1.9,p=(.22,.02))
+S(e(14,25)+JD-.25,'logstill'); S(wd(15,1,'something',1,-.3),'fly',o=.2); S(wd(15,1,'Not'),'logstill',z=1.5,p=(-.22,-.05)); S(w(15,3)-.1,'fly',o=.8); S(w(15,4)-.05,'fly',o=2.0,z=1.3); S(w(15,5)-.1,'logstill'); S(wd(15,5,'three',1,-.6),'logstill',z=1.12); S(w(15,7)-.1,'log',o=0,z=1.42,v=-.045,p=(0,-.035),dd=.95); S(w(15,9)-.1,'log',o=2.2,z=1.3,p=(.10,.03)); S(wd(15,10,'more',1,-.3),'fly',o=1.1,z=1.1); S(w(15,11)-.1,'log',o=3.0,z=1.9,p=(.22,.02))
 # the ice
 S(e(15,11)+JD-.25,'icew'); S(wd(15,13,'Planet',1,-.1),'ice'); S(wd(15,13,'close',1,-.5),'icew',z=1.25,o=3); S(wd(15,13,'fifty',1,-.9),'ice',z=1.2,o=2); S(w(15,14)-.1,'icew',z=1.6,p=(.10,.0)); S(w(15,16)-.1,'crack'); S(wd(15,16,'something',1,-.2),'cell'); S(w(15,17)-.1,'cell',z=1.3); S(w(15,18)-.1,'eye',r='cell',z=1.2,v=.12)
 # the crash
@@ -91,7 +91,7 @@ EXP=dict(logstill=1.05,sick=1.8,trench=1.9,monk=1.5,bath=1.3,beak=2.,beak0=2.,ou
 ANIM={'river','viking','giza','london','dino','street','warriors','temple','arctic','walk','sloth','log','fly','under','tennis','wave','monk','rain','fish','germs','plague','cell','impact','crash','moon','ice'}
 ONCE={'impact','crash','moon','ice'}   # one event, played once over the whole take
 LOOP=dict(monk=.80,rain=.62,fish=.55,germs=.42,plague=.42,cell=.42)   # seamless 3 s loops and the speed they play at
-SCL=dict(logstill=.22,roof=.03,coin=.004,grave=.05,comb=.02,burrow=.009,foot=.12,pills=.10,tracks=.25,slip=.25,ghost=.3,man=.13,feed=.16,bones=.2,monk=.14,chest=.25,fish=.35,cell=.4,germs=1.,plague=1.,hyd=1.2,impact=3.,ice=3.,crash=4.,moon=2.,candles=.22,under=.4,crack=.6,sick=.4,bath=.35,wide=.22,beak=.4,beak0=.6)
+SCL=dict(logstill=0.22,roof=0.03,coin=0.004,grave=0.05,comb=0.02,burrow=0.0,foot=0.12,pills=0.1,tracks=0.16,slip=0.16,ghost=0.18,man=0.06,feed=0.05,bones=0.09,monk=0.14,chest=0.0,fish=0.35,cell=0.4,germs=1.0,plague=1.0,hyd=1.2,impact=3.0,ice=3.0,crash=4.0,moon=2.0,candles=0.05,under=0.4,crack=0.6,sick=0.15,bath=0.14,wide=0.11,beak=0.14,beak0=0.14,pilate=0.12,trench=0.18,out=0.16)
 RP=lambda n:'P/'+n
 FIRE={'wide','man','feed','out','monk','bath','trench','beak','beak0','candles'}
 SP2=Dust(300,(11,7,12),11); SN=Dust(500,(16,9,16),12)
@@ -111,7 +111,7 @@ def alive(n,P_,t):
     kb='alv_'+n
     if kb not in _p or _p[kb][0] is not P_:
         b=P_.c.copy(); h,w=b.shape[:2]; yy,xx=np.mgrid[0:h,0:w].astype(np.float32); fm=None
-        if n in FIRE or n=='wide':
+        if (n in FIRE or n=='wide') and n not in('beak','beak0'):      # those streets have lit windows: glass must not wave like a flame
             hot=((b[...,0]>2.2)&(b[...,0]>b[...,2]*2.0)).astype(np.float32); hot=cv2.morphologyEx(hot,cv2.MORPH_OPEN,np.ones((3,3))); fm=cv2.GaussianBlur(cv2.dilate(hot,np.ones((9,9))),(0,0),5)
         _p[kb]=(P_,b,yy,xx,fm,[(np.exp(-(((xx/w-q[0])/q[2])**2+((yy/h-q[1])/q[3])**2)),q) for q in BREATH.get(n,[])])
     _,b,yy,xx,fm,G=_p[kb]
@@ -139,6 +139,7 @@ def frame_raw(n,k,lt,t):
         Ln=nfr(n)/12-.09; d_=max(k.get('dur',lt),.1); c=seq(n,min(Ln,lt*min(1.,Ln/d_))); z=k.get('z',1.)*(1+k.get('v',.010)*lt); return crop(c,.5+px,.5+py,z)
     if n in ANIM:
         d_=k.get('dur',lt); Ln=nfr(n)/12-.09; ra=k.get('creep') or min(speed(n),Ln/max(d_,.1)); tt=min(Ln,min(o,max(0,Ln-d_*ra))+lt*ra)   # one speed per place: nothing races, nothing drags
+        if n=='under': tt=round(min(Ln,min(o,max(0,Ln-d_))+lt)*24)/24+1e-4   # every frame is a render: real walking speed, nothing interpolated
         if n=='fly' and o>0: q=(o+lt)%2.3; tt=1.2+(q if q<1.15 else 2.3-q)   # it stays on the arm, wings moving
         base={'viking':'viking','giza':'giza','london':'london','dino':'dino'}.get(n)
         if base: c=world(n,tt)
@@ -244,11 +245,11 @@ card_(A0(12,23),4.,'JERUSALEM','2,000 YEARS AGO',.15); big_(wd(12,25,'who'),e(12
 card_(A0(12,32),4.2,'GIZA, EGYPT','4,500 YEARS AGO',.125); big_(wd(13,3,'thirty',1,-.2),e(13,3,.3),[('3,800',1),('years',0)],.105,115); big_(wd(13,4,'Dinosaurs'),e(13,5),[('Dinosaurs',0),('or',0),('mammoths?',1)],.86,105); big_(w(13,8)+.3,wd(13,8,'They'),[('Alive',1)],.13,130)
 card_(A0(13,9),4.2,'NEW MEXICO','10,000+ YEARS AGO',.15); big_(wd(13,14,'almost'),e(13,14,.2),[('Almost',0),('1 mile',1)],.14,115)
 card_(A0(13,22),4.2,'MOUNTAINS OF IRAQ','50,000 YEARS AGO',.14); big_(wd(14,3,'Neanderthals'),wd(14,3,'So'),[('Neanderthals',1)],.14,120); big_(wd(14,3,'are'),e(14,4),[('In',0),('danger?',1)],.14,120)
-card_(A0(14,11),4.4,'NORTH DAKOTA','66 MILLION YEARS AGO',.14); big_(wd(14,14,'asteroid'),e(14,15),[('Where is',0),('the asteroid?',1)],.88,105); big_(wd(14,16,'hundred',1,-.4),wd(14,16,'rock',1,-.3),[('1,900',1),('miles away',0)],.88,110); big_(wd(14,19,'glass'),wd(14,19,'Rock'),[('Glass',1)],.14,140); big_(wd(14,21,'half',1,-.2),wd(14,21,'Three'),[('30',1),('minutes',0)],.14,115); big_(wd(14,21,'Three'),e(14,21,.2),[('3',1),('out of',0),('4',1),('species',0)],.87,120)
+card_(A0(14,11),4.4,'NORTH DAKOTA','66 MILLION YEARS AGO',.14); big_(wd(14,14,'asteroid'),e(14,15),[('Where is',0),('the asteroid?',1)],.88,105); big_(wd(14,16,'hundred',1,-.4),wd(14,16,'rock',1,-.3),[('1,900',1),('miles away',0)],.88,110); big_(wd(14,19,'glass'),wd(14,19,'Rock'),[('Glass',1)],.14,140); big_(wd(14,21,'half',1,-.9),wd(14,21,'Three'),[('30',1),('minutes',0)],.14,115); big_(wd(14,21,'Three'),e(14,21,.2),[('3',1),('out of',0),('4',1),('species',0)],.87,120)
 card_(A0(14,25),4.,'A SWAMP NEAR THE EQUATOR','300 MILLION YEARS AGO',.14); big_(wd(15,3,'two',1,-.2),e(15,3,.1),[('2+ feet',1),('across',0)],.88,115)
 for i,n in enumerate('321'): big_(e(15,5,.10+i*.62),e(15,5,.10+i*.62+.60),[(n,1)],.16,190)
 card_(w(15,13,2),4.4,'PLANET EARTH','700 MILLION YEARS AGO',.84); big_(wd(15,13,'fifty',1,-.1),e(15,13),[('56 million',1),('years of ice',0)],.86,105); big_(w(15,14)+.5,e(15,15),[('Anything',0),('alive?',1)],.86,115)
-card_(A0(15,18),3.6,'NEWBORN EARTH','4.5 BILLION YEARS AGO',.50); big_(wd(15,23,'twenty',1,-.1),wd(15,23,"It's",3),[('20×',1),('closer',0)],.86,125); big_(wd(15,23,'inch',1,-.4),e(15,23),[('1.5 inches',1),('a year',0)],.86,110)
+card_(A0(15,18),3.6,'NEWBORN EARTH','4.5 BILLION YEARS AGO',.50); big_(wd(15,23,'twenty',1,-.1),wd(15,23,"It's",3),[('Up to',0),('20×',1),('closer',0)],.86,125); big_(wd(15,23,'inch',1,-.4),e(15,23),[('1.5 inches',1),('a year',0)],.86,110)
 card_(A0(15,24),4.,'THE BEGINNING','13.8 BILLION YEARS AGO',.84); big_(wd(15,27,'three',1,-.1),wd(15,27,'Then'),[('380,000',1),('years of fog',0)],.88,105); big_(wd(15,29,'Did'),e(15,30,-.3),[('Did you',0),('find it?',1)],.14,115); big_(wd(15,31,'one',1,-.1),wd(15,31,'landing',1,-.3),[('1%',1),('of the snow',0)],.5,150); big_(wd(15,40,'hydrogen',1,-.1),wd(15,40,'And'),[('Hydrogen',1)],.86,125)
 for _i,(kd,a_,b_,r_) in enumerate(TX):   # a title never hangs over the first moments of another place
     for c0,c1 in zip(C,C[1:]):
@@ -274,7 +275,7 @@ def brand(x,t):
     if _cap[0] is None: _cap[0]=cv2.VideoCapture(f'{R}/engine/blender/sting/sting_A.mp4')
     n=min(196,int(max(0,lt-.15)*60*.62)); c=_cap[0]; c.set(1,n); ok,f=c.read()
     if not ok: return x
-    z=1.+.012*lt; im=f[340:1720,:,::-1]; h=930*z; M=np.float32([[h/1380,0,W/2-540*h/1380],[0,h/1380,H*.5-h/2]]); q=cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_AREA if h<1380 else 1).astype(np.float32)/255
+    z=1.+.012*lt; im=f[340:1720,:,::-1]; fe=np.clip(np.minimum(np.arange(1080),1079-np.arange(1080))/170.,0,1)**1.3; im=(im*fe[None,:,None]).astype(np.uint8); h=930*z; M=np.float32([[h/1380,0,W/2-540*h/1380],[0,h/1380,H*.5-h/2]]); q=cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_AREA if h<1380 else 1).astype(np.float32)/255
     return 1-(1-x)*(1-q*al)
 GRD=dict(F.G)
 def grade(n):
@@ -319,6 +320,7 @@ def picture(i,t):
     return frame_raw(n,dict(k,dur=end-a+.35),t-a,t)
 def dis(i):
     """length of the dissolve into shot i"""
+    if 'dd' in C[i][2]: return C[i][2]['dd']
     if i==0 or GR[i]!=i or isjump(C[i][0]) or C[i][1] in HARD or C[i-1][1] in('black','beakout') or 'bk' in C[i-1][2]: return 0
     return .42 if C[i][1]==C[i-1][1] else .30
 def frame(t):

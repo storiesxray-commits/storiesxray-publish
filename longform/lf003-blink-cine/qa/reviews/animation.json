@@ -2,18 +2,25 @@
  "role": "animation",
  "sha256": "PENDING",
  "evidence": [
-  "82-85.5 s: tennis swing changes pose and the ball is present, but it moves slowly",
-  "199-201 s: warriors do advance with changing leg poses",
-  "352-354 s: the mother walks, but the arm carrying the toddler is raised open instead of holding the child",
-  "379-386 s: the sloth's rise is readable and one of the best actions",
-  "452-457 s: feeding pose barely changes for about five seconds",
-  "416-452 s: people around the fire hold raised open hands like mannequins",
-  "510-547 s: dinosaurs keep the same calm head cycle through quake, glass rain and wave",
-  "597-606 s: millipede hardly travels when the voice says it is walking"
+  "257.0-257.5, 264.5-265.0 and 287.0-287.5 s: leg poses now advance in order, no step back",
+  "257.0-257.2 s: planted front foot moves from x 1300 to 1225 in three frames while the body goes forward about 16 px per frame: foot skating",
+  "264.5-264.8 s: planted foot moves from x 1292 to 1158 in six frames; the slab joint moves only 11 px",
+  "511.5-516 s: dinosaurs hold heads up but stand almost still while 'the ground shakes' (earlier pass, not rechecked)",
+  "542-547.5 s: head rises as the wave comes, but no body or leg reaction (earlier pass, not rechecked)",
+  "456.8-463.2 s: feeding pose still barely changes in six seconds (earlier pass, not rechecked)",
+  "609-614 s: millipede walks across cleanly (earlier pass, not rechecked)",
+  "586-594 s: settled dragonfly beats its wings smoothly enough (earlier pass, not rechecked)"
  ],
  "scores": {
-  "animation": 70
+  "animation": 76
  },
- "vetoes": [],
- "notes": "Motion exists in nearly every shot but acting is thin; hands default to an open, raised pose."
+ "vetoes": [
+  {
+   "t": 257.0,
+   "what": "Jerusalem walkers skate: planted feet slide backward along the slab at 20-35 px per frame while the bodies move forward about 16 px per frame (255.9-268 s and 286-289 s)",
+   "why": "The legs cycle about 2.5 times too fast for the distance covered, so people seem to walk on ice. Close view of the feet, with a fixed joint beside them, for about 14 s. Measured on frames, not judged by playing the film",
+   "resolved": false
+  }
+ ],
+ "notes": "Fifth, focused pass: only the walkers, the chest shots and their dissolves were rechecked. Sound not judged."
 }

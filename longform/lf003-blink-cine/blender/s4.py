@@ -27,6 +27,7 @@ def valley(mode='rain',anim=''):
             v[:,2]=z0+((q0-k*t/P)%1.)*span+rel; RN.data.vertices.foreach_set('co',v.ravel()); RN.data.update()
             u=.5-.5*math.cos(2*math.pi*t/P); u=u*u*(3-2*u)
             if mode=='wave': u=min(1,max(0,(t-.25)/.8)); u=u*u*(3-2*u)      # it hears it, looks up, and never grazes again
+            if mode=='rain': u=.86+.14*math.cos(2*math.pi*t/P)      # heads up: they are looking at the sky
             H.data=GR[int(round(u*(len(GR)-1)))].data
             for i,o in enumerate(LO):
                 b=base[o.name]; w=2*math.pi*t/P+i*1.7; o.rotation_euler=(b[0],b[1]+.018*math.sin(w),b[2]+.05*math.sin(w+1.))
@@ -38,7 +39,7 @@ def valley(mode='rain',anim=''):
         return fr
 def fish(anim=''):
     boot(); s=scene(bounces=4); sc=mat('fish',(.20,.22,.20),.26,Metallic=.35,Coat_Weight=.6); t=sc.node_tree; L=t.links.new; tc=N(t,'ShaderNodeTexCoord'); v=N(t,'ShaderNodeTexVoronoi',Scale=70.); mp=N(t,'ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.6,1,1.1); L(tc.outputs['Object'],mp.inputs[0]); L(mp.outputs[0],v.inputs['Vector']); bp=N(t,'ShaderNodeBump',Strength=.45,Distance=.005); L(v.outputs['Distance'],bp.inputs['Height']); L(bp.outputs[0],t.nodes['Principled BSDF'].inputs['Normal']); sp=N(t,'ShaderNodeSeparateXYZ'); L(tc.outputs['Object'],sp.inputs[0]); r=ramp(t,None,[(.32,(.34,.33,.28)),(.62,(.045,.055,.05))]); mr=N(t,'ShaderNodeMapRange'); mr.inputs['From Min'].default_value=-.22; mr.inputs['From Max'].default_value=.22; L(sp.outputs['Z'],mr.inputs['Value']); L(mr.outputs[0],r.inputs['Fac']); L(r.outputs[0],t.nodes['Principled BSDF'].inputs['Base Color'])
-    gl=mat('bead',(1.,.55,.18),.03,Transmission_Weight=.5,Emission_Color=(1,.45,.12,1),Emission_Strength=1.6); gill=mat('gill',(.34,.03,.025),.35,Subsurface_Weight=.5)
+    gl=mat('bead',(1.,.55,.18),.03,Transmission_Weight=.5,Emission_Color=(1,.45,.12,1),Emission_Strength=1.6); gill=mat('gill',(.15,.028,.022),.75,Subsurface_Weight=.2)
     PD=[]
     def pad(loc,rz,sc_):   # paddlefish: long flat snout, open mouth
         P=[loft([(-1.5,0,.02),(-1.1,0,.02),(-.6,0,0),(0,0,0),(.42,0,.02),(.72,0,.05)],[(.03,.05),(.08,.11),(.13,.18),(.17,.22),(.17,.20),(.12,.11)]),loft([(.66,0,.09),(1.,0,.11),(1.4,0,.13),(1.62,0,.13)],[(.10,.05),(.085,.022),(.095,.016),(.05,.012)]),loft([(.35,0,-.10),(.62,0,-.15),(.80,0,-.13)],[(.13,.08),(.11,.035),(.07,.02)])]; o=fuse(P,'fish',sc,.018,5)
@@ -271,7 +272,14 @@ def chest(xr='0'):
     """hand on the chest, then the hydrogen inside"""
     boot(); s=scene(bounces=5); 
     if xr=='0':
-        P=person(lambda a:(limb(a,'L',30,6,6),limb(a,'R',30,29,40),rot(a,'lowerarm01.R','z',80)),top=(.16,.21,.32),pants=(.05,.06,.09),seed=12,skin=(.60,.38,.28),hair=(.03,.02,.015),sub=2,sleeve=.95); H_=max(max(q[2] for q in o.bound_box) for o in P.children); box((0,1.5,1.4),(6,.1,4),mat('wl',(.07,.09,.13),.9)); light((-1.2,-1.2,H_-.1),16,(.62,.78,1),.5,(0,0,H_-.4),'AREA'); light((1.1,-.3,H_+.1),10,(1,.60,.32),.3,(0,0,H_-.4),'AREA'); world([(0,(.01,.012,.02)),(1,(.03,.04,.07))],1.); cam((.16,-1.18,H_-.32),(-.01,0,H_-.42),52,3.2,1.05); return
+        def knit():      # a plain fine-knit sweater: the wide folds of the cloth material read as stains this close
+            for m in bpy.data.materials:
+                if not m.name.startswith('cl'): continue
+                for n in m.node_tree.nodes:
+                    if n.type=='TEX_WAVE': n.inputs['Scale'].default_value=62.; n.inputs['Distortion'].default_value=.6
+                    if n.type=='VALTORGB': n.color_ramp.elements[0].color=(.115,.15,.23,1); n.color_ramp.elements[1].color=(.17,.22,.335,1)
+                    if n.type=='BUMP': n.inputs['Strength'].default_value*=.45
+        P=person(lambda a:(limb(a,'L',30,6,6),limb(a,'R',30,29,40),rot(a,'lowerarm01.R','z',80)),top=(.16,.21,.32),pants=(.05,.06,.09),seed=12,skin=(.60,.38,.28),hair=(.03,.02,.015),sub=2,sleeve=.95); knit(); H_=max(max(q[2] for q in o.bound_box) for o in P.children); box((0,1.5,1.4),(6,.1,4),mat('wl',(.07,.09,.13),.9)); light((-1.2,-1.2,H_-.1),16,(.62,.78,1),.5,(0,0,H_-.4),'AREA'); light((1.1,-.3,H_+.1),10,(1,.60,.32),.3,(0,0,H_-.4),'AREA'); world([(0,(.01,.012,.02)),(1,(.03,.04,.07))],1.); cam((.16,-1.18,H_-.32),(-.01,0,H_-.42),52,3.2,1.05); return
     r=random.Random(6); em=lambda n,c,e:mat(n,(0,0,0),1.,Emission_Color=(*c,1),Emission_Strength=e); pr=em('p',(1,.72,.36),7.); el=em('e',(.45,.95,.88),5.); sh=mat('sh',(.9,.75,.5),.05,Transmission_Weight=1.,IOR=1.04); A=sph(.05,(0,-60,0),pr); B=sph(.017,(0,-60,0),el); C_=sph(.30,(0,-60,0),sh)
     for k in range(560):
         y=r.uniform(1.2,24); x=r.uniform(-.8,.8)*y; z=r.uniform(-.46,.46)*y; a=r.uniform(0,6.28); b=r.uniform(-1,1); c=math.sqrt(1-b*b)

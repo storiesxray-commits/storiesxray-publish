@@ -184,6 +184,14 @@
    "cause": "files named by start frame",
    "fix": "remap.py compares every property of a shot before reuse",
    "test": "remap.py"
+  },
+  {
+   "id": "E024",
+   "film": "lf003",
+   "defect": "People walked like a film played backwards: the straight leg swung forward, the bent one went back",
+   "cause": "the phase of the leg cycle was advanced instead of reversed, and the body speed was not tied to the step",
+   "fix": "stride(): constant foot speed during contact; cycles played with falling phase; stride length = body speed",
+   "test": "stance.py: the lowest foot must move back at body speed in every phase"
   }
  ]
 }

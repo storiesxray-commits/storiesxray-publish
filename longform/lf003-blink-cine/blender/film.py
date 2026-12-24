@@ -26,10 +26,12 @@ def enc(x): return (np.clip(x/(1+x),0,1)**(1/2.2)*255).astype(np.uint8)
 _fl={}
 def seq(name,t):
     """12 fps render -> 24 fps with optical flow in-betweens"""
-    n=len([q for q in os.listdir(f'/tmp/b/f/{name}') if len(q)==8]); x=min(max(t*12,0),n-1.001); i=int(x); f=x-i; a=fr(name,i)
+    n=len([q for q in os.listdir(f'/tmp/b/f/{name}') if len(q)==8]); x=min(max(t*12,0),n-1.001); i=int(x); f=x-i; G=lambda q:fr(name,q)
+    if os.path.exists(f'/tmp/b/f/{name}_h/0000.exr'): j=int(x*2); f=x*2-j; G=lambda q:fr(name,q//2) if q%2==0 else fr(name+'_h',q//2); i=j     # in-between frames rendered for fast motion
+    a=G(i)
     if f<.12: out=a
     else:
-        b=fr(name,i+1); k=(name,i)
+        b=G(i+1); k=(name,i)
         if k not in _fl:
             _fl.clear(); d=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); ga,gb=[cv2.cvtColor(enc(q),cv2.COLOR_RGB2GRAY) for q in(a,b)]; _fl[k]=(d.calc(ga,gb,None),d.calc(gb,ga,None))
         F,B=_fl[k]; h,w_=a.shape[:2]; yy,xx=np.mgrid[0:h,0:w_].astype(np.float32); A2=cv2.remap(a,xx-f*F[...,0],yy-f*F[...,1],1,borderMode=1); B2=cv2.remap(b,xx-(1-f)*B[...,0],yy-(1-f)*B[...,1],1,borderMode=1); out=A2*(1-f)+B2*f

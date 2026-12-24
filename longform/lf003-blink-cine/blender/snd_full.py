@@ -102,6 +102,7 @@ g=np.ones(N); lv=[]; seg=[]
 for (c,s) in U.POS: a,b=int(U.w(c,s)*SR),int(U.e(c,s)*SR); x=v[a:b]; x=x[np.abs(x)>.01*np.abs(v).max()] if len(x) else x; lv.append(np.sqrt((x**2).mean()) if len(x) else 1e-3); seg.append((a,b))
 md=np.median(lv)
 for l,(a,b) in zip(lv,seg): g[max(0,a-2400):b+4800]=np.clip((md/l)**.75,.6,3.2)
+g[max(0,int(U.w(11,10,-1)*SR)-2400):int(U.e(11,10)*SR)+4800]*=1.45
 g[max(0,int(U.w(13,22)*SR)-2400):int(U.e(13,22)*SR)+4800]*=1.45   # a single soft word that has to be heard
 g=signal.sosfiltfilt(signal.butter(1,8,'low',fs=SR,output='sos'),g); v=v*g; v=v/np.percentile(np.abs(v),99.97)*.66   # the take as recorded: levelled sentence by sentence, no saturation
 k_=np.hanning(int(.12*SR)); en=np.sqrt(signal.fftconvolve(v**2,k_/k_.sum(),'same').clip(0)); du=1-.74*np.clip(en/.05,0,1); du=signal.sosfiltfilt(signal.butter(2,5,'low',fs=SR,output='sos'),du); L,R_=A()
