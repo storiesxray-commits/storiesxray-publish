@@ -489,5 +489,18 @@
    "fix": "It starts on the darkest frame of the hill, gives the name while it is said and is over at 37.73, before 'look' (37.89); its circle turns into the phone."
   }
  ],
- "directed_by": "independent agent"
+ "directed_by": "independent agent",
+ "adaptation": {
+  "date": "2026-12-24",
+  "why": "Mixkit clips with a licence for monetised YouTube are fewer than expected, and one 4K series covers one actress, so the plan was adapted, same idea, same words",
+  "changes": [
+   "s03: our message floats in the room beside her face instead of an over-shoulder phone",
+   "s05: her profile at the night window instead of an apartment block time-lapse (all restricted licence)",
+   "s06: X-ray twin of the lamp-lit profile with a tracked brain, no skull",
+   "s12-s13: boulder, then the woman from behind facing the boulder on a monitor (no pad, no cable)",
+   "s16-s19: split screen of the two rocks instead of a stock person at a monitor and a pupil",
+   "s23-s26: the guesses are stones falling into the gap instead of three stock lives",
+   "s31: ends on the empty gap"
+  ]
+ }
 }

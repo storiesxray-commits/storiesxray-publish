@@ -56,6 +56,7 @@ warm = np.exp(-(((X - W * .10) / 620.) ** 2 + ((Y - H * .30) / 900.) ** 2)).asty
 for k in range(n):
     t = k / FPS; f = FR[min(len(FR) - 1, int(round((T0 * FPS) + k)))]; q = cv2.transform(B_[k][None], M)[0].astype(np.float32)
     im = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_AREA if S < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT).astype(np.float32) / 255; K = cv2.GaussianBlur(cv2.warpAffine(key(f), M, (W, H), flags=cv2.INTER_LINEAR), (0, 0), 1.1)
+    hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); ty = ((hsv[..., 1] > .42) & (((hsv[..., 0] > 150) & (hsv[..., 0] < 265)) | ((hsv[..., 0] > 38) & (hsv[..., 0] < 70)) | ((hsv[..., 0] < 8) & (hsv[..., 1] > .7))) & (K < .02)).astype(np.float32); ty = cv2.GaussianBlur(cv2.dilate(ty, np.ones((7, 7))), (0, 0), 3)[..., None]; im = im * (1 - ty) + np.clip(cv2.GaussianBlur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (0, 0), 2)[..., None] * np.array([.50, .74, 1.0], np.float32) * 1.1, 0, .9) * ty      # coloured desk toys -> wood brown
     spill = np.maximum(0, im[..., 1] - np.maximum(im[..., 0], im[..., 2])); im[..., 1] -= spill * .95
     on = 1 - sm(OFF, OFF + .42, t); P = cv2.getPerspectiveTransform(np.float32([[0, 0], [cw, 0], [cw, ch], [0, ch]]), q); s = cv2.warpPerspective(C, P, (W, H), flags=cv2.INTER_AREA).astype(np.float32) / 255
     lum = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)[..., None]; bg = (im * .62 + lum * .38); bg = np.power(np.clip(bg, 0, 1), 1.55) * np.array([.60, .60, .66]) * (.20 + 1.05 * warm[..., None] * np.array([.62, .86, 1.12]))      # the desk at night, one warm lamp on the left
