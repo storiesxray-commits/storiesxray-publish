@@ -21,6 +21,23 @@ def is_blender(vid):
     if os.path.exists(mp) and (json.load(open(mp)).get("experiment") or {}).get("blender"): return True
     return os.path.exists(sp) and any(str(s.get("source", "")).startswith("anim:") for s in json.load(open(sp))["shots"])
 
+def footage_check(vid):
+    """licensed footage (topics/REALISMO.md): every clip declared, with licence and page, and a clean tool report"""
+    v = f"{ROOT}/videos/{vid}"; fp = f"{v}/footage.json"; e = []
+    if not os.path.exists(fp): return ["footage.json_missing"] if (json.load(open(f"{v}/meta.json")).get("experiment") or {}).get("footage") else []
+    for c in json.load(open(fp)).get("clips", []):
+        i = c.get("name", "?")
+        for k in ("name", "page", "author", "license", "downloaded", "shows", "used_for"):
+            if not str(c.get(k) or "").strip(): e.append(f"{i}:{k}_missing")
+        if not str(c.get("page", "")).startswith("https://"): e.append(f"{i}:page_not_https")
+        for w in c.get("warnings") or []:
+            if w.split(":")[0] in ("soft_source", "short_source") or (c.get("xray") and w.split(":")[0] in ("body_lost", "body_jump")): e.append(f"{i}:{w.split(':')[0]}")
+    n = len({c.get("page") for c in json.load(open(fp)).get("clips", [])})
+    if n < len(json.load(open(fp)).get("clips", [])): e.append("same_source_used_twice")
+    used = {c["page"]: d for d in os.listdir(f"{ROOT}/videos") if d != vid and os.path.exists(f"{ROOT}/videos/{d}/footage.json") for c in json.load(open(f"{ROOT}/videos/{d}/footage.json")).get("clips", [])}
+    e += [f"{c['name']}:already_used_in_{used[c['page']]}" for c in json.load(open(fp)).get("clips", []) if c.get("page") in used]
+    return e
+
 def motion_gate(vid):
     """body motion + physics gate (owner 24/12/2026): every Blender Short from xr065"""
     m = re.match(r"xr(\d+)", vid); return bool(m) and int(m.group(1)) >= 65

@@ -98,13 +98,13 @@ if _n >= 61:
     # owner 24/12/2026: production is HyperFrames again. The Blender protocol (shot sheets, scene audits, 1000-point review)
     # only binds videos made of Blender shots; HyperFrames videos keep every other gate + the CRAFT section 10 reviewer.
     BL = shotplan.is_blender(VID)
-    if BL: errs += [f"shotplan:{e}" for e in shotplan.check(VID)]
+    if BL: errs.append("blender_video_rejected_by_owner_24/12(remake it in HyperFrames)")
+    errs += [f"footage:{e}" for e in shotplan.footage_check(VID)]
     _sh = json.load(open(f"{V}/hyperframes/shots.json")) if os.path.exists(f"{V}/hyperframes/shots.json") else []
     _cuts = [s["start"] for s in _sh]
     # planned transitions declared per shot ("transition": seconds of dissolve, or the brand sting clip's length)
     _win = [(s["start"], s["start"] + float(s["transition"])) for s in _sh if s.get("transition")]
     _fa = frame_audit.audit(final, _cuts, _win); errs += [f"frames:{e}" for e in _fa["fails"]]
-    if BL: errs += [f"review:{e}" for e in review_gate.check(VID)]
 fz = run("ffmpeg", "-hide_banner", "-i", final, "-vf", "freezedetect=n=0.0015:d=0.6,blackdetect=d=0.05:pix_th=0.06", "-an", "-f", "null", "-").stderr
 _fz = [x for x in re.findall(r"freeze_start: ([\d.]+)", fz) if not (MIRROR and float(x) >= VOTE_T - 0.05)]
 _bk = [x for x in re.findall(r"black_start:([\d.]+)", fz) if not (MIRROR and float(x) >= VOTE_T - 0.05)]
