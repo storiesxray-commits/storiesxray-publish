@@ -1098,13 +1098,14 @@
    "title_es": "Llorás cuando estás feliz",
    "hook": "Best day of your life. So why are you crying?",
    "first_frame": "",
-   "mechanism": "Expresiones dimorfas: una emoción positiva enorme sale con la señal de la opuesta; quienes las muestran parecen recuperar antes el equilibrio (Aragón 2015). Es una asociación, no una causa probada: decirlo",
+   "mechanism": "El llanto de alegría parece comunicar 'pausa, quiero quedarme acá' y el grito 'más, seguir' (Aragón y Bargh 2017: 91 % y 93 % eligen la foto que corresponde). Quien llora de alegría casi no reporta tristeza. Otra teoría: el momento feliz también trae lo que dolió (Vingerhoets). Sin acuerdo. CORREGIDO 24/12: la recuperación más rápida se midió con ganas de apretar bebés tiernos, no con llanto",
    "visual": "",
    "score": 94,
    "verification": "confirmada",
    "sources_checked": [
-    "https://www.psychologicalscience.org/news/releases/tears-of-joy-may-help-us-maintain-emotional-balance.html",
-    "https://www.pubmed.gov/25626441/"
+    "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf",
+    "https://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning",
+    "https://www.psychologicalscience.org/journals/psychological-science/0956797614561044/"
    ],
    "note": "Elegido por el dueño 24/12/2026, en este orden; va antes que H14 a H25. Contar lo que la ciencia sabe y decir claro lo que no.",
    "status": "claimed",

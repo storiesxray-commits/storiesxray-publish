@@ -1,0 +1,13 @@
+{
+ "render_style": "hyperframes",
+ "status": "hold",
+ "hold_reason": "IN PRODUCTION since 24/12 (H27). Script and claims done, footage shortlist in footage_candidates.json. Next: voices (XR-07, AFTER the xr065 narrator take, which goes first), then director treatment on the real timing, footage, build, qa, independent review.",
+ "title": "happy tears (working title)",
+ "experiment": {"lab_id": "H27", "footage": true, "voices": ["xr1", "xr7"]},
+ "claims_note": "MAIN STUDY: Aragon & Bargh 2017 (Cognition and Emotion). Study 2: recalled real happy events with crying; happiness strong, sadness near 'not at all'. Study 6: two headshots of tennis players at real wins (mostly one player, taken at different wins); told he 'wanted to go' 68/73 = 93% chose the aggressive face; told he 'wanted to pause, be still' 67/74 = 91% chose the sad face. The photo is a SAD FACE, not visible tears: never show it as tears running, never name the player. OTHER VIEW: Vingerhoets (BPS 2016): happy events also bring up negative feelings (reunion = how much you missed them). DO NOT SAY that happy tears make you recover sooner: Aragon et al. 2015 measured that with playful aggression toward cute babies, not with crying (the LAB card was wrong).",
+ "sources": [
+  {"url": "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf"},
+  {"url": "https://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning"},
+  {"url": "https://www.psychologicalscience.org/journals/psychological-science/0956797614561044/"}
+ ]
+}

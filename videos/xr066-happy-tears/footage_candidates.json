@@ -1,0 +1,55 @@
+{
+ "checked": "2026-12-24, 8 frames per clip viewed; all 1920x1080, real, free (flags read by tools/coverr.py). Check every frame before fixing in/out.",
+ "missing": [
+  "opener: a real person with happy tears, close (weddings, graduation, reunion)",
+  "a real roar of joy, close"
+ ],
+ "mixkit": "answered 429 on 24/12 ~16:00 Cordoba: wait at least one hour, one page at a time",
+ "clips": [
+  {
+   "page": "https://coverr.co/videos/mother-and-daughter-hugging-each-other-ge49dshhap",
+   "shows": "BEST. Tight warm hug, hand on her hair, eyes closed smile. Red balloons/hearts behind",
+   "for": "stay here / reunion / ending"
+  },
+  {
+   "page": "https://coverr.co/videos/friends-hugging-each-other-vuerle0kes",
+   "shows": "BEST. Man waits, she runs in, long hug at golden hour",
+   "for": "reunion, 'how much you missed them'"
+  },
+  {
+   "page": "https://coverr.co/videos/girl-jumping-up-and-hugging-her-boyfriend-pej7s8ei02",
+   "shows": "She jumps on him, his hands on her head",
+   "for": "big joy, 'GO'"
+  },
+  {
+   "page": "https://coverr.co/videos/tennis-player-reacts-to-winning-a-tennis-match-ouvy49ulie",
+   "shows": "Player opens her arms and laughs; no real roar; racket brand visible, crop or blur",
+   "for": "joy after a win"
+  },
+  {
+   "page": "https://coverr.co/videos/male-tennis-players-reaction-to-winning-a-tennis-match-ps9t238hvt",
+   "shows": "Weak: mostly neutral profile; look at it frame by frame before using",
+   "for": "maybe"
+  },
+  {
+   "page": "https://coverr.co/videos/couple-meeting-up-and-hugging-mewimlp43p",
+   "shows": "Good second reunion, wide, daylight",
+   "for": "airport line alternative"
+  },
+  {
+   "page": "https://coverr.co/videos/cheering-crowd-v9qvvmj7id",
+   "shows": "Has bright flashes: breaks the no-flash rule, only the calm parts",
+   "for": "maybe 'some people yell'"
+  },
+  {
+   "page": "https://coverr.co/videos/waiting-at-the-airport-5hqdtl2in6",
+   "shows": "REJECTED: face mask and covid stickers",
+   "for": "none"
+  },
+  {
+   "page": "https://coverr.co/videos/female-tennis-player-sad-after-losing-a-tennis-match-6q8biyrdbr",
+   "shows": "REJECTED: she LOST; using it as a happy win would be false",
+   "for": "none"
+  }
+ ]
+}
