@@ -31,7 +31,7 @@ def slab(name, w, h, r, z0, z1, m, loc=(0, 0, 0)):
     o = mesh(name, V, F, [m]); o.location = loc; return o
 
 def scrm(es):
-    m = glow("scr", (.006, .010, .020), 1.0 * es); b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (.001, .001, .002, 1); b.inputs["Specular IOR Level"].default_value = .55; b.inputs["Roughness"].default_value = .07; return m
+    m = glow("scr", (.006, .010, .020), 1.0 * es); b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (.001, .001, .002, 1); b.inputs["Specular IOR Level"].default_value = .34; b.inputs["Roughness"].default_value = .07; return m
 
 def phone(msg="I miss you.", seen="Seen 11:42 PM", es=1.0):
     """returns (root, dots): chat screen built from real geometry so it stays razor sharp in macro"""
@@ -69,7 +69,7 @@ def baked(name, m, loc=(0, 0, 0), scale=(1, 1, 1), rot=(0, 0, 0), thick=0.0):
     if name == "bed": sm_ = o.modifiers.new("sm", "SMOOTH"); sm_.factor = .5; sm_.iterations = 3       # cotton, not foil
     md = o.modifiers.new("s", "SUBSURF"); md.levels = md.render_levels = 1; return o, V
 
-UI_OCCLUDERS = ("body", "glassb", "screen", "coin", "sl")
+UI_OCCLUDERS = ("body", "glassb", "screen", "coin", "sl", "lbp", "gf", "cbd", "shpp")
 UI = []      # phone chat and slip texts: rendered in a separate full-resolution pass (anim.py XRB_PASS=ui), never through the denoiser
 SHEET = None
 def sheet_z(x, y, r=.05):
@@ -125,7 +125,7 @@ def phone_lights():
 def anim_bed(fps, n):
     """0-6.2: the message, Seen, the dots that come and go; the camera sinks toward the screen"""
     bedroom(); p, D = phone(es=1.0); dots(D, n, fps, .55, 2.35); p.location = (0, 0, PZ); p.rotation_euler = (0, 0, math.radians(-7)); phone_lights()
-    tgt = empty("aim"); cam = xrb.camera((0, 0, 0), tgt, lens=36, fstop=None); cam.data.dof.use_dof = True; cam.data.dof.focus_object = bpy.data.objects["seen"]; cam.data.dof.aperture_fstop = .62
+    tgt = empty("aim"); cam = xrb.camera((0, 0, 0), tgt, lens=36, fstop=None); cam.data.dof.use_dof = True; cam.data.dof.focus_object = bpy.data.objects["seen"]; cam.data.dof.aperture_fstop = 1.1
     cam_path(cam, tgt, n, fps, ((.62, -1.80, 1.46), (-.03, .24, .16)), ((-.16, -.80, 1.52), (.06, .04, .06)), t0=-2.0, t1=n / fps + 1.4); return dict(exposure=.75, bounces=4)
 
 # ------------------------------------------------------------------ the typewriter
@@ -278,7 +278,7 @@ def gauge(name, loc):
     R = empty(name, loc); bz = M("bez", (.10, .105, .115), .3, metal=1.0); K = [box("gb", (0, .28, 0), (1.9, .5, 1.62), mat("gbox", (.09, .10, .105), .5, bump=.04, bscale=80), .10), cyl("gf", (0, .02, .02), .70, .04, mat("gface", (.78, .75, .66), .6, emit=(.9, .8, .6), es=.22), rot=(math.pi / 2, 0, 0), verts=96), torus("gr", (0, 0, .02), .72, .045, bz, rot=(math.pi / 2, 0, 0), seg=96), box("gbase", (0, .28, -.93), (2.05, .62, .24), mat("gbase", (.045, .05, .055), .45, coat=.3), .05)] + [cyl("scr", (sx * .84, .02, sz * .70 + .0), .045, .03, bz, rot=(math.pi / 2, 0, 0), verts=20) for sx in (-1, 1) for sz in (-1, 1)]
     tk, rd = M("tk", (.03, .03, .03), .6), M("tkr", (.55, .03, .02), .6)
     for k in range(21): a = math.radians(210 - 12 * k); c, s = math.cos(a), math.sin(a); L_ = .13 if k % 5 == 0 else .07; K.append(rod("t", (.60 * c, -.005, .02 + .60 * s), ((.60 - L_) * c, -.005, .02 + (.60 - L_) * s), .011 if k % 5 == 0 else .006, rd if k > 14 else tk, 6))
-    K.append(text("STRESS", (0, -.004, -.30), .15, tk, F7, rot=(math.pi / 2, 0, 0)))
+    K.append(text("STRESS", (0, -.004, -.30), .15, tk, F7, rot=(math.pi / 2, 0, 0))); UI.append(K[-1])
     for o in K: o.parent = R
     N_ = empty(name + "_n"); q = rod("ndl", (0, -.03, -.10), (0, -.03, .54), .014, rd, 8); q.parent = N_; h = cyl("nh", (0, -.03, 0), .055, .04, bz, rot=(math.pi / 2, 0, 0)); h.parent = N_; N_.parent = R; N_.location = (0, 0, .02); return R, N_
 
@@ -303,7 +303,7 @@ def plate_label(s, loc, w):
     """an engraved, back-lit label on the front of a station"""
     e = empty("lab", loc); K = [slab("lbp", w, .44, .05, 0, .03, mat("lbp", (.012, .014, .016), .35, coat=.4)), text("SHOCK", (0, .125, .036), .125, glow("lbl2", MINT, 1.3), ext=.002), text(s, (0, -.065, .036), .27, glow("lbl", (.92, .95, 1.0), 1.1), ext=.004)]
     for o in K: o.parent = e
-    e.rotation_euler = (math.radians(90), 0, 0); return e
+    UI.extend(K[1:]); e.rotation_euler = (math.radians(90), 0, 0); return e
 
 def anim_lab(fps, n):
     """18.05-35.0: people wait behind the glass; left, a shock that is certain; right, a 50-50 that never lands. The needles tell which is worse."""
@@ -324,9 +324,9 @@ def anim_lab(fps, n):
     plate_label("100%", (-LX, -1.385, .24), 1.12); plate_label("50-50", (LX, -1.70, .235), 1.25)
     # the shock: two brass posts between the stations, one short blue arc on 'electric shock'
     for s_ in (-1, 1): cyl("post", (s_ * .20, .35, .50), .035, 1.0, bs, verts=24); sphere("pball", (s_ * .20, .35, 1.05), .085, bs, seg=32); cyl("pfoot", (s_ * .20, .35, .03), .11, .06, bz, verts=32)
-    am = mat("arcm", (.3, .6, 1), .5, emit=(.10, .36, 1.0), es=9); ah = mat("arch", (.1, .3, 1), .5, emit=(.05, .22, 1.0), es=2.2, alpha=.35); rq = random.Random(12); AR = []
+    am = mat("arcm", (.3, .6, 1), .5, emit=(.10, .36, 1.0), es=9); ah = mat("arch", (.1, .3, 1), .5, emit=(.05, .22, 1.0), es=1.6, alpha=.22); rq = random.Random(12); AR = []
     for k in range(6):
-        pts = [(-.13 + .26 * j / 8, .35 + (rq.uniform(-.05, .05) if 0 < j < 8 else 0), 1.08 + .30 * math.sin(math.pi * j / 8) + (rq.uniform(-.06, .06) if 0 < j < 8 else 0)) for j in range(9)]; g_ = tube("arch", pts, .045, ah); g_.visible_shadow = False; a_ = tube("arc", pts, .013, am); AR.append((a_, g_))
+        pts = [(-.13 + .26 * j / 13, .35 + (rq.uniform(-.05, .05) if 0 < j < 13 else 0), 1.08 + .24 * math.sin(math.pi * j / 13) + (rq.choice((-1, 1)) * rq.uniform(.02, .06) if 0 < j < 13 else 0)) for j in range(14)]; g_ = tube("arch", pts, .030, ah); g_.visible_shadow = False; a_ = tube("arc", pts, .007, am); AR.append((a_, g_))
     al = xrb.point((0, .05, 1.35), 0, (.25, .50, 1.0), .05, "arcl")
     for s_, x in ((-1, -LX), (1, LX)):
         tube("w", [(x - .45, -.15, .1), (x - .62, .25, .04), (x - .55, .75, .04), (x - .45, 1.10, .16)], .030, wr); tube("w2", [(x + .45, -.15, .1), (x + .58, .30, .04), (x + .55, .75, .04), (x + .45, 1.10, .16)], .030, cu)
@@ -336,6 +336,7 @@ def anim_lab(fps, n):
     for r_ in range(4):
         y_ = .19 - .17 * r_; K.append(text(f"{r_ + 1}", (-.62, y_, .0455), .075, inkm, F5)); K.append(box("ln", (.08, y_, .0450), (1.10, .006, .001), inkm, 0))
         for j in range(6): K.append(box("tkm", (-.47 + .22 * j, y_, .0450), (.006, .035, .001), inkm, 0))
+    UI.extend(o for o in K if o.type == "FONT")
     for o in K: o.parent = cb
     cb.rotation_euler = (0, 0, math.radians(7)); rod("pencil", (.95, -2.75, .055), (1.55, -3.55, .055), .045, mat("pnc", (.50, .22, .02), .4, coat=.4), 6)
     for o in bpy.context.scene.objects:
@@ -368,16 +369,16 @@ def anim_glass(fps, n):
     bedroom(); p, D = phone(es=1.0); p.location = (0, 0, PZ); phone_lights(); c = coin(r=.62); c.scale = (.34,) * 3
     dots(D, n, fps, 8.80, 10.30)
     xrb.area((-2, 2.2, 1.6), (math.radians(-60), 0, math.radians(-140)), 14, (1, .75, .45), 1.2, name="coinrim").visible_glossy = False
-    for (x, y, z), en in (((1.3, -2.1, 1.5), 60), ((-1.6, -1.2, 1.1), 26)):      # narrow beams that only find the coin
+    for (x, y, z), en in (((1.3, -2.1, 1.5), 150), ((-1.6, -1.2, 1.1), 60)):      # narrow beams that only find the coin
         d_ = Vector((-.13, -.49, PZ + .30)) - Vector((x, y, z)); L_ = xrb.spot((x, y, z), d_.to_track_quat("-Z", "Y").to_euler(), en, (1, .80, .52), 13, .9, .25, "coinkey")
-    pp = mat("slip", (.86, .78, .62), .85); ink = mat("inks", (.02, .018, .018), .8); rg = random.Random(11); G = ["they hate me", "I said too much", "they're with someone", "they told everyone", "it's over", "they're laughing", "I ruined it", "they never cared", "I'm too much", "they moved on", "was it a joke?", "they lied", "I sound needy", "never again", "they're bored of me", "it's my fault"]
-    slot = [(-.80, .46), (.80, .30), (-.84, -.16), (.86, -.26), (-.56, .98), (.60, .96), (-.72, -.66), (.70, -.82), (-.20, -1.02), (.88, .62), (-.92, .74), (.40, -1.20), (-.66, -1.22), (.92, .02), (-.90, .16), (.98, -.56)]
+    pp = mat("slip", (.86, .78, .62), .85); ink = mat("inks", (.02, .018, .018), .8); rg = random.Random(11); G = ["they hate me", "they laughed", "they forgot me", "it's over", "I'm too much", "I ruined it", "they moved on", "was it a joke?", "never again", "they lied", "it's my fault"]
+    slot = [(-.75, .58), (.75, .50), (-.79, .18), (.72, .12), (-.75, -.22), (.74, -.26), (-.36, .99), (.40, 1.00), (-.72, -.62), (.70, -.64), (.02, -1.00)]
     for i, (g, (x, y)) in enumerate(zip(G, slot)):
         s = empty("slip"); W_, H_ = .055 + .0455 * len(g), .165; cu_ = rg.uniform(.28, .42) * rg.choice((1, 1, -.35)); fz = lambda x_: cu_ * x_ * x_ - (cu_ * (W_ / 2) ** 2 if cu_ < 0 else 0)      # a strip of paper: thin, slightly curled
         N_ = 18; b = mesh("sl", [(-W_ / 2 + W_ * k / N_, yy, fz(-W_ / 2 + W_ * k / N_)) for k in range(N_ + 1) for yy in (-H_ / 2, H_ / 2)], [(2 * k, 2 * k + 2, 2 * k + 3, 2 * k + 1) for k in range(N_)], [pp], sm=True); b.modifiers.new("t", "SOLIDIFY").thickness = .002
         t_ = text(g, (0, 0, 0), .088, ink, F7); bpy.context.view_layer.update(); me_ = bpy.data.meshes.new_from_object(t_.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(t_); tx = link(bpy.data.objects.new("sltx", me_)); wd_ = max(v.co.x for v in me_.vertices) - min(v.co.x for v in me_.vertices)
         for v in me_.vertices: v.co.x *= min(1, (W_ - .06) / wd_); v.co.z = fz(v.co.x) + .0025
-        me_.materials.clear(); me_.materials.append(ink); UI.append(tx); b.parent = tx.parent = s; t0 = 3.05 + i * .30; rz = rg.uniform(-.26, .26); ph = rg.uniform(0, 6); zr = (.006 if i > 7 else 0) + max(sheet_z(x + dx * math.cos(rz), y + dx * math.sin(rz), .09) for dx in (-.33, -.16, 0, .16, .33)) + .004
+        me_.materials.clear(); me_.materials.append(ink); UI.append(tx); b.parent = tx.parent = s; t0 = 3.05 + i * .36; rz = rg.uniform(-.26, .26); ph = rg.uniform(0, 6); zr = max(sheet_z(x + dx * math.cos(rz), y + dx * math.sin(rz), .09) for dx in (-.33, -.16, 0, .16, .33)) + .004
         for f in range(0, n + 2):
             t = (f - 1) / fps - .85; u = max(0, min(1, (t - t0) / 1.7)); e = 1 - (1 - u) ** 2; q = 1 - e; go = ss(9.6 + (i % 8) * .05, 11.0 + (i % 8) * .05, t)      # they fall like paper, later blow away
             kf(s, f, location=(x + (1.5 if x >= 0 else -1.5) * q + .16 * q * math.sin(ph + u * 7) + go * go * (3.6 if x >= 0 else -3.6), y + .15 * q + .4 * go, zr + .85 * q + .9 * go), rotation_euler=(.32 * q * math.sin(u * 9 + ph) + 1.2 * go, .38 * q * math.cos(u * 8 + ph), rz + q * 1.2 + go))
@@ -385,7 +386,7 @@ def anim_glass(fps, n):
     for f in range(0, n + 2):
         t = (f - 1) / fps - .85; spin(c, f, t + 39.05, (-.13, -.49, PZ + .0835), .211, w=9.0); go = ss(9.7, 11.0, t); l = c.location.copy(); kf(c, f, location=(l.x + 3.9 * go * go, l.y + .5 * go * go, l.z + .10 * math.sin(math.pi * min(1, go * 1.6))))      # the same gust takes the coin and the guesses
         a = ss(13.75, 14.35, t); kf(bl, f, scale=(max(a, .001), max(a, .001), 1), location=(-.11, -.235, 0 if a > .01 else -.3)); em.default_value = .5 + .12 * math.sin(t * 2.6); em.keyframe_insert("default_value", frame=f)
-    tgt = empty("aim"); cam = xrb.camera((0, 0, 0), tgt, lens=36, fstop=None); cam.data.dof.use_dof = True; fo = empty("fo"); cam.data.dof.focus_object = fo; cam.data.dof.aperture_fstop = .8
+    tgt = empty("aim"); cam = xrb.camera((0, 0, 0), tgt, lens=36, fstop=None); cam.data.dof.use_dof = True; fo = empty("fo"); cam.data.dof.focus_object = fo; cam.data.dof.aperture_fstop = 1.2
     P = [((.80, -1.62, 1.58), (-.08, -.07, .12)), ((-.62, -2.05, 3.75), (0, .02, .1)), ((.02, -1.02, 1.72), (.0, .10, .08))]
     def at(t, i): return Vector(P[0][i]).lerp(Vector(P[1][i]), ease((t + 2.2) / 8.2)).lerp(Vector(P[2][i]), ease((t - 6.0) / 11.0))
     for f in range(0, n + 2): t = (f - 1) / fps - .85; kf(cam, f, location=at(t, 0)); kf(tgt, f, location=at(t, 1)); kf(fo, f, location=at(t, 1))
