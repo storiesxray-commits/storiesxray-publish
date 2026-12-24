@@ -1025,12 +1025,13 @@
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3964612"
    ],
    "note": "Es el H09 de queue_v3 (hook del dueño #09). Pedido del dueño 23/12: tema fácil, que pase mucho y de máxima importancia. Retomado 23/12 18:20: el dueño pidió seguir produciendo sin esperar orden.",
-   "status": "claimed",
+   "status": "dropped",
    "novelty": 4,
    "added_by": "dueño 23/12/2026",
    "idea_id": "I000142",
    "claimed_by": "xr062",
-   "claimed_at": "2026-12-23T20:05:00Z"
+   "claimed_at": "2026-12-23T20:05:00Z",
+   "drop_reason": "24/12 (owner): \"el video de la moto me parece que no me gusta\"; prefers everyday-life topics and things nobody can explain"
   },
   {
    "rank": 6.0,

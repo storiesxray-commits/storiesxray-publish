@@ -215,5 +215,6 @@
   "contrast": 1.05,
   "design_note": "Element for this topic: the real motorcycle left in colour inside the X-rayed traffic"
  },
- "hold_reason": "IN PRODUCTION since 24/12 04:20 Cordoba by its own session (owner confirmed live: new format, topics/REALISMO.md). Other sessions: take another video. Blender version abandoned."
+ "hold_reason": "RETIRED 24/12 (owner, live: \"el video de la moto me parece que no me gusta\"). Do not finish, publish or schedule. Reusable: hyperframes/plates.py (wall of prints, raindrop lenses, back of the eye, black wiper, removing an object from a take).",
+ "retired": true
 }
