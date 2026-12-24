@@ -105,6 +105,17 @@ if meta.get("publish_time_local") != publish_time:
 if meta.get("platforms") != ["youtube"]:
     meta["platforms"] = ["youtube"]
     json.dump(meta, open(f"{P}/metadata.json", "w"), indent=2, ensure_ascii=False)
+# Owner 24/12/2026: Instagram text is its own piece (interactive, never the YouTube text, never the same opening or shape).
+if not _mirror and int(num_id) >= 65:
+    _cap = (meta.get("caption_instagram") or "").strip()
+    _prev = []
+    for _f in sorted(glob.glob(f"{ROOT}/publish/xr*/metadata.json"))[-8:]:
+        if os.path.dirname(_f) != P: _prev.append((json.load(open(_f)).get("caption_instagram") or "").strip())
+    _open = lambda c: " ".join(_re.findall(r"[a-z0-9']+", c.lower())[:2])
+    if len(_cap) < 120 or "?" not in _cap: errs.append("instagram_caption_not_interactive")
+    if _cap and _open(_cap) in [_open(c) for c in _prev if c]: errs.append("instagram_caption_same_opening_as_recent")
+    if _cap.split("\n")[0] and _cap.split("\n")[0] in meta.get("description", ""): errs.append("instagram_caption_copies_youtube")
+    if not 2 <= _cap.count("#") <= 5: errs.append("instagram_hashtags_2_to_5")
 payload = {
     "content_id": f"xr-{num_id}", "repo_id": VID, "sha256": h.hexdigest(),
     "file_size_bytes": os.path.getsize(mp4), "duration_seconds": round(float(pr["format"]["duration"]), 3),
