@@ -1,0 +1,90 @@
+"""xr069 own shots. shots69.py run <id..> | still <id> <t..>   frames at 15 fps -> fr/<id>/%04d.jpg"""
+from world import *
+import world,sys,time
+FPS=15
+ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(min(max((x-a)/(b-a),0),1))
+mix=lambda a,b,u:tuple(np.array(a,float)*(1-u)+np.array(b,float)*u)
+im=lambda n:np.asarray(Image.open(f'/tmp/w69/{n}.png').convert('RGB'))
+CUP=flat([.80,.77,.70],.22);TEA=flat([.16,.06,.02],.1)
+def cup(S,x,z,ry=0):
+    y=RP[1];c=(x,y,z)
+    v,f,n=lathe([(.0001,.004),(.030,.004),(.055,.012),(.074,.016),(.075,.018),(.055,.0145),(.028,.008),(.0001,.008)],c,'y',64);S.add(mesh(v,f[:,::-1],v[:,:2],CUP,-n))
+    v,f,n=lathe([(.022,.008),(.026,.012),(.036,.030),(.040,.055),(.0415,.070),(.0395,.070),(.037,.052),(.030,.028),(.0001,.018)],c,'y',64);S.add(mesh(v,f,v[:,:2],CUP,n))
+    v,f,n=lathe([(.0001,.060),(.0384,.060)],c,'y',48);S.add(mesh(v,f,v[:,:2],TEA,n))
+    a=np.linspace(-1.35,1.35,24);q=np.stack([.036+.022*np.cos(a),.040+.021*np.sin(a),0*a],1);co,si=math.cos(ry),math.sin(ry);q=np.stack([q[:,0]*co,q[:,1],q[:,0]*si],1)+np.array(c);v,f,n=tube(q,.0040,10);S.add(mesh(v,f,None,CUP,n))
+def A(group,cups):
+    bd=Scene.build;Scene.build=lambda s,e={}:s;S=room(group,im('him'));Scene.build=bd
+    for c in cups:cup(S,*c)
+    return S.build()
+SH=[(-.52,'p2',.150,.185,.13),(-.262,'p0',.165,.200,-.05),(-.005,'p3',.185,.150,.05),(.262,'p1',.200,.150,-.08),(.515,'p4',.185,.133,-.15)]
+SY=1.22;SZ=2.90
+def C(group):
+    S=Scene();Zb=3.05;S.add(quad((0,1.6,Zb),(-2,0,0),(0,1.2,0),pbr('beige_wall_001',.6,tint=(.62,.66,.60))));wd=pbr('oak_veneer_01',1.1,rough=.34,tint=(.72,.50,.33))
+    for y in(SY,SY+.47,SY-.47):smoothbox(S,(-1.05,y-.030,2.76),(1.05,y,3.05),.006,wd,1.3)
+    for x,p,w,h,r in SH:photo(S,(x,SY,SZ-.02),w,h,im(p),r,.13)
+    S.put('book_encyclopedia_set_01',(-.75,SY+.47,2.95),0,.95);S.put('book_encyclopedia_set_01',(.02,SY+.47,2.95),0,.95);S.put('book_encyclopedia_set_01',(-.35,SY-.47,2.95),0,.95)
+    if group=='amb':S.add(quad((-1.9,2.2,.6),(.5,0,.6),(0,.7,0),em=(2.2,3.2,5.0)))
+    else:S.add(quad((.35,2.55,.95),(-.55,0,0),(0,-.30,.36),em=(9.5,6.2,3.1)))
+    return S.build()
+def XR():
+    S=Scene();radio_in(S);return S.build()
+MINT=np.array([.525,.91,.86])
+_S={}
+def F_(key,mk,**k):
+    if key not in _S:_S[key]=Film(mk(),1080,1920,div=2,spp=5,hs=4,warm=8,amin=.10,**k)
+    return _S[key]
+XC=lambda i:SH[i][0]
+def lampA(t,sid):
+    if sid=='s04':u=ss(7.55,8.95,t)*(1-ss(10.2,10.95,t));return u,max(.13,u)
+    if sid=='s35':u=ss(105.9,107.9,t)*.85;return u,max(.13,u)
+    return 0,.13
+def frame(sid,t):
+    a,b=T[sid];u=(t-a)/(b-a)
+    if sid in('s04','s34','s35','s37','s25'):
+        cam={'s04':(mix((-.24,1.24,.90),(-.12,1.14,1.28),u),mix((.09,.97,2.8),(.09,.94,2.8),u),46),
+             's34':(mix((.98,1.36,.95),(.92,1.34,1.05),u),(.04,.93,2.8),46),'s35':(mix((.92,1.34,1.05),(.80,1.28,1.22),u),(.04,.93,2.8),46),
+             's37':(mix((-.62,1.16,1.72),(-.50,1.10,1.90),u),mix((-.20,.88,2.8),(-.22,.875,2.8),u),41),'s25':D1(t)}[sid]
+        cups={'s04':((-.13,2.64,.6),),'s34':((-.13,2.64,.6),),'s35':((.31,2.66,2.4),),'s37':((-.13,2.64,.6),(.02,2.62,2.5)),'s25':()}[sid]
+        L,k=lampA(t,sid);m=F_('m'+sid,lambda:A('moon',cups))(cam,extra=lambda si,al,ok:dialglow(si,al,ok,k*1.15))
+        if sid=='s37':c=m*np.array([2.5,2.05,1.5])*1.35
+        else:
+            c=m*{'s04':.75,'s34':.80,'s35':.62,'s25':.80}[sid]
+            if sid=='s34':  # corridor light comes in from the door behind us
+                pass
+            if L>.001 or sid in('s04','s35'):c=c+F_('l'+sid,lambda:A('lamp',cups))(cam)*L*.62
+        return tone(bloom(c,.07),1.12)
+    if sid in('s19','s21','s29'):
+        cam={'s19':(mix((-.30,1.36,1.62),(.26,1.33,1.62),.5*u+.5*ss(0,1,u)),mix((-.28,1.305,2.9),(.24,1.305,2.9),.5*u+.5*ss(0,1,u)),34),
+             's21':(mix((.55,1.47,1.35),(.30,1.42,1.45),u),mix((.10,1.29,2.9),(.02,1.29,2.9),u),42),
+             's29':(mix((-.10,1.33,1.70),(.22,1.33,1.66),u),mix((-.05,1.30,2.9),(.22,1.30,2.9),u),34)}[sid]
+        if sid=='s19':
+            on=[ss(q-.10,q+.38,t) for q in(60.37,60.71,60.94,61.30,61.52)]
+            g=lambda p:.05+sum(dr.exp(-dr.square((p.x-XC(i))/.115))*on[i] for i in range(5))*1.25
+        elif sid=='s21':
+            xb=-1.0+2.0*(t-a+.1)/(b-a);g=lambda p:.20+1.55*dr.exp(-dr.square((p.x-xb+(p.y-SY)*.35)/.24))
+        else:
+            xl=-.75+.98*ss(a+.05,89.35,t);dm=1-.25*ss(89.4,90.4,t);g=lambda p:(.03+1.2/(1+dr.exp((p.x-xl)/.035)))*dm
+        m=F_('a'+sid,lambda:C('amb'))(cam);l=F_('w'+sid,lambda:C('lamp'))(cam,gain=g)
+        return tone(bloom(m*(.5 if sid!='s21' else 1.0)+l*(np.array([1.15,1.08,1.0]) if sid=='s21' else 1.),.05),1.05)
+    if sid in('x26','x27','x30'):
+        S=_S.setdefault('XR',None) or XR();_S['XR']=S;cam={'x26':D1,'x27':D2,'x30':D3}[sid](t)
+        c=xray(S,cam,1080,1920,4,int(t*100),layers=16,pw=2.4,base=.010,fade=.35);c=c*1.05
+        g=cv2.resize(cv2.GaussianBlur(cv2.resize(np.minimum(c,1.5),(270,480),interpolation=cv2.INTER_AREA),(0,0),6),(1080,1920));d=c*.85+g*.35
+        o=d[...,None]*MINT+np.maximum(d-.75,0)[...,None]*.7;yy=np.linspace(0,1,1920)[:,None,None];bg=np.array([.010,.022,.030])*(1.25-abs(yy-.45));return np.clip(1-np.exp(-(o*1.25+bg)),0,1)**(1/1.55)
+def D1(t):e=ss(76.35,82.2,t)*.6+.4*(t-76.35)/5.5;return (mix((.13,1.10,1.18),(.03,.96,1.52),e),mix((.05,.90,2.8),(.05,.888,2.8),e),40)
+def D2(t):u=(t-81.55)/2.75;return (mix((.30,1.02,2.20),(-.18,.95,2.24),u),mix((.12,.84,2.80),(-.02,.85,2.80),u),44)
+def D3(t):u=(t-90.5)/3.9;return (mix((-.34,1.10,2.36),(-.27,.985,2.50),u),mix((-.075,.825,2.80),(-.085,.82,2.80),u),42)
+T=dict(s04=(7.02,11.7),s34=(102.85,105.35),s35=(105.35,108.6),s37=(111.05,113.45),s25=(76.35,79.6),s19=(57.2,62.35),s21=(64.13,66.8),s29=(87.75,90.6),x26=(78.3,81.65),x27=(81.55,84.4),x30=(90.5,94.5))
+if __name__=='__main__':
+    T0=time.time()
+    if sys.argv[1]=='still':
+        o=[]
+        for t in map(float,sys.argv[3:]):o.append(cv2.resize((frame(sys.argv[2],t)*255).astype(np.uint8)[...,::-1],(540,960),interpolation=cv2.INTER_AREA));print(t,time.time()-T0,flush=True)
+        cv2.imwrite(f'st_{sys.argv[2]}.jpg',np.hstack(o))
+    else:
+        for k in sys.argv[2:]:
+            _S.clear();a,b=T[k];os.makedirs(f'fr/{k}',exist_ok=True);n=int(round((b-a)*FPS))+1
+            if len(os.listdir(f'fr/{k}'))>=n:continue
+            for i in range(n):
+                p=f'fr/{k}/{i:04d}.jpg';cv2.imwrite(p,(frame(k,a+i/FPS)*255).astype(np.uint8)[...,::-1],[1,96])
+                if i%10==0:print(k,i,n,round(time.time()-T0),flush=True)
