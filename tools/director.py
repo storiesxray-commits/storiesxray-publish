@@ -76,6 +76,8 @@ def check(vid):
             if j.get("link") not in joins.LINKS or len(str(j.get("carries") or "")) < 8: e.append(f"{s.get('id')}:join_missing(link + what survives the cut)")
         if sum((s.get("join") or {}).get("link") == "contrast" for s in S) > joins.MAX_BREAKS: e.append("too_many_hard_breaks")
     if num(vid) >= 73: e += devices_check(vid, d)
+    import creative
+    if num(vid) >= creative.FROM: e += creative.check(vid, d)   # creative + virality directors (owner 25/12/2026)
     for a, b in zip(S, S[1:]):
         if abs(float(b["t0"]) - float(a["t1"])) > .05: e.append(f"gap_or_overlap_at_{a['t1']}")
     if float(S[0]["t0"]) > .01: e.append("does_not_start_at_0")

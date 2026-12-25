@@ -61,6 +61,20 @@ NEVER THE SAME WAY OF EXPLAINING (owner 25/12/2026: think every idea to the extr
 Add to treatment.json: "devices": [{"idea": "what must be understood", "kind": "quantity|time|mechanism|comparison|emotion|other", "device": "2-5 word name of the visual form",
    "shot": id, "rejected": ["other form", "other form"], "why_best": "..."}], at least 3, all different.
 
+TWO MORE HEADS AT THE TABLE (owner 25/12/2026: "un director creativo y de viralización... no quiero que uses siempre la misma técnica, sé muy creativo"). Three different agents, in this order:
+   1) CREATIVE DIRECTOR, before you choose. Runs `python3 tools/creative.py used {ID}` and knows what is no longer available. Throws at least 6 wild ideas for THIS topic, two of them "impossible", and only then
+      brings the best one down to something we can finish perfectly. Picks the leading "technique" and 2 or 3 "trials", each in a different dimension:
+      structure (told backwards, a countdown, two lives in parallel, a trial with evidence, one night in real time, a bet with the viewer), point_of_view (the object, a cell, the message, the one who left, the clock),
+      picture_technique (cutaway, scale jump, time slice, projection on a real wall, shadow play, miniature set, light painting, folding paper, liquid, thread, sand, heat, magnetic dust), camera (one unbroken take, macro, falling,
+      orbit, locked frame where only one thing moves), editing (match cuts only, silence cut, the same shot three times with new meaning), sound (heartbeat as clock, one instrument, total silence before the fact), light_colour, text.
+      The list is a spark, not a menu: something not on it is better. Fixed, never a trial: mint line, X sting, white + light-blue captions, two clear voices, the mix limits, the truth of the facts, zero flashes, HyperFrames.
+      Strange only if it explains better. If the trick could be removed and the topic understood the same, it is decoration: drop it.
+      "creative": {"wild_ideas": [6+], "technique", "why_this_topic_needs_it", "trials": [{"dimension","what","expect": "what should change in the audience if it works"} x 2-3], "by"}
+   2) DIRECTOR (you): treatments, shots, everything else.
+   3) VIRALITY DIRECTOR, after your plan. Reads it as somebody bored at midnight with a thumb on the screen, and reads topics/EXPERIMENTS.md for what our real audience did. Attacks it; you fix it; only then it is approved.
+      Never invents figures or promises views: these are bets, and the real numbers judge them later. No bait: whatever the opening promises, the film gives.
+      "virality": {"who_shares_it","what_they_write_when_sharing": "their words","what_people_argue_about","moment_they_rewatch","opening_verdict","swipe_risks": [{"at": second,"why","fix"} x 3+, one inside the first 3 s],"by"}
+
 Be concrete enough that another person could shoot it. Never invent facts. No confirmation questions: decide.
 Write videos/{ID}/treatment.json (English): {"about", "subject", "why_this_form", "visual_idea", "opening", "spine", "treatments": [3 x {"name","idea","frame0","first_2_5s","way_in","memorable_image","ending","risk","scores":{6 keys}}],
 "chosen": name, "stolen_from_others": [], "shots": [{"id","t0","t1","words","kind","see","sound","music","transition","search","fallback","join","role","because","bank_area","earns_place"}], "mix": {"real","augmented","ours"}, "attacks": [{"problem","fix"}], "directed_by": "independent agent"}
