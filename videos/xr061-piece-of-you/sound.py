@@ -100,3 +100,5 @@ put(warm(3.0), 105.15, .014); put(cloth(.9), 105.4, .014); put(hers(2.0), 107.25
 put(warm(4.6), 108.05, .007); put(zap(.95), 108.4, .010); put(sweep(700, 300, .95), 108.4, .005); put(hers(2.0), 109.7, .032); put(sweep(300, 520, .85), 110.6, .004); put(breath(.6), 112.0, .010)
 # 36. both lights; one heartbeat; the note that opens the video
 put(warm(2.4), 113.45, .016); put(cloth(.9), 113.7, .014); put(beatm(), 114.44, .15); put(his(2.0), 114.5, .030)
+# inserts of the second cut: a mother and hers; the arms of the guard cell shut on the germ
+put(cloth(.6), 31.55, .012); put(breath(1.0), 31.6, .010); put(squash(), 53.35, .026); put(fibre(.5), 53.2, .012)

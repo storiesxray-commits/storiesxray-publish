@@ -1,9 +1,9 @@
 {
  "licence_check": "24/12/2026. Mixkit: the download button of each item page was read with tools/mixkit.py (data-license=videoFree). Coverr: flags isPremium=false and isAiGenerated=false read with tools/coverr.py. 'pending' = not read yet, not in the edit.",
  "mix": {
-  "real": 15.9,
-  "augmented": 28.8,
-  "ours": 55.3
+  "real": 17.2,
+  "augmented": 31.7,
+  "ours": 51.1
  },
  "clips": [
   {
@@ -104,8 +104,8 @@
    "license": "Coverr License (free, commercial use, no attribution; not premium, not AI: flags read on the page)",
    "downloaded": "2026-12-24",
    "shows": "the same mother smiling at her son",
-   "used_for": "s18 inside the cell",
-   "timecodes": "2.1-5.0",
+   "used_for": "s18 inside the cell, s09b",
+   "timecodes": "2.1-5.0, 0.1-1.6 (s09b)",
    "xray": false,
    "warnings": [],
    "why_this_part": "her widest smile, eyes open"
@@ -135,6 +135,21 @@
    "xray": false,
    "warnings": [],
    "why_this_part": "her lips on his cheek; the shirt print stays out of the circle"
+  },
+  {
+   "name": "mother-mouse",
+   "page": "https://archive.org/details/gov.ntis.ava20697vnb1",
+   "author": "United States Army (film PMF 5322, 1957), NTIS AVA20697VNB1",
+   "license": "Public domain (US government work; the item declares creativecommons.org/licenses/publicdomain)",
+   "downloaded": "2026-12-25",
+   "shows": "a real white mother mouse nursing her pups in wood shavings, 16 mm colour film",
+   "used_for": "s20",
+   "timecodes": "about 22:42-22:46 of the film",
+   "xray": true,
+   "warnings": [
+    "only the nursing shot is used; the surgery parts of the film are never shown"
+   ],
+   "why_this_part": "she turns her head and her eye catches the light: a living mother mouse, with her babies under her, on 'pregnant mice'; the mint cells and the heart are ours"
   }
  ]
 }

@@ -83,11 +83,11 @@ def then(src,a,d,crop,z=(1.,1.04)): return [crisp(grade(f,'then')) for f in read
 def s01():   # his kiss: the light goes from him into her on "you" (0.65) and stays when he pulls away
     A=then(KISS,2.3,2.6,(500,0,608),(1.,1.05)); H_=track(A,(960,820),130); M_=track(A,(270,880),130)
     for i,f in enumerate(A):   # his cheek -> their lips -> her cheek -> her neck, where it stays
-        t=i/FP; a=H_[i]+(-10,70); l=M_[i]+(168,55); c=M_[i]+(25,95); e=M_[i]+(-20,330); k1,k2,k3=io(.30,.72,t),io(.72,1.12,t),io(1.12,2.05,t); p=((a*(1-k1)+l*k1)*(1-k2)+c*k2)*(1-k3)+e*k3; f=light(f,p,50,1.05+.30*np.exp(-((t-.75)/.16)**2)); yield f
+        t=i/FP; a=H_[i]+(-10,70); l=M_[i]+(168,55); c=M_[i]+(25,95); e=M_[i]+(-20,330); k1,k2,k3=io(.30,.72,t),io(.72,1.12,t),io(1.12,2.05,t); p=((a*(1-k1)+l*k1)*(1-k2)+c*k2)*(1-k3)+e*k3; f=light(f,p,50,(1.05+.30*np.exp(-((t-.95)/.16)**2))*(1-.95*np.exp(-((t-.69)/.18)**4)),MI); yield f
 def s04():   # she puts the scan of him on the shelf
     A=then(ECO,20.12,2.85,lambda u:(330+190*io(.15,.95,u),0,608),(1.,1.14)); yield from A
 def s07():   # he lets go and is gone; she stays looking
-    A=then(KISS,4.85,3.55,lambda u:(980-470*io(.08,.55,u),0,608),(1.,1.06)); yield from A
+    A=then(KISS,3.60,3.55,lambda u:(610-105*io(.05,.55,u),0,608),(1.,1.06)); yield from A
 def s13():   # baby clothes kept for years: sun and night pass over them, slowly
     A=then(FOLD,3.95,3.42,(520,0,608),(1.,1.07))
     for i,f in enumerate(A):
@@ -105,7 +105,20 @@ def incell(plate,src,a,d,crop,R,z=(1.,1.06),cy=860):   # a real take living insi
     for i,(b,f) in enumerate(zip(B,A)):
         t=i/FP; q=r/R; k=1/(1+.22*np.clip(q,0,1)**3); mx=(540+(xx-540)*1.0/k*.86).astype(np.float32); my=(cy+(yy-960)/k*.86).astype(np.float32); g=cv2.remap(f,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT); m=(ss(1.0,.80,q)*float(ss(.0,.5,t)))[...,None]; tint=g.astype(np.float32)*np.float32([1.08,1.18,1.06])+np.float32([16,20,8]); o=b.astype(np.float32); sp=np.clip(o-150,0,255)*.5; o=o*(1-m*.90)+tint*m*.95+sp*m; yield np.clip(o,0,255).astype(np.uint8)
 def s18(): yield from incell(f'{FL}/s18.mp4',HAT,2.1,2.9,(485,20,560),545)
+def s09b(): yield from then(HAT,.10,1.6,(690,10,600),(1.02,1.07))   # "women who'd had sons": one of them, with hers
 def s31(): yield from incell(f'{FL}/s31.mp4',HUG,2.55,2.25,(330,0,608),490,cy=560)
+def s20():   # a real mother mouse over her pups (US Army film, 1957, public domain; cleaned and frozen to /tmp/p61/ph/mm.npy at 23.976 fps)
+    A=np.load('/tmp/p61/ph/mm.npy',mmap_mode='r')[50:]; F=[]; k=1080/548.
+    for i in range(92):   # dust: a speck lives in one frame only
+        a,b,c=[A[j].astype(np.int16) for j in(i,i+1,i+2)]; m=((np.abs(b-a).max(2)>26)&(np.abs(b-c).max(2)>26)&(np.abs(a-c).max(2)<14)).astype(np.uint8); m=cv2.dilate(m,np.ones((3,3),np.uint8))[...,None]; F.append(np.where(m,(a+c)//2,b).astype(np.uint8)[4:470,2:604])
+    v=np.clip((yy-400)/140,0,1)*np.clip((1330-yy)/140,0,1); v=(v*v*(3-2*v))[...,None]; dim=np.interp(yy[:,0],[0,330,620,1180,1500,1920],[.30,.62,1,1,.46,.30]).astype(np.float32)[:,None,None]
+    for i,f in enumerate(resample(iter(F),24000/1001,FP,int(3.35*FP))):
+        t=i/FP; z=1+.07*io(0,3.4,t); s=k*z; cx,cy=300+14*io(0,3.4,t),250; T=np.float32([[s,0,540-cx*s],[0,s,850-cy*s]]); g=cv2.warpAffine(f,T,(W,H),flags=cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REPLICATE)
+        g=cv2.addWeighted(g,1.5,cv2.GaussianBlur(g,(0,0),2.6),-.5,0); q=cv2.resize(cv2.GaussianBlur(cv2.resize(g,(270,480),interpolation=cv2.INTER_AREA),(0,0),42),(W,H)).astype(np.float32); o=g.astype(np.float32)*v+q*(1-v)
+        o=o/255; o=np.where(o>.5,.5+(o-.5)*.52,o)*np.float32([.84,.93,1.0])*dim*.92; o=np.clip(o,0,1)
+        for p,r,col,a,b in(((230,256),17,MI,1.95,.10),((256,270),20,MI,2.05,.12),((274,250),15,MI,2.12,.10),((247,238),14,MI,2.2,.12),((345,292),40,np.float32([24,70,255])/255,2.6,.22)):   # the unborn ones (mint), then her heart (red, beating)
+            x,y=(p[0]-cx)*s+540,(p[1]-cy)*s+850; G=float(ss(a-.15,a+.35,t))*(1+b*np.sin(t*(3 if r<30 else 15))); d=np.hypot(xx-x,(yy-y)*1.15)/r; M=(np.exp(-d*d*.8)*G).clip(0,1)[...,None]; o=o*(1-M*.80)+col*M*(.62+.55*o.mean(2,keepdims=True)); o=o+col*np.exp(-d*d*.10)[...,None]*(.10 if r>30 else .05)*G
+        n=np.random.default_rng(i//2).normal(0,.012,(H//2,W//2)).astype(np.float32); o=o+cv2.resize(n,(W,H))[...,None]; yield np.clip(o*255,0,255).astype(np.uint8)
 def s25():   # the scan reaches her chest, slows and gives up; she stays there, thinking, under the channel name
     A=then(THINK,11.35,6.65,lambda u:(float(lerpK([(0,1130),(.10,1240),(.24,1080),(.45,1050),(.75,1130),(1,1090)],u)[0]),0,608),(1.,1.05)); P=track(A,(560,1330),200)
     for i,f in enumerate(A):
@@ -120,7 +133,7 @@ def s36():   # the seconds before the kiss of frame 0: he comes to her, both lig
         t=i/FP; k=i-(len(A)-len(B)); f=light(f,a[i]+(25,95),46*(1+.30*np.exp(-((t-.95)/.16)**2)),.80+.50*np.exp(-((t-.95)/.18)**2)); u=ss(1.5,1.75,t)*(1-ss(1.95,2.3,t))
         if k>=0: f=light(f,b[k]+(-10,70),44,.80*u,AM); f=light(f,b[k]+(-10,70),50,1.05*ss(1.95,2.3,t),MI)
         f=light(f,a[i]+(25,95),1,0); yield f
-SH=dict(s01=(s01,2.6),s04=(s04,2.85),s07=(s07,3.55),s13=(s13,3.42),s15=(s15,2.6),s18=(s18,2.9),s25=(s25,6.65),s31=(s31,2.25),s34=(s34,2.95),s36=(s36,2.3),s02=(s02,4.6),s05r=(s05r,2.95),s11=(mom(18.15,1.35,(1.18,1.22)),1.35),s14=(mom(15.72,2.5,(1.32,1.42)),2.5),s19=(mom(12.85,2.9,(1.0,1.05)),2.9),s23=(mom(4.5,2.2,(1.22,1.28)),2.2),s29=(s29,2.1),s32=(mom(9.5,3.4,(1.10,1.20)),3.4),s35=(s35,5.45))
+SH=dict(s01=(s01,2.6),s04=(s04,2.85),s07=(s07,3.55),s13=(s13,3.42),s15=(s15,2.6),s18=(s18,2.9),s20=(s20,3.35),s09b=(s09b,1.6),s25=(s25,6.65),s31=(s31,2.25),s34=(s34,2.95),s36=(s36,2.3),s02=(s02,4.6),s05r=(s05r,2.95),s11=(mom(18.15,1.35,(1.18,1.22)),1.35),s14=(mom(1.50,2.5,(1.46,1.56),y=-200),2.5),s19=(mom(12.85,2.9,(1.0,1.05)),2.9),s23=(mom(4.5,2.2,(1.22,1.28)),2.2),s29=(s29,2.1),s32=(mom(9.5,3.4,(1.10,1.20)),3.4),s35=(s35,5.45))
 def pose(n,idx):   # body landmarks of a twin source, smoothed
     import mediapipe as mp; ps=mp.solutions.pose.Pose(model_complexity=1); o=[]; last=None
     for f in vid(f'{W0}/{n}.mp4'):

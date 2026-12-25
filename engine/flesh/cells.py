@@ -81,7 +81,7 @@ def s06(t):   # the gap breathes open (0.95), one squeezes long, springs round o
     k=io(0,3.6,t); cam=mix((-.7,.45,-14.6),(.75,.15,-10.6),k); aim=mix((-.5,.0,0),(.75,.0,0),k); spring=1+.10*np.exp(-max(t-3.25,0)*3.2)*np.sin(max(t-3.25,0)*13); return frame(t,cam,aim,.80,.10,np.linalg.norm(cam-g),.026,.55,(P,*red[1:]),[G(g,1.02,1.0,0,.4*t,st=st*spring,ax=(1,.05,0))]+[G(q,1.0,.75,0,t+i) for i,q in enumerate(more)],mode=1,gap=gap,gy=.2,gz=.10,near=1.9,clear=[(g,1.3),((0,.2,0),1.2)])
 def s33(t):   # the other way: an amber one, past a mint one
     red,P,g,st,gap=cross(t+.75,1,-1,.55,2.3); m=np.array([-3.3+.2*t,-4.6+1.1*t,.5]); P=push(P,m,1.35); cam=mix((1.1,.3,-12.4),(-.7,.25,-11.),io(-.2,2.2,t)); return frame(t+.75,cam,(-.35,.1,0),.80,.10,np.linalg.norm(cam-g),.026,.55,(P,*red[1:]),[G(g,1.02,1.05,0,.4*t,col=1,st=st,ax=(1,-.05,0)),G(m,1.0,.8,0,t)],mode=1,gap=gap,gy=.2,gz=.10,near=1.9,clear=[(g,1.3),((0,.2,0),1.2)])
-def s16(t):   # a guard cell crawls the wall, swallows a germ (2.66 = "attacks"), turns to the mint one
+def s16(t,close=None):   # a guard cell crawls the wall, swallows a germ (2.66 = "attacks"), turns to the mint one
     fl=-6.1; red=lift(vessel(t,3.2,0,.62),fl); gm=np.array([1.55-.10*ss(2.2,3.0,t),fl+.35,9.2]); x=key(t,[(0,(-3.6,)),(1.3,(-1.9,)),(2.3,(-.75,)),(3.0,(.55,)),(3.6,(.95,)),(4.3,(1.35,))])[0]; c=np.array([x,fl+.25+.10*np.sin(t*2.1),9.2]); h=np.array([1,0,.0]) if t<9 else 0
     a=ss(1.75,2.75,t); th=2.75*a; R=1.38; rad=1.12; arms=[]
     for sg in(1,-1):
@@ -89,7 +89,11 @@ def s16(t):   # a guard cell crawls the wall, swallows a germ (2.66 = "attacks")
     gr=ss(2.9,4.2,t); germ=dict(mat=1,l=[[*(gm+q*(1-.35*gr)),r*(1-.62*gr)] for q,r in((np.array([-.32,0,0]),.44),(np.array([0,.10,0]),.47),(np.array([.36,.02,.05]),.42))],ruf=1.,nr=.1)
     mint=np.array([5.2-.9*ss(2.5,4.3,t),fl+.35,10.6]); P=red[0]
     for q,r in((c,2.7),(gm,1.9),(mint,2.0)): P=push(P,q,r)
-    cam=mix((-1.2,fl+3.6,-4.6),(1.5,fl+3.0,-3.4),io(0,4.2,t)); aim=mix((-.7,fl+.9,9.2),(2.3,fl+.8,9.4),io(.6,4.1,t)); g=guard(c,h,R,t,arms); return frame(t,cam,aim,.80,.07,np.linalg.norm(cam-(c+gm)/2),.030,.35,(P,*red[1:]),[G(mint,1.3,1.0*(.35+.65*ss(2.2,3.6,t)),0,.3*t,st=.9,ax=(0,1,0))],[g,germ],clear=[(c,2.6),(gm,2.0),(mint,1.6)],near=6.)
+    cam=mix((-1.2,fl+3.6,-4.6),(1.5,fl+3.0,-3.4),io(0,4.2,t)); aim=mix((-.7,fl+.9,9.2),(2.3,fl+.8,9.4),io(.6,4.1,t)); g=guard(c,h,R,t,arms)
+    if close: cam,aim=close(t,c,gm)
+    return frame(t,cam,aim,.80 if not close else .62,.07,np.linalg.norm(cam-(c+gm)/2),.030,.35,(P,*red[1:]),[G(mint,1.3,1.0*(.35+.65*ss(2.2,3.6,t)),0,.3*t,st=.9,ax=(0,1,0))],[g,germ],clear=[(c,2.6),(gm,2.0),(mint,1.6)],near=6. if not close else 3.2)
+def s16b(u):   # "attacks", seen from inside the fight: the arms shut on the germ
+    return s16(1.80+.80*u,lambda t,c,gm:((gm[0]+1.9-.55*io(0,2.2,u),gm[1]+1.5+.25*io(0,2.2,u),gm[2]-8.6+.8*io(0,2.2,u)),(gm[0]-.35+.10*u,gm[1]+.15,gm[2])))
 def s17(t):   # it feels him, relaxes on "tolerate" (1.73), rests beside
     fl=-6.1; red=lift(vessel(t+5,3.0,0,.62),fl); m=np.array([1.75,fl+.42+.05*np.sin(t*1.7),9.3]); x=key(t,[(0,(-2.6,)),(.9,(-1.35,)),(1.6,(-1.05,)),(2.4,(-1.12,)),(3.3,(-1.05,))])[0]; c=np.array([x,fl+.45+.06*np.sin(t*2),9.2]); h=np.array([1,0,0.]); R=1.62; a=ss(.25,1.15,t)*(1-.85*ss(1.7,2.7,t)); arms=[]
     for sg,ph in((1,0.),(-1,1.2)):
@@ -103,7 +107,7 @@ def s10a(t):   # still blood: red cells part, a pale cell with its nucleus, we f
     red=vessel(t+9,.5,0,.85); m=np.array([.1,.1,8.4]); P=push(red[0],m,2.2+1.2*ss(0,1.2,t)); k=io(0,1.9,t); z=mix(0,6.75,k); cam=(.5*(1-k)+.02,.35*(1-k)+.12,float(z)); return frame(t,cam,m,.80,.09*(1-.8*k),float(np.linalg.norm(m-np.array(cam))),.030,.35,(P,*red[1:]),[G(m,1.6,.9,0,.25*t)],clear=[(m,1.8)],near=1.5)
 def membrane(t):   # one big glowing cell, empty inside: a real take lives in it (s18, s31)
     red=vessel(t+3,2.6,0,.75); m=np.array([0,.35,8.]); P=push(red[0],m,4.0); return frame(t,(.0,.35,0),m,.80,.10,8.,.030,.35,(P,*red[1:]),[G(m,2.0,.55,0,.2*t)],clear=[(m,2.3)])
-SH=dict(s03=(s03,3.95),s05=(s05,2.95),s06=(s06,4.3),s08=(s08,1.6),s10a=(s10a,1.9),s16=(s16,4.3),s17=(s17,3.25),s18=(membrane,2.95),s33=(s33,2.2))
+SH=dict(s03=(s03,3.95),s05=(s05,2.95),s06=(s06,4.3),s08=(s08,1.6),s10a=(s10a,1.9),s16=(s16,4.3),s16b=(s16b,2.25),s17=(s17,3.25),s18=(membrane,2.95),s33=(s33,2.2))
 def run(n,ts=None):
     f,d=SH[n]; w=int(arg('--w','720')); h=w*16//9; spp=arg('--spp','6'); T=ts or list(np.arange(int(round(d*FPS)))/FPS); p=subprocess.Popen([f'{W0}/blood',str(w),str(h),spp],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
     global PASS,KEEP; PASS=[]; KEEP=None; [f(float(t)) for t in np.arange(0,d+.05,.1)]; KEEP=np.all(PASS,axis=0); PASS=None; print(n,'cells kept',KEEP.sum(),'of',len(KEEP),flush=True)
