@@ -50,16 +50,16 @@ put(garden(1.7), 49.8, .009); put(roll(1.55, 820, 860), 51.5, .026, pan=-.3); pu
 put(dusk(1.85), 55.9, .010); put(wind(2.2), 57.75, .018); put(hum2(2.8), 59.8, .004); put(roll(2.3, 300, 420), 60.3, .012)
 # 13. they close round the bowed head, gently
 put(roll(3.3, 420, 380), 62.7, .009)
-for k in range(46): put(clink(), 64.3 + 2.0 * (k / 45.), .0042 + .002 * rng.random(), pan=.5 * np.sin(k * 1.7))
+for k in range(46): put(clink(), 64.5 + 1.8 * (k / 45.), .0032 + .0016 * rng.random(), pan=.5 * np.sin(k * 1.7))
 put(gold(1.8), 65.1, .012)
 # 14. keep going / wait
 put(room(2.4), 67.1, .007); put(whoosh(.7), 68.65, .020, pan=-.4); put(crowd(.8), 68.8, .014)
 put(hum2(3.8), 69.5, .003); put(sweep(330, 196, 1.5), 69.55, .010); put(drip(420), 71.06, .040); put(whoosh(.3), 70.92, .010); put(gold(1.9), 71.45, .020)
 # 15. home
-put(dusk(1.95), 73.35, .010); put(room(2.3), 75.3, .008); put(cloth(.7), 75.4, .022); put(cloth(.5), 76.2, .012)
+put(dusk(1.7), 73.35, .010); put(room(2.6), 75.0, .008); put(cloth(.7), 75.4, .022); put(cloth(.5), 76.2, .012)
 put(room(2.3), 77.65, .008); put(cloth(.8), 77.8, .014); put(scan(1.1), 78.6, .018); put(gold(1.2), 78.75, .012); put(bluen(1.0), 79.1, .0042)
 # 16. one place, two times
-put(wind(5.0), 79.9, .015); put(gold(1.6), 80.35, .016); put(scan(.75), 82.2, .024); put(bluen(1.9), 82.45, .0050); put(scan(.60), 84.12, .013); put(gold(.8), 84.72, .012)
+put(wind(5.0), 79.9, .015); put(gold(1.6), 80.35, .012); put(scan(.75), 82.2, .024); put(bluen(1.9), 82.45, .0050); put(scan(.60), 84.12, .008); put(gold(.8), 84.95, .008)
 put(dusk(2.15), 84.95, .009); put(bluen(1.4), 85.6, .0035)
 put(wind(5.6), 87.1, .013); put(cloth(.7), 88.2, .016); put(gold(1.6), 88.85, .014); put(bluen(1.8), 89.55, .0046)
 put(garden(2.5), 92.7, .010); put(cloth(.7), 92.9, .016); put(wind(2.7), 95.2, .010); put(cloth(.6), 95.5, .014); put(gold(1.4), 96.75, .016)

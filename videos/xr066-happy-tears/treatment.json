@@ -447,10 +447,21 @@
   {
    "id": "s25",
    "t0": 62.65,
-   "t1": 67.1,
-   "words": "Yes, the sad face. 91 percent picked it.",
+   "t1": 65.02,
+   "words": "Yes, the sad face.",
    "kind": "ours",
-   "see": "67 close gently round the bowed head, 7 go up",
+   "see": "67 leave the roar and close round the bowed head, 7 go up",
+   "sound": "Soft clicks, fewer and rounder than in s21; the last at 64.3.",
+   "music": "The held note from s19 returns, now with a full warm chord underneath.",
+   "transition": "Cut out of the brand shot on motion. Out: cut on 'So'."
+  },
+  {
+   "id": "s26",
+   "t0": 65.02,
+   "t1": 67.1,
+   "words": "91 percent picked it.",
+   "kind": "ours",
+   "see": "cut-in: the last ones settle under the bowed head",
    "sound": "Soft clicks, fewer and rounder than in s21; the last at 64.3.",
    "music": "The held note from s19 returns, now with a full warm chord underneath.",
    "transition": "Cut out of the brand shot on motion. Out: cut on 'So'."
@@ -482,7 +493,7 @@
   {
    "id": "r28",
    "t0": 73.45,
-   "t1": 75.3,
+   "t1": 75.0,
    "words": "Okay. That's me",
    "kind": "real",
    "see": "Mia leans back and laughs: caught",
@@ -494,7 +505,7 @@
   },
   {
    "id": "r29",
-   "t0": 75.3,
+   "t0": 75.0,
    "t1": 77.65,
    "words": "every time my family comes home.",
    "kind": "real",

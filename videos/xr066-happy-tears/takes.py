@@ -15,7 +15,7 @@ T=dict(                                                            # last value:
  r23=(55.9,57.75,P,4.3,760,760,1.05,1.08,1.45,.25,0),
  r24=(57.75,62.65,'three-friends-hugging-each-other-x8sz7pa3ds',4.6,600,600,1.50,1.56,1.0,.1,220),
  r26=(67.1,69.5,GM,10.5,380,380,1,1.04,1.12,.0,0), r28=(73.35,75.3,P,13.9,600,650,1,1.02,1.45,.25,0),
- r29=(75.3,77.65,'mom-picking-her-daughter-up-and-spinning-her-around-tocdgm8wgq',6.95,820,960,1.12,1.12,1.12,.1,60),
+ r29=(75.0,77.65,'mom-picking-her-daughter-up-and-spinning-her-around-tocdgm8wgq',6.65,820,960,1.12,1.12,1.12,.1,60),
  r30=(77.65,79.9,MD,9.4,880,930,1,1.04,1.25,.0,0), r32=(84.95,87.1,P,.1,700,700,1.06,1.11,1.45,.25,0),
  r33=(87.1,92.7,'friends-hugging-pvmicnbkq4',.05,850,880,1,1.04,1.05,.0,0),
  r34=(92.7,95.2,'girl-surprises-her-friend-on-school-campus-mewd9kyqhj',7.3,560,600,1,1.03,1.05,.15,0),
