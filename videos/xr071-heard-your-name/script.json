@@ -112,7 +112,7 @@
   ],
   [
    "[whispers] Danny. [pause]",
-   0.1,
+   1.4,
    "danny"
   ]
  ],
@@ -121,5 +121,21 @@
  },
  "max_gap": 0.35,
  "max_pause": 0.45,
- "tempo": 1.0
+ "tempo": 1.0,
+ "phone_filter_sentences": [
+  1
+ ],
+ "gain_db": {
+  "25": 16
+ },
+ "word_fix": {
+  "2": [
+   1.18,
+   1.8
+  ],
+  "25": [
+   103.56,
+   103.93
+  ]
+ }
 }

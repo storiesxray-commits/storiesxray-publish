@@ -1,0 +1,611 @@
+{
+ "about": "Almost everyone has turned round in an empty house sure that someone said their name; by the end you know that a brain can hear what it expects, because healthy people heard beeps that were never played, and that your name may be one of its favourite guesses.",
+ "subject": "body",
+ "why_this_form": "The thing to explain is a sound nobody made, which cannot be filmed. A ring on water makes a sound visible and makes its absence provable: a real sound moves the water, a guess does not. One real man alone at night gives the feeling, the viewer's own ears give the proof, and his glowing brain gives the answer.",
+ "retold_in_own_words": "Someone hears his name at home, alone. It is common: over a third of 375 students said so. You take a test: two flashes beep, the third does not. In a lab, after many pairings, people heard the missing beep, healthy people included. So hearing is partly guessing. Your name matters to your brain, even asleep in some studies, so it may be a guess it makes often. Now and then is common; often or frightening means see a doctor.",
+ "lines_a_newcomer_might_miss": [
+  "'When these squares light up': no squares have been seen; solved by the board already in the window in s09",
+  "'left the beep out': solved by the visible gap in s15",
+  "'you hear the guess': solved by the drip that never falls in s24 and the reversed ring in s25",
+  "'favorite guesses': solved by several rings, one of them growing, in s31"
+ ],
+ "visual_grammar": {
+  "warm-white ring": "a real sound; it bends water and moves dust",
+  "mint ring": "the brain's guess; pure light, moves nothing",
+  "sets": {
+   "POOL": 3,
+   "HALL": 2,
+   "FLOATS": 2,
+   "BASIN": 2
+  }
+ },
+ "treatments": [
+  {
+   "name": "The Ring With No Centre",
+   "idea": "A sound is a ring. White rings are real and move the water; mint rings are the brain's guess and move nothing. Danny's name arrives as a ring whose source we never see, and the last shot shows its centre: his own head.",
+   "frame0": "Danny in profile, page in mid-turn, a mint arc already crossing the curtain behind him.",
+   "first_2_5s": "0.0 page and arc move; 0.59 the arc touches his ear on 'name'; 1.6 cut wide exactly on 'Danny!', one ring sweeps the room; 2.5 it dies and the room is empty.",
+   "way_in": "The viewer takes the beep test in a black pool; later the mint line opens Danny's profile and the ring is seen being born in the brain.",
+   "memorable_image": "A mint ring crossing a pool without moving the water.",
+   "ending": "The opening frame again, eased out until the ring's centre is his brain; then the whisper down an empty hall.",
+   "risk": "The colour code must be learned without a legend; the footage of Danny is calm, so sound and rings must carry the fear.",
+   "scores": {
+    "stops_scroll": 9,
+    "clarity": 9,
+    "curiosity_to_the_end": 9,
+    "explains_the_science": 10,
+    "feasible_perfectly": 8,
+    "originality_vs_last_5": 9
+   }
+  },
+  {
+   "name": "You Are The Volunteer",
+   "idea": "No protagonist: the whole film is the experiment, from the viewer's seat. The beep test opens the video and the name story is the payoff.",
+   "frame0": "Checkerboard glowing over black water.",
+   "first_2_5s": "Squares light with a beep, light with a beep, light in silence.",
+   "way_in": "The viewer's own ears.",
+   "memorable_image": "The third flash over water that does not move.",
+   "ending": "The hall goes dark and someone whispers a name.",
+   "risk": "The narration opens on the name, not on the test, so picture and voice would disagree for 22 s; no human at frame 0.",
+   "scores": {
+    "stops_scroll": 7,
+    "clarity": 7,
+    "curiosity_to_the_end": 8,
+    "explains_the_science": 9,
+    "feasible_perfectly": 9,
+    "originality_vs_last_5": 9
+   }
+  },
+  {
+   "name": "The House Is Listening",
+   "idea": "The empty house tells it: rooms, doors and a corridor search for whoever spoke, and never find anyone, because the caller lives in the one lit chair.",
+   "frame0": "A dark hallway, a door still moving.",
+   "first_2_5s": "A voice runs down the hall; every door is open; nobody.",
+   "way_in": "The hallway ends at the man's ear.",
+   "memorable_image": "A wave of light passing closed doors.",
+   "ending": "The search ends at his own head.",
+   "risk": "Reads as horror, hides the science, repeats the empty rooms and corridors of xr065 and could frighten people who do hear voices.",
+   "scores": {
+    "stops_scroll": 8,
+    "clarity": 7,
+    "curiosity_to_the_end": 8,
+    "explains_the_science": 6,
+    "feasible_perfectly": 8,
+    "originality_vs_last_5": 6
+   }
+  }
+ ],
+ "chosen": "The Ring With No Centre",
+ "stolen_from_others": [
+  "From You Are The Volunteer: the test in one locked, wordless take",
+  "From The House Is Listening: the empty hallway as the answer to 'Who's there?' and as the last image"
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "t0": 0,
+   "t1": 1.6,
+   "words": "You heard your name.",
+   "kind": "augmented",
+   "see": "FRAME 0: Danny in bright-side profile, hand and page caught in mid-turn, and a thin mint arc of light ALREADY sliding across the curtain behind him, as if a sound had just passed. On 'name' (0.59) the arc brushes his ear and the page lands. The arc is concentric with his head, but the framing never shows its centre: that is the secret of the ending. Arc drawn behind him (person matte) and lighting the curtain folds. Slow 3% push.",
+   "sound": "Page turn exactly on the hand at 0.0; close room tone; a breath-like low swell on the arc, no word",
+   "music": "One held low glass note from frame 0",
+   "transition": "none, starts moving",
+   "search": "IN HAND /tmp/cv/a-man-carefully-reading-a-book-at-night-hyi58q3st9.mp4, source seconds 0.0-1.6",
+   "fallback": "Same clip, another unused second range; the ring overlay does not depend on the take"
+  },
+  {
+   "id": "s02",
+   "t0": 1.6,
+   "t1": 3.95,
+   "words": "Danny! But nobody called you.",
+   "kind": "augmented",
+   "see": "Cut on the shout: the whole room, wide, Danny small under the big lamp. On 'Danny!' (1.63) one mint ring sweeps wall and floor once and dies. On 'nobody' (2.80) the light is gone and we have time to see the room: one chair, one man. Nothing else moves.",
+   "sound": "'Danny!' far away, band-passed, with hallway echo; then only the lamp's hum",
+   "music": "Note stops dead on the shout, silence under 'nobody'",
+   "transition": "hard cut on 'Danny!'",
+   "search": "IN HAND /tmp/cv/a-man-poring-over-his-book-late-into-the-night-izc2pkdyhj.mp4, source seconds 0.0-2.35",
+   "fallback": "Same clip, another unused second range; the ring overlay does not depend on the take"
+  },
+  {
+   "id": "s03",
+   "t0": 3.95,
+   "t1": 8.15,
+   "words": "Hello? Who's there? The house is empty.",
+   "kind": "ours",
+   "see": "SET HALL (visit 1): dark hallway of an empty house, wood floor, half-open doors, cold moonlight through one doorway. Eye-height glide forward. His OWN voice travels as a WARM-WHITE ring along walls and floor on 'Hello?' (4.18), a second on 'there?' (5.8); white = a real sound, and it makes the dust in the moonbeam jump. On 'empty' (7.5) the glide reaches the open door: bare moonlit room, bare floor. Feasible: boxes, planes, emissive ring by distance from a point.",
+   "sound": "His call with the real reverb of a long hall; one floorboard at 6.4; dead air on 'empty'",
+   "music": "Sub pulse, very slow",
+   "transition": "the ring from the room leads into the dark door"
+  },
+  {
+   "id": "s04",
+   "t0": 8.15,
+   "t1": 10.1,
+   "words": "No. I HEARD it.",
+   "kind": "real",
+   "see": "Danny close, three-quarter. He has stopped reading: eyes up, over the book, fixed on the dark. Exposure lifted one stop so the eyes read at phone size. Hold still on 'HEARD' (9.2).",
+   "sound": "Book creaks in his hands; clock tick far away",
+   "music": "Pulse holds",
+   "transition": "cut from empty room to the eyes looking at it",
+   "search": "IN HAND /tmp/cv/a-man-scanning-through-the-pages-of-a-book-yieaiz7m0z.mp4, source seconds 11.8-13.75 (eyes lift)",
+   "fallback": "careful clip, 1.7-3.3, eyes level"
+  },
+  {
+   "id": "s05",
+   "t0": 10.1,
+   "t1": 13.3,
+   "words": "You're not the only one. In a survey of 375",
+   "kind": "ours",
+   "see": "SET FLOATS (visit 1): black still water at night, ONE small clear glass float with a warm filament. On 'one' (11.4) dozens more light behind it and the camera rises: a field without end. Feasible: spheres + water plane.",
+   "sound": "Soft glass clink; then many tiny clinks spreading outward",
+   "music": "Warm plucked figure enters, first relief",
+   "transition": "the lamp's round glow in the dark becomes the first float (match on shape)"
+  },
+  {
+   "id": "s06",
+   "t0": 13.3,
+   "t1": 18.0,
+   "words": "college students, more than 1 in 3 had",
+   "kind": "ours",
+   "see": "Same take, high above: exactly 375 floats, one per student. '375 students' in Space Grotesk lies on the water in perspective (HyperFrames layer), from 13.4. On 'more than 1 in 3' (16.1-17.3) exactly 135 of them, scattered, turn mint and each gives off one small mint ring; the type changes to '36%'. Hold 0.7 s to read it.",
+   "sound": "135 soft mint pings compressed into one shimmer, 16.2-17.4",
+   "music": "Figure grows one voice, then thins",
+   "transition": "continuous rise, no visible cut"
+  },
+  {
+   "id": "s07",
+   "t0": 18.0,
+   "t1": 20.5,
+   "words": "heard a voice call their name when they were alone.",
+   "kind": "real",
+   "see": "Danny from the front, wide, alone under the lamp, phone in hand, the black TV and empty chair around him. On 'alone' (19.9) the push stops. No overlay: loneliness does the work.",
+   "sound": "Lamp hum, distant fridge",
+   "music": "Only the low note",
+   "transition": "round floats cut to the round lamp",
+   "search": "IN HAND /tmp/cv/a-man-using-his-phone-at-home-late-at-night-rpyacpcy3m.mp4, source seconds 0.0-2.5",
+   "fallback": "poring clip, 10.5-13.0"
+  },
+  {
+   "id": "s08",
+   "t0": 20.5,
+   "t1": 22.0,
+   "words": "So who's calling us?",
+   "kind": "real",
+   "see": "Danny in profile, phone light on his face, his headphones large and out of focus in front: the object that starts the test.",
+   "sound": "Thumb tap on glass at 20.6",
+   "music": "Question: two rising notes, unresolved",
+   "transition": "cut on 'So'",
+   "search": "IN HAND /tmp/cv/a-man-looking-at-his-phone-in-his-home-late-at-night-d7asxhulmu.mp4, source seconds 9.0-10.5",
+   "fallback": "Same clip, another unused second range; the ring overlay does not depend on the take"
+  },
+  {
+   "id": "s09",
+   "t0": 22.0,
+   "t1": 23.85,
+   "words": "Try something. When",
+   "kind": "augmented",
+   "see": "From behind, the volunteer's silhouette brings headphones down over her ears. The window grid is replaced by our dark glass checkerboard, unlit, only the edges visible. She is the one volunteer of the whole film. Window keyed (she is a clean silhouette), hall graded to night.",
+   "sound": "Headphone cups close: the room goes muffled on 22.7 exactly as they touch",
+   "music": "Fades out completely by 23.8",
+   "transition": "match: headphones on the table to headphones on a head",
+   "search": "IN HAND /tmp/cv/woman-putting-on-headphones-o2znlscmsr.mp4, source seconds 0.0-1.85",
+   "fallback": "listening clip, 0-1.85"
+  },
+  {
+   "id": "s10",
+   "t0": 23.85,
+   "t1": 26.6,
+   "words": "these squares light up, listen for a beep.",
+   "kind": "ours",
+   "see": "SET POOL (visit 1): black indoor pool, still water, at the far end a big checkerboard of glass tiles, reflected upside down. On 'squares' (24.1) a thin rim glow traces the tiles. They do NOT light yet: a flash here would be a fourth, false trial. Slow settle, dead still by 26.4.",
+   "sound": "Large tiled hall tone, one drip at 24.0, then nothing",
+   "music": "NONE until 33.6",
+   "transition": "push through the dark window into the hall"
+  },
+  {
+   "id": "s11",
+   "t0": 26.6,
+   "t1": 31.08,
+   "words": "[nobody speaks: beep, beep, nothing]",
+   "kind": "ours",
+   "see": "Locked camera, one take, no cut: the viewer is taking the test. 27.2: light tiles glow warm for 0.45 s, a real beep, a WARM-WHITE ring leaves the wall and bends the reflections as it comes to us. 28.6: identical. 30.0: identical light, NO beep, the water does not move, the reflected squares stay perfectly straight. Nothing on screen explains it. Same rise and fall of light all three times, soft (no hard flash).",
+   "sound": "1 kHz tone, 0.35 s, soft attack, at 27.2 and 28.6. At 30.0 NOTHING, no click, no hum change",
+   "music": "NONE",
+   "transition": "continuous"
+  },
+  {
+   "id": "s12",
+   "t0": 31.08,
+   "t1": 33.4,
+   "words": "Wait. Did that last one beep?",
+   "kind": "augmented",
+   "see": "Danny lowers the page, unsure. Beside him, in depth behind his shoulder, three small glass tiles in a row: two carry a white ring, the third only a dotted outline that pulses on 'last' (32.4). No answer yet.",
+   "sound": "Page settles; soft room",
+   "music": "NONE, the doubt stays bare",
+   "transition": "hard cut on 'Wait'",
+   "search": "IN HAND /tmp/cv/a-man-scanning-through-the-pages-of-a-book-yieaiz7m0z.mp4, source seconds 8.9-11.2",
+   "fallback": "careful clip, 1.7-4.0"
+  },
+  {
+   "id": "s13",
+   "t0": 33.4,
+   "t1": 36.4,
+   "words": "No. The last one was silent.",
+   "kind": "ours",
+   "see": "SET POOL (visit 2): new angle, lens at water height. Same third flash replayed on 'last one' (34.9): the squares light and their reflection is a perfect mirror, not one ripple. On 'silent' (35.7) they go dark and the water is still glass.",
+   "sound": "True silence 34.9-36.0, even the hall tone drops",
+   "music": "A single deep soft hit on 'No', then nothing",
+   "transition": "cut on 'No'"
+  },
+  {
+   "id": "s14",
+   "t0": 36.4,
+   "t1": 39.5,
+   "words": "Scientists at Yale tried this for real.",
+   "kind": "augmented",
+   "see": "The volunteer from behind, headphones on, sits before the lit checkerboard. Squares glow, and a small white ring closes on her ears: beep and picture together. 'Yale, 2017' small, on the dark window frame, from 37.8.",
+   "sound": "Beep heard as if leaking from her headphones, on each glow",
+   "music": "Dry clockwork pattern starts",
+   "transition": "the pool's wall becomes her window (same squares, same place in frame)",
+   "search": "IN HAND /tmp/cv/woman-putting-on-headphones-o2znlscmsr.mp4, source seconds 6.5-9.6",
+   "fallback": "listening clip, 0-3"
+  },
+  {
+   "id": "s15",
+   "t0": 39.5,
+   "t1": 42.9,
+   "words": "After many rounds, they left the beep out,",
+   "kind": "augmented",
+   "see": "Tighter on her head and the board. On 'many rounds' (40.2) time is compressed: glow plus white ring, softly, again and again, small tally strokes filling the window frame. On 'beep out' (41.9-42.2) the glow comes and there is no ring: the gap is visible where the ring always was.",
+   "sound": "Beep pattern as a rhythm in time with the glows; the missing one leaves a hole",
+   "music": "The beeps ARE the music; it stops on the hole",
+   "transition": "cut on 'After'",
+   "search": "IN HAND /tmp/cv/woman-putting-on-headphones-o2znlscmsr.mp4, source seconds 9.6-13.0",
+   "fallback": "vol clip, 13-16.7"
+  },
+  {
+   "id": "s16",
+   "t0": 42.9,
+   "t1": 44.9,
+   "words": "and asked: did you hear it?",
+   "kind": "augmented",
+   "see": "She turns her head towards us on 'you' (44.2), a silhouette with no visible face, the dark board behind her. No text, no ring: the question hangs.",
+   "sound": "Cloth and cable rustle on the turn",
+   "music": "Held breath",
+   "transition": "cut on 'asked'",
+   "search": "IN HAND /tmp/cv/listening-to-music-by-a-window-dnhsq34mgn.mp4, source seconds 3.6-5.6 (she turns)",
+   "fallback": "vol clip, 10-12"
+  },
+  {
+   "id": "s17",
+   "t0": 44.9,
+   "t1": 46.75,
+   "words": "And people said no. Right?",
+   "kind": "real",
+   "see": "Danny close, sure of it, about to turn the page and forget the matter; on 'Right?' (46.4) his hand stops above the page.",
+   "sound": "Fingers brush paper, stop on 'Right?'",
+   "music": "Two confident notes, the third missing",
+   "transition": "her turn cut to his face",
+   "search": "IN HAND /tmp/cv/a-man-scanning-through-the-pages-of-a-book-yieaiz7m0z.mp4, source seconds 3.4-5.25",
+   "fallback": "careful clip, 4.6-6.4, hand moves"
+  },
+  {
+   "id": "s18",
+   "t0": 46.75,
+   "t1": 49.6,
+   "words": "This is Stories X-Ray,",
+   "kind": "ours",
+   "see": "Brand sting: the existing rendered 3D X assembles, the mint line X-rays its right half, red dot beats, STORIES X-RAY. Use the existing sting trimmed to 2.85 s; the dark leaves through the X into a dark headphone cup.",
+   "sound": "Channel sting sound, spoken brand phrase on top",
+   "music": "Sting, ends on a cut",
+   "transition": "his stopped hand, then black glass of the X"
+  },
+  {
+   "id": "s19",
+   "t0": 49.6,
+   "t1": 53.95,
+   "words": "and this is where it gets strange. Many people said yes.",
+   "kind": "augmented",
+   "see": "One slow push on the volunteer, still. 51.0 'strange': the squares glow; no white ring, no beep. The mint line crosses her silhouette. 53.5 'yes': a MINT ring opens from INSIDE her head, outward: first time the viewer sees where a ring starts. Hold.",
+   "sound": "Nothing on the glow; on 'yes' a ghost of the beep: soft, reversed, clearly not the real tone",
+   "music": "Low cluster rising into 'yes', released there",
+   "transition": "the X opens onto the headphone cup",
+   "search": "IN HAND /tmp/cv/listening-to-music-by-a-window-dnhsq34mgn.mp4, source seconds 0.0-3.5 slowed to 0.8x, extend to 4.35 s of screen",
+   "fallback": "vol clip, 12.6-16.7 at normal speed"
+  },
+  {
+   "id": "s20",
+   "t0": 53.95,
+   "t1": 55.95,
+   "words": "Including perfectly healthy people.",
+   "kind": "real",
+   "see": "Plain warm life: a woman looks up from her book by a lamp and smiles. Tight crop on face and lamp. No ring, no brain on her: just an ordinary evening.",
+   "sound": "Warm room, page, tiny laugh breath",
+   "music": "Warm chord, human",
+   "transition": "cold silhouette to warm face",
+   "search": "IN HAND /tmp/cv/a-woman-reading-a-book-and-giving-a-shy-smile-rskmslhfqm.mp4, source seconds 2.3-4.3 (she looks up, smile)",
+   "fallback": "listening clip, 6-8, she walks off with a normal gesture"
+  },
+  {
+   "id": "s21",
+   "t0": 55.95,
+   "t1": 58.75,
+   "words": "They heard a beep that was never played.",
+   "kind": "ours",
+   "see": "SET POOL (visit 3, the memorable image): same frame as the test. The squares light in silence. On 'beep' (57.0) a MINT ring of pure light crosses the pool towards us, but the water under it does not move: the reflected squares stay perfectly straight through it. On 'never' (57.9) it passes under the lens and is gone. Technical: emissive ring, zero normal displacement; in s11 the white ring does displace.",
+   "sound": "Ghost beep, very soft, on 57.0; NO water sound: the lack of it is the point",
+   "music": "Suspended",
+   "transition": "cut on 'They'"
+  },
+  {
+   "id": "s22",
+   "t0": 58.75,
+   "t1": 60.1,
+   "words": "Their brain made it up?",
+   "kind": "real",
+   "see": "Danny profile, eyes lifted off the page, taking it in.",
+   "sound": "Lamp hum comes back",
+   "music": "Rest",
+   "transition": "cut on 'Their'",
+   "search": "IN HAND /tmp/cv/a-man-carefully-reading-a-book-at-night-hyi58q3st9.mp4, source seconds 15.6-16.95",
+   "fallback": "Same clip, another unused second range; the ring overlay does not depend on the take"
+  },
+  {
+   "id": "s23",
+   "t0": 60.1,
+   "t1": 63.4,
+   "words": "Your brain doesn't just wait for sounds.",
+   "kind": "augmented",
+   "see": "Same angle: the mint line crosses his head and the photoreal lateral brain lights inside the profile. A warm-white ring from the off-screen kitchen reaches his ear on 'sounds' (63.2) and lights the hearing region, above and behind the ear.",
+   "sound": "Scan sweep on the line; a real tap drip from another room on the white ring",
+   "music": "Bass line starts, curious",
+   "transition": "the lift of his eyes triggers the line",
+   "search": "IN HAND /tmp/cv/a-man-carefully-reading-a-book-at-night-hyi58q3st9.mp4, source seconds 3.4-6.7",
+   "fallback": "Same clip, another unused second range; the ring overlay does not depend on the take"
+  },
+  {
+   "id": "s24",
+   "t0": 63.4,
+   "t1": 66.35,
+   "words": "It guesses what comes next. And sometimes,",
+   "kind": "ours",
+   "see": "SET BASIN (visit 1): black stone basin, water macro, a tap out of focus above. Drip, white ring (63.5). Drip, white ring (64.3). On 'next' (65.2) the third drop is still hanging from the tap and the mint ring is ALREADY on the water, waiting for it. The drop never falls. Feasible: water plane, sphere, box, cylinder of the tap out of focus as a box edge.",
+   "sound": "Drip 63.5, drip 64.3, and a hole at 65.1",
+   "music": "The bass follows the drips and skips the third",
+   "transition": "his white ring becomes the ring in the basin"
+  },
+  {
+   "id": "s25",
+   "t0": 66.35,
+   "t1": 68.75,
+   "words": "you hear the guess.",
+   "kind": "augmented",
+   "see": "Danny again, brain lit. This time the ring is born inside the brain and reaches his ear from WITHIN on 'hear' (67.7); by 'guess' (68.0) it spills into the empty room. Mirror of s23, opposite direction.",
+   "sound": "The ghost beep turns, at its tail, into something almost like a voice, no word",
+   "music": "Resolves the bass line",
+   "transition": "the waiting mint ring is the ring in his head",
+   "search": "IN HAND /tmp/cv/a-man-carefully-reading-a-book-at-night-hyi58q3st9.mp4, source seconds 7.5-9.9",
+   "fallback": "Same clip, another unused second range; the ring overlay does not depend on the take"
+  },
+  {
+   "id": "s26",
+   "t0": 68.75,
+   "t1": 71.1,
+   "words": "Okay. But why my name?",
+   "kind": "real",
+   "see": "His hands: he flattens the page and stops, palm open on the print, on 'name' (70.6).",
+   "sound": "Palm on paper on 70.6",
+   "music": "Out",
+   "transition": "cut on 'Okay'",
+   "search": "IN HAND /tmp/cv/a-man-reading-a-book-at-home-late-at-night-9aohth2noe.mp4, source seconds 9.4-11.75",
+   "fallback": "same clip, 12-14.4"
+  },
+  {
+   "id": "s27",
+   "t0": 71.1,
+   "t1": 74.6,
+   "words": "Nobody knows for sure. But your name is special.",
+   "kind": "augmented",
+   "see": "Danny in profile with the black room in front of him. In that black, real depth behind the phone, faint loose letters drift, out of focus, during 'Nobody knows'. On 'name' (73.9) five of them settle into 'Danny', warm neon light that catches the edge of his face.",
+   "sound": "Air; five tiny glass taps as the letters land 73.7-74.2",
+   "music": "A soft five-note motif: his name",
+   "transition": "cut to the black half of his room",
+   "search": "IN HAND /tmp/cv/a-man-looking-at-his-phone-in-his-home-late-at-night-d7asxhulmu.mp4, source seconds 0.0-3.5",
+   "fallback": "Same clip, another unused second range; the ring overlay does not depend on the take"
+  },
+  {
+   "id": "s28",
+   "t0": 74.6,
+   "t1": 77.9,
+   "words": "In some studies, sleeping brains",
+   "kind": "ours",
+   "see": "SET BASIN by night (visit 2, wide): the same black water, now with the lateral brain, dim, breathing slowly, resting just above its own reflection: asleep. Real white rings arrive from far off, tiny. On 'sleeping' (76.5) a slow glow rises and falls like breath. The brain is the existing photoreal plate, composited and mirrored on the rendered water.",
+   "sound": "Slow sleeping breath, night crickets very low",
+   "music": "Lullaby version of the motif",
+   "transition": "the name's light goes out, its reflection stays on black water"
+  },
+  {
+   "id": "s29",
+   "t0": 77.9,
+   "t1": 81.2,
+   "words": "reacted more to their own name than to other names.",
+   "kind": "ours",
+   "see": "Same frame, closer. 'own name' (78.9): a white ring carrying the word 'Danny' laid on the water reaches the brain and a large area wakes. 'other names' (80.3): the rings 'Emma' and 'Lucas' arrive and get a small flicker. Both respond: more, not all or nothing. No scale, no percentage.",
+   "sound": "A whispered 'Danny' very low at 78.95, then two unintelligible murmurs",
+   "music": "Motif in full on the own name, two single notes on the others",
+   "transition": "continuous push"
+  },
+  {
+   "id": "s30",
+   "t0": 81.2,
+   "t1": 83.85,
+   "words": "So in a quiet house,",
+   "kind": "real",
+   "see": "Danny from the front, wide, small under the lamp in the big dark room. Nothing happens, for 2.6 seconds, on purpose.",
+   "sound": "All ambience falls away one layer at a time: fridge, clock, lamp",
+   "music": "Out by 'quiet'",
+   "transition": "dark water cut to dark room",
+   "search": "IN HAND /tmp/cv/a-man-using-his-phone-at-home-late-at-night-rpyacpcy3m.mp4, source seconds 6.0-8.65",
+   "fallback": "same clip, 9.5-12.1"
+  },
+  {
+   "id": "s31",
+   "t0": 83.85,
+   "t1": 87.6,
+   "words": "your name may be one of your brain's favorite guesses.",
+   "kind": "augmented",
+   "see": "Side wide: around his head several thin dotted mint rings of different sizes, all faint: the guesses. On 'may be one' (84.6) none wins yet; on 'favorite' (86.1) one thickens and slowly fills the room, over wall, lamp shade and table. The others remain.",
+   "sound": "Several near-silent murmurs; one comes forward, still not a word",
+   "music": "Motif returns, unresolved",
+   "transition": "cut on 'your name'",
+   "search": "IN HAND /tmp/cv/a-man-poring-over-his-book-late-into-the-night-izc2pkdyhj.mp4, source seconds 3.0-6.75",
+   "fallback": "Same clip, another unused second range; the ring overlay does not depend on the take"
+  },
+  {
+   "id": "s32",
+   "t0": 87.6,
+   "t1": 89.2,
+   "words": "So I'm not losing my mind?",
+   "kind": "real",
+   "see": "Danny profile, book lowered a little, a normal calm face: the look of a man half laughing at himself.",
+   "sound": "He breathes out",
+   "music": "Rest",
+   "transition": "cut on 'So'",
+   "search": "IN HAND /tmp/cv/a-man-carefully-reading-a-book-at-night-hyi58q3st9.mp4, source seconds 1.7-3.3",
+   "fallback": "scan clip, 5.5-7.1"
+  },
+  {
+   "id": "s33",
+   "t0": 89.2,
+   "t1": 92.1,
+   "words": "Once in a while? That's common.",
+   "kind": "ours",
+   "see": "SET FLOATS (visit 2): the 375 from above again, the same 135 mint, now calm. We come down among them: his is one of many. '36%' small, same place as before, so it is read as the survey.",
+   "sound": "The glass clinks again, warm",
+   "music": "Warm figure from s05",
+   "transition": "his quiet face dissolves by shape into one float"
+  },
+  {
+   "id": "s34",
+   "t0": 92.1,
+   "t1": 95.15,
+   "words": "But if the voices keep coming, or they scare you,",
+   "kind": "ours",
+   "see": "Same take continues to one float alone. 'keep coming' (92.8): its mint ring returns, again, again, closer together. On 'scare' (94.3) the float rocks. Sober, no horror.",
+   "sound": "One soft pulse repeating faster, then stops at 94.9",
+   "music": "Figure removed, one low note",
+   "transition": "continuous descent"
+  },
+  {
+   "id": "s35",
+   "t0": 95.15,
+   "t1": 96.85,
+   "words": "talk to a doctor.",
+   "kind": "real",
+   "see": "A real doctor in a consulting room, facing someone, calm. Crop out any sign or logo. Second person: advice for 'you', never cut directly against Danny's face.",
+   "sound": "Quiet clinic room tone",
+   "music": "One steady warm chord",
+   "transition": "the float's rocking stops, daylight",
+   "search": "coverr doctor-in-a-surgery-5ij4ieivkq (seen only as a slug: check licence with 'get' and look at every frame) / mixkit doctor listening to patient consultation",
+   "fallback": "ours: a second, larger warm float drifts beside the first and its rings slow down; same take as s34"
+  },
+  {
+   "id": "s36",
+   "t0": 96.85,
+   "t1": 98.5,
+   "words": "And if I hear it again tonight?",
+   "kind": "real",
+   "see": "Back home, the room from further away, the lamp the only light, the headphones on the table in front.",
+   "sound": "Clock tick again",
+   "music": "Opening glass note comes back",
+   "transition": "daylight to night",
+   "search": "IN HAND /tmp/cv/a-man-poring-over-his-book-late-into-the-night-izc2pkdyhj.mp4, source seconds 9.0-10.65",
+   "fallback": "Same clip, another unused second range; the ring overlay does not depend on the take"
+  },
+  {
+   "id": "s37",
+   "t0": 98.5,
+   "t1": 103.4,
+   "words": "Then you'll know who it might be. Your own brain, calling.",
+   "kind": "augmented",
+   "see": "The OPENING frame again, same size, same mint arc on the curtain. This time the frame slowly eases out (1.15 to 1.0) and the scan line crosses on 'own brain' (101.4-101.7): the arc has a centre, and the centre is the glowing brain in his head. On 'calling' (102.3) one clear ring leaves it and passes over the curtain, exactly as in second 0.",
+   "sound": "Same low swell as frame 0, now with its beginning: a heartbeat-soft pulse in the head",
+   "music": "Motif resolves on 'calling'",
+   "transition": "same framing as s01: visual rhyme",
+   "search": "IN HAND /tmp/cv/a-man-carefully-reading-a-book-at-night-hyi58q3st9.mp4, source seconds 10.5-15.4",
+   "fallback": "careful clip 0-3.4 slowed, as an open repeat of the first shot"
+  },
+  {
+   "id": "s38",
+   "t0": 103.4,
+   "t1": 105.5,
+   "words": "Danny.",
+   "kind": "ours",
+   "see": "SET HALL (visit 2): the empty hallway, same doors. A mint ring comes down it towards us on the whisper (103.81): the dust does not move, no door moves. It reaches the lens at 105.4 and leaves a thin mint arc: the arc of frame 0.",
+   "sound": "The whisper, close, dry, in the centre: inside the head, no hall echo (in s02 it had echo)",
+   "music": "Tail of the motif, cut by the whisper",
+   "transition": "ring to lens, loops into the arc of s01"
+  }
+ ],
+ "mix": {
+  "real": 20.0,
+  "augmented": 36.8,
+  "ours": 43.2
+ },
+ "attacks": [
+  {
+   "problem": "The colour code (white real, mint guess) could go unnoticed",
+   "fix": "It is taught by use, not by a legend: his own 'Hello?' is white (s03), the two real beeps are white (s11), the first mint source is seen on 'yes' (s19). White always displaces water or dust, mint never does."
+  },
+  {
+   "problem": "The voice says 'when these squares light up' and a flash there would count as a trial",
+   "fix": "s10 only traces the rims; the first light is at 27.2 with the first beep."
+  },
+  {
+   "problem": "4.5 s without speech in s11 is a swipe point",
+   "fix": "It is an instruction the viewer has just accepted; something happens every 1.4 s, one locked frame, no text. If the cut feels slow, push the camera by 2%, never add captions that reveal the answer."
+  },
+  {
+   "problem": "The viewer may imagine the third beep or miss the silence, and the script says it was silent",
+   "fix": "Digital silence at 30.0 checked on the waveform; s13 replays the same flash with a mirror-flat reflection."
+  },
+  {
+   "problem": "Danny's line spoken over a closed mouth looks like bad dubbing",
+   "fix": "His lines are treated as thought (close, dry); 'Hello? Who's there?' plays entirely over the hallway; other lines fall on wide, hand or turned-page shots, or short closes. No lip animation."
+  },
+  {
+   "problem": "Danny never looks frightened in the footage",
+   "fix": "The plan never says he is terrified: it uses lifted eyes, a stopped hand, emptiness and sound."
+  },
+  {
+   "problem": "s05-s06 could suggest the 375 heard beeps, or s33 that 36% took part in the Yale study",
+   "fix": "Floats belong only to the 1983 survey, the checkerboard only to the 2017 study; no number is shown for the Yale answer because the script gives none."
+  },
+  {
+   "problem": "The basin could suggest that all sleep studies agree, or that the brain is awake only for its own name",
+   "fix": "Voice keeps 'some studies'; the other names also get a small response; no scale or number."
+  },
+  {
+   "problem": "s31 could sell our hypothesis as a finding",
+   "fix": "Several faint guesses remain on screen, the ring grows only on 'favorite', the word 'may' stays; meta.json must mark it as our reading."
+  },
+  {
+   "problem": "The mental health line next to Danny would suggest that he is ill",
+   "fix": "s34 uses the lone float and s35 a doctor; Danny is not on screen between 89.2 and 96.85."
+  },
+  {
+   "problem": "Too much of one pool",
+   "fix": "Three visits only, with a different job each: test, proof of silence, the guess. Hall two, floats two, basin two."
+  },
+  {
+   "problem": "1080p landscape footage becomes soft in a vertical crop",
+   "fix": "Full-height crop, never more than 1.15x extra zoom; closer feeling comes from the closer take (scan clip), not from enlargement."
+  },
+  {
+   "problem": "The ring's origin could be spoiled in s01",
+   "fix": "The arc is concentric with his head but only arcs far from the centre are drawn until s19."
+  }
+ ],
+ "directed_by": "independent agent"
+}

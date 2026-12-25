@@ -117,6 +117,7 @@ if _mo:
     mus = mus + lp(mt, 4200) * _mo.get("gain", 0.35)
 menv = np.clip(t / 0.4, 0, 1)
 if MUSIC["dip"]: menv = menv * (1 - 0.92 * np.clip(1 - np.abs(t - MUSIC["dip"]) / MUSIC["dip_w"], 0, 1))
+for _a, _b in (MUSIC.get("mute") or []): menv = menv * (1 - np.clip((t - _a) / 0.6, 0, 1) * np.clip((_b - t) / 0.35, 0, 1))   # xr071: true silence for a listening test
 menv = menv * (np.clip((TOT - t) / 0.25, 0, 1) * 0.6 + 0.4); mus = mus * menv
 v, sr = sf.read(f"{OUT}/voice.wav"); v = signal.resample_poly(v, SR // sr if SR % sr == 0 else 2, 1); v = np.pad(v, (0, max(0, N - len(v))))[:N]
 v = hp(v, 70); v = v / np.abs(v).max() * 0.89

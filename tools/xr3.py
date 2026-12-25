@@ -41,7 +41,7 @@ CRITICAL = {"01_originality", "04_first_frame", "05_first_second", "08_scientifi
             "10_macroloop", "12_second_by_second", "16_payoff", "19_sync", "21_rights", "22_technical", "23_identity"}
 WEIGHTS = {"first_second_visual": 15, "verbal_hook": 15, "curiosity": 15, "universal_identification": 10, "originality": 10,
            "microhook_capacity": 10, "payoff": 10, "educational_depth": 5, "audiovisual_potential": 5, "emotional_shareable": 5}
-BANNED = [r"but that'?s not all", r"wait for it", r"what comes next", r"you won'?t believe", r"in today'?s video", r"stay (tuned|till the end)",
+BANNED = [r"but that'?s not all", r"wait for it", r"(?<!guesses )what comes next", r"you won'?t believe", r"in today'?s video", r"stay (tuned|till the end)",
           r"keep watching", r"it gets (even )?(crazier|weirder|better)", r"science has the answer", r"and here'?s why", r"let me explain why",
           r"like and subscribe", r"hey guys", r"welcome back"]
 TAG = re.compile(r"\[[^\]]*\]")

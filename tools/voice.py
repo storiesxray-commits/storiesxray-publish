@@ -90,6 +90,9 @@ def elevenlabs():
         if allw[k]["s"] < allw[k - 1]["s"]: allw[k]["s"] = allw[k - 1]["s"]
         if allw[k]["e"] < allw[k]["s"]: allw[k]["e"] = allw[k]["s"]
     for m in meta: m["start"], m["end"] = m["words"][0]["s"], m["words"][-1]["e"]
+    # optional "word_fix" (xr071): {"2": [1.14, 1.78]} real start/end of a one-word line whose acting tag confused the alignment (1-based, seconds in the final voice.wav)
+    for k, (a, b) in (cfg.get("word_fix") or {}).items():
+        m = meta[int(k) - 1]; m["words"][0]["s"], m["words"][-1]["e"] = a, b; m["start"], m["end"] = a, b
     # optional per-sentence lift (script.json "gain_db": {"8": 9}): v3 whispers can come out ~18 dB under the read
     for k, g in (cfg.get("gain_db") or {}).items():
         m = meta[int(k) - 1]; a0 = int(max(0, m["start"] - 0.08) * sr); a1 = int(min(len(audio) / sr, m["end"] + 0.25) * sr)
@@ -245,6 +248,7 @@ def multi():
         if allw[k]["s"] < allw[k - 1]["s"]: allw[k]["s"] = allw[k - 1]["s"]
         if allw[k]["e"] < allw[k]["s"]: allw[k]["e"] = allw[k]["s"]
     for m in meta: m["start"], m["end"] = m["words"][0]["s"], m["words"][-1]["e"]
+    for k, (wa, wb) in (cfg.get("word_fix") or {}).items(): m = meta[int(k) - 1]; m["words"][0]["s"], m["words"][-1]["e"] = wa, wb; m["start"], m["end"] = wa, wb
     for k, g in (cfg.get("gain_db") or {}).items():
         m = meta[int(k) - 1]; a0 = int(max(0, m["start"] - 0.08) * sr); a1 = int(min(len(audio) / sr, m["end"] + 0.25) * sr)
         ramp = np.ones(a1 - a0); nn = min(int(0.03 * sr), len(ramp) // 4); ramp[:nn] = np.linspace(0, 1, nn); ramp[-nn:] = np.linspace(1, 0, nn)

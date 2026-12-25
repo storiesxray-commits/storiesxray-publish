@@ -1,0 +1,1006 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md.",
+ "idea_id": "H24",
+ "topic": "Hearing your name when nobody called",
+ "central_question": "If nobody called you, whose voice was it?",
+ "duration_estimated_s": 100,
+ "duration_real_s": 105.5,
+ "hook_lab": {
+  "chosen": "You heard your name.",
+  "why": "Four words that have happened to almost everyone; the call itself follows at 1.2 s and nobody is there.",
+  "hooks": [
+   {
+    "text": "You heard your name.",
+    "architecture": "personal_situation"
+   },
+   {
+    "text": "Nobody called you. You turned around anyway.",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "Your house is empty. It just said your name.",
+    "architecture": "impossible_scenario"
+   },
+   {
+    "text": "135 of 375 students heard the same thing.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "Who calls you when nobody is there?",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "This video has a beep that does not exist.",
+    "architecture": "paradox"
+   },
+   {
+    "text": "Count the beeps. You may get it wrong.",
+    "architecture": "visual_demo"
+   },
+   {
+    "text": "Scientists made healthy people hear a sound.",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "You are not losing your mind. Listen.",
+    "architecture": "emotional_inversion"
+   },
+   {
+    "text": "Your brain hears things before they happen.",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "He was alone. Somebody said Danny.",
+    "architecture": "true_story"
+   },
+   {
+    "text": "The voice came from inside.",
+    "architecture": "new:metaphor"
+   },
+   {
+    "text": "Nobody knows why it is your name.",
+    "architecture": "humanity_unknown"
+   },
+   {
+    "text": "Alone at home? Read this before tonight.",
+    "architecture": "contextual_warning"
+   },
+   {
+    "text": "A silent flash. And people heard it.",
+    "architecture": "extreme_comparison"
+   },
+   {
+    "text": "Everyone has answered a call nobody made.",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "Mom? Did you call me? No.",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "Your sleeping brain still knows your name.",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "Two real beeps. One that is only yours.",
+    "architecture": "extreme_comparison"
+   },
+   {
+    "text": "The guess was louder than the silence.",
+    "architecture": "new:metaphor"
+   },
+   {
+    "text": "What did you just hear?",
+    "architecture": "personal_question"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "a man alone at night, his hand turning a page, and a ring of mint light already sliding over the curtain behind him",
+  "verbal": "'You heard your name.' readable from frame 0",
+  "audio": "the page and a low swell",
+  "emotional": "being alone at home",
+  "cognitive": "something passed through the room and he has not seen it",
+  "motion": "hand, page, ring and a slow push"
+ },
+ "windows": {
+  "0-0.3": "the ring is already moving",
+  "0.3-1": "the page lands, the ring reaches the edge",
+  "1-2": "the shout: Danny! and the whole room",
+  "2-3": "nobody: one lamp, one chair",
+  "3-5": "the dark hallway and his voice running down it",
+  "first_reward_s": 3.2
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "If nobody called you, whose voice was it?",
+   "open_s": 1.2,
+   "close_s": 102.8,
+   "promise": "So who's calling us?",
+   "reward": "your own brain"
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "Did the third flash beep?",
+   "open_s": 30.0,
+   "close_s": 36.1,
+   "promise": "listen for a beep",
+   "reward": "it was silent"
+  },
+  {
+   "id": "L2",
+   "type": "micro",
+   "question": "Did people hear the missing beep?",
+   "open_s": 42.9,
+   "close_s": 53.6,
+   "promise": "did you hear it?",
+   "reward": "many said yes"
+  },
+  {
+   "id": "L3",
+   "type": "emotional",
+   "question": "Am I losing my mind?",
+   "open_s": 8.3,
+   "close_s": 91.0,
+   "promise": "No. I HEARD it.",
+   "reward": "once in a while, it is common"
+  },
+  {
+   "id": "L4",
+   "type": "visual",
+   "question": "Where is the centre of the ring?",
+   "open_s": 0.0,
+   "close_s": 102.4,
+   "promise": "a ring with no centre",
+   "reward": "the centre is his brain"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": 7,
+   "claim": "In a survey of 375 college students, more than 1 in 3 had heard a voice call their name when they were alone.",
+   "source_url": "https://www.julianjaynes.org/resources/articles/auditory-hallucinations-of-hearing-voices-in-375-normal-subjects/",
+   "evidence": "Posey & Losch 1983: of 375 students, 36% reported hearing a voice call their name aloud when alone",
+   "study_type": "questionnaire + interviews",
+   "quality": "medium",
+   "limitations": "students, one university, self-report, 1983",
+   "interpretation": "said as a survey, with its size",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": 12,
+   "claim": "Scientists at Yale tried this for real. After many rounds, they left the beep out, and asked: did you hear it?",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5802347",
+   "evidence": "Powers et al. 2017: a checkerboard was paired with a 1 kHz tone over many trials; trials without the tone became more frequent; participants reported whether they heard it",
+   "study_type": "conditioning experiment with brain imaging",
+   "quality": "high",
+   "limitations": "the real task was near the hearing threshold and much longer than our demo",
+   "interpretation": "our demo is called a try, not the study",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": 15,
+   "claim": "Many people said yes. Including perfectly healthy people. They heard a beep that was never played.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5802347",
+   "evidence": "Conditioned hallucinations were reported in all four groups, including people with no diagnosis and no history of voices; people who hear voices reported them much more often",
+   "study_type": "conditioning experiment with brain imaging",
+   "quality": "high",
+   "limitations": "rates differ a lot between groups; about 60 participants",
+   "interpretation": "\"many\", no percentage given",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "line": 17,
+   "claim": "Your brain doesn't just wait for sounds. It guesses what comes next. And sometimes, you hear the guess.",
+   "source_url": "https://news.yale.edu/2017/08/10/researchers-explore-what-happens-when-people-hear-voices-others-dont",
+   "evidence": "The authors explain hallucinations as expectations that outweigh what the senses bring",
+   "study_type": "authors interpretation, computational model",
+   "quality": "high",
+   "limitations": "a leading account, not the only one",
+   "interpretation": "plain wording of strong priors",
+   "epistemic": "TEORÍA CIENTÍFICA",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": 19,
+   "claim": "Nobody knows for sure. But your name is special. In some studies, sleeping brains reacted more to their own name than to other names.",
+   "source_url": "https://doi.org/10.1016/s1388-2457(99)00177-7",
+   "evidence": "Perrin et al. 1999: own name evoked a different brain response than other names in stage 2 and REM sleep",
+   "study_type": "EEG experiment",
+   "quality": "medium",
+   "limitations": "small samples; later work is mixed",
+   "interpretation": "'in some studies'",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "line": 20,
+   "claim": "So in a quiet house, your name may be one of your brain's favorite guesses.",
+   "source_url": "https://news.yale.edu/2017/08/10/researchers-explore-what-happens-when-people-hear-voices-others-dont",
+   "evidence": "our inference from C4 and C5; no study tested the name itself this way",
+   "study_type": "interpretation",
+   "quality": "low",
+   "limitations": "not tested directly",
+   "interpretation": "'may', after 'nobody knows for sure'; the description says it is our reading",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "low",
+   "status": "verified"
+  },
+  {
+   "id": "C7",
+   "line": 22,
+   "claim": "Once in a while? That's common. But if the voices keep coming, or they scare you, talk to a doctor.",
+   "source_url": "https://www.julianjaynes.org/resources/articles/auditory-hallucinations-of-hearing-voices-in-375-normal-subjects/",
+   "evidence": "C1; and people who hear voices often or are distressed by them benefit from care",
+   "study_type": "survey + standard health advice",
+   "quality": "medium",
+   "limitations": "not a diagnosis",
+   "interpretation": "an invitation to ask for help",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C8",
+   "line": 24,
+   "claim": "Then you'll know who it might be. Your own brain, calling.",
+   "source_url": "https://news.yale.edu/2017/08/10/researchers-explore-what-happens-when-people-hear-voices-others-dont",
+   "evidence": "follows from C4",
+   "study_type": "interpretation",
+   "quality": "medium",
+   "limitations": "not every case",
+   "interpretation": "'might'",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "medium",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0.0,
+   "t1": 1.17,
+   "sees": "Danny reading alone; a thin ring of light slides over the curtain behind him as if a sound had just passed",
+   "hears": "You heard your name.",
+   "understands": "Danny reading alone; a thin ring of light slides over the curtain behind him as if a sound had just passed",
+   "open_question": "who said it?",
+   "new_info": "Danny reading alone; a thin ring of light slides over the curtain behind him as if a sound had just passed",
+   "emotion": "unease",
+   "visual_aid": "augmented",
+   "device": "augmented shot s01",
+   "exit_risk": "low",
+   "reward": "unease"
+  },
+  {
+   "t0": 1.17,
+   "t1": 3.95,
+   "sees": "the whole room: the ring crosses the wall and dies; one lamp, one chair, one man",
+   "hears": "Danny! But nobody called you.",
+   "understands": "the whole room: the ring crosses the wall and dies; one lamp, one chair, one man",
+   "open_question": "then what was it?",
+   "new_info": "the whole room: the ring crosses the wall and dies; one lamp, one chair, one man",
+   "emotion": "chill",
+   "visual_aid": "augmented",
+   "device": "augmented shot s02",
+   "exit_risk": "low",
+   "reward": "chill"
+  },
+  {
+   "t0": 3.95,
+   "t1": 6.05,
+   "sees": "his own voice runs down a dark hallway as white rings; the only open door shows a bare room",
+   "hears": "Hello? Who's there? The house is empty.",
+   "understands": "his own voice runs down a dark hallway as white rings; the only open door shows a bare room",
+   "open_question": "is anyone there?",
+   "new_info": "his own voice runs down a dark hallway as white rings; the only open door shows a bare room",
+   "emotion": "tension",
+   "visual_aid": "ours",
+   "device": "ours shot s03",
+   "exit_risk": "low",
+   "reward": "tension"
+  },
+  {
+   "t0": 6.05,
+   "t1": 8.15,
+   "sees": "his own voice runs down a dark hallway as white rings; the only open door shows a bare room",
+   "hears": "Hello? Who's there? The house is empty.",
+   "understands": "his own voice runs down a dark hallway as white rings; the only open door shows a bare room",
+   "open_question": "is anyone there?",
+   "new_info": "his own voice runs down a dark hallway as white rings; the only open door shows a bare room",
+   "emotion": "tension",
+   "visual_aid": "ours",
+   "device": "ours shot s03",
+   "exit_risk": "low",
+   "reward": "tension"
+  },
+  {
+   "t0": 8.15,
+   "t1": 10.1,
+   "sees": "Danny close, eyes off the book, fixed on the dark",
+   "hears": "No. I HEARD it.",
+   "understands": "Danny close, eyes off the book, fixed on the dark",
+   "open_question": "is he wrong?",
+   "new_info": "Danny close, eyes off the book, fixed on the dark",
+   "emotion": "certainty",
+   "visual_aid": "real",
+   "device": "real shot s04",
+   "exit_risk": "low",
+   "reward": "certainty"
+  },
+  {
+   "t0": 10.1,
+   "t1": 12.733,
+   "sees": "one glass float lights, then 375, one per student; exactly 135 turn mint and give off a ring",
+   "hears": "You're not the only one. In a survey of 375 college students, more than 1 in 3 had",
+   "understands": "one glass float lights, then 375, one per student; exactly 135 turn mint and give off a ring",
+   "open_question": "had what?",
+   "new_info": "one glass float lights, then 375, one per student; exactly 135 turn mint and give off a ring",
+   "emotion": "relief",
+   "visual_aid": "ours",
+   "device": "ours shot s05",
+   "exit_risk": "low",
+   "reward": "relief"
+  },
+  {
+   "t0": 12.733,
+   "t1": 15.367,
+   "sees": "one glass float lights, then 375, one per student; exactly 135 turn mint and give off a ring",
+   "hears": "You're not the only one. In a survey of 375 college students, more than 1 in 3 had",
+   "understands": "one glass float lights, then 375, one per student; exactly 135 turn mint and give off a ring",
+   "open_question": "had what?",
+   "new_info": "one glass float lights, then 375, one per student; exactly 135 turn mint and give off a ring",
+   "emotion": "relief",
+   "visual_aid": "ours",
+   "device": "ours shot s05",
+   "exit_risk": "low",
+   "reward": "relief"
+  },
+  {
+   "t0": 15.367,
+   "t1": 18.0,
+   "sees": "one glass float lights, then 375, one per student; exactly 135 turn mint and give off a ring",
+   "hears": "You're not the only one. In a survey of 375 college students, more than 1 in 3 had",
+   "understands": "one glass float lights, then 375, one per student; exactly 135 turn mint and give off a ring",
+   "open_question": "had what?",
+   "new_info": "one glass float lights, then 375, one per student; exactly 135 turn mint and give off a ring",
+   "emotion": "relief",
+   "visual_aid": "ours",
+   "device": "ours shot s05",
+   "exit_risk": "low",
+   "reward": "relief"
+  },
+  {
+   "t0": 18.0,
+   "t1": 20.5,
+   "sees": "Danny small under the lamp in the big dark room",
+   "hears": "heard a voice call their name when they were alone.",
+   "understands": "Danny small under the lamp in the big dark room",
+   "open_question": "why?",
+   "new_info": "Danny small under the lamp in the big dark room",
+   "emotion": "loneliness",
+   "visual_aid": "real",
+   "device": "real shot s07",
+   "exit_risk": "low",
+   "reward": "loneliness"
+  },
+  {
+   "t0": 20.5,
+   "t1": 22.0,
+   "sees": "Danny in profile, his headphones large in front",
+   "hears": "So who's calling us?",
+   "understands": "Danny in profile, his headphones large in front",
+   "open_question": "who?",
+   "new_info": "Danny in profile, his headphones large in front",
+   "emotion": "curiosity",
+   "visual_aid": "real",
+   "device": "real shot s08",
+   "exit_risk": "low",
+   "reward": "curiosity"
+  },
+  {
+   "t0": 22.0,
+   "t1": 23.85,
+   "sees": "a volunteer brings the headphones down over her ears; behind her window, a dark checkerboard",
+   "hears": "Try something. When",
+   "understands": "a volunteer brings the headphones down over her ears; behind her window, a dark checkerboard",
+   "open_question": "what will happen?",
+   "new_info": "a volunteer brings the headphones down over her ears; behind her window, a dark checkerboard",
+   "emotion": "anticipation",
+   "visual_aid": "augmented",
+   "device": "augmented shot s09",
+   "exit_risk": "low",
+   "reward": "anticipation"
+  },
+  {
+   "t0": 23.85,
+   "t1": 26.26,
+   "sees": "a black pool and a wall of glass squares: two flashes with a beep and a white ring on the water, a third one with neither",
+   "hears": "these squares light up, listen for a beep. (beep, beep, nothing)",
+   "understands": "a black pool and a wall of glass squares: two flashes with a beep and a white ring on the water, a third one with neither",
+   "open_question": "did the third one beep?",
+   "new_info": "a black pool and a wall of glass squares: two flashes with a beep and a white ring on the water, a third one with neither",
+   "emotion": "suspense",
+   "visual_aid": "ours",
+   "device": "ours shot s10",
+   "exit_risk": "low",
+   "reward": "suspense"
+  },
+  {
+   "t0": 26.26,
+   "t1": 28.67,
+   "sees": "a black pool and a wall of glass squares: two flashes with a beep and a white ring on the water, a third one with neither",
+   "hears": "these squares light up, listen for a beep. (beep, beep, nothing)",
+   "understands": "a black pool and a wall of glass squares: two flashes with a beep and a white ring on the water, a third one with neither",
+   "open_question": "did the third one beep?",
+   "new_info": "a black pool and a wall of glass squares: two flashes with a beep and a white ring on the water, a third one with neither",
+   "emotion": "suspense",
+   "visual_aid": "ours",
+   "device": "ours shot s10",
+   "exit_risk": "low",
+   "reward": "suspense"
+  },
+  {
+   "t0": 28.67,
+   "t1": 31.08,
+   "sees": "a black pool and a wall of glass squares: two flashes with a beep and a white ring on the water, a third one with neither",
+   "hears": "these squares light up, listen for a beep. (beep, beep, nothing)",
+   "understands": "a black pool and a wall of glass squares: two flashes with a beep and a white ring on the water, a third one with neither",
+   "open_question": "did the third one beep?",
+   "new_info": "a black pool and a wall of glass squares: two flashes with a beep and a white ring on the water, a third one with neither",
+   "emotion": "suspense",
+   "visual_aid": "ours",
+   "device": "ours shot s10",
+   "exit_risk": "low",
+   "reward": "suspense"
+  },
+  {
+   "t0": 31.08,
+   "t1": 33.4,
+   "sees": "Danny lowers the page, unsure",
+   "hears": "Wait. Did that last one beep?",
+   "understands": "Danny lowers the page, unsure",
+   "open_question": "did it?",
+   "new_info": "Danny lowers the page, unsure",
+   "emotion": "doubt",
+   "visual_aid": "real",
+   "device": "real shot s12",
+   "exit_risk": "low",
+   "reward": "doubt"
+  },
+  {
+   "t0": 33.4,
+   "t1": 36.4,
+   "sees": "the last flash again, from the water: the reflection is a perfect mirror, not one ripple",
+   "hears": "No. The last one was silent.",
+   "understands": "the last flash again, from the water: the reflection is a perfect mirror, not one ripple",
+   "open_question": "so why the doubt?",
+   "new_info": "the last flash again, from the water: the reflection is a perfect mirror, not one ripple",
+   "emotion": "proof",
+   "visual_aid": "ours",
+   "device": "ours shot s13",
+   "exit_risk": "low",
+   "reward": "proof"
+  },
+  {
+   "t0": 36.4,
+   "t1": 39.5,
+   "sees": "the volunteer before the lit squares; with each flash a white ring closes on her ears",
+   "hears": "Scientists at Yale tried this for real.",
+   "understands": "the volunteer before the lit squares; with each flash a white ring closes on her ears",
+   "open_question": "what did they do?",
+   "new_info": "the volunteer before the lit squares; with each flash a white ring closes on her ears",
+   "emotion": "focus",
+   "visual_aid": "augmented",
+   "device": "augmented shot s14",
+   "exit_risk": "low",
+   "reward": "focus"
+  },
+  {
+   "t0": 39.5,
+   "t1": 42.9,
+   "sees": "flash and ring, again and again; then a flash with no ring",
+   "hears": "After many rounds, they left the beep out,",
+   "understands": "flash and ring, again and again; then a flash with no ring",
+   "open_question": "did she notice?",
+   "new_info": "flash and ring, again and again; then a flash with no ring",
+   "emotion": "trap",
+   "visual_aid": "augmented",
+   "device": "augmented shot s15",
+   "exit_risk": "low",
+   "reward": "trap"
+  },
+  {
+   "t0": 42.9,
+   "t1": 44.9,
+   "sees": "she turns her head, a silhouette with no face",
+   "hears": "and asked: did you hear it?",
+   "understands": "she turns her head, a silhouette with no face",
+   "open_question": "what did she say?",
+   "new_info": "she turns her head, a silhouette with no face",
+   "emotion": "question",
+   "visual_aid": "augmented",
+   "device": "augmented shot s16",
+   "exit_risk": "low",
+   "reward": "question"
+  },
+  {
+   "t0": 44.9,
+   "t1": 46.75,
+   "sees": "Danny, sure of it, his hand over the page",
+   "hears": "And people said no. Right?",
+   "understands": "Danny, sure of it, his hand over the page",
+   "open_question": "right?",
+   "new_info": "Danny, sure of it, his hand over the page",
+   "emotion": "confidence",
+   "visual_aid": "real",
+   "device": "real shot s17",
+   "exit_risk": "low",
+   "reward": "confidence"
+  },
+  {
+   "t0": 46.75,
+   "t1": 48.85,
+   "sees": "the volunteer waits before the dark board, under the channel name",
+   "hears": "This is Stories X-Ray,",
+   "understands": "the volunteer waits before the dark board, under the channel name",
+   "open_question": "what is strange?",
+   "new_info": "the volunteer waits before the dark board, under the channel name",
+   "emotion": "pause",
+   "visual_aid": "augmented",
+   "device": "augmented shot s18",
+   "exit_risk": "medium: brand line",
+   "reward": "pause"
+  },
+  {
+   "t0": 48.85,
+   "t1": 50.95,
+   "sees": "the volunteer waits before the dark board, under the channel name",
+   "hears": "This is Stories X-Ray,",
+   "understands": "the volunteer waits before the dark board, under the channel name",
+   "open_question": "what is strange?",
+   "new_info": "the volunteer waits before the dark board, under the channel name",
+   "emotion": "pause",
+   "visual_aid": "augmented",
+   "device": "augmented shot s18",
+   "exit_risk": "medium: brand line",
+   "reward": "pause"
+  },
+  {
+   "t0": 50.95,
+   "t1": 53.95,
+   "sees": "the squares light in silence; the mint line crosses her and a mint ring opens from inside her head",
+   "hears": "and this is where it gets strange. Many people said yes.",
+   "understands": "the squares light in silence; the mint line crosses her and a mint ring opens from inside her head",
+   "open_question": "who are these people?",
+   "new_info": "the squares light in silence; the mint line crosses her and a mint ring opens from inside her head",
+   "emotion": "shock",
+   "visual_aid": "augmented",
+   "device": "augmented shot s19",
+   "exit_risk": "low",
+   "reward": "shock"
+  },
+  {
+   "t0": 53.95,
+   "t1": 55.95,
+   "sees": "a woman looks up from her book by a lamp and smiles",
+   "hears": "Including perfectly healthy people.",
+   "understands": "a woman looks up from her book by a lamp and smiles",
+   "open_question": "what did they hear?",
+   "new_info": "a woman looks up from her book by a lamp and smiles",
+   "emotion": "recognition",
+   "visual_aid": "real",
+   "device": "real shot s20",
+   "exit_risk": "low",
+   "reward": "recognition"
+  },
+  {
+   "t0": 55.95,
+   "t1": 58.75,
+   "sees": "the same frame as the test: a ring of light crosses the pool and the water under it does not move",
+   "hears": "They heard a beep that was never played.",
+   "understands": "the same frame as the test: a ring of light crosses the pool and the water under it does not move",
+   "open_question": "where does it come from?",
+   "new_info": "the same frame as the test: a ring of light crosses the pool and the water under it does not move",
+   "emotion": "awe",
+   "visual_aid": "ours",
+   "device": "ours shot s21",
+   "exit_risk": "low",
+   "reward": "awe"
+  },
+  {
+   "t0": 58.75,
+   "t1": 60.1,
+   "sees": "Danny, eyes off the page",
+   "hears": "Their brain made it up?",
+   "understands": "Danny, eyes off the page",
+   "open_question": "can it do that?",
+   "new_info": "Danny, eyes off the page",
+   "emotion": "puzzle",
+   "visual_aid": "real",
+   "device": "real shot s22",
+   "exit_risk": "low",
+   "reward": "puzzle"
+  },
+  {
+   "t0": 60.1,
+   "t1": 63.4,
+   "sees": "the mint line opens his head: the brain; a white ring from the next room reaches his ear and the hearing area wakes",
+   "hears": "Your brain doesn't just wait for sounds.",
+   "understands": "the mint line opens his head: the brain; a white ring from the next room reaches his ear and the hearing area wakes",
+   "open_question": "what else does it do?",
+   "new_info": "the mint line opens his head: the brain; a white ring from the next room reaches his ear and the hearing area wakes",
+   "emotion": "discovery",
+   "visual_aid": "augmented",
+   "device": "augmented shot s23",
+   "exit_risk": "low",
+   "reward": "discovery"
+  },
+  {
+   "t0": 63.4,
+   "t1": 66.35,
+   "sees": "a drop, a white ring; a drop, a white ring; the third drop still hangs and a mint ring is already on the water",
+   "hears": "It guesses what comes next. And sometimes,",
+   "understands": "a drop, a white ring; a drop, a white ring; the third drop still hangs and a mint ring is already on the water",
+   "open_question": "sometimes what?",
+   "new_info": "a drop, a white ring; a drop, a white ring; the third drop still hangs and a mint ring is already on the water",
+   "emotion": "insight",
+   "visual_aid": "ours",
+   "device": "ours shot s24",
+   "exit_risk": "low",
+   "reward": "insight"
+  },
+  {
+   "t0": 66.35,
+   "t1": 68.75,
+   "sees": "now the ring is born inside his brain and spills into the empty room",
+   "hears": "you hear the guess.",
+   "understands": "now the ring is born inside his brain and spills into the empty room",
+   "open_question": "so why a name?",
+   "new_info": "now the ring is born inside his brain and spills into the empty room",
+   "emotion": "click",
+   "visual_aid": "augmented",
+   "device": "augmented shot s25",
+   "exit_risk": "low",
+   "reward": "click"
+  },
+  {
+   "t0": 68.75,
+   "t1": 71.1,
+   "sees": "his hand flattens the page and stops",
+   "hears": "Okay. But why my name?",
+   "understands": "his hand flattens the page and stops",
+   "open_question": "why that word?",
+   "new_info": "his hand flattens the page and stops",
+   "emotion": "challenge",
+   "visual_aid": "real",
+   "device": "real shot s26",
+   "exit_risk": "low",
+   "reward": "challenge"
+  },
+  {
+   "t0": 71.1,
+   "t1": 72.85,
+   "sees": "five loose letters of light find their place on the wall in front of him: Danny",
+   "hears": "Nobody knows for sure. But your name is special.",
+   "understands": "five loose letters of light find their place on the wall in front of him: Danny",
+   "open_question": "special how?",
+   "new_info": "five loose letters of light find their place on the wall in front of him: Danny",
+   "emotion": "wonder",
+   "visual_aid": "augmented",
+   "device": "augmented shot s27",
+   "exit_risk": "low",
+   "reward": "wonder"
+  },
+  {
+   "t0": 72.85,
+   "t1": 74.6,
+   "sees": "five loose letters of light find their place on the wall in front of him: Danny",
+   "hears": "Nobody knows for sure. But your name is special.",
+   "understands": "five loose letters of light find their place on the wall in front of him: Danny",
+   "open_question": "special how?",
+   "new_info": "five loose letters of light find their place on the wall in front of him: Danny",
+   "emotion": "wonder",
+   "visual_aid": "augmented",
+   "device": "augmented shot s27",
+   "exit_risk": "low",
+   "reward": "wonder"
+  },
+  {
+   "t0": 74.6,
+   "t1": 77.9,
+   "sees": "a brain breathes over its reflection; Danny arrives and a large area wakes; Emma and Lucas arrive and it flickers",
+   "hears": "In some studies, sleeping brains reacted more to their own name than to other names.",
+   "understands": "a brain breathes over its reflection; Danny arrives and a large area wakes; Emma and Lucas arrive and it flickers",
+   "open_question": "and in a quiet house?",
+   "new_info": "a brain breathes over its reflection; Danny arrives and a large area wakes; Emma and Lucas arrive and it flickers",
+   "emotion": "fascination",
+   "visual_aid": "ours",
+   "device": "ours shot s28",
+   "exit_risk": "low",
+   "reward": "fascination"
+  },
+  {
+   "t0": 77.9,
+   "t1": 81.2,
+   "sees": "a brain breathes over its reflection; Danny arrives and a large area wakes; Emma and Lucas arrive and it flickers",
+   "hears": "In some studies, sleeping brains reacted more to their own name than to other names.",
+   "understands": "a brain breathes over its reflection; Danny arrives and a large area wakes; Emma and Lucas arrive and it flickers",
+   "open_question": "and in a quiet house?",
+   "new_info": "a brain breathes over its reflection; Danny arrives and a large area wakes; Emma and Lucas arrive and it flickers",
+   "emotion": "fascination",
+   "visual_aid": "ours",
+   "device": "ours shot s28",
+   "exit_risk": "low",
+   "reward": "fascination"
+  },
+  {
+   "t0": 81.2,
+   "t1": 83.85,
+   "sees": "the wide dark room; nothing happens, on purpose",
+   "hears": "So in a quiet house,",
+   "understands": "the wide dark room; nothing happens, on purpose",
+   "open_question": "what then?",
+   "new_info": "the wide dark room; nothing happens, on purpose",
+   "emotion": "stillness",
+   "visual_aid": "real",
+   "device": "real shot s30",
+   "exit_risk": "low",
+   "reward": "stillness"
+  },
+  {
+   "t0": 83.85,
+   "t1": 85.725,
+   "sees": "faint dotted rings around his head, the guesses; one grows and fills the room",
+   "hears": "your name may be one of your brain's favorite guesses.",
+   "understands": "faint dotted rings around his head, the guesses; one grows and fills the room",
+   "open_question": "am I ok?",
+   "new_info": "faint dotted rings around his head, the guesses; one grows and fills the room",
+   "emotion": "understanding",
+   "visual_aid": "augmented",
+   "device": "augmented shot s31",
+   "exit_risk": "low",
+   "reward": "understanding"
+  },
+  {
+   "t0": 85.725,
+   "t1": 87.6,
+   "sees": "faint dotted rings around his head, the guesses; one grows and fills the room",
+   "hears": "your name may be one of your brain's favorite guesses.",
+   "understands": "faint dotted rings around his head, the guesses; one grows and fills the room",
+   "open_question": "am I ok?",
+   "new_info": "faint dotted rings around his head, the guesses; one grows and fills the room",
+   "emotion": "understanding",
+   "visual_aid": "augmented",
+   "device": "augmented shot s31",
+   "exit_risk": "low",
+   "reward": "understanding"
+  },
+  {
+   "t0": 87.6,
+   "t1": 89.2,
+   "sees": "Danny, calm, half laughing at himself",
+   "hears": "So I'm not losing my mind?",
+   "understands": "Danny, calm, half laughing at himself",
+   "open_question": "is it normal?",
+   "new_info": "Danny, calm, half laughing at himself",
+   "emotion": "hope",
+   "visual_aid": "real",
+   "device": "real shot s32",
+   "exit_risk": "low",
+   "reward": "hope"
+  },
+  {
+   "t0": 89.2,
+   "t1": 91.75,
+   "sees": "the 375 again, calm; one of them, whose ring keeps coming back; a warm light arrives beside it and the rings slow down",
+   "hears": "Once in a while? That's common. But if the voices keep coming, or they scare you, talk to a doctor.",
+   "understands": "the 375 again, calm; one of them, whose ring keeps coming back; a warm light arrives beside it and the rings slow down",
+   "open_question": "and tonight?",
+   "new_info": "the 375 again, calm; one of them, whose ring keeps coming back; a warm light arrives beside it and the rings slow down",
+   "emotion": "care",
+   "visual_aid": "ours",
+   "device": "ours shot s33",
+   "exit_risk": "low",
+   "reward": "care"
+  },
+  {
+   "t0": 91.75,
+   "t1": 94.3,
+   "sees": "the 375 again, calm; one of them, whose ring keeps coming back; a warm light arrives beside it and the rings slow down",
+   "hears": "Once in a while? That's common. But if the voices keep coming, or they scare you, talk to a doctor.",
+   "understands": "the 375 again, calm; one of them, whose ring keeps coming back; a warm light arrives beside it and the rings slow down",
+   "open_question": "and tonight?",
+   "new_info": "the 375 again, calm; one of them, whose ring keeps coming back; a warm light arrives beside it and the rings slow down",
+   "emotion": "care",
+   "visual_aid": "ours",
+   "device": "ours shot s33",
+   "exit_risk": "low",
+   "reward": "care"
+  },
+  {
+   "t0": 94.3,
+   "t1": 96.85,
+   "sees": "the 375 again, calm; one of them, whose ring keeps coming back; a warm light arrives beside it and the rings slow down",
+   "hears": "Once in a while? That's common. But if the voices keep coming, or they scare you, talk to a doctor.",
+   "understands": "the 375 again, calm; one of them, whose ring keeps coming back; a warm light arrives beside it and the rings slow down",
+   "open_question": "and tonight?",
+   "new_info": "the 375 again, calm; one of them, whose ring keeps coming back; a warm light arrives beside it and the rings slow down",
+   "emotion": "care",
+   "visual_aid": "ours",
+   "device": "ours shot s33",
+   "exit_risk": "low",
+   "reward": "care"
+  },
+  {
+   "t0": 96.85,
+   "t1": 98.5,
+   "sees": "the room from further away, the lamp the only light",
+   "hears": "And if I hear it again tonight?",
+   "understands": "the room from further away, the lamp the only light",
+   "open_question": "who will it be?",
+   "new_info": "the room from further away, the lamp the only light",
+   "emotion": "last doubt",
+   "visual_aid": "real",
+   "device": "real shot s36",
+   "exit_risk": "low",
+   "reward": "last doubt"
+  },
+  {
+   "t0": 98.5,
+   "t1": 100.975,
+   "sees": "the first picture again; this time the ring has a centre: the brain glowing in his own head",
+   "hears": "Then you'll know who it might be. Your own brain, calling.",
+   "understands": "the first picture again; this time the ring has a centre: the brain glowing in his own head",
+   "open_question": "one more time?",
+   "new_info": "the first picture again; this time the ring has a centre: the brain glowing in his own head",
+   "emotion": "resolution",
+   "visual_aid": "augmented",
+   "device": "augmented shot s37",
+   "exit_risk": "low",
+   "reward": "resolution"
+  },
+  {
+   "t0": 100.975,
+   "t1": 103.45,
+   "sees": "the first picture again; this time the ring has a centre: the brain glowing in his own head",
+   "hears": "Then you'll know who it might be. Your own brain, calling.",
+   "understands": "the first picture again; this time the ring has a centre: the brain glowing in his own head",
+   "open_question": "one more time?",
+   "new_info": "the first picture again; this time the ring has a centre: the brain glowing in his own head",
+   "emotion": "resolution",
+   "visual_aid": "augmented",
+   "device": "augmented shot s37",
+   "exit_risk": "low",
+   "reward": "resolution"
+  },
+  {
+   "t0": 103.45,
+   "t1": 105.5,
+   "sees": "the empty hallway: a mint ring comes from the dark end and passes us; nothing moves",
+   "hears": "(whisper) Danny.",
+   "understands": "the empty hallway: a mint ring comes from the dark end and passes us; nothing moves",
+   "open_question": "none: closed, and the loop reopens",
+   "new_info": "the empty hallway: a mint ring comes from the dark end and passes us; nothing moves",
+   "emotion": "shiver",
+   "visual_aid": "ours",
+   "device": "ours shot s38",
+   "exit_risk": "low",
+   "reward": "shiver"
+  }
+ ],
+ "payoff": {
+  "type": "explanation + image",
+  "answers_macroloop": "The voice may be a guess of your own brain, strong enough to be heard",
+  "text": "Then you'll know who it might be. Your own brain, calling."
+ },
+ "rewatch": {
+  "used": true,
+  "how": "the first picture returns with its missing half: the ring has a centre; and people go back to count the beeps"
+ },
+ "share_reason": "People send it to whoever swears they heard their name last night, and ask them how many beeps they counted.",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 12,
+   "verbal_hook": 14,
+   "curiosity": 13,
+   "universal_identification": 10,
+   "originality": 9,
+   "microhook_capacity": 9,
+   "payoff": 9,
+   "educational_depth": 5,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 5
+  },
+  "penalties": [],
+  "total": 91
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "A quiet man reading is a slow first frame",
+   "change": "A ring is already crossing the curtain and the shout arrives at 1.2 s"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "A beep is not a name",
+   "change": "The script says nobody knows for sure and keeps may; the description says the last step is our reading"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "Explaining the experiment after the viewer did it is a repeat",
+   "change": "Cut to one sentence after the first cold read"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "You heard your name could be a party trick",
+   "change": "The call is heard and the room is empty two seconds later"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "Saying squares, beep over the test spoiled it",
+   "change": "Nobody speaks during the test now"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "Rings could become decoration",
+   "change": "One grammar: white is a real sound and moves the water, mint is a guess and moves nothing"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "People who hear voices could feel mocked or alarmed",
+   "change": "No madness imagery, a plain invitation to see a doctor, and a warm light instead of fear"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "Did I hear the third beep or not?",
+   "change": "Answered at once: the last one was silent"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "23.8-31 s the test has almost no words",
+  "46.7-51.7 s channel name before the reveal"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "04_first_frame": "pass",
+  "05_first_second": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "17_audiovisual": "pending",
+  "18_sound": "pending",
+  "19_sync": "pending",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "22_technical": "pending",
+  "23_identity": "pass",
+  "24_final_editorial": "pending"
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "licence_check": "24/12/2026: every clip read with tools/coverr.py before download: real footage, not AI, not premium, not sponsored. Coverr licence: free for commercial use, no attribution needed (https://coverr.co/license).",
+ "mix": {
+  "real": 20.6,
+  "augmented": 37.3,
+  "ours": 42.1
+ },
+ "clips": [
+  {
+   "name": "danny-profile",
+   "page": "https://coverr.co/videos/a-man-carefully-reading-a-book-at-night-hyi58q3st9",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a man reads alone at night, profile",
+   "used_for": "s01 s22 s23 s25 s32 s37",
+   "why_this_part": "his eyes stay open and level; the curtain behind him takes the light of the rings",
+   "xray": true,
+   "warnings": []
+  },
+  {
+   "name": "danny-close",
+   "page": "https://coverr.co/videos/a-man-scanning-through-the-pages-of-a-book-yieaiz7m0z",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "the same man, close",
+   "used_for": "s04 s12 s17",
+   "why_this_part": "the seconds when his eyes leave the page and when his hand stops over it",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "danny-wide",
+   "page": "https://coverr.co/videos/a-man-poring-over-his-book-late-into-the-night-izc2pkdyhj",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "the same man, whole room",
+   "used_for": "s02 s31 s36",
+   "why_this_part": "one lamp, one chair: alone",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "danny-front",
+   "page": "https://coverr.co/videos/a-man-using-his-phone-at-home-late-at-night-rpyacpcy3m",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "the same man, from the front",
+   "used_for": "s07 s30",
+   "why_this_part": "small in a big dark room",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "danny-phone",
+   "page": "https://coverr.co/videos/a-man-looking-at-his-phone-in-his-home-late-at-night-d7asxhulmu",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "the same man, headphones in front",
+   "used_for": "s08 s27",
+   "why_this_part": "the headphones that lead to the test; the bright wall for the letters",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "danny-hands",
+   "page": "https://coverr.co/videos/a-man-reading-a-book-at-home-late-at-night-9aohth2noe",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "his hands on the book",
+   "used_for": "s26",
+   "why_this_part": "the palm lands on the page and stays",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "volunteer",
+   "page": "https://coverr.co/videos/woman-putting-on-headphones-o2znlscmsr",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a woman puts on headphones against a window, from behind",
+   "used_for": "s09 s14 s15 s18",
+   "why_this_part": "clean silhouette: her window becomes our board of squares",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "volunteer-2",
+   "page": "https://coverr.co/videos/listening-to-music-by-a-window-dnhsq34mgn",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "the same woman turns her head",
+   "used_for": "s16 s19",
+   "why_this_part": "the turn on the question",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "reader",
+   "page": "https://coverr.co/videos/a-woman-reading-a-book-and-giving-a-shy-smile-rskmslhfqm",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a woman looks up from her book and smiles",
+   "used_for": "s20",
+   "why_this_part": "an ordinary evening",
+   "xray": false,
+   "warnings": []
+  }
+ ]
+}

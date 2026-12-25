@@ -1,0 +1,216 @@
+{
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "status": "hold",
+ "hold_reason": "IN PRODUCTION 25/12 (H24): renders, qa and independent review pending",
+ "title": "You heard your name. NOBODY called you.",
+ "thumb_time": 101.9,
+ "experiment": {
+  "engine": "hyperframes",
+  "engine_note": "Real licensed footage (Coverr) with rings of light on the walls and a brain inside a real head, plus own worlds: a ray-traced pool (engine/pool) and a path-traced night hallway (engine/house)",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
+  "lab_id": "H24",
+  "topic_type": "mystery-perception",
+  "duration_bucket": "long",
+  "duration_s": 105.5,
+  "duration_note": "Owner 24/12: up to 2 minutes when the explanation needs it",
+  "x01": "none",
+  "hook_type": "personal_situation_with_sound",
+  "technique": "White ring = real sound, moves the water; mint ring = the brain's guess, moves nothing. The viewer takes the test: two beeps and a silent third flash",
+  "loop": true,
+  "cta": "none",
+  "voice": "xr11",
+  "tone": "mystery",
+  "voices": [
+   "xr11",
+   "xr12"
+  ],
+  "multi_voice": true,
+  "voice_tempo": 1.0,
+  "opening": "ring_slides_over_curtain",
+  "ending": "same_frame_ring_gets_its_centre",
+  "brand_line": "This is Stories X-Ray, and this is where it gets strange.",
+  "brand_line_family": "misterio",
+  "brand_position": "pre_key",
+  "caption_look": {
+   "line": "focus",
+   "key": "grow",
+   "key2": "scale",
+   "big": "focus",
+   "num": "count",
+   "exit": "fade"
+  },
+  "footage": true,
+  "subject": "perception",
+  "why_this_form": "A sound that is not there cannot be filmed; it can be drawn as a ring that moves no water, and the viewer can be tested"
+ },
+ "description": "Hearing your name called when nobody's there is weirdly common. A survey of 375 college students found that more than one in three had been through it while they were alone.\n\nDid you count the beeps? Two were real. The third time, the squares just lit up. A lab at Yale ran a much longer version of that test, and people reported beeps that were never played, including people with nothing wrong with them.\n\nWhy a name, though? Nobody has nailed that part. The bit about your brain's favorite guess is our own reading of the research, so take it as a maybe.\n\nIf voices keep coming back or upset you, please talk to a doctor.\n\nReal clips from Coverr. We made the pool, the empty hallway and every ring of light.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC5802347\nhttps://news.yale.edu/2017/08/10/researchers-explore-what-happens-when-people-hear-voices-others-dont\nhttps://www.julianjaynes.org/resources/articles/auditory-hallucinations-of-hearing-voices-in-375-normal-subjects/\nhttps://doi.org/10.1016/s1388-2457(99)00177-7\n\n#hearingyourname #brain #psychology #perception",
+ "tags": [
+  "hearing your name called",
+  "why do I hear my name when no one is there",
+  "heard my name but nobody called",
+  "auditory hallucinations in healthy people",
+  "hearing voices when alone",
+  "brain prediction",
+  "Yale hallucination study",
+  "conditioned hallucinations",
+  "home alone at night",
+  "X-Ray Everyday"
+ ],
+ "pinned_comment": "Be honest: how many beeps did you count the first time?",
+ "caption_instagram": "Sound on for this one 🎧 When the squares light up, count the beeps and lock in your number before the answer comes. Then send it to someone who swears they heard their name in an empty house, and see if they get the same count.\n\n#hearingthings #mindtricks #homealone #brainfacts",
+ "human_angle": "Instead of listing causes, it lets the viewer take a tiny version of the Yale test, tells apart real sound and guess with one picture (a ring that moves no water), and says clearly that nobody knows why it is so often your name.",
+ "promise_check": "0:00 you heard your name, nobody called; 0:27-0:36 the listening test and its answer; 0:52 many said yes; 1:06 you hear the guess; 1:11 nobody knows for sure why the name; 1:41 your own brain, calling.",
+ "sources": [
+  {
+   "title": "Powers, Mathys & Corlett (2017), Science: people learned to expect a tone with a checkerboard and reported it when it was not played, in all four groups",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5802347"
+  },
+  {
+   "title": "Yale News (2017): how expectations can become voices or sounds others do not hear",
+   "url": "https://news.yale.edu/2017/08/10/researchers-explore-what-happens-when-people-hear-voices-others-dont"
+  },
+  {
+   "title": "Posey & Losch (1983): survey of 375 college students about hearing voices, including their name called when alone",
+   "url": "https://www.julianjaynes.org/resources/articles/auditory-hallucinations-of-hearing-voices-in-375-normal-subjects/"
+  },
+  {
+   "title": "Perrin et al. (1999), Clinical Neurophysiology: the sleeping brain responds differently to its own name",
+   "url": "https://doi.org/10.1016/s1388-2457(99)00177-7"
+  }
+ ],
+ "sensitive_review": "Touches on hearing voices: no diagnosis, no madness imagery, no frightening tone toward people who hear voices. Says it is common once in a while and invites anyone whose voices keep coming or scare them to talk to a doctor (voice, picture and description). The people filmed are never said to have a condition. The link between the beep study and names is marked as unknown.",
+ "qa_words_ok": [
+  "powers",
+  "mathys",
+  "corlett",
+  "posey",
+  "losch",
+  "perrin",
+  "yale",
+  "danny",
+  "emma",
+  "lucas",
+  "hearingyourname",
+  "hearingthings",
+  "mindtricks",
+  "homealone",
+  "brainfacts"
+ ],
+ "writing": {
+  "title_form": "MAYÚSCULA",
+  "desc_form": "(c) prueba para hacer en casa",
+  "desc_len": "larga",
+  "pinned_type": "pregunta"
+ },
+ "brand": {
+  "score": 94,
+  "x01": "none",
+  "narrator": "xr11",
+  "voices": {
+   "narrator": "xr11",
+   "danny": "xr12"
+  },
+  "palette": "grey-green room under one lamp, black water, warm white squares, mint rings, moonlit hallway with one amber door",
+  "score_detail": {
+   "novelty": 4
+  }
+ },
+ "everyday": {
+  "concept": "Hearing your name when nobody called: the brain predicts sounds, and a strong guess can be heard (Powers et al. 2017); why it is so often your name is unknown.",
+  "question": "If nobody called you, whose voice was it?",
+  "phenomenon": "Conditioned / everyday auditory hallucination",
+  "evidence": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5802347",
+   "https://www.julianjaynes.org/resources/articles/auditory-hallucinations-of-hearing-voices-in-375-normal-subjects/"
+  ],
+  "closing_line": "Your own brain, calling.",
+  "human_angle": "You are not losing your mind; and there is a clear line for asking for help."
+ },
+ "seo": {
+  "keyword": "hearing your name called",
+  "playlist": "X-Ray Everyday: your brain vs everyday life",
+  "questions": [
+   {
+    "q": "Why do I hear my name when nobody is there?",
+    "a": "Nobody knows for sure. One leading idea is that the brain predicts sounds, and a strong prediction can be heard as if it were real."
+   },
+   {
+    "q": "Is it normal to hear your name called when you are alone?",
+    "a": "It is common once in a while: in a survey of 375 college students, more than one in three had heard it. If voices are frequent or upsetting, talk to a doctor."
+   },
+   {
+    "q": "Can healthy people hear sounds that are not there?",
+    "a": "Yes. In a 2017 Yale study, people with no diagnosis also reported tones that were never played after learning to expect them."
+   }
+  ],
+  "title_alts": [
+   "home alone and someone said your name",
+   "Count the beeps. Your brain may add one"
+  ]
+ },
+ "thumbnail": {
+  "time": 101.9,
+  "zoom": 1.0,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "protect": [
+   60,
+   150,
+   720,
+   1010
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "anton",
+  "tilt": 0,
+  "text_y": 1330,
+  "band": 0,
+  "lines": [
+   {
+    "text": "WHO SAID THAT?"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "NOBODY CALLED",
+      "color": "#86E8DB"
+     }
+    ],
+    "text_y": 1330
+   },
+   {
+    "lines": [
+     {
+      "text": "WHO SAID THAT?"
+     }
+    ],
+    "font": "space-grotesk"
+   }
+  ],
+  "pick": 0,
+  "saturation": 1.08,
+  "contrast": 1.06,
+  "design_note": "Element: the brain glowing inside a real head, the ring leaving it"
+ },
+ "brand_sting": {
+  "at": 46.85,
+  "dur": 4.05
+ }
+}
