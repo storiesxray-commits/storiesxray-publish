@@ -2,8 +2,8 @@
  "spine": {
   "person": "Sam, the young man with glasses",
   "place": "the empty building he walks through (hall, corridor, stairs)",
-  "series": "Coverr, same shoot: looking around an abandoned house, walking down a hallway, going up the stairs, hiding face from the sun",
-  "share": 0.64
+  "series": "Coverr, same shoot: looking around an abandoned house, walking down a hallway, going up the stairs",
+  "share": 0.6
  },
  "joins": [
   {
@@ -43,7 +43,7 @@
    "from": "s05",
    "to": "s06",
    "link": "same_scene",
-   "carries": "the double stays exactly where it was and the hall goes dark around it",
+   "carries": "he and his double stay exactly where they are and the hall goes dark around them",
    "score": null
   },
   {
@@ -51,7 +51,7 @@
    "from": "s06",
    "to": "s08",
    "link": "match_shape",
-   "carries": "the built place closes into the shape of the headset glass, where the headset is",
+   "carries": "the built place has closed into the glass of the headset he is lowering",
    "score": null
   },
   {
@@ -99,7 +99,7 @@
    "from": "s12",
    "to": "s13",
    "link": "same_scene",
-   "carries": "the lower room keeps moving at full height",
+   "carries": "the same two rooms keep moving one above the other",
    "score": null
   },
   {
@@ -107,7 +107,7 @@
    "from": "s13",
    "to": "s14",
    "link": "same_scene",
-   "carries": "the X-ray of the couches goes on from the same camera",
+   "carries": "the waiting room's bones fill the frame and the tanks' bones come down on them",
    "score": null
   },
   {
@@ -135,7 +135,7 @@
    "score": null
   },
   {
-   "at": 42.77,
+   "at": 43.3,
    "from": "s17a",
    "to": "s17",
    "link": "match_shape",
@@ -207,7 +207,7 @@
    "score": null
   },
   {
-   "at": 74.83,
+   "at": 74.57,
    "from": "s24",
    "to": "s25",
    "link": "contrast",
@@ -227,7 +227,7 @@
    "from": "s26",
    "to": "s27",
    "link": "thread",
-   "carries": "the thread of the tour is laid on the garden",
+   "carries": "the line of the tour, now seen from above, in the same corridors",
    "score": null
   },
   {
@@ -235,7 +235,7 @@
    "from": "s27",
    "to": "s28",
    "link": "through",
-   "carries": "down onto the path with the thread",
+   "carries": "down onto the path of the garden with the line",
    "score": null
   },
   {
@@ -250,8 +250,8 @@
    "at": 91.23,
    "from": "s29a",
    "to": "s29",
-   "link": "match_shape",
-   "carries": "two heads side by side become headsets side by side",
+   "link": "same_scene",
+   "carries": "the same fork a second later, now with everybody who stood there",
    "score": null
   },
   {
@@ -259,7 +259,7 @@
    "from": "s29",
    "to": "s30",
    "link": "same_scene",
-   "carries": "back at the fork, the double leaves",
+   "carries": "the same fork, back to him: his double leaves",
    "score": null
   },
   {
@@ -287,19 +287,19 @@
    "score": null
   },
   {
-   "at": 102.77,
+   "at": 102.63,
    "from": "s33",
    "to": "s34",
    "link": "match_shape",
-   "carries": "the bed drawn by the line is the bed of the first skeleton",
+   "carries": "the bed drawn by the line is the bed that waits below",
    "score": null
   },
   {
    "at": 106.0,
    "from": "s34",
    "to": "s35",
-   "link": "light",
-   "carries": "the light that searched the rooms grows into the sun",
+   "link": "same_scene",
+   "carries": "he is still seen from behind, now in the empty room of the beginning; the lines that vanished are tried here",
    "score": null
   },
   {
@@ -307,7 +307,7 @@
    "from": "s35",
    "to": "s36",
    "link": "same_scene",
-   "carries": "the same take, the same unfinished lines",
+   "carries": "same room, same shoulder, the couches are gone",
    "score": null
   },
   {
@@ -315,7 +315,7 @@
    "from": "s36",
    "to": "s37",
    "link": "thread",
-   "carries": "the lines that never closed are now closed boxes around one lit room",
+   "carries": "the plan that stopped is followed by the one that was finished, lit on the dark",
    "score": null
   },
   {

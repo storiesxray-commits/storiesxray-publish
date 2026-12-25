@@ -33,15 +33,15 @@
       const X = window.XR, sm = X.sm, D = 119.595, $ = (i) => document.getElementById(i), S = window.SHOTS.map((s) => [s.id, s.start, Math.min(s.end, D)]);
       $("clips").outerHTML = S.map(([id, a, b], i) => `<div class="cam" id="c${id}" style="z-index:${1 + i % 19}"><video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${a}" data-duration="${(b - a + (i < S.length - 1 ? .02 : 0)).toFixed(3)}" data-track-index="${3 + i % 2}"></video></div>`).join("");
       if (window.TIMING_FULL) TIMING_FULL.sentences[0].words[0].s = -0.3;   // frame 0 reads without sound
-      const at = (t) => (S.find((x) => t >= x[1] - .001 && t < x[2]) || S[S.length - 1])[0], TOP = new Set(["s19", "s28", "s39"]), DARKFOOT = new Set(["s09", "s13", "s14", "s16", "s17", "s21", "s22", "s24", "s34", "s37", "s08", "s08b", "s10", "s17a", "s19a", "s25", "s06"]);
-      X.captions2({ seed: "xr065-deja-vu-layout", size: 80, chars: 24, words: 5, split: [9.12, 30.98, 33.33, 46.94, 57.57, 68.02, 77.33, 92.49, 97.28, 99.73, 110.96, 114.41], lockPos: true, cuts: S.map((x) => x[1]),
-        pos: (t) => (TOP.has(at(t)) ? "top" : at(t) === "s29" ? 545 : "bottom"),
+      const at = (t) => (S.find((x) => t >= x[1] - .001 && t < x[2]) || S[S.length - 1])[0], TOP = new Set(["s19", "s28", "s39"]), DARKFOOT = new Set(["s23", "s35", "s36", "s09", "s13", "s14", "s16", "s17", "s21", "s22", "s24", "s34", "s37", "s08", "s08b", "s10", "s17a", "s19a", "s25", "s06"]);
+      X.captions2({ seed: "xr065-deja-vu-layout", size: 80, chars: 24, words: 5, split: [9.12, 11.38, 21.68, 30.98, 33.33, 46.94, 57.26, 60.4, 19.46, 103.01, 68.02, 77.33, 85.3, 92.49, 97.28, 99.73, 110.96, 114.41], lockPos: true, cuts: S.map((x) => x[1]).filter((x) => x > .1).filter((x) => x > .1),
+        pos: (t) => (TOP.has(at(t)) ? "top" : at(t) === "s29" ? 470 : "bottom"),
         show: { percent: "", "27": "27%", "17.": "17%", "17": "17%" },
-        keys: ["before", "déjà", "vu", "vu.", "old", "next", "aquarium", "waiting", "alike", "layout", "skeleton", "couch", "shape", "memory", "turns", "left", "right", "half", "guessed", "future", "nobody", "where"], big: ["KNOW", "skeleton."],
+        keys: ["know", "know", "before", "déjà", "vu", "vu.", "old", "next", "aquarium", "waiting", "alike", "layout", "skeleton", "couch", "shape", "memory", "turns", "left", "right", "half", "guessed", "future", "nobody", "where"], big: ["skeleton."],
         look: { line: "mask", key: "ink", key2: "lift", big: "grow", num: "count", exit: "up" } });
       X.life((t) => {
         for (const [id, a, b] of S) $("c" + id).style.opacity = t >= a - .001 && t < b ? 1 : 0;
-        const id = at(t); $("head").style.opacity = TOP.has(id) ? 1 : 0; $("foot").style.opacity = TOP.has(id) ? 0 : DARKFOOT.has(id) ? .45 : id === "s29" ? .25 : 1;
+        const id = at(t); $("head").style.opacity = TOP.has(id) ? 1 : 0; $("foot").style.opacity = TOP.has(id) ? 0 : DARKFOOT.has(id) ? .45 : id === "s29" ? .15 : 1;
       });
       const tl = gsap.timeline({ paused: true }), clock = { t: 0 };
       tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);

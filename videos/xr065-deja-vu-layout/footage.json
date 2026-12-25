@@ -1,8 +1,8 @@
 {
  "mix": {
   "real": 1.3,
-  "augmented": 44.4,
-  "ours": 54.3
+  "augmented": 48.1,
+  "ours": 50.6
  },
  "clips": [
   {
@@ -12,7 +12,7 @@
    "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
    "downloaded": "2026-12-24",
    "shows": "a young man looks around a big empty hall",
-   "used_for": "s01, s02, s05, s16, s20, s22 (Sam) and his X-ray in s06, s29a, s30, s39",
+   "used_for": "s01, s02, s05, s06, s16, s20, s22 (Sam) and his X-ray in s06, s29a, s30, s39",
    "why_this_part": "s01 8.85 s: face lit from behind, head turning, lips closed; s05 6.6 s: head down, then up; s22 4.7 s: he lowers his head",
    "xray": true,
    "warnings": [
@@ -27,7 +27,7 @@
    "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
    "downloaded": "2026-12-24",
    "shows": "the same young man from behind in a tiled corridor",
-   "used_for": "s03, s32, s38 and, out of focus from behind, s04, s29a, s30, s33",
+   "used_for": "s03, s32, s38 and, out of focus from behind, s04, s29a, s29, s30, s33, s35, s36",
    "why_this_part": "s03: the snap of the head lands on KNOW; his back is always the same take, so he is who sees each place",
    "xray": true,
    "warnings": [
@@ -41,7 +41,7 @@
    "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
    "downloaded": "2026-12-24",
    "shows": "a brand-new empty room, slow slide",
-   "used_for": "s04",
+   "used_for": "s04, s35, s36",
    "why_this_part": "bare floor and corner visible the whole time, so the old furniture can stand on it",
    "xray": false,
    "warnings": []
@@ -93,18 +93,6 @@
    "shows": "walking into a hotel room",
    "used_for": "s33, s39",
    "why_this_part": "s33: bed and headboard side on; s39: the moment of entering",
-   "xray": false,
-   "warnings": []
-  },
-  {
-   "name": "hiding-face-from-the-sun-evmgz38a02",
-   "page": "https://coverr.co/videos/hiding-face-from-the-sun-evmgz38a02",
-   "author": "Coverr",
-   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
-   "downloaded": "2026-12-24",
-   "shows": "the same man blinded by the sun",
-   "used_for": "s35, s36",
-   "why_this_part": "from the first glare to the open hand: he tries to see and cannot",
    "xray": false,
    "warnings": []
   }

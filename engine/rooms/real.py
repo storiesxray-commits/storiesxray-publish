@@ -14,14 +14,14 @@ S={
 's08':('a-man-putting-a-vr-headset-on-ve43reixko',8.7,2.6,[(0,.72),(2.6,.66)],'clean',0,0,1),
 's10':('a-man-using-a-vr-headset-7atatyzbyj',10.2,1.2,[(0,.66)],'clean',0,0,1),
 's20':(H_,10.7,3.3,[(0,.38),(3.3,.42)],'warm',1,1,1),
-'s23':('going-up-the-stairs-of6sztsion',.35,3.6,[(0,.50),(1.2,.46),(2.2,.44),(3.6,.47)],'warm',2,0,.80),
+'s23':('going-up-the-stairs-of6sztsion',.35,4.2,[(0,.50),(1.2,.46),(2.2,.44),(3.5,.47),(4.2,.492)],'warm',2,0,.80),
 's24':('going-up-the-stairs-of6sztsion',3.15,4.8,[(0,.47),(1.6,.52),(3.2,.52),(4.8,.47)],'warm',2,0,.54),
 's25':('a-man-using-a-vr-headset-7atatyzbyj',21.0,2.1,[(0,.60)],'clean',0,0,1),
 's30':(H_,0.0,2.6,[(0,.50),(2.6,.50)],'warm',1,1,1),
 's32':(T,0.1,4.2,[(0,.52),(2.0,.52),(2.3,.62),(2.8,.70),(3.3,.62),(4.2,.52)],'warm',2,0,1),
 's33':('hotel-room-tour-thlihgx1i6',11.0,3.6,[(0,.35)],'warm',0,0,1),
 's08b':('a-man-using-a-vr-headset-7atatyzbyj',7.6,2.6,[(0,.60)],'clean',0,0,1),
-'s17a':('a-man-using-a-vr-headset-7atatyzbyj',13.6,1.8,[(0,.66)],'clean',0,0,1),
+'s17a':('a-man-using-a-vr-headset-7atatyzbyj',13.6,2.2,[(0,.66)],'clean',0,0,1),
 's19a':('a-man-using-a-vr-headset-7atatyzbyj',16.0,2.9,[(0,.60)],'clean',0,0,1),
 's29a':(H_,3.0,2.8,[(0,.44),(2.8,.46)],'warm',1,1,1),
 's35':('hiding-face-from-the-sun-evmgz38a02',2.85,3.4,[(0,.58),(.7,.63),(1.3,.67),(2.2,.63),(3.4,.63)],'warm',2,0,1),
@@ -55,6 +55,17 @@ def wide(f,u,z=.55):
         if an>45:an-=90;rw,rh=rh,rw
         q=np.array([cx,cy+y,rw,rh,an])
     return np.clip(o,0,255).astype(np.uint8),q
+def whole(m):
+    """one clean body: holes closed, crumbs out"""
+    b=(cv2.GaussianBlur(m,(0,0),2)>.45).astype(np.uint8);b=cv2.morphologyEx(b,cv2.MORPH_CLOSE,np.ones((21,21)));n,lb,st,_=cv2.connectedComponentsWithStats(b)
+    if n>1:
+        big=st[1:,4].max();b=np.isin(lb,[i for i in range(1,n) if st[i,4]>.25*big]).astype(np.uint8)
+    h,_=cv2.findContours(b,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE);o=np.zeros_like(b);cv2.drawContours(o,h,-1,1,-1)
+    c,hh=cv2.findContours(b,cv2.RETR_CCOMP,cv2.CHAIN_APPROX_NONE)
+    if hh is not None:
+        for q,z in zip(c,hh[0]):
+            if z[3]>=0 and cv2.contourArea(q)>2600:cv2.drawContours(o,[q],-1,0,-1)   # the gap between the legs stays open
+    return cv2.GaussianBlur(o.astype('f4'),(0,0),1.6)
 class U2:
     """whole-body mask (U2Net human segmentation, every other picture)"""
     def __init__(s):
@@ -77,7 +88,9 @@ def go(k):
         if k in WIDE:f,q_=wide(f,fo[0][1]);WQ.append(q_);w.stdin.write(F.grade(f,lut,sat).tobytes());i+=1;continue
         u=float(PC([z[0] for z in fo],[z[1] for z in fo])(min(t,fo[-1][0]))) if len(fo)>1 else fo[0][1];x=int(round((3412-W)*u));f=f[:,x:x+W].copy()
         if sg:
-            s=cv2.resize(f,(540,960),interpolation=cv2.INTER_AREA);m=sg.process(cv2.cvtColor(s,cv2.COLOR_BGR2RGB)).segmentation_mask.astype('f4');m=np.clip(cv2.ximgproc.guidedFilter(cv2.cvtColor(s,cv2.COLOR_BGR2GRAY).astype('f4')/255,m,8,1e-3),0,1);m=np.clip((m-.35)/.4,0,1);pm=m if pm is None else (.75*m+.25*pm if mask==2 else .41*m+.59*pm)
+            s=cv2.resize(f,(540,960),interpolation=cv2.INTER_AREA);m=sg.process(cv2.cvtColor(s,cv2.COLOR_BGR2RGB)).segmentation_mask.astype('f4');m=np.clip(cv2.ximgproc.guidedFilter(cv2.cvtColor(s,cv2.COLOR_BGR2GRAY).astype('f4')/255,m,8,1e-3),0,1);m=np.clip((m-.35)/.4,0,1)
+            if k in('s23','s24'):m=whole(m)
+            pm=m if pm is None else (.75*m+.25*pm if mask==2 else .41*m+.59*pm)
             mw.stdin.write((pm*255).astype(np.uint8).tobytes())
             if pr:f=fill(f,qat(QQ,i/2)-[x,0],pm,(1.01,1.05) if k in HAND else (1.13,1.10),k=='s05')
         w.stdin.write(F.grade(f,lut,sat).tobytes());i+=1

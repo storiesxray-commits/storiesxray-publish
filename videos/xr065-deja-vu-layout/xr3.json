@@ -117,7 +117,7 @@
    "type": "macro",
    "question": "Why does a new place feel old?",
    "open_s": 1.6,
-   "close_s": 102.77,
+   "close_s": 102.63,
    "promise": "Except you haven't",
    "reward": "you may have seen this layout before and can't say where"
   },
@@ -157,6 +157,7 @@
     1,
     3,
     5,
+    6,
     7,
     8,
     9,
@@ -218,6 +219,7 @@
   {
    "id": "C4",
    "line": [
+    26,
     27
    ],
    "claim": "The cause of every déjà vu is not known; layout is one tested cause.",
@@ -320,30 +322,30 @@
   {
    "t0": 13.0,
    "t1": 14.98,
-   "sees": "the double alone in the dark while a floor, walls and a door are built around him; that place closes into the glass of a headset",
+   "sees": "Sam in the dark while a floor, walls and five couches are built around him; when the room is complete his double steps out again; the place closes into the headset",
    "hears": "So scientists found a way to cause that feeling.",
-   "understands": "the double alone in the dark while a floor, walls and a door are built around him; that place closes into the glass of a headset",
+   "understands": "Sam in the dark while a floor, walls and five couches are built around him; when the room is complete his double steps out again; the place closes into the headset",
    "open_question": "how?",
    "new_info": "So scientists found a way to cause that feeling.",
    "emotion": "curiosity",
-   "visual_aid": "the double alone in the dark while a floor, walls and a door are built around him; that place closes into the glass of a headset",
-   "device": "our own photoreal place",
+   "visual_aid": "Sam in the dark while a floor, walls and five couches are built around him; when the room is complete his double steps out again; the place closes into the headset",
+   "device": "real footage + our X-ray",
    "exit_risk": "low",
-   "reward": "the double alone in the dark while a floor, walls and a door are built around him"
+   "reward": "Sam in the dark while a floor, walls and five couches are built around him"
   },
   {
    "t0": 14.98,
    "t1": 16.97,
-   "sees": "the double alone in the dark while a floor, walls and a door are built around him; that place closes into the glass of a headset",
+   "sees": "Sam in the dark while a floor, walls and five couches are built around him; when the room is complete his double steps out again; the place closes into the headset",
    "hears": "So scientists found a way to cause that feeling.",
-   "understands": "the double alone in the dark while a floor, walls and a door are built around him; that place closes into the glass of a headset",
+   "understands": "Sam in the dark while a floor, walls and five couches are built around him; when the room is complete his double steps out again; the place closes into the headset",
    "open_question": "how?",
    "new_info": "So scientists found a way to cause that feeling.",
    "emotion": "curiosity",
-   "visual_aid": "the double alone in the dark while a floor, walls and a door are built around him; that place closes into the glass of a headset",
-   "device": "our own photoreal place",
+   "visual_aid": "Sam in the dark while a floor, walls and five couches are built around him; when the room is complete his double steps out again; the place closes into the headset",
+   "device": "real footage + our X-ray",
    "exit_risk": "low",
-   "reward": "the double alone in the dark while a floor, walls and a door are built around him"
+   "reward": "Sam in the dark while a floor, walls and five couches are built around him"
   },
   {
    "t0": 16.97,
@@ -390,16 +392,16 @@
   {
    "t0": 23.13,
    "t1": 23.86,
-   "sees": "on the glass the aquarium goes out and a waiting room comes on; we go in",
+   "sees": "on the glass one place after another passes until a waiting room comes on; we go in",
    "hears": "Later,",
-   "understands": "on the glass the aquarium goes out and a waiting room comes on; we go in",
+   "understands": "on the glass one place after another passes until a waiting room comes on; we go in",
    "open_question": "where now?",
    "new_info": "Later,",
    "emotion": "anticipation",
-   "visual_aid": "on the glass the aquarium goes out and a waiting room comes on; we go in",
+   "visual_aid": "on the glass one place after another passes until a waiting room comes on; we go in",
    "device": "real footage + our X-ray",
    "exit_risk": "low",
-   "reward": "on the glass the aquarium goes out and a waiting room comes on"
+   "reward": "on the glass one place after another passes until a waiting room comes on"
   },
   {
    "t0": 23.87,
@@ -446,30 +448,30 @@
   {
    "t0": 30.13,
    "t1": 32.86,
-   "sees": "the mint line comes down from the ceiling and leaves only the X-ray of every couch",
+   "sees": "both rooms one above the other: one line goes down through the two and leaves only their bones",
    "hears": "Now strip both rooms down.",
-   "understands": "the mint line comes down from the ceiling and leaves only the X-ray of every couch",
+   "understands": "both rooms one above the other",
    "open_question": "what is underneath?",
    "new_info": "Now strip both rooms down.",
    "emotion": "suspense",
-   "visual_aid": "the mint line comes down from the ceiling and leaves only the X-ray of every couch",
+   "visual_aid": "both rooms one above the other: one line goes down through the two and leaves only their bones",
    "device": "our own photoreal place",
    "exit_risk": "low",
-   "reward": "the mint line comes down from the ceiling and leaves only the X-ray of every couch"
+   "reward": "both rooms one above the other: one line goes down through the two and leaves only their bones"
   },
   {
    "t0": 32.87,
    "t1": 35.67,
-   "sees": "five white fish-tank skeletons come down one by one and fit over the five couches",
+   "sees": "the bones of the five tanks come down and fit over the five couches; on 'couch' only the couches stay lit",
    "hears": "Where there was a fish tank, there's a couch.",
-   "understands": "five white fish-tank skeletons come down one by one and fit over the five couches",
+   "understands": "the bones of the five tanks come down and fit over the five couches; on 'couch' only the couches stay lit",
    "open_question": "all five?",
    "new_info": "Where there was a fish tank, there's a couch.",
    "emotion": "revelation",
-   "visual_aid": "five white fish-tank skeletons come down one by one and fit over the five couches",
+   "visual_aid": "the bones of the five tanks come down and fit over the five couches; on 'couch' only the couches stay lit",
    "device": "our own photoreal place",
    "exit_risk": "low",
-   "reward": "five white fish-tank skeletons come down one by one and fit over the five couches"
+   "reward": "the bones of the five tanks come down and fit over the five couches"
   },
   {
    "t0": 35.67,
@@ -501,12 +503,12 @@
   },
   {
    "t0": 41.33,
-   "t1": 42.76,
+   "t1": 43.3,
    "sees": "on the glass of the headset the aquarium blurs and goes out",
-   "hears": "Often, they couldn't",
+   "hears": "Often, they couldn't remember",
    "understands": "on the glass of the headset the aquarium blurs and goes out",
    "open_question": "what is missing?",
-   "new_info": "Often, they couldn't",
+   "new_info": "Often, they couldn't remember",
    "emotion": "effort",
    "visual_aid": "on the glass of the headset the aquarium blurs and goes out",
    "device": "real footage + our X-ray",
@@ -514,13 +516,13 @@
    "reward": "on the glass of the headset the aquarium blurs and goes out"
   },
   {
-   "t0": 42.77,
+   "t0": 43.3,
    "t1": 44.57,
    "sees": "the aquarium seen from the far end: its tanks go dark one after another",
-   "hears": "remember the aquarium.",
+   "hears": "the aquarium.",
    "understands": "the aquarium seen from the far end",
    "open_question": "is it all gone?",
-   "new_info": "remember the aquarium.",
+   "new_info": "the aquarium.",
    "emotion": "loss",
    "visual_aid": "the aquarium seen from the far end: its tanks go dark one after another",
    "device": "our own photoreal place",
@@ -669,7 +671,7 @@
   },
   {
    "t0": 70.1,
-   "t1": 72.47,
+   "t1": 72.33,
    "sees": "the channel name over the same walk: the double turns the corner before him",
    "hears": "This is Stories X-Ray, where strange feelings get explained.",
    "understands": "the channel name over the same walk",
@@ -682,8 +684,8 @@
    "reward": "the channel name over the same walk: the double turns the corner before him"
   },
   {
-   "t0": 72.47,
-   "t1": 74.83,
+   "t0": 72.33,
+   "t1": 74.57,
    "sees": "the channel name over the same walk: the double turns the corner before him",
    "hears": "This is Stories X-Ray, where strange feelings get explained.",
    "understands": "the channel name over the same walk",
@@ -696,8 +698,8 @@
    "reward": "the channel name over the same walk: the double turns the corner before him"
   },
   {
-   "t0": 74.83,
-   "t1": 76.43,
+   "t0": 74.57,
+   "t1": 76.44,
    "sees": "left and right arrows on the glass of the headset, then the tour comes on and we go in",
    "hears": "They tested that too.",
    "understands": "left and right arrows on the glass of the headset, then the tour comes on and we go in",
@@ -740,16 +742,16 @@
   {
    "t0": 80.67,
    "t1": 84.14,
-   "sees": "a hedge garden from above: the same thread comes down and fits its path",
+   "sees": "the brick tour seen from above with its line; the line stays still and the place around it becomes a garden",
    "hears": "Then a new place, same turns.",
-   "understands": "a hedge garden from above",
+   "understands": "the brick tour seen from above with its line; the line stays still and the place around it becomes a garden",
    "open_question": "what will they be asked?",
    "new_info": "Then a new place, same turns.",
    "emotion": "recognition",
-   "visual_aid": "a hedge garden from above: the same thread comes down and fits its path",
+   "visual_aid": "the brick tour seen from above with its line; the line stays still and the place around it becomes a garden",
    "device": "our own photoreal place",
    "exit_risk": "low",
-   "reward": "a hedge garden from above: the same thread comes down and fits its path"
+   "reward": "the brick tour seen from above with its line"
   },
   {
    "t0": 84.13,
@@ -796,16 +798,16 @@
   {
    "t0": 91.23,
    "t1": 94.7,
-   "sees": "ten headsets on a shelf; on 'half' five light up, each with an arrow",
+   "sees": "nine people at the same fork, seen from behind: about half of them light up and point a way",
    "hears": "about half of them really felt they knew.",
-   "understands": "ten headsets on a shelf; on 'half' five light up, each with an arrow",
+   "understands": "nine people at the same fork, seen from behind",
    "open_question": "were they right?",
    "new_info": "about half of them really felt they knew.",
    "emotion": "confidence",
-   "visual_aid": "ten headsets on a shelf; on 'half' five light up, each with an arrow",
+   "visual_aid": "nine people at the same fork, seen from behind: about half of them light up and point a way",
    "device": "our own photoreal place",
    "exit_risk": "low",
-   "reward": "ten headsets on a shelf"
+   "reward": "nine people at the same fork, seen from behind: about half of them light up and point a way"
   },
   {
    "t0": 94.7,
@@ -851,73 +853,73 @@
   },
   {
    "t0": 100.93,
-   "t1": 102.76,
-   "sees": "over his shoulder: a hotel bedroom for the first time; the mint line draws its shape",
-   "hears": "No. But you may have",
-   "understands": "over his shoulder",
+   "t1": 102.63,
+   "sees": "he walks into a hotel bedroom for the first time; over his shoulder the mint line draws its shape",
+   "hears": "No. But you may",
+   "understands": "he walks into a hotel bedroom for the first time; over his shoulder the mint line draws its shape",
    "open_question": "seen what?",
-   "new_info": "No. But you may have",
+   "new_info": "No. But you may",
    "emotion": "curiosity",
-   "visual_aid": "over his shoulder: a hotel bedroom for the first time; the mint line draws its shape",
+   "visual_aid": "he walks into a hotel bedroom for the first time; over his shoulder the mint line draws its shape",
    "device": "real footage + our X-ray",
    "exit_risk": "low",
-   "reward": "over his shoulder: a hotel bedroom for the first time"
+   "reward": "he walks into a hotel bedroom for the first time"
   },
   {
-   "t0": 102.77,
+   "t0": 102.63,
    "t1": 106.0,
-   "sees": "that bedroom's lines among seven other places; the light finds the one with the same bed, loses it and becomes the sun",
-   "hears": "seen this layout before, and you can't say where.",
-   "understands": "that bedroom's lines among seven other places; the light finds the one with the same bed, loses it and becomes the sun",
+   "sees": "the bedroom's lines wait; above, other places come one by one; the third falls exactly on it and fades before he can tell which it was",
+   "hears": "have seen this layout before, and you can't say where.",
+   "understands": "the bedroom's lines wait; above, other places come one by one; the third falls exactly on it and fades before he can tell which it was",
    "open_question": "is it always that?",
-   "new_info": "seen this layout before, and you can't say where.",
+   "new_info": "have seen this layout before, and you can't say where.",
    "emotion": "vertigo",
-   "visual_aid": "that bedroom's lines among seven other places; the light finds the one with the same bed, loses it and becomes the sun",
+   "visual_aid": "the bedroom's lines wait; above, other places come one by one; the third falls exactly on it and fades before he can tell which it was",
    "device": "our own photoreal place",
    "exit_risk": "low",
-   "reward": "that bedroom's lines among seven other places"
+   "reward": "the bedroom's lines wait"
   },
   {
    "t0": 106.0,
    "t1": 107.93,
-   "sees": "against the sun, the lines of a place begin to draw around him",
+   "sees": "the empty new room again: the same couches are tried here and there and do not fit",
    "hears": "Is it always that?",
-   "understands": "against the sun, the lines of a place begin to draw around him",
+   "understands": "the empty new room again",
    "open_question": "is it?",
    "new_info": "Is it always that?",
    "emotion": "doubt",
-   "visual_aid": "against the sun, the lines of a place begin to draw around him",
+   "visual_aid": "the empty new room again: the same couches are tried here and there and do not fit",
    "device": "real footage + our X-ray",
    "exit_risk": "low",
-   "reward": "against the sun, the lines of a place begin to draw around him"
+   "reward": "the empty new room again: the same couches are tried here and there and do not fit"
   },
   {
    "t0": 107.93,
    "t1": 109.3,
-   "sees": "the lines never close; they flicker and go out",
+   "sees": "a floor plan starts to draw itself on the wall and stops halfway",
    "hears": "Nobody knows.",
-   "understands": "the lines never close; they flicker and go out",
+   "understands": "a floor plan starts to draw itself on the wall and stops halfway",
    "open_question": "why not?",
    "new_info": "Nobody knows.",
    "emotion": "honesty",
-   "visual_aid": "the lines never close; they flicker and go out",
+   "visual_aid": "a floor plan starts to draw itself on the wall and stops halfway",
    "device": "real footage + our X-ray",
    "exit_risk": "low",
-   "reward": "the lines never close"
+   "reward": "a floor plan starts to draw itself on the wall and stops halfway"
   },
   {
    "t0": 109.3,
    "t1": 112.5,
-   "sees": "the waiting room as one small lit model among dark boxes nobody has opened; we go through its door",
+   "sees": "out of the dark one room lights up among many boxes nobody has opened; we go through its door",
    "hears": "This is one cause they could test.",
-   "understands": "the waiting room as one small lit model among dark boxes nobody has opened; we go through its door",
+   "understands": "out of the dark one room lights up among many boxes nobody has opened; we go through its door",
    "open_question": "what do I do next time?",
    "new_info": "This is one cause they could test.",
    "emotion": "perspective",
-   "visual_aid": "the waiting room as one small lit model among dark boxes nobody has opened; we go through its door",
+   "visual_aid": "out of the dark one room lights up among many boxes nobody has opened; we go through its door",
    "device": "our own photoreal place",
    "exit_risk": "low",
-   "reward": "the waiting room as one small lit model among dark boxes nobody has opened"
+   "reward": "out of the dark one room lights up among many boxes nobody has opened"
   },
   {
    "t0": 112.5,

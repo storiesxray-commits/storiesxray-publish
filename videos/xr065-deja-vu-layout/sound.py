@@ -6,7 +6,7 @@ def wd(i, j): return _wd(i, j - 1)      # words counted from 1 here
 _C = {s["id"]: s["start"] for s in cuts} if isinstance(cuts, list) and cuts and isinstance(cuts[0], dict) else {s["id"]: s["start"] for s in __import__("json").load(open(f"{ROOT}/videos/{VID}/hyperframes/shots.json"))}
 _o = list(_C); _E = {a: (_C[_o[i + 1]] if i + 1 < len(_o) else TOT) for i, a in enumerate(_o)}
 c = lambda k: _C[k]; L_ = lambda k: _E[k] - _C[k]
-MUSIC.update(voice_lift=[(0.0, 1.45, 3.0)], tension_start=6.0, tension_len=80.0, resolve=c("s38"), dip=c("s31") + .1, dip_w=.55, gain=1.12, sfx_duck=.7, motif=dict(start=0.0, bpm=54, minor=[220.0, 329.63, 246.94, 329.63, 174.61, 261.63, 220.0, 261.63], major=[220.0, 329.63, 277.18, 329.63, 185.0, 277.18, 220.0, 277.18], gain=.09))
+MUSIC.update(voice_lift=[(0.0, 1.45, 6.5)], tension_start=6.0, tension_len=80.0, resolve=c("s38"), dip=c("s31") + .1, dip_w=.55, gain=1.12, sfx_duck=.7, motif=dict(start=0.0, bpm=54, minor=[220.0, 329.63, 246.94, 329.63, 174.61, 261.63, 220.0, 261.63], major=[220.0, 329.63, 277.18, 329.63, 185.0, 277.18, 220.0, 277.18], gain=.09))
 N_ = lambda d: rng.standard_normal(len(t_(d)))
 def air(d, g=.35): return under(d) * g
 def hall(d): t = t_(d); return bp(N_(d), 120, 700) * env(d, .35, .35) * (.8 + .2 * np.sin(2 * np.pi * .23 * t))
@@ -32,17 +32,17 @@ def clock(): return tick(True)
 def switch(): t = t_(.12); return hp(N_(.12), 1500) * np.exp(-t * 90) + .6 * np.sin(2 * np.pi * 190 * t) * np.exp(-t * 40)
 def ring(f=3400): t = t_(.5); return (np.sin(2 * np.pi * f * t) + .6 * np.sin(2 * np.pi * f * 1.47 * t) + .3 * np.sin(2 * np.pi * f * 2.09 * t)) * np.exp(-t * 11)
 # hall: Sam and his double
-put(hall(3.0), 0, .040); put(thump(47, 1.1), 0, .30); put(step(), .0, .09); put(breath(.8), .02, .060); put(ring(1180), .02, .020); put(shimmer(1.6), 0, .008); put(step(), .62, .050); put(step(), 1.20, .34); put(np.flip(thump(47, 1.0)), .68, .10); put(breath(.5), 1.12, .16); put(thump(41, .9), 1.19, .75); put(step(), 1.75, .026); put(step(), 2.35, .024)
+put(hall(3.0), 0, .040); put(thump(47, 1.1), 0, .26); put(step(), .0, .09); put(breath(.8), .02, .060); put(ring(1180), .02, .020); put(shimmer(1.6), 0, .008); put(step(), .62, .050); put(step(), 1.20, .24); put(np.flip(thump(47, 1.0)), .68, .10); put(breath(.5), 1.12, .16); put(thump(41, .9), 1.19, .66); put(step(), 1.75, .026); put(step(), 2.35, .024)
 put(air(3.2), c("s03"), .008); put(cloth(.35), wd(3, 3) - .1, .030); put(thump(64, .4), wd(3, 3), .07); [put(step(), c("s03") + .25 + .62 * k, .018) for k in range(2)]
 put(air(L_("s04")), c("s04"), .010); put(birds(L_("s04")), c("s04"), .0022); put(scan(.62), wd(4, 8) - .37, .024); put(shimmer(1.2), wd(4, 9) - .1, .003); put(glass(), wd(4, 9) + .1, .006)
 put(air(L_("s05"), .3), c("s05"), .009); put(breath(.7), c("s05") + .05, .026); put(sweep(300, 90, .5), _E["s05"] - .45, .012); put(cloth(.45), wd(5, 7), .022); put(step(), wd(5, 7) + .35, .022)
 put(np.flip(breath(.6)), wd(2, 3) - .05, .030); put(ring(1750), wd(3, 3) + .02, .010); put(shimmer(1.4), wd(3, 3), .004)   # the double breaks up; the place answers
 # a place being built; the headset
-put(hum(L_("s06")), c("s06"), .004); put(scan(1.3), c("s06") + .05, .014); [put(thump(58 + 6 * k, .3), wd(6, 2) + .1 + .34 * k, .045) for k in range(4)]; put(whoosh(.6), _E["s06"] - .55, .014)
+put(hum(L_("s06")), c("s06"), .004); put(scan(1.3), c("s06") + .05, .014); [put(thump(58 + 6 * k, .3), wd(6, 3) - .05 + .22 * k, .050) for k in range(5)]; put(breath(.7), wd(6, 9) - .55, .026); put(whoosh(.6), _E["s06"] - .55, .014)
 put(air(2.4, .3), c("s08"), .008); put(cloth(.5), c("s08") + .1, .024); put(click(520, .06), wd(7, 3) + .1, .06); put(thump(90, .2), wd(7, 3) + .1, .05); put(cloth(.4), c("s08b") + .1, .014); _p = wd(7, 6) - .25; _q = (_E["s08b"] - .62 - _p) / 4; [put(click(900, .04), _p + _q * k, .030) for k in range(5)]; put(whoosh(.55), _E["s08b"] - .50, .016)
 # water hall / quiet room, the same steps in both
 put(water(L_("s09") + .5), c("s09") - .15, .022); put(drops(L_("s09")), c("s09"), .006); [put(step(), c("s09") + .35 + .78 * k, .022) for k in range(4)]
-put(sweep(420, 160, .5), c("s10") + .02, .010); put(whoosh(.45), _E["s10"] - .36, .014)
+put(sweep(420, 160, .5), c("s10") + .02, .010); [put(click(900, .03), c("s10") + .13 + .09 * k, .026) for k in range(4)]; put(whoosh(.40), _E["s10"] - .30, .014)
 put(air(L_("s11"), .35), c("s11"), .010); [put(clock(), c("s11") + .4 + k, .010) for k in range(4)]; [put(step(), c("s11") + .35 + .78 * k, .020) for k in range(4)]; put(paper(.2), wd(8, 12), .008)
 put(water(L_("s12")), c("s12"), .014); [put(clock(), c("s12") + .3 + k, .009) for k in range(2)]
 # the skeleton, tank by tank
@@ -65,19 +65,19 @@ put(rumble(1.6), wd(17, 7) - .2, .010)
 # second test
 put(air(1.7, .3), c("s25"), .008); put(blip(620, .09), c("s25") + .22, .016); put(blip(780, .09), c("s25") + .56, .016); put(whoosh(.55), _E["s25"] - .50, .016)
 put(hall(L_("s26")), c("s26"), .010); [put(whoosh(.5), c("s26") + a, .009) for a in (.5, 2.5)]; put(shimmer(L_("s26")), c("s26"), .0022)
-put(birds(L_("s27") + L_("s28")), c("s27"), .0030); put(leaves(L_("s27") + L_("s28")), c("s27"), .007); put(whoosh(.8), c("s27") + .4, .012); put(ring(2700), wd(19, 17) + .2, .008)
+put(birds(L_("s27") + L_("s28")), c("s27"), .0030); put(leaves(L_("s27") + L_("s28")), c("s27"), .007); put(hall(1.6), c("s27"), .012); put(scan(.65), c("s27") + .30, .020); put(ring(2700), wd(19, 17) + .2, .008)
 [put(bp(N_(.2), 700, 3200) * np.exp(-t_(.2) * 22), c("s28") + .15 + .42 * k, .020) for k in range(4)]; put(scan(.4), wd(20, 8) - .1, .020); put(scan(.4), wd(20, 10) - .1, .020); put(sweep(300, 110, .3), wd(20, 3), .012)
 put(birds(2.2), c("s29a"), .0025); put(leaves(2.2), c("s29a"), .006); put(breath(.7), c("s29a") + .05, .022); put(shimmer(1.4), c("s29a") + .6, .003)
-put(hum(L_("s29")), c("s29"), .005); [put(blip(700 + 90 * k, .09), wd(21, 5) + .07 * k, .010) for k in range(5)]; [put(click(1500, .03), wd(21, 11) - .3 + .05 * k, .016) for k in range(5)]
+put(birds(L_("s29")), c("s29"), .0022); put(leaves(L_("s29")), c("s29"), .005); [put(blip(620 + 70 * k, .10), wd(21, 5) - .03 + .10 * k, .012) for k in range(5)]; put(breath(.8), wd(21, 5) - .5, .020)
 put(birds(1.7), c("s30"), .0025); put(leaves(1.7), c("s30"), .006); [put(hp(step(), 500), c("s30") + .3 + .36 * k, .018 - .004 * k) for k in range(4)]
 # the coin
 _g = wd(23, 6) + .25; put(leaves(L_("s31")), c("s31"), .004); [put(ring(3300 + 40 * (k % 3)), c("s31") + .05 + .165 * k, .0035) for k in range(max(0, int((_g - 1.05 - c("s31")) / .165)))]
 [put(ring(3000), _g - 1.05 + 1.05 * (1 - (1 - k / 15) ** 1.7), .0045 + .0004 * k) for k in range(15)]; put(ring(2600), _g + .12, .009); put(thump(120, .16), _g, .030)
 put(air(L_("s32"), .3), c("s32"), .009); put(np.flip(breath(.8)), wd(24, 3) - .1, .022); [put(step(), c("s32") + .3 + .6 * k, .018) for k in range(3)]
 put(air(L_("s33"), .35), c("s33"), .010); put(scan(.95), wd(25, 2) - .40, .022)
-put(whoosh(1.4), c("s34"), .012); put(shimmer(L_("s34")), c("s34"), .0035); put(sweep(240, 700, 1.4), wd(25, 9) - .4, .006); put(ring(3100), wd(25, 9) + .1, .009); put(sweep(200, 620, .5), _E["s34"] - .45, .010)
-put(air(L_("s35")), c("s35"), .012); put(hall(L_("s36")), c("s36"), .020); put(scan(1.2), c("s35") + .15, .014); [put(blip(1500 - 200 * k, .05), wd(27, 2) - .3 + .13 * k, .010) for k in range(5)]
-put(hum(L_("s37")), c("s37"), .004); put(whoosh(1.2), c("s37") + .3, .009); put(scan(1.0), wd(27, 6) - .1, .018); put(whoosh(.5), _E["s37"] - .42, .016)
+[put(ring(1500 + 300 * k), c("s34") + .33 + .30 * k, .008) for k in range(3)]; put(thump(70, .4), wd(25, 9) + .28, .05); put(shimmer(L_("s34")), c("s34"), .0035); put(sweep(240, 700, 1.4), wd(25, 9) - .4, .006); put(ring(3100), wd(25, 9) + .1, .009); put(np.flip(breath(.7)), wd(25, 12), .016)
+put(air(L_("s35") + L_("s36")), c("s35"), .010); put(birds(L_("s35") + L_("s36")), c("s35"), .0018); put(scan(.35), c("s35") + .08, .016); put(sweep(500, 220, .22), wd(26, 3) + .20, .012); put(scan(.35), wd(26, 3) + .32, .016); put(scan(.62), c("s36") + .0, .018); [put(blip(1100, .05), c("s36") + .66 + .09 * k, .010) for k in range(3)]
+put(hum(L_("s37")), c("s37"), .004); put(switch(), c("s37") + .15, .030); put(whoosh(1.0), c("s37") + .3, .008); put(scan(1.0), wd(27, 6) - .1, .018); put(whoosh(.5), _E["s37"] - .42, .016)
 # resolution
 [put(step(), c("s38") + .3 + .7 * k, .020) for k in range(5)]; put(air(L_("s38"), .3), c("s38"), .008); [put(hp(step(), 500), c("s38") + .05 + .7 * k, .014 - .004 * k) for k in range(3)]; put(np.flip(breath(.9)), wd(28, 4), .016)
 put(air(L_("s39"), .35), c("s39"), .010); put(scan(1.3), wd(28, 11) - .25, .020); put(breath(.9), wd(28, 14) - .75, .024); put(shimmer(1.6), wd(28, 14) - .2, .005); put(thump(48, 1.0), wd(28, 14) + .1, .07)

@@ -44,3 +44,16 @@ def layer(t,D,tm,tc):
     sw=ez(min(max((t-tm+.5)/max(tc+.6-tm+.5,.3),0),1));Y,X_=np.mgrid[0:1920,0:1080];lx,ly=-250+1700*sw,1250-900*sw;sp=np.exp(-(((X_-lx)/300)**2+((Y-ly)/360)**2))
     fd=1-.75*ez(min(max((t-tc-.35)/.6,0),1));a=x(A,.55)*(.50+1.5*sp*(t>tm-.5))*min(1,t/.5);b=x(B,1.)*(.8+1.6*d_(t,tm))*fd;d=max(0,1-abs(lx-740)/330);g=x(M,.8)*(1.1-.45*e);v=a+b*(.75+1.8*d)+g
     return v+cv2.GaussianBlur(np.minimum(v,1.3),(0,0),8)*.5
+
+def rooms():
+    """three places as bones, one at a time: bed, tables, stairs"""
+    if 'r' not in _s:
+        o={}
+        for n,k in(('bed','bed'),('a',0),('b',1)):
+            S=Scene();P=room(k,random.Random(4));c,q=math.cos(.35),math.sin(.35);T=[]
+            for a,b in P:
+                g=lambda v:np.array([v[0]*c+v[2]*q,v[1],-v[0]*q+v[2]*c+5.0]);T.append((g(a),g(b)))
+            for a,b in T:S.add(tube(tuple(a),tuple(b),.021))
+            o[n]=S.build()
+        _s['r']=o
+    return _s['r']
