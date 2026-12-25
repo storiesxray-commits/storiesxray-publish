@@ -24,7 +24,7 @@ Antes de buscar tomas o escribir código, anotar en `meta.json` → `experiment.
 | `social` pareja, amigos, trabajo, celular | dos personas o las manos con la pantalla | chat propio, lo que piensa cada uno, el experimento | se entra a la pantalla o a la cabeza |
 | `number` plata, azar, probabilidades | el objeto que representa el número (moneda, billete) | cientos de copias que se mueven y se cuentan solas | una se vuelve miles |
 | `invisible` tiempo, universo, partículas | algo cotidiano que lo hace sentir | casi todo nuestro | el objeto cotidiano se transforma |
-- La franja de banco (30 a 40 % en total) vale para todos los tipos.
+- El tope de video plano (30 a 35 %) vale para todos los tipos.
 - **No poner una persona porque sí.** Si la historia es de un objeto, el protagonista es el objeto.
 - Dos videos seguidos nunca con el mismo `subject` y la misma entrada a la vez.
 
@@ -56,7 +56,7 @@ Antes de buscar tomas o escribir código, anotar en `meta.json` → `experiment.
 - **Cero errores:** todos los controles en verde y revisor independiente sobre el archivo final, cuadro por cuadro. Con un solo defecto visible no sale.
 
 ## Armado
-- Pocas tomas de banco (las que entren en la franja de 30 a 40 %), 2 a 5 s cada una, con corte por movimiento. Mismo mundo: hora, temperatura de luz y vestuario compatibles.
+- Pocas tomas de banco (video plano: 30 a 35 % como máximo), 2 a 5 s cada una, con corte por movimiento. Mismo mundo: hora, temperatura de luz y vestuario compatibles.
 - `bash tools/footage_setup.sh` una vez; después `/opt/fv/bin/python tools/footage.py <clip> videos/<id>/hyperframes <nombre> --start s --dur s --look night`.
 - 2 a 4 momentos X-Ray por video, solo cuando la voz explica lo de adentro. El plano X-Ray necesita una sola persona, visible y sin nada delante.
 - Original ≥ 1080 px de ancho útil (`soft_source` frena). Mirar todos los cuadros del gemelo: huesos fuera del cuerpo = toma descartada.
