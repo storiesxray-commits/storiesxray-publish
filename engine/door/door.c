@@ -19,7 +19,7 @@ static float fb(float x,float y){return vn(x,y)*.55f+vn(x*2.1f+7,y*2.1f)*.28f+vn
 static float KA,KO,LV,SHX,SHK;static int HK;static const float*VT;static int VW,VH;static float VS,VX,VY;static V GLOW;
 #define PX0 -4.55f
 #define PX1 .95f
-#define PY0 3.35f
+#define PY0 2.75f
 #define PY1 11.5f
 static inline float pane2(float x,float y){return bx2(x-(PX0+PX1)*.5f,y-(PY0+PY1)*.5f,(PX1-PX0)*.5f,(PY1-PY0)*.5f,.05f);}
 static float key(float x,float y,float z){   // bow in the x-y plane, shaft along y

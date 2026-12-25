@@ -22,9 +22,9 @@ def photo(t, i=0, g=1.):      # falls through the air, lands flat, rings a littl
     put(whoosh(.34), t - .36, .012 * g, pan=.15 * np.sin(i * 2)); put(metal([2150 + 60 * (i % 5), 3480, 5200], .16, 34), t, .010 * g, pan=.2 * np.sin(i * 2)); put(thump(150 - 3 * i, .10), t, .026 * g)
 def slide(d=.9): t = t_(d); return bp(rng.standard_normal(len(t)), 1200, 5200) * np.sin(np.pi * np.minimum(1, t / d)) ** 1.6
 # the room, and her outside
-put(out(cuts[0]), 0, .012); 
-# 1. the key turns and the bolt shoots on "lock"
-put(scrape(.4), 0, .026); pins(.02); scan(0, .5); L1 = wd(1, 5) - .10; put(clunk(), L1, .075); put(thud(), L1, .030); rise(1.6); put(scrape(.5), 2.05, .020)
+put(out(wd(3, 1)), 0, .012)
+# 1. the X-ray comes down and stops just before the bolt: is it locked?
+scan(0, .9, .008); put(metal([1650, 3300], .14, 30), .75, .012); rise(1.7, .8, .006); put(click(700, .05), .72, .012)
 # 2. she checks, and checks again: a shadow, the lock, the X-ray
 put(cloth(.6), wd(2, 5) - .3, .014); put(cloth(.5), wd(2, 8) - .1, .012); scan(wd(2, 7) + .05); put(click(1200, .05), wd(2, 9), .014); rise(wd(2, 11) - .4); put(sweep(330, 150, 1.4), wd(2, 14), .008)
 # 3. every look is a photo
@@ -38,9 +38,10 @@ put(bell(1318.5), wd(5, 10), .010); put(sweep(360, 140, 1.4), wd(5, 15), .009)
 # 5. they fall, the pile is pulled aside, and there is the door
 F0 = wd(6, 0) - .75; P0 = wd(6, 0) + .25; put(slide(.9), F0, .020); put(whoosh(.8), F0, .016)
 put(slide(1.1), P0, .034); [put(metal([2300 + 90 * i, 3900], .10, 40), P0 + .10 + .06 * i, .006, pan=-.1 - .05 * i) for i in range(12)]; T0 = wd(6, 8) - .35; scan(T0); put(clunk(), wd(6, 8) + .02, .040); put(bell(880), wd(6, 8), .010); rise(wd(7, 0) - .2); put(slide(.7), wd(7, 0) - .15, .014)
-# 6. the name, then her arm at the lock
-put(scrape(.6), wd(8, 0) - .45, .024); put(out(cuts[1] - cuts[0]), cuts[0], .016); put(cloth(.7), cuts[0] + .2, .018); put(metal([1450, 2300], .25, 14), wd(8, 8), .012)
+# 6. the key goes in behind the name; a hand points
+put(scrape(.6), wd(7, 5), .020); P1 = wd(8, 5) + .10; put(cloth(.8), P1 - .75, .020); put(metal([1450, 2300], .25, 14), P1 + .22, .014); put(sweep(200, 260, .8), P1 - .6, .006)
 # 7. "Locked.": one bolt, one photo
 scan(SAY - .75, .5); put(clunk(), SAY + .03, .090); put(thud(), SAY + .03, .035); put(sweep(300, 90, 1.2), SAY, .012); photo(wd(9, 0) - .15, 0, 1.6); put(bell(1318.5), wd(9, 0) - .10, .012)
-# 8. she leaves
-put(out(TOT - cuts[2]), cuts[2], .016); put(cloth(.5), cuts[2] + .2, .014); put(thud(), TOT - .75, .040); put(click(700, .07), TOT - .72, .030)
+# 8. the photo is hers now: it goes with her
+put(slide(.7), wd(10, 3) - .6, .014); put(out(TOT - wd(10, 3) + .5), wd(10, 3) - .5, .016)
+for k in range(4): put(thump(95 - 4 * k, .12), wd(10, 3) + .15 + .52 * k, .020 * .78 ** k, pan=-.1)

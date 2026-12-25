@@ -32,24 +32,24 @@ lin = lambda im, g=1.: (im.astype(np.float32) / 255) ** 2.2 * g
 # ---- when things happen
 LK = [wd(2, 5) + .10, wd(2, 13) + .02, wd(2, 15) + .10] + list(wd(3, 1) + np.cumsum([0, .36, .32, .28, .25, .22, .20, .18, .17, .16, .16]))      # the instant each photo lands
 ST0 = wd(4, 0) - .55; STN = [wd(4, 7) + .1 + .13 * i for i in range(11)]; STOFF = wd(4, 5); FALL = wd(5, 0) - .75; PULL = wd(5, 0) + .25; TRUE = wd(5, 8) - .35
-G = wd(7, 4) + .30; SAY = wd(7, 14); HB = SAY - .60; I0 = wd(9, 3) - .30; CUT = [0, G, HB, I0, TOT]; NAME = "s01 s07 s08 s10".split()
-Q = np.random.default_rng(11); OFFS = [(0, 0, 0)] + [(Q.normal(0, .17 + .012 * i), Q.normal(0, .15 + .010 * i), Q.normal(0, 2.3 + .12 * i)) for i in range(20)]
+SAY = wd(7, 14); PNT = wd(7, 5) + .10; I0 = wd(9, 3) - .55; CUT = [0, TOT]; NAME = ["s01"]      # one shot, no cut
+Q = np.random.default_rng(11); OFFS = [(.10, -.12, -3.6)] + [(Q.normal(0, .17 + .012 * i), Q.normal(0, .15 + .010 * i), Q.normal(0, 2.3 + .12 * i)) for i in range(20)]
 # ---- the photos: each one is a real look at the lock, from a slightly different place, in a slightly different light
 PW, PH = 1.95, 2.72; _p = {}
 def photo(i):
     if i not in _p:
         r = np.random.default_rng(100 + i); w = 760 if W > 700 else 380; dx, dy = r.normal(0, .5, 2) if i else (0, 0); _p[i] = dr.frame(w, int(w * PH / PW), (-.6 + dx, .5 + dy, 17), (.10, -.05, 0), key=None, fov=2 * np.arctan(PH / 17), spp=max(SPP, 8), ap=.0, shadow=(r.normal(0, 1.5), .35 * r.random() if i else 0), seed=i + 1) * (1.12 + .1 * r.normal())
     return _p[i]
-def stove(t, n=1): im = take(FIRE, t); return lin(im[150:990, 330:1390], 1.35)
+def stove(t): im = take(FIRE, t); return lin(im[0:1080, 432:1262], 1.35)
 def drop(t, land, dy=11., fall=.46):
     """a photo falls, stops with weight and swings a little: (offset y, extra turn, light on its surface)"""
     u = (t - land) / fall + 1
     if u < 0: return None
     if u < 1: return dy * (1 - u * u), 5 * (1 - u), u * 1.6 - .3
     s = t - land; return -.10 * np.exp(-s * 9) * np.sin(s * 24) * 1.6, 2.2 * np.exp(-s * 5) * np.sin(s * 13), 1.3 + s * .9
-CAM = [(0, (-2.6, 1.5, 15.0), (-.55, .98, 0)), (wd(1, 0) - .3, (-2.3, 1.8, 14.2), (-.68, 1.35, 0)), (wd(1, 2) + .35, (-1.9, 4.0, 11.6), (-1.35, 3.85, 0)), (wd(1, 5) - .05, (-1.8, 3.9, 11.4), (-1.3, 3.75, 0)), (wd(1, 5) + .75, (-2.5, .3, 11.8), (.50, -.82, 0)), (wd(1, 8) + .45, (-2.1, .1, 11.4), (.55, -.92, 0)),
- (wd(1, 11) + .2, (-1.7, 3.8, 11.4), (-1.3, 3.8, 0)), (we(1, 15) + .45, (-1.3, 4.1, 9.8), (-1.4, 4.05, 0)), (wd(2, 2) + .1, (-1.6, -.2, 12.4), (.16, -.72, 0)), (wd(3, 0), (-1.2, -.4, 11.9), (.12, -.82, 0)), (ST0 - .1, (-.9, -.5, 11.5), (.10, -.86, 0)), (ST0 + 1.0, (-.7, -.3, 12.6), (.05, -.62, 0)),
- (FALL, (-.4, -.4, 12.0), (.05, -.66, 0)), (PULL + 1.0, (-1.5, -.4, 13.8), (-.35, -.92, 0)), (we(5, 15) + .2, (-1.2, -.5, 13.2), (-.30, -.92, 0)), (wd(6, 0) + .3, (-1.9, .1, 12.8), (.2, -.55, 0)), (wd(7, 0) - .1, (-2.4, .2, 11.8), (.40, -.9, 0)), (G, (-2.2, .0, 11.0), (.45, -1.0, 0)), (G + .02, (-2.0, -.1, 12.4), (.35, -.80, 0)), (SAY, (-1.7, -.3, 11.7), (.30, -.86, 0)), (we(8, 6), (-1.3, -.4, 12.2), (.12, -.82, 0)), (I0, (-.9, -.5, 11.0), (.10, -.86, 0)), (TOT + 1, (-.9, -.5, 10.8), (.10, -.86, 0))]
+CAM = [(0, (-2.3, 1.7, 14.6), (-.62, 1.15, 0)), (wd(1, 0) - .3, (-2.0, 1.9, 13.4), (-.78, 1.55, 0)), (wd(1, 2) + .35, (-1.9, 3.7, 11.4), (-1.35, 3.40, 0)), (wd(1, 5) - .05, (-1.8, 3.6, 11.2), (-1.3, 3.30, 0)), (wd(1, 5) + .75, (-2.5, .3, 11.8), (.50, -.82, 0)), (wd(1, 8) + .55, (-2.1, .1, 11.2), (.52, -.92, 0)),
+ (wd(1, 11) + .3, (-1.7, 3.5, 11.2), (-1.3, 3.40, 0)), (we(1, 15) + .45, (-1.3, 3.8, 9.4), (-1.42, 3.60, 0)), (wd(2, 2) + .1, (-1.6, -.2, 12.4), (.16, -.72, 0)), (wd(3, 0), (-1.2, -.4, 11.9), (.12, -.82, 0)), (ST0 - .1, (-.9, -.5, 11.5), (.10, -.86, 0)), (ST0 + 1.0, (-.7, -.4, 12.2), (.08, -.78, 0)),
+ (FALL, (-.4, -.4, 11.8), (.08, -.80, 0)), (PULL + 1.0, (-1.5, -.4, 13.8), (-.35, -.92, 0)), (we(5, 15) + .2, (-1.2, -.5, 13.2), (-.30, -.92, 0)), (wd(6, 0) + .3, (-1.9, .1, 12.8), (.2, -.55, 0)), (wd(7, 0) - .1, (-3.0, 1.5, 11.6), (.15, -.75, 0)), (PNT, (-2.9, 1.5, 12.2), (-.55, -.62, 0)), (SAY - .5, (-2.7, 1.3, 12.0), (-.35, -.68, 0)), (SAY + .3, (-2.4, 1.2, 11.0), (.25, -.86, 0)), (we(8, 6), (-1.9, .9, 12.0), (.12, -.82, 0)), (I0 - .2, (-1.7, .8, 11.6), (.10, -.80, 0)), (I0 + 1.25, (-1.9, 2.5, 13.6), (-.95, 2.05, 0)), (TOT + 1, (-1.8, 2.6, 13.0), (-.95, 2.12, 0))]
 _T = np.array([c[0] for c in CAM]); _V = np.array([np.r_[c[1], c[2]] for c in CAM], float); _M = np.zeros_like(_V)
 for i in range(1, len(CAM) - 1):      # monotone cubic: no jumps, no overshoot
     a, b = (_V[i] - _V[i - 1]) / (_T[i] - _T[i - 1]), (_V[i + 1] - _V[i]) / (_T[i + 1] - _T[i]); _M[i] = np.where(a * b > 0, 2 * a * b / np.where(a + b == 0, 1, a + b), 0)
@@ -59,20 +59,21 @@ def camera(t):
     else: q = (2 * u ** 3 - 3 * u ** 2 + 1) * _V[i] + (u ** 3 - 2 * u ** 2 + u) * h * _M[i] + (-2 * u ** 3 + 3 * u ** 2) * _V[i + 1] + (u ** 3 - u ** 2) * h * _M[i + 1]
     w = np.array([.05 * np.sin(t * .9), .035 * np.sin(t * 1.3 + 1), 0]); return tuple(q[:3] + w), tuple(q[3:] + w * .35)
 def door_shot(t):
-    cam, tgt = camera(t); a = wd(7, 0); lock1, lock2 = wd(0, 5) - .10, SAY + .05
-    # the key: turns on "lock", leaves; comes back for the last, deliberate one
-    if t < 2.6: key = (1.5 * e(lock1 - .30, lock1 + .06, t) * (1 - e(1.75, 2.0, t)), 6.5 * e(2.02, 2.6, t) ** 1.4); lever = 0
-    elif t > a - .5: key = (1.5 * e(SAY - .22, SAY + .05, t), 6.5 * (1 - e(a - .45, a + .25, t))); lever = 0
-    else: key, lever = None, 0
-    throw = e(lock1 - .12, lock1 + .06, t) if t < a - .3 else e(lock2 - .12, lock2 + .05, t)
+    cam, tgt = camera(t); a = wd(7, 0); bolt = SAY + .05
+    key = (1.5 * e(SAY - .22, SAY + .05, t), 0) if t > wd(6, 4) else None      # it goes in behind the name of the channel: from then on it is there
+    throw = 1. if t < wd(6, 4) else e(bolt - .12, bolt + .05, t)
     shx = np.interp(t, [wd(1, 5) - .4, wd(1, 5) + .6, wd(1, 8) - .2, wd(1, 8) + .8], [-9, 0, .3, 9]); shk = .72 * sweep(t, wd(1, 5) - .4, wd(1, 8) + .9, .5)
     for q in LK[:3]:
         k = sweep(t, q - .95, q + .25, .4); shk = max(shk, .55 * k); shx = shx if k <= 0 else -.4 + .8 * (t - q)
-    pane = take(HER, 6.2 + .62 * t) if t < wd(2, 4) + 1 else take(HER, 10.2 + .3 * (t % 6))
-    o = dr.frame(W, H, cam, tgt, pane, at=(925, 207), scale=1.22, key=key, lever=lever, shadow=(shx, shk), spp=SPP, seed=sd(t))
-    ka = key[0] if key else (1.5 if t < a else 0); fl = []
-    # X-ray: on frame 0; on "check again"; when the photos are pulled aside; on the last "locked"
-    p = .30 + .70 * e(-.35, .55, t) if t < 1.6 else 1 - e(1.6, 2.25, t) if t < 2.4 else max(sweep(t, wd(1, 7) + .05, wd(1, 11) + .15, .55), sweep(t, TRUE, wd(6, 0) + .35, .6), sweep(t, SAY - .75, we(7, 14) + .75, .5))
+    if t > I0 - .5: pane, at, sc = take(OUTW, 2.4 + 1.5 * (t - I0)), (850, 150), .74      # she walks away
+    else: pane, at, sc = take(HER, 6.2 + .62 * t if t < wd(2, 4) + 1 else 10.2), (925, 109), 1.22
+    fog = e(wd(1, 13), we(1, 15) + .2, t) * (1 - e(wd(2, 1), wd(2, 2) + .5, t))      # "less sure": even she goes out of focus
+    if fog > .01: pane = cv2.GaussianBlur(np.ascontiguousarray(pane), (0, 0), .1 + 15 * fog)
+    o = dr.frame(W, H, cam, tgt, pane, at=at, scale=sc, key=key, shadow=(shx, shk), spp=SPP, seed=sd(t)); ka = key[0] if key else 1.5; fl = []
+    # X-ray. Twice it stops just before the bolt: is it locked? We only see it when the photos are pulled aside, and on the last "Locked."
+    yb = ly.proj(np.array([(0, -.38, -.15)]), cam, tgt, .62, W, H)[0, 1] * 1920 / H; tease = max(.55 + .45 * e(-.4, .7, t) if t < 1.7 else 1 - e(1.7, 2.6, t) if t < 2.7 else 0, sweep(t, wd(1, 7) + .05, wd(1, 11) + .25, .6))
+    if tease > 0: o = ly.xray(o, cam, tgt, tease, throw, ka, rest=yb + 5 * np.sin(t * 5))
+    p = max(sweep(t, TRUE, wd(6, 0) + .35, .6), sweep(t, SAY - .75, we(7, 14) + .75, .5))
     # the photos of the lock
     side = e(PULL, PULL + .95, t); gone = e(wd(6, 0) - .15, wd(6, 0) + .75, t); behind = e(ST0 - .1, ST0 + .5, t) * (1 - e(FALL, FALL + .5, t))
     if t < wd(6, 0) + 1:
@@ -92,35 +93,29 @@ def door_shot(t):
             m = drop(t, z["q"], 12.)
             if m is None: continue
             i = z["k"]; dx, dy, r = OFFS[(i * 3) % 20] if i else (0, 0, 0); im = stove(6.0 - 1.35 * np.clip((t - STOFF + .55) / .62, 0, 1) * 2.1 if t < STOFF + .07 else 1.6 + .25 * np.sin(t * 1.7) * .4 + .3) if i == 0 else SP(i)
-            fs.append(dict(img=im, q=ly.quad((.05 + dx * 1.1, .55 + dy * 1.1 + m[0] - dn(i), 2.1 + .03 * i), (2.62, 2.08), r * .9 + m[1] + sag * (2.2 * np.sin(i * 2.1)), 0, -10 * sag), gl=m[2] if t < z["q"] + 1 else -1, wt=1.6 if i == 0 else 1.))
-        o = ly.stack(o, fs, cam, tgt, dim=1 - .015 - .035 * sag)
-        if len(fs) > 3: o = right(o, cam, tgt, e(wd(4, 10), wd(4, 13), t) * (1 - e(wd(4, 14), wd(4, 16), t)))
+            fs.append(dict(img=im, q=ly.quad((.08 + dx * 1.1, -.05 + dy * 1.1 + m[0] - dn(i), 2.0 + .03 * i), (2.14, 2.79), r * .9 + m[1] + sag * (2.2 * np.sin(i * 2.1)), 0, -10 * sag), gl=m[2] if t < z["q"] + 1 else -1, wt=14.))
+        ok = e(wd(4, 10) - .1, wd(4, 11) + .35, t) * (1 - e(wd(4, 16), wd(4, 18) + .5, t))      # one of them comes through sharp: the flame IS off. Then even that one sinks back into the blur
+        if ok > .01: fs.append(dict(img=stove(1.6), q=ly.quad((.08, -.05 - dn(12), 2.45), (2.14, 2.79), 0, 0, -6 * sag), gl=-1, a=1., wt=14 * 14 * ok ** 2))
+        o = ly.stack(o, fs, cam, tgt, dim=1.) * (1 - .30 * sag)
+        if len(fs) > 3: fl_ = 1 - e(wd(4, 15), wd(4, 18), t) * (.6 + .4 * np.sin(t * 19)); o = right(o, cam, tgt, e(wd(4, 11), wd(4, 13) + .1, t), fl_ * (1 - e(wd(4, 18), wd(4, 18) + .3, t)))
+    # a hand points: its shadow on the door
+    if PNT - .9 < t < SAY + 1.4: o = ly.hand(o, cam, tgt, -5.5 * (1 - e(PNT - .75, PNT + .25, t)) + .10 * np.sin((t - PNT) * 3) * e(PNT, PNT + .5, t) - 6.5 * e(SAY + .35, SAY + 1.3, t), 1.)
     # the voice, and the one clear photo
-    v = (t - SAY - .02) / 1.1
+    v = (t - SAY - .02) / 1.1; bye = e(I0 - .1, I0 + .8, t)
     if 0 < v < 1: o = ly.ring(o, cam, tgt, (0, -.95), .35 + 5.5 * v, min(v * 8, 1) * (1 - v) ** 1.4)
     if t > SAY:
         m = drop(t, wd(8, 0) - .15)
-        if m: o = ly.stack(o, [dict(img=CLEAR(), q=ly.quad((.10, -.05 + m[0], 1.6), (PW, PH), m[1], 0), gl=m[2] if t < wd(8, 0) + 1 else -1 + 1.0 * (t - wd(9, 0) + .6), wt=60.)], cam, tgt, dim=1.)
+        if m: o = ly.stack(o, [dict(img=CLEAR(), q=ly.quad((.10 + 0 * bye, -.05 + m[0] - 9.5 * bye ** 1.5, 1.6), (PW, PH), m[1] - 6 * bye, 0), gl=m[2] if t < wd(8, 0) + 1 else -1 + 1.0 * (t - wd(9, 0) + .6), wt=60.)], cam, tgt, dim=1.)
     return o, 1.12, .42
 def SP(i): return _p.setdefault(("s", i), stove(1.0 + .11 * i) * (1 + .08 * np.sin(i * 2.3)))
 def CLEAR():
-    if "c" not in _p: w = 1000 if W > 700 else 420; _p["c"] = dr.frame(w, int(w * PH / PW), (-.6, .5, 17), (.10, -.05, 0), key=(1.5, 0), fov=2 * np.arctan(PH / 17), spp=max(SPP, 14), ap=0., seed=5) * 1.15
+    if "c" not in _p: w = 1000 if W > 700 else 420; _p["c"] = dr.frame(w, int(w * PH / PW), (-2.7, 2.35, 16.6), (.10, -.05, 0), key=(1.5, 0), fov=2 * np.arctan(PH / 17), spp=max(SPP, 14), ap=0., seed=5) * 1.15
     return _p["c"]
-def right(o, cam, tgt, a):      # "still remembered it right": the mint line fits the dead burner
-    if a <= .01: return o
-    n = 64; u = np.linspace(-np.pi / 2, -np.pi / 2 + 2 * np.pi * a, n); w0, h0 = 1060, 840; q = np.stack([(535 + 330 * np.cos(u)) / w0 * 2 - 1, 1 - (418 + 118 * np.sin(u)) / h0 * 2], 1) * (2.62, 2.08); P3 = np.c_[q[:, 0] + .05, q[:, 1] + .55, np.full(n, 2.4)]; s = ly.proj(P3, cam, tgt, .62, W, H)
-    m = np.zeros((H, W), np.uint8); cv2.polylines(m, [np.int32(np.round(s * 16))], False, 255, max(W // 170, 2), cv2.LINE_AA, 4); g = cv2.GaussianBlur(m, (0, 0), W / 70).astype(np.float32) / 255 * 1.6; m = m.astype(np.float32) / 255; k = np.clip(m + g * .5, 0, 1.2); return o * (1 - .8 * m)[..., None] + np.float32([.18, 1.0, .82]) * k[..., None]
-def real(t, name, at, cx, cy, sc=1.42, gain=1.0):
-    """her own hallway, big: the take at 1.4 its size, falling into the dark where the words go"""
-    im = lin(take(name, at), gain); s = sc * W / 1080; M = np.float32([[s, 0, W * .5 - cx * s], [0, s, H * .395 - cy * s]]); o = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_AREA if s < .8 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT).clip(0); y = np.arange(H) / H; yb = .395 + (1080 - cy) * sc / 1920; o *= (1 - np.clip((y - yb + .16) / .15, 0, 1) ** 1.5)[:, None, None]
-    n = np.random.default_rng(sd(t)).normal(0, .010, (H, W, 1)).astype(np.float32); return (o * np.float32([1.05, 1., .93]) + n * np.sqrt(o + .01)).clip(0)
-def frame(t):
-    if G <= t < HB:      # her arm goes to the lock
-        u = (t - G) / (HB - G); o = real(t, OUTW, 14.7 + 1.5 * e(G - .1, wd(7, 8) + .15, t) + .13 * (t - G), 735 + 45 * u, 610 + 30 * u, 1.42 + .10 * u, 1.35); k = e(wd(7, 8) - .1, wd(7, 8) + .4, t); s = (1.42 + .10 * u) * W / 1080; c = (int(W * .5 + (825 - 735 - 45 * u) * s), int(H * .395 + (838 - 610 - 30 * u) * s)); m = np.zeros((H, W), np.uint8)
-        for r, a in ((.045 + .03 * (1 - k), k), (.045 + .16 * ((t * .9) % 1), k * (1 - (t * .9) % 1))): q = np.zeros_like(m); cv2.circle(q, c, int(r * W * 1.3), int(255 * a), max(W // 230, 1), cv2.LINE_AA); m = np.maximum(m, q)
-        m = m.astype(np.float32) / 255; o = o * (1 - .7 * m)[..., None] + np.float32([.18, 1., .82]) * (m + .5 * cv2.GaussianBlur(m, (0, 0), W / 90))[..., None]; return o, 1.15, .4
-    if t >= I0: u = (t - I0) / (TOT - I0); return real(t, OUTW, 17.4 + 4.5 * u ** .92, 760 - 30 * u, 600, 1.42 + .06 * u, 1.35), 1.15, .4
-    return door_shot(t)
+def right(o, cam, tgt, a, al=1.):      # "still remembered it right": the mint line fits the dead burner
+    if a <= .01 or al <= .01: return o
+    n = 64; u = np.linspace(-np.pi / 2, -np.pi / 2 + 2 * np.pi * a, n); w0, h0 = 830, 1080; q = np.stack([(405 + 290 * np.cos(u)) / w0 * 2 - 1, 1 - (566 + 108 * np.sin(u)) / h0 * 2], 1) * (2.14 * .91, 2.79 * .91); P3 = np.c_[q[:, 0] + .08, q[:, 1] - .05, np.full(n, 2.45)]; s = ly.proj(P3, cam, tgt, .62, W, H)
+    m = np.zeros((H, W), np.uint8); cv2.polylines(m, [np.int32(np.round(s * 16))], False, 255, max(W // 170, 2), cv2.LINE_AA, 4); g = cv2.GaussianBlur(m, (0, 0), W / 70).astype(np.float32) / 255 * 1.6; m = m.astype(np.float32) / 255; k = np.clip(m + g * .5, 0, 1.2) * al; m = m * al; return o * (1 - .8 * m)[..., None] + np.float32([.18, 1.0, .82]) * k[..., None]
+def frame(t): return door_shot(t)
 if __name__ == "__main__":
     if sys.argv[6:7] == ["still"]: T = [float(q) for q in sys.argv[7:]]
     elif sys.argv[6:7] == ["part"]: n, of = int(sys.argv[7]), int(sys.argv[8]); T = [i / FPS for i in range(int(np.ceil((TOT + .12) * FPS)))][n::of]; O = os.environ.get("ONLY", ""); T = [t for t in T if any(float(p.split(":")[0]) <= t < float(p.split(":")[1]) for p in O.split(","))] if O else T
