@@ -17,16 +17,16 @@ def rail(d):
         for q in (0, .13): h = metal([210, 340, 880], .16, 30) * .5 + thump(62, .16); i = int((k + q) * SR); y[i:i + len(h)] += h[:len(y) - i] * .6
     return y
 # 1. inside the lock: key in, turn, out; she doubts; the key again
-put(out(cuts[0]), 0, .016); put(scrape(.62), 0, .034); pins(.12); put(clunk(), .62, .060); put(scrape(.40), 2.12, .020); put(cloth(), 3.3, .012)
+put(out(cuts[0]), 0, .016); put(scrape(.62), 0, .034); pins(.12); put(sweep(300, 900, .7), 0, .006); put(clunk(), .62, .060); put(scrape(.40), 2.12, .020); put(cloth(), 3.3, .012)
 r2 = wd(3, 1) - .55; put(scrape(.7), r2, .026); pins(r2 + .3, g=.013); put(clunk(), r2 + 1.05, .050); put(scrape(.5), wd(3, 6) + .5, .016); put(sweep(60, 88, cuts[0] - wd(4, 0)), wd(4, 0), .012)
 # 2. the wax: one press, then the same place four times
 P = [wd(5, 11) - .05, wd(6, 0) + .12, wd(6, 4) + .1, wd(6, 6) + .15, wd(6, 8) + .3]
 for i, p in enumerate(P): put(press(), p - .28, .085 - .008 * i); put(tack(), p + .10, .030 - .003 * i); put(metal([520, 830, 1310], .7, 5), p + .16, .010)
 # 3. the stove through the hole, on and on
-for k in np.arange(cuts[1] + .55, cuts[2] - .4, 2.6): put(click(1500, .04), k - .1, .024); put(flame(), k, .045)
-put(gas(cuts[2] - cuts[1]), cuts[1], .010); put(under(cuts[3] - cuts[2]), cuts[2], .010); put(sweep(330, 110, 1.9), wd(7, 21), .010)
+k = wd(7, 6); put(click(1500, .04), k - .1, .024); put(flame(), k, .055)
+put(gas(cuts[2] - k), k, .011); put(under(cuts[3] - cuts[2]), cuts[2], .010); put(sweep(330, 110, 1.9), wd(7, 21), .010)
 # 4. the door closes on the moment nobody remembers
-put(out(cuts[4] - cuts[3]), cuts[3], .014); put(cloth(.5), cuts[3] + .4, .012); put(sweep(210, 260, .9) * .6 + cloth(.9)[:int(SR * .9)] * .3, cuts[3] + 1.5, .010); put(clunk(), cuts[3] + 3.15, .050); put(thud(), cuts[3] + 3.15, .030)
+put(out(cuts[4] - cuts[3]), cuts[3], .014); put(cloth(.5), cuts[3] + .4, .012); put(sweep(210, 260, .9) * .6 + cloth(.9)[:int(SR * .9)] * .3, cuts[4] - 2.2, .010); put(clunk(), cuts[4] - .34, .050); put(thud(), cuts[4] - .34, .030)
 # 5. the key turns over the wax and never touches it: clockwork, no press
 for k in np.arange(cuts[4], cuts[5], .32): put(metal([1900, 2800], .06, 70), k, .009, pan=.2 * np.sin(k * 5))
 put(clunk(), wd(9, 9) + .5, .026)
@@ -38,5 +38,5 @@ for k in range(20): put(metal([420, 640], .10, 45), wd(12, 19) + .03 * k, .012, 
 for k in range(17): put(bell(880 * 2 ** (k / 24))[:int(SR * .4)] * env(.4, .001, .25), wd(12, 23) + .10 * k + .1, .0065, pan=(-.5 if k % 2 else .5))
 put(out(cuts[8] - cuts[7]), cuts[7], .014)
 # 8. one press on purpose
-q = wd(14, 1) + .05; put(press(), q - .30, .120); put(boom(1.3), q, .020); put(sweep(500, 160, 1.0), wd(14, 2), .012); put(tack(.5), wd(14, 4) + .15, .030)
-put(out(TOT - cuts[9]), cuts[9], .004); put(scrape(.4), wd(15, 0) + .62, .014); put(clunk(), wd(15, 0) + 1.0, .070)
+q = wd(14, 1) + .05; put(press(), q - .30, .120); put(boom(1.3), q, .020); put(sweep(500, 160, 1.0), wd(14, 2), .012); put(tack(.5), wd(14, 4) + .15, .030); put(bell(1318.5), wd(14, 3), .012)
+put(out(TOT - cuts[9]), cuts[9], .004); put(scrape(.16), cuts[9] + .02, .020); put(clunk(), cuts[9] + .17, .075); put(thud(), cuts[9] + .17, .03); put(sweep(900, 300, .8), TOT - .95, .005)

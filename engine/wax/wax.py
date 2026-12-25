@@ -21,6 +21,7 @@ def press(h, dx=0, dy=0, rot=0, depth=.42, crumble=0, seed=0):
     u = cv2.warpAffine(under(), M, (W, H), flags=cv2.INTER_LINEAR); axis = .0 + .40 - depth; t = np.where(u > 0, axis - u, 9).astype(np.float32); t[u <= .001] = 9
     cut = np.maximum(h - t, 0) * (u > .001); new = h - cut
     rim = cv2.GaussianBlur(cut, (0, 0), 9) * .55 + cv2.GaussianBlur(cut, (0, 0), 22) * .5; new += np.where(cut > 0, 0, rim)
+    s = np.clip(cv2.GaussianBlur((cut > .003).astype(np.float32), (0, 0), 3) * 4, 0, 1); new = new * (1 - s) + cv2.GaussianBlur(new, (0, 0), 1.7) * s      # the wall of a print is never a staircase
     if crumble:
         near = cv2.GaussianBlur((cut > .01).astype(np.float32), (0, 0), 10); m = np.clip(near * 1.6, 0, 1) * crumble; new = new * (1 - m) + cv2.GaussianBlur(new, (0, 0), 5) * m
     return new.astype(np.float32)

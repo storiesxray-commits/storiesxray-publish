@@ -81,9 +81,9 @@ static V nk(V p){float e=.004f,b=mapk(p,0);return nrm(v(mapk(add(p,v(e,0,0)),0)-
 static int trk(V o,V d,float tm,int st,float*T,int*w){float t=.01f;for(int k=0;k<st;k++){V p=add(o,mul(d,t));if(p.z<VZ)return 0;float e=mapk(p,w);if(e<.0018f){*T=t;return 1;}t+=e*.92f;if(t>tm)return 0;}*T=t;return 0;}
 static V away(V o,V d,int m){if(d.z<-.02f){float t=(VZ-o.z)/d.z;return vid(m,o.x+d.x*t,o.y+d.y*t);}float u=.5f+.5f*d.y;float b=sst(.72f,.95f,dot(d,nrm(v(-.55f,.62f,.55f)))),c=sst(.80f,.97f,dot(d,nrm(v(.75f,-.1f,.62f))));return add(mul(v(.022f,.022f,.025f),.4f+u),add(mul(v(.36f,.27f,.17f),b),mul(v(.07f,.13f,.14f),c)));}   // out through the hole, or back into the dark lock
 static V brass(V p,V n,V d,unsigned*s,int isk,int depth){
- float sc=nz(p.x*7,p.y*7+p.z*3),br=nz(p.x*1.1f+p.z*.7f,p.y*1.3f);float sm=isk?.10f:.13f+.08f*(br*.5f+.5f);V f0=isk?v(.74f,.66f,.56f):v(.86f,.58f,.26f);f0=mul(f0,.72f+.28f*br);f0=mul(f0,1-.10f*fabsf(sc));
+ float sc=nz(p.x*7,p.y*7+p.z*3),br=nz(p.x*1.1f+p.z*.7f,p.y*1.3f);float sm=isk?.10f:.13f+.08f*(br*.5f+.5f);V f0=isk?v(.90f,.68f,.40f):v(.86f,.58f,.26f);f0=mul(f0,.72f+.28f*br);f0=mul(f0,1-.10f*fabsf(sc));
  V r=sub(d,mul(n,2*dot(d,n)));r=nrm(add(r,mul(v(rf(s)-.5f,rf(s)-.5f,rf(s)-.5f),sm*2)));if(dot(r,n)<0)r=sub(r,mul(n,2*dot(r,n)));
- V E;float T;int w;V q=add(p,mul(n,.012f));if(trk(q,r,14,46,&T,&w)){V h=add(q,mul(r,T));float dep=cl(-h.z/2.2f,0,1);float in=hole2(h.x,h.y);float lit=dep*expf(-mx(in,0)*2.2f);E=mul(had(AVG,v(.80f,.55f,.27f)),lit*.62f+.010f);}else E=away(q,r,1);
+ V E;float T;int w;V q=add(p,mul(n,.012f));if(trk(q,r,14,46,&T,&w)){V h=add(q,mul(r,T));float dep=cl(-h.z/2.2f,0,1);float in=hole2(h.x,h.y);float lit=dep*expf(-mx(in,0)*2.2f);E=mul(had(AVG,v(.80f,.55f,.27f)),lit*.62f+.010f);}else{E=away(q,r,1);if(isk)E=add(E,add(mul(v(1.5f,1.02f,.52f),sst(.35f,.98f,dot(r,nrm(v(-.55f,.55f,.62f))))),mul(v(.20f,.15f,.09f),.5f+.5f*r.x)));}
  // diffuse spill from the bright picture on rough metal, stronger deep in the hole and on the lip
  V td=sub(v(0,.2f,VZ),p);float D=dot(td,td);td=mul(td,1/sqrtf(D));float nl=mx(dot(n,td),0);V dif=mul(had(AVG,f0),nl*2.6f*expf(-mx(hole2(p.x,p.y),0)*1.1f)*.55f);
  float c=mx(-dot(d,n),0),fr=(1-c);fr=fr*fr*fr*fr*fr;V F=add(f0,mul(sub(v(1,1,1),f0),fr*.8f));return add(had(E,F),dif);}

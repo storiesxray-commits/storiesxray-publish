@@ -24,7 +24,7 @@
     <script>
       const X = window.XR, D = 59.488, S = window.SHOTS.map((s) => [s.id, s.start, Math.min(s.end, D)]), WAX = new Set(["s02", "s04", "s06", "s10"]);
       const at = (t) => (S.find((x) => t >= x[1] - .001 && t < x[2]) || S[S.length - 1])[0];
-      X.captions2({ seed: "xr067-lock-check", size: 80, chars: 24, lockPos: true, cuts: S.map((x) => x[1]), pos: (t) => (at(t) === "s08" ? "top" : "bottom"), show: { percent: "", "85": "85%" },
+      X.captions2({ seed: "xr067-lock-check", size: 92, chars: 21, lockPos: true, cuts: S.map((x) => x[1]), pos: (t) => (at(t) === "s08" ? "top" : "bottom"), show: { percent: "", "85": "85%" },
         keys: ["lock", "less", "memory", "key", "wax", "wax.", "tooth", "smears", "smears.", "stove", "blurry", "blurry,", "trusting", "first", "autopilot", "autopilot.", "mind", "print", "print.", "stick", "stick?", "once", "once.", "point", "point.", "loud", "loud.", "attention", "attention.", "85", "say", "deep", "away.", "locked."], big: ["LESS", "FIRST"],
         look: { line: "rise", key: "scale", key2: "lift", big: "grow", num: "count", exit: "fade" } });
       const foot = document.getElementById("foot");
