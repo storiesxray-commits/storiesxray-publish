@@ -6,6 +6,7 @@ W=int(arg('--w','1080'))//2*2;H=W*16//9;FPS=30;LOW=W<700
 def film(S,**k): return film_(S,W,H,div=2 if W>=700 else 1,**{'warm':6 if LOW else 12,'amin':.06,'spp':5,'hs':4,**k})
 fin=lambda c,ex=1.,bl=.05:tone(bloom(c,bl),ex)
 class film_(Film):
+    tol=.35
     def __call__(s,cam,**k):
         if s.p is not None and STILL: s.p=None
         c=super().__call__(cam,**k); P,_=s.center(cam,W,H); z=np.minimum(np.linalg.norm(P-np.array(cam[0],'f4'),axis=-1),50).astype('f4'); K3=np.ones((3,3),np.uint8)
