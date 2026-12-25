@@ -16,8 +16,8 @@ JN={'r02':('through','the camera goes into the torn hole of the photo, shaped li
 'gB':('through','into the white page on his knees, out of the white of a lamp'),
 'r18':('through','into the light of one lamp, out of the light of the curtain he is opening'),
 'sh':('light','the light he lets in crosses from left to right and lands on her shelf'),
-'r23':('light','the band of sun leaves the shelf to the right and opens the morning in front of him'),
-'d25':('match_shape','his dark back in the middle goes soft and comes back as the dark radio in the middle'),
+'r23':('match_motion','the camera follows the band of sun out of the shelf to the right and finds him in the morning light'),
+'d25':('through','think of an old radio: the camera goes into his head and comes out at the radio of her room'),
 's27':('through','same radio, the camera goes in through its front'),
 'r28':('match_shape','the round loudspeaker sits where the round head will be drawn; its light stays as the white of the page'),
 's29':('match_shape','the drawn portrait gives its place to the framed portraits'),
@@ -57,11 +57,41 @@ A={
 's35':('Often, nothing special happened at all.','ours','another night, nobody there: the radio lights by itself and his face comes back into the photo','wonder','so what now?'),
 'r36':("So tomorrow, he's going back.",'real','he leaves his home and closes the door','resolve','to hear it again?'),
 's37':('Just to be with her.','ours','morning: two cups of tea in front of the photo, whole now, next to the radio','peace','')}
+# story gate (25/12/2026): role, because (what the previous shot left open), what a bank take gives that we could not build, share of bank picture inside our own shots
+R={'s01':('opens_question','The film starts on the wound: a wife smiling at a man who is torn out of her memory.','Her smile is real: you believe she loved him before anybody says it.',.45),
+'r02':('feeling','The hole asked who is missing; the camera goes in and it is him, alive.','A living face changing when he hears his name: nobody would believe a drawn one.',0),
+'r03':('opens_question','He smiled at something we did not hear; the call tells us what it was.','The small doubt in real eyes while the daughter speaks.',0),
+'s04':('shows_cause','She said the name; we go to her room to see what happened there for five minutes.',None,.06),
+'r05':('opens_question','The light in her room went out again, so he asks the only thing that matters.','A real man holding the phone too hard: hope and fear in one posture.',0),
+'r06':('answers','He asked if she is getting better; the answer is no, and it has a name.','His eyes on the window for six seconds: the waiting is real time.',0),
+'h07':('shows_cause','Families are scared of what it means, so somebody asked the people who sit in rooms like hers.',None,0),
+'gA':('shows_proof','The survey needs a face: one lamp for each person who became clear, and what came after.',None,0),
+'r12':('feeling','Eight lamps left; the daughter draws the conclusion everybody draws.','His mouth tightening before he answers: grief before the fact.',0),
+'r13':('opens_question','She said goodbye is certain; one word opens the door again.','Real morning light on closed eyes: the first calm of the film.',0),
+'gW':('shows_cause','Why not necessarily? Because of who was asked: the camera steps back and shows everyone else.',None,0),
+'r15':('shows_consequence','If the sample was the problem, ask somebody else: the families, like him.','He is one of the families, writing what he saw.',0),
+'gB':('shows_proof','The families answer: 279 moments, and nearly half of the lamps stay on.',None,0),
+'r18':('feeling','Six months changes everything; he opens the curtain as she repeats it.','A hand pulling a real curtain: the gesture of hoping.',0),
+'sh':('shows_proof','Is there one case we can see? One woman, her photos, five minutes, twenty months.',None,.2),
+'r23':('brand','It really happened, so the question turns to how; the bare branches answer first.','Real branches moving in the wind that look like nerve cells: no model has that.',0),
+'d25':('shows_cause','He thinks of how a broken thing can still work: the camera goes into his head and finds her radio.',None,0),
+'s27':('shows_cause','The wires are worn out; one night the current finds a way.',None,0),
+'r28':('answers','The radio still had the music inside; so the page still had the drawing.','A real old hand on real paper: memory as something you touch.',0),
+'s29':('answers','If not erased, then where? Close, one step beyond the light.',None,.2),
+'s30':('opens_question','What carries the light that last step? One open joint, and nobody touches it.',None,0),
+'r31':('opens_question','Science stops here; he is left with what to do.','A real sunrise through a real curtain, and a man alone in front of it.',0),
+'r32':('shows_proof','What to do has one hint: these moments often follow a visit.','A real greeting to someone who arrives: the arm goes up by itself.',0),
+'s34':('shows_consequence','If visits come before them, do they cause them? He comes in, and nothing happens.',None,.05),
+'s35':('shows_proof','And on a night with nobody there, it happens.',None,.06),
+'r36':('answers','It cannot be earned or forced, and he goes anyway.','A man leaving home with his head down and a plan: the decision of the film.',0),
+'s37':('answers','What for, if it may never happen again? To be there: two cups, and the photo is whole.',None,.08)}
+OPENING=dict(picture='A living photo: she smiles in love at a man whose head is torn out of the paper, a black hole in his shape.',first_words="His wife hadn't known his name in years.",music='four slow piano notes in minor over the hiss of an old radio, already there on frame 0',effect='paper tearing on the first frame, then the air of the camera going into the hole',together='The tear is heard while the hole is seen and the voice says what was torn out: his name.',next_2_seconds='The camera goes through the hole and he is there, alive, smiling: then she said it.')
+VI=dict(image='a photo with him torn out, and the light of an old radio that sometimes brings him back',why_it_explains='The memory is not erased, the light does not reach it: when the current finds a way his face is whole again, when it stops he is torn out again.',stages=[dict(shot='s01',state='his head is torn out of the photo'),dict(shot='s04',state='the radio lights and his face comes back for five minutes, then it is torn out again'),dict(shot='s27',state='inside the radio we see the current find a way through dead wires'),dict(shot='s34',state='he visits and the photo stays torn'),dict(shot='s35',state='alone at night it heals by itself'),dict(shot='s37',state='morning, together, the photo is whole')])
 T=json.load(open(f'{V}/treatment.json'));T.setdefault('shots_director',T['shots']);old={s['id']:s for s in T['shots_director']};N=[]
 for i,(k,t) in enumerate(S):
-    w,kind,see,emo,q=A[k];b=S[i+1][1] if i+1<len(S) else D;z=old.get('s'+k[1:3],old['s01']);N.append(dict(id=k,t0=t,t1=b,words=w,kind=kind,see=see,join=dict(zip(('link','carries'),JN.get(k,('contrast','opening')))),sound=z['sound'],music=z.get('music') or 'four-note theme',transition=z['transition'],**({} if kind=='ours' else dict(search=z.get('search') or 'Coverr clip in hand',fallback=z.get('fallback') or 'none needed: clip in hand'))))
+    w,kind,see,emo,q=A[k];b=S[i+1][1] if i+1<len(S) else D;z=old.get('s'+k[1:3],old['s01']);N.append(dict(id=k,t0=t,t1=b,words=w,kind=kind,see=see,role=R[k][0],because=R[k][1],**({'earns_place':R[k][2]} if R[k][2] else {}),bank_area=R[k][3],join=dict(zip(('link','carries'),JN.get(k,('contrast','opening')))),sound=z['sound'],music=z.get('music') or 'four-note theme',transition=z['transition'],**({} if kind=='ours' else dict(search=z.get('search') or 'Coverr clip in hand',fallback=z.get('fallback') or 'none needed: clip in hand'))))
 sec={k:sum(s['t1']-s['t0'] for s in N if s['kind']==k) for k in('real','augmented','ours')};mix={k:round(100*v/D,1) for k,v in sec.items()};mix['ours']=round(100-mix['real']-mix['augmented'],1)
-T['spine']=SPINE;T.update(shots=N,mix=mix,production_note='Re-edited on 25/12/2026 as one film (28 long scenes instead of 36, engine/keepsake/film.py). Produced after the director plan. Changed: no sheets of paper in the corridor and no questions over the page (the caption already says it), globes stay frosted and brighten on clear, one drawing take instead of a portrait that looked like a known actor. shots_director keeps the plan.');json.dump(T,open(f'{V}/treatment.json','w'),indent=1,ensure_ascii=False)
+T['spine']=SPINE;T['opening']=OPENING;T['visual_idea']=VI;T.update(shots=N,mix=mix,production_note='Re-edited on 25/12/2026 as one film (28 long scenes instead of 36, engine/keepsake/film.py). Produced after the director plan. Changed: no sheets of paper in the corridor and no questions over the page (the caption already says it), globes stay frosted and brighten on clear, one drawing take instead of a portrait that looked like a known actor. shots_director keeps the plan.');json.dump(T,open(f'{V}/treatment.json','w'),indent=1,ensure_ascii=False)
 C='https://coverr.co/videos/'
 F=[('smile','old-mans-face-yvxtg2z4nw','he lowers and lifts his eyes and smiles','r02','the eyes come up on said'),('call-front','an-old-man-answering-his-smartphone-ug5uizjcgo','he talks on the phone','r03 r12','front part only: a brand is readable on the phone case later'),('call-side','old-man-making-a-call-plxza4ckex','he listens on the phone against curtains','r05','dark shape, head low'),('window','an-old-man-looking-out-of-the-window-czawtxw8ov','he looks out of a window','r06 r18','two separate moments'),('balcony-close','old-man-concentrating-pllgqj6cdg','his profile in daylight','r13','first daylight'),('notebook','old-man-flipping-the-pages-of-a-notebook-wqro2fgfny','he turns pages on a balcony','r15','from the page to the face'),('trees','old-man-standing-on-his-balcony-hoe84rad11','he looks at the trees from behind','r23','no face behind the channel name'),('drawing','old-man-drawing-a-portrait-57jpysk4aj','he draws on a notebook','r28','the drawing is already there'),('curtain-back','old-man-standing-on-a-balcony-yrtk85wjk4','he stands at a balcony behind a sheer curtain','r31','a quiet back, thinking'),('wave','old-man-greeting-and-waving-to-his-neighbor-etemn70low','he sees a neighbour and waves','r32 r33','he turns and smiles, and the arm goes up on visit'),('door','an-old-man-leaving-his-apartment-1sysg5mtjd','he leaves his home and closes the door','r36','he goes out on going back'),
 ('opening-photo','a-loving-couple-in-a-city-park-2uo6o0fo5o','a couple face to face at a lake','s01 inside our frame, and one still of it as the photo beside the radio (s04 s25 s34 s35 s37); his head removed by us (paper torn out), whole again when she remembers','she smiles at him, nose to nose'),

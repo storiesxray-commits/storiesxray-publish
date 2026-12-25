@@ -99,6 +99,10 @@
    "words": "His wife hadn't known his name in years.",
    "kind": "ours",
    "see": "a living photo in a frame: she smiles with love at a man whose head is torn out of the paper; the camera starts to go into the hole",
+   "role": "opens_question",
+   "because": "The film starts on the wound: a wife smiling at a man who is torn out of her memory.",
+   "earns_place": "Her smile is real: you believe she loved him before anybody says it.",
+   "bank_area": 0.45,
    "join": {
     "link": "contrast",
     "carries": "opening"
@@ -114,6 +118,10 @@
    "words": "Then she said it.",
    "kind": "augmented",
    "see": "through the hole: he is there, his eyes come up and he smiles; a warm lamp light grows on his cheek",
+   "role": "feeling",
+   "because": "The hole asked who is missing; the camera goes in and it is him, alive.",
+   "earns_place": "A living face changing when he hears his name: nobody would believe a drawn one.",
+   "bank_area": 0,
    "join": {
     "link": "through",
     "carries": "the camera goes into the torn hole of the photo, shaped like his head: he is alive on the other side"
@@ -131,6 +139,10 @@
    "words": "Dad? Mom said your NAME?",
    "kind": "augmented",
    "see": "he takes the call; the daughter's voice leaves the phone as a mint line",
+   "role": "opens_question",
+   "because": "He smiled at something we did not hear; the call tells us what it was.",
+   "earns_place": "The small doubt in real eyes while the daughter speaks.",
+   "bank_area": 0,
    "join": {
     "link": "same_scene",
     "carries": "the same smile, one step back: his eyes stay in the upper third"
@@ -148,6 +160,9 @@
    "words": "For five minutes, she was back. Then she was gone again.",
    "kind": "ours",
    "see": "the line reaches her radio: the light glows up and his face comes back into the torn photo, then it sinks and he is torn out again",
+   "role": "shows_cause",
+   "because": "She said the name; we go to her room to see what happened there for five minutes.",
+   "bank_area": 0.06,
    "join": {
     "link": "thread",
     "carries": "the mint line leaves his phone to the right and enters her room from the left, at the same height, into the radio"
@@ -163,6 +178,10 @@
    "words": "So, is she getting better?",
    "kind": "augmented",
    "see": "he listens against the bright curtains; the mint voice line again",
+   "role": "opens_question",
+   "because": "The light in her room went out again, so he asks the only thing that matters.",
+   "earns_place": "A real man holding the phone too hard: hope and fear in one posture.",
+   "bank_area": 0,
    "join": {
     "link": "light",
     "carries": "the dial goes soft and dark and the window behind him opens out of it; same line on the phone"
@@ -180,6 +199,10 @@
    "words": "Probably not. It's called a lucid episode. And many families are scared of what it means.",
    "kind": "augmented",
    "see": "one long take at the window; on lucid the light opens on his face and closes again",
+   "role": "answers",
+   "because": "He asked if she is getting better; the answer is no, and it has a name.",
+   "earns_place": "His eyes on the window for six seconds: the waiting is real time.",
+   "bank_area": 0,
    "join": {
     "link": "same_scene",
     "carries": "same flat, same cardigan, same curtains, his profile on the same side: he has put the phone down and looks out"
@@ -197,6 +220,9 @@
    "words": "In one survey, caregivers described",
    "kind": "ours",
    "see": "her room: the lamp comes up and the camera goes into its light",
+   "role": "shows_cause",
+   "because": "Families are scared of what it means, so somebody asked the people who sit in rooms like hers.",
+   "bank_area": 0,
    "join": {
     "link": "light",
     "carries": "the light of the curtain goes out of focus and comes back as the lamp of her room"
@@ -212,6 +238,9 @@
    "words": "124 people with dementia who suddenly became clear. Of those 124, only 6 percent lived longer than a week.",
    "kind": "ours",
    "see": "one take: out of one lamp, exactly 124 wake up and shine on clear; the camera rises and they go out until 8 stay",
+   "role": "shows_proof",
+   "because": "The survey needs a face: one lamp for each person who became clear, and what came after.",
+   "bank_area": 0,
    "join": {
     "link": "through",
     "carries": "the camera goes into the lampshade and comes out of the first of the 124 lamps"
@@ -227,6 +256,10 @@
    "words": "So she was saying goodbye.",
    "kind": "augmented",
    "see": "phone at his ear, the whisper is a small mint line",
+   "role": "feeling",
+   "because": "Eight lamps left; the daughter draws the conclusion everybody draws.",
+   "earns_place": "His mouth tightening before he answers: grief before the fact.",
+   "bank_area": 0,
    "join": {
     "link": "light",
     "carries": "the last lamps open into soft balls of light and close as the lit window behind him"
@@ -244,6 +277,10 @@
    "words": "Not necessarily.",
    "kind": "real",
    "see": "morning for the first time: his profile on the balcony, eyes closed",
+   "role": "opens_question",
+   "because": "She said goodbye is certain; one word opens the door again.",
+   "earns_place": "Real morning light on closed eyes: the first calm of the film.",
+   "bank_area": 0,
    "join": {
     "link": "match_shape",
     "carries": "his face fills the same side of the picture; night turns into morning on Not necessarily"
@@ -261,6 +298,9 @@
    "words": "That survey went out partly through hospices, where people are already dying.",
    "kind": "ours",
    "see": "the camera goes back: the 124 were one dark island, and around it a sea of lamps nobody asked about lights up",
+   "role": "shows_cause",
+   "because": "Why not necessarily? Because of who was asked: the camera steps back and shows everyone else.",
+   "bank_area": 0,
    "join": {
     "link": "through",
     "carries": "into his closed eye, and out over the dark lamps he is thinking of"
@@ -276,6 +316,10 @@
    "words": "Mayo Clinic researchers asked families instead.",
    "kind": "real",
    "see": "on the balcony, from his face down to the notebook",
+   "role": "shows_consequence",
+   "because": "If the sample was the problem, ask somebody else: the families, like him.",
+   "earns_place": "He is one of the families, writing what he saw.",
+   "bank_area": 0,
    "join": {
     "link": "light",
     "carries": "hundreds of lamps blur into the bright sky of his balcony"
@@ -293,6 +337,9 @@
    "words": "They gathered 279 of these moments. After almost half of them, the person lived more than six months.",
    "kind": "ours",
    "see": "one take: 279 lamps wake in a wave; the camera rises; 145 go out and 134 stay lit",
+   "role": "shows_proof",
+   "because": "The families answer: 279 moments, and nearly half of the lamps stay on.",
+   "bank_area": 0,
    "join": {
     "link": "through",
     "carries": "into the white page on his knees, out of the white of a lamp"
@@ -308,6 +355,10 @@
    "words": "Six MONTHS?",
    "kind": "augmented",
    "see": "he opens the curtain; the colors of the seasons cross the light",
+   "role": "feeling",
+   "because": "Six months changes everything; he opens the curtain as she repeats it.",
+   "earns_place": "A hand pulling a real curtain: the gesture of hoping.",
+   "bank_area": 0,
    "join": {
     "link": "through",
     "carries": "into the light of one lamp, out of the light of the curtain he is opening"
@@ -325,6 +376,9 @@
    "words": "In another study, cameras recorded a woman naming her family in photos. It lasted five minutes. She lived 20 more months.",
    "kind": "ours",
    "see": "one long look at a shelf: the photos light up one by one, go dark, and a slow band of sun crosses them all",
+   "role": "shows_proof",
+   "because": "Is there one case we can see? One woman, her photos, five minutes, twenty months.",
+   "bank_area": 0.2,
    "join": {
     "link": "light",
     "carries": "the light he lets in crosses from left to right and lands on her shelf"
@@ -340,9 +394,13 @@
    "words": "But how can a damaged brain do that? This is Stories X-Ray: real life, explained by science.",
    "kind": "augmented",
    "see": "one long take from behind: light runs along the real branches in front of him like a brain, goes dark, and finds one way through; then the channel name stands over the live take",
+   "role": "brand",
+   "because": "It really happened, so the question turns to how; the bare branches answer first.",
+   "earns_place": "Real branches moving in the wind that look like nerve cells: no model has that.",
+   "bank_area": 0,
    "join": {
-    "link": "light",
-    "carries": "the band of sun leaves the shelf to the right and opens the morning in front of him"
+    "link": "match_motion",
+    "carries": "the camera follows the band of sun out of the shelf to the right and finds him in the morning light"
    },
    "sound": "own sting sound, short",
    "music": "the sting's own three notes in this key",
@@ -357,9 +415,12 @@
    "words": "Think of an old radio. Worn-out wires. Quiet for years.",
    "kind": "ours",
    "see": "the radio from her room; the mint line turns it into a true X-ray with broken wires",
+   "role": "shows_cause",
+   "because": "He thinks of how a broken thing can still work: the camera goes into his head and finds her radio.",
+   "bank_area": 0,
    "join": {
-    "link": "match_shape",
-    "carries": "his dark back in the middle goes soft and comes back as the dark radio in the middle"
+    "link": "through",
+    "carries": "think of an old radio: the camera goes into his head and comes out at the radio of her room"
    },
    "sound": "wood creak, faint hiss",
    "music": "silence except the hiss",
@@ -372,6 +433,9 @@
    "words": "Then one night, it plays.",
    "kind": "ours",
    "see": "a current tries two dead wires, finds one way through, tubes light in order and it plays",
+   "role": "shows_cause",
+   "because": "The wires are worn out; one night the current finds a way.",
+   "bank_area": 0,
    "join": {
     "link": "through",
     "carries": "same radio, the camera goes in through its front"
@@ -387,6 +451,10 @@
    "words": "So maybe the memories weren't all erased.",
    "kind": "augmented",
    "see": "a clean ruled page; the drawing comes up out of the paper",
+   "role": "answers",
+   "because": "The radio still had the music inside; so the page still had the drawing.",
+   "earns_place": "A real old hand on real paper: memory as something you touch.",
+   "bank_area": 0,
    "join": {
     "link": "match_shape",
     "carries": "the round loudspeaker sits where the round head will be drawn; its light stays as the white of the page"
@@ -404,6 +472,9 @@
    "words": "Maybe some were just out of reach.",
    "kind": "ours",
    "see": "lamp light climbs the shelf and stops short of the last photo",
+   "role": "answers",
+   "because": "If not erased, then where? Close, one step beyond the light.",
+   "bank_area": 0.2,
    "join": {
     "link": "match_shape",
     "carries": "the drawn portrait gives its place to the framed portraits"
@@ -419,6 +490,9 @@
    "words": "What lets them through? Nobody knows yet.",
    "kind": "ours",
    "see": "inside the radio one joint is open: the current arrives, waits, and twice it jumps across",
+   "role": "opens_question",
+   "because": "What carries the light that last step? One open joint, and nobody touches it.",
+   "bank_area": 0,
    "join": {
     "link": "through",
     "carries": "into the one photo that stayed dark, out inside the dark radio"
@@ -434,6 +508,10 @@
    "words": "So what do we do now?",
    "kind": "augmented",
    "see": "from behind, through a sheer curtain; the sun comes out in front of him",
+   "role": "opens_question",
+   "because": "Science stops here; he is left with what to do.",
+   "earns_place": "A real sunrise through a real curtain, and a man alone in front of it.",
+   "bank_area": 0,
    "join": {
     "link": "light",
     "carries": "the lit tubes blur into the light of his window"
@@ -451,6 +529,10 @@
    "words": "In the Mayo study, the most common thing before these moments was a visit.",
    "kind": "real",
    "see": "one take: he sees somebody coming, and lifts his arm to greet",
+   "role": "shows_proof",
+   "because": "What to do has one hint: these moments often follow a visit.",
+   "earns_place": "A real greeting to someone who arrives: the arm goes up by itself.",
+   "bank_area": 0,
    "join": {
     "link": "same_scene",
     "carries": "the camera moves along the balcony, past the edge of the window, to his face"
@@ -468,6 +550,9 @@
    "words": "But visits may not cause them.",
    "kind": "ours",
    "see": "somebody opens the door behind us: his shadow stands on her wall, and the radio stays dark, the photo still torn",
+   "role": "shows_consequence",
+   "because": "If visits come before them, do they cause them? He comes in, and nothing happens.",
+   "bank_area": 0.05,
    "join": {
     "link": "match_motion",
     "carries": "he lifts his arm to greet, the camera moves on through the wall to her door as it opens"
@@ -483,6 +568,9 @@
    "words": "Often, nothing special happened at all.",
    "kind": "ours",
    "see": "another night, nobody there: the radio lights by itself and his face comes back into the photo",
+   "role": "shows_proof",
+   "because": "And on a night with nobody there, it happens.",
+   "bank_area": 0.06,
    "join": {
     "link": "same_scene",
     "carries": "same table, another night"
@@ -498,6 +586,10 @@
    "words": "So tomorrow, he's going back.",
    "kind": "real",
    "see": "he leaves his home and closes the door",
+   "role": "answers",
+   "because": "It cannot be earned or forced, and he goes anyway.",
+   "earns_place": "A man leaving home with his head down and a plan: the decision of the film.",
+   "bank_area": 0,
    "join": {
     "link": "through",
     "carries": "into his face in the photo, and it is him, going out"
@@ -515,6 +607,9 @@
    "words": "Just to be with her.",
    "kind": "ours",
    "see": "morning: two cups of tea in front of the photo, whole now, next to the radio",
+   "role": "answers",
+   "because": "What for, if it may never happen again? To be there: two cups, and the photo is whole.",
+   "bank_area": 0.08,
    "join": {
     "link": "match_motion",
     "carries": "he pulls the door shut and the same move of the camera ends at her table, with him already there"
@@ -1040,5 +1135,43 @@
   "place": "his flat: the window with the burgundy and lace curtains, the balcony, the door",
   "series": "Coverr, one shoot, 12 takes of the same man",
   "thread": "the light of her radio: it leaves his phone as a line, is a lamp, 124 lamps, a band of sun, the current inside, and his face coming back into the photo"
+ },
+ "opening": {
+  "picture": "A living photo: she smiles in love at a man whose head is torn out of the paper, a black hole in his shape.",
+  "first_words": "His wife hadn't known his name in years.",
+  "music": "four slow piano notes in minor over the hiss of an old radio, already there on frame 0",
+  "effect": "paper tearing on the first frame, then the air of the camera going into the hole",
+  "together": "The tear is heard while the hole is seen and the voice says what was torn out: his name.",
+  "next_2_seconds": "The camera goes through the hole and he is there, alive, smiling: then she said it."
+ },
+ "visual_idea": {
+  "image": "a photo with him torn out, and the light of an old radio that sometimes brings him back",
+  "why_it_explains": "The memory is not erased, the light does not reach it: when the current finds a way his face is whole again, when it stops he is torn out again.",
+  "stages": [
+   {
+    "shot": "s01",
+    "state": "his head is torn out of the photo"
+   },
+   {
+    "shot": "s04",
+    "state": "the radio lights and his face comes back for five minutes, then it is torn out again"
+   },
+   {
+    "shot": "s27",
+    "state": "inside the radio we see the current find a way through dead wires"
+   },
+   {
+    "shot": "s34",
+    "state": "he visits and the photo stays torn"
+   },
+   {
+    "shot": "s35",
+    "state": "alone at night it heals by itself"
+   },
+   {
+    "shot": "s37",
+    "state": "morning, together, the photo is whole"
+   }
+  ]
  }
 }

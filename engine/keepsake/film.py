@@ -10,7 +10,7 @@ OWN={'s04','h07','sh','d25','s29','s34','s35','s37','s27','s30'}
 # join into shot: (kind, seconds before the cut, seconds after, options)
 J=dict(r02=('hole',.52,.24,{}),r03=('cut',),s04=('pan',.30,.34,dict(d=1,y=1010)),r05=('rack',.34,.36,{}),r06=('cut',),h07=('rack',.36,.40,dict(a=(330,900),b=(820,900))),gA=('thru',.36,.40,dict(a=(560,800),b=(560,900),z=2.6,zb=1.5)),
  r12=('rack',.38,.40,{}),r13=('cut',),gW=('thru',.40,.42,dict(a=(560,470),b=(560,900),z=2.4,zb=1.25)),r15=('rack',.36,.40,{}),gB=('thru',.42,.40,dict(a=(170,1330),b=(540,1200),z=3.4,zb=1.5,g=1.7,m=(.48,.80))),
- r18=('thru',.40,.42,dict(a=(540,960),b=(300,800),z=3.0,zb=1.2,g=1.7,m=(.48,.80))),sh=('light',.30,.40,dict(d=1)),r23=('light',.30,.24,dict(d=1)),d25=('rack',.28,.32,dict(b=(540,900))),s27=('thru',.34,.34,dict(a=(560,960),b=(540,900),z=2.1,zb=1.12)),r28=('rack',.30,.42,dict(a=(560,760),b=(420,1000))),
+ r18=('thru',.40,.42,dict(a=(540,960),b=(300,800),z=3.0,zb=1.2,g=1.7,m=(.48,.80))),sh=('light',.30,.40,dict(d=1)),r23=('pan',.30,.40,dict(d=1)),d25=('thru',.55,.38,dict(a=(470,470),b=(540,900),z=4.6,zb=1.3,g=1.7,m=(.52,.82))),s27=('thru',.40,.34,dict(a=(560,960),b=(540,900),z=2.3,zb=1.2)),r28=('rack',.30,.42,dict(a=(560,760),b=(420,1000))),
  s29=('thru',.40,.40,dict(a=(430,900),b=(540,1300),z=1.9,zb=1.3)),s30=('thru',.55,.40,dict(a=(680,330),b=(540,900),z=5.2,zb=1.25,g=1.5,m=(.55,.85))),r31=('rack',.34,.42,{}),r32=('pan',.24,.34,dict(d=1)),s34=('pan',.30,.36,dict(d=1)),s35=('mix',.20,.30,{}),r36=('thru',.62,.36,dict(a=(238,985),b=(450,560),z=6.5,zb=1.15,g=1.5,m=(.56,.85))),s37=('pan',.24,.34,dict(d=1)))
 class R:
     def __init__(s,k):s.k=k;s.c=cv2.VideoCapture(C+k+'.mp4');s.n=int(s.c.get(7));s.i=-1;s.f=None
@@ -21,7 +21,7 @@ class R:
             ok,f=s.c.read();s.i+=1
             if ok:s.f=f
         return s.f
-_r={};PUSH=dict(s35=(105.35,108.5,1.13,(420,960)),d25=(76.35,81.55,1.12,(560,960)))
+_r={};PUSH=dict(s35=(105.0,107.6,1.27,(400,960)),d25=(78.35,79.75,1.30,(560,960)))
 def get(k,t):
     if k not in _r:
         for q in list(_r):
@@ -29,7 +29,7 @@ def get(k,t):
         _r[k]=R(k)
     f=_r[k].at(t);over=max(0,(T0[k]-t),t-(T0[k]+(_r[k].n-1)/F))
     if over>0:f=zoom(f,(540,900),1+.05*over)      # past the end of a clip the camera keeps going
-    if k in PUSH:a_,b_,z_,p_=PUSH[k];f=zoom(f,p_,1+(z_-1)*min(max((t-a_)/(b_-a_),0),1))
+    if k in PUSH:a_,b_,z_,p_=PUSH[k];u_=min(max((t-a_)/(b_-a_),0),1);f=zoom(f,p_,1+(z_-1)*(u_ if k=='s35' else u_*u_*(3-2*u_)))
     if k in OWN:   # our worlds are filmed by the same hand as the real ones
         a=.10*math.sin(t*.9+1)+.05*math.sin(t*2.3);M=cv2.getRotationMatrix2D((540,960),a,1.014);M[0,2]+=5*math.sin(t*1.1)+2*math.sin(t*2.7+2);M[1,2]+=4.5*math.sin(t*.83+.6)+2*math.sin(t*3.1);f=cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
     return f

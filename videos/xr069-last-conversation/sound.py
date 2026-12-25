@@ -1,8 +1,8 @@
 # xr069 "The Ember in Her Radio": quiet flat, one old radio. The radio almost finds a tune (four notes of ours); it plays for real only once, at 83.3.
 # Music: the same four notes, slow piano in minor, major for the last visit.
-MUSIC.update(tension_start=28.0, tension_len=40.0, resolve=105.9, dip=81.35, dip_w=.9, gain=1.3, sfx_duck=1.0, sting_gain=.62, motif=dict(start=0.0, bpm=50, minor=[293.66, 440.0, 349.23, 587.33, 440.0, 349.23, 261.63, 329.63], major=[293.66, 440.0, 369.99, 587.33, 440.0, 369.99, 293.66, 369.99], gain=.13))
+MUSIC.update(tension_start=28.0, tension_len=40.0, resolve=105.9, dip=81.35, dip_w=.9, gain=1.75, sfx_duck=1.0, sting_gain=.62, motif=dict(start=0.0, bpm=50, minor=[293.66, 440.0, 349.23, 587.33, 440.0, 349.23, 261.63, 329.63], major=[293.66, 440.0, 369.99, 587.33, 440.0, 369.99, 293.66, 369.99], gain=.13))
 _put = put
-def put(x, at, g=.01, *a, **k): return _put(x, at, g * 1.35, *a, **k)
+def put(x, at, g=.01, *a, **k): return _put(x, at, g * 1.45, *a, **k)
 def cloth(d=.4): t = t_(d); return bp(rng.standard_normal(len(t)), 450, 3200) * np.sin(np.pi * t / d) ** 2 * (.65 + .35 * np.sin(2 * np.pi * 7 * t))
 def room(d, g=.35): return under(d) * g
 def breath(d=1.1): t = t_(d); return bp(rng.standard_normal(len(t)), 380, 1700) * np.sin(np.pi * t / d) ** 2
@@ -66,7 +66,7 @@ put(curtain(.8), 54.5, .024); put(air(2.8), 54.1, .012); put(birds(1.5), 55.6, .
 # 11. the shelf: one note each, five minutes, and twenty months in one band of sun
 put(room(9.6), 56.8, .008); put(clockt(1), 57.6, .008)
 for q, f in zip((60.37, 60.71, 60.94, 61.30, 61.52), (293.66, 369.99, 440.0, 493.88, 587.33)): put(tone1(f, 1.3), q, .014); put(lampclick(), q, .008)
-put(tone1(587.33, 1.0), 63.55, .008); put(sweep(200, 110, .6), 63.6, .007)
+put(tone1(587.33, 1.0), 63.95, .008); put(sweep(200, 110, .6), 63.6, .007)
 for k in range(24): put(clockt(k % 2 == 0), 64.2 + 2.2 * (k / 23.), .009)
 put(air(2.9), 64.05, .008)
 # 12. how can it? the trees, the name
@@ -75,7 +75,7 @@ put(birds(10.0), 66.35, .006); put(air(10.2), 66.3, .011); put(cloth(.5), 67.6, 
 put(room(5.4), 76.0, .009); put(radio_hiss(5.3), 75.95, .0055); put(cloth(.3), 76.9, .006); put(scan(1.05), 78.42, .026); put(zap(.12), 79.7, .006); put(zap(.10), 80.05, .005); put(zap(.10), 81.15, .006)
 put(zap(.30), 81.70, .012, pan=.3); put(zap(.30), 82.07, .012, pan=-.3); put(sweep(180, 520, 1.0), 82.3, .010)
 for k in range(5): put(tone1(196 * 1.12 ** k, .5), 82.45 + .17 * k, .008)
-put(tune(NOTES + NOTES[2:3] + NOTES[1:2], .40), 83.33, .016); put(tune(NOTES[1:3], .44), 83.86, .022); put(fil(1.4), 83.3, .008)
+put(tune(NOTES + NOTES[2:3] + NOTES[1:2], .40), 83.33, .0095); put(tune(NOTES[1:3], .44), 83.86, .022); put(fil(1.4), 83.3, .008)
 # 14. not erased; out of reach
 put(pencil(3.2), 84.1, .020); put(air(3.8), 83.9, .008); put(tune(NOTES, .46, .4), 85.3, .009); put(tone1(440, 1.6), 87.1, .010)
 put(room(3.0), 87.4, .008); pas(81.55, .5, .012); pas(90.5, .8, .018); put(fil(2.6), 87.8, .007); put(sweep(150, 260, 1.4), 87.85, .006); put(tune(NOTES[:3], .5, 2.6), 88.9, .008)
