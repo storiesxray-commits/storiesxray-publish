@@ -89,9 +89,47 @@ def care(a,d,x=CX,z=(1.,1.05),y=0.,p=SK,ex=1.18):
 def s01():
     A=care(0.,1.6,x=265,z=(1.10,1.14),y=.10);M=Mat();c=(400,400)
     for i,f in enumerate(A):t=i/60;yield ring(f,c,330+250*t+120*t*t,.95*(1-.35*ss(1.1,1.6,t)),M(f),w=120)
+def s01c(still=None):   # Danny from behind in the dark hallway of his own house; at the end of it, his name, lit
+    BG=Store(resample((lambda c:iter(lambda:(lambda r:r[1] if r[0] else None)(c.read()),None))(cv2.VideoCapture('/tmp/w65/out/s01h.mp4')),30,60,76)) if still is None else [cv2.resize(still,(W,H))]*76
+    src=C('walking-down-a-hallway');pr=subprocess.Popen(['ffmpeg','-v','error','-ss','4.80','-t','1.8','-i',src,'-an','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
+    def raw():
+        while True:
+            b=pr.stdout.read(1920*1080*3)
+            if len(b)<1920*1080*3:return
+            yield np.frombuffer(b,np.uint8).reshape(1080,1920,3)
+    k=1.27;A=Store(cv2.warpAffine(f,np.float32([[k,0,540-(1035+22*i/75)*k],[0,k,990-(223+20*i/75)*k]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE) for i,f in enumerate(resample(raw(),24,60,75)));pr.kill();M=Mat()
+    for i,f in enumerate(A):
+        t=i/60;m=M(f);m=cv2.GaussianBlur(m,(0,0),1.2);m=np.clip((m-.42)/.45,0,1)*(yy>965);lum=cv2.cvtColor(f,cv2.COLOR_BGR2GRAY).astype(np.float32)/255
+        fg=f.astype(np.float32)/255;fg=fg.mean(2,keepdims=True)*.72+fg*.28;v=(fg**1.55)*.40+.016;det=(lum-cv2.GaussianBlur(lum,(0,0),9))[...,None];v=np.clip(v+det*.22,0,1)*np.float32([1.10,1.05,.88])
+        inn=cv2.GaussianBlur(m,(0,0),18);rim=np.clip((1-inn)*2.0,0,1)*m;up=np.clip((cv2.warpAffine(inn,np.float32([[1,0,0],[0,1,-30]]),(W,H))-inn)*2.2,0,1)*m;R=(rim**2*.10+up*.34)*(.30+1.3*lum)
+        b=BG[min(i,75)].astype(np.float32)/255;o=b*(1-m[...,None])+(v+R[...,None]*np.float32([.92,1.,.55]))*m[...,None];yield np.clip(o*255,0,255).astype(np.uint8)
+def s01d(still=None):   # his real face, eyes fixed; behind him, in the empty house, his name
+    BG=Store(resample((lambda c:iter(lambda:(lambda r:r[1] if r[0] else None)(c.read()),None))(cv2.VideoCapture('/tmp/w65/out/s01h.mp4')),30,60,76)) if still is None else [cv2.resize(still,(W,H))]*76
+    pr=subprocess.Popen(['ffmpeg','-v','error','-ss','15.60','-t','1.8','-i',CA(),'-an','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
+    def raw():
+        while True:
+            b=pr.stdout.read(1920*1080*3)
+            if len(b)<1920*1080*3:return
+            yield np.frombuffer(b,np.uint8).reshape(1080,1920,3)
+    k=1.62;Lk=lut(1.18,.90);A=Store(fin(cv2.warpAffine(f,np.float32([[k,0,500-(545+26*i/75)*k],[0,k,880-45*k]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE),Lk) for i,f in enumerate(resample(raw(),23.976,60,75)));pr.kill();M=Mat()
+    for i,f in enumerate(A):
+        m=M(f);m=cv2.GaussianBlur(m,(0,0),1.2);m=np.clip((m-.42)/.45,0,1)*(yy>860);lum=cv2.cvtColor(f,cv2.COLOR_BGR2GRAY).astype(np.float32)/255;fg=f.astype(np.float32)/255
+        v=(fg**1.22)*.62*np.float32([.92,.98,1.08])+.010;v=v/(1+np.maximum(v-.42,0)*1.4)
+        inn=cv2.GaussianBlur(m,(0,0),12);rim=np.clip((1-inn)*2.0,0,1)*m;up=np.clip((cv2.warpAffine(inn,np.float32([[1,0,0],[0,1,-24]]),(W,H))-inn)*2.6,0,1)*m;R=(rim**2*.30+up*.45)*(.25+1.4*lum)
+        b=cv2.GaussianBlur(BG[min(i,75)],(0,0),2.2).astype(np.float32)/255;o=b*(1-m[...,None])+(v+R[...,None]*np.float32([.85,1.,.42]))*m[...,None];yield np.clip(o*255,0,255).astype(np.uint8)
+def name_plate(w,size,font=None):
+    from PIL import Image,ImageDraw,ImageFont
+    f=ImageFont.truetype(font or P.FONT,size);b=f.getbbox(w);im=Image.new('L',(b[2]+120,int(size*1.6)));ImageDraw.Draw(im).text((60,int(size*.12)),w,255,font=f);return np.asarray(im).astype(np.float32)/255
+def s01b():   # his name lands on the curtain, right behind him, and he is alone
+    A=care(0.,1.25,x=lambda u:300,z=(1.06,1.12),y=.08);M=Mat();g=name_plate('Danny',300);gh,gw=g.shape
+    for i,f in enumerate(A):
+        t=i/60;m=M(f);k=1.0+.10*t;T=np.float32([[k,0,430-30*t],[0,k,300-10*t]]);K=cv2.warpAffine(g,T,(W,H),flags=cv2.INTER_LINEAR)
+        lum=cv2.cvtColor(f,cv2.COLOR_BGR2GRAY).astype(np.float32)/255;sob=cv2.GaussianBlur(lum,(0,0),3)-cv2.GaussianBlur(lum,(0,0),16);K=cv2.remap(K,xx+sob*70,yy+sob*24,cv2.INTER_LINEAR)
+        gl=cv2.resize(cv2.GaussianBlur(cv2.resize(K,(270,480),interpolation=cv2.INTER_AREA),(0,0),16),(W,H));L=(K*(.50+.95*lum)+gl*(.10+1.1*lum))*(1-m);spill=gl*m*.55*lum
+        a=f.astype(np.float32)*(.80+.20*m[...,None])+((L+spill)*255)[...,None]*MINT*np.float32([1.,1.,1.25]);f=np.clip(a,0,255).astype(np.uint8);yield ring(f,(820,560),420+620*t,.55,m,w=80)
 def s02():
     A=takes(PO(),0.,2.78,745,(1.,1.05),ex=1.12);M=Mat()
-    for i,f in enumerate(A):t=i/60;yield ring(f,(560,700),150+1250*io(-.45,1.55,t),1.25*ss(0,.05,t)*(1-ss(.85,1.3,t)),M(f),w=150)
+    for i,f in enumerate(A):t=i/60;yield ring(f,(-260,620),330+2100*io(-.45,1.75,t),1.35*ss(0,.05,t)*(1-ss(.85,1.3,t)),M(f),w=150)
 def s04():yield from takes(SC(),11.8,1.95,lambda u:585+45*u,(1.06,1.14),y=0.,ex=1.5,g=.80)
 def s07():yield from takes(US(),0.,2.5,745,(1.,1.10),y=.55,ex=1.15)
 def s08():yield from takes(LO(),9.,1.5,690,(1.,1.03),ex=1.12)
@@ -104,7 +142,7 @@ def s23():   # a real sound comes from outside, reaches the ear, wakes the place
     for i,f in enumerate(A):
         t=i/60;m=M(f);p=P_[i]+HEAD;y=-60+900*io(.18,1.15,t);f=ring(f,(1500,760),1600*io(1.35,3.55,t),1.0*ss(1.4,1.8,t)*(1-ss(2.95,3.3,t)),m*.6,WHITE,w=120);f=head(f,p,BS,1.,1.15*ss(2.85,3.08,t),WHITE,y,m=m);yield scan(f,y,float(ss(-40,60,y)*(1-ss(700,830,y))))
 def s25():   # now it starts inside
-    A=care(7.5,2.4,x=235,z=(1.03,1.09));P_=track(A,(420,345));M=Mat()
+    A=care(7.5,2.4,x=290,z=(1.03,1.09));P_=track(A,(455,330));M=Mat()
     for i,f in enumerate(A):
         t=i/60;m=M(f);p=P_[i]+HEAD;h=ss(.95,1.25,t);f=ring(f,p+EAR,20+1500*io(1.0,3.0,t),1.25*ss(1.05,1.25,t),m*.55,MINT,w=120);yield head(f,p,BS,1.,1.2*h*(1-.35*ss(1.5,2.3,t)),MINT,m=m)
 def s26():yield from takes(RE(),9.4,2.35,lambda u:560+20*u,(1.,1.06),ex=1.12)
@@ -131,7 +169,7 @@ def s31():
 def s32():yield from care(1.7,1.6,x=lambda u:262,z=(1.0,1.04))
 def s36():yield from takes(PO(),9.,1.65,735,(1.06,1.),y=.6,ex=1.12)
 def s37():   # the first picture again; this time the arc has a centre
-    N=4.95;A=care(10.5,N,x=250,z=(1.14,1.),y=.10);P_=track(A,(395,320));M=Mat()
+    N=4.95;A=care(10.5,N,x=lambda u:285+75*io(-.1,1.1,u),z=(1.14,1.),y=.10);P_=track(A,(471,309));M=Mat()
     for i,f in enumerate(A):
         t=i/60;m=M(f);zz=1.14-.14*float(io(-.15,1.15,t/N));p=P_[i]+HEAD*zz;y=-60+1100*io(2.25,3.5,t);f=ring(f,p+EAR,330+80*np.sin(t*.9)*.5+95*t,.80*(1-ss(3.3,3.8,t)),m,MINT,w=120);f=ring(f,p+EAR,20+900*io(3.35,5.6,t),1.35*ss(3.4,3.65,t),m*.6,MINT,w=120)
         f=head(f,p,BS*zz,1.,1.0*np.exp(-((t-3.7)/.35)**2)+.35*ss(3.5,3.9,t),MINT,y,m=m) if y>0 else f;yield scan(f,y,float(ss(-40,60,y)*(1-ss(880,1030,y)))) if y>-50 else f
@@ -174,7 +212,7 @@ def s19():   # the squares, no beep; the ring opens from inside her head
     def ex(q,t,i,b,A):
         y=-60+1500*io(.55,1.75,t);u=t-2.50;q=ring(q,(540,860),30+950*io(-.15,1.6,u),1.7*ss(0,.15,u),None,MINT,w=95,base=.75) if u>0 else q;return scan(q,y,float(ss(-40,60,y)*(1-ss(1250,1430,y))))
     yield from vol(LI(),0.,3.0,fol(KL,0,2.85),(1.02,1.10),lambda t:pulse(t,.10,.7)+.55*ss(2.3,2.6,t),speed=.95,extra=ex)
-SH=dict(s01=1.6,s02=2.78,s04=1.95,s07=2.5,s08=1.5,s09=1.85,s12=2.32,s14=3.1,s15=3.4,s16=2.0,s17=1.85,s18=4.2,s19=3.0,s20=2.0,s22=1.35,s23=3.3,s25=2.4,s26=2.35,s27=3.5,s30=2.65,s31=3.75,s32=1.6,s36=1.65,s37=4.95)
+SH=dict(s01=1.6,s01b=1.25,s01c=1.25,s01d=1.25,s02=2.78,s04=1.95,s07=2.5,s08=1.5,s09=1.85,s12=2.32,s14=3.1,s15=3.4,s16=2.0,s17=1.85,s18=4.2,s19=3.0,s20=2.0,s22=1.35,s23=3.3,s25=2.4,s26=2.35,s27=3.5,s30=2.65,s31=3.75,s32=1.6,s36=1.65,s37=4.95)
 def run(n,st):
     if st:
         a=[f for i,f in enumerate(globals()[n]())];k=[a[int(j)] for j in np.linspace(2,len(a)-3,5)];cv2.imwrite(f'{O}st_{n}.jpg',np.hstack([cv2.resize(x,(270,480),interpolation=cv2.INTER_AREA) for x in k]));print(n,len(a),flush=True);return

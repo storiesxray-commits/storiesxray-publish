@@ -11,7 +11,7 @@
   "hooks": [
    {
     "text": "You heard your name.",
-    "architecture": "personal_situation"
+    "architecture": "new:personal_situation"
    },
    {
     "text": "Nobody called you. You turned around anyway.",
@@ -96,16 +96,16 @@
   ]
  },
  "first_frame": {
-  "visual": "a man alone at night, his hand turning a page, and a ring of mint light already sliding over the curtain behind him",
+  "visual": "a man from behind in a dark hallway, and his name glowing at the end of it, where nobody stands",
   "verbal": "'You heard your name.' readable from frame 0",
-  "audio": "the page and a low swell",
-  "emotional": "being alone at home",
-  "cognitive": "something passed through the room and he has not seen it",
-  "motion": "hand, page, ring and a slow push"
+  "audio": "a low swell and one step on wood",
+  "emotional": "being called in an empty house",
+  "cognitive": "a name with nobody to say it",
+  "motion": "he walks toward it and the camera follows"
  },
  "windows": {
-  "0-0.3": "the ring is already moving",
-  "0.3-1": "the page lands, the ring reaches the edge",
+  "0-0.3": "he is already walking toward the name",
+  "0.3-1": "the letters light the walls; the hall is empty",
   "1-2": "the shout: Danny! and the whole room",
   "2-3": "nobody: one lamp, one chair",
   "3-5": "the dark hallway and his voice running down it",
@@ -152,16 +152,16 @@
    "id": "L4",
    "type": "visual",
    "question": "Where is the centre of the ring?",
-   "open_s": 0.0,
+   "open_s": 60.2,
    "close_s": 102.4,
-   "promise": "a ring with no centre",
+   "promise": "a ring born in his head",
    "reward": "the centre is his brain"
   }
  ],
  "claims": [
   {
    "id": "C1",
-   "line": 7,
+   "line": 6,
    "claim": "In a survey of 375 college students, more than 1 in 3 had heard a voice call their name when they were alone.",
    "source_url": "https://www.julianjaynes.org/resources/articles/auditory-hallucinations-of-hearing-voices-in-375-normal-subjects/",
    "evidence": "Posey & Losch 1983: of 375 students, 36% reported hearing a voice call their name aloud when alone",
@@ -175,7 +175,11 @@
   },
   {
    "id": "C2",
-   "line": 12,
+   "line": [
+    9,
+    10,
+    11
+   ],
    "claim": "Scientists at Yale tried this for real. After many rounds, they left the beep out, and asked: did you hear it?",
    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5802347",
    "evidence": "Powers et al. 2017: a checkerboard was paired with a 1 kHz tone over many trials; trials without the tone became more frequent; participants reported whether they heard it",
@@ -189,7 +193,7 @@
   },
   {
    "id": "C3",
-   "line": 15,
+   "line": 14,
    "claim": "Many people said yes. Including perfectly healthy people. They heard a beep that was never played.",
    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5802347",
    "evidence": "Conditioned hallucinations were reported in all four groups, including people with no diagnosis and no history of voices; people who hear voices reported them much more often",
@@ -203,7 +207,7 @@
   },
   {
    "id": "C4",
-   "line": 17,
+   "line": 16,
    "claim": "Your brain doesn't just wait for sounds. It guesses what comes next. And sometimes, you hear the guess.",
    "source_url": "https://news.yale.edu/2017/08/10/researchers-explore-what-happens-when-people-hear-voices-others-dont",
    "evidence": "The authors explain hallucinations as expectations that outweigh what the senses bring",
@@ -217,7 +221,7 @@
   },
   {
    "id": "C5",
-   "line": 19,
+   "line": 18,
    "claim": "Nobody knows for sure. But your name is special. In some studies, sleeping brains reacted more to their own name than to other names.",
    "source_url": "https://doi.org/10.1016/s1388-2457(99)00177-7",
    "evidence": "Perrin et al. 1999: own name evoked a different brain response than other names in stage 2 and REM sleep",
@@ -231,7 +235,7 @@
   },
   {
    "id": "C6",
-   "line": 20,
+   "line": 19,
    "claim": "So in a quiet house, your name may be one of your brain's favorite guesses.",
    "source_url": "https://news.yale.edu/2017/08/10/researchers-explore-what-happens-when-people-hear-voices-others-dont",
    "evidence": "our inference from C4 and C5; no study tested the name itself this way",
@@ -245,7 +249,7 @@
   },
   {
    "id": "C7",
-   "line": 22,
+   "line": 21,
    "claim": "Once in a while? That's common. But if the voices keep coming, or they scare you, talk to a doctor.",
    "source_url": "https://www.julianjaynes.org/resources/articles/auditory-hallucinations-of-hearing-voices-in-375-normal-subjects/",
    "evidence": "C1; and people who hear voices often or are distressed by them benefit from care",
@@ -259,7 +263,7 @@
   },
   {
    "id": "C8",
-   "line": 24,
+   "line": 23,
    "claim": "Then you'll know who it might be. Your own brain, calling.",
    "source_url": "https://news.yale.edu/2017/08/10/researchers-explore-what-happens-when-people-hear-voices-others-dont",
    "evidence": "follows from C4",
@@ -276,16 +280,16 @@
   {
    "t0": 0.0,
    "t1": 1.17,
-   "sees": "Danny reading alone; a thin ring of light slides over the curtain behind him as if a sound had just passed",
+   "sees": "a man from behind in the dark hallway of his house; at the end of it, where nobody stands, his name glows",
    "hears": "You heard your name.",
-   "understands": "Danny reading alone; a thin ring of light slides over the curtain behind him as if a sound had just passed",
+   "understands": "a man from behind in the dark hallway of his house; at the end of it, where nobody stands, his name glows",
    "open_question": "who said it?",
-   "new_info": "Danny reading alone; a thin ring of light slides over the curtain behind him as if a sound had just passed",
-   "emotion": "unease",
+   "new_info": "a man from behind in the dark hallway of his house; at the end of it, where nobody stands, his name glows",
+   "emotion": "chill",
    "visual_aid": "augmented",
    "device": "augmented shot s01",
    "exit_risk": "low",
-   "reward": "unease"
+   "reward": "chill"
   },
   {
    "t0": 1.17,
@@ -911,7 +915,7 @@
  },
  "rewatch": {
   "used": true,
-  "how": "the first picture returns with its missing half: the ring has a centre; and people go back to count the beeps"
+  "how": "the last shot is the empty hallway of the first one, with the whisper coming down it; and people go back to count the beeps"
  },
  "share_reason": "People send it to whoever swears they heard their name last night, and ask them how many beeps they counted.",
  "viral_score": {
@@ -934,7 +938,7 @@
   {
    "role": "antiviral_editor",
    "objection": "A quiet man reading is a slow first frame",
-   "change": "A ring is already crossing the curtain and the shout arrives at 1.2 s"
+   "change": "Replaced after a blind test: he faces his own name glowing in an empty hallway, and the shout arrives at 1.2 s"
   },
   {
    "role": "scientific_researcher",
@@ -972,6 +976,32 @@
    "change": "Answered at once: the last one was silent"
   }
  ],
+ "opening_test": {
+  "candidates": [
+   {
+    "frame0": "Danny reads under a lamp, a ring of light on the curtain behind him",
+    "contradiction_seen": "almost none: he looks calm, the rings read as decoration",
+    "score": 4.0
+   },
+   {
+    "frame0": "the empty dark hallway with his name glowing in it, nobody there",
+    "contradiction_seen": "a name with nobody calling, but nobody hearing it either",
+    "score": 5.0
+   },
+   {
+    "frame0": "a man from behind in the dark hallway, facing his own name glowing where nobody stands",
+    "contradiction_seen": "his name is there, but nobody is",
+    "score": 6.5
+   }
+  ],
+  "chosen": 2,
+  "strongest_later_shot": {
+   "shot": "s19: silhouette with headphones, a ring opening inside the head",
+   "score": 5.5
+  },
+  "scored_by": "third of three independent reviewers who did not make the video (25/12/2026), 270 px, no sound; earlier rounds gave the winner idea 6.0 and 7.0",
+  "why": "The only frame with a person, a place and a mystery at once. It beats every later shot, but no reviewer gave it the 9 the rule asks for: no face and no visible reaction. A fourth version with his face was made and rejected (eyes down, looked pasted)."
+ },
  "audience_simulation": "editorial simulation only, not real audience data",
  "abandon_risks": [
   "23.8-31 s the test has almost no words",

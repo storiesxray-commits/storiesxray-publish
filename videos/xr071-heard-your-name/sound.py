@@ -19,7 +19,7 @@ def breath(d=1.6): t = t_(d); return bp(rng.standard_normal(len(t)), 260, 1100) 
 def night(d): t = t_(d); return bp(rng.standard_normal(len(t)), 3800, 5200) * .10 * (.5 + .5 * np.sin(2 * np.pi * 14 * t)) * env(d, .5, .5) + under(d) * .3
 def tile(d): t = t_(d); return bp(rng.standard_normal(len(t)), 180, 620) * env(d, .5, .4)
 # 1. the page, the call, the empty house
-put(room(1.7), 0, .010); put(page(.5), .0, .030); put(swell(1.5), .02, .020)
+put(tile(1.4), 0, .012); put(swell(1.3), .0, .030); put(thump(95, .16), .10, .050); put(thump(90, .16), .82, .045)
 put(lamp(2.7), 1.20, .0035); put(swell(.9, 330.), 1.18, .016)
 put(tile(4.3), 3.95, .010); put(swell(1.3, 293.7), 4.2, .012); put(swell(1.3, 293.7), 5.75, .010); put(thump(120, .12), 6.42, .030, pan=.3); put(lp(rng.standard_normal(int(SR * .3)), 700) * np.exp(-np.arange(int(SR * .3)) / 3000.), 6.43, .02, pan=.3)
 put(room(2.0), 8.15, .008); put(cloth(.4), 8.3, .012)

@@ -36,7 +36,7 @@
       $("clips").outerHTML = S.map(([id, a, b, f], i) => `<div class="cam" id="c${id}" style="z-index:${1 + i % 19}"><video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${a}" data-duration="${(b - a + (S[i + 1] && S[i + 1][3] ? S[i + 1][3] : .02)).toFixed(3)}" data-track-index="${3 + i % 2}"></video></div>`).join("");
       if (window.TIMING_FULL) TIMING_FULL.sentences[0].words.forEach((w, i) => { w.s = -0.6 + i * .05; });   // frame 0 reads without sound
       const IN = (t, ...L) => L.some((id) => { const q = S.find((x) => x[0] === id); return t >= q[1] - .001 && t < q[2]; });
-      const TOP = ["s05", "s10", "s21", "s24", "s28", "s33"];
+      const TOP = ["s01", "s05", "s10", "s21", "s24", "s28", "s33"];
       X.captions2({ seed: "xr071-heard-your-name", size: 76, chars: 40, words: 8, lockPos: true, cuts: S.map((x) => x[1]).filter((x) => x > 0),
         pos: (t) => (IN(t, ...TOP) ? "top" : "bottom"),
         show: {},

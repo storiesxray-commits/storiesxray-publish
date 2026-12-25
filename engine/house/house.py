@@ -83,16 +83,32 @@ def s03(t):   # his own voice (white = a real sound) runs ahead of us; the only 
 def s38(t):   # the same hallway; the call comes from the dark end and nothing moves
     cam=((.03,1.20-.10*io(-.5,2.6,t),.55+.35*io(-.6,2.8,t)),(-.02,1.12,9.4),57);r=(t-.20)*4.75
     return cam,(wave((0,1.2,9.3),r,w=.42,k=1.75*ss_(0,.35,t-.20)*(1+.9*ss_(5,8.5,r)))if r>0 else None)
-SH=dict(s03=(s03,4.2),s38=(s38,2.15))
+zw=lambda t:4.55-.55*t
+WY=1.92   # height of the word
+def s01h(t):   # the house is empty and it says his name: letters of light come down the hallway and light the walls as they pass
+    z=zw(t);cam=((.02,1.42,.35+.42*t),(0,1.36,9.4),58);L=[(x,WY,z) for x in np.linspace(-.58,.58,7)]
+    def f(si,al,ok):
+        o=mi.Float(0)
+        for p in L:
+            v=mi.Point3f(*map(float,p))-si.p;d2=dr.squared_norm(v);o=o+dr.abs(dr.dot(si.sh_frame.n,v/dr.sqrt(d2)))/(d2+.03)
+        return al*mi.Color3f(.42,1.,.84)*(o*.021)*dr.select(ok,1,0)
+    return cam,f
+def word(im,cam,z,w='Danny',width=1.42):   # im: linear picture, float
+    from PIL import Image,ImageDraw,ImageFont
+    H_,W_=im.shape[:2];f=ImageFont.truetype('/home/claude/storiesxray-publish/assets/fonts/SpaceGrotesk-700.ttf',420);b=f.getbbox(w);q=Image.new('L',(b[2]-b[0]+80,b[3]-b[1]+80));ImageDraw.Draw(q).text((40-b[0],40-b[1]),w,255,font=f);g=np.asarray(q).astype('f4')/255;h,wd=g.shape;hh=width*h/wd
+    P_=np.array([[-width/2,WY+hh/2,z],[width/2,WY+hh/2,z],[width/2,WY-hh/2,z],[-width/2,WY-hh/2,z]]);x,y,_=proj(cam,P_,W_,H_);T=cv2.getPerspectiveTransform(np.float32([[0,0],[wd,0],[wd,h],[0,h]]),np.float32(np.stack([x,y],1)))
+    K=cv2.warpPerspective(cv2.GaussianBlur(g,(0,0),2),T,(W_,H_),flags=cv2.INTER_AREA);y2=2*0-1.36;P2=P_.copy();P2[:,1]=-P2[:,1];x,y,_=proj(cam,P2,W_,H_);T2=cv2.getPerspectiveTransform(np.float32([[0,0],[wd,0],[wd,h],[0,h]]),np.float32(np.stack([x,y],1)));R=cv2.GaussianBlur(cv2.warpPerspective(g,T2,(W_,H_),flags=cv2.INTER_AREA),(0,0),W_/90)
+    s=W_/1080;gl=cv2.GaussianBlur(K,(0,0),14*s)*.42+cv2.GaussianBlur(K,(0,0),60*s)*.30;c=np.float32([.30,1.,.78]);return im+(K*1.10)[...,None]*np.float32([.50,1.,.86])+(gl*.55)[...,None]*c+(R*.10)[...,None]*c
+SH=dict(s01h=(s01h,1.3),s03=(s03,4.2),s38=(s38,2.15))
 if __name__=='__main__':
-    n=sys.argv[1];g,d=SH[n];FPS=30;S=house(lamp=1.)
+    n=sys.argv[1];g,d=SH[n];FPS=30;S=house(lamp=.42 if n=='s01h' else 1.,moon=.20 if n=='s01h' else 1.)
     st=[float(x) for x in sys.argv[3].split(',')] if len(sys.argv)>2 else None;out=[];F_=None
     if not st:
         q=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-vf','scale=out_color_matrix=bt709','-c:v','libx264','-preset','veryfast','-crf','9','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',f'out/{n}.part.mp4'],stdin=subprocess.PIPE);F_=Film(S,1080,1920,3,4,3,warm=40)
     import time;t0=time.time()
     for i,t in enumerate(st or np.arange(int(d*FPS)+3)/FPS):
         cam,ex=g(float(t));f=F_ or Film(S,360,640,1,4,2,warm=int(os.environ.get('WARM',24)))
-        im=tone(bloom(f(cam,extra=ex),.07),2.35);im=np.clip(im*255+np.random.default_rng(i).normal(0,.9,im.shape[:2])[...,None],0,255).astype('u1')
+        im=f(cam,extra=ex);im=word(im,cam,zw(float(t))) if n=='s01h' else im;im=tone(bloom(im,.07),2.35);im=np.clip(im*255+np.random.default_rng(i).normal(0,.9,im.shape[:2])[...,None],0,255).astype('u1')
         if st:out.append(im)
         else:
             q.stdin.write(im.tobytes())
