@@ -1,420 +1,565 @@
 {
- "about": "Everyone has walked away and wondered if they locked the door; by the end you know that checking again makes the memory blurrier and less trusted (not less accurate), because locking is an unwatched habit, and that pointing and saying it once fixes it.",
- "subject": "body",
- "why_this_form": "It is a memory problem: the protagonist is what happens in her head, so the body form fits (real Kate for the doubt, X-ray of hand and head for the autopilot), and the memory itself becomes a visible object (the lock and stove as glass memories that blur). Last videos were social, place, social, number: body with an entry through the hand is new.",
- "retold_after_one_reading": "Kate isn't sure she locked the door and goes back to check. The narrator warns that checking can make her less sure. Researchers had people check a stove repeatedly: memory stayed right but got blurry and less trusted. Not one study: 28 studies, 1,600+ people. She can't remember because locking is a habit the hands do alone. Each check makes it familiar, not a real memory. The fix: like Japanese train drivers, point and say it; in one test that cut mistakes by almost 85%. So: look once, point, say it, walk away. 'Locked.'",
- "flagged_lines": [
-  "'Checking can make you LESS sure' - a newcomer may think it means memory gets WRONG; s08 shows 'stayed mostly right' explicitly before the blur so it's clear it's confidence and detail that fade.",
-  "'the same stove' - the jump from a door to a stove is abrupt; s06 match-cuts the round handle into a round knob so the viewer reads it as 'same kind of check'.",
-  "'28 studies' - newcomers don't know it's a meta-analysis; the archive of 28 prints makes 'many studies, one result' visible without the word.",
-  "'familiar, and less like a real memory' - abstract; s15-s16 shows familiar as a smooth warm stack and 'not a real memory' as a faded postcard.",
-  "'Japanese train drivers point at each signal' - unknown practice to most; s19 draws the point line to a real signal and the sound ring, so the gesture is understood without a person.",
-  "'In one test' - it was a simple task test, not on trains; the tiles stay abstract and no train is shown during the number, so we don't claim train accident data."
- ],
+ "about": "You have walked away and wondered if you locked the door. By the end you know why going back makes it worse: the print of that moment is like a key in wax, one press is sharp, twenty presses in the same place leave a hollow with no teeth, and one press done on purpose is enough.",
+ "subject": "object",
+ "why_this_form": "The finding has two halves that sound contradictory: the memory stays mostly right and still gets blurry. Wax pressed many times shows both at once, without a word: you can tell a key was there and you cannot read its teeth. Plain bank footage stays low (about 6 %) because the free takes of this woman are 1080p landscape: seen through a keyhole they are shown near their real size and stay sharp.",
  "treatments": [
   {
-   "name": "The Lock That Fades",
-   "idea": "Kate checks her door; we follow the MEMORY of the lock as an object we can see: a photoreal memory of a lock that gets blurrier with every check, and the fix that snaps it sharp again. Real Kate is the hook and the turns; inside is ours.",
-   "frame0": "A real hand turning a key and leaving the lock, with a mint ghost of the turn that fades before the hand is gone.",
-   "first_2_5s": "0.0 key turns, real click on 'lock'; 0.6 the mint trace of the turn starts dissolving; 1.2 'door?' as the trace is gone; 1.7 cut to Kate stopping in the hallway, nervous laugh 'Yes'; 2.5 her eyes drift back to the door.",
-   "way_in": "the mint line crosses her hand on the handle and, later, the key-turning hand (bones doing the habit alone) and her head (brain barely lit).",
-   "memorable_image": "a sharp brass lock that turns into a faded postcard with each check, then snaps back to full detail when she points and says it.",
-   "ending": "Look once, point, say it: the memory lock goes crisp; she walks away whispering 'Locked', looping into frame 0.",
-   "risk": "the memory images could feel like a slideshow if they don't move; every ours shot needs a camera glide and a change on its key word.",
+   "name": "Inside the Lock",
+   "idea": "The mind of a physicist with a working model: we live inside the lock, see her through the keyhole, and watch the key print itself in wax.",
+   "frame0": "A dark brass keyhole with a real woman staring in at us.",
+   "first_2_5s": "0.0 her stare through the keyhole; 0.7 the key comes in at the lens; 1.7 it turns and the light swings.",
+   "way_in": "Through the keyhole.",
+   "memorable_image": "A key print worn into a smooth hollow.",
+   "ending": "One deep, perfect print, and her shadow walking away.",
+   "risk": "Wax must look like real wax, or the film becomes a diagram.",
    "scores": {
     "stops_scroll": 9,
     "clarity": 9,
-    "curiosity_to_the_end": 8,
-    "explains_the_science": 9,
+    "curiosity_to_the_end": 9,
+    "explains_the_science": 10,
     "feasible_perfectly": 8,
-    "originality_vs_last_5": 9
+    "originality_vs_last_5": 10
    }
   },
   {
-   "name": "The Stove Room",
-   "idea": "Point of view of a volunteer in the 2006 experiment checking a real stove 20 times; the lab is the protagonist and Kate only appears at the edges.",
-   "frame0": "A hand reaching for a stove knob for what is clearly not the first time, a tally on the wall behind.",
-   "first_2_5s": "0.0 hand turns knob; 0.5 tally line scratched; 1.2 'door?' doesn't match the stove image; 1.7 cut to Kate.",
-   "way_in": "X-ray of the volunteer's head during the checks, memory dimming.",
-   "memorable_image": "a wall full of tally marks.",
-   "ending": "the volunteer walks out of the lab.",
-   "risk": "the hook line is about a door, not a stove: frame 0 contradicts the first sentence; also needs a second real person and a lab set that doesn't exist as free footage.",
-   "scores": {
-    "stops_scroll": 7,
-    "clarity": 6,
-    "curiosity_to_the_end": 7,
-    "explains_the_science": 8,
-    "feasible_perfectly": 6,
-    "originality_vs_last_5": 7
-   }
-  },
-  {
-   "name": "Autopilot Hands",
-   "idea": "Told from her hands: the hands lock, cook, switch off lights by themselves while the head is elsewhere; most shots are X-ray hands following real hands.",
-   "frame0": "An X-ray hand turning a key with no face in frame.",
-   "first_2_5s": "0.0 X-ray hand turns key; 1.2 'door?'; 1.7 cut to her face.",
-   "way_in": "everything is already inside from frame 0.",
-   "memorable_image": "a skeleton hand locking a real door.",
-   "ending": "the hand points at the lock.",
-   "risk": "opening already inside spends the X-ray in frame 0 and loses the reveal; the blurring memory (the actual finding) has no image; needs many hand clips from the same person.",
+   "name": "The Lock That Fades",
+   "idea": "The mind of a documentary maker: the memory is a photograph of the lock that loses focus at every check.",
+   "frame0": "A real hand leaving a key.",
+   "first_2_5s": "0.0 the hand; 1.2 a ghost of the turn; 1.7 her face.",
+   "way_in": "X-ray of the hand.",
+   "memorable_image": "A lock out of focus.",
+   "ending": "The lock sharp again.",
+   "risk": "Blur is the obvious picture, looks like a filter, and does not explain why it happens.",
    "scores": {
     "stops_scroll": 8,
-    "clarity": 7,
-    "curiosity_to_the_end": 6,
+    "clarity": 8,
+    "curiosity_to_the_end": 7,
     "explains_the_science": 6,
     "feasible_perfectly": 7,
     "originality_vs_last_5": 6
    }
+  },
+  {
+   "name": "Twenty Doors",
+   "idea": "The mind of a suspense director: every check adds a door between her and the first one, until she cannot see it.",
+   "frame0": "A corridor of identical doors opening towards us.",
+   "first_2_5s": "0.0 a door opens; 0.8 another behind it; 1.7 another.",
+   "way_in": "Walking through the doors.",
+   "memorable_image": "The first door, tiny, at the end.",
+   "ending": "One door, closed.",
+   "risk": "Rooms and corridors are xr065's world, and distance is not what the study found.",
+   "scores": {
+    "stops_scroll": 9,
+    "clarity": 7,
+    "curiosity_to_the_end": 8,
+    "explains_the_science": 5,
+    "feasible_perfectly": 7,
+    "originality_vs_last_5": 5
+   }
   }
  ],
- "chosen": "The Lock That Fades",
+ "chosen": "Inside the Lock",
  "stolen_from_others": [
-  "From The Stove Room: the tally marks etched on the steel for 'again and again' (s07).",
-  "From Autopilot Hands: the X-ray hand doing the key-turn by itself, but only at 'habit' (s13), reusing the frame-0 clip so the reveal pays off."
+  "the ghost of the first turn, now the first print",
+  "the loop that ends where it starts"
  ],
+ "visual_idea": {
+  "image": "a key pressed in warm wax",
+  "why_it_explains": "One press keeps every tooth. Many presses in one place keep the outline and lose the teeth: right, but blurry. No press at all is the habit.",
+  "stages": [
+   {
+    "shot": "s03",
+    "state": "one sharp print, and the second press breaks it"
+   },
+   {
+    "shot": "s07",
+    "state": "outline still right, details smeared after many presses"
+   },
+   {
+    "shot": "s12",
+    "state": "the key passes over and never touches: habit leaves no print"
+   },
+   {
+    "shot": "s13",
+    "state": "polished smooth: familiar, but no key in it"
+   },
+   {
+    "shot": "s19",
+    "state": "one press on purpose: the sharpest print of the film"
+   }
+  ]
+ },
+ "opening": {
+  "picture": "Inside a dark lock, a real woman stares at us through the keyhole and a key comes in at the lens.",
+  "first_words": "Did you lock the door?",
+  "music": "one low held note with a slow clockwork pulse already running on frame 0",
+  "effect": "the scrape of the key entering, landing on the word 'lock'",
+  "together": "The question is aimed at the viewer while she stares at the viewer and the key pushes into the viewer's face: all three hit on 'lock'.",
+  "next_2_seconds": "The key turns, the light swings, she says yes, and doubts it."
+ },
+ "spine": {
+  "person": "one woman in a hat and long coat",
+  "place": "her front door, seen from inside its lock",
+  "series": "Coverr 5furkonqu1 and t1lrgumuga, same day, same actress, same door",
+  "thread": "the warm light that comes through the keyhole"
+ },
  "shots": [
   {
    "id": "s01",
-   "t0": 0.0,
+   "t0": 0,
    "t1": 1.7,
-   "words": "Did you lock the door?",
    "kind": "augmented",
-   "see": "FRAME 0, already moving: extreme close-up of a real hand turning a key in a front-door lock and letting go, the hand already pulling away. Daylight from a hallway window, shallow focus. Ours: a thin mint trace of the key's turn lags half a beat behind the real key, then fades before the hand has left: the action happened, the record of it is already going. Works without sound: a hand leaving a lock, and a ghost that does not stay.",
-   "sound": "hallway room tone; real metallic key click exactly on the turn (about 0.3 s, under 'lock'); soft whoosh as the mint trace dissolves",
-   "music": "low pulse, one muted piano note repeating like a second-guess, starts on frame 0",
-   "transition": "none, frame 0",
-   "search": "hand locking front door with key close up",
-   "fallback": "key turning in door lock close up"
+   "bank_area": 0.24,
+   "words": "Did you lock the door?",
+   "see": "FRAME 0: we are INSIDE a dark brass lock. Through the bright keyhole a real woman in a hat stands in her doorway staring straight back at us, unsure. On 'lock' the tip of a huge key slides in from the light towards the lens, teeth first.",
+   "sound": "close metal scrape of the key entering, hallway air",
+   "transition": "cut in, already moving",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "same_scene",
+    "carries": "the film starts here"
+   },
+   "role": "opens_question",
+   "because": "Opens the film: somebody is staring at a lock and the lock is us, so the viewer is the one being doubted.",
+   "earns_place": "Her real unsure stare is the doubt itself; a built face could not hold it.",
+   "search": "https://coverr.co/videos/woman-leaving-the-house-5furkonqu1",
+   "fallback": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga"
   },
   {
    "id": "s02",
    "t0": 1.7,
-   "t1": 3.5,
-   "words": "Yes. I think.",
-   "kind": "real",
-   "see": "KATE (one actress, one Mixkit/Coverr series for the whole film: late-20s woman, same coat and bag, leaving her apartment by day; clip license checked with mixkit.py info) halfway down a hallway or stairwell with her bag, she stops on 'Yes', a nervous laugh, then her eyes drift back toward the door on 'I think'. Medium close, handheld feel, cool daylight.",
-   "sound": "her footsteps stop on 'Yes'; bag strap rustle",
-   "music": "same pulse, one note higher on 'think'",
-   "transition": "cut on her stopping step (motion cut from the hand leaving the lock)",
-   "search": "woman leaving apartment walking down hallway stops turns back",
-   "fallback": "woman with bag walking down stairs stops"
+   "t1": 5.1,
+   "kind": "augmented",
+   "bank_area": 0.24,
+   "words": "Yes. I think. Hold on.",
+   "see": "The key turns and the light swings with it, then it leaves. She turns away, takes a step, stops on 'Hold on' and looks back at us.",
+   "sound": "key turn, clunk, then the key pulled out; two steps",
+   "transition": "the key leaving uncovers her",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "same_scene",
+    "carries": "the keyhole stays on the same spot and size"
+   },
+   "role": "feeling",
+   "because": "She answers the question and doubts her own answer one second later, so now we want to know why.",
+   "earns_place": "The small real hesitation, turning back, is the gesture everybody recognises as theirs.",
+   "search": "https://coverr.co/videos/woman-leaving-the-house-5furkonqu1",
+   "fallback": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga"
   },
   {
    "id": "s03",
-   "t0": 3.5,
-   "t1": 5.1,
-   "words": "Hold on.",
-   "kind": "real",
-   "see": "Same KATE turns and walks back to the door; her hand lands on the handle and pulls it twice on 'on'. Over-the-shoulder, same light.",
-   "sound": "two quick rattles of the handle on 'on' (about 4.1 and 4.5 s)",
-   "music": "pulse continues",
-   "transition": "cut on her turn, the gesture of 'Hold on'",
-   "search": "woman checking door handle front door",
-   "fallback": "hand pulling door handle checking locked"
+   "t0": 5.1,
+   "t1": 7.86,
+   "kind": "ours",
+   "bank_area": 0,
+   "words": "Careful. Checking can make you LESS sure.",
+   "see": "The same key, now over a block of warm honey-coloured wax in a brass tray. It presses in and lifts: one perfect print, every tooth sharp. On 'LESS' it presses the same place again and the first teeth crumble.",
+   "sound": "soft press, tacky lift, low note under LESS",
+   "transition": "through the keyhole into the dark: the light lands on wax",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "through",
+    "carries": "the key keeps its angle and its place in frame"
+   },
+   "role": "opens_question",
+   "because": "She goes to check again, and the wax shows the threat: the second time damages the first."
   },
   {
    "id": "s04",
-   "t0": 5.1,
-   "t1": 7.86,
-   "words": "Careful. Checking can make you LESS sure.",
+   "t0": 7.86,
+   "t1": 10.42,
    "kind": "augmented",
-   "see": "Her hand on the handle, close, still testing it. On 'Checking' the mint line sweeps across the frame and her hand under it becomes its X-ray (bones following the real hand, tools/footage.py). On 'LESS' (6.44 s) a small sharp picture of the locked door floating beside the handle loses focus in one breath.",
-   "sound": "X-ray sweep hiss on 'Checking'; a low soft thud on 'LESS'",
-   "music": "music dips to near silence on 'LESS sure'",
-   "transition": "cut on the handle pull (same action, closer)",
-   "search": "hand on door handle close up",
-   "fallback": "person hand testing locked door knob"
+   "bank_area": 0.24,
+   "words": "Wait, what? How?",
+   "see": "Back inside the lock: she leans in on 'what', the light behind her flickers in the keyhole; the mint line crosses the brass and the pins of the lock show through it, all resting.",
+   "sound": "cloth of her coat, a pin ticking",
+   "transition": "the crumbled print becomes the dark of the lock",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "match_shape",
+    "carries": "keyhole-shaped print and keyhole sit on the same spot"
+   },
+   "role": "feeling",
+   "because": "She asks what we ask, and the lock itself starts to open up to our eyes.",
+   "earns_place": "Her real reaction turns a strange claim into a question a person asks.",
+   "search": "https://coverr.co/videos/woman-leaving-the-house-5furkonqu1",
+   "fallback": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga"
   },
   {
    "id": "s05",
-   "t0": 7.86,
-   "t1": 10.42,
-   "words": "Wait, what? How?",
-   "kind": "real",
-   "see": "KATE close, she turns her face from the door toward camera on 'Wait', eyebrows up; on 'How?' she looks back at the door, half laughing at herself. Same hallway light.",
-   "sound": "hallway room tone, her breath",
-   "music": "pulse returns, curious",
-   "transition": "cut on her head turn",
-   "search": "woman surprised face close up hallway daylight",
-   "fallback": "woman confused expression doorway"
+   "t0": 10.42,
+   "t1": 13.79,
+   "kind": "ours",
+   "bank_area": 0,
+   "words": "Scientists had people check the same stove, again and again.",
+   "see": "The wax tray again, a stove knob the size of a palm presses into fresh wax, turns, lifts, presses, turns: the same place every time, the wax rising at the rim with each push. Blue gas light pulses on the brass at every turn.",
+   "sound": "knob click and gas breath, repeated in rhythm",
+   "transition": "press lands on the word 'scientists'",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "match_motion",
+    "carries": "the pressing movement continues, key replaced by the knob"
+   },
+   "role": "shows_cause",
+   "because": "How do we know? The experiment is the same gesture we just saw, repeated on purpose."
   },
   {
    "id": "s06",
-   "t0": 10.42,
-   "t1": 12.25,
-   "words": "Scientists had people check the same",
+   "t0": 13.79,
+   "t1": 16.2,
    "kind": "ours",
-   "see": "SET A, THE LAB: a photoreal gas-stove knob in a dark studio, a single overhead lamp, brushed-steel texture, slow glide at knob height. On 'check' (11.6 s) a mint ring pulses around the knob; the ring pulses again, and again: the same check repeated.",
-   "sound": "faint lab hum; a soft tick on each pulse of the ring",
-   "music": "pulse becomes a ticking pattern",
-   "transition": "match cut: the round door handle becomes the round knob",
-   "search": "",
-   "fallback": ""
+   "bank_area": 0,
+   "words": "Their memory stayed mostly right.",
+   "see": "The knob lifts away. Low raking light: a round hollow with its pointer, clearly the mark of a knob. The mint line follows its outline once and closes the circle: right thing, right place.",
+   "sound": "one clean chime as the outline closes",
+   "transition": "the knob leaves the frame upwards",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "same_scene",
+    "carries": "the hollow stays in the centre"
+   },
+   "role": "shows_proof",
+   "because": "After all that pressing we look at what is left, and the surprise is that the big shape is still correct."
   },
   {
    "id": "s07",
-   "t0": 12.25,
-   "t1": 13.79,
-   "words": "stove, again and again.",
-   "kind": "augmented",
-   "see": "A real hand turns a stove knob off and back, checks it, checks it again. Ours: on every turn a mint tally line etches itself on the steel beside the knob, one more each time.",
-   "sound": "real knob clicks on each turn, synced to 'again' and 'again'; tiny scratch as each tally appears",
-   "music": "ticking pattern",
-   "transition": "cut on the knob turn (same rotation continues)",
-   "search": "hand turning stove knob close up",
-   "fallback": "turning gas stove knob kitchen"
+   "t0": 16.2,
+   "t1": 18.95,
+   "kind": "ours",
+   "bank_area": 0,
+   "words": "But it got blurry. Less detail. Less confidence.",
+   "see": "Camera sinks into the hollow at wax level: the ridges, the numbers and the pointer are smeared into soft waves. On 'detail' the last ridge slumps; on 'confidence' the raking light drops and the hollow is hard to read.",
+   "sound": "wax settling, music thins",
+   "transition": "push in without cutting",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "same_scene",
+    "carries": "same hollow, closer"
+   },
+   "role": "shows_consequence",
+   "because": "The outline was right, so where is the harm? Close up, everything that made it certain is gone."
   },
   {
    "id": "s08",
-   "t0": 13.79,
-   "t1": 16.25,
-   "words": "Their memory stayed mostly right.",
-   "kind": "ours",
-   "see": "SET B, THE MEMORY OF THE STOVE: the stove's top seen as a memory, a backlit glass print floating in a dark space at a slight angle, every knob, scratch and burner ring crisp and correct. Camera glides along it; on 'right' a mint check line confirms the knobs are all in the right place.",
-   "sound": "airy room tone of the memory space; a soft glass ring on 'right'",
-   "music": "a warm chord: it is still correct",
-   "transition": "push from the real knob into its glass copy (shape match)",
-   "search": "",
-   "fallback": ""
+   "t0": 18.95,
+   "t1": 21.7,
+   "kind": "augmented",
+   "bank_area": 0.24,
+   "words": "That's just one study, right?",
+   "see": "Inside the lock, she tilts her head at us, sceptical; the keyhole light narrows as she comes closer.",
+   "sound": "hallway air, coat",
+   "transition": "hollow turns into the keyhole",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "match_shape",
+    "carries": "dark round shape in the centre"
+   },
+   "role": "opens_question",
+   "because": "She defends herself the way a viewer would: one study proves nothing.",
+   "earns_place": "A real sceptical look keeps a person in the film between two pieces of evidence.",
+   "search": "https://coverr.co/videos/woman-leaving-the-house-5furkonqu1",
+   "fallback": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga"
   },
   {
    "id": "s09",
-   "t0": 16.25,
-   "t1": 18.92,
-   "words": "But it got blurry. Less detail. Less confidence.",
+   "t0": 21.7,
+   "t1": 25.05,
    "kind": "ours",
-   "see": "SET B, same glass print, closer. On 'blurry' (16.25 s) it softens; on 'detail' the scratches and knob markings melt away one by one; on 'confidence' the print's edges fade into the dark and the mint frame around it thins to almost nothing. The burners are still where they were: right, but not trusted.",
-   "sound": "soft smear on 'blurry'; three tiny dropouts as details vanish; air leaves on 'confidence'",
-   "music": "chord detunes slightly, uneasy",
-   "transition": "continuous camera, no cut (the change happens in the image)",
-   "search": "",
-   "fallback": ""
+   "bank_area": 0,
+   "words": "28 studies. Over 1,600 people. Same pattern.",
+   "see": "We rise from the tray: it is one drawer of a tall brass cabinet, and drawers slide open down the wall, each with the same worn hollow lit from the side. On 'Same pattern' the raking light runs down all of them at once.",
+   "sound": "drawers rolling out one after another, one low hit on 'same'",
+   "transition": "light widens from the keyhole to the cabinet",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "light",
+    "carries": "the same side light"
+   },
+   "role": "shows_proof",
+   "because": "One tray was not enough for her, so here is every tray, and all of them wore out alike."
   },
   {
    "id": "s10",
-   "t0": 18.92,
-   "t1": 21.7,
-   "words": "That's just one study, right?",
-   "kind": "real",
-   "see": "KATE at the door, arms crossed, skeptical side-glance, one eyebrow; on 'right?' she tilts her head. Same coat, same hallway.",
-   "sound": "hallway tone; coat rustle as she crosses her arms",
-   "music": "pulse light, playful",
-   "transition": "cut on her arms crossing",
-   "search": "woman skeptical arms crossed hallway",
-   "fallback": "woman doubtful face raised eyebrow"
+   "t0": 25.05,
+   "t1": 27.82,
+   "kind": "augmented",
+   "bank_area": 0.24,
+   "words": "Then why can't I remember locking it?",
+   "see": "Inside the lock: she is outside now, the door almost closed, looking at the gap. In front of her light a tray of wax sits EMPTY and smooth: no print at all.",
+   "sound": "door hinge, near silence",
+   "transition": "the light runs off the last drawer onto her",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "light",
+    "carries": "the side light becomes the door light"
+   },
+   "role": "opens_question",
+   "because": "If checking wears the print, there should at least be a first one, and the wax she needs is blank.",
+   "earns_place": "The real door closing in her own hand is the exact moment nobody remembers.",
+   "search": "https://coverr.co/videos/woman-leaving-the-house-5furkonqu1",
+   "fallback": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga"
   },
   {
    "id": "s11",
-   "t0": 21.7,
-   "t1": 24.92,
-   "words": "28 studies. Over 1,600 people. Same pattern.",
+   "t0": 27.82,
+   "t1": 31.2,
    "kind": "ours",
-   "see": "SET C, THE ARCHIVE: from the one glass print, the camera pulls back and 28 identical-format prints line up in depth along a dark corridor of light ('28' rises inside the caption as a count). On '1,600' thousands of tiny points of light fill the space between them. On 'Same pattern' every print blurs at once, a wave running down the row.",
-   "sound": "glass panes settling one by one on '28'; a soft swarm shimmer on '1,600'; one low hit on 'Same pattern'",
-   "music": "builds, first real swell",
-   "transition": "pull back out of the single print (continuous)",
-   "search": "",
-   "fallback": ""
+   "bank_area": 0,
+   "words": "Because locking is a habit. Your hands do it on autopilot.",
+   "see": "The lock cut open in X-ray mint: the key slides in, five pins jump to height, the cylinder turns, the bolt shoots, all in one smooth machine movement, with nobody in the picture. It does it again, faster, by itself.",
+   "sound": "pins ticking up in order, bolt, a clockwork beat",
+   "transition": "mint line opens the brass",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "through",
+    "carries": "the lock we were inside, seen from outside"
+   },
+   "role": "shows_cause",
+   "because": "The blank wax needs a cause: the lock was turned by a machine, and the machine is her hand."
   },
   {
    "id": "s12",
-   "t0": 24.92,
-   "t1": 27.82,
-   "words": "Then why can't I remember locking it?",
-   "kind": "augmented",
-   "see": "KATE stands close to the door staring at the key in the lock, frustrated. Ours: on 'remember' (26.08 s) the mint outline of a key-turn flickers over the lock and comes up empty, a frame with nothing inside, then gone.",
-   "sound": "hallway tone; an empty soft 'click' with no body on 'remember'",
-   "music": "swell drops back to the pulse",
-   "transition": "cut on the blur wave landing (shape: the empty frame)",
-   "search": "woman looking at door lock frustrated",
-   "fallback": "woman standing at front door thinking"
+   "t0": 31.2,
+   "t1": 33.1,
+   "kind": "ours",
+   "bank_area": 0,
+   "words": "Your brain barely watches.",
+   "see": "The camera pulls back: under the turning key lies the wax, untouched. The key passes over it a finger away and never comes down; only its shadow crosses the smooth surface.",
+   "sound": "clockwork continues, muffled",
+   "transition": "pull back from the key",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "same_scene",
+    "carries": "the key keeps turning"
+   },
+   "role": "shows_cause",
+   "because": "So that is why there was no print: the hand did its job and nothing reached the wax."
   },
   {
    "id": "s13",
-   "t0": 27.82,
-   "t1": 30.2,
-   "words": "Because locking is a habit. Your hands do it",
-   "kind": "augmented",
-   "see": "The opening shot again (same clip as s01), now replayed at its real speed: the hand turning the key. The mint line crosses it and the hand becomes its X-ray: the bones run the key-turn smoothly and perfectly by themselves, joints flexing on 'habit'.",
-   "sound": "key click exactly on the turn; X-ray sweep hiss",
-   "music": "steady, mechanical pulse",
-   "transition": "cut back to the frame-0 action: the viewer recognises it",
-   "search": "same clip as s01",
-   "fallback": "hand locking door with key close up"
+   "t0": 33.1,
+   "t1": 37.4,
+   "kind": "ours",
+   "bank_area": 0,
+   "words": "And every check makes it feel more familiar, and less like a real memory.",
+   "see": "The key presses now, again and again on the same spot; the wax gets glossy and round like a stone step worn by feet. On 'real memory' the light passes over it and shows a smooth shine with no key in it.",
+   "sound": "presses turning into a soft rubbing",
+   "transition": "key comes down on 'every'",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "match_motion",
+    "carries": "the key's path continues downwards"
+   },
+   "role": "shows_consequence",
+   "because": "And going back does not repair it: each visit polishes away what little there was."
   },
   {
    "id": "s14",
-   "t0": 30.2,
-   "t1": 32.56,
-   "words": "on autopilot. Your brain barely watches.",
+   "t0": 37.4,
+   "t1": 39.45,
    "kind": "augmented",
-   "see": "KATE, wider, locking her door while her eyes are on the phone in her other hand. On 'brain' (31.26 s) the mint line crosses her head: inside, a brain almost dark, one thin dim spark; down at the lock her hand still glows bright. Hand busy, brain elsewhere.",
-   "sound": "key click; phone tap; on 'barely watches' a faint, nearly inaudible blip from the brain",
-   "music": "pulse thins out",
-   "transition": "cut on the key turn (same action, wider)",
-   "search": "woman locking door while looking at phone",
-   "fallback": "woman leaving home using phone locking door"
+   "bank_area": 0.24,
+   "words": "So how do I make it stop?",
+   "see": "Inside the lock: she looks at us and does not leave. The light in the keyhole trembles a little with her breath.",
+   "sound": "breath, music holds one note",
+   "transition": "polished hollow to keyhole",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "match_shape",
+    "carries": "round bright shape in the centre"
+   },
+   "role": "feeling",
+   "because": "Now she understands the trap and needs the way out, and so do we.",
+   "earns_place": "Her real tired look is the reason the answer matters.",
+   "search": "https://coverr.co/videos/woman-leaving-the-house-5furkonqu1",
+   "fallback": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga"
   },
   {
    "id": "s15",
-   "t0": 32.56,
-   "t1": 35.55,
-   "words": "And every check makes it feel more familiar,",
-   "kind": "ours",
-   "see": "SET D, THE LOCK MEMORY: a photoreal brass lock and key, floating as a memory in the dark. On 'check' a ghost copy of the key-turn lands on top of the first, then another and another: the stack grows smooth and warm, glowing softly on 'familiar'.",
-   "sound": "each ghost lands with a muffled version of the key click, one per check",
-   "music": "warm, almost lulling",
-   "transition": "from her bright hand to the bright lock memory (light match)",
-   "search": "",
-   "fallback": ""
+   "t0": 39.45,
+   "t1": 43.1,
+   "kind": "real",
+   "bank_area": 1,
+   "words": "This is Stories X-Ray. Here's how to check only once.",
+   "see": "The same doorway in full width, she stands in the light of the street; the channel sting plays over the living take.",
+   "sound": "brand sound, street air",
+   "transition": "we come out through the keyhole into her street",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "through",
+    "carries": "she stays on the same spot as the keyhole opens"
+   },
+   "role": "brand",
+   "because": "The film leaves the lock for the first time: the outside is where the answer is.",
+   "earns_place": "The one open, bright, real place in the film: relief before the answer.",
+   "search": "https://coverr.co/videos/woman-leaving-the-house-5furkonqu1",
+   "fallback": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga"
   },
   {
    "id": "s16",
-   "t0": 35.55,
-   "t1": 37.46,
-   "words": "and less like a real memory.",
+   "t0": 43.1,
+   "t1": 46.85,
    "kind": "ours",
-   "see": "SET D, same lock, closer. The stacked image flattens: the scratch on the key, the shine of the brass, the tiny jolt of the click drain out until it looks like a faded postcard of a lock. On 'memory' a mint frame tries to close around it and cannot hold.",
-   "sound": "clicks lose their body to a dull tap; air out on 'memory'",
-   "music": "stops dead on 'memory' (silence before the fix)",
-   "transition": "continuous push-in",
-   "search": "",
-   "fallback": ""
+   "bank_area": 0,
+   "words": "Japanese train drivers point at each signal, and say it out loud.",
+   "see": "The keyway becomes a railway tunnel cut in the shape of a keyhole: rails run ahead, a signal glows. On 'point' a white glove enters from below and points at it; on 'say' the breath of the voice makes a ring that travels down the rails.",
+   "sound": "rail rhythm, one clear bell, ring of air",
+   "transition": "forward into the keyhole shape again",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "through",
+    "carries": "keyhole outline"
+   },
+   "role": "answers",
+   "because": "Out of the lock and into another keyhole: people who cannot afford to doubt already solved this."
   },
   {
    "id": "s17",
-   "t0": 37.46,
-   "t1": 39.55,
-   "words": "So how do I make it stop?",
-   "kind": "real",
-   "see": "KATE, hand on the handle again, she lets go and exhales, looking straight at the door, half pleading.",
-   "sound": "hallway tone; a long breath out",
-   "music": "silence, room only",
-   "transition": "cut on her hand letting go of the handle",
-   "search": "woman sighing at front door hand on handle",
-   "fallback": "woman tired sigh doorway close up"
+   "t0": 46.85,
+   "t1": 50.3,
+   "kind": "ours",
+   "bank_area": 0,
+   "words": "In one test, it cut mistakes by almost 85 percent.",
+   "see": "A tall wax candle on a brass scale marked in tenths. On 'cut' the flame takes it down in one smooth fall and it stops with a small stump, 15 of 100 left, the wax pooling at the base.",
+   "sound": "flame rush, wax pouring, stop",
+   "transition": "signal light becomes the flame",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "light",
+    "carries": "the signal and the flame share the spot"
+   },
+   "role": "shows_proof",
+   "because": "Pointing sounds silly, so we need to see how much of the problem it melts."
   },
   {
    "id": "s18",
-   "t0": 39.55,
-   "t1": 42.83,
-   "words": "This is Stories X-Ray. Here's how to check only once.",
-   "kind": "ours",
-   "see": "Brand sting: the rendered 3D X (sting_A.mp4, 3.28 s, no new render) assembles, the mint line X-rays its right half, the red dot beats, STORIES X-RAY appears and the X leaves exactly as 'once' ends. Captions stay above it.",
-   "sound": "sting's own sound design; nothing else",
-   "music": "silence under the sting, then a new, brighter motif enters on 'once'",
-   "transition": "cut on her exhale",
-   "search": "",
-   "fallback": ""
+   "t0": 50.3,
+   "t1": 53.6,
+   "kind": "augmented",
+   "bank_area": 0.24,
+   "words": "So I point at the lock and say it?",
+   "see": "Inside the lock: she looks straight at us, almost smiling at how simple it is; the mint line draws from her side of the keyhole to the lens and stops on it.",
+   "sound": "street air, one bell far away",
+   "transition": "the flame's glow becomes the light behind her",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "light",
+    "carries": "warm light in the centre"
+   },
+   "role": "feeling",
+   "because": "She brings the train trick home to her own door, half doubting, half willing.",
+   "earns_place": "Her real face accepting it is what makes the viewer try it.",
+   "search": "https://coverr.co/videos/woman-leaving-the-house-5furkonqu1",
+   "fallback": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga"
   },
   {
    "id": "s19",
-   "t0": 42.83,
-   "t1": 46.62,
-   "words": "Japanese train drivers point at each signal, and say it out loud.",
-   "kind": "augmented",
-   "see": "A real train cab view moving down the tracks toward a signal (no person, no logos). Ours, inside the scene with the cab's light: on 'point' (44.5 s) a mint line shoots from the bottom of frame to the signal and locks on it like a laser; on 'say it out loud' a mint ring of sound pulses out from the line. No worker is shown or implied to be Japanese.",
-   "sound": "train rumble and rail clicks; a sharp locking tick on 'point'; a soft voice-shaped pulse on 'loud'",
-   "music": "new motif, confident, faster",
-   "transition": "cut on 'Japanese' after the sting leaves",
-   "search": "train cab view tracks signal driving",
-   "fallback": "metro train arriving platform"
+   "t0": 53.6,
+   "t1": 57.3,
+   "kind": "ours",
+   "bank_area": 0,
+   "words": "Look once. Point. Say it. Then walk away.",
+   "see": "Fresh wax. 'Look': light sweeps it once. 'Point': the key comes down alone, slow and deep, and stays. 'Say it': the ring of the voice crosses the wax and sets it hard. 'Walk away': the key lifts and leaves the sharpest print of the film, every tooth.",
+   "sound": "one deep press, the ring, wax cracking cold, silence",
+   "transition": "key falls from the light",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "match_shape",
+    "carries": "keyhole and key tip aligned"
+   },
+   "role": "answers",
+   "because": "This is the same press as the first one, done once and on purpose, and that is the whole difference."
   },
   {
    "id": "s20",
-   "t0": 46.62,
-   "t1": 50.11,
-   "words": "In one test, it cut mistakes by almost 85 percent.",
-   "kind": "ours",
-   "see": "SET E, THE TEST: 100 small red glass tiles in a grid on a dark table, low glide. On 'cut' (47.9 s) the tiles go dark row by row; by 'percent' only 15 still glow red, and '85' rolls up as a counter inside the caption. Exactly 85 out of 100.",
-   "sound": "each row darkens with a soft click like a switch; a deep hit on '85'",
-   "music": "motif lands on its strongest chord at '85'",
-   "transition": "the mint ring from the signal sweeps across and starts the tiles going dark",
-   "search": "",
-   "fallback": ""
-  },
-  {
-   "id": "s21",
-   "t0": 50.11,
-   "t1": 53.84,
-   "words": "So I point at the lock and say it?",
-   "kind": "real",
-   "see": "KATE at her door, looking at the lock with an amused, doubtful half-smile, then back to camera on 'say it?', as if trying it in her head.",
-   "sound": "hallway tone; a little laugh",
-   "music": "motif quiet, waiting",
-   "transition": "cut on the last tile going dark",
-   "search": "woman smiling at front door looking at lock",
-   "fallback": "woman amused expression at apartment door"
-  },
-  {
-   "id": "s22",
-   "t0": 53.84,
-   "t1": 57.12,
-   "words": "Look once. Point. Say it. Then walk away.",
-   "kind": "ours",
-   "see": "SET D for the third and last time, the same brass lock, now sharp. 'Look once': the camera settles on it, one clean frame. 'Point': a mint line draws straight to the keyhole. 'Say it': a ring of sound pulses and every detail returns at once, scratches, shine, the click. 'Then walk away': the camera pulls back and the memory stays perfectly sharp as it shrinks.",
-   "sound": "one clean key click on 'Look once'; locking tick on 'Point'; voice-shaped pulse on 'Say it'; footsteps start on 'walk away'",
-   "music": "resolves to the home chord",
-   "transition": "cut on 'Look' (opposite of s16: from postcard to crisp)",
-   "search": "",
-   "fallback": ""
-  },
-  {
-   "id": "s23",
-   "t0": 57.12,
+   "t0": 57.3,
    "t1": 58.79,
+   "kind": "augmented",
+   "bank_area": 0.24,
    "words": "Locked.",
-   "kind": "real",
-   "see": "KATE walks away down the street or hallway, relaxed, without looking back; she whispers 'Locked.' The last frame loops into the hand at the lock of s01.",
-   "sound": "her footsteps; street air; music tail",
-   "music": "final chord holds and fades into the loop",
-   "transition": "cut on her first step away",
-   "search": "woman walking away from home down street relaxed",
-   "fallback": "woman walking down apartment hallway from behind"
+   "see": "Through the keyhole the frosted door closes, her shadow walks away behind the glass, and the bolt slides across our view. The key print glows faintly on the inside, then the dark is frame 0 again.",
+   "sound": "bolt, steps going away",
+   "transition": "print becomes the keyhole",
+   "music": "one held note and a slow clockwork pulse; grows to s09, stops before s15, warm and open from s16, silent on the last print",
+   "join": {
+    "link": "match_shape",
+    "carries": "key print and keyhole overlap"
+   },
+   "role": "answers",
+   "because": "She walks away without looking back, which she could not do in the first second.",
+   "earns_place": "Her real shadow leaving through the glass ends the doubt without a word.",
+   "search": "https://coverr.co/videos/woman-leaving-the-house-5furkonqu1",
+   "fallback": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga"
   }
  ],
  "mix": {
-  "real": 27.6,
-  "augmented": 29.6,
-  "ours": 42.7
+  "augmented": 34.1,
+  "ours": 59.7,
+  "real": 6.2
  },
- "sets_used": {
-  "A lab knob": 1,
-  "B stove memory": 2,
-  "C archive": 1,
-  "D lock memory": 3,
-  "E tiles": 1,
-  "sting": 1
- },
- "attacks": [
+ "devices": [
   {
-   "problem": "Seconds 13.8-18.9 are two ours shots in a row of a still glass print: a bored viewer reads it as a slide.",
-   "fix": "The print is never static: continuous glide, and each key word changes it on the beat (check on 'right', blur on 'blurry', details melt on 'detail', edges fade on 'confidence'); and it enters by a push from the real knob so it is the same object, not a new slide."
+   "idea": "right but blurry at the same time",
+   "kind": "mechanism",
+   "device": "worn key print",
+   "shot": "s07",
+   "rejected": [
+    "photo losing focus",
+    "statue eroding"
+   ],
+   "why_best": "Shows both halves of the finding in one object."
   },
   {
-   "problem": "The train beat: no free footage of Japanese drivers pointing exists, and putting a random actor in a uniform would show something the source doesn't.",
-   "fix": "A generic real cab view with no person; the point and the call are drawn as our mint line and sound ring inside the scene. The 85% number is shown on abstract tiles, not on a train, because the test was a simple task, not a rail accident statistic."
+   "idea": "28 studies agree",
+   "kind": "quantity",
+   "device": "drawers of a brass cabinet",
+   "shot": "s09",
+   "rejected": [
+    "28 dots",
+    "a stack of papers"
+   ],
+   "why_best": "Each drawer is the same evidence we already learned to read."
   },
   {
-   "problem": "Kate needs 7 real shots from one actress (stop, return, handle, surprised, skeptical, phone-locking, walking away); stock series rarely cover all.",
-   "fix": "Search for ONE Mixkit/Coverr series (woman leaving apartment by day) first and fit the plan to it; hand-only shots (s01, s04, s07, s13) don't show a face so they can come from another clip only if sleeve and light match. If the series lacks a gesture, the line is covered by the nearest real gesture of the same actress, never by a second woman."
+   "idea": "hands work without the brain",
+   "kind": "mechanism",
+   "device": "key passing over untouched wax",
+   "shot": "s12",
+   "rejected": [
+    "dark brain with one spark",
+    "robot hand"
+   ],
+   "why_best": "The absence of a print is the answer to her question."
   },
   {
-   "problem": "Risk of implying Kate has OCD (repeated checking imagery, frustration).",
-   "fix": "She laughs at herself in s02, s05 and s21, and the narration and visuals present checking as something everyone does; no clinical words, no shaking hands, no rows of locks; she ends relaxed, walking away."
-  },
-  {
-   "problem": "'Checking can make you less sure' could read as 'your memory gets wrong', which the source contradicts (accuracy only slightly down).",
-   "fix": "s08 shows the memory explicitly correct (mint check on 'right') before it blurs, and in s09 the burners stay in place while only detail and edges go."
-  },
-  {
-   "problem": "Sting placement could swallow the fix and feel like an ad break.",
-   "fix": "It sits on the narrator's brand line right after Kate's question 'how do I make it stop?' and before the train fact, the strongest new idea (pre_key, as meta.json says), lasts exactly the line (3.28 s) and leaves on 'once'."
-  },
-  {
-   "problem": "Lock memory set used three times could feel repetitive.",
-   "fix": "Each use has a different state and camera: s15 stacking warm, s16 flattening to a postcard with music cut, s22 snapping sharp and pulling away; the set is capped at three uses."
+   "idea": "85 percent fewer mistakes",
+   "kind": "quantity",
+   "device": "candle melting to a stump",
+   "shot": "s17",
+   "rejected": [
+    "100 lights going out",
+    "a falling bar"
+   ],
+   "why_best": "Same material as the film, and what is left is seen, not counted."
   }
  ],
- "directed_by": "independent agent"
+ "attacks": [
+  {
+   "problem": "1080p landscape takes would look soft full screen.",
+   "fix": "She is seen through a keyhole at about 1.3 times her real size; only the 3.6 s under the sting are wide, softened there anyway."
+  },
+  {
+   "problem": "A keyhole in a door that is open in the take could look wrong.",
+   "fix": "Only the seconds where she stands and looks are used until s10; the closing door is saved for s10 and s20, where closing is the story."
+  },
+  {
+   "problem": "A viewer may not know the wax means memory.",
+   "fix": "s03 shows the print being made right after she says 'I think'; s06 says 'memory' exactly over the print."
+  },
+  {
+   "problem": "Eight returns to the keyhole could feel repeated.",
+   "fix": "Every return changes something: key in, key out, pins showing, light narrowing, blank wax in front, trembling light, mint line, bolt."
+  }
+ ],
+ "directed_by": "xr067 session, 25/12"
 }
