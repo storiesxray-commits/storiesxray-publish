@@ -38,7 +38,16 @@ def check(vid):
         if s.get("kind") not in sec: e.append(f"{i}:kind_invalid"); continue
         sec[s["kind"]] += L
         if s["kind"] != "ours" and (not s.get("search") or not s.get("fallback")): e.append(f"{i}:search_or_fallback_missing")
-        if L <= 0 or L > 6: e.append(f"{i}:length_{L:.1f}s(0-6)")
+        if L <= 0 or L > 12: e.append(f"{i}:length_{L:.1f}s(0-12)")   # long continuous takes are welcome (one film, 25/12/2026)
+    if int("".join(c for c in vid[2:5] if c.isdigit()) or 0) >= 70:   # one film, not stock clips in a row (owner 25/12/2026)
+        sp = d.get("spine") or {}
+        for k in ("person", "place", "series", "thread"):
+            if len(str(sp.get(k) or "")) < 3: e.append(f"spine_{k}_missing")
+        import joins
+        for s in S[1:]:
+            j = s.get("join") or {}
+            if j.get("link") not in joins.LINKS or len(str(j.get("carries") or "")) < 8: e.append(f"{s.get('id')}:join_missing(link + what survives the cut)")
+        if sum((s.get("join") or {}).get("link") == "contrast" for s in S) > joins.MAX_BREAKS: e.append("too_many_hard_breaks")
     for a, b in zip(S, S[1:]):
         if abs(float(b["t0"]) - float(a["t1"])) > .05: e.append(f"gap_or_overlap_at_{a['t1']}")
     if float(S[0]["t0"]) > .01: e.append("does_not_start_at_0")

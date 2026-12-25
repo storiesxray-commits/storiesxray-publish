@@ -21,6 +21,17 @@ BAR TO BEAT (owner 24/12/2026: loved xr063, wants every new one better): watch v
    what it says on its key word; one person per character for the whole film; no stretch longer than 8 s without a real person or place; cuts land on a gesture or a key word;
    the same own set at most 3 times. Before the shot list, retell the script in your own words after ONE reading and flag every line a newcomer would not get.
 
+ONE FILM, NOT STOCK CLIPS IN A ROW (owner 25/12/2026, his main complaint). The viewer must feel one story shot on one day by one crew:
+   a) SPINE: one protagonist, one place, one shoot (one series of takes). At least 60 % of the real footage is that person there. Everything else exists only INSIDE his world:
+      what he looks at, what he remembers, what is under his skin. Never a new stranger in a new house to illustrate a sentence.
+   b) FEWER, LONGER SCENES that come back and move forward (setup, change, payoff). Prefer staying in a scene and changing size or angle to jumping to a new clip.
+   c) EVERY CUT CARRIES SOMETHING: same scene, matching shape, matching movement, eyeline, going through something, our recurring thread, or light. Write it for each shot in "join":
+      {"link": one of same_scene | match_shape | match_motion | eyeline | through | thread | light | contrast, "carries": "what is on the same spot on both sides"}. At most 3 "contrast".
+   d) THREAD: one thing of ours that lives in the whole film (steam, a light, a line) and leads the eye from shot to shot, entering a shot where it left the last one.
+   e) Own worlds and real takes share light: same key direction, same warmth, same lens feel, objects of one appear in the other.
+   f) Sound glues: the next place is heard before it is seen; one room tone under each scene.
+Add to treatment.json: "spine": {"person","place","series","thread"}. Shots may last up to 12 s.
+
 Be concrete enough that another person could shoot it. Never invent facts. No confirmation questions: decide.
 Write videos/{ID}/treatment.json (English): {"about", "subject", "why_this_form", "treatments": [3 x {"name","idea","frame0","first_2_5s","way_in","memorable_image","ending","risk","scores":{6 keys}}],
 "chosen": name, "stolen_from_others": [], "shots": [{"id","t0","t1","words","kind","see","sound","music","transition","search","fallback"}], "mix": {"real","augmented","ours"}, "attacks": [{"problem","fix"}], "directed_by": "independent agent"}
