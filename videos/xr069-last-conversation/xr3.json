@@ -92,15 +92,15 @@
   ]
  },
  "first_frame": {
-  "visual": "a framed portrait of a man whose face is hidden by fog on the glass, drops already sliding",
+  "visual": "a couple in a framed photo, alive: she smiles at him, and his head is torn out of the paper, black behind",
   "verbal": "'His wife hadn't known his name' readable from frame 0",
-  "audio": "one breath and a radio hiss that is almost air",
+  "audio": "one short tear of paper, then a radio hiss that is almost air",
   "emotional": "the fear of being forgotten by someone you love",
-  "cognitive": "a portrait without a face: who is he?",
-  "motion": "slow push, the fog breathes and drops slide"
+  "cognitive": "she loves someone who is not there: who is he?",
+  "motion": "she laughs and moves, the camera pulls back"
  },
  "windows": {
-  "0-0.3": "the portrait without a face",
+  "0-0.3": "her smile, and a torn hole where his head should be",
   "0.3-1": "his wife hadn't known",
   "1-2": "his name in years",
   "2-3": "cut on Then: the same man looks up and smiles",
@@ -154,6 +154,32 @@
    "reward": "it plays"
   }
  ],
+ "opening_test": {
+  "candidates": [
+   {
+    "frame0": "framed photo of a couple, tight: she smiles at him, his head is torn out of the paper",
+    "contradiction_seen": "a loving smile aimed at nobody; works without the text",
+    "score": 7.6
+   },
+   {
+    "frame0": "framed portrait of the old man, his face hidden by fog on the glass",
+    "contradiction_seen": "a portrait without its face",
+    "score": 6.0
+   },
+   {
+    "frame0": "the old man very close, eyes down",
+    "contradiction_seen": "none visible, only read",
+    "score": 4.0
+   }
+  ],
+  "chosen": 0,
+  "strongest_later_shot": {
+   "shot": "r24x: the X-ray hand that writes",
+   "score": 5.8
+  },
+  "scored_by": "five different blind reviewers who had not made the video (270 px, no sound)",
+  "why": "Five rounds. The couple photo got 7.4, 7.8, 8.1 and 7.6 while it was improved; the last score is the one recorded. It beats every later shot by about two points, but no reviewer gave it 9."
+ },
  "claims": [
   {
    "id": "C1",
@@ -313,16 +339,16 @@
   {
    "t0": 0.0,
    "t1": 2.6,
-   "sees": "a framed portrait in her dark room; breath fog sits exactly over the face, so nobody can tell who it is",
+   "sees": "a living photo in a frame: she smiles with love at a man whose head is torn out of the paper; the camera pulls back to the frame in her room",
    "hears": "His wife hadn't known his name in years.",
-   "understands": "a framed portrait in her dark room; breath fog sits exactly over the face, so nobody can tell who it is",
+   "understands": "a living photo in a frame: she smiles with love at a man whose head is torn out of the paper; the camera pulls back to the frame in her room",
    "open_question": "who is he?",
-   "new_info": "a framed portrait in her dark room; breath fog sits exactly over the face, so nobody can tell who it is",
-   "emotion": "unease",
+   "new_info": "a living photo in a frame: she smiles with love at a man whose head is torn out of the paper; the camera pulls back to the frame in her room",
+   "emotion": "shock",
    "visual_aid": "ours",
    "device": "ours shot s01",
    "exit_risk": "low",
-   "reward": "unease"
+   "reward": "shock"
   },
   {
    "t0": 2.6,
@@ -990,7 +1016,7 @@
  },
  "rewatch": {
   "used": true,
-  "how": "the last frame is his photo, clear, next to the radio, the first frame is that same photo under fog"
+  "how": "the last frame is his photo, clear, next to the radio, the first frame is a photo where he is missing"
  },
  "share_reason": "Anyone with a parent or grandparent with dementia sends it to a brother or sister.",
  "viral_score": {

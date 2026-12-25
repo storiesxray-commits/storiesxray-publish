@@ -33,7 +33,7 @@ def clocks(a, b, g=.012):
     q = a; k = 0
     while q < b: put(clockt(k % 2 == 0), q, g); q += .5; k += 1
 # 1. he, alone; then her voice said it
-put(room(4.7), 0, .010); put(breath(1.2), .0, .020); put(radio_hiss(3.0), .05, .0045); put(lampclick(), 3.02, .030); put(fil(1.5), 3.05, .007); put(breath(.8), 3.75, .012)
+put(room(4.7), 0, .010); put(paper(.34), .0, .050); put(paper(.2), .07, .030); put(air(2.4), .1, .008); put(radio_hiss(3.0), .05, .0045); put(lampclick(), 3.02, .030); put(fil(1.5), 3.05, .007); put(breath(.8), 3.75, .012)
 # 2. the call
 put(room(2.5), 4.6, .009); put(cloth(.4), 4.7, .018); put(bell(1174.66)[:int(SR * .5)] * env(.5, .001, .3), 6.44, .006)
 # 3. her room, five minutes

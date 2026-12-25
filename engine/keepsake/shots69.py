@@ -89,5 +89,7 @@ if __name__=='__main__':
             _S.clear();a,b=T[k];os.makedirs(f'fr/{k}',exist_ok=True);n=int(round((b-a)*FPS))+1
             if len(os.listdir(f'fr/{k}'))>=n:continue
             for i in range(n):
-                p=f'fr/{k}/{i:04d}.jpg';cv2.imwrite(p,(frame(k,a+i/FPS)*255).astype(np.uint8)[...,::-1],[1,96])
+                p=f'fr/{k}/{i:04d}.jpg'
+                if os.path.exists(p) and os.path.getsize(p)>9000 and os.path.exists(f'fr/{k}/{i+1:04d}.jpg'):continue
+                cv2.imwrite(p,(frame(k,a+i/FPS)*255).astype(np.uint8)[...,::-1],[1,96])
                 if i%10==0:print(k,i,n,round(time.time()-T0),flush=True)
