@@ -110,12 +110,12 @@ def frame(t):
         return icon(np.uint8(m/7*np.float32([1.06,1.02,.95])).clip(0,255),'rew',540,700,120,1-sm(4.1,4.25,t))
     if t<7.0: return fit(raw('d',2.6+(t-4.25)),1130-10*(t-4),500,1.12+.03*(t-4),lut(2.3,.95))
     if t<9.72: return fit(raw('b',.9+(t-7.0)*1.0),1010+150*sm(7.2,9.2,t),560,1.02,lut(1.22))
-    if t<12.7: return fit(raw('m',max(0,(t-9.72)*.335)),770+50*sm(10,12.5,t),430,1.12,lut(1.25))
+    if t<12.7: return fit(raw('m',.62+(t-9.72)*.128),770+50*sm(10,12.5,t),430,1.12,lut(1.25))
     if t<19.55: return xray(t)
     if t<23.95: return fit(raw('p',12.7+(t-19.55)),1165+45*sm(20,23,t),500,1.0+.05*sm(20.5,23.5,t),lut(1.2))
     if t<27.2: return sting(t)
     if t<55.4: return table(t)
-    if t<58.75: return fit(raw('m',12.9+(t-55.4)),950,470,1.12,lut(1.25))
+    if t<58.75: return fit(raw('m',13.55+(t-55.4)*.95),950,470,1.12,lut(1.25))
     if t<63.35: return fit(raw('h',2.7+(t-58.75)),960-15*(t-58.75),540,1.05+.02*(t-58.75),lut(1.3))
     if t<65.6:                                                    # Pause. Let me stay here.
         u=t-63.35; k=sm(63.35,63.55,t); g=fit(raw('h',7.3),891-10*u,540-10*u,1.142+.07*u,lut(1.3)); g=cold(g,k); P=[(120+840*((j*.618)%1),160+1500*((j*.377+.13)%1)-14*u,.6+1.6*((j*.271)%1)) for j in range(26)]; P=[p for p in P if not(230<p[0]<950 and 560<p[1]<1300)]; g=hearts(g,P,np.full(26,20)*k+.1,np.linspace(-.6,.6,26)); return icon(g,'pause',540,330,92,k*(1-sm(65.3,65.55,t)))
@@ -150,6 +150,10 @@ fin=lambda t,i: caps(np.uint8(np.clip(frame(t)*VG+GR[i%6],0,255)),t)
 if __name__=='__main__':
     if '--stills' in sys.argv:
         for x in sys.argv[-1].split(','): cv2.imwrite(f'{W0}/fam/v3_{float(x):06.2f}.jpg',cv2.resize(fin(float(x),0),(432,768),interpolation=cv2.INTER_AREA))
+    elif '--range' in sys.argv:
+        a,b=[int(x) for x in sys.argv[-1].split(',')]; p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','14','-pix_fmt','yuv420p',OUT],stdin=subprocess.PIPE)
+        for i in range(a,b): p.stdin.write(fin(i/FPS,i).tobytes())
+        p.stdin.close(); p.wait()
     else:
         p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-i',WAV,'-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-shortest','-movflags','+faststart',OUT],stdin=subprocess.PIPE)
         for i in range(N): p.stdin.write(fin(i/FPS,i).tobytes())
