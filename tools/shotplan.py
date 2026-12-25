@@ -38,6 +38,11 @@ def footage_check(vid):
     else:
         if r > 30: e.append(f"too_much_plain_footage_{r:.0f}%(max 30)")
         if abs(r + g + o - 100) > 1: e.append("mix_does_not_add_to_100")
+        import story
+        if story.applies(vid):   # owner 25/12/2026: bank footage, retouched or not, is at most 30 % of the video
+            if r + g > story.MAX_BANK + .05: e.append(f"bank_footage_{r + g:.0f}%(max {story.MAX_BANK:.0f}, retouched takes included)")
+            S = (story.load(vid, "treatment.json") or {}).get("shots") or []
+            if S and abs(story.bank(S) - (r + g)) > 2: e.append(f"mix_says_{r + g:.0f}%_bank_but_the_shots_add_up_to_{story.bank(S):.0f}%")
     n = len({c.get("page") for c in json.load(open(fp)).get("clips", [])})
     if n < len(json.load(open(fp)).get("clips", [])): e.append("same_source_used_twice")
     used = {c["page"]: d for d in os.listdir(f"{ROOT}/videos") if d != vid and os.path.exists(f"{ROOT}/videos/{d}/footage.json") for c in json.load(open(f"{ROOT}/videos/{d}/footage.json")).get("clips", [])}
@@ -49,10 +54,10 @@ def footage_check(vid):
 # Monetization shield (owner 24/12/2026, topics/REALISMO.md "Licencia y monetización"), from xr065
 BANKS = {"mixkit.co": "Mixkit", "coverr.co": "Coverr", "dareful.com": "Dareful", "nasa.gov": "NASA", "cdc.gov": "CDC", "archive.org": "Internet Archive", "vecteezy.com": "Vecteezy", "videezy.com": "Videezy"}
 def rights_check(foot, desc):
-    """own work >= 40 % of screen time; only known banks; licence usable on a monetised channel; the description names each bank and what we made"""
+    """own work >= 70 % of screen time; only known banks; licence usable on a monetised channel; the description names each bank and what we made"""
     e = []; low = desc.lower(); mx = foot.get("mix") or {}
     try:
-        if float(mx["ours"]) < 40: e.append(f"own_work_{float(mx['ours']):.0f}%(min 40 fully ours)")
+        if float(mx["ours"]) < 69.9: e.append(f"own_work_{float(mx['ours']):.0f}%(min 70 fully ours)")
     except (KeyError, TypeError, ValueError): pass      # mix_missing is already reported
     for c in foot.get("clips", []):
         i = c.get("name", "?"); host = (re.match(r"https://([^/]+)", str(c.get("page", ""))) or [0, ""])[1].lower(); lic = str(c.get("license", ""))

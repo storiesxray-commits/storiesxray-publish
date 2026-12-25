@@ -24,11 +24,12 @@ Antes de buscar tomas o escribir código, anotar en `meta.json` → `experiment.
 | `social` pareja, amigos, trabajo, celular | dos personas o las manos con la pantalla | chat propio, lo que piensa cada uno, el experimento | se entra a la pantalla o a la cabeza |
 | `number` plata, azar, probabilidades | el objeto que representa el número (moneda, billete) | cientos de copias que se mueven y se cuentan solas | una se vuelve miles |
 | `invisible` tiempo, universo, partículas | algo cotidiano que lo hace sentir | casi todo nuestro | el objeto cotidiano se transforma |
-- Los porcentajes de abajo valen para `body`, `object` y `social`. En `place`, `number` e `invisible` lo nuestro puede llegar al 85 %, con al menos una escena real al principio.
+- El tope de banco (30 % en total) vale para todos los tipos. En `place`, `number` e `invisible` lo nuestro puede ser el 100 %.
 - **No poner una persona porque sí.** Si la historia es de un objeto, el protagonista es el objeto.
 - Dos videos seguidos nunca con el mismo `subject` y la misma entrada a la vez.
 
 ## Inicio perfecto (los primeros 2 segundos)
+- **Nunca una toma de banco pelada (dueño, 25/12/2026):** desde el cuadro 0 hay algo creado por nosotros que cambia lo que se ve; el primer plano es `ours` o `augmented`.
 - **Cuadro 0:** algo reconocible, ya en movimiento y con algo que no cierra. Se entiende sin sonido y en miniatura. Nada de negro, logo, título solo ni plano general.
 - **0,0 a 0,3 s:** primer sonido real de lo que se ve + primera palabra. **≤ 1,5 s:** la contradicción completa. **≤ 2,5 s:** primer cambio de imagen, que sube la intriga.
 - **La contradicción se VE en el cuadro 0, no solo se dice (dueño, 25/12/2026: "siempre los primeros segundos de cada video son importantísimos para frenar el scroll"):** taparle el sonido y mirar solo ese cuadro con el primer subtítulo. Si imagen y texto dicen lo mismo, o parece una escena linda más, se cambia la toma. Ejemplo: xr066 abría con un abrazo bajo "Best day of your life"; ahora abre con una cara llorando.
@@ -37,12 +38,13 @@ Antes de buscar tomas o escribir código, anotar en `meta.json` → `experiment.
 - Probar 3 aperturas distintas en cuadros sueltos, verlas a 270 px de ancho y elegir una; anotar en `xr3.json` por qué ganó.
 
 ## La mezcla (dueño, 24/12/2026: "escenas reales para generar mucho interés y la gente se quede, pero todo lo otro sea nuestro")
-**Principalmente nuestro; lo real es el gancho.** Medido en segundos de pantalla:
-- **Escena real sola: 20 a 30 %, nunca más.** Abre el video (cuadro 0 = una persona real en pleno gesto), vuelve en un giro y cierra. Tomas de 1,5 a 3 s.
-- **Escena real intervenida: 25 a 35 %.** La misma toma con radiografía que sigue el cuerpo, celular nuestro, dato o gráfico dentro del espacio.
-- **Todo nuestro: 40 a 50 %.** Lo de adentro y lo que no se puede filmar (cerebro, células, el experimento, la escala), en HyperFrames con volumen, luz,
-  materiales y profundidad. Se entra desde la persona real; nunca placa suelta, caricatura ni dibujo plano.
-- `footage.json` lleva `"mix": {"real": %, "augmented": %, "ours": %}` medido sobre el corte final; `qa.py` frena si `real` > 30 o si no suma 100.
+**Regla vigente (dueño, 25/12/2026): banco ≤ 30 % EN TOTAL, creado por nosotros ≥ 70 %.** Medido en segundos de pantalla:
+- **Banco (≤ 30 %):** toda toma filmada por otro, sola (`real`) o intervenida (`augmented`: radiografía, celular, dato encima). Las dos suman. También cuenta un plano `ours`
+  si una toma de banco ocupa ≥ 25 % del cuadro (`bank_area`), por ejemplo una filmación dentro de una gota.
+- **Todo nuestro (≥ 70 %):** mundos, objetos, cortes, experimentos y mecanismos hechos por código, con volumen, luz, materiales y movimiento. Nunca placa suelta, caricatura ni dibujo plano.
+- **Una idea visual por video** (`visual_idea` en `treatment.json`): una imagen propia que explica el tema y crece en ≥ 3 etapas. Los demás planos salen de ella o vuelven a ella.
+- Cada plano lleva `role` y `because` (qué dejó abierto el anterior y qué avanza este). Nunca más de 8 s lejos del protagonista de la historia, que puede ser un objeto o un mundo nuestro.
+- `footage.json` lleva `"mix": {"real", "augmented", "ours"}` medido sobre el corte final; tiene que coincidir con los planos. Ver `python3 tools/story.py bank <id>`.
 
 ## Marca, sonido y terminación (dueño, mismo mensaje)
 - **Animación del logo siempre**, breve (1,8 a 3,3 s), justo antes de lo más importante, con la frase de marca dicha y sonido propio. Nunca al principio.
@@ -53,7 +55,7 @@ Antes de buscar tomas o escribir código, anotar en `meta.json` → `experiment.
 - **Cero errores:** todos los controles en verde y revisor independiente sobre el archivo final, cuadro por cuadro. Con un solo defecto visible no sale.
 
 ## Armado
-- 8 a 14 tomas por Short, 2 a 5 s cada una, con corte por movimiento. Mismo mundo: hora, temperatura de luz y vestuario compatibles.
+- Pocas tomas de banco (las que entren en el 30 %), 2 a 5 s cada una, con corte por movimiento. Mismo mundo: hora, temperatura de luz y vestuario compatibles.
 - `bash tools/footage_setup.sh` una vez; después `/opt/fv/bin/python tools/footage.py <clip> videos/<id>/hyperframes <nombre> --start s --dur s --look night`.
 - 2 a 4 momentos X-Ray por video, solo cuando la voz explica lo de adentro. El plano X-Ray necesita una sola persona, visible y sin nada delante.
 - Original ≥ 1080 px de ancho útil (`soft_source` frena). Mirar todos los cuadros del gemelo: huesos fuera del cuerpo = toma descartada.
@@ -66,7 +68,7 @@ Antes de buscar tomas o escribir código, anotar en `meta.json` → `experiment.
   y gráficos hechos para ese tema. **Nunca un pase de tomas de banco con voz encima:** al menos 70 % del tiempo en pantalla con trabajo nuestro visible.
 - La persona filmada nunca queda mal: no decir ni insinuar que ELLA tiene un trastorno, una adicción, una enfermedad o hizo algo malo.
 - **Blindaje de monetización (dueño, 24/12/2026: "que un gran porcentaje sea nuestro, creado y con la identidad del sistema"; lo frena `qa.py` desde xr065, `shotplan.rights_check`):**
-  (1) **≥ 40 % del tiempo TODO nuestro** en cualquier tipo de tema (antes era meta, ahora frena; xr063 quedó en 27,9 %), y escena real sola ≤ 30 %. Meta: 50 / 30 / 20 (nuestro / intervenido / real).
+  (1) **≥ 70 % del tiempo TODO nuestro** en cualquier tipo de tema (dueño, 25/12/2026); banco, solo o intervenido, ≤ 30 % en total.
   (2) **Descripción:** una o dos frases, escritas distinto cada vez, que digan qué hicimos nosotros para ESE video y nombren cada banco usado. No pegar la lista de 10 a 15 links (los créditos no dan derechos y parece un compilado): la lista completa con página y licencia es `footage.json`. Excepción: CC BY exige autor y link.
   (3) Solo bancos conocidos; nada "Restricted", NC, ND, SA ni editorial. No afirmar en la descripción nada que no sea cierto (las voces son sintéticas: no decir "nuestras voces").
   (4) Si llega un reclamo de Content ID: mirar `footage.json`, y disputar solo si la licencia de ese clip lo respalda.

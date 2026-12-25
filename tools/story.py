@@ -1,0 +1,85 @@
+"""STORY GATE (owner 25/12/2026: "muchos no tienen relación uno de otro, muchos no cuentan bien el tema... solo los videos de bancos máximo 30 %, todo lo otro lo tenés que desarrollar vos").
+Two halves:
+  PLAN  (part of director.py, xr065+): bank footage <= 30 % of the running time COUNTING retouched takes, one visual idea that grows, a reason for every shot, an opening that is never a bare stock take.
+  FILM  (part of qa.py, xr065+): somebody who has read nothing watches the exported file, tells the topic back and judges every shot. videos/<id>/story.json, tied to the SHA-256 of that exact file.
+  python3 tools/story.py bank <id>       # measured bank share, shot by shot
+  python3 tools/story.py plan <id>       # exit 2 until the plan passes
+  python3 tools/story.py blind <id>      # brief for the blind viewer (an agent that must NOT read the repo)
+  python3 tools/story.py template <id>   # videos/<id>/story.json, one entry per shot
+  python3 tools/story.py film <id>       # exit 2 until the film passes
+A shot counts as bank time when its kind is "real" or "augmented", or when it is "ours" but a bank take fills >= 25 % of the picture ("bank_area": 0-1)."""
+import hashlib, json, os, re, sys
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+FROM, MAX_BANK, MIN_SHOT, MIN_TELL, AREA = 65, 30.0, 7, 9, .25
+ROLES = {"opens_question", "shows_cause", "shows_proof", "shows_consequence", "answers", "feeling", "brand"}
+def num(v): m = re.match(r"xr(\d+)", v); return int(m[1]) if m else 0
+def applies(v): return num(v) >= FROM
+def load(v, f):
+    p = f"{ROOT}/videos/{v}/{f}"; return json.load(open(p)) if os.path.exists(p) else None
+def is_bank(s): return s.get("kind") in ("real", "augmented") or float(s.get("bank_area") or 0) >= AREA
+def bank(S):
+    d = sum(float(s["t1"]) - float(s["t0"]) for s in S)
+    return 100 * sum(float(s["t1"]) - float(s["t0"]) for s in S if is_bank(s)) / d if d > 0 else 100.0
+def plan(v, d=None):
+    d = d or load(v, "treatment.json") or {}; S = d.get("shots") or []; e = []
+    if not S: return ["story_shots_missing"]
+    b = bank(S)
+    if b > MAX_BANK + .05: e.append(f"bank_footage_{b:.0f}%_of_the_video(max {MAX_BANK:.0f}, retouched takes included)")
+    for s in S:
+        if s.get("kind") == "ours" and "bank_area" not in s: e.append(f"{s.get('id')}:bank_area_missing(0 if nothing from a bank is on screen)")
+        if s.get("role") not in ROLES: e.append(f"{s.get('id')}:role_invalid({'|'.join(sorted(ROLES))})")
+        if len(str(s.get("because") or "")) < 15: e.append(f"{s.get('id')}:because_missing(what the previous shot left open and this one moves forward)")
+    if S[0].get("kind") == "real": e.append("opening_is_a_bare_stock_take(build it, or change the take from frame 0)")
+    vi = d.get("visual_idea") or {}
+    for k in ("image", "why_it_explains", "stages"):
+        if not vi.get(k): e.append(f"visual_idea_{k}_missing")
+    st = vi.get("stages") if isinstance(vi.get("stages"), list) else []
+    if len(st) < 3: e.append("visual_idea_does_not_grow(needs 3+ stages: how it starts, changes and pays off)")
+    ids = {s.get("id") for s in S}
+    if any(not isinstance(x, dict) or x.get("shot") not in ids or len(str(x.get("state") or "")) < 8 for x in st): e.append("visual_idea_stage_without_a_real_shot")
+    return e
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for c in iter(lambda: f.read(1 << 20), b""): h.update(c)
+    return h.hexdigest()
+def film(v, mp4=None):
+    mp4 = mp4 or f"{ROOT}/out/{v}/{v}.mp4"; d = load(v, "story.json"); e = []
+    if d is None: return ["story_missing(python3 tools/story.py blind <id>, then template)"]
+    if not os.path.exists(mp4) or d.get("sha256") != sha(mp4): e.append("story_was_judged_on_another_file")
+    if not str(d.get("viewer") or "").strip(): e.append("no_blind_viewer")
+    if len(str(d.get("told_back") or "")) < 80: e.append("viewer_did_not_tell_the_topic_back")
+    t = d.get("tells_the_topic")
+    if not isinstance(t, (int, float)) or t < MIN_TELL: e.append(f"topic_not_understood:{t}(min {MIN_TELL}; scored by comparing told_back with the script)")
+    if d.get("got_lost_at"): e.append(f"viewer_got_lost_at:{d['got_lost_at']}")
+    J = {j.get("id"): j for j in d.get("shots") or []}
+    want = [s["id"] for s in (load(v, "treatment.json") or {}).get("shots") or []]
+    if not want: e.append("story_shots_missing")
+    for i in want:
+        j = J.get(i)
+        if not j: e.append(f"{i}:not_judged"); continue
+        if not isinstance(j.get("explains"), (int, float)) or j["explains"] < MIN_SHOT: e.append(f"{i}:does_not_explain_its_phrase:{j.get('explains')}(min {MIN_SHOT})")
+        if j.get("belongs") is not True: e.append(f"{i}:has_nothing_to_do_with_the_rest")
+    return e
+BLIND = """You are a stranger scrolling on your phone. Watch ONE file: {MP4}
+Do not open anything else in this repository: no script, no plan, no notes. You cannot hear it: go by the picture and the captions.
+Extract frames (every 0.25 s for the first 3 s, every 0.5 s after that) and look at them in order, at phone size and then full size.
+Return only JSON:
+ told_back      what this video explained, in your own words, cause and effect, 3 to 6 sentences. If you cannot, say so.
+ got_lost_at    list of seconds where you no longer knew what you were looking at or why ([] if never)
+ would_swipe_at the first second where you would have left, and why (null if you would stay)
+ shots          for each time range in {RANGES}: id, sees (what is on screen), explains 0-10 (does the picture SHOW what its caption says, or just decorate it?),
+                belongs true/false (does it follow from the shot before, in the same story and world?)
+Be hard. A pretty shot that could sit in any other video gets at most 4."""
+if __name__ == "__main__":
+    c, v = sys.argv[1:3]; S = (load(v, "treatment.json") or {}).get("shots") or []
+    if c == "bank":
+        for s in S: print(f"{s['id']:>6} {float(s['t0']):6.2f}-{float(s['t1']):6.2f} {'BANK' if is_bank(s) else 'ours'} {s.get('kind')}")
+        print(f"bank footage: {bank(S):.1f} % (max {MAX_BANK:.0f})")
+    elif c == "blind": print(BLIND.replace("{MP4}", f"{ROOT}/out/{v}/{v}.mp4").replace("{RANGES}", json.dumps([[s["id"], s["t0"], s["t1"]] for s in S])))
+    elif c == "template":
+        p = f"{ROOT}/videos/{v}/story.json"
+        if os.path.exists(p): sys.exit("exists")
+        json.dump({"sha256": sha(f"{ROOT}/out/{v}/{v}.mp4"), "viewer": "", "told_back": "", "tells_the_topic": None, "got_lost_at": [], "would_swipe_at": None, "shots": [{"id": s["id"], "sees": "", "explains": None, "belongs": None} for s in S]}, open(p, "w"), indent=1); print(p)
+    elif c in ("plan", "film"): e = (plan if c == "plan" else film)(v); print("\n".join(e) if e else "PASS"); sys.exit(2 if e else 0)
+    else: sys.exit(__doc__)

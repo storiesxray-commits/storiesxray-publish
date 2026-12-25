@@ -32,7 +32,22 @@ ONE FILM, NOT STOCK CLIPS IN A ROW (owner 25/12/2026, his main complaint). The v
    f) Sound glues: the next place is heard before it is seen; one room tone under each scene.
 Add to treatment.json: "spine": {"person","place","series","thread"}. Shots may last up to 12 s.
 
+OURS FIRST, ONE IDEA (owner 25/12/2026; overrides anything above or in REALISMO.md that conflicts, including "no stretch longer than 8 s without a real person or place"):
+   a) BANK FOOTAGE IS AT MOST 30 % OF THE RUNNING TIME IN TOTAL. "real" and "augmented" add up: a stock take with our X-ray on it is still a stock take. At least 70 % is made by us.
+      For "ours" shots set "bank_area" (0-1, part of the picture filled by a bank take; 0 if none). 0.25 or more counts as bank time.
+   b) VISUAL IDEA, decided before the shot list: one image or mechanism of ours that EXPLAINS this topic (not a decoration of it). It appears early, changes at least 3 times and pays off at the end.
+      Test it: could someone draw it on a napkin and explain the topic with it? If it would fit another topic, throw it away.
+      "visual_idea": {"image", "why_it_explains", "stages": [{"shot": id, "state": "what has changed and what that teaches"} x 3+]}
+   c) THE THREE TREATMENTS COME FROM THREE DIFFERENT MINDS, for example: a documentary maker, a suspense director, a physicist building a working model, a magician who hides and reveals,
+      an information designer, a child asking "but why". Name the mind in each "idea". Three versions of the same film = start again.
+   d) EVERY SHOT EXISTS BECAUSE OF THE ONE BEFORE. "role": opens_question | shows_cause | shows_proof | shows_consequence | answers | feeling | brand.
+      "because": what the previous shot left open and what this one moves forward. If removing a shot loses nothing, remove it. Never "illustrates the sentence".
+   e) EXPLAIN EVERYTHING ON SCREEN: with the sound off, picture and captions alone must let a stranger tell the topic back, cause and effect.
+   f) A bank take earns its place only when something real cannot be replaced (a face, a gesture). Never to cover a sentence.
+   g) THE OPENING: never a bare stock take. From frame 0 something we made is happening that the eye cannot leave, it belongs to the visual idea, and by 2.5 s it has already changed once.
+Check with: python3 tools/story.py plan {ID}
+
 Be concrete enough that another person could shoot it. Never invent facts. No confirmation questions: decide.
-Write videos/{ID}/treatment.json (English): {"about", "subject", "why_this_form", "treatments": [3 x {"name","idea","frame0","first_2_5s","way_in","memorable_image","ending","risk","scores":{6 keys}}],
-"chosen": name, "stolen_from_others": [], "shots": [{"id","t0","t1","words","kind","see","sound","music","transition","search","fallback"}], "mix": {"real","augmented","ours"}, "attacks": [{"problem","fix"}], "directed_by": "independent agent"}
+Write videos/{ID}/treatment.json (English): {"about", "subject", "why_this_form", "visual_idea", "spine", "treatments": [3 x {"name","idea","frame0","first_2_5s","way_in","memorable_image","ending","risk","scores":{6 keys}}],
+"chosen": name, "stolen_from_others": [], "shots": [{"id","t0","t1","words","kind","see","sound","music","transition","search","fallback","join","role","because","bank_area"}], "mix": {"real","augmented","ours"}, "attacks": [{"problem","fix"}], "directed_by": "independent agent"}
 Modify no other file. Then run: python3 tools/director.py check {ID}   and fix your file until it says PASS.

@@ -65,6 +65,7 @@ dur = float(pr["format"]["duration"])
 if (int(v["width"]), int(v["height"])) != (1080, 1920): errs.append("not_1080x1920")
 if xr3.num(VID) >= 65:   # one film, not stock clips in a row (owner 25/12/2026); xr061, xr063 and xr064 were already scheduled
     import joins; errs += [f"joins:{e}" for e in joins.check(VID)][:12]
+    import story; errs += [f"story:{e}" for e in story.film(VID, final)][:12]   # a blind viewer tells the topic back (owner 25/12/2026)
 Q2 = xr3.num(VID) >= 53   # QUALITY 2.0 (owner 14/12/2026): 60 fps, high bitrate, dynamism gate (tools/dynamics.py)
 FPS = 60 if Q2 else 30
 if v["r_frame_rate"] != f"{FPS}/1" or abs(int(v.get("nb_frames", 0)) / float(v["duration"]) - FPS) > 0.3: errs.append(f"not_{FPS}fps")
