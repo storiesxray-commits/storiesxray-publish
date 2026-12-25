@@ -3,7 +3,7 @@ import sys,os; os.makedirs('ply',exist_ok=True)
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from cups import *; from cups import _ns
 arg=lambda k,d:(sys.argv[sys.argv.index(k)+1] if k in sys.argv else d)
 W=int(arg('--w','1080'))//2*2;H=W*16//9;FPS=30;LOW=W<700
-def film(S,**k): return film_(S,W,H,div=2 if W>=700 else 1,**{'warm':6 if LOW else 12,'amin':.06,'spp':5,'hs':4,**k})
+def film(S,**k): return film_(S,W,H,div=2 if W>=700 else 1,**{'warm':6 if LOW else 12,'amin':.06,'spp':5,'hs':3,**k})
 fin=lambda c,ex=1.,bl=.05:tone(bloom(c,bl),ex)
 class film_(Film):
     tol=.35
@@ -158,9 +158,15 @@ if __name__=='__main__':
         if '--still' in sys.argv:
             im=[f(float(t)) for t in arg('--still','').split(',')]; im=[(q[0]*1. if al else q) for q in im]; save(f'st_{n}.jpg',np.hstack(im)); print(n,flush=True); continue
         os.makedirs(f'fr/{n}',exist_ok=True); import time; N=int(round((d+.1)*FPS)); t0=time.time(); warmf=[i for i in range(N)]
+        SL=n in('s24','s35','s39','s12','s36','s25','s27','s29'); ext='png' if al else 'jpg'   # nearly still cameras: every other frame, the rest from optical flow
         for i in range(N):
-            p=f'fr/{n}/{i:04d}.'+('png' if al else 'jpg')
+            p=f'fr/{n}/{i:04d}.'+ext
+            if SL and i%2 and i<N-1: continue
             q=f(i/FPS)
             if al: cv2.imwrite(p,(np.dstack([np.clip(q[0],0,1)[...,::-1],q[1]])*255+.5).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,1])
             else: cv2.imwrite(p,(np.clip(q,0,1)*255+.5).astype(np.uint8)[...,::-1],[cv2.IMWRITE_JPEG_QUALITY,97])
+        if SL:
+            D_=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); y_,x_=np.mgrid[0:H,0:W].astype('f4')
+            for i in range(1,N-1,2):
+                A,B=[cv2.imread(f'fr/{n}/{j:04d}.{ext}',-1) for j in(i-1,i+1)]; g=lambda q:cv2.cvtColor(q[...,:3],cv2.COLOR_BGR2GRAY); f1,f2=[cv2.GaussianBlur(D_.calc(a,b,None),(0,0),3) for a,b in((g(A),g(B)),(g(B),g(A)))]; w_=lambda I,f:cv2.remap(I,(x_-f[...,0]*.5).astype('f4'),(y_-f[...,1]*.5).astype('f4'),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); cv2.imwrite(f'fr/{n}/{i:04d}.{ext}',cv2.addWeighted(w_(A,f1),.5,w_(B,f2),.5,0),[cv2.IMWRITE_PNG_COMPRESSION,1] if al else [1,97])
         open(f'fr/{n}/done','w').write(str(N)); print(n,N,round((time.time()-t0)/N,2),'s/frame',flush=True)
