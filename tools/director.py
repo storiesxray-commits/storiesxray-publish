@@ -83,9 +83,9 @@ def check(vid):
     tt = total(vid)
     if tt and float(S[-1]["t1"]) < tt - .1: e.append("shots_end_before_the_narration")
     al = sum(sec.values()); r = 100 * sec["real"] / al
-    if r > 30: e.append(f"too_much_plain_footage_{r:.0f}%(max 30)")
     import story
-    if story.applies(vid): e += story.plan(vid, d)   # bank 30-40 % in total, one idea that grows, every shot with a reason (owner 25/12/2026)
+    if not story.applies(vid) and r > story.MAX_PLAIN + .05: e.append(f"too_much_plain_footage_{r:.0f}%(max {story.MAX_PLAIN:.0f})")
+    if story.applies(vid): e += story.plan(vid, d)   # plain bank footage max 35 %, one idea that grows, every shot with a reason (owner 25/12/2026)
     elif sec["real"] + sec["augmented"] <= 0: e.append("no_real_scene")
     return e
 

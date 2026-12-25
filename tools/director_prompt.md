@@ -33,8 +33,9 @@ ONE FILM, NOT STOCK CLIPS IN A ROW (owner 25/12/2026, his main complaint). The v
 Add to treatment.json: "spine": {"person","place","series","thread"}. Shots may last up to 12 s.
 
 OURS FIRST, ONE IDEA (owner 25/12/2026; overrides anything above or in REALISMO.md that conflicts, including "no stretch longer than 8 s without a real person or place"):
-   a) BANK FOOTAGE IS 30 TO 40 % OF THE RUNNING TIME IN TOTAL, never more, always as SUPPORT for our animation. "real" and "augmented" add up: a stock take with our X-ray on it is still a stock take. At least 60 % is made by us.
-      For "ours" shots set "bank_area" (0-1, part of the picture filled by a bank take; 0 if none). 0.25 or more counts as bank time.
+   a) PLAIN BANK FOOTAGE (kind "real": nothing of ours moving in the shot) IS AT MOST 30 TO 35 % OF THE RUNNING TIME, always as SUPPORT for our animation. A take with our X-ray or animation acting on it is "augmented": it is not plain and does not count in that limit.
+      Colour, grain, captions or the logo alone do not make a shot "augmented": our animation has to explain something in it. At least 40 % is entirely ours ("ours"); real people or places, plain or augmented, fill at least 30 %.
+      For "ours" shots set "bank_area" (0-1, part of the picture filled by a bank take; 0 if none). 0.25 or more counts as real presence, never as plain footage.
    b) VISUAL IDEA, decided before the shot list: one image or mechanism of ours that EXPLAINS this topic (not a decoration of it). It appears early, changes at least 3 times and pays off at the end.
       Test it: could someone draw it on a napkin and explain the topic with it? If it would fit another topic, throw it away.
       "visual_idea": {"image", "why_it_explains", "stages": [{"shot": id, "state": "what has changed and what that teaches"} x 3+]}
@@ -56,7 +57,7 @@ NEVER THE SAME WAY OF EXPLAINING (owner 25/12/2026: think every idea to the extr
    List what the last 8 videos used (treatment.json "devices"; for older ones read their shots) and do not repeat it: not the same metaphor, own world, way of counting or way in.
    Renaming an old device is repeating it. Only the channel's signatures stay: mint line, 3D X sting, captions. Techniques and code may be reused, the picture people see may not.
    Real footage is there for impact, to explain or to connect. For each real/augmented shot write "earns_place": what it gives that our own animation could not, and how it touches the shots next to it.
-   If removing it loses nothing, it is filler: cut it. Bank footage, plain or retouched, stays between 30 and 40 % in total (see OURS FIRST).
+   If removing it loses nothing, it is filler: cut it. Plain bank footage stays at 30 to 35 % at most (see OURS FIRST).
 Add to treatment.json: "devices": [{"idea": "what must be understood", "kind": "quantity|time|mechanism|comparison|emotion|other", "device": "2-5 word name of the visual form",
    "shot": id, "rejected": ["other form", "other form"], "why_best": "..."}], at least 3, all different.
 
