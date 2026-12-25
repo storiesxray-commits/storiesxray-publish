@@ -60,7 +60,7 @@ def camera(t):
     w = np.array([.05 * np.sin(t * .9), .035 * np.sin(t * 1.3 + 1), 0]); return tuple(q[:3] + w), tuple(q[3:] + w * .35)
 def door_shot(t):
     cam, tgt = camera(t); a = wd(7, 0); bolt = SAY + .05
-    key = (1.5 * e(SAY - .22, SAY + .05, t), 0) if t > wd(6, 4) else None      # it goes in behind the name of the channel: from then on it is there
+    key = (1.5 * e(SAY - .22, SAY + .05, t), 6.5 * (1 - e(wd(6, 3), wd(6, 5) + .25, t))) if t > wd(6, 3) else None      # it goes in behind the name of the channel: from then on it is there
     throw = 1. if t < wd(6, 4) else e(bolt - .12, bolt + .05, t)
     shx = np.interp(t, [wd(1, 5) - .4, wd(1, 5) + .6, wd(1, 8) - .2, wd(1, 8) + .8], [-9, 0, .3, 9]); shk = .72 * sweep(t, wd(1, 5) - .4, wd(1, 8) + .9, .5)
     for q in LK[:3]:

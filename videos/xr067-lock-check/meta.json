@@ -34,10 +34,10 @@
   "brand_position": "pre_payoff",
   "footage": true,
   "duration_s": 49.688,
-  "hook_type": "question_aimed_at_viewer_from_inside_a_lock",
-  "technique": "One place, the inside of a lock: a real woman seen through the keyhole, a mint X-ray that shows the bolt move, a key that prints itself in wax (one press sharp, five presses five outlines that disagree, a key that never touches, one press on purpose) and a keyway that becomes a railway tunnel where 17 of 20 red lamps go out",
-  "opening": "xray_of_a_lock_with_a_real_woman_staring_through_the_keyhole",
-  "ending": "bolt_shoots_and_her_shadow_leaves_without_looking_back",
+  "hook_type": "question_the_picture_refuses_to_answer",
+  "technique": "One continuous 50 s shot of one ray-traced door: a real woman behind its glass, see-through photos of the lock that pile up and blur, pulled aside to show the bolt shut; the shadow of a hand points",
+  "opening": "xray_that_stops_just_before_the_bolt_under_a_worried_face",
+  "ending": "she_walks_away_behind_the_glass",
   "subject": "object",
   "caption_look": {
    "line": "slide",
@@ -77,7 +77,7 @@
  ],
  "sensitive_review": "Everyday doubt, not a disorder: the voice never says the woman or the viewer has OCD; studies were mostly on healthy people. The fix is a habit tip, not therapy.",
  "thumb_time": 0.55,
- "description": "Checking the door again feels like making sure. In the lab it does the opposite.\n\nPeople who checked a stove over and over still remembered it mostly right, but the memory got blurry and they trusted it less (28 studies agree).\n\nWhat helps is doing it once, on purpose: look, point, say it.\n\nThe lock, the wax and the tunnel are ours, built and X-rayed for this video. The woman at the door and the stove are clips from Coverr.\n\nhttps://research-portal.uu.nl/en/publications/repeated-checking-causes-memory-distrust/\nhttps://en.wikipedia.org/wiki/Pointing_and_calling\n\n#memory #psychology #habits",
+ "description": "Checking the door again feels like making sure. In the lab it does the opposite.\n\nPeople who checked a stove over and over still remembered it mostly right, but the memory got blurry and they trusted it less (28 studies agree).\n\nWhat helps is locking it once, on purpose: point at it and say it out loud. Train drivers in Japan do this at every signal.\n\nWe built and X-rayed the door for this video. The woman and the stove are clips from Coverr.\n\nhttps://research-portal.uu.nl/en/publications/repeated-checking-causes-memory-distrust/\nhttps://en.wikipedia.org/wiki/Pointing_and_calling\n\n#memory #psychology #habits",
  "tags": [
   "did I lock the door",
   "did I leave the stove on",
@@ -93,8 +93,8 @@
  ],
  "pinned_comment": "What do you always go back to check: the door, the stove, or the iron?",
  "caption_instagram": "Confession time. How far from home were you the last time you turned around to check the door?\n\nThe annoying part: going back is what makes the memory fuzzy. Train drivers in Japan have a better trick, and you can steal it tonight.\n\nBe honest about the distance below 🔑\n\n#memory #psychology #habits #dailylife",
- "human_angle": "A small daily shame nobody talks about, going back to the door, explained without calling anyone crazy: the doubt is what checking does to a normal memory. It ends with something you can do tonight.",
- "promise_check": "0:00 the question; 0:07 'checking can make you LESS sure'; 0:20-0:28 the stove study; 0:35 why the first time leaves no print; 0:48-0:57 pointing and calling, almost 85 percent; 1:01 look, point, say it, once.",
+ "human_angle": "A small daily shame nobody talks about, going back to the door, explained without calling anyone crazy: every look is one more photo on the pile. It ends with something you can do tonight.",
+ "promise_check": "0:00 the question; 0:07 'less sure'; 0:11-0:20 why; 0:21-0:28 the stove study; 0:31 it was locked; 0:38-0:46 the fix.",
  "qa_words_ok": [],
  "writing": {
   "title_form": "MAYÚSCULA",
@@ -107,16 +107,15 @@
   "x01": "none",
   "narrator": "xr12",
   "voices": {
-   "narrator": "xr12",
-   "kate": "xr2"
+   "narrator": "xr12"
   },
-  "palette": "dark brass and honey-coloured wax under one warm light; red and mint railway signals; mint X-ray",
+  "palette": "honey-coloured wood and brass in side light, white-edged see-through photos, mint X-ray",
   "score_detail": {
    "novelty": 4
   }
  },
  "everyday": {
-  "concept": "Repeated checking keeps memory mostly accurate but lowers vividness, detail and confidence; habits done on autopilot leave a weak trace; one deliberate check (pointing and calling) fixes attention on it.",
+  "concept": "Repeated checking keeps memory mostly accurate but lowers vividness and confidence; one deliberate, spoken check keeps attention on it.",
   "question": "Why does checking the door again make you less sure?",
   "phenomenon": "Memory distrust from repeated checking",
   "evidence": [
@@ -124,8 +123,8 @@
    "https://research-portal.uu.nl/en/publications/repeated-checking-causes-memory-distrust/",
    "https://www.bps.org.uk/research-digest/how-anxious-checking-makes-us-doubt-our-memory"
   ],
-  "closing_line": "Locked.",
-  "human_angle": "You are not losing your mind; you are wearing out one memory."
+  "closing_line": "Now walk away.",
+  "human_angle": "The door is fine. The pile of photos is not."
  },
  "seo": {
   "keyword": "did I lock the door",
@@ -157,10 +156,10 @@
    0.5
   ],
   "protect": [
-   250,
-   420,
-   860,
-   1310
+   60,
+   60,
+   820,
+   640
   ],
   "circle": false,
   "rays": false,
@@ -168,7 +167,7 @@
   "glow": false,
   "font": "anton",
   "tilt": 0,
-  "text_y": 1330,
+  "text_y": 1100,
   "band": 0,
   "lines": [
    {
@@ -196,6 +195,6 @@
   "pick": 0,
   "saturation": 1.05,
   "contrast": 1.05,
-  "design_note": "Element: her real stare through the keyhole, the lock around it in X-ray"
+  "design_note": "Element: her real worried face behind the glass, the lock under it with the X-ray stopping before the bolt"
  }
 }

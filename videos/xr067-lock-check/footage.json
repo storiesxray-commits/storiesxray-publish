@@ -1,8 +1,8 @@
 {
  "mix": {
   "real": 0.0,
-  "augmented": 49.9,
-  "ours": 50.1
+  "augmented": 43.8,
+  "ours": 56.2
  },
  "clips": [
   {
@@ -12,8 +12,8 @@
    "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py)",
    "downloaded": "2026-12-25",
    "shows": "a woman in a hat and coat stands in her doorway and closes the door",
-   "used_for": "s01, s01b, s05, s05b",
-   "why_this_part": "s01 from 6.2 s: she stops and stares, unsure; s05 2.1 back to 0.2 s: her hand returns to the lock; s05b from 12.7 s: the door closes across her face",
+   "used_for": "s01, s02",
+   "why_this_part": "6.2 to 13 s: she stands still and stares, unsure, against a bright street",
    "xray": true,
    "warnings": [
     "1080p landscape: only shown through the keyhole, near its real size"
@@ -26,8 +26,8 @@
    "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py)",
    "downloaded": "2026-12-25",
    "shows": "the same woman, in silhouette in the bright doorway",
-   "used_for": "s07, s09, s11",
-   "why_this_part": "s07 8.2 s: full figure in the light before leaving; s09 14.75 to 16.4 s: her arm goes straight to the lock; s11 17.3 to 21.4 s: she pulls the door closed and the hall is empty",
+   "used_for": "s10",
+   "why_this_part": "2.4 to 6.3 s: she walks away from us with her suitcase, back turned",
    "xray": true,
    "warnings": [
     "same actress and door as the other take"
@@ -40,8 +40,8 @@
    "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py)",
    "downloaded": "2026-12-25",
    "shows": "a gas ring is lit by hand under a pot",
-   "used_for": "s03",
-   "why_this_part": "2.7 to 6.1 s: the ring is dark, catches fire on 'tested' and burns blue",
+   "used_for": "s05",
+   "why_this_part": "the flame going out on 'stove' (the lighting of the ring played backwards) and the dead burner, 1 to 2.2 s",
    "xray": true,
    "warnings": [
     "the bright counter below the ring is darkened by the shape of the lock"
