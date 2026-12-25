@@ -29,8 +29,8 @@ Si falta algo que no se puede instalar, no producir: dejar el motivo en el resum
 **Formato único:**
 - El modelo es xr040 (`videos/xr040-vacation-better/`: cartoon, rosy view, diálogo narrador xr4 + Brenda xr9, revisión 8,6). Mirar su script.json, meta.json y cartoon.js antes de escribir: copiar la idea y el nivel, nunca las escenas.
 - Cada tema: algo MUY cotidiano en EE. UU. explicado por la ciencia, con un estudio real citable y 2 fuentes serias. Prueba: "eso me pasa a mí" en el primer segundo y "ahh, por eso" al final.
-- Dos voces en juego, siempre: una vive la situación, pregunta o se queja; la otra explica. Réplicas cortas, reacciones, que se pisen un poco, actuado (etiquetas de eleven_v3 donde suman). Nunca un narrador solo. `script.json` → `"cast"` y 3.er elemento por frase (NEW_VIDEO.md paso 4); subtítulo de otro color por voz (`SPEAKERS`).
-- Ir probando voces: la PAREJA no se repite en los últimos 4 videos (`experiment.voices`). Rotar hombre/mujer, edades y tonadas de `tools/voices.json` según el tema.
+- Una voz o dos, según lo que sume (dueño, 25/12/2026; CLAUDE.md, primera regla). Si hay dos: una vive la situación, pregunta o se queja; la otra explica. Réplicas cortas, reacciones, que se pisen un poco, actuado (etiquetas de eleven_v3 donde suman). Con dos voces, `script.json` → `"cast"` y 3.er elemento por frase (NEW_VIDEO.md paso 4); subtítulo de otro color por voz (`SPEAKERS`).
+- Ir probando voces: la voz o la pareja no se repite en los últimos 4 videos (`experiment.voices`). Rotar hombre/mujer, edades y tonadas de `tools/voices.json` según el tema.
 - Juego de movimientos: personajes y cámara siempre en movimiento (corte sueño → realidad, freeze con el nombre del fenómeno, un gráfico que se arma, vuelta al inicio). Nada quieto más de ~1,5 s.
 - Motor: el CONTRARIO al del último video producido (§1d); `experiment.engine`.
 - Humano, no plantilla: escenas, paleta, personajes, estructura de remate, largo (short 15–22 s, core 23–32 s, long 33–50 s; nunca la misma franja que el anterior), miniatura, título, apertura y cierre distintos de los últimos 5 (HUMAN.md). Títulos no todos en Title Case.

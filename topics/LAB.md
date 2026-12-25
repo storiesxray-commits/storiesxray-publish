@@ -1,6 +1,6 @@
 # WHAT?! Creative Lab — reglas creativas para la cola LAB (dueño, 11/12/2026)
 
-Fuente: doc "Stories X-Ray — WHAT?! Creative Lab" (11/12/2026). Cola: `topics/LAB_QUEUE.json` (44 temas en orden de producción, con temporada y pares ya ordenados). Ritmo pedido por el dueño: **promedio 1,5 videos por día, muy espectaculares**. Estas reglas se suman a AUTOPILOT §0c (modelo xr040, dos voces, motor alternado, sin CTA, sin Exi); no lo reemplazan.
+Fuente: doc "Stories X-Ray — WHAT?! Creative Lab" (11/12/2026). Cola: `topics/LAB_QUEUE.json` (44 temas en orden de producción, con temporada y pares ya ordenados). Ritmo pedido por el dueño: **promedio 1,5 videos por día, muy espectaculares**. Estas reglas se suman a AUTOPILOT §0c (modelo xr040, una o dos voces según lo que sume, motor alternado, sin CTA, sin Exi); no lo reemplazan.
 
 ## 1. Los primeros 5 segundos
 - **Fotograma 0 = la evidencia, no el escenario.** Lo cotidiano con UN elemento que no cierra (tres colectivos pegados, odómetro en 79,999 junto al precio, reloj 5:58 con ojos abiertos). Usar el `first_frame` del item.
@@ -37,7 +37,7 @@ Number Glitch · Half-Light · Bird's-Eye Pull · Ghost Prediction · Network Bl
 - **Retención del segundo 1 al final:** cuadro 0 con la contradicción; un estímulo nuevo cada 2–3 s; ninguna escena "de transición" sin información; una pregunta abierta que se paga al final; cierre que empalma o deja una pregunta fuerte. Educativo y claro siempre, con la identidad del canal.
 - **Cada video es único (dueño, 11/12/2026):** toda la información se da en ese video; nada queda para otro.
 - **Intriga creciente hasta el final (dueño, 11/12/2026):** desde el primer cuadro frena el scroll; cada ~2 s suma intriga (una pista, un dato que no cierra, una reacción, una pregunta más fuerte) y la explicación completa y clara llega recién al final. Primero se tensa, al último se resuelve.
-- **Voces:** 2 o 3, siempre una que explica; las otras viven la situación, preguntan, dudan o reaccionan.
+- **Voces:** una que explica; se suma otra solo si aporta (dueño, 25/12/2026). Las otras viven la situación, preguntan, dudan o reaccionan.
 
 ## 7. Filtro NOVEDAD: "esto no lo sabía" (dueño, 12/12/2026, después de xr049)
 "El del gimnasio no está malo. El tema es que no tiene que ser algo que la gente ya lo tome como obvio y que ya lo sepa. Tiene que ser algo realmente que no sepa y que le genere mucha intriga… cosas que no sean fáciles de darse cuenta y que realmente aprendas algo totalmente nuevo."

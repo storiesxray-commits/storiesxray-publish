@@ -67,7 +67,7 @@ TWO MORE HEADS AT THE TABLE (owner 25/12/2026: "un director creativo y de virali
       structure (told backwards, a countdown, two lives in parallel, a trial with evidence, one night in real time, a bet with the viewer), point_of_view (the object, a cell, the message, the one who left, the clock),
       picture_technique (cutaway, scale jump, time slice, projection on a real wall, shadow play, miniature set, light painting, folding paper, liquid, thread, sand, heat, magnetic dust), camera (one unbroken take, macro, falling,
       orbit, locked frame where only one thing moves), editing (match cuts only, silence cut, the same shot three times with new meaning), sound (heartbeat as clock, one instrument, total silence before the fact), light_colour, text.
-      The list is a spark, not a menu: something not on it is better. Fixed, never a trial: mint line, X sting, white + light-blue captions, two clear voices, the mix limits, the truth of the facts, zero flashes, HyperFrames.
+      The list is a spark, not a menu: something not on it is better. Fixed, never a trial: mint line, X sting, white + light-blue captions, clear voice work (one voice by default; a second one only when it truly adds, owner 25/12/2026), the mix limits, the truth of the facts, zero flashes, HyperFrames.
       Strange only if it explains better. If the trick could be removed and the topic understood the same, it is decoration: drop it.
       "creative": {"wild_ideas": [6+], "technique", "why_this_topic_needs_it", "trials": [{"dimension","what","expect": "what should change in the audience if it works"} x 2-3], "by"}
    2) DIRECTOR (you): treatments, shots, everything else.

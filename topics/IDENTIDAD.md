@@ -10,7 +10,7 @@ Idea central: YouTube castiga que el **contenido** parezca de molde, no que la *
 - **Promesa:** "There's more to the story." Cada video revela algo que la gente no sabía de algo que vive todos los días.
 - **El momento X-Ray:** la revelación siempre pasa por la capa X-Ray menta (#86E8DB sobre grafito #101820): escaneo, transparencia o corte que muestra "lo de adentro". Es la firma visual del canal; la técnica concreta cambia (BRAND_BIBLE: Reality Freeze, Invisible Layers, Cause Chain…).
 - **Tipografía:** Space Grotesk gruesa en titulares y palabras clave; subtítulos tranquilos.
-- **Elenco de voces:** el canal suena a un elenco reconocible (las voces propias de `tools/voices.json`), siempre una que explica con curiosidad y humor seco, y otra/s que viven la situación. Nunca un personaje visual.
+- **Elenco de voces:** el canal suena a un elenco reconocible (las voces propias de `tools/voices.json`), siempre una que explica con curiosidad y humor seco; otra que vive la situación solo cuando suma (dueño, 25/12/2026). Nunca un personaje visual.
 - **Miniaturas:** familia fija (cuadro real del video, objeto grande, 2–4 palabras gruesas) + un elemento variable por tema (HUMAN.md §2).
 - **Exi: no aparece nunca** (`brand.x01 = "none"`).
 
