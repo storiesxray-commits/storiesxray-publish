@@ -22,12 +22,13 @@ def table(t,cam,pic=None,pk=1.,glow=0.,wob=1.,st=1.,F={},stt=0.,shade=1.,sh=.20)
     if 'a' not in F: F['a']=film(sc('kr',lambda:kitchen('room')));F['b']=film(sc('kg',lambda:kitchen('glow')),hs=2)
     c=F['a'](cam,extra=picture(cam,W,H,pic,t,pk,wob=wob) if pic is not None and pk>0 else None)*shade
     if glow>.004: 
-        g=F['b'](cam); P,_=F['b'].center(cam,W,H); on=(np.abs(P[...,1]-LV)<6e-4)&(np.hypot(P[...,0],P[...,2])<R_-.003); on=cv2.GaussianBlur(on.astype('f4'),(0,0),1.2)[...,None]; c=c+g*glow*(1-on*(.90 if pic is not None else .84))
+        g=F['b'](cam); P,_=F['b'].center(cam,W,H); on=(np.abs(P[...,1]-LV)<6e-4)&(np.hypot(P[...,0],P[...,2])<R_-.003); on=cv2.GaussianBlur(on.astype('f4'),(0,0),1.2)[...,None]; c=c+g*glow*(1-on*(.90 if pic is not None else .93))
     return steam(c,cam,W,H,t+stt,k=st,hgt=sh) if st>0 else c
+KO=((.006,.196,-.098),(0,.060,.050),60.)      # frame 0
 def s01(t,d=2.1):
-    P=sc('p1',lambda:Pic('face01.npz',.78,t0=0.,look=(1.45,1.10,.74))); k=io(.9,2.25,t); cam=(mix(KC[0],(0,.200,-.060),k),mix(KC[1],(0,LV,.012),k),62-12*k); return fin(table(t,cam,P,1.0,.13+.10*k,wob=.8+.6*k,st=.9*(1-.8*k)),1.15)
+    P=sc('p1',lambda:Pic('face01.npz',.80,t0=.10,rate=.60,look=(1.42,.80,.40),gam=1.30,drops=((-.021,-.014,-.34,1.),(-.030,.004,.95,.5)))); k=io(.75,2.25,t); q=.10*t/2.1; cam=(mix(mix(KO[0],(0,.172,-.060),q),(0,.162,-.045),k),mix(KO[1],(0,LV,.008),k),60-8*k); return fin(table(t,cam,P,1.0,.10+.08*k,wob=.8,st=.75*(1-.8*k)),1.15)
 def s39(t,d=2.2):
-    k=io(0,2.6,t); g=.80+.06*np.sin(t*2.1); return fin(table(t,(mix((0,.255,-.165),KC[0],k),KC[1],62.),None,0,g,st=1.,stt=30,F=_PL),1.15)
+    k=io(0,2.6,t); g=.80+.06*np.sin(t*2.1); return fin(table(t,(mix((0,.225,-.135),KO[0],k),mix((0,.060,.075),KO[1],k),60.),None,0,g,st=1.,stt=30,F=_PL),1.15)
 _PL={}
 def s39film():
     for n,k in(('a','room'),('b','glow')): 

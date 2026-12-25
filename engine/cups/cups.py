@@ -50,13 +50,14 @@ def kitchen(kind,cup=True,extra=None):   # kind: room | glow
 
 class Pic:
     """a real take (cut out by matte.py) seen in the coffee: laid out in SCREEN space, like a reflection, never painted on the disc. fill = head height / cup width"""
-    def __init__(s,npz,fill=.62,look=(1.9,1.35,.82),up=.0,t0=0.):
+    def __init__(s,npz,fill=.62,look=(1.9,1.35,.82),up=.0,t0=0.,rate=1.,gam=1.,drops=()):
+        s.rate,s.gam,s.drops=rate,gam,drops
         d=np.load(npz);s.v,s.al=d['rgb'],d['a'].astype('f4')/255;s.look=np.array(look,'f4');n=len(s.v);c=[]
         for a in s.al:
             r=np.where((a>.5).sum(1)>8)[0];top=r[0] if len(r) else 0;q=a[top:top+int(a.shape[0]*.34)];w=q.sum(0);c.append(((w*np.arange(len(w))).sum()/max(w.sum(),1e-3),top,np.sqrt(max((w*(np.arange(len(w))-(w*np.arange(len(w))).sum()/max(w.sum(),1e-3))**2).sum()/max(w.sum(),1e-3),1))))
         c=np.array(c);k=np.exp(-.5*(np.arange(-12,13)/5.)**2);k/=k.sum();s.c=np.stack([np.convolve(np.pad(c[:,i],12,'edge'),k,'valid') for i in range(3)],1);s.hd=np.median(s.c[:,2])*4.1;s.fill=fill;s.up=up;s.t0=t0
     def at(s,t):
-        i=min(len(s.v)-1,max(0,int(round((t+s.t0)*30))));f=(s.v[i].astype('f4')/255)**2.2;a=s.al[i][...,None];h,w=a.shape[:2];return f*s.look*a,s.c[i],s.hd
+        q=min(len(s.v)-1.001,max(0,(t*s.rate+s.t0)*30));i=int(q);k=q-i;f=((s.v[i].astype('f4')*(1-k)+s.v[i+1].astype('f4')*k)/255)**(2.2*s.gam);a=(s.al[i]*(1-k)+s.al[i+1]*k)[...,None];a=np.clip(cv2.GaussianBlur(a,(0,0),3)*1.25-.18,0,1)[...,None];h,w=a.shape[:2];return f*s.look*a,s.c[i],s.hd
 import subprocess
 def picture(cam,W,H,pic,t,k,c=(0,0),scale=1.,off=(0,0),wob=1.):
     """extra light for Film: picture on the coffee of the cup at c, k = strength"""
@@ -64,11 +65,15 @@ def picture(cam,W,H,pic,t,k,c=(0,0),scale=1.,off=(0,0),wob=1.):
     def f(si,al,ok):
         qx,qz=si.p.x-c[0],si.p.z-c[1];rr=dr.sqrt(qx*qx+qz*qz);on=ok&(dr.abs(si.p.y-LV)<4e-4)&(rr<rad*1.001);d=si.p-mi.Point3f(E);z=dr.dot(d,Wv);sx=dr.dot(d,Rr)/z/(tn*W/H)*W/2+W/2;sy=H/2-dr.dot(d,U)/z/tn*H/2
         a=rr/rad;wv=wob*(.018*dr.sin(a*15-t*4.2)*dr.exp(-a*.8)+.012*dr.sin(qz*210+t*2.1)+.010*dr.sin(qx*170-t*1.7+qz*90))
+        sp=mi.Float(0)
+        for (dx_,dz_,t0_,am) in pic.drops:   # a drop falls: real rings, they bend him and carry a line of light
+            q=dr.sqrt(dr.square(qx-dx_)+dr.square(qz-dz_));fr=.004+.062*(t-t0_);
+            if t>t0_: en=am*math.exp(-(t-t0_)*1.15);w1=dr.exp(-dr.square((q-fr*.72)/.0085))*dr.sin((q-fr)*1150.);wv=wv+w1*en*.058;sp=sp+dr.square(dr.maximum(w1*(.62-.38*(qz-dz_)/(q+1e-4)),0))*en
         X=((sx-float(x0[0]))/px*.5+wv*.55+off[0])*zoom+float(hc[0]);Y=((sy-float(y0[0]))/px*.5+wv*.8+off[1]+pic.up)*zoom+float(hc[1])+hd*.62;x1=dr.floor(X);y1=dr.floor(Y);fx,fy=X-x1,Y-y1;o=[]
         ix=lambda q:mi.UInt32(dr.clip(q,0,w-1));iy=lambda q:mi.UInt32(dr.clip(q,0,h-1))
         for T0 in T_:
             g=lambda p,q:dr.gather(mi.Float,T0,iy(q)*w+ix(p));o.append((g(x1,y1)*(1-fx)+g(x1+1,y1)*fx)*(1-fy)+(g(x1,y1+1)*(1-fx)+g(x1+1,y1+1)*fx)*fy)
-        m=1-dr.square(dr.clip((a-.80)/.20,0,1))*.75;return dr.select(on,mi.Color3f(*o)*m*k,0)
+        m=1-dr.square(dr.clip((a-.80)/.20,0,1))*.75;return dr.select(on,mi.Color3f(*o)*m*k+mi.Color3f(1.,.80,.55)*sp*.20,0)
     return f
 _ns=np.random.default_rng(3).random((64,64,64)).astype('f4')
 def steam(c,cam,W,H,t,at=(0,0),k=1.,col=(1.,.86,.66),hgt=.20,seed=0):
