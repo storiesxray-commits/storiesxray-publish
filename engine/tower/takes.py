@@ -5,8 +5,8 @@ C='/tmp/cv/'; mt='mom-talks-about-christmas-decorations-x8mgsmyu7t'; ms='mom-and
 def ez(k): k=min(1,max(0,k)); return k*k*(3-2*k)
 #  id: clip, in, dur, mode (table: 960 px on top of our table | full), x(k) of the crop, steady, lift, frames folder
 T={'s01':(mt,2.50,2.62,'table',lambda k:396,0,1.10,1),'s03':(mt,.30,2.1,'full',lambda k:300,0,1.10,0),'s04':('mom-lifts-son-so-he-can-decorate-tree-83fsdo5fzg',4.5,4.1,'full',lambda k:190+820*ez((k-.06)/.82),0,1.12,0),
- 's06':(mt,5.05,2.95,'full',lambda k:340,0,1.10,0),'s08':(ms,5.6,4.15,'full',lambda k:338-40*ez(k),0,1.10,0),'s13':(ms,0.,2.6,'table',lambda k:500,1,1.10,1),'s15':('mom-puts-santa-toy-on-christmas-tree-nqgpedv595',4.4,4.6,'full',lambda k:250-40*ez(k),0,1.10,0),
- 's18':(ms,3.0,2.6,'table',lambda k:520,1,1.10,1),'s21':('mom-hugs-her-son-near-the-christmas-tree-aau6cs4eaa',2.4,2.65,'full',lambda k:340,.5,1.45,0),'s23':('boy-putting-a-star-on-the-christmas-tree-wobooaytgg',8.55,2.3,'full',lambda k:1114,0,1.12,1)}
+ 's06':(mt,5.05,2.95,'full',lambda k:340,0,1.10,0),'s08':(ms,5.6,4.15,'full',lambda k:338-40*ez(k),0,1.10,0),'s13':(ms,0.,2.6,'table',lambda k:535,1,1.10,1),'s15':('mom-puts-santa-toy-on-christmas-tree-nqgpedv595',4.4,4.6,'full',lambda k:250-40*ez(k),0,1.10,0),
+ 's18':(ms,3.0,2.6,'table',lambda k:560,1,1.10,1),'s21':('happy-family-near-a-christmas-tree-7lgq7llamq',.35,2.65,'full',lambda k:1085,0,1.30,0),'s23':('boy-putting-a-star-on-the-christmas-tree-wobooaytgg',8.55,2.3,'full',lambda k:1114,0,1.12,1)}
 def track(F):
     """camera path in source pixels: median motion of the corners that move together"""
     P=[np.zeros(2)];g0=cv2.cvtColor(F[0],6)

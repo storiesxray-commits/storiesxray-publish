@@ -1,12 +1,23 @@
-# xr073: estado (25/12/2026 11:15 Córdoba, sesión cortada por límite de uso; sigue después de las 13:30)
-Hecho: guion (lectura en frío), voces (tts/, 82,1 s), treatment.json (creativo + director + viralización; el último control dio PASS), motor propio `engine/tower/` (three.js: torre-calendario, luna de papel). Trabajo en /home/claude/w73; clips de Coverr en /tmp/cv (tools/coverr.py get).
-Correr: copiar engine/tower a w73, three.module.js + three.core.js + RoundedBoxGeometry (jsm/geometries) + HDRLoader (jsm/loaders) de node_modules, SpaceGrotesk-700.ttf, `python3 get.py`, `bg.py` (árbol desenfocado: `family-decorates-a-christmas-tree... 20 0 1000 0 6 bg/tree 15`). `CHROMIUM_WEBGL_RENDERER=swiftshader-llvm-fast python3 r.py <plano> <t,t> <ancho> <pasadas>`: ~0,65 s por pasada a 1080.
-## Correcciones pendientes en shots.js / tower.js (NO aplicadas)
-1. sky: que no reciba sombra de la luz principal (rectángulo pálido); radiografía menos lechosa (menos relleno, más borde).
-2. s05: las torres se tapan: ponerlas en diagonal con números 10 a 1 arriba. s09: anillos mal cerrados (usar Math.PI*2), entran cortados y las chapas tapan los televisores.
-3. Carrera: la puerta se cierra casi del todo cuando la luna se va (min .36): "stayed open longer" se tiene que ver. Primera puerta antes de 0,3 s.
-4. Proporción de puertas (hoy 10 contra 3): NO verificada contra el paper (doi 10.1038/s42003-025-08792-4; nature.com no dejó leerlo). Buscar el dato; si no aparece, achicar la diferencia (p. ej. 9 contra 5) y aclarar en la descripción que las puertas son ilustrativas.
-5. Apertura: ENE a MAR abiertas y ABR a medio abrir en el cuadro 0; borde derecho de la torre ≤ x 880. s16 arranca con el crujido a 57,6 s. s19: el divisor choca y rebota. Más pasadas (10) en s01 y s02 por el desenfoque.
-6. Sin probar todavía: s11 a s23.
-## Falta
-Tomas reales (s01, s03, s04, s06, s08 radiografía, s13, s15, s18, s21, s23: slugs, segundos y encuadres en treatment.json; estabilizar y pasar a 60 cps), render, sound.py, index.html, meta.json, footage.json, xr3.json (opening_test), joins, prueba a ciegas, qa, revisor, miniatura, handoff, programación.
+# xr073 · Every year feels shorter (H22) · HOLD
+
+Finished 82.1 s film, second full render (25/12/2026 18:18). Not scheduled: it does not pass the opening gate or the shot-by-shot blind test. Scores are the reviewers' own; do not raise them by hand.
+
+| Check | Result |
+|---|---|
+| Plain bank / entirely ours | 19.7 % / 63.3 % |
+| Visual review (CRAFT, without sound) | 8.4, nothing below 8, no blocking defect |
+| Joins / one film | all >= 6 / 8.6 |
+| Blind viewer tells the topic | 9 |
+| Voice margin, loudness, true peak | 12.75 dB, -14.5, -2.8 (measured, nobody listened) |
+| **Opening** | **6 (needs 9); earlier versions 5, 6, 6, 6.5** |
+| **Shots that explain < 7** | s03 5, s04 4, s05 6, s06 4, s07 5, s10 6, s15 2 (logo), s16 5, s18 6, s19 4, s23 5 |
+| **Dynamics** | 6.5 s without a cut (10.5 to 17.0) |
+
+## Next round
+1. Opening: her shocked face looking AT the calendar, twelve doors slam open JAN to DEC in under a second, last bang on "December?", X-ray kept for that hit. Test it as a loose clip BEFORE any full render.
+2. s05: two close-ups inside the ten years (one tower = one year), numbers in front of the doors.
+3. s10: say what the moon is before it leaves the TV. s19: dashed shelf enters later (72.5).
+4. s22: shelf already in place at 77.85. Captions "open" (47.0) must end at the cut. Cap the light on swinging doors (15.1, 61.5). s17.0 must start on another pose. Crop the boy's head at 48.0 and 67.5.
+
+## How to rebuild
+`engine/tower/`: `shots.js` (scenes), `seq.py`/`run2.sh` (frames, resumable, ~45 per minute with 2 processes), `takes.py` (real takes), `enc2.py` (frames to clips). Then `python3 tools/hf_build.py xr073-year-shorter --skip-voice` (36 min). Footage and clips are not in the repo.

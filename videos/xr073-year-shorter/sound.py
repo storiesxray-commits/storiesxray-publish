@@ -1,5 +1,5 @@
 # xr073 "Same Moon, Fewer Doors": wooden doors are the only percussion. Dense in the left ear, sparse in the right, one moon tone for both.
-MUSIC.update(tension_start=8.0, tension_len=40.0, resolve=75.2, dip=51.9, dip_w=.9, gain=1.15, sfx_duck=1.0, sting_gain=.62, mute=[(51.5, 53.9)],
+MUSIC.update(tension_start=8.0, tension_len=40.0, resolve=75.2, dip=51.9, dip_w=.9, gain=1.15, sfx_duck=1.0, sting_gain=.62, mute=[(17.3, 19.7), (51.5, 53.9), (66.7, 69.3)],
     motif=dict(start=0.0, bpm=84, minor=[659.25, 880.0, 783.99, 659.25, 587.33, 659.25, 523.25, 440.0], major=[659.25, 830.61, 987.77, 880.0, 830.61, 659.25, 739.99, 880.0], gain=.20))
 _put = put
 def put(x, at, g=.01, *a, **k): return _put(x, at, g * 1.3, *a, **k)
@@ -27,14 +27,14 @@ put(thump(58, .5), 3.71, .085); put(creak(.5, 170), 3.85, .006); put(room(2.6), 
 # 2. her, the family
 put(room(6.1), 4.6, .008); put(cloth(.5), 4.75, .012); put(rattle(.35), 5.4, .010, pan=.3); put(pine(1.0), 6.8, .008); put(pine(.9), 8.2, .007, pan=.3); put(cloth(.8), 9.2, .010, pan=.3)
 # 3. ten years, twice
-put(room(6.3), 10.7, .006); put(whoosh(1.4), 11.7, .006); put(whoosh(.8), 14.7, .010)
+put(room(6.3), 10.7, .006); put(whoosh(1.4), 11.7, .006); put(whoosh(.5), 14.78, .013)
 for i in range(10):
     p = -.5+.25*(i % 5)
-    for j in range(5): put(wood(300+22*i+14*j, .11), 11.85+1.35*i/9+j*.05, .0085, pan=p); put(wood(460+22*i+14*j, .09), 14.81+.66*i/9+j*.022, .0105, pan=p)
+    for j in range(5): put(wood(300+22*i+14*j, .11), 11.85+1.35*i/9+j*.05, .0085, pan=p); put(wood(460+22*i+14*j, .09), 14.88+.26*i/9+j*.012, .0105, pan=p)
     put(wood(240, .1), 13.0+1.35*i/9*.9, .006, pan=p)
-put(creak(.5, 190), 15.7, .006); put(wood(190, .3, 1.5), 15.95, .020)
+put(creak(.5, 190), 15.35, .006); put(wood(190, .3, 1.5), 15.55, .020)
 # 4. why?
-put(room(2.9), 17., .009); put(rattle(.4), 18.75, .010, pan=.2)
+put(room(2.9), 17., .004); put(rattle(.3), 19.2, .004, pan=.2)
 put(room(3.4), 19.9, .005)
 for a in (20.15, 20.32, 20.5, 20.9, 21.06, 21.24, 21.6, 21.8, 22.0, 22.2): put(wood(520+80*rng.random(), .07), a, .012); put(click(2600, .02), a+.03, .008)
 put(scanl(2.0), 22.62, .020); put(moon(1.0, 220), 22.9, .010)
@@ -60,14 +60,16 @@ put(chime(659.25), A1, .034); put(chime(987.77), A1, .018); put(felt(329.6), A1,
 put(room(4.6), 54., .007); put(cloth(.8), 55.2, .008); put(pine(.7), 57.2, .008, pan=.4); put(creak(1.0, 120), 57.6, .010)
 # 9. a year: the tower grows, the dividers go
 put(creak(1.3, 110), 59.1, .014); put(moon(8.2, 233, 311), 58.6, .011); put(room(8.4), 58.55, .005)
-for i in range(8): put(whoosh(.25), 61.0+i*.09, .006, pan=.3); put(wood(420-24*i, .12), 61.2+i*.09, .020, pan=.3)
-for i in range(3): put(wood(210-14*i, .22, 1.5), 61.42+i*.08, .026)
+for a in (60.42, 60.50, 60.57): shut(a, .14, 1.3)
+put(scanl(.8), 60.62, .016)
+for i in range(4): put(wood(300-28*i, .16, 1.4), 60.75+i*.17, .014)
+door(61.42, .30, 1.3)
 put(airin(1.4), 62.1, .008)
 for i in range(9): put(felt(392+22*i), 63.05+i*.17, .020, pan=-.5)
 for i in range(5): put(felt(294-6*i), 63.05+i*.42, .026, pan=.5)
 # 10. how do I get more doors
-put(room(2.6), 66.95, .008); put(cloth(.4), 67.0, .010); put(creak(.9, 180), 68.1, .014, pan=.4)
-put(room(5.8), 69.5, .005); put(moon(5.6, 247, 262), 69.6, .009); put(whoosh(.7), 69.8, .006); put(wood(260, .14), 70.55, .040); put(wood(300, .08), 70.78, .014)
+put(room(2.6), 66.95, .008); put(cloth(.4), 67.0, .006); put(creak(.7, 180), 69.0, .008, pan=.4)
+put(room(5.8), 69.5, .005); put(moon(5.6, 247, 262), 69.6, .009); put(whoosh(.7), 69.8, .006); put(wood(260, .14), 70.55, .034); put(wood(300, .08), 73.30, .016)
 put(blip(900, .08), 73.2, .008); put(paper(.3), 73.5, .020); put(rattle(.25), 74.0, .010); put(paper(.25), 74.45, .018); put(paper(.2), 74.6, .014)
 # 11. people; a new door
 put(room(2.7), 75.25, .010); put(cloth(.9), 75.9, .016)

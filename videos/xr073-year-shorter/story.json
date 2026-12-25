@@ -1,0 +1,156 @@
+{
+ "sha256": "c3201b5afbe1b81116fa9e6fa1d2266d862109d8be8b7932cca4ed1ad6bd4233",
+ "viewer": "independent blind viewer, 25/12/2026, stills and captions, no audio",
+ "told_back": "The older you are, the faster the last ten years seem to have gone, and nobody knows for sure why. 577 younger and older adults were scanned while watching the same 8 minutes of TV. Each time the brain shifts state, a door opens. Older brains opened fewer doors and each stayed open longer. Over a whole year, fewer doors may feel like less happened, so the year feels shorter. Not proven; one researcher suggests new things, new places and real time with other people.",
+ "tells_the_topic": 9,
+ "got_lost_at": [
+  12.5,
+  32.0,
+  60.8,
+  70.5
+ ],
+ "would_swipe_at": {
+  "second": 32.0,
+  "why": "the glass tower and the moon arrive as a second metaphor before the first is explained; second risk 11-17 s"
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "sees": "X-ray skull becomes woman; month doors on wooden cabinet fly open",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s02",
+   "sees": "last door DEC opens, all shelves empty",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s03",
+   "sees": "same woman, puzzled, holding gold ornament",
+   "explains": 5,
+   "belongs": true
+  },
+  {
+   "id": "s04",
+   "sees": "pan across the tree to boy and woman seen from behind",
+   "explains": 4,
+   "belongs": true
+  },
+  {
+   "id": "s05",
+   "sees": "ten numbered cabinets sweep open, close, then faster",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "s06",
+   "sees": "same woman again, talking and pointing",
+   "explains": 4,
+   "belongs": true
+  },
+  {
+   "id": "s07",
+   "sees": "closed cabinet; base turns to mint glass at the end",
+   "explains": 5,
+   "belongs": true
+  },
+  {
+   "id": "s08",
+   "sees": "scan line reveals her skull and brain with glowing patches",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s09",
+   "sees": "two toy scanners, both TVs show the same moonrise",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "s10",
+   "sees": "moon rises out of the TV into a glowing glass tower",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "s11",
+   "sees": "moon climbs; doors open as it passes",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "s12",
+   "sees": "younger tower many small doors, older tower few large ones",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "s13",
+   "sees": "woman smiling beside both towers, moons at the same height",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "s14",
+   "sees": "line joins both moons; equal vertical lines",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "s15",
+   "sees": "channel logo over woman hanging a gnome",
+   "explains": 2,
+   "belongs": false
+  },
+  {
+   "id": "s16",
+   "sees": "moon rises, mint bar merges doors into fewer",
+   "explains": 5,
+   "belongs": true
+  },
+  {
+   "id": "s17",
+   "sees": "light strips on the floor: nine versus five",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s18",
+   "sees": "woman beside tall tower, one door opening",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "s19",
+   "sees": "dashed bar hovering half outside the cabinet",
+   "explains": 4,
+   "belongs": true
+  },
+  {
+   "id": "s20",
+   "sees": "dashed outlines split compartment: gift opens, green hills",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "s21",
+   "sees": "woman laughing, hugging and swinging boy",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s22",
+   "sees": "top door opens onto golden sunrise",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "s23",
+   "sees": "hand fixes star on tree; cabinet glowing",
+   "explains": 5,
+   "belongs": true
+  }
+ ]
+}

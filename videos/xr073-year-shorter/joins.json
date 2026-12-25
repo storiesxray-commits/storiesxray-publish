@@ -1,0 +1,215 @@
+{
+ "spine": {
+  "person": "the mother in the plaid shirt",
+  "place": "her home at Christmas",
+  "series": "Coverr, one family",
+  "share": 0.85
+ },
+ "joins": [
+  {
+   "at": 2.55,
+   "link": "match_shape",
+   "carries": "cabinet with DEC still shut",
+   "score": 8.5,
+   "from": "s01",
+   "to": "s02"
+  },
+  {
+   "at": 4.6,
+   "link": "same_scene",
+   "carries": "back to her reaction",
+   "score": 7.5,
+   "from": "s02",
+   "to": "s03"
+  },
+  {
+   "at": 6.65,
+   "link": "same_scene",
+   "carries": "same home, the tree; new person",
+   "score": 6.5,
+   "from": "s03",
+   "to": "s04"
+  },
+  {
+   "at": 10.7,
+   "link": "light",
+   "carries": "focus pull, the tree lights stay as bokeh",
+   "score": 8.0,
+   "from": "s04",
+   "to": "s05"
+  },
+  {
+   "at": 17.0,
+   "link": "same_scene",
+   "carries": "back to her asking",
+   "score": 7.0,
+   "from": "s05",
+   "to": "s06"
+  },
+  {
+   "at": 19.9,
+   "link": "eyeline",
+   "carries": "her look, then the closed cabinet",
+   "score": 7.0,
+   "from": "s06",
+   "to": "s07"
+  },
+  {
+   "at": 23.3,
+   "link": "thread",
+   "carries": "mint scan line continues onto her",
+   "score": 8.5,
+   "from": "s07",
+   "to": "s08"
+  },
+  {
+   "at": 27.4,
+   "link": "match_shape",
+   "carries": "scanned skull repeats in the two scanners",
+   "score": 8.0,
+   "from": "s08",
+   "to": "s09"
+  },
+  {
+   "at": 31.95,
+   "link": "through",
+   "carries": "into the TV, same moon",
+   "score": 9.0,
+   "from": "s09",
+   "to": "s10"
+  },
+  {
+   "at": 35.2,
+   "link": "match_shape",
+   "carries": "cabinet and moon, glass to wood",
+   "score": 8.0,
+   "from": "s10",
+   "to": "s11"
+  },
+  {
+   "at": 38.85,
+   "link": "same_scene",
+   "carries": "pull out from one cabinet to two",
+   "score": 7.5,
+   "from": "s11",
+   "to": "s12a"
+  },
+  {
+   "at": 40.9,
+   "link": "same_scene",
+   "carries": "push in on Younger, moon continues",
+   "score": 8.0,
+   "from": "s12a",
+   "to": "s12b"
+  },
+  {
+   "at": 42.9,
+   "link": "same_scene",
+   "carries": "back to the pair",
+   "score": 7.5,
+   "from": "s12b",
+   "to": "s12c"
+  },
+  {
+   "at": 45.4,
+   "link": "same_scene",
+   "carries": "push in on Older, same open door",
+   "score": 8.0,
+   "from": "s12c",
+   "to": "s12d"
+  },
+  {
+   "at": 47.0,
+   "link": "match_motion",
+   "carries": "second door opening continues wide",
+   "score": 8.0,
+   "from": "s12d",
+   "to": "s12e"
+  },
+  {
+   "at": 47.95,
+   "link": "match_shape",
+   "carries": "the pair now sits on her table",
+   "score": 8.5,
+   "from": "s12e",
+   "to": "s13"
+  },
+  {
+   "at": 50.5,
+   "link": "thread",
+   "carries": "mint line between the moons",
+   "score": 8.5,
+   "from": "s13",
+   "to": "s14"
+  },
+  {
+   "at": 54.0,
+   "link": "contrast",
+   "carries": "deliberate break for the brand",
+   "score": 6.5,
+   "from": "s14",
+   "to": "s15"
+  },
+  {
+   "at": 58.55,
+   "link": "light",
+   "carries": "focus pull through the tree lights",
+   "score": 7.5,
+   "from": "s15",
+   "to": "s16"
+  },
+  {
+   "at": 62.2,
+   "link": "same_scene",
+   "carries": "one cabinet to two",
+   "score": 7.0,
+   "from": "s16",
+   "to": "s17"
+  },
+  {
+   "at": 66.95,
+   "link": "eyeline",
+   "carries": "cabinet back beside her",
+   "score": 7.0,
+   "from": "s17",
+   "to": "s18"
+  },
+  {
+   "at": 69.5,
+   "link": "match_motion",
+   "carries": "door opening continues in close-up",
+   "score": 9.0,
+   "from": "s18",
+   "to": "s19"
+  },
+  {
+   "at": 75.25,
+   "link": "contrast",
+   "carries": "real time with people becomes real",
+   "score": 7.5,
+   "from": "s19",
+   "to": "s21"
+  },
+  {
+   "at": 77.85,
+   "link": "contrast",
+   "carries": "hug back to cabinet, little carries",
+   "score": 6.0,
+   "from": "s21",
+   "to": "s22"
+  },
+  {
+   "at": 79.85,
+   "link": "match_shape",
+   "carries": "golden door and moon now by the tree",
+   "score": 8.5,
+   "from": "s22",
+   "to": "s23"
+  }
+ ],
+ "one_film": {
+  "score": 8.6,
+  "by": "independent visual reviewer, final file, 25/12/2026",
+  "note": "One woman, one home, one object that carries the explanation; loses points for foggy table composites and the plain return at 77.85"
+ }
+}

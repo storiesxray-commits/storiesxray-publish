@@ -10,9 +10,9 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "IN PRODUCTION 25/12 (H22): final render, qa and independent reviews pending",
+ "hold_reason": "NOT PASSED 25/12/2026 18:30. Finished film, independent visual review 8.4 (no blocking defect), joins 8.6, topic told back 9/10. Blocked by: opening 6/10 (need 9 and above every later shot); 11 shots explain their phrase below 7 (s03 s04 s05 s06 s07 s10 s15 s16 s18 s19 s23); 6.5 s without a cut in s05. Next: new opening (she looks AT the calendar, 12 doors slam in under 1 s, X-ray on the last bang), see PRODUCTION.md",
  "title": "Wasn't it JUST December? Why years feel shorter",
- "thumb_time": 1.0,
+ "thumb_time": 0.0,
  "experiment": {
   "engine": "hyperframes",
   "engine_note": "Our own walnut calendar tower and paper moon (engine/tower, three.js) on the same table as real family takes (Coverr); X-ray head from engine/head",
@@ -94,6 +94,7 @@
   "janssen",
   "geerligs",
   "acta",
+  "coverr",
   "timeflies",
   "newyear",
   "newyearseve",
@@ -153,17 +154,17 @@
   ]
  },
  "thumbnail": {
-  "time": 1.0,
+  "time": 0.0,
   "zoom": 1.0,
   "focus": [
    0.5,
    0.5
   ],
   "protect": [
-   20,
-   560,
-   1060,
-   1500
+   60,
+   500,
+   1040,
+   1080
   ],
   "circle": false,
   "rays": false,
@@ -171,11 +172,14 @@
   "glow": false,
   "font": "anton",
   "tilt": 0,
-  "text_y": 1560,
+  "text_y": 1150,
   "band": 0,
   "lines": [
    {
-    "text": "ALREADY?!"
+    "text": "ALREADY"
+   },
+   {
+    "text": "DECEMBER?"
    }
   ],
   "variants": [
@@ -188,8 +192,7 @@
      {
       "text": "IT GO?"
      }
-    ],
-    "text_y": 1480
+    ]
    },
    {
     "font": "space-grotesk"
@@ -198,7 +201,7 @@
   "pick": 0,
   "saturation": 1.08,
   "contrast": 1.05,
-  "design_note": "Element: her face and the months flying open by themselves"
+  "design_note": "Element: an X-ray skull watching the year empty itself"
  },
  "brand_sting": {
   "at": 54.08,

@@ -1,7 +1,26 @@
-{"candidates":[
-{"frame0":"her real face looking up, mouth open, behind the calendar tower that is emptying itself","contradiction_seen":"empty months, but she does not seem to look at them; reads as a pretty clip","score":5.0},
-{"frame0":"the calendar alone: only DEC is shut, every other month open and empty","contradiction_seen":"the year is gone; clear, but there is nobody in it","score":6.0},
-{"frame0":"her head as a glowing X-ray skull beside the emptying calendar","contradiction_seen":"a skull watching a year empty itself","score":6.5}],
-"chosen":2,"strongest_later_shot":{"shot":"s08: skull and brain inside her profile","score":6.0},
-"scored_by":"fourth of four independent reviewers who did not make the video (25/12/2026), stills at 270 px, no sound; earlier rounds gave the previous openings 5, 6 and 6",
-"why":"It beats every other opening and every later shot, but no reviewer gave it the 9 the rule asks for. All four said 'this box' was unclear: after this test the line was recorded again as 'Wasn't it JUST December?'"}
+{
+ "candidates": [
+  {
+   "frame0": "her real face looking up, mouth open, behind the calendar tower that is emptying itself",
+   "contradiction_seen": "empty months, but she does not seem to look at them; reads as a pretty clip",
+   "score": 5.0
+  },
+  {
+   "frame0": "the calendar alone: only DEC is shut, every other month open and empty",
+   "contradiction_seen": "the year is gone; clear, but there is nobody in it",
+   "score": 6.0
+  },
+  {
+   "frame0": "her head as a glowing X-ray skull beside the emptying calendar",
+   "contradiction_seen": "a skull watching a year empty itself",
+   "score": 6.0
+  }
+ ],
+ "chosen": 2,
+ "strongest_later_shot": {
+  "shot": "s08: scan of her head, the brain lights up",
+  "score": 6.5
+ },
+ "scored_by": "fifth independent reviewer, on the final film with the new first line (25/12/2026), stills, no sound; earlier rounds gave 5, 6, 6 and 6.5",
+ "why": "NOT PASSED. The skull reads at once but is gone at 0.9 s, she looks away from the calendar and only two doors open between 1 and 2.5 s. Proposed next opening: her shocked face looking AT the calendar, twelve doors slam open in under a second, JAN to DEC, last bang on 'December?', and the X-ray saved for that hit."
+}
