@@ -57,7 +57,9 @@ def measure(path):
     k = max(1, int(fps * 0.5)); sm = np.convolve(d, np.ones(k) / k, "same")
     peaks = [t[i] for i in range(1, len(sm) - 1) if sm[i] > sm[i - 1] and sm[i] >= sm[i + 1] and sm[i] > np.median(sm) * 1.6]
     ev = sorted(set([round(x, 1) for x in list(cuts) + peaks]))
-    merged = [e for i, e in enumerate(ev) if i == 0 or e - ev[i - 1] > 0.4]
+    merged = []
+    for e in ev:   # events closer than 0.4 s count once, measured from the last one KEPT (comparing with the previous raw event made a busy stretch, e.g. a beating heart, look empty)
+        if not merged or e - merged[-1] > 0.4: merged.append(e)
     gaps = np.diff([0.0] + merged + [pr["dur"]])
     # blockiness proxy: energy on 8-px block borders vs inside (higher = more visible compression blocks)
     dx = np.mean([np.abs(np.diff(g, axis=1)).mean(axis=0) for g in stream(path, "select='not(mod(n\\,15))',format=gray", pr["w"], pr["h"])], axis=0); block = float(dx[7::8].mean() / max(1e-6, dx.mean()))

@@ -35,7 +35,7 @@
       const inn = (t, a) => a.some(([p, q]) => t >= p && t < q), CUT = (window.SHOTS || []).map((x) => x.start).filter((x) => x > 0);
       // tubes, the brain of light and the fifty-nine: their upper part is dark and empty, the caption goes there
       const TOP = [[27.9, 31.55], [38.75, 42.24], [85.4, 92.12], [94.15, 97.46]];
-      X.captions2({ seed: "xr061-piece-of-you", size: 90, chars: 19, lockPos: true, cuts: CUT, split: [30.5, 31.6, 66.95], pos: (t) => (inn(t, TOP) ? "top" : "bottom"),
+      X.captions2({ seed: "xr061-piece-of-you", size: 90, chars: 19, lockPos: true, cuts: CUT, split: [21.8, 30.5, 31.6, 66.95], pos: (t) => (inn(t, TOP) ? "top" : "bottom"),
         show: { "twenty-seven": "27", eight: "8", Six: "6", "fifty-nine": "59", "Sixty-three": "63%", percent: "" },
         keys: ["you", "never", "actual", "placenta", "wall", "slip", "stay", "y", "chromosome", "strangers", "tolerate", "truce", "heart", "wound", "opposite", "nobody", "sons", "both", "still", "her", "mind"],
         big: ["63%", "inside"], prev: { line: "scale", key: "pop", big: "grow", num: "count" }, fx: { eight: { num: "pop" }, "1996": { num: "drop" }, inside: { big: "slam" } } });

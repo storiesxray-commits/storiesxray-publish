@@ -23,11 +23,14 @@
     <div id="root" data-composition-id="main" data-start="0" data-duration="115.8" data-width="1080" data-height="1920" data-motion-blur="off">
       <video id="vs01" class="clip" data-start="0" data-duration="2.55" data-track-index="0" src="assets/s01.mp4" muted playsinline></video>
       <video id="vs02" class="clip" data-start="2.55" data-duration="4.55" data-track-index="0" src="assets/s02.mp4" muted playsinline></video>
-      <video id="vs03" class="clip" data-start="7.1" data-duration="3.85" data-track-index="0" src="assets/s03.mp4" muted playsinline></video>
+      <video id="vs03" class="clip" data-start="7.1" data-duration="2.54" data-track-index="0" src="assets/s03.mp4" muted playsinline></video>
+      <video id="vs03b" class="clip" data-start="9.64" data-duration="1.31" data-track-index="0" src="assets/s03b.mp4" muted playsinline></video>
       <video id="vs04" class="clip" data-start="10.95" data-duration="2.8" data-track-index="0" src="assets/s04.mp4" muted playsinline></video>
       <video id="vs05r" class="clip" data-start="13.75" data-duration="2.7" data-track-index="0" src="assets/s05r.mp4" muted playsinline></video>
       <video id="vs05" class="clip" data-start="16.45" data-duration="2.3" data-track-index="0" src="assets/s05.mp4" muted playsinline></video>
-      <video id="vs06" class="clip" data-start="18.75" data-duration="4.2" data-track-index="0" src="assets/s06.mp4" muted playsinline></video>
+      <video id="vs06" class="clip" data-start="18.75" data-duration="2.11" data-track-index="0" src="assets/s06.mp4" muted playsinline></video>
+      <video id="vs06b" class="clip" data-start="20.86" data-duration="1.0" data-track-index="0" src="assets/s06b.mp4" muted playsinline></video>
+      <video id="vs06c" class="clip" data-start="21.86" data-duration="1.09" data-track-index="0" src="assets/s06c.mp4" muted playsinline></video>
       <video id="vs07" class="clip" data-start="22.95" data-duration="3.5" data-track-index="0" src="assets/s07.mp4" muted playsinline></video>
       <video id="vs08" class="clip" data-start="26.45" data-duration="1.5" data-track-index="0" src="assets/s08.mp4" muted playsinline></video>
       <video id="vs09" class="clip" data-start="27.95" data-duration="3.63" data-track-index="0" src="assets/s09.mp4" muted playsinline></video>
@@ -73,7 +76,7 @@
       const inn = (t, a) => a.some(([p, q]) => t >= p && t < q), CUT = (window.SHOTS || []).map((x) => x.start).filter((x) => x > 0);
       // tubes, the brain of light and the fifty-nine: their upper part is dark and empty, the caption goes there
       const TOP = [[27.9, 31.55], [38.75, 42.24], [85.4, 92.12], [94.15, 97.46]];
-      X.captions2({ seed: "xr061-piece-of-you", size: 90, chars: 19, lockPos: true, cuts: CUT, split: [30.5, 31.6, 66.95], pos: (t) => (inn(t, TOP) ? "top" : "bottom"),
+      X.captions2({ seed: "xr061-piece-of-you", size: 90, chars: 19, lockPos: true, cuts: CUT, split: [21.8, 30.5, 31.6, 66.95], pos: (t) => (inn(t, TOP) ? "top" : "bottom"),
         show: { "twenty-seven": "27", eight: "8", Six: "6", "fifty-nine": "59", "Sixty-three": "63%", percent: "" },
         keys: ["you", "never", "actual", "placenta", "wall", "slip", "stay", "y", "chromosome", "strangers", "tolerate", "truce", "heart", "wound", "opposite", "nobody", "sons", "both", "still", "her", "mind"],
         big: ["63%", "inside"], prev: { line: "scale", key: "pop", big: "grow", num: "count" }, fx: { eight: { num: "pop" }, "1996": { num: "drop" }, inside: { big: "slam" } } });

@@ -54,7 +54,7 @@ def s10b(t):   # threads packed like wet wool; on "Y" (.. s) one short thread co
     k=io(0,3.4,t); cam=mix((.5,-.3,-6.4),(-.25,.15,-4.4),k); foc=np.linalg.norm(cam-y); return fr(1,t,cam,mix((.2,-.3,1.5),(0,.08,0),io(.2,2.2,t)),.80,.10,float(foc),0,.12+.88*on_,prims=pr)
 # ---- brains of light
 def s27(t):   # hills at night seen from below, then we understand
-    k=io(0,3.6,t); an=mix(-.95,-.42,k); d=mix(2.75,4.9,k); return fr(2,t,(np.sin(an)*d,mix(-.55,.55,k),-np.cos(an)*d),(mix(.35,0,k),mix(.62,-.05,k),0),.70,.02+.05*(1-k),float(d-1.1),0,0)
+    k=.84*io(0,3.6,t)+.16*np.clip(t/3.6,0,1); an=mix(-.95,-.42,k); d=mix(2.75,4.9,k); return fr(2,t,(np.sin(an)*d,mix(-.55,.55,k),-np.cos(an)*d),(mix(.35,0,k),mix(.62,-.05,k),0),.70,.02+.05*(1-k),float(d-1.1),0,0)
 SH_=0
 def s28t(t): a=t; return fr(2,0,(np.sin(a)*8.,1.5,-np.cos(a)*8.),(0,-.12,0),.62,0,8,0,t>9)
 def turn(i,n=216): a=i/n*6.283185; return fr(2,0,(np.sin(a)*6.2,1.3,-np.cos(a)*6.2),(0,-.12,0),.50,0,6.2,0,0)
@@ -71,9 +71,9 @@ def nerve(t):   # between nerve fibres, like roots at night
 SH=dict(s21=(s21,3.25),s22=(s22,2.95),s24=(s24,3.8),s10b=(s10b,3.75),s27=(s27,3.55),s31=(nerve,2.3),tt=(s28t,1))
 def tube(t,cam,aim,fov,lens,foc,sl,gw): return f([t,*cam,*aim,fov,lens,foc,sl,*gw])+'\n'
 def s09(t):   # slide along the glass while the last one settles; ends on exactly eight ("eight" = 3.0)
-    k=io(-.45,3.1,t)*.86+.14*np.clip(t/4.7,0,1); cam=mix((-4.6,1.9,-4.4),(-.45,4.5,-15.9),k); aim=mix((-2.0,1.75,.4),(-.02,2.15,.6),k); return tube(t,cam,aim,mix(.74,.82,k),.05,np.linalg.norm(cam-np.array([-1.5+1.5*k,1.8,.3])),.42*np.exp(-t*1.1)*np.sin(t*7.5),[0]*8)
+    k=io(-.45,3.9,t)*.82+.18*np.clip(t/3.9,0,1.2); cam=mix((-4.6,1.9,-4.4),(-.45,4.5,-15.9),k); aim=mix((-2.0,1.75,.4),(-.02,2.15,.6),k); return tube(t,cam,aim,mix(.74,.82,k),.05,np.linalg.norm(cam-np.array([-1.5+1.5*k,1.8,.3])),.42*np.exp(-t*1.1)*np.sin(t*7.5),[0]*8)
 def s12(t):   # one after another, exactly six (0.55 .. 1.9); two stay dark
-    k=io(0,3.4,t); o=[.62,1.5,None,.84,1.72,1.06,None,1.28]; g=[0 if a is None else ss(a,a+.42,t)*(1+.10*np.sin(t*2.6+i)) for i,a in enumerate(o)]; cam=mix((-.45,4.5,-15.6),(-.75,4.4,-14.9),k); return tube(t+4,cam,(-.02,2.15,.6),.82,.05,float(np.linalg.norm(cam-np.array([0,1.8,.7]))),0,g)
+    k=.70*io(0,3.4,t)+.30*np.clip(t/3.4,0,1.1); o=[.62,1.5,None,.84,1.72,1.06,None,1.28]; g=[0 if a is None else ss(a,a+.42,t)*(1+.10*np.sin(t*2.6+i)) for i,a in enumerate(o)]; cam=mix((-.45,4.5,-15.6),(-.75,4.4,-14.9),k); return tube(t+4,cam,(-.02,2.15,.6),.82,.05,float(np.linalg.norm(cam-np.array([0,1.8,.7]))),0,g)
 SH.update(s09=(s09,4.75),s12=(s12,3.55))
 def run(n,ts=None):
     alpha=n=='turn'; w=int(arg('--w','720')) if not alpha else 480; h=w*16//9 if not alpha else 480; spp=arg('--spp','4')

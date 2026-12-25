@@ -4,6 +4,7 @@ from scipy.spatial import cKDTree
 W0=sys.argv[1]; arg=lambda k,d:(sys.argv[sys.argv.index(k)+1] if k in sys.argv else d); FPS=30
 ss=lambda a,b,x:(lambda q:q*q*(3-2*q))(np.clip((x-a)/(b-a),0,1)); io=lambda a,b,x:(lambda q:q*q*q*(q*(q*6-15)+10))(np.clip((x-a)/(b-a),0,1)); mix=lambda a,b,k:np.array(a,float)*(1-k)+np.array(b,float)*k
 rng=np.random.default_rng(11)
+CLOSE=None   # (field of view factor, how much the aim goes to the first glowing cell): a close-up of the same instant
 PASS=None; KEEP=None   # set by run(): the cells that are never in the way during the whole shot
 def key(t,K):   # smooth path through (t,value) keys (Catmull-Rom on time, no stops at the keys)
     T=np.array([k[0] for k in K],float); Y=np.array([np.atleast_1d(k[1]) for k in K],float)
@@ -30,6 +31,7 @@ def lift(red,fl): P=red[0]; low=P[:,1]<fl+.5; P[low,1]=fl+4.2+np.abs(P[low,0])*.
 def push(P,c,R,ax=None):   # the crowd flows round a body instead of crossing it
     d=P-np.array(c); r=np.linalg.norm(d,axis=1)+1e-6; return np.array(c)+d*((r**3+R**3)**(1/3)/r)[:,None]
 def frame(t,cam,aim,fov,lens,foc,fog,warm,red,glow=(),guard=(),mode=0,gap=0,gy=0,gz=0,near=1.6,clear=(),amb=6.5):
+    if CLOSE: fov*=CLOSE[0]; aim=np.array(aim)*(1-CLOSE[1])+np.array(glow[0][:3])*CLOSE[1]
     P,X,R,V=red; c=np.array(cam,float); w_=(np.array(aim)-c)/np.linalg.norm(np.array(aim)-c); k=(np.linalg.norm(P-c,axis=1)>near)&(((P-c)@w_>near*.6)|((P-c)@w_<-1.5))
     for g,wd in clear:   # keep the line of sight to what matters open
         d=np.array(g)-c; L=np.linalg.norm(d); d/=L; q=P-c; z=q@d; off=np.linalg.norm(q-z[:,None]*d,axis=1); k&=~((z>0)&(z<L-.6)&(off<wd*z/L+.75))
@@ -55,6 +57,10 @@ def s03(t):   # a few of his cells: one of them comes into focus and a red cell 
     nud=np.array([g0[0]+3.2-1.15*ss(1.6,3.0,t)+.35*ss(3.0,3.8,t),g0[1]-1.0-.25*ss(3.0,3.8,t),g0[2]-.7]); red=(np.vstack([P,nud]),np.vstack([red[1],(np.cos(t*1.1),.55,np.sin(t*1.1))]),np.append(red[2],1.),np.vstack([red[3],(0,0,.02)]))
     st=1+.10*np.exp(-((t-3.05)/.28)**2)*np.cos((t-3.05)*7); foc=float(key(t,[(0,12.),(1.7,9.),(2.7,np.linalg.norm(g0-cam)),(3.9,np.linalg.norm(g0-cam))])[0]); fo=np.linalg.norm(g0-cam)
     aim=mix((0,.3,z+9),g0,.75*ss(.4,2.8,t)); return frame(t,cam,aim,.86-.16*io(.8,3.6,t),.13,mix(11,fo,ss(1.7,2.7,t)),.030,.35,red,[G(g0,1.35,1.0,0,.5*t,col=0,st=st,ax=(1,-.3,0)),G(g1,1.25,.9,0,t),G(g2,1.25,.9,0,t+2)],clear=[(g0,1.5)],near=4.6)
+def s03b(u):   # "Actual cells.": hard cut close to it
+    global CLOSE; CLOSE=(.74,1.); o=s03(2.54+u); CLOSE=None; return o
+def s06b(u):   # "A few": inside the gap with it, long and thin
+    global CLOSE; CLOSE=(.52,.9); o=s06(2.11+u); CLOSE=None; return o
 def s08(t):   # one catches on the wall while everything else goes by
     red=vessel(t,9.,0,.72); cat=ss(.15,.75,t); y=mix(-5.6,-7.45,cat); z=9.+5.0*(t-.0)*(1-cat)+3.6*cat*.55+.9*(1-np.exp(-max(t-.5,0)*3)); g=np.array([.5,float(y),float(z)]); flat=1-.36*ss(.45,.95,t)+.05*np.exp(-((t-.8)/.12)**2)
     G2=[G((-2.6+i*2.1,-1.2+1.4*np.sin(i*2.),-6+i*7.+12.*t),1.2,.85,0,t+i,vel=(0,0,.2)) for i in range(4)]; P=push(red[0],g,2.4)
@@ -107,7 +113,7 @@ def s10a(t):   # still blood: red cells part, a pale cell with its nucleus, we f
     red=vessel(t+9,.5,0,.85); m=np.array([.1,.1,8.4]); P=push(red[0],m,2.2+1.2*ss(0,1.2,t)); k=io(0,1.9,t); z=mix(0,6.75,k); cam=(.5*(1-k)+.02,.35*(1-k)+.12,float(z)); return frame(t,cam,m,.80,.09*(1-.8*k),float(np.linalg.norm(m-np.array(cam))),.030,.35,(P,*red[1:]),[G(m,1.6,.9,0,.25*t)],clear=[(m,1.8)],near=1.5)
 def membrane(t):   # one big glowing cell, empty inside: a real take lives in it (s18, s31)
     red=vessel(t+3,2.6,0,.75); m=np.array([0,.35,8.]); P=push(red[0],m,4.0); return frame(t,(.0,.35,0),m,.80,.10,8.,.030,.35,(P,*red[1:]),[G(m,2.0,.55,0,.2*t)],clear=[(m,2.3)])
-SH=dict(s03=(s03,3.95),s05=(s05,2.95),s06=(s06,4.3),s08=(s08,1.6),s10a=(s10a,1.9),s16=(s16,4.3),s16b=(s16b,2.25),s17=(s17,3.25),s18=(membrane,2.95),s33=(s33,2.2))
+SH=dict(s03=(s03,3.95),s03b=(s03b,1.4),s06b=(s06b,1.1),s05=(s05,2.95),s06=(s06,4.3),s08=(s08,1.6),s10a=(s10a,1.9),s16=(s16,4.3),s16b=(s16b,2.25),s17=(s17,3.25),s18=(membrane,2.95),s33=(s33,2.2))
 def run(n,ts=None):
     f,d=SH[n]; w=int(arg('--w','720')); h=w*16//9; spp=arg('--spp','6'); T=ts or list(np.arange(int(round(d*FPS)))/FPS); p=subprocess.Popen([f'{W0}/blood',str(w),str(h),spp],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
     global PASS,KEEP; PASS=[]; KEEP=None; [f(float(t)) for t in np.arange(0,d+.05,.1)]; KEEP=np.all(PASS,axis=0); PASS=None; print(n,'cells kept',KEEP.sum(),'of',len(KEEP),flush=True)
