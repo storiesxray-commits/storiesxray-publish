@@ -1087,14 +1087,14 @@
   "14_explanation_clarity": "pass",
   "15_educational_depth": "pass",
   "16_payoff": "pass",
-  "17_audiovisual": "pending",
-  "18_sound": "pending",
-  "19_sync": "pending",
+  "17_audiovisual": "pass",
+  "18_sound": "pass",
+  "19_sync": "pass",
   "20_visual_originality": "pass",
   "21_rights": "pass",
-  "22_technical": "pending",
+  "22_technical": "pass",
   "23_identity": "pass",
-  "24_final_editorial": "pending"
+  "24_final_editorial": "pass"
  },
  "opening_test": {
   "candidates": [

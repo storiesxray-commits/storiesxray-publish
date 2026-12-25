@@ -1,0 +1,53 @@
+{
+  "content_id": "xr-066",
+  "repo_id": "xr066-happy-tears",
+  "sha256": "6ff404e10d565bc2b188db3cab90c35a27f40e9f8d881a9b5c23045295fce7f9",
+  "file_size_bytes": 89019923,
+  "duration_seconds": 101.733,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 60.0,
+  "video_bit_rate": 6860288,
+  "faststart": true,
+  "title_youtube": "happy tears might mean one word: stay",
+  "description_youtube": "Happy tears can look exactly like sad ones, which is why someone always asks if you're okay.\n\nWhen people think back to a happy cry, they say they felt really happy and barely sad. So two psychologists tried something with photos of tennis wins. Tell people the player wanted to keep going and they point at the one roaring. Tell them he wanted to stop for a second and they point at the one about to cry.\n\nNot everyone agrees, by the way. Some researchers think there's a bit of missing-you in there too.\n\nThe hugs, the phone call and the tennis player are real clips from Coverr, and the face at the start is from Mixkit. We built the marble table, the drops and the light inside people for this video.\n\nSources:\nhttps://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf\nhttps://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning\nhttps://www.psychologicalscience.org/journals/psychological-science/0956797614561044/\n\n#happytears #emotions #psychology #family",
+  "caption_instagram": "Finish this one: “I wasn’t sad, but I cried when…”\n\nAirports count. So do songs, other people’s weddings and dogs waiting by the door.\n\nPeople who look back at a happy cry say they barely felt sad at all. The face just looks that way. Maybe it means “hold on, let me stay in this for a second.”\n\nWhat was yours? 🥲\n\n#happytears #emotions #psychology",
+  "tags": [
+    "happy tears",
+    "why do we cry when we are happy",
+    "tears of joy",
+    "crying at weddings",
+    "crying when happy",
+    "psychology of crying",
+    "dimorphous expressions",
+    "Oriana Aragon study",
+    "X-Ray Everyday",
+    "why do I cry at reunions"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Aragón & Bargh (2017), Cognition and Emotion: happy people who yell are read as wanting to go, happy people who cry as wanting to pause (68 of 73 and 67 of 74 matched the photo)",
+      "url": "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf"
+    },
+    {
+      "title": "Ad Vingerhoets in The Psychologist (BPS, 2016): happy events also bring up harder feelings, like how much you missed someone",
+      "url": "https://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning"
+    },
+    {
+      "title": "Aragón et al. (2015), Psychological Science: intense joy often shows up as expressions we keep for negative feelings",
+      "url": "https://www.psychologicalscience.org/journals/psychological-science/0956797614561044/"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "18:31",
+  "checks_failed": [
+    "qa_failed:xr3:opening_too_weak:8.4(need 9)"
+  ]
+}

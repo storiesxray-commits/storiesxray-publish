@@ -158,15 +158,15 @@
    150,
    120,
    980,
-   1330
+   1290
   ],
   "circle": false,
   "rays": false,
   "badge": false,
   "glow": false,
-  "font": "anton",
+  "font": "space-grotesk",
   "tilt": 0,
-  "text_y": 1420,
+  "text_y": 1400,
   "band": 0,
   "lines": [
    {
@@ -174,7 +174,23 @@
    }
   ],
   "variants": [
-   {}
+   {},
+   {
+    "lines": [
+     {
+      "text": "HAPPY TEARS?",
+      "color": "#86E8DB"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "text": "NOT SAD"
+     }
+    ],
+    "font": "anton"
+   }
   ],
   "pick": 0,
   "saturation": 1.08,
