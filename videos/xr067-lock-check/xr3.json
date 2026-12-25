@@ -281,13 +281,13 @@
   {
    "t0": 2.55,
    "t1": 5.4,
-   "sees": "the key is gone; we lean in to her eyes",
+   "sees": "we lean in to her eyes; the mint line shows the bolt again, still locked, a little softer",
    "hears": "I think. Hold on.",
    "understands": "she doubts her own answer",
    "open_question": "why doubt what just happened?",
    "new_info": "she doubts her own answer",
    "emotion": "doubt",
-   "visual_aid": "the key is gone; we lean in to her eyes",
+   "visual_aid": "we lean in to her eyes; the mint line shows the bolt again, still locked, a little softer",
    "device": "our lock, wax and tunnel; her through the keyhole",
    "exit_risk": "low",
    "reward": "she doubts her own answer"
@@ -295,13 +295,13 @@
   {
    "t0": 5.4,
    "t1": 8.05,
-   "sees": "the key comes back to check",
+   "sees": "the key comes back to check and the X-ray of the bolt goes blurry",
    "hears": "Careful. Checking can make you LESS sure.",
    "understands": "checking can hurt",
    "open_question": "how?",
    "new_info": "checking can hurt",
    "emotion": "alarm",
-   "visual_aid": "the key comes back to check",
+   "visual_aid": "the key comes back to check and the X-ray of the bolt goes blurry",
    "device": "our lock, wax and tunnel; her through the keyhole",
    "exit_risk": "low",
    "reward": "checking can hurt"
@@ -407,13 +407,13 @@
   {
    "t0": 25.32,
    "t1": 28.0,
-   "sees": "she looks at us as the door starts to close",
+   "sees": "one more X-ray and the lock is only fog; the door starts to close",
    "hears": "So going back wears it out. Then why",
    "understands": "she understands",
    "open_question": "why is the first one missing?",
    "new_info": "she understands",
    "emotion": "insight",
-   "visual_aid": "she looks at us as the door starts to close",
+   "visual_aid": "one more X-ray and the lock is only fog; the door starts to close",
    "device": "our lock, wax and tunnel; her through the keyhole",
    "exit_risk": "low",
    "reward": "she understands"

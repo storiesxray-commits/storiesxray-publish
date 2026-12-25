@@ -33,7 +33,7 @@ def curve(img, gam, foot=None):
 HER, OUTW, FIRE = "woman-leaving-the-house-5furkonqu1", "woman-leaving-house-with-suitcase-t1lrgumuga", "lighting-up-the-stove-aifxrclsfa"
 def turn(t, a, d=.5): return e(a, a + d, t)
 def kh(t, img, face, key=None, push=0, px=.9, gain=1.25, ty=-.92, ray=None):
-    """push = how much closer than 8.6 the lens is; the world outside keeps its size, so it moves with real depth. ray = (line, throw, lift)"""
+    """push = how much closer than 8.6 the lens is; the world outside keeps its size, so it moves with real depth. ray = (how far down the mint line is 0..1, bolt, levers, blur)"""
     d = 8.6 - push; cam = (.10 * np.sin(t * .9) + .05 * np.sin(t * 1.7 + 1), .16 + .06 * np.sin(t * .7 + 2), d); tgt = (cam[0] * .3, ty + .5 * push / 2.4, 0)
     o = x.keyhole(img, W, H, face=face, key=key, px=px * 14.1 / (d + 5.5), gain=gain, spp=SPP, cam=cam, tgt=tgt, foc=d)
     return (xr.on_lock(o, cam, tgt, *ray) if ray else o), 1.15, .35
@@ -57,6 +57,13 @@ def pressing(t, times, hist, off, top=3.1, dep=.42):
             far = (4.2 if t < a else 9.5) if i == 0 else 9.5 if (i == 1 and t < a) or (last and t >= a) else .9
             return h, (Kx, Ky + far * (1 - k), z, -Kr, 7 * (1 - k))
     return hist[len(times)], None
+def sweep(t, a, b, d=.7): return e(a, a + d, t) * (1 - e(b - d, b, t))
+R2, R3, R4 = wd(1, 3) - .42, wd(2, 1) + .30, wd(7, 1) + .35      # she looks again and again at the same bolt, and it is less clear each time
+def back(t): return sweep(t, R2 - .25, R3 + 2.05, .9) + sweep(t, R4 - .25, R4 + 2.2, .9)      # the lens steps back to see the whole lock
+def look(t):
+    if t < 2.2: return .001 + sweep(t, -.32, 2.15, .8), e(.45, .72, t), e(.30, .6, t) * (1 - e(.66, .9, t)), 0
+    if t < R3 - .02: return sweep(t, R2, R2 + 1.75, .6), 1, 0, .045
+    return sweep(t, R3, R3 + 1.75, .6), 1, 0, .045 + .22 * e(wd(2, 4), wd(2, 5) + .5, t)
 def wx(h, key, cam, tgt=(0, -.3, 0), light=1., lp=None, ex=1.0, ray=None): o = x.frame(h, W, H, cam=cam, tgt=tgt, key=key, spp=SPP, ns=NS, q=IQ, light=light, lp=lp); return (xr.on_wax(o, cam, tgt, **ray) if ray else o), ex, .5
 def tunnel(t, a, b):
     """the keyway is a railway tunnel. The driver points, says it, the signal answers; then 20 red lamps = the mistakes, 17 go out"""
@@ -71,14 +78,14 @@ def frame(t):
     n = max(i for i, c in enumerate(CUT[:-1]) if t >= c - 1e-6); a, b = CUT[n], CUT[n + 1]; u = (t - a) / (b - a)
     if n == 0:   # one long look: the key comes, turns, leaves; she doubts; the key comes back
         def visit(t0, t1): return (1.45 * turn(t, t0 + .75, .55) * (1 - turn(t, t1 - .95, .4)), -7.2 + 7.9 * e(t0, t0 + .8, t) - 7.9 * e(t1 - .6, t1, t)) if t0 <= t <= t1 else None
-        k = visit(-.42, 2.7) or visit(wd(2, 1) - .55, S[2]["words"][-1]["e"] + .55); return kh(t, take(HER, 6.2 + t * .70), (925 - 45 * e(0, 4.5, t), 462 - 12 * e(0, 3, t)), k, push=-2.1 * (1 - e(.9, 2.6, t)) + 1.5 * e(S[3]["words"][0]["s"] - .3, b, t), ty=-.92 + .95 * (1 - e(.9, 2.6, t)),
-            ray=(4.6 - 8.4 * e(-.25, .55, t) + 11 * e(1.45, 2.15, t), e(.45, .72, t), e(.30, .6, t) * (1 - e(.66, .9, t))) if t < 2.2 else None)
+        k = visit(-.42, 2.7) or visit(wd(2, 1) - .55, S[2]["words"][-1]["e"] + .55); return kh(t, take(HER, 6.2 + t * .70), (925 - 45 * e(0, 4.5, t), 462 - 12 * e(0, 3, t)), k, push=-2.1 * (1 - e(.9, 2.6, t)) - 2.0 * back(t) + 1.5 * e(S[3]["words"][0]["s"] - .3, b, t), ty=-.92 + .95 * (1 - e(.9, 2.6, t)) + .9 * back(t),
+            ray=look(t))
     if n == 1:
         h, k = pressing(t, [P1] + PR, HIST, OFF); c = mixv((.4, -11.9, 18.0), (.2, -12.1, 16.4), e(a, b, t)); s0 = wd(4, 14) + .10; return wx(h, k, c, (.35, -1.75 - .3 * e(P1, b, t), 0), ray=dict(prints=[(0, 0, 0, 1)], line=7 - 14.5 * e(s0, s0 + .75, t), alpha=1 - e(s0 + .75, s0 + 1.15, t)) if s0 < t < s0 + 1.2 else None)
     if n == 2: return kh(t, curve(take(FIRE, 3.25 + (t - wd(6, 5))), 1.0, (660, 800)), (895, 520), None, px=.70, gain=1.5, push=.9 * u)
     if n == 3: k = e(a, b, t); return wx(WORN, None, mixv((2.2, -10.5, 10.5), (-.4, -9.2, 6.4), k), mixv((.5, -.4, 0), (1.0, -3.3, 0), k), light=1 - .35 * e(wd(6, -3) if False else S[6]["words"][-4]["s"], b, t), lp=(7.5 - 3 * k, 9.5, 5.2 - 1.5 * k),
             ray=dict(prints=[(*q, .75 * e(BL + .22 * i, BL + .22 * i + .25, t)) for i, q in enumerate(OFF)], alpha=1 - .0 * k, wd=.022) if t > BL else None)
-    if n == 4: return kh(t, take(HER, 12.7 + (t - a) * .60), (850 - 40 * e(a + 1.5, b, t), 480 + 60 * e(a + 1.5, b, t)), None, push=.9 * u)
+    if n == 4: return kh(t, take(HER, 12.7 + (t - a) * .60), (850 - 40 * e(a + 1.5, b, t), 480 + 60 * e(a + 1.5, b, t)), None, push=.9 * u - 2.0 * back(t), ty=-.92 + .9 * back(t), ray=(sweep(t, R4, R4 + 1.9, .65), 1, 0, .30 + .5 * e(R4 + .5, R4 + 1.5, t)))
     if n == 5: k = e(a, b, t); s = e(wd(8, 7), wd(8, 7) + 1.1, t); return wx(F0, (.2, .4, 2.5 + .25 * np.sin(t * 2.1), -8 + 70 * s - 70 * e(wd(8, 9), b, t), 5), mixv((.2, -10, 13), (-.6, -12.8, 16), k), (0, -1.3, .6 * (1 - k)))
     if n == 6: return kh(t, take(OUTW, 9.2 + (t - a) * 1.0), (1000, 520), None, push=2.1 * e(a, b, t), px=.95, gain=1.35)
     if n == 7: return tunnel(t, a, b)
@@ -87,7 +94,7 @@ def frame(t):
         if t < PT: k = e(a - .3, PT, t); z = 3.4 + (.40 - .52 - 3.4) * k; h = x.press(B, 0, 0, 0, max(.40 - z, .001)) if z < .5 else B; key = (0, 0, z, 0, 9 * (1 - k))
         else: h = DEEP; L = e(wd(13, 4) + .1, wd(13, 6) + .4, t); key = (0, 9.5 * L, -.12 + 3.4 * L, 0, 10 * L) if L < .98 else None
         sy = (t - wd(13, 2)) / .95; return wx(h, key, mixv((-.4, -12.6, 17.4), (.5, -11.6, 14.6), e(a, b, t)), (.3, -1.8, 0), light=1.05, ray=dict(prints=[(0, 0, 0, 1)], grow=.12 + 3.2 * sy, alpha=(1 - sy) ** 1.3, wd=.05) if 0 < sy < 1 else None)
-    q = 1 - (1 - np.clip(u * 1.15, 0, 1)) ** 3; return kh(t, curve(take(HER, 16.15 + (t - a) * 1.35), 2.0), (900, 660), None, push=-.9 - 2.9 * q, gain=1.0, ty=-.92 + 1.0 * q, ray=(-3.8 + 11 * e(b - .95, b - .15, t), e(a + .02, a + .19, t), 0))
+    q = 1 - (1 - np.clip(u * 1.15, 0, 1)) ** 3; return kh(t, curve(take(HER, 16.15 + (t - a) * 1.35), 2.0), (900, 660), None, push=-.9 - 2.9 * q, gain=1.0, ty=-.92 + 1.0 * q, ray=(1 - e(b - .95, b - .15, t), e(a + .02, a + .19, t), 0, 0))
 if __name__ == "__main__":
     if sys.argv[6:7] == ["still"]: T = [float(q) for q in sys.argv[7:]]
     elif sys.argv[6:7] == ["part"]: n, of = int(sys.argv[7]), int(sys.argv[8]); T = [i / FPS for i in range(int(np.ceil((TOT + .12) * FPS)))][n::of]; O = os.environ.get("ONLY", ""); T = [t for t in T if any(float(p.split(":")[0]) <= t < float(p.split(":")[1]) for p in O.split(","))] if O else T   # interleaved: every part costs the same

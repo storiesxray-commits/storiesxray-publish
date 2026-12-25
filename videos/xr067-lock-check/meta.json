@@ -43,7 +43,7 @@
   "caption_look": {
    "line": "cascade",
    "key": "flip",
-   "key2": "settle",
+   "key2": "lift",
    "big": "wipe",
    "num": "growcount",
    "exit": "up"
@@ -160,7 +160,7 @@
    250,
    420,
    860,
-   1320
+   1310
   ],
   "circle": false,
   "rays": false,
@@ -168,11 +168,11 @@
   "glow": false,
   "font": "anton",
   "tilt": 0,
-  "text_y": 1500,
+  "text_y": 1330,
   "band": 0,
   "lines": [
    {
-    "text": "LOCKED?"
+    "text": "IS IT LOCKED?"
    }
   ],
   "variants": [
@@ -180,7 +180,7 @@
    {
     "lines": [
      {
-      "text": "DON'T CHECK",
+      "text": "STOP CHECKING",
       "color": "#86E8DB"
      }
     ]
@@ -188,10 +188,9 @@
    {
     "lines": [
      {
-      "text": "LOCKED?"
+      "text": "LOCKED... RIGHT?"
      }
-    ],
-    "font": "space-grotesk"
+    ]
    }
   ],
   "pick": 0,

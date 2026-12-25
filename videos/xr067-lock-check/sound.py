@@ -18,6 +18,7 @@ def rail(d):
     return y
 # 1. inside the lock: key in, turn, out; she doubts; the key again
 put(out(cuts[0]), 0, .016); put(scrape(.62), 0, .034); pins(.12); put(sweep(300, 900, .7), 0, .006); put(clunk(), .62, .060); put(scrape(.40), 2.12, .020); put(cloth(), 3.3, .012)
+for k in (wd(2, 3) - .42, wd(3, 1) + .30, wd(8, 1) + .35): put(sweep(300, 900, .6), k, .005); put(sweep(900, 300, .6), k + 1.15, .004)
 r2 = wd(3, 1) - .55; put(scrape(.7), r2, .026); pins(r2 + .3, g=.013); put(clunk(), r2 + 1.05, .050); put(scrape(.5), wd(3, 6) + .5, .016); put(sweep(60, 88, cuts[0] - wd(4, 0)), wd(4, 0), .012)
 # 2. the wax: one press, then the same place four times
 P = [wd(5, 11) - .05, wd(6, 0) + .12, wd(6, 0) + .76, wd(6, 0) + 1.28, wd(6, 0) + 1.86]

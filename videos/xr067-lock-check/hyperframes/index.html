@@ -26,7 +26,7 @@
       const at = (t) => (S.find((x) => t >= x[1] - .001 && t < x[2]) || S[S.length - 1])[0];
       X.captions2({ seed: "xr067-lock-check", size: 92, chars: 21, lockPos: true, cuts: S.map((x) => x[1]), pos: (t) => (at(t) === "s08" ? "top" : "bottom"), show: { percent: "", "85": "85%" },
         keys: ["lock", "less", "memory", "key", "wax", "wax.", "tooth", "smears", "smears.", "stove", "blurry", "blurry,", "trusting", "first", "autopilot", "autopilot.", "mind", "print", "print.", "stick", "stick?", "once", "once.", "point", "point.", "loud", "loud.", "attention", "attention.", "85", "say", "deep", "away.", "locked."], big: ["LESS", "FIRST"],
-        look: { line: "cascade", key: "flip", key2: "settle", big: "wipe", num: "growcount", exit: "up" } });
+        look: { line: "cascade", key: "flip", key2: "lift", big: "wipe", num: "growcount", exit: "up" } });
       const foot = document.getElementById("foot");
       X.life((t) => { foot.style.opacity = WAX.has(at(t)) ? 1 : .35; });
       const tl = gsap.timeline({ paused: true }), clock = { t: 0 };

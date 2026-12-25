@@ -45,13 +45,15 @@ def hole2(X, Y):
     a = np.hypot(X, Y - 1.05) - 1.62; w = .60 + np.clip(.35 - Y, 0, 4) * .16; b = np.maximum((np.abs(X) - w) * .985, np.maximum(-(Y + 2.42), Y - 1.05)); return np.minimum(a, b)
 _mask = None
 def _add(o, col, a, dark): o *= (1 - dark)[..., None]; o += col * a[..., None]; return o
-def on_lock(o, cam, tgt, line, throw, lift=0., fov=.98):
-    """line = world height of the mint line; everything above it is seen through"""
+def on_lock(o, cam, tgt, p, throw, lift=0., blur=0., fov=.98):
+    """p = 0 (line above the frame) .. 1 (line rests under the captions, 1590 px); everything above it is seen through. blur = how worn the memory of it is (world units)"""
     global _mask
-    if line > 6: return o
-    ht, w = o.shape[:2]; Hm = homog(cam, tgt, fov, w, ht, 0.); A = np.array([[1 / R0, 0, -HX], [0, -1 / R0, Y1], [0, 0, 1]])
+    if p <= 0: return o
+    ht, w = o.shape[:2]; u = np.tan(fov / 2) * cam[2]; top, bot = tgt[1] + u * 1.03, tgt[1] - u * (1590 - 960) / 960; line = top + (bot - top) * p; Hm = homog(cam, tgt, fov, w, ht, 0.); A = np.array([[1 / R0, 0, -HX], [0, -1 / R0, Y1], [0, 0, 1]])
     if _mask is None: X, Y = np.meshgrid(np.arange(TW) / R0 - HX, Y1 - np.arange(TH) / R0); _mask = np.clip((hole2(X, Y) - .40) / .10, 0, 1).astype(np.float32)
-    Y = (Y1 - np.arange(TH) / R0)[:, None].astype(np.float32); rev = np.clip((Y - line) / .05, 0, 1) * _mask; D = lock(throw, lift) * rev
+    Y = (Y1 - np.arange(TH) / R0)[:, None].astype(np.float32); rev = np.clip((Y - line) / .05, 0, 1) * _mask; D = lock(throw, lift)
+    if blur > 0: q = max(int(blur * R0 / 6), 1); D = cv2.resize(cv2.GaussianBlur(cv2.resize(D, None, fx=1 / q, fy=1 / q, interpolation=cv2.INTER_AREA), (0, 0), blur * R0 / q), (TW, TH), interpolation=cv2.INTER_CUBIC).clip(0)
+    D = D * rev
     L = np.exp(-((Y - line) / .030) ** 2) * (_mask * .9 + .1) + .10 * np.exp(-((Y - line) / .16) ** 2) * _mask
     img = cv2.warpPerspective(np.dstack([D, rev, np.broadcast_to(L, D.shape)]).astype(np.float32), Hm @ A, (w, ht), flags=cv2.INTER_AREA if w > 900 else cv2.INTER_LINEAR)
     d = 1 - np.exp(-1.15 * img[..., 0]); o *= (1 - .86 * img[..., 1])[..., None]; o += (MINT * (d ** 1.25)[..., None] * .62 + HOT * (d ** 4)[..., None] * .75); o += HOT * (img[..., 2] * 1.5)[..., None] * np.float32([.45, 1, .9]); return o

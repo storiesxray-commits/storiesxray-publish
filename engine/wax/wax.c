@@ -73,7 +73,7 @@ static inline V vid(int m,float x,float y){float u=(x*VS+VX),w=(-y*VS+VY),ed=1-s
  return v(((p[0]*(1-u)+p[3]*u)*(1-w)+(q[0]*(1-u)+q[3]*u)*w)*ed,((p[1]*(1-u)+p[4]*u)*(1-w)+(q[1]*(1-u)+q[4]*u)*w)*ed,((p[2]*(1-u)+p[5]*u)*(1-w)+(q[2]*(1-u)+q[5]*u)*w)*ed);}
 static inline float hole2(float x,float y){float a=sqrtf(x*x+(y-1.05f)*(y-1.05f))-1.62f;float w=.60f+cl(.35f-y,0,4)*.16f;float b=mx((fabsf(x)-w)*.985f,mx(-(y+2.42f),y-1.05f));return smin(a,b,.10f);}
 static inline float smax(float a,float b,float k){return -smin(-a,-b,k);}
-static float plate(V p){float h=hole2(p.x,p.y);float a=smax(-h,fabsf(p.z+1.1f)-1.1f,.16f);float lip=smax(-(h-.02f),mx(h-.50f,fabsf(p.z)-.20f),.07f);float gr=fabsf(h-.86f)-.035f;return mx(smin(a,lip,.05f),-mx(gr,-(p.z+.05f)));}
+static float plate(V p){float h=hole2(p.x,p.y);float a=smax(-h,fabsf(p.z+1.1f)-1.1f,.16f);float lip=smax(-(h-.02f),mx(h-.50f,fabsf(p.z)-.20f),.07f);float gr=fabsf(h-.86f)-.035f+mx(0,-(p.y+.5f))*.05f;   /* the engraved line dies out before the captions */return mx(smin(a,lip,.05f),-mx(gr,-(p.z+.05f)));}
 static float khk(V p){if(!HKK)return 9;float X=p.x,Y=p.y-KYO;float c=cosf(KA),s=sinf(KA);float lx=-(c*Y+s*X),lz=c*X-s*Y,ly=-(p.z-KZ)-5.6f;   // tip (local y=-5.6) at world z=KZ
  float bd=sqrtf(X*X+Y*Y)-2.7f;if(bd>.5f)return bd;return mx(key_sdf(lx,ly,lz),mn(hole2(p.x,p.y),p.z+.30f));}   // turned, the bit is hidden inside the brass
 static inline float mapk(V p,int*w){float a=plate(p),b=khk(p);if(w)*w=b<a;return mn(a,b);}
