@@ -218,7 +218,7 @@
   {
    "id": "s10",
    "t0": 23.13,
-   "t1": 24.03,
+   "t1": 23.86,
    "words": "Later, they",
    "kind": "augmented",
    "see": "the face of the headset: the blue goes out, a warm light comes on",
@@ -233,12 +233,12 @@
   },
   {
    "id": "s11",
-   "t0": 24.03,
-   "t1": 27.66,
+   "t0": 23.87,
+   "t1": 27.67,
    "words": "stepped into a place they'd never seen. A waiting room.",
    "kind": "ours",
    "see": "the same walk, now in a doctor's waiting room with five green couches",
-   "sound": "see sound.py at 24.03 s",
+   "sound": "see sound.py at 23.87 s",
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
@@ -378,7 +378,7 @@
   {
    "id": "s19a",
    "t0": 48.93,
-   "t1": 51.53,
+   "t1": 51.33,
    "words": "With the same layout, déjà vu came",
    "kind": "augmented",
    "see": "the headset in profile; two identical floor plans light up in front of it",
@@ -393,12 +393,12 @@
   },
   {
    "id": "s19",
-   "t0": 51.53,
+   "t0": 51.33,
    "t1": 56.6,
    "words": "27 percent of the time. With a different one, 17.",
    "kind": "ours",
    "see": "water rises to 27 in one glass tank and to 17 in the other, on a scale from empty to full",
-   "sound": "see sound.py at 51.53 s",
+   "sound": "see sound.py at 51.33 s",
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
@@ -634,7 +634,7 @@
   {
    "id": "s33",
    "t0": 100.93,
-   "t1": 102.93,
+   "t1": 102.76,
    "words": "No. But you may have seen",
    "kind": "augmented",
    "see": "a hotel bedroom for the first time; the mint line draws its shape",
@@ -649,12 +649,12 @@
   },
   {
    "id": "s34",
-   "t0": 102.93,
+   "t0": 102.77,
    "t1": 106.0,
    "words": "this layout before, and you can't say where.",
    "kind": "ours",
    "see": "that bedroom's skeleton becomes one of hundreds; a light searches and passes over the match",
-   "sound": "see sound.py at 102.93 s",
+   "sound": "see sound.py at 102.77 s",
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
@@ -746,8 +746,8 @@
  ],
  "mix": {
   "real": 15.4,
-  "augmented": 29.7,
-  "ours": 54.9
+  "augmented": 29.3,
+  "ours": 55.3
  },
  "attacks": [
   {

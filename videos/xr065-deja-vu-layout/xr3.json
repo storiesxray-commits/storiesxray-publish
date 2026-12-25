@@ -117,7 +117,7 @@
    "type": "macro",
    "question": "Why does a new place feel old?",
    "open_s": 1.6,
-   "close_s": 102.93,
+   "close_s": 102.77,
    "promise": "Except you haven't",
    "reward": "you may have seen this layout before and can't say where"
   },
@@ -403,7 +403,7 @@
   },
   {
    "t0": 23.13,
-   "t1": 24.03,
+   "t1": 23.86,
    "sees": "the face of the headset: the blue goes out, a warm light comes on",
    "hears": "Later, they",
    "understands": "the face of the headset",
@@ -416,8 +416,8 @@
    "reward": "the face of the headset: the blue goes out, a warm light comes on"
   },
   {
-   "t0": 24.03,
-   "t1": 25.84,
+   "t0": 23.87,
+   "t1": 25.77,
    "sees": "the same walk, now in a doctor's waiting room with five green couches",
    "hears": "stepped into a place they'd never seen. A waiting room.",
    "understands": "the same walk, now in a doctor's waiting room with five green couches",
@@ -430,8 +430,8 @@
    "reward": "the same walk, now in a doctor's waiting room with five green couches"
   },
   {
-   "t0": 25.84,
-   "t1": 27.66,
+   "t0": 25.77,
+   "t1": 27.67,
    "sees": "the same walk, now in a doctor's waiting room with five green couches",
    "hears": "stepped into a place they'd never seen. A waiting room.",
    "understands": "the same walk, now in a doctor's waiting room with five green couches",
@@ -571,7 +571,7 @@
   },
   {
    "t0": 48.93,
-   "t1": 51.53,
+   "t1": 51.33,
    "sees": "the headset in profile; two identical floor plans light up in front of it",
    "hears": "With the same layout, déjà vu came",
    "understands": "the headset in profile; two identical floor plans light up in front of it",
@@ -584,8 +584,8 @@
    "reward": "the headset in profile"
   },
   {
-   "t0": 51.53,
-   "t1": 54.06,
+   "t0": 51.33,
+   "t1": 53.96,
    "sees": "water rises to 27 in one glass tank and to 17 in the other, on a scale from empty to full",
    "hears": "27 percent of the time. With a different one, 17.",
    "understands": "water rises to 27 in one glass tank and to 17 in the other, on a scale from empty to full",
@@ -598,7 +598,7 @@
    "reward": "water rises to 27 in one glass tank and to 17 in the other, on a scale from empty to full"
   },
   {
-   "t0": 54.06,
+   "t0": 53.96,
    "t1": 56.6,
    "sees": "water rises to 27 in one glass tank and to 17 in the other, on a scale from empty to full",
    "hears": "27 percent of the time. With a different one, 17.",
@@ -865,7 +865,7 @@
   },
   {
    "t0": 100.93,
-   "t1": 102.93,
+   "t1": 102.76,
    "sees": "a hotel bedroom for the first time; the mint line draws its shape",
    "hears": "No. But you may have seen",
    "understands": "a hotel bedroom for the first time; the mint line draws its shape",
@@ -878,7 +878,7 @@
    "reward": "a hotel bedroom for the first time"
   },
   {
-   "t0": 102.93,
+   "t0": 102.77,
    "t1": 106.0,
    "sees": "that bedroom's skeleton becomes one of hundreds; a light searches and passes over the match",
    "hears": "this layout before, and you can't say where.",

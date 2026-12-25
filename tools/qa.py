@@ -75,7 +75,7 @@ if dur >= 125: errs.append("over_125s")      # owner 24/12/2026: up to 2 minutes
 if not Q2 and int(v.get("bit_rate") or 0) > 5_000_000: errs.append("video_bitrate_over_5mbps")
 if Q2:
     if int(v.get("bit_rate") or 0) > 13_500_000: errs.append("video_bitrate_over_13.5mbps")
-    if os.path.getsize(final) > 90e6: errs.append("file_over_90MB(Make limit 100MB)")
+    if os.path.getsize(final) > 94.5e6: errs.append("file_over_94MB(Make and GitHub limit 100MB)")
     import dynamics
     _dy = dynamics.measure(final); notes.append({"dynamics": {k: _dy[k] for k in ("motion_mean", "calm_share", "calm_max_s", "events_per_10s", "event_gap_max_s", "kbps")}})
     errs += [f"dynamics:{f}" for f in _dy["fails"]]

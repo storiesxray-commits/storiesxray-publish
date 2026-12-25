@@ -130,6 +130,7 @@ for _k in _scr.get("phone_filter_sentences", []):
     _x = np.clip(np.arange(_b - _a) / (0.02 * SR), 0, 1) * np.clip((_b - _a - np.arange(_b - _a)) / (0.02 * SR), 0, 1)
     v[_a:_b] = v[_a:_b] * (1 - _x) + _seg * _x
 v = v / np.abs(v).max() * 0.89
+for _a, _b, _db in (MUSIC.get("voice_lift") or []): v = v * (1 + (10 ** (_db / 20) - 1) * np.clip((t[:len(v)] - _a) / .05 + 1, 0, 1) * np.clip((_b - t[:len(v)]) / .12, 0, 1))   # xr065: the opening line a touch louder [from s, to s, dB]
 ve = lp(np.abs(v), 6); duck = 1 - 0.62 * np.clip(ve / 0.08, 0, 1)   # owner 22/12/2026: clean, clear voice -> deeper ducking, quieter bed
 MG = 0.06 * MUSIC.get("gain", 1.0)
 _sd = MUSIC.get("sfx_duck", 0.5)   # how much effects step back under the voice (1.0 = as much as the music)

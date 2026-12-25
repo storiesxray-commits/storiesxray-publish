@@ -6,7 +6,7 @@ def wd(i, j): return _wd(i, j - 1)      # words counted from 1 here
 _C = {s["id"]: s["start"] for s in cuts} if isinstance(cuts, list) and cuts and isinstance(cuts[0], dict) else {s["id"]: s["start"] for s in __import__("json").load(open(f"{ROOT}/videos/{VID}/hyperframes/shots.json"))}
 _o = list(_C); _E = {a: (_C[_o[i + 1]] if i + 1 < len(_o) else TOT) for i, a in enumerate(_o)}
 c = lambda k: _C[k]; L_ = lambda k: _E[k] - _C[k]
-MUSIC.update(tension_start=6.0, tension_len=80.0, resolve=c("s38"), dip=c("s31") + .1, dip_w=.55, gain=1.12, sfx_duck=.7, motif=dict(start=0.0, bpm=54, minor=[220.0, 329.63, 246.94, 329.63, 174.61, 261.63, 220.0, 261.63], major=[220.0, 329.63, 277.18, 329.63, 185.0, 277.18, 220.0, 277.18], gain=.09))
+MUSIC.update(voice_lift=[(0.0, 1.45, 3.2)], tension_start=6.0, tension_len=80.0, resolve=c("s38"), dip=c("s31") + .1, dip_w=.55, gain=1.12, sfx_duck=.7, motif=dict(start=0.0, bpm=54, minor=[220.0, 329.63, 246.94, 329.63, 174.61, 261.63, 220.0, 261.63], major=[220.0, 329.63, 277.18, 329.63, 185.0, 277.18, 220.0, 277.18], gain=.09))
 N_ = lambda d: rng.standard_normal(len(t_(d)))
 def air(d, g=.35): return under(d) * g
 def hall(d): t = t_(d); return bp(N_(d), 120, 700) * env(d, .35, .35) * (.8 + .2 * np.sin(2 * np.pi * .23 * t))
@@ -32,7 +32,7 @@ def clock(): return tick(True)
 def switch(): t = t_(.12); return hp(N_(.12), 1500) * np.exp(-t * 90) + .6 * np.sin(2 * np.pi * 190 * t) * np.exp(-t * 40)
 def ring(f=3400): t = t_(.5); return (np.sin(2 * np.pi * f * t) + .6 * np.sin(2 * np.pi * f * 1.47 * t) + .3 * np.sin(2 * np.pi * f * 2.09 * t)) * np.exp(-t * 11)
 # hall: Sam and his double
-put(hall(3.0), 0, .018); put(breath(.8), .02, .022); put(shimmer(1.6), 0, .0035); put(step(), .95, .030); put(step(), 1.75, .026); put(step(), 2.35, .024)
+put(hall(3.0), 0, .040); put(thump(47, 1.1), 0, .42); put(step(), .0, .09); put(breath(.8), .02, .060); put(ring(1180), .02, .020); put(shimmer(1.6), 0, .008); put(step(), .62, .050); put(step(), 1.12, .11); put(step(), 1.75, .026); put(step(), 2.35, .024)
 put(air(3.2), c("s03"), .008); put(cloth(.35), wd(3, 3) - .1, .030); put(thump(64, .4), wd(3, 3), .07); [put(step(), c("s03") + .25 + .62 * k, .018) for k in range(2)]
 put(air(L_("s04")), c("s04"), .010); put(birds(L_("s04")), c("s04"), .0022); put(scan(1.0), wd(4, 9) - .35, .020); put(shimmer(1.2), wd(4, 9) - .1, .003); put(glass(), wd(4, 9) + .1, .006)
 put(air(L_("s05"), .3), c("s05"), .009); put(breath(.7), c("s05") + .15, .024); put(cloth(.45), wd(5, 7), .022); put(step(), wd(5, 7) + .35, .022)
