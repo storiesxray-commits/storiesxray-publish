@@ -117,14 +117,14 @@
    "t1": 4.6,
    "words": "Then she said it.",
    "kind": "augmented",
-   "see": "through the hole: he is there, his eyes come up and he smiles; a warm lamp light grows on his cheek",
+   "see": "her voice leaves her lips as a golden line, goes into the hole, and he is there: old, alive, in his own silhouette, and he smiles",
    "role": "feeling",
-   "because": "The hole asked who is missing; the camera goes in and it is him, alive.",
-   "earns_place": "A living face changing when he hears his name: nobody would believe a drawn one.",
+   "because": "The hole asked who is missing; her voice goes in and he answers with his face.",
+   "earns_place": "A living old face, smiling exactly where the young one was missing.",
    "bank_area": 0,
    "join": {
-    "link": "through",
-    "carries": "the camera goes into the torn hole of the photo, shaped like his head: he is alive on the other side"
+    "link": "same_scene",
+    "carries": "same photo, same move: the camera keeps going towards the hole while her voice goes into it"
    },
    "sound": "the hiss clears for half a second into clean air exactly at 3.37; soft click of a lamp",
    "music": "second note, warmer, opens on 'said'",
@@ -138,14 +138,14 @@
    "t1": 7.02,
    "words": "Dad? Mom said your NAME?",
    "kind": "augmented",
-   "see": "he takes the call; the daughter's voice leaves the phone as a mint line",
+   "see": "he listens on the phone; the daughter's voice comes out as a mint line",
    "role": "opens_question",
    "because": "He smiled at something we did not hear; the call tells us what it was.",
    "earns_place": "The small doubt in real eyes while the daughter speaks.",
    "bank_area": 0,
    "join": {
-    "link": "same_scene",
-    "carries": "the same smile, one step back: his eyes stay in the upper third"
+    "link": "through",
+    "carries": "through the hole, and he is on the other side, now, with the phone"
    },
    "sound": "phone-filtered daughter, cloth of the sleeve, small bloom on the wave peak",
    "music": "holds, no new note",
@@ -172,46 +172,40 @@
    "transition": "the ember dissolves into the window highlight of the next take"
   },
   {
-   "id": "r05",
+   "id": "s05",
    "t0": 11.6,
-   "t1": 14.2,
-   "words": "So, is she getting better?",
-   "kind": "augmented",
-   "see": "he listens against the bright curtains; the mint voice line again",
-   "role": "opens_question",
-   "because": "The light in her room went out again, so he asks the only thing that matters.",
-   "earns_place": "A real man holding the phone too hard: hope and fear in one posture.",
-   "bank_area": 0,
+   "t1": 17.32,
+   "words": "So, is she getting better? Probably not. It's called a lucid episode.",
+   "kind": "ours",
+   "see": "the question goes into the radio and the dial tries to light, and sinks; on lucid the light and his face come back for one second, and go",
+   "role": "answers",
+   "because": "The light went out, so the daughter asks; the radio answers: it tried, and it sank.",
+   "bank_area": 0.06,
    "join": {
-    "link": "light",
-    "carries": "the dial goes soft and dark and the window behind him opens out of it; same line on the phone"
+    "link": "same_scene",
+    "carries": "the same take goes on: the dial tries to light again on the question"
    },
    "sound": "daughter on the phone, distant street behind the glass",
    "music": "one unresolved note",
-   "transition": "cut on his head sinking",
-   "search": "Coverr 'old-man-making-a-call' (already reserved in footage.json), src 9.5-12.1",
-   "fallback": "Coverr 'an-old-man-answering-his-smartphone' (already reserved in footage.json), src 17-19.6"
+   "transition": "cut on his head sinking"
   },
   {
-   "id": "r06",
-   "t0": 14.2,
+   "id": "wf",
+   "t0": 17.32,
    "t1": 20.4,
-   "words": "Probably not. It's called a lucid episode. And many families are scared of what it means.",
-   "kind": "augmented",
-   "see": "one long take at the window; on lucid the light opens on his face and closes again",
-   "role": "answers",
-   "because": "He asked if she is getting better; the answer is no, and it has a name.",
-   "earns_place": "His eyes on the window for six seconds: the waiting is real time.",
-   "bank_area": 0,
+   "words": "And many families are scared of what it means.",
+   "kind": "ours",
+   "see": "the camera goes back: a whole wall of family photos, somebody torn out of each one, and the lights over them go out one by one",
+   "role": "shows_consequence",
+   "because": "It has a name, so it happens to others: the camera goes back and shows how many.",
+   "bank_area": 0.2,
    "join": {
-    "link": "same_scene",
-    "carries": "same flat, same cardigan, same curtains, his profile on the same side: he has put the phone down and looks out"
+    "link": "match_shape",
+    "carries": "the photo stays in the same place at the same size; the room round it has become a wall of families"
    },
-   "sound": "fog creak on glass, finger-on-glass squeak at 16.23",
-   "music": "warm pulse on 'lucid'",
-   "transition": "the fog closes and wipes to the next take",
-   "search": "Coverr 'an-old-man-looking-out-of-the-window' (already reserved in footage.json), src 14-17.1",
-   "fallback": "Coverr 'old-man-standing-on-a-balcony' (already seen through a hazy pane), src 2-5.1"
+   "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
+   "music": "one held low piano note from 0.0",
+   "transition": "hard cut in the silence before 'Then' (2.6)"
   },
   {
    "id": "h07",
@@ -219,13 +213,13 @@
    "t1": 23.42,
    "words": "In one survey, caregivers described",
    "kind": "ours",
-   "see": "her room: the lamp comes up and the camera goes into its light",
+   "see": "a voice comes in as a line and lights the lamp of her room; the camera goes into its light",
    "role": "shows_cause",
-   "because": "Families are scared of what it means, so somebody asked the people who sit in rooms like hers.",
+   "because": "All those families want to know what it means, so somebody asked the people who care for them.",
    "bank_area": 0,
    "join": {
     "link": "light",
-    "carries": "the light of the curtain goes out of focus and comes back as the lamp of her room"
+    "carries": "the wall has gone dark; what is left of the light comes back as the lamp of her room"
    },
    "sound": "cup set down, his breath",
    "music": "low string enters under 'scared'",
@@ -237,32 +231,32 @@
    "t1": 33.95,
    "words": "124 people with dementia who suddenly became clear. Of those 124, only 6 percent lived longer than a week.",
    "kind": "ours",
-   "see": "one take: out of one lamp, exactly 124 wake up and shine on clear; the camera rises and they go out until 8 stay",
+   "see": "one take: 124 voices come in and light exactly 124 lamps; they shine on clear; the camera rises and they go out until 8 stay",
    "role": "shows_proof",
    "because": "The survey needs a face: one lamp for each person who became clear, and what came after.",
    "bank_area": 0,
    "join": {
     "link": "through",
-    "carries": "the camera goes into the lampshade and comes out of the first of the 124 lamps"
+    "carries": "into the lampshade, out of the first of the 124 lamps"
    },
    "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
    "music": "one held low piano note from 0.0",
    "transition": "hard cut in the silence before 'Then' (2.6)"
   },
   {
-   "id": "r12",
+   "id": "v12",
    "t0": 33.95,
-   "t1": 35.95,
+   "t1": 36.05,
    "words": "So she was saying goodbye.",
    "kind": "augmented",
-   "see": "phone at his ear, the whisper is a small mint line",
+   "see": "in the photo she turns away from him and goes pale until only paper is left",
    "role": "feeling",
-   "because": "Eight lamps left; the daughter draws the conclusion everybody draws.",
-   "earns_place": "His mouth tightening before he answers: grief before the fact.",
+   "because": "Eight lamps left; the daughter draws the conclusion everybody draws, and we see it happen to them.",
+   "earns_place": "She really turns her head away from him: a goodbye nobody could draw.",
    "bank_area": 0,
    "join": {
-    "link": "light",
-    "carries": "the last lamps open into soft balls of light and close as the lit window behind him"
+    "link": "through",
+    "carries": "into one of the 8 lamps still lit, out in the light of their photo"
    },
    "sound": "whisper close in the phone, cardigan rustle",
    "music": "silence",
@@ -271,19 +265,19 @@
    "fallback": "Coverr 'old-man-making-a-call' (already reserved in footage.json), src 13-15"
   },
   {
-   "id": "r13",
-   "t0": 35.95,
+   "id": "v13",
+   "t0": 36.05,
    "t1": 38.0,
    "words": "Not necessarily.",
-   "kind": "real",
-   "see": "morning for the first time: his profile on the balcony, eyes closed",
+   "kind": "augmented",
+   "see": "the color comes back and she turns round to him again",
    "role": "opens_question",
-   "because": "She said goodbye is certain; one word opens the door again.",
-   "earns_place": "Real morning light on closed eyes: the first calm of the film.",
+   "because": "She said goodbye is certain; one word brings her back.",
+   "earns_place": "The same real turn of the head, back to him.",
    "bank_area": 0,
    "join": {
-    "link": "match_shape",
-    "carries": "his face fills the same side of the picture; night turns into morning on Not necessarily"
+    "link": "same_scene",
+    "carries": "the same take: she went, and she comes back"
    },
    "sound": "birds and air enter on 'Not' (36.16)",
    "music": "one clean major note",
@@ -297,38 +291,35 @@
    "t1": 42.8,
    "words": "That survey went out partly through hospices, where people are already dying.",
    "kind": "ours",
-   "see": "the camera goes back: the 124 were one dark island, and around it a sea of lamps nobody asked about lights up",
+   "see": "a sea of lit lamps; the survey draws its mint circle at one end, round the ones that were already flickering, and those go out",
    "role": "shows_cause",
-   "because": "Why not necessarily? Because of who was asked: the camera steps back and shows everyone else.",
+   "because": "Why not necessarily? Because of where they asked: the circle fell on the lamps that were failing.",
    "bank_area": 0,
    "join": {
     "link": "through",
-    "carries": "into his closed eye, and out over the dark lamps he is thinking of"
+    "carries": "into the dark of her hair, out over the dark lamps"
    },
    "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
    "music": "one held low piano note from 0.0",
    "transition": "hard cut in the silence before 'Then' (2.6)"
   },
   {
-   "id": "r15",
+   "id": "wm",
    "t0": 42.8,
    "t1": 46.6,
    "words": "Mayo Clinic researchers asked families instead.",
-   "kind": "real",
-   "see": "on the balcony, from his face down to the notebook",
+   "kind": "ours",
+   "see": "the mint line goes from family photo to family photo on the wall, and each one it visits lights up",
    "role": "shows_consequence",
-   "because": "If the sample was the problem, ask somebody else: the families, like him.",
-   "earns_place": "He is one of the families, writing what he saw.",
-   "bank_area": 0,
+   "because": "If the place was the problem, ask somewhere else: at home, family by family.",
+   "bank_area": 0.2,
    "join": {
-    "link": "light",
-    "carries": "hundreds of lamps blur into the bright sky of his balcony"
+    "link": "thread",
+    "carries": "the mint circle of the survey opens and becomes the line that visits the families; grid of lamps, grid of frames"
    },
-   "sound": "page turn on 44.92, birds",
-   "music": "pulse returns, brighter key",
-   "transition": "the turning page wipes to the table",
-   "search": "Coverr 'old-man-flipping-the-pages-of-a-notebook', src 9-12.8",
-   "fallback": "Coverr 'old-man-drawing-a-portrait', src 4-8"
+   "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
+   "music": "one held low piano note from 0.0",
+   "transition": "hard cut in the silence before 'Then' (2.6)"
   },
   {
    "id": "gB",
@@ -342,32 +333,29 @@
    "bank_area": 0,
    "join": {
     "link": "through",
-    "carries": "into the white page on his knees, out of the white of a lamp"
+    "carries": "into the last frame that lit up, out of its lamp"
    },
    "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
    "music": "one held low piano note from 0.0",
    "transition": "hard cut in the silence before 'Then' (2.6)"
   },
   {
-   "id": "r18",
+   "id": "cal",
    "t0": 54.55,
    "t1": 57.2,
    "words": "Six MONTHS?",
-   "kind": "augmented",
-   "see": "he opens the curtain; the colors of the seasons cross the light",
+   "kind": "ours",
+   "see": "six sheets of a wall calendar tear off and fly, March to September",
    "role": "feeling",
-   "because": "Six months changes everything; he opens the curtain as she repeats it.",
-   "earns_place": "A hand pulling a real curtain: the gesture of hoping.",
+   "because": "Six months sounds impossible after one week, so we count them.",
    "bank_area": 0,
    "join": {
-    "link": "through",
-    "carries": "into the light of one lamp, out of the light of the curtain he is opening"
+    "link": "match_shape",
+    "carries": "rows of lamps go soft and come back as rows of days"
    },
-   "sound": "daughter's gasp in the phone, curtain rings",
-   "music": "held chord, small lift",
-   "transition": "light from the window crosses to the shelf",
-   "search": "Coverr 'an-old-man-answering-his-smartphone' (already reserved in footage.json), src 20.5-23.2",
-   "fallback": "Coverr 'old-man-walking-out-onto-his-balcony', src 3-5.7"
+   "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
+   "music": "one held low piano note from 0.0",
+   "transition": "hard cut in the silence before 'Then' (2.6)"
   },
   {
    "id": "sh",
@@ -380,33 +368,33 @@
    "because": "Is there one case we can see? One woman, her photos, five minutes, twenty months.",
    "bank_area": 0.2,
    "join": {
-    "link": "light",
-    "carries": "the light he lets in crosses from left to right and lands on her shelf"
+    "link": "match_motion",
+    "carries": "the sheets fly up and the camera goes with them, to her shelf"
    },
    "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
    "music": "one held low piano note from 0.0",
    "transition": "hard cut in the silence before 'Then' (2.6)"
   },
   {
-   "id": "r23",
+   "id": "bx",
    "t0": 66.75,
    "t1": 76.35,
    "words": "But how can a damaged brain do that? This is Stories X-Ray: real life, explained by science.",
    "kind": "augmented",
-   "see": "one long take from behind: light runs along the real branches in front of him like a brain, goes dark, and finds one way through; then the channel name stands over the live take",
+   "see": "the mint line shows the brain inside her head in the photo; most of it goes dark; one lit road finds its way, leaves her as a line and he comes back into the hole; then the channel name over the live photo",
    "role": "brand",
-   "because": "It really happened, so the question turns to how; the bare branches answer first.",
-   "earns_place": "Real branches moving in the wind that look like nerve cells: no model has that.",
+   "because": "It really happened, so the question goes where it has to: inside her head.",
+   "earns_place": "The living couple: the X-ray works on somebody we already love.",
    "bank_area": 0,
    "join": {
     "link": "match_motion",
-    "carries": "the camera follows the band of sun out of the shelf to the right and finds him in the morning light"
+    "carries": "the camera follows the band of sun along the photos, to the one of the two of them"
    },
-   "sound": "own sting sound, short",
-   "music": "the sting's own three notes in this key",
-   "transition": "the red dot stays and becomes the pencil tip highlight",
-   "search": "Coverr clip in hand",
-   "fallback": "none needed: clip in hand"
+   "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
+   "music": "one held low piano note from 0.0",
+   "transition": "hard cut in the silence before 'Then' (2.6)",
+   "search": "Coverr 'close-up-of-an-old-mans-face' (already reserved in footage.json), src 1.0-3.6",
+   "fallback": "Coverr 'old-man-sipping-coffee', src 14-17, same face in profile"
   },
   {
    "id": "d25",
@@ -416,11 +404,11 @@
    "kind": "ours",
    "see": "the radio from her room; the mint line turns it into a true X-ray with broken wires",
    "role": "shows_cause",
-   "because": "He thinks of how a broken thing can still work: the camera goes into his head and finds her radio.",
+   "because": "One road still works in a damaged brain; what does that look like in something we can open? Her radio.",
    "bank_area": 0,
    "join": {
     "link": "through",
-    "carries": "think of an old radio: the camera goes into his head and comes out at the radio of her room"
+    "carries": "into the lit road inside her head, out at the lit dial of her radio"
    },
    "sound": "wood creak, faint hiss",
    "music": "silence except the hiss",
@@ -445,43 +433,40 @@
    "transition": "dial gold becomes the light on a sheet of paper"
   },
   {
-   "id": "r28",
+   "id": "dr1",
    "t0": 84.3,
-   "t1": 87.75,
+   "t1": 87.65,
    "words": "So maybe the memories weren't all erased.",
-   "kind": "augmented",
-   "see": "a clean ruled page; the drawing comes up out of the paper",
+   "kind": "ours",
+   "see": "the drawer under the radio opens; the light goes in and at the back there he is: the piece that was torn out of the photo",
    "role": "answers",
-   "because": "The radio still had the music inside; so the page still had the drawing.",
-   "earns_place": "A real old hand on real paper: memory as something you touch.",
-   "bank_area": 0,
+   "because": "The radio still had the music inside; so the piece torn out of the photo must be somewhere too.",
+   "bank_area": 0.15,
    "join": {
-    "link": "match_shape",
-    "carries": "the round loudspeaker sits where the round head will be drawn; its light stays as the white of the page"
+    "link": "match_motion",
+    "carries": "from the radio the camera tilts down to the drawer under it"
    },
-   "sound": "graphite on paper, the radio tune far off",
-   "music": "radio tune continues, filtered",
-   "transition": "the haze moves on to the shelf",
-   "search": "Coverr 'old-man-painting-a-portrait', src 6-9.5",
-   "fallback": "Coverr 'old-man-flipping-the-pages-of-a-notebook', src 14-17.5, the haze on the page"
+   "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
+   "music": "one held low piano note from 0.0",
+   "transition": "hard cut in the silence before 'Then' (2.6)"
   },
   {
-   "id": "s29",
-   "t0": 87.75,
+   "id": "dr2",
+   "t0": 87.65,
    "t1": 90.5,
    "words": "Maybe some were just out of reach.",
    "kind": "ours",
-   "see": "lamp light climbs the shelf and stops short of the last photo",
+   "see": "the light goes back and stops just short of him",
    "role": "answers",
-   "because": "If not erased, then where? Close, one step beyond the light.",
-   "bank_area": 0.2,
+   "because": "If it is still there, why can she not see him? The light does not get that far.",
+   "bank_area": 0.15,
    "join": {
-    "link": "match_shape",
-    "carries": "the drawn portrait gives its place to the framed portraits"
+    "link": "same_scene",
+    "carries": "the same take: the light goes back"
    },
-   "sound": "lamp hum, tune slips out of tune and fades",
-   "music": "tune fades unfinished: one note missing",
-   "transition": "darkness between frames becomes the inside of the radio"
+   "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
+   "music": "one held low piano note from 0.0",
+   "transition": "hard cut in the silence before 'Then' (2.6)"
   },
   {
    "id": "s30",
@@ -495,7 +480,7 @@
    "bank_area": 0,
    "join": {
     "link": "through",
-    "carries": "into the one photo that stayed dark, out inside the dark radio"
+    "carries": "into the dark at the back of the drawer, out in the dark inside the radio"
    },
    "sound": "current hum, a tick at 91.97, then air",
    "music": "suspended, no bass",
@@ -507,14 +492,14 @@
    "t1": 97.55,
    "words": "So what do we do now?",
    "kind": "augmented",
-   "see": "from behind, through a sheer curtain; the sun comes out in front of him",
+   "see": "on the phone again, her mint voice at his ear",
    "role": "opens_question",
-   "because": "Science stops here; he is left with what to do.",
-   "earns_place": "A real sunrise through a real curtain, and a man alone in front of it.",
+   "because": "Science stops here; the daughter asks what is left to do.",
+   "earns_place": "A real man holding the phone too hard: hope and fear in one posture.",
    "bank_area": 0,
    "join": {
     "link": "light",
-    "carries": "the lit tubes blur into the light of his window"
+    "carries": "the current that jumped goes soft and comes back as the daughter's voice at his ear"
    },
    "sound": "daughter, softer, close; his breath",
    "music": "first piano note returns",
@@ -523,43 +508,40 @@
    "fallback": "Coverr 'an-old-man-looking-out-of-the-window' (already reserved in footage.json), src 24-27.2"
   },
   {
-   "id": "r32",
+   "id": "s32",
    "t0": 97.55,
    "t1": 102.85,
    "words": "In the Mayo study, the most common thing before these moments was a visit.",
-   "kind": "real",
-   "see": "one take: he sees somebody coming, and lifts his arm to greet",
+   "kind": "ours",
+   "see": "her room: the door opens, his shadow comes in and stands on her wall, and the radio lights and his face comes back",
    "role": "shows_proof",
-   "because": "What to do has one hint: these moments often follow a visit.",
-   "earns_place": "A real greeting to someone who arrives: the arm goes up by itself.",
-   "bank_area": 0,
+   "because": "What to do has one hint: these moments often follow a visit. So he comes, and it lights.",
+   "bank_area": 0.05,
    "join": {
-    "link": "same_scene",
-    "carries": "the camera moves along the balcony, past the edge of the window, to his face"
+    "link": "thread",
+    "carries": "her line leaves the phone again and enters the room, like the first time"
    },
    "sound": "open courtyard air, his steps, distant voices",
    "music": "walking pulse, gentle",
-   "transition": "cut on his turning head",
-   "search": "Coverr 'old-man-looking-at-a-building' (already reserved in footage.json), src 2.5-6",
-   "fallback": "Coverr 'old-man-looking-at-a-building' (already reserved in footage.json), src 9-12.5, from behind"
+   "transition": "cut on his turning head"
   },
   {
-   "id": "s34",
+   "id": "s33",
    "t0": 102.85,
    "t1": 105.35,
    "words": "But visits may not cause them.",
    "kind": "ours",
-   "see": "somebody opens the door behind us: his shadow stands on her wall, and the radio stays dark, the photo still torn",
+   "see": "he comes in again, the same shadow, and this time the radio stays dark and the photo stays torn",
    "role": "shows_consequence",
-   "because": "If visits come before them, do they cause them? He comes in, and nothing happens.",
+   "because": "If visits come before them, do they cause them? He comes again, and nothing happens.",
    "bank_area": 0.05,
    "join": {
-    "link": "match_motion",
-    "carries": "he lifts his arm to greet, the camera moves on through the wall to her door as it opens"
+    "link": "contrast",
+    "carries": "same room, same door, seen from the other side: the experiment again"
    },
-   "sound": "door, a chair being drawn up, clock",
-   "music": "pulse stops on 'not'",
-   "transition": "light of the door closes; same frame, another night"
+   "sound": "sleeve, one friendly far-off voice without words",
+   "music": "small lift on 'visit'",
+   "transition": "the falling arm wipes to the dark room"
   },
   {
    "id": "s35",
@@ -567,13 +549,13 @@
    "t1": 108.5,
    "words": "Often, nothing special happened at all.",
    "kind": "ours",
-   "see": "another night, nobody there: the radio lights by itself and his face comes back into the photo",
+   "see": "the door closes, nobody is there, and the radio lights by itself and his face comes back into the photo",
    "role": "shows_proof",
    "because": "And on a night with nobody there, it happens.",
    "bank_area": 0.06,
    "join": {
     "link": "same_scene",
-    "carries": "same table, another night"
+    "carries": "the same take: the door closes, he has gone, it is night"
    },
    "sound": "rain, clock, lamp hum at 106.1",
    "music": "two notes of the melody",
@@ -591,8 +573,8 @@
    "earns_place": "A man leaving home with his head down and a plan: the decision of the film.",
    "bank_area": 0,
    "join": {
-    "link": "through",
-    "carries": "into his face in the photo, and it is him, going out"
+    "link": "match_shape",
+    "carries": "his head in the photo grows until it is his head at the door, sixty years later"
    },
    "sound": "his steps on wood, door handle",
    "music": "melody starts again, whole",
@@ -620,9 +602,9 @@
   }
  ],
  "mix": {
-  "real": 12.1,
-  "augmented": 30.0,
-  "ours": 57.9
+  "real": 2.2,
+  "augmented": 18.7,
+  "ours": 79.1
  },
  "continuity": {
   "one_person": "Only the grey-cardigan man. He never lies down, is never X-rayed at the head and never sits in her chair.",
@@ -1129,24 +1111,24 @@
    "transition": "loop: his photo to his face"
   }
  ],
- "production_note": "Re-edited on 25/12/2026 as one film (28 long scenes instead of 36, engine/keepsake/film.py). Produced after the director plan. Changed: no sheets of paper in the corridor and no questions over the page (the caption already says it), globes stay frosted and brighten on clear, one drawing take instead of a portrait that looked like a known actor. shots_director keeps the plan.",
+ "production_note": "Re-edited on 25/12/2026 as one film (engine/keepsake/film.py). Produced after the director plan. Changed: no sheets of paper in the corridor and no questions over the page (the caption already says it), globes stay frosted and brighten on clear, one drawing take instead of a portrait that looked like a known actor. shots_director keeps the plan.",
  "spine": {
-  "person": "one old man (one actor, same cardigan and blue shirt)",
-  "place": "his flat: the window with the burgundy and lace curtains, the balcony, the door",
-  "series": "Coverr, one shoot, 12 takes of the same man",
-  "thread": "the light of her radio: it leaves his phone as a line, is a lamp, 124 lamps, a band of sun, the current inside, and his face coming back into the photo"
+  "person": "one old man (one actor) and his wife in one photo",
+  "place": "her room: the table with the radio, the photo of the two, the lamp, the drawer, the shelf, the wall",
+  "series": "Coverr: the couple in the park (one take) and one shoot of the same old man",
+  "thread": "a voice is a line of light: hers goes into the hole of the photo, the daughter's reaches the radio, the survey draws a circle, a visit follows it in"
  },
  "opening": {
   "picture": "A living photo: she smiles in love at a man whose head is torn out of the paper, a black hole in his shape.",
   "first_words": "His wife hadn't known his name in years.",
   "music": "four slow piano notes in minor over the hiss of an old radio, already there on frame 0",
-  "effect": "paper tearing on the first frame, then the air of the camera going into the hole",
+  "effect": "paper tearing on the first frame, then one warm note that travels from her side to his",
   "together": "The tear is heard while the hole is seen and the voice says what was torn out: his name.",
-  "next_2_seconds": "The camera goes through the hole and he is there, alive, smiling: then she said it."
+  "next_2_seconds": "Her voice leaves her lips as a line of light, goes into the hole, and he is there, old, alive, smiling."
  },
  "visual_idea": {
-  "image": "a photo with him torn out, and the light of an old radio that sometimes brings him back",
-  "why_it_explains": "The memory is not erased, the light does not reach it: when the current finds a way his face is whole again, when it stops he is torn out again.",
+  "image": "a photo with him torn out, and a light that sometimes brings him back",
+  "why_it_explains": "The memory is not erased, the light does not reach it: when a road opens his face is whole again, when it closes he is torn out again.",
   "stages": [
    {
     "shot": "s01",
@@ -1157,12 +1139,16 @@
     "state": "the radio lights and his face comes back for five minutes, then it is torn out again"
    },
    {
-    "shot": "s27",
-    "state": "inside the radio we see the current find a way through dead wires"
+    "shot": "wf",
+    "state": "a whole wall of families with somebody missing"
    },
    {
-    "shot": "s34",
-    "state": "he visits and the photo stays torn"
+    "shot": "bx",
+    "state": "inside her head one road still works, and he comes back"
+   },
+   {
+    "shot": "dr1",
+    "state": "the torn piece was in the drawer all the time"
    },
    {
     "shot": "s35",

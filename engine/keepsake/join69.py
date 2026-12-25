@@ -74,10 +74,10 @@ def rec(f,t):
     l=np.zeros((H,W),np.uint8);x0,x1,y0,y1,n=96,984,236,1236,84
     for x,y,a,b in((x0,y0,1,1),(x1,y0,-1,1),(x0,y1,1,-1),(x1,y1,-1,-1)):cv2.polylines(l,[np.int32([[x,y+b*n],[x,y],[x+a*n,y]])],False,255,5,cv2.LINE_AA)
     f=cv2.addWeighted(f,1,cv2.cvtColor(l,8),.72*q,0);b=q*(1 if ((t-58.75)%1.)<.62 else .18);m=np.zeros((H,W),np.uint8);cv2.circle(m,(160*16,300*16),19*16,255,-1,cv2.LINE_AA,4);g=cv2.GaussianBlur(m[200:400,60:260],(0,0),16);m=m.astype('f4')/255;v=m;v[200:400,60:260]+=g/255.*.7;return np.clip(f*(1-np.minimum(v,1)[...,None]*b)+v[...,None]*b*np.array([52,48,235]),0,255).astype(np.uint8)
-GEO=dict(sh=(lambda t:(*Z.path(Z.KS,t),39),2.86),s04=(lambda t:(*Z.path(Z.K4,t),46),2.74))
+GEO=dict(s32=(lambda t:(*Z.path(Z.K32,t),46),2.74),s32l=(lambda t:(*Z.path(Z.K32,t),46),2.74),s33=(lambda t:(*Z.path(Z.K33,t),46),2.78),s33l=(lambda t:(*Z.path(Z.K33,t),46),2.78),wf=(lambda t:(*Z.path(Z.KF,t),46),3.02),wm=(lambda t:(*Z.path(Z.KM,t),46),3.02),dr=(lambda t:(*Z.path(Z.KD,t),44),None),sh=(lambda t:(*Z.path(Z.KS,t),39),2.86),s04=(lambda t:(*Z.path(Z.K4,t),46),2.74))
 def geo(k):
     """between two rendered pictures the camera is KNOWN: both are moved to the exact view first, optical flow only handles what is left (depth, light)"""
-    cf,zp=GEO[k];a,b=Z.T[k];n=int(round((b-a)*60));F=list(sorted(glob.glob(f'/tmp/w69/fr/{k}/*.jpg')));pl=np.array([[-.45,.75,zp],[.45,.75,zp],[.45,1.75,zp],[-.45,1.75,zp]]);cur={}
+    cf,zp=GEO[k];a,b=Z.T[k];fp=Z.FD.get(k,15);n=int(round((b-a)*60));F=list(sorted(glob.glob(f'/tmp/w69/fr/{k}/*.jpg')));pl=np.array([[-.45,.75,zp],[.45,.75,zp],[.45,1.75,zp],[-.45,1.75,zp]]) if zp else np.array([[-.2,.004,-.12],[.2,.004,-.12],[.2,.004,.26],[-.2,.004,.26]]);cur={}
     def im(j):
         j=min(j,len(F)-1)
         if j not in cur:
@@ -86,9 +86,9 @@ def geo(k):
         return cur[j]
     P=lambda t:np.stack(proj(cf(t),pl,W,H)[:2],1).astype('f4')
     def view(j,t):
-        M=cv2.getPerspectiveTransform(P(a+j/15),P(t));return cv2.warpPerspective(im(j),M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE),cv2.warpPerspective(np.full((H//4,W//4),255,np.uint8),np.diag([.25,.25,1])@M@np.diag([4,4,1]),(W//4,H//4))
+        M=cv2.getPerspectiveTransform(P(a+j/fp),P(t));return cv2.warpPerspective(im(j),M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE),cv2.warpPerspective(np.full((H//4,W//4),255,np.uint8),np.diag([.25,.25,1])@M@np.diag([4,4,1]),(W//4,H//4))
     for i in range(n):
-        q=i/4;j=int(q);u=q-j;t=a+i/60
+        q=i*fp/60;j=int(q+1e-6);u=q-j;t=a+i/60
         if u<.02 or j+1>=len(F):yield im(j).copy();continue
         A,ma=view(j,t);B,mb=view(j+1,t);w=cv2.erode(ma,np.ones((5,5)),borderValue=0) if ma.min()<255 else ma;wa=cv2.GaussianBlur(w,(0,0),3).astype('f4')/255;w=cv2.erode(mb,np.ones((5,5)),borderValue=0) if mb.min()<255 else mb;wb=cv2.GaussianBlur(w,(0,0),3).astype('f4')/255
         g=cv2.resize(cv2.cvtColor(A,6),(270,480),interpolation=cv2.INTER_AREA).astype('f4');cn=cv2.GaussianBlur(cv2.dilate(np.abs(g-cv2.GaussianBlur(g,(0,0),3)),np.ones((7,7))),(0,0),4);cn=cv2.resize(np.clip((cn-3)/6,0,1),(W,H))
@@ -98,7 +98,17 @@ def geo(k):
         if min(wa.min(),wb.min())<.99:
             e=np.minimum(wa,wb);e=cv2.resize(e,(W,H))[...,None];s_=(1-u)*wa+u*wb+1e-4;x=cv2.resize(((1-u)*wa)/s_,(W,H))[...,None];o=np.clip(o*e+(A*x+B*(1-x))*(1-e),0,255).astype(np.uint8)
         yield o
+def roomv(k):
+    """three small experiments in the same room: he comes and the radio lights; he comes and it does not; nobody comes and it does"""
+    a,b=Z.T[k];cf=GEO[k][0];B=Z._S.setdefault('jr',None) or Z.A('moon',((-.13,2.64,.6),));Z._S['jr']=B;FL=Z.Film(B);x=np.linspace(0,8,40000)[:,None].repeat(3,1);y=Z.tone(x,1.12)[:,0];inv=np.interp(np.arange(256)/255.,y,x[:,0]).astype('f4');sil=cv2.GaussianBlur(cv2.imread('/tmp/w69/sil.png',0),(0,0),9).astype('f4')/255
+    for i,(m,l) in enumerate(zip(geo(k),geo(k+'l'))):
+        t=a+i/60;ts=t+4.15 if k=='s32' else t;P,_=FL.center(cf(t),W,H);px,py,pz=(P[...,q].astype('f4') for q in(0,1,2));D=(.55,1.45,-1.6);kk=(3.05-D[2])/np.maximum(pz-D[2],.05);X=D[0]+(px-D[0])*kk;Y=D[1]+(py-D[1])*kk;S_=lambda a,b,q:(lambda u:u*u*(3-2*u))(np.clip((q-a)/(b-a),0,1))
+        op=ss(102.85,103.75,ts)*(1-(ss(104.98,105.62,t) if k=='s33' else 0));xr=.62;xl=xr-1.35*op;lit=S_(xl-.03,xl+.03,X)*(1-S_(xr-.04,xr+.04,X))*(1-S_(1.98,2.06,Y))*(op>.004);wk=ss(103.2,105.15,ts);xc=.95-.86*wk;by=.012*math.sin((ts-103)*7)*(1-ss(104.9,105.3,ts));sc=640/.36
+        u=(X-xc)*sc+540;v=(1.70+by-Y)*sc+330;M=cv2.remap(sil,u.astype('f4'),np.minimum(v,1900).astype('f4'),1,borderMode=cv2.BORDER_CONSTANT);g=lit*(1-.90*M);g=np.where(pz>5e3,0,g);R_=Z.RP;dl=(abs(px-R_[0]-.112)<.089)&(abs(py-R_[1]-.186)<.052)&(pz<R_[2]-Z.world.RD/2+.02);g=np.where(dl,g*.22,g);g=cv2.GaussianBlur(g.astype('f4'),(0,0),1.6)[...,None]
+        L=ss(101.55,102.1,t) if k=='s32' else .9*ss(106.0,107.0,t);c=inv[m];c=c+c*g*np.array([.62,1.45,2.6],'f4')*1.5+inv[l]*L*1.05;yield (Z.tone(c,1.12)*255).astype(np.uint8)
 def out(k):
+    if k in('s32','s33'):
+        yield from roomv(k);return
     if k=='d25':
         n=int(round((81.55-76.35)*60))+2;A=smooth.resample(frames('s25'),15,60,int((79.6-76.35)*60));B=smooth.resample(frames('x26'),15,60,int((81.65-78.3)*60)+1);a=b=None;y0=np.arange(H,dtype='f4')[:,None]
         for i in range(n):

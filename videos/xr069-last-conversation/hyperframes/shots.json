@@ -9,90 +9,108 @@
  },
  {
   "id": "r03",
-  "start": 4.6
+  "start": 4.6,
+  "transition": 0.3
  },
  {
   "id": "s04",
-  "start": 7.02
+  "start": 7.02,
+  "transition": 0.34
  },
  {
-  "id": "r05",
+  "id": "s05",
   "start": 11.6
  },
  {
-  "id": "r06",
-  "start": 14.2
+  "id": "wf",
+  "start": 17.32,
+  "transition": 0.1
  },
  {
   "id": "h07",
-  "start": 20.4
+  "start": 20.4,
+  "transition": 0.4
  },
  {
   "id": "gA",
-  "start": 23.42
+  "start": 23.42,
+  "transition": 0.4
  },
  {
-  "id": "r12",
-  "start": 33.95
+  "id": "v12",
+  "start": 33.95,
+  "transition": 0.36
  },
  {
-  "id": "r13",
-  "start": 35.95
+  "id": "v13",
+  "start": 36.05
  },
  {
   "id": "gW",
-  "start": 38.0
+  "start": 38.0,
+  "transition": 0.4
  },
  {
-  "id": "r15",
-  "start": 42.8
+  "id": "wm",
+  "start": 42.8,
+  "transition": 0.38
  },
  {
   "id": "gB",
-  "start": 46.6
+  "start": 46.6,
+  "transition": 0.4
  },
  {
-  "id": "r18",
-  "start": 54.55
+  "id": "cal",
+  "start": 54.55,
+  "transition": 0.32
  },
  {
   "id": "sh",
-  "start": 57.2
+  "start": 57.2,
+  "transition": 0.34
  },
  {
-  "id": "r23",
-  "start": 66.75
+  "id": "bx",
+  "start": 66.75,
+  "transition": 7.65
  },
  {
   "id": "d25",
-  "start": 76.35
+  "start": 76.35,
+  "transition": 0.38
  },
  {
   "id": "s27",
-  "start": 81.55
+  "start": 81.55,
+  "transition": 0.34
  },
  {
-  "id": "r28",
-  "start": 84.3
+  "id": "dr1",
+  "start": 84.3,
+  "transition": 0.36
  },
  {
-  "id": "s29",
-  "start": 87.75
+  "id": "dr2",
+  "start": 87.65
  },
  {
   "id": "s30",
-  "start": 90.5
+  "start": 90.5,
+  "transition": 0.38
  },
  {
   "id": "r31",
-  "start": 94.4
+  "start": 94.4,
+  "transition": 0.38
  },
  {
-  "id": "r32",
-  "start": 97.55
+  "id": "s32",
+  "start": 97.55,
+  "transition": 0.36
  },
  {
-  "id": "s34",
+  "id": "s33",
   "start": 102.85
  },
  {
@@ -101,10 +119,12 @@
  },
  {
   "id": "r36",
-  "start": 108.5
+  "start": 108.5,
+  "transition": 0.06
  },
  {
   "id": "s37",
-  "start": 111.05
+  "start": 111.05,
+  "transition": 0.34
  }
 ]

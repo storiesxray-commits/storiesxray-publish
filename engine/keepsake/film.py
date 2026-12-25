@@ -4,14 +4,17 @@ import sys,os,cv2,math,subprocess,json,numpy as np
 W,H,F=1080,1920,60;C='/tmp/w69/clips/';O='/tmp/w69/film/';os.makedirs(O,exist_ok=True);cv2.setNumThreads(2)
 sys.path.insert(0,'/tmp/w69');import takes69 as K
 ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(min(max((x-a)/(b-a),0),1));END=113.5
-S=[('s01',0),('r02',2.6),('r03',4.6),('s04',7.02),('r05',11.6),('r06',14.2),('h07',20.4),('gA',23.42),('r12',33.95),('r13',35.95),('gW',38.0),('r15',42.8),('gB',46.6),('r18',54.55),('sh',57.2),('r23',66.75),('d25',76.35),('s27',81.55),('r28',84.3),('s29',87.75),('s30',90.5),('r31',94.4),('r32',97.55),('s34',102.85),('s35',105.35),('r36',108.5),('s37',111.05)]
-T0=dict(s01=0,s04=7.02,h07=20.1,gA=23.1,gW=37.6,gB=46.6,sh=56.9,d25=76.35,s27=81.55,s29=87.75,s30=90.5,s34=102.85,s35=105.35,s37=111.05);T0.update({k:v[0] for k,v in K.T.items() if k.startswith('r')})
-OWN={'s04','h07','sh','d25','s29','s34','s35','s37','s27','s30'}
+S=[('s01',0),('r02',2.6),('r03',4.6),('s04',7.02),('s05',11.6),('wf',17.32),('h07',20.4),('gA',23.42),('v12',33.95),('v13',36.05),('gW',38.0),('wm',42.8),('gB',46.6),('cal',54.55),('sh',57.2),('bx',66.75),('d25',76.35),('s27',81.55),('dr1',84.3),('dr2',87.65),('s30',90.5),('r31',94.4),('s32',97.55),('s33',102.85),('s35',105.35),('r36',108.5),('s37',111.05)]
+T0=dict(s01=0,op=2.15,s04=7.02,wf=16.95,h07=20.1,gA=23.1,v=33.4,gW=37.6,wm=42.4,gB=46.6,cal=54.1,sh=56.9,bx=66.2,d25=76.35,s27=81.55,dr=83.9,x30=90.1,s30=90.1,s32=97.2,s33=102.45,s37=111.05);T0.update({k:v[0] for k,v in K.T.items() if k.startswith('r')})
+OWN={'s04','h07','sh','d25','s37','s27','s30','s32','s33','wf','wm','dr'}
+def cl(k,t):
+    if k in('s01','r02'):return 's01' if t<2.15 else 'op'
+    return dict(s05='s04',v12='v',v13='v',dr1='dr',dr2='dr',s35='s33').get(k,k)
 # join into shot: (kind, seconds before the cut, seconds after, options)
-J=dict(r02=('hole',.52,.24,{}),r03=('cut',),s04=('pan',.30,.34,dict(d=1,y=1010)),r05=('rack',.34,.36,{}),r06=('cut',),h07=('rack',.36,.40,dict(a=(330,900),b=(820,900))),gA=('thru',.36,.40,dict(a=(560,800),b=(560,900),z=2.6,zb=1.5)),
- r12=('rack',.38,.40,{}),r13=('cut',),gW=('thru',.40,.42,dict(a=(560,470),b=(560,900),z=2.4,zb=1.25)),r15=('rack',.36,.40,{}),gB=('thru',.42,.40,dict(a=(170,1330),b=(540,1200),z=3.4,zb=1.5,g=1.7,m=(.48,.80))),
- r18=('thru',.40,.42,dict(a=(540,960),b=(300,800),z=3.0,zb=1.2,g=1.7,m=(.48,.80))),sh=('light',.30,.40,dict(d=1)),r23=('pan',.30,.40,dict(d=1)),d25=('thru',.55,.38,dict(a=(470,470),b=(540,900),z=4.6,zb=1.3,g=1.7,m=(.52,.82))),s27=('thru',.40,.34,dict(a=(560,960),b=(540,900),z=2.3,zb=1.2)),r28=('rack',.30,.42,dict(a=(560,760),b=(420,1000))),
- s29=('thru',.40,.40,dict(a=(430,900),b=(540,1300),z=1.9,zb=1.3)),s30=('thru',.55,.40,dict(a=(680,330),b=(540,900),z=5.2,zb=1.25,g=1.5,m=(.55,.85))),r31=('rack',.34,.42,{}),r32=('pan',.24,.34,dict(d=1)),s34=('pan',.30,.36,dict(d=1)),s35=('mix',.20,.30,{}),r36=('thru',.62,.36,dict(a=(238,985),b=(450,560),z=6.5,zb=1.15,g=1.5,m=(.56,.85))),s37=('pan',.24,.34,dict(d=1)))
+J=dict(r02=('cut',),r03=('thru',.24,.30,dict(a=(600,760),b=(560,640),z=1.55,zb=1.18,g=1.4,m=(.42,.62))),s04=('pan',.30,.34,dict(d=1)),s05=('cut',),wf=('match',.30,.10,{}),h07=('rack',.36,.40,dict(a=(330,900),b=(820,900))),gA=('thru',.36,.40,dict(a=(560,800),b=(560,900),z=2.6,zb=1.5)),
+ v12=('thru',.44,.36,dict(a=(608,1000),b=(560,800),z=6.5,zb=1.25,g=1.5,m=(.55,.82))),v13=('cut',),gW=('thru',.40,.40,dict(a=(150,760),b=(540,760),z=5.0,zb=1.3,g=1.5,m=(.55,.84))),wm=('rack',.34,.38,{}),gB=('thru',.42,.40,dict(a=(700,640),b=(540,1200),z=4.6,zb=1.4,g=1.5,m=(.52,.82))),
+ cal=('rack',.34,.32,dict(a=(540,960),b=(540,960))),sh=('tilt',.26,.34,dict(d=-1)),bx=('pan',.30,.40,dict(d=1)),d25=('thru',.52,.38,dict(a=(560,760),b=(540,900),z=4.2,zb=1.3,g=1.6,m=(.52,.82))),s27=('thru',.40,.34,dict(a=(560,960),b=(540,900),z=2.3,zb=1.2)),
+ dr1=('tilt',.28,.36,dict(d=1)),dr2=('cut',),s30=('thru',.46,.38,dict(a=(600,520),b=(540,900),z=4.4,zb=1.25,g=1.5,m=(.52,.82))),r31=('rack',.32,.38,{}),s32=('pan',.30,.36,dict(d=1)),s33=('cut',),s35=('cut',),r36=('match',.40,.06,{}),s37=('pan',.24,.34,dict(d=1)))
 class R:
     def __init__(s,k):s.k=k;s.c=cv2.VideoCapture(C+k+'.mp4');s.n=int(s.c.get(7));s.i=-1;s.f=None
     def at(s,t):
@@ -21,18 +24,23 @@ class R:
             ok,f=s.c.read();s.i+=1
             if ok:s.f=f
         return s.f
-_r={};PUSH=dict(s35=(105.0,107.6,1.27,(400,960)),d25=(78.35,79.75,1.30,(560,960)))
+_r={};PUSH=dict(d25=(78.35,79.75,1.30,(560,960)))
 def get(k,t):
+    k=cl(k,t)
     if k not in _r:
         for q in list(_r):
             if len(_r)>3:_r.pop(q)
         _r[k]=R(k)
     f=_r[k].at(t);over=max(0,(T0[k]-t),t-(T0[k]+(_r[k].n-1)/F))
+    f=over_(k,f,t)
     if over>0:f=zoom(f,(540,900),1+.05*over)      # past the end of a clip the camera keeps going
-    if k in PUSH:a_,b_,z_,p_=PUSH[k];u_=min(max((t-a_)/(b_-a_),0),1);f=zoom(f,p_,1+(z_-1)*(u_ if k=='s35' else u_*u_*(3-2*u_)))
-    if k in OWN:   # our worlds are filmed by the same hand as the real ones
-        a=.10*math.sin(t*.9+1)+.05*math.sin(t*2.3);M=cv2.getRotationMatrix2D((540,960),a,1.014);M[0,2]+=5*math.sin(t*1.1)+2*math.sin(t*2.7+2);M[1,2]+=4.5*math.sin(t*.83+.6)+2*math.sin(t*3.1);f=cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+    if k in PUSH:a_,b_,z_,p_=PUSH[k];u_=min(max((t-a_)/(b_-a_),0),1);f=zoom(f,p_,1+(z_-1)*u_*u_*(3-2*u_))
+    if k in OWN:f=sway(f,t)
     return f
+def SW(t):
+    a=.10*math.sin(t*.9+1)+.05*math.sin(t*2.3);M=cv2.getRotationMatrix2D((540,960),a,1.014);M[0,2]+=5*math.sin(t*1.1)+2*math.sin(t*2.7+2);M[1,2]+=4.5*math.sin(t*.83+.6)+2*math.sin(t*3.1);return M
+def sway(f,t):   # our worlds are filmed by the same hand as the real ones
+    return cv2.warpAffine(f,SW(t),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
 def zoom(f,p,z,q=None):
     q=q or p;return cv2.warpAffine(f,np.float32([[z,0,q[0]-z*p[0]],[0,z,q[1]-z*p[1]]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
 _k={}
@@ -58,6 +66,11 @@ def rad(f,p,k,n=7):
     o=cv2.resize((o/n).astype(np.uint8),(W,H));u=min(1,k/.02);return cv2.addWeighted(o,u,f,1-u,0)
 def holemask(f):
     g=cv2.cvtColor(f,6);d=(cv2.GaussianBlur(g,(0,0),1.5)<24).astype(np.uint8);d[:300]=0;d[1500:]=0;d=cv2.morphologyEx(d,cv2.MORPH_OPEN,np.ones((9,9)));n,l,st,ce=cv2.connectedComponentsWithStats(d);b=[(st[i,4],i) for i in range(1,n) if 250<ce[i][0]<1000 and 400<ce[i][1]<1200 and st[i,2]<700];i=max(b)[1];m=cv2.morphologyEx((l==i).astype(np.uint8),cv2.MORPH_CLOSE,np.ones((15,15)));return cv2.GaussianBlur(m*1.,(0,0),2.2).astype('f4'),(float(st[i,0]+st[i,2]/2),float(st[i,1]+st[i,3]/2)),st[i,2]
+def _mw(c):
+    import shots69 as Z
+    x,y,_=Z.proj((*Z.path(Z.K4,c),46),Z.np.array([[-.30,Z.RP[1]+.10,2.80],[-.40,Z.RP[1]+.10,2.80],[-.20,Z.RP[1]+.10,2.80]]),W,H);x2,y2,_=Z.proj((*Z.path(Z.KF,c),46),Z.np.array([[0,1.5407,3.02],[-.1,1.5407,3.02],[.1,1.5407,3.02]]),W,H);M=lambda x,y:(SW(c)@np.array([x,y,1.])).tolist();a,b=M(x[0],y[0]),M(x2[0],y2[0]);return (a[0],a[1],float(x[2]-x[1])),(b[0],b[1],float(x2[2]-x2[1]))
+MR=[(560,1010,300),(620,520,420)]   # his head in the photo, his head at the door: centre and height on screen (measured)
+MT=dict(wf=_mw,r36=lambda c:MR)
 def join(k,pk,t,c):
     kd,p,q,o=J[k];u=min(max((t-c+p)/(p+q),0),1);A,B=get(pk,t),get(k,t)
     if kd=='mix':return lmix(A,B,ss(0,1,u))
@@ -69,6 +82,10 @@ def join(k,pk,t,c):
     if kd=='pan':
         d=o['d'];e=lambda w:ss(0,1,w)*.55+.45*ss(.12,.88,w);x=e(u);sp=(e(min(u+.02,1))-e(max(u-.02,0)))/.04/((p+q)*F)*W*1.10;bl=int(abs(sp)*.75)|1;g=int(.10*W);X=x*(W+g);o_=np.zeros((H,W*2+g,3),np.uint8);L,Rr=(A,B) if d>0 else (B,A);o_[:,:W]=L;o_[:,W+g:]=Rr
         s=np.linspace(0,1,g)[None,:,None];L1,R1=cv2.blur(L[:,-12:],(23,81))[:,-1:],cv2.blur(Rr[:,:12],(23,81))[:,:1];wl=(L1[:,:].astype('f4')*(1-s)+R1.astype('f4')*s)*(.10+.9*np.abs(2*s-1)**1.6);o_[:,W:W+g]=wl.astype(np.uint8);a=X if d>0 else (W+g)-X;f=cv2.warpAffine(o_,np.float32([[1,0,-a],[0,1,0]]),(W,H),flags=cv2.INTER_LINEAR);return cv2.blur(f,(bl,1)) if bl>2 else f
+    if kd=='tilt':
+        d=o['d'];e=lambda w:ss(0,1,w)*.55+.45*ss(.12,.88,w);x=e(u);sp=(e(min(u+.02,1))-e(max(u-.02,0)))/.04/((p+q)*F)*H;bl=int(abs(sp)*.7)|1;g=int(.05*H);X=x*(H+g);o_=np.zeros((H*2+g,W,3),np.uint8);L,Rr=(A,B) if d>0 else (B,A);o_[:H]=L;o_[H+g:]=Rr;s=np.linspace(0,1,g)[:,None,None];L1,R1=cv2.blur(L[-12:],(81,23))[-1:],cv2.blur(Rr[:12],(81,23))[:1];o_[H:H+g]=((L1.astype('f4')*(1-s)+R1.astype('f4')*s)*(.22+.78*np.abs(2*s-1)**1.6)).astype(np.uint8);a=X if d>0 else (H+g)-X;f=cv2.warpAffine(o_,np.float32([[1,0,0],[0,1,-a]]),(W,H),flags=cv2.INTER_LINEAR);return cv2.blur(f,(1,bl)) if bl>2 else f
+    if kd=='match':   # the same thing sits in the same place on both sides: the camera goes to it, and the world round it has changed
+        a_,b_=MT[k](c);e=ss(0,p/(p+q),u);z=(b_[2]/a_[2])**e;tg=(a_[0]+(b_[0]-a_[0])*e,a_[1]+(b_[1]-a_[1])*e);Az=zoom(A,(a_[0],a_[1]),z,tg);v=1.35**((1-u)**3*(u>p/(p+q)))if False else 1;return Az if t<c-q else lmix(Az,B,ss(c-q,c+q,t))
     if kd=='light':
         xx=np.linspace(0,1,270,dtype='f4')[None];yy=np.linspace(0,1,480,dtype='f4')[:,None];s=xx*.8+yy*.2 if o['d']>0 else 1-xx*.8-yy*.2;pos=-.25+1.5*ss(0,1,u);m=np.clip((pos-s)/.42+.5,0,1);m=m*m*(3-2*m);m=cv2.resize(m,(W,H))[...,None];r=16*math.sin(math.pi*u);return lmix(bokeh(A,r),bokeh(B,r*.6),m)
     if kd=='hole':
@@ -77,12 +94,48 @@ def join(k,pk,t,c):
         if '_hm' not in globals():_hm=holemask(get(pk,c-p))
         m,ce,w=_hm;e=u**2.2;z=9.0**e;q=(ce[0]+(540-ce[0])*ss(0,.8,u),ce[1]+(820-ce[1])*ss(0,.8,u));v=9.0**((min(u+.025,1))**2.2)/z-1;Az=zoom(fz,ce,z,q);mz=cv2.warpAffine(m,np.float32([[z,0,q[0]-z*ce[0]],[0,z,q[1]-z*ce[1]]]),(W,H),flags=cv2.INTER_LINEAR);x=ss(0,1,u);zb=.31+.69*x
         Bz=cv2.warpAffine(B,np.float32([[zb,0,q[0]*(1-x)+540*x-zb*540],[0,zb,q[1]*(1-x)+820*x-zb*820]]),(W,H),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_CONSTANT);mz=np.maximum(mz,ss(.80,1,u))[...,None];br=ss(0,.35,u);sh=1-.45*(1-x)*(1-cv2.GaussianBlur(cv2.resize(mz[...,0],(135,240)),(0,0),7));sh=cv2.resize(sh.astype('f4'),(W,H))[...,None];Az=rad(Az,(int(q[0]),int(q[1])),min(v*1.5,.12));return np.clip(Az*(1-mz)+Bz*mz*br*sh,0,255).astype(np.uint8)
-# --- the thread: her voice leaves his phone and arrives at her radio
-def thread(f,t):
-    if not 7.0<=t<=7.75:return f
-    l=np.zeros((H,W),np.uint8);u=ss(7.12,7.50,t);x=np.linspace(0,1,120);X=-20+x*(560);Y=1010+34*np.sin(x*9)*(1-x)-110*x**2*(3-2*x);b=u;a=max(0,ss(7.30,7.70,t));m=(x<=b)&(x>=a);pt=np.stack([X,Y],1)[m]
-    if len(pt)>1:cv2.polylines(l,[np.int32(pt*16)],False,255,4,cv2.LINE_AA,4)
-    s=cv2.resize(l,(270,480),interpolation=cv2.INTER_AREA);g=cv2.resize(cv2.GaussianBlur(s,(0,0),2.2),(W,H)).astype('f4')*1.3+cv2.resize(cv2.GaussianBlur(s,(0,0),8),(W,H)).astype('f4')*1.5;c=K.MINT*(1-u)+np.array([96,190,255],'f4')*u;return np.clip(f+((l*.95+g)/255)[...,None]*c,0,255).astype(np.uint8)
+# --- the thread: a voice is a line of light. It crosses walls, lights lamps, draws the circle of a survey, visits one family after another
+MINT=np.array([219,232,134],'f4')
+def glow(f,l,c):
+    s=cv2.resize(l,(270,480),interpolation=cv2.INTER_AREA);g=cv2.resize(cv2.GaussianBlur(s,(0,0),2.2),(W,H)).astype('f4')*1.2+cv2.resize(cv2.GaussianBlur(s,(0,0),8),(W,H)).astype('f4')*1.3;return np.clip(f+((l*.95+g)/255)[...,None]*c,0,255).astype(np.uint8)
+def poly(P,wd=4,v=255):
+    l=np.zeros((H,W),np.uint8)
+    if len(P)>1:cv2.polylines(l,[np.int32(np.asarray(P)*16)],False,int(v),wd,cv2.LINE_AA,4)
+    return l
+def voice(P0,P1,t,a,b,gain=1.,bend=-70):
+    """the last moment of a voice travelling from P0 to P1 between a and b"""
+    u1=ss(a,a+.42,t);u0=ss(b-.30,b+.12,t);x=np.linspace(0,1,220);m=(x<=u1)&(x>=u0);d=np.subtract(P1,P0).astype(float);n=np.array([-d[1],d[0]])/np.linalg.norm(d);am=np.array([K.envl(t-.5*(1-0)*q) for q in x]);am=np.convolve(am,np.ones(7)/7,'same');y=np.sin(x*46-t*30)*am*46*gain*np.sin(np.pi*x)**.6;P=np.array(P0,float)+d*x[:,None]+n*y[:,None]+np.array([0,1.])*(bend*4*x*(1-x))[:,None];return P[m]
+def gproj(k,t,X):
+    import globeshots as G
+    _,_,_,e,l,fv,_,_,_=G.state(k,t);e,l=np.array(e,float),np.array(l,float);w=l-e;w/=np.linalg.norm(w);r=np.cross(w,[0,1,0]);r/=np.linalg.norm(r);u=np.cross(r,w);D=np.asarray(X)-e;z=D@w;tf=math.tan(math.radians(fv/2))*H/2;tf=(H/2)/math.tan(math.radians(fv/2));return np.stack([W/2+D@r/z*tf,H/2-D@u/z*tf],1)
+def over_(k,f,t):
+    if k=='s04':
+        if 7.0<=t<=7.75:
+            u=ss(7.12,7.50,t);x=np.linspace(0,1,120);X=-20+x*560;Y=1010+34*np.sin(x*9)*(1-x)-110*x**2*(3-2*x);a=max(0,ss(7.30,7.70,t));m=(x<=u)&(x>=a);return glow(f,poly(np.stack([X,Y],1)[m]),MINT*(1-u)+np.array([96,190,255],'f4')*u)
+        if 11.8<=t<=14.1:
+            import shots69 as Z;x,y,_=Z.proj((*Z.path(Z.K4,t),46),np.array([[Z.RP[0]-.07,Z.RP[1]+.13,Z.RP[2]-.11]]),W,H);return glow(f,poly(voice((-30,float(y[0])-150),(float(x[0]),float(y[0])),t,11.86,13.95)),MINT)
+    if k=='h07' and 20.4<=t<=23.5:
+        import shots69 as Z;a,b=Z.T['h07'];u=(t-a)/(b-a);cam=(Z.mix((-.10,1.12,1.42),(.47,1.075,2.33),u**1.5*(1.6-.6*u)),Z.mix((.10,.92,2.8),(.52,1.050,2.83),Z.ss(0,.62,u)),44);x,y,_=Z.proj(cam,np.array([[.52,Z.RP[1]+.30,2.83-.12]]),W,H);return glow(f,poly(voice((-30,700),(float(x[0]),float(y[0])),t,20.62,23.1,.9,-120)),MINT)
+    if k=='gA' and 23.7<=t<=26.2:
+        import globeshots as G;P1,t1=G.P1,G.t1;d=(P1[:,1]*-1+.86)/1.72;on=23.95+1.35*d+.12*t1;l=np.zeros((H,W),np.uint8);q=gproj('gA',t,np.c_[P1[:,0],np.full(len(P1),.064),P1[:,1]]);r=np.random.default_rng(2)
+        for i in range(len(P1)):
+            u=(t-on[i]+.42)/.42;sx=r.choice([-1,1]);sy=r.uniform(60,760);b=r.uniform(-90,90)
+            if i==G.S0 or not 0<u<1.5:continue
+            a=np.array([-40 if sx<0 else W+40,sy]);x=np.linspace(0,1,40);h=min(u,1.);tl=max(0,(u-.5)/1.0);m=(x<=h)&(x>=tl)
+            if m.sum()>1:P=(a+(q[i]-a)*x[:,None]+np.array([0,1.])*(b*4*x*(1-x))[:,None]+np.array([0,1.])*(7*np.sin(x*40-t*30)*np.sin(np.pi*x))[:,None])[m];cv2.polylines(l,[np.int32(P*16)],False,150,2,cv2.LINE_AA,4)
+        return glow(f,l,MINT)
+    if k=='gW' and t>=38.7:
+        import globeshots as G;P1=G.P1;th=np.linspace(-.5*np.pi,1.5*np.pi,200);R0=np.hypot(P1[:,0],P1[:,1]/1.7).max()+.045;q=gproj('gW',t,np.c_[R0*np.cos(th),np.full(200,.02),R0*1.7*np.sin(th)]);n=int(200*ss(38.75,39.75,t));v=255*(.72+.28*math.sin(t*5))
+        return glow(f,poly(q[:max(n,2)],5,v),MINT)
+    if k=='wm' and t>=42.7:
+        import shots69 as Z;c=[(Z.WP[i][0],Z.WP[i][1]+Z.WP[i][3]/2,3.0) for i in Z.WR];tt=[Z.WT[i] for i in Z.WR];c=np.array([(-1.1,.95,3.0)]+c);tt=np.array([42.55]+tt);from_=Z._PI(tt,c);q=np.linspace(max(42.55,t-1.5),min(t,tt[-1]),160)
+        if q[-1]>q[0]:
+            P=from_(q);P[:,1]+=.012*np.sin(q*34);x,y,_=Z.proj((*Z.path(Z.KM,t),46),P,W,H);p=np.stack([x,y],1);f=glow(f,poly(p,3,110),MINT);f=glow(f,poly(p[-60:],5,255),MINT)
+        return f
+    if k=='s32' and 97.5<=t<=98.35:
+        import shots69 as Z;x,y,_=Z.proj((*Z.path(Z.K32,t),46),np.array([[Z.RP[0]-.07,Z.RP[1]+.13,Z.RP[2]-.11]]),W,H);u=ss(97.62,98.0,t);a=ss(97.8,98.3,t);z=np.linspace(0,1,120);X=-20+z*(float(x[0])+20);Y=905+30*np.sin(z*9)*(1-z)+(float(y[0])-905)*z**2*(3-2*z);m=(z<=u)&(z>=a);return glow(f,poly(np.stack([X,Y],1)[m]),MINT)
+    return f
+def thread(f,t):return f
 _x=np.arange(256)/255.;_L=np.zeros((1,256,3),np.uint8)
 for _c,(lo,hi) in enumerate(((.020,.965),(.014,.985),(.008,1.0))):_y=_x+.012*np.sin((_x-.5)*2*np.pi);_L[0,:,_c]=np.clip((lo+(hi-lo)*np.clip(_y,0,1))*255,0,255)
 def look(f):
