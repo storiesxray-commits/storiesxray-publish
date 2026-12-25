@@ -1,0 +1,30 @@
+{
+ "lang": "en-us",
+ "tone": "awe",
+ "voice": "xr1",
+ "seed": 7301,
+ "sentences": [
+  ["[surprised] Wait. Didn't we JUST open this box?", 0.35, "mom"],
+  ["That was a whole year ago.", 0.4],
+  ["[laughs] No way. Where did it go?", 0.45, "mom"],
+  ["You're not alone. People of every age say time flies.", 0.4],
+  ["But ask about the last TEN years. The older you are, the faster they seem to have gone.", 0.5],
+  ["Okay. But why?", 0.45, "mom"],
+  ["Nobody knows for sure. But there's a new clue.", 0.45],
+  ["Scientists scanned the brains of 577 adults, young and old, while they all watched the same eight minutes of TV.", 0.5],
+  ["Picture those eight minutes as a rising moon. Every time your brain shifts gears, a new door opens.", 0.55],
+  ["On average, younger brains opened more doors.", 0.6],
+  ["Older brains opened fewer. And each one stayed open longer.", 0.6],
+  ["But it's the same moon!", 0.4, "mom"],
+  ["Same moon. Same eight minutes.", 0.9],
+  ["This is Stories X-Ray, where we open up everyday life.", 0.5],
+  ["Now stretch that over a year. With fewer doors, you look back, and it may feel like less happened. So it felt short.", 0.6],
+  ["[curious] So how do I get more doors?", 0.45, "mom"],
+  ["Nobody has proven that yet. But one of the researchers suggests new things, new places, and real time with other people.", 0.55],
+  ["[warmly] Then this year, we start with something new.", 1.2, "mom"]
+ ],
+ "cast": {"mom": "xr2"},
+ "max_gap": 0.35,
+ "max_pause": 0.45,
+ "tempo": 1.0
+}
