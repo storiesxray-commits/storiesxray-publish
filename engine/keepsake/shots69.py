@@ -16,15 +16,15 @@ def A(group,cups):
     bd=Scene.build;Scene.build=lambda s,e={}:s;S=room(group,im('him'));Scene.build=bd
     for c in cups:cup(S,*c)
     return S.build()
-SH=[(-.52,'p2',.150,.185,.13),(-.262,'p0',.165,.200,-.05),(-.005,'p3',.185,.150,.05),(.262,'p1',.200,.150,-.08),(.515,'p4',.185,.133,-.15)]
-SY=1.22;SZ=2.90
+SH=[(-.135,1.62,'p2',.150,.185,.13),(.125,1.62,'p0',.160,.194,-.10),(-.120,1.27,'p3',.205,.167,.08),(.130,1.27,'p1',.210,.157,-.08),(-.02,.94,'p4',.235,.168,.04)]
+SY=1.27;SZ=2.90
 def C(group):
     S=Scene();Zb=3.05;S.add(quad((0,1.6,Zb),(-2,0,0),(0,1.2,0),pbr('beige_wall_001',.6,tint=(.62,.66,.60))));wd=pbr('oak_veneer_01',1.1,rough=.34,tint=(.72,.50,.33))
-    for y in(SY,SY+.47,SY-.47):smoothbox(S,(-1.05,y-.030,2.76),(1.05,y,3.05),.006,wd,1.3)
-    for x,p,w,h,r in SH:photo(S,(x,SY,SZ-.02),w,h,im(p),r,.13)
-    S.put('book_encyclopedia_set_01',(-.75,SY+.47,2.95),0,.95);S.put('book_encyclopedia_set_01',(.02,SY+.47,2.95),0,.95);S.put('book_encyclopedia_set_01',(-.35,SY-.47,2.95),0,.95)
-    if group=='amb':S.add(quad((-1.9,2.2,.6),(.5,0,.6),(0,.7,0),em=(2.2,3.2,5.0)))
-    else:S.add(quad((.35,2.55,.95),(-.55,0,0),(0,-.30,.36),em=(9.5,6.2,3.1)))
+    for y in(1.62,1.27,.94,.60,1.98):smoothbox(S,(-1.05,y-.026,2.76),(1.05,y,3.05),.006,wd,1.3)
+    for x,y,p,w,h,r in SH:photo(S,(x,y,SZ-.02),w,h,im(p),r,.13)
+    S.put('book_encyclopedia_set_01',(-.72,1.62,2.95),0,.9);S.put('book_encyclopedia_set_01',(.17,.94,2.95),0,.85);S.put('book_encyclopedia_set_01',(-.30,1.98,2.95),0,.9)
+    if group=='amb':S.add(quad((-1.7,1.9,.5),(.5,0,.6),(0,.8,0),em=(6.5,9.0,13.5)))
+    else:S.add(quad((.25,1.75,.55),(.45,0,0),(0,.45,0),em=(25,16.5,8.6)))
     return S.build()
 def XR():
     S=Scene();radio_in(S);return S.build()
@@ -35,35 +35,35 @@ def F_(key,mk,**k):
     return _S[key]
 XC=lambda i:SH[i][0]
 def lampA(t,sid):
-    if sid=='s04':u=ss(7.55,8.95,t)*(1-ss(10.2,10.95,t));return u,max(.13,u)
-    if sid=='s35':u=ss(105.9,107.9,t)*.85;return u,max(.13,u)
-    return 0,.13
+    if sid=='s04':u=ss(7.55,8.95,t)*(1-ss(10.2,10.95,t));return u,max(.055,u)
+    if sid=='s35':u=ss(105.9,107.9,t)*.85;return u,max(.055,u)
+    return 0,.055
 def frame(sid,t):
     a,b=T[sid];u=(t-a)/(b-a)
     if sid in('s04','s34','s35','s37','s25'):
-        cam={'s04':(mix((-.24,1.24,.90),(-.12,1.14,1.28),u),mix((.09,.97,2.8),(.09,.94,2.8),u),46),
+        cam={'s04':(mix((-.26,1.24,.82),(-.16,1.14,1.12),u),mix((.05,.97,2.8),(.045,.94,2.8),u),46),
              's34':(mix((.98,1.36,.95),(.92,1.34,1.05),u),(.04,.93,2.8),46),'s35':(mix((.92,1.34,1.05),(.80,1.28,1.22),u),(.04,.93,2.8),46),
              's37':(mix((-.62,1.16,1.72),(-.50,1.10,1.90),u),mix((-.20,.88,2.8),(-.22,.875,2.8),u),41),'s25':D1(t)}[sid]
         cups={'s04':((-.13,2.64,.6),),'s34':((-.13,2.64,.6),),'s35':((.31,2.66,2.4),),'s37':((-.13,2.64,.6),(.02,2.62,2.5)),'s25':()}[sid]
         L,k=lampA(t,sid);m=F_('m'+sid,lambda:A('moon',cups))(cam,extra=lambda si,al,ok:dialglow(si,al,ok,k*1.15))
         if sid=='s37':c=m*np.array([2.5,2.05,1.5])*1.35
         else:
-            c=m*{'s04':.75,'s34':.80,'s35':.62,'s25':.80}[sid]
+            c=m*{'s04':.95,'s34':1.05,'s35':.85,'s25':1.05}[sid]
             if sid=='s34':  # corridor light comes in from the door behind us
                 pass
             if L>.001 or sid in('s04','s35'):c=c+F_('l'+sid,lambda:A('lamp',cups))(cam)*L*.62
         return tone(bloom(c,.07),1.12)
     if sid in('s19','s21','s29'):
-        cam={'s19':(mix((-.30,1.36,1.62),(.26,1.33,1.62),.5*u+.5*ss(0,1,u)),mix((-.28,1.305,2.9),(.24,1.305,2.9),.5*u+.5*ss(0,1,u)),34),
-             's21':(mix((.55,1.47,1.35),(.30,1.42,1.45),u),mix((.10,1.29,2.9),(.02,1.29,2.9),u),42),
-             's29':(mix((-.10,1.33,1.70),(.22,1.33,1.66),u),mix((-.05,1.30,2.9),(.22,1.30,2.9),u),34)}[sid]
+        cam={'s19':(mix((.03,1.34,1.02),(.0,1.32,1.22),u),mix((.03,1.33,2.9),(.0,1.30,2.9),u),38),
+             's21':(mix((.42,1.44,1.25),(.24,1.40,1.32),u),mix((.03,1.32,2.9),(.0,1.32,2.9),u),40),
+             's29':(mix((-.22,1.02,1.30),(-.12,1.24,1.42),u),mix((.0,1.17,2.9),(.05,1.44,2.9),u),38)}[sid]
         if sid=='s19':
             on=[ss(q-.10,q+.38,t) for q in(60.37,60.71,60.94,61.30,61.52)]
-            g=lambda p:.05+sum(dr.exp(-dr.square((p.x-XC(i))/.115))*on[i] for i in range(5))*1.25
+            g=lambda p:.045+sum(dr.exp(-dr.square((p.x-SH[i][0])/.12)-dr.square((p.y-SH[i][1]-.09)/.13))*on[i] for i in range(5))*1.2
         elif sid=='s21':
-            xb=-1.0+2.0*(t-a+.1)/(b-a);g=lambda p:.20+1.55*dr.exp(-dr.square((p.x-xb+(p.y-SY)*.35)/.24))
+            xb=-.62+1.24*(t-a+.1)/(b-a);g=lambda p:.16+1.5*dr.exp(-dr.square((p.x-xb+(p.y-SY)*.45)/.17))
         else:
-            xl=-.75+.98*ss(a+.05,89.35,t);dm=1-.25*ss(89.4,90.4,t);g=lambda p:(.03+1.2/(1+dr.exp((p.x-xl)/.035)))*dm
+            yl=.80+.93*ss(a+.05,89.35,t);dm=1-.25*ss(89.4,90.4,t);g=lambda p:(.03+1.15/(1+dr.exp((p.y+(p.x)*.9-yl-.03)/.022)))*dm
         m=F_('a'+sid,lambda:C('amb'))(cam);l=F_('w'+sid,lambda:C('lamp'))(cam,gain=g)
         return tone(bloom(m*(.5 if sid!='s21' else 1.0)+l*(np.array([1.15,1.08,1.0]) if sid=='s21' else 1.),.05),1.05)
     if sid in('x26','x27','x30'):

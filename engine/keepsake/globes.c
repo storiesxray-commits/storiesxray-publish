@@ -16,7 +16,7 @@ static int n,tw,th;static float*G;static unsigned char*TX;static float amb;
 #define GN 96
 static int gs[GN][GN][6],gc[GN][GN];static const float CS=.10f;
 static void grid(){memset(gc,0,sizeof gc);for(int i=0;i<n;i++){int a=(int)floorf((G[i*4]-R)/CS)+GN/2,b=(int)floorf((G[i*4]+R)/CS)+GN/2,c=(int)floorf((G[i*4+1]-R)/CS)+GN/2,d=(int)floorf((G[i*4+1]+R)/CS)+GN/2;for(int x=a;x<=b;x++)for(int z=c;z<=d;z++)if(x>=0&&x<GN&&z>=0&&z<GN&&gc[x][z]<6)gs[x][z][gc[x][z]++]=i;}}
-static inline V warm(float t){return v(1.f,.62f+.16f*t,.27f+.38f*t);}
+static inline V warm(float t){return v(1.f,.56f+.12f*t,.20f+.22f*t);}
 static float hit1(V o,V d,int i,V*N,int*part){ // globe + base
   V c=v(G[i*4],CY,G[i*4+1]);V q=su(o,c);float b=dt(q,d),C=dt(q,q)-R*R,D=b*b-C,best=1e9f;
   if(D>0){float t=-b-sqrtf(D);if(t>1e-4f&&o.y+d.y*t>BH-.002f){best=t;*N=mu(ad(q,mu(d,t)),1/R);*part=1;}}

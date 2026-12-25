@@ -1,172 +1,262 @@
 {
+ "licence_check": "24/12/2026: every clip read with tools/coverr.py before download: real footage, not AI, not premium, not sponsored. Coverr licence: free for commercial use, no attribution needed (https://coverr.co/license).",
+ "mix": {
+  "real": 24.0,
+  "augmented": 31.1,
+  "ours": 44.9
+ },
  "clips": [
   {
-   "name": "an-old-man-leaving-his-apartment-1sysg5mtjd",
-   "page": "https://coverr.co/videos/an-old-man-leaving-his-apartment-1sysg5mtjd",
-   "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
-  },
-  {
-   "name": "an-old-man-looking-out-of-the-window-czawtxw8ov",
-   "page": "https://coverr.co/videos/an-old-man-looking-out-of-the-window-czawtxw8ov",
-   "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
-  },
-  {
-   "name": "an-old-man-answering-his-smartphone-ug5uizjcgo",
-   "page": "https://coverr.co/videos/an-old-man-answering-his-smartphone-ug5uizjcgo",
-   "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
-  },
-  {
-   "name": "an-old-man-sitting-on-a-couch-and-changing-the-tv-channel-bqfrnf7ogd",
-   "page": "https://coverr.co/videos/an-old-man-sitting-on-a-couch-and-changing-the-tv-channel-bqfrnf7ogd",
-   "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
-  },
-  {
-   "name": "close-up-of-an-old-mans-face-zpubieuzum",
+   "name": "face-down",
    "page": "https://coverr.co/videos/close-up-of-an-old-mans-face-zpubieuzum",
    "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "an older man, very close, eyes down",
+   "used_for": "r01",
+   "why_this_part": "stillness before the news",
+   "xray": false,
+   "warnings": []
   },
   {
-   "name": "elderly-man-writing-in-a-notebook-ogmtinjxwx",
-   "page": "https://coverr.co/videos/elderly-man-writing-in-a-notebook-ogmtinjxwx",
-   "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
-  },
-  {
-   "name": "old-man-closing-a-door-9iczkgfkmu",
-   "page": "https://coverr.co/videos/old-man-closing-a-door-9iczkgfkmu",
-   "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
-  },
-  {
-   "name": "old-man-concentrating-pllgqj6cdg",
-   "page": "https://coverr.co/videos/old-man-concentrating-pllgqj6cdg",
-   "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
-  },
-  {
-   "name": "old-man-entering-his-apartment-cdaa5v9l4u",
-   "page": "https://coverr.co/videos/old-man-entering-his-apartment-cdaa5v9l4u",
-   "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
-  },
-  {
-   "name": "old-man-greeting-and-waving-to-his-neighbor-etemn70low",
-   "page": "https://coverr.co/videos/old-man-greeting-and-waving-to-his-neighbor-etemn70low",
-   "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
-  },
-  {
-   "name": "old-man-making-a-call-plxza4ckex",
-   "page": "https://coverr.co/videos/old-man-making-a-call-plxza4ckex",
-   "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
-  },
-  {
-   "name": "old-man-making-a-cup-of-coffee-axjhbnvf2t",
-   "page": "https://coverr.co/videos/old-man-making-a-cup-of-coffee-axjhbnvf2t",
-   "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
-  },
-  {
-   "name": "old-man-sipping-coffee-fvh4gtmull",
-   "page": "https://coverr.co/videos/old-man-sipping-coffee-fvh4gtmull",
-   "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
-  },
-  {
-   "name": "old-man-standing-on-a-balcony-yrtk85wjk4",
-   "page": "https://coverr.co/videos/old-man-standing-on-a-balcony-yrtk85wjk4",
-   "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
-  },
-  {
-   "name": "old-man-standing-on-his-balcony-hoe84rad11",
-   "page": "https://coverr.co/videos/old-man-standing-on-his-balcony-hoe84rad11",
-   "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
-  },
-  {
-   "name": "old-man-walking-out-onto-his-balcony-8pj0gwbsub",
-   "page": "https://coverr.co/videos/old-man-walking-out-onto-his-balcony-8pj0gwbsub",
-   "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
-  },
-  {
-   "name": "old-man-watching-tv-on-the-couch-asmhwxkwpc",
-   "page": "https://coverr.co/videos/old-man-watching-tv-on-the-couch-asmhwxkwpc",
-   "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
-  },
-  {
-   "name": "old-mans-face-yvxtg2z4nw",
+   "name": "smile",
    "page": "https://coverr.co/videos/old-mans-face-yvxtg2z4nw",
    "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "he lowers and lifts his eyes and smiles",
+   "used_for": "r02",
+   "why_this_part": "the eyes come up on said",
+   "xray": false,
+   "warnings": []
   },
   {
-   "name": "old-mans-reflection-in-the-glass-as-he-makes-coffee-mfvt44prsl",
-   "page": "https://coverr.co/videos/old-mans-reflection-in-the-glass-as-he-makes-coffee-mfvt44prsl",
+   "name": "call-front",
+   "page": "https://coverr.co/videos/an-old-man-answering-his-smartphone-ug5uizjcgo",
    "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "he talks on the phone",
+   "used_for": "r03 r12 r31",
+   "why_this_part": "front part only: a brand is readable on the phone case later",
+   "xray": false,
+   "warnings": []
   },
   {
-   "name": "old-man-flipping-the-pages-of-a-notebook-wqro2fgfny",
+   "name": "call-side",
+   "page": "https://coverr.co/videos/old-man-making-a-call-plxza4ckex",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "he listens on the phone against curtains",
+   "used_for": "r05 r22",
+   "why_this_part": "dark shape, head low",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "window",
+   "page": "https://coverr.co/videos/an-old-man-looking-out-of-the-window-czawtxw8ov",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "he looks out of a window",
+   "used_for": "r06 r10 r18",
+   "why_this_part": "three separate moments",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "coffee",
+   "page": "https://coverr.co/videos/old-man-sipping-coffee-fvh4gtmull",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "his profile, very close",
+   "used_for": "r07",
+   "why_this_part": "the eye",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "writing",
+   "page": "https://coverr.co/videos/elderly-man-writing-in-a-notebook-ogmtinjxwx",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a hand writes",
+   "used_for": "r08 r24x",
+   "why_this_part": "the hand, clear of the objects on the table",
+   "xray": true,
+   "warnings": []
+  },
+  {
+   "name": "balcony-close",
+   "page": "https://coverr.co/videos/old-man-concentrating-pllgqj6cdg",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "his profile in daylight",
+   "used_for": "r13",
+   "why_this_part": "first daylight",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "corridor",
+   "page": "https://coverr.co/videos/old-man-entering-his-apartment-cdaa5v9l4u",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "an open door and a corridor",
+   "used_for": "r14",
+   "why_this_part": "the part after he has left the frame",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "notebook",
    "page": "https://coverr.co/videos/old-man-flipping-the-pages-of-a-notebook-wqro2fgfny",
    "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "he turns pages on a balcony",
+   "used_for": "r15",
+   "why_this_part": "from the page to the face",
+   "xray": false,
+   "warnings": []
   },
   {
-   "name": "an-old-man-watching-tv-h8hifptotp",
-   "page": "https://coverr.co/videos/an-old-man-watching-tv-h8hifptotp",
+   "name": "curtain",
+   "page": "https://coverr.co/videos/old-man-walking-out-onto-his-balcony-8pj0gwbsub",
    "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "he opens a curtain in a dark room",
+   "used_for": "r20",
+   "why_this_part": "light comes in",
+   "xray": false,
+   "warnings": []
   },
   {
-   "name": "old-man-painting-a-portrait-jjwk0k1nmt",
-   "page": "https://coverr.co/videos/old-man-painting-a-portrait-jjwk0k1nmt",
+   "name": "trees",
+   "page": "https://coverr.co/videos/old-man-standing-on-his-balcony-hoe84rad11",
    "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "he looks at the trees from behind",
+   "used_for": "r23",
+   "why_this_part": "no face behind the channel name",
+   "xray": false,
+   "warnings": []
   },
   {
-   "name": "old-man-drawing-a-portrait-57jpysk4aj",
+   "name": "drawing",
    "page": "https://coverr.co/videos/old-man-drawing-a-portrait-57jpysk4aj",
    "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "he draws on a notebook",
+   "used_for": "r28",
+   "why_this_part": "the drawing is already there",
+   "xray": false,
+   "warnings": []
   },
   {
-   "name": "old-man-looking-at-a-building-hkj3xtsw4n",
+   "name": "courtyard",
    "page": "https://coverr.co/videos/old-man-looking-at-a-building-hkj3xtsw4n",
    "author": "Coverr",
-   "license": "Coverr free license (commercial use, no attribution); checked: not premium, not AI",
-   "used_for": "RESERVED for xr069"
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "he looks up in a courtyard",
+   "used_for": "r32 and his framed photo",
+   "why_this_part": "he arrives",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "wave",
+   "page": "https://coverr.co/videos/old-man-greeting-and-waving-to-his-neighbor-etemn70low",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "he waves",
+   "used_for": "r33",
+   "why_this_part": "the arm goes up on visit",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "door",
+   "page": "https://coverr.co/videos/old-man-closing-a-door-9iczkgfkmu",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "he walks to a lit door",
+   "used_for": "r36",
+   "why_this_part": "he is inside the light on back",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "photo-1",
+   "page": "https://coverr.co/videos/couple-holding-hands-and-kissing-iz1fc27ry7",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a couple",
+   "used_for": "one still, print on the shelf (s19 s21 s29)",
+   "why_this_part": "a still only",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "photo-2",
+   "page": "https://coverr.co/videos/couple-rollerskating-and-holding-hands-mp6v8cyei2",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a couple rollerskating",
+   "used_for": "one still, print on the shelf",
+   "why_this_part": "a still only",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "photo-3",
+   "page": "https://coverr.co/videos/women-holding-hands-outdoors-l8fycl8am5",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "two women from behind",
+   "used_for": "one still, print on the shelf",
+   "why_this_part": "a still only",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "photo-4",
+   "page": "https://coverr.co/videos/a-loving-couple-walking-on-the-beach-holding-hands-xfd2qcyppf",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "two people at the sea from behind",
+   "used_for": "one still, print on the shelf",
+   "why_this_part": "a still only",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "photo-5",
+   "page": "https://coverr.co/videos/a-loving-couple-holding-hands-dlwq5e1ysf",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "two hands at a cafe table",
+   "used_for": "one still, print on the shelf",
+   "why_this_part": "a still only",
+   "xray": false,
+   "warnings": []
   }
  ]
 }

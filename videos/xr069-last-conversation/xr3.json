@@ -1,0 +1,1084 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md.",
+ "idea_id": "H29",
+ "topic": "Lucid episodes in dementia",
+ "central_question": "If she suddenly knows you again, is it a goodbye?",
+ "duration_estimated_s": 100,
+ "duration_real_s": 113.5,
+ "hook_lab": {
+  "chosen": "His wife hadn't known his name in years. Then she said it.",
+  "why": "Everybody understands it at once and it contains the impossible turn in five words, answered by a real smile.",
+  "hooks": [
+   {
+    "text": "His wife hadn't known his name in years. Then she said it.",
+    "architecture": "true_story"
+   },
+   {
+    "text": "She forgot everyone. Then she said his name.",
+    "architecture": "paradox"
+   },
+   {
+    "text": "For five minutes, she came back.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "Mom said your name?",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "Her brain was damaged. She said his name anyway.",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "Not every goodbye is a goodbye.",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "279 people came back for a moment.",
+    "architecture": "visual_demo"
+   },
+   {
+    "text": "If they suddenly remember you, read this first.",
+    "architecture": "contextual_warning"
+   },
+   {
+    "text": "Imagine your mother knows you again. For five minutes.",
+    "architecture": "impossible_scenario"
+   },
+   {
+    "text": "An old radio that hasn't played in years. It just played.",
+    "architecture": "new:metaphor"
+   },
+   {
+    "text": "Nobody can explain why she said his name.",
+    "architecture": "humanity_unknown"
+   },
+   {
+    "text": "The last good conversation may not be the last.",
+    "architecture": "unsettling_reveal"
+   },
+   {
+    "text": "Cameras caught her naming every photo.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "Six percent. Or forty-eight?",
+    "architecture": "extreme_comparison"
+   },
+   {
+    "text": "Think of the voice you'd most like to hear again.",
+    "architecture": "instant_experiment"
+   },
+   {
+    "text": "Grandma knew your name when you were four.",
+    "architecture": "childhood_identification"
+   },
+   {
+    "text": "Some memories may only be out of reach.",
+    "architecture": "existential_question"
+   },
+   {
+    "text": "Families whisper about this in hallways.",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "Tell a visitor from space: the lost words came back.",
+    "architecture": "alien_perspective"
+   },
+   {
+    "text": "She looked at him and smiled. She knew.",
+    "architecture": "emotional_inversion"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "an older man, very close, eyes down, already breathing and moving",
+  "verbal": "'His wife hadn't known his name' readable from frame 0",
+  "audio": "one breath and a radio hiss that is almost air",
+  "emotional": "the fear of being forgotten by someone you love",
+  "cognitive": "why is he so quiet?",
+  "motion": "slow push and his own breath"
+ },
+ "windows": {
+  "0-0.3": "the face, already moving",
+  "0.3-1": "his wife hadn't known",
+  "1-2": "his name in years",
+  "2-3": "cut on Then: the same man looks up and smiles",
+  "3-5": "warm light on his cheek; the phone call",
+  "first_reward_s": 3.4
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "How can a damaged brain say his name again?",
+   "open_s": 2.7,
+   "close_s": 83.4,
+   "promise": "Then she said it.",
+   "reward": "it may never have been erased, only out of reach"
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "Is it a goodbye?",
+   "open_s": 19.0,
+   "close_s": 54.4,
+   "promise": "many families are scared",
+   "reward": "almost half lived more than six months"
+  },
+  {
+   "id": "L2",
+   "type": "micro",
+   "question": "What comes before these moments?",
+   "open_s": 94.5,
+   "close_s": 102.6,
+   "promise": "So what do we do now?",
+   "reward": "a visit, but not as a cause"
+  },
+  {
+   "id": "L3",
+   "type": "emotional",
+   "question": "Will he hear it again?",
+   "open_s": 105.4,
+   "close_s": 113.2,
+   "promise": "the radio glows by itself",
+   "reward": "he goes back just to be with her"
+  },
+  {
+   "id": "L4",
+   "type": "visual",
+   "question": "Will the radio play?",
+   "open_s": 8.5,
+   "close_s": 83.4,
+   "promise": "it almost finds a tune",
+   "reward": "it plays"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": [
+    0,
+    2
+   ],
+   "claim": "His wife hadn't known his name in years. Then she said it. For five minutes, she was back.",
+   "source_url": "https://www.usagainstalzheimers.org/sites/default/files/Typology%20of%20Lucid%20Episodes_A-LIST%202024%20(1).pdf",
+   "evidence": "More than half of the 279 reported episodes lasted under 10 minutes; caregivers report people recognising family and speaking clearly",
+   "study_type": "caregiver survey",
+   "quality": "medium",
+   "limitations": "typical scene, not a named case",
+   "interpretation": "told as an ordinary example",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": 4,
+   "claim": "Probably not. It's called a lucid episode. And many families are scared of what it means.",
+   "source_url": "https://newsnetwork.mayoclinic.org/discussion/understanding-lucid-episodes-in-dementia/",
+   "evidence": "Episodes are temporary; Mayo explains that families often read them as a sign that death is near",
+   "study_type": "survey and expert explanation",
+   "quality": "medium",
+   "limitations": "wording is general",
+   "interpretation": "'probably', 'many'",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": [
+    5,
+    6
+   ],
+   "claim": "In one survey, caregivers described 124 people with dementia who suddenly became clear. Of those 124, only 6 percent lived longer than a week.",
+   "source_url": "https://med.virginia.edu/perceptual-studies/wp-content/uploads/sites/360/2021/04/terminal-lucidity-PC.pdf",
+   "evidence": "Batthyány and Greyson 2021: 124 dementia patients; most died within hours or days, about 6% lived more than a week",
+   "study_type": "retrospective caregiver survey",
+   "quality": "low-medium",
+   "limitations": "low response rate, selection of cases near death",
+   "interpretation": "direct result",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "line": 8,
+   "claim": "That survey went out partly through hospices, where people are already dying.",
+   "source_url": "https://med.virginia.edu/perceptual-studies/wp-content/uploads/sites/360/2021/04/terminal-lucidity-PC.pdf",
+   "evidence": "Recruited through palliative, neurology, hospice and dementia care directories",
+   "study_type": "method of the study",
+   "quality": "high",
+   "limitations": "the paper gives no share per channel",
+   "interpretation": "'partly'",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": [
+    9,
+    10
+   ],
+   "claim": "Mayo Clinic researchers asked families instead. They gathered 279 of these moments. After almost half of them, the person lived more than six months.",
+   "source_url": "https://www.usagainstalzheimers.org/sites/default/files/Typology%20of%20Lucid%20Episodes_A-LIST%202024%20(1).pdf",
+   "evidence": "279 episodes from family caregivers; 48.0% happened more than six months before death, 17.9% within the last week",
+   "study_type": "caregiver survey (2024)",
+   "quality": "medium",
+   "limitations": "remembered by caregivers; bereaved families",
+   "interpretation": "direct result; moments, not people",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "line": 12,
+   "claim": "In another study, cameras recorded a woman naming her family in photos. It lasted five minutes. She lived 20 more months.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12871080/",
+   "evidence": "Audiovisual observation study: participant identified relatives in photographs, about 5 minutes, 20 months before death",
+   "study_type": "video observation",
+   "quality": "medium",
+   "limitations": "few participants",
+   "interpretation": "direct result",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C7",
+   "line": 15,
+   "claim": "Think of an old radio. Worn-out wires. Quiet for years. Then one night, it plays.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12871080/",
+   "evidence": "comparison, not a claim about a mechanism",
+   "study_type": "metaphor",
+   "quality": "n/a",
+   "limitations": "a brain is not a radio",
+   "interpretation": "'think of'",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C8",
+   "line": 16,
+   "claim": "So maybe the memories weren't all erased. Maybe some were just out of reach.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12871080/",
+   "evidence": "Researchers discuss whether these episodes point to function that is still there but not reachable",
+   "study_type": "interpretation",
+   "quality": "medium",
+   "limitations": "not proven",
+   "interpretation": "'maybe' twice",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C9",
+   "line": 17,
+   "claim": "What lets them through? Nobody knows yet.",
+   "source_url": "https://newsnetwork.mayoclinic.org/discussion/understanding-lucid-episodes-in-dementia/",
+   "evidence": "The mechanism is unknown",
+   "study_type": "expert statement",
+   "quality": "high",
+   "limitations": "open question",
+   "interpretation": "direct",
+   "epistemic": "INCÓGNITA ABIERTA",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C10",
+   "line": [
+    19,
+    20
+   ],
+   "claim": "In the Mayo study, the most common thing before these moments was a visit. But visits may not cause them. Often, nothing special happened at all.",
+   "source_url": "https://www.usagainstalzheimers.org/sites/default/files/Typology%20of%20Lucid%20Episodes_A-LIST%202024%20(1).pdf",
+   "evidence": "Family visits were the most reported circumstance (37.6%); no special circumstance in 30.8%",
+   "study_type": "caregiver survey",
+   "quality": "medium",
+   "limitations": "families can only report what they see when they are there",
+   "interpretation": "association, said as such",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "high",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0.0,
+   "t1": 2.6,
+   "sees": "the husband, very close, eyes down",
+   "hears": "His wife hadn't known his name in years.",
+   "understands": "the husband, very close, eyes down",
+   "open_question": "what happened?",
+   "new_info": "the husband, very close, eyes down",
+   "emotion": "ache",
+   "visual_aid": "real",
+   "device": "real shot r01",
+   "exit_risk": "low",
+   "reward": "ache"
+  },
+  {
+   "t0": 2.6,
+   "t1": 4.6,
+   "sees": "he looks up and smiles; a warm lamp light we added grows on his cheek",
+   "hears": "Then she said it.",
+   "understands": "he looks up and smiles; a warm lamp light we added grows on his cheek",
+   "open_question": "how is that possible?",
+   "new_info": "he looks up and smiles; a warm lamp light we added grows on his cheek",
+   "emotion": "joy",
+   "visual_aid": "augmented",
+   "device": "augmented shot r02",
+   "exit_risk": "low",
+   "reward": "joy"
+  },
+  {
+   "t0": 4.6,
+   "t1": 7.02,
+   "sees": "he takes the call; the daughter's voice leaves the phone as a mint line",
+   "hears": "Dad? Mom said your NAME?",
+   "understands": "he takes the call; the daughter's voice leaves the phone as a mint line",
+   "open_question": "what happened next?",
+   "new_info": "he takes the call; the daughter's voice leaves the phone as a mint line",
+   "emotion": "surprise",
+   "visual_aid": "augmented",
+   "device": "augmented shot r03",
+   "exit_risk": "low",
+   "reward": "surprise"
+  },
+  {
+   "t0": 7.02,
+   "t1": 9.31,
+   "sees": "her room at night: the old radio and the lamp glow up and reach his photo, then sink; one ember stays in the dial",
+   "hears": "For five minutes, she was back. Then she was gone again.",
+   "understands": "her room at night: the old radio and the lamp glow up and reach his photo, then sink; one ember stays in the dial",
+   "open_question": "is she better?",
+   "new_info": "her room at night: the old radio and the lamp glow up and reach his photo, then sink; one ember stays in the dial",
+   "emotion": "wonder",
+   "visual_aid": "ours",
+   "device": "ours shot s04",
+   "exit_risk": "low",
+   "reward": "wonder"
+  },
+  {
+   "t0": 9.31,
+   "t1": 11.6,
+   "sees": "her room at night: the old radio and the lamp glow up and reach his photo, then sink; one ember stays in the dial",
+   "hears": "For five minutes, she was back. Then she was gone again.",
+   "understands": "her room at night: the old radio and the lamp glow up and reach his photo, then sink; one ember stays in the dial",
+   "open_question": "is she better?",
+   "new_info": "her room at night: the old radio and the lamp glow up and reach his photo, then sink; one ember stays in the dial",
+   "emotion": "wonder",
+   "visual_aid": "ours",
+   "device": "ours shot s04",
+   "exit_risk": "low",
+   "reward": "wonder"
+  },
+  {
+   "t0": 11.6,
+   "t1": 14.2,
+   "sees": "he listens against the bright curtains; the mint voice line again",
+   "hears": "So, is she getting better?",
+   "understands": "he listens against the bright curtains; the mint voice line again",
+   "open_question": "is she?",
+   "new_info": "he listens against the bright curtains; the mint voice line again",
+   "emotion": "hope",
+   "visual_aid": "augmented",
+   "device": "augmented shot r05",
+   "exit_risk": "low",
+   "reward": "hope"
+  },
+  {
+   "t0": 14.2,
+   "t1": 17.32,
+   "sees": "at the window; on lucid the light opens on his face and closes again",
+   "hears": "Probably not. It's called a lucid episode.",
+   "understands": "at the window; on lucid the light opens on his face and closes again",
+   "open_question": "what does it mean?",
+   "new_info": "at the window; on lucid the light opens on his face and closes again",
+   "emotion": "honesty",
+   "visual_aid": "augmented",
+   "device": "augmented shot r06",
+   "exit_risk": "low",
+   "reward": "honesty"
+  },
+  {
+   "t0": 17.32,
+   "t1": 20.4,
+   "sees": "very close on his eye and profile",
+   "hears": "And many families are scared of what it means.",
+   "understands": "very close on his eye and profile",
+   "open_question": "is it a goodbye?",
+   "new_info": "very close on his eye and profile",
+   "emotion": "fear",
+   "visual_aid": "real",
+   "device": "real shot r07",
+   "exit_risk": "low",
+   "reward": "fear"
+  },
+  {
+   "t0": 20.4,
+   "t1": 23.42,
+   "sees": "a hand writes in a notebook",
+   "hears": "In one survey, caregivers described",
+   "understands": "a hand writes in a notebook",
+   "open_question": "what did they find?",
+   "new_info": "a hand writes in a notebook",
+   "emotion": "focus",
+   "visual_aid": "real",
+   "device": "real shot r08",
+   "exit_risk": "low",
+   "reward": "focus"
+  },
+  {
+   "t0": 23.42,
+   "t1": 25.685,
+   "sees": "exactly 124 glass globes wake up dim, and shine on clear",
+   "hears": "124 people with dementia who suddenly became clear.",
+   "understands": "exactly 124 glass globes wake up dim, and shine on clear",
+   "open_question": "what happened to them?",
+   "new_info": "exactly 124 glass globes wake up dim, and shine on clear",
+   "emotion": "awe",
+   "visual_aid": "ours",
+   "device": "ours shot g09",
+   "exit_risk": "low",
+   "reward": "awe"
+  },
+  {
+   "t0": 25.685,
+   "t1": 27.95,
+   "sees": "exactly 124 glass globes wake up dim, and shine on clear",
+   "hears": "124 people with dementia who suddenly became clear.",
+   "understands": "exactly 124 glass globes wake up dim, and shine on clear",
+   "open_question": "what happened to them?",
+   "new_info": "exactly 124 glass globes wake up dim, and shine on clear",
+   "emotion": "awe",
+   "visual_aid": "ours",
+   "device": "ours shot g09",
+   "exit_risk": "low",
+   "reward": "awe"
+  },
+  {
+   "t0": 27.95,
+   "t1": 30.48,
+   "sees": "the lights float as reflections in his dark room",
+   "hears": "Of those 124,",
+   "understands": "the lights float as reflections in his dark room",
+   "open_question": "how many?",
+   "new_info": "the lights float as reflections in his dark room",
+   "emotion": "suspense",
+   "visual_aid": "augmented",
+   "device": "augmented shot r10",
+   "exit_risk": "low",
+   "reward": "suspense"
+  },
+  {
+   "t0": 30.48,
+   "t1": 32.215,
+   "sees": "seen from above, the lights go down until 8 of 124 stay",
+   "hears": "only 6 percent lived longer than a week.",
+   "understands": "seen from above, the lights go down until 8 of 124 stay",
+   "open_question": "so it is a goodbye?",
+   "new_info": "seen from above, the lights go down until 8 of 124 stay",
+   "emotion": "shock",
+   "visual_aid": "ours",
+   "device": "ours shot g11",
+   "exit_risk": "low",
+   "reward": "shock"
+  },
+  {
+   "t0": 32.215,
+   "t1": 33.95,
+   "sees": "seen from above, the lights go down until 8 of 124 stay",
+   "hears": "only 6 percent lived longer than a week.",
+   "understands": "seen from above, the lights go down until 8 of 124 stay",
+   "open_question": "so it is a goodbye?",
+   "new_info": "seen from above, the lights go down until 8 of 124 stay",
+   "emotion": "shock",
+   "visual_aid": "ours",
+   "device": "ours shot g11",
+   "exit_risk": "low",
+   "reward": "shock"
+  },
+  {
+   "t0": 33.95,
+   "t1": 35.95,
+   "sees": "phone at his ear, the whisper is a small mint line",
+   "hears": "So she was saying goodbye.",
+   "understands": "phone at his ear, the whisper is a small mint line",
+   "open_question": "is that true?",
+   "new_info": "phone at his ear, the whisper is a small mint line",
+   "emotion": "grief",
+   "visual_aid": "augmented",
+   "device": "augmented shot r12",
+   "exit_risk": "low",
+   "reward": "grief"
+  },
+  {
+   "t0": 35.95,
+   "t1": 38.0,
+   "sees": "daylight for the first time: his profile on the balcony",
+   "hears": "Not necessarily.",
+   "understands": "daylight for the first time: his profile on the balcony",
+   "open_question": "why not?",
+   "new_info": "daylight for the first time: his profile on the balcony",
+   "emotion": "relief",
+   "visual_aid": "real",
+   "device": "real shot r13",
+   "exit_risk": "low",
+   "reward": "relief"
+  },
+  {
+   "t0": 38.0,
+   "t1": 40.4,
+   "sees": "an open door and a quiet corridor with doors",
+   "hears": "That survey went out partly through hospices, where people are already dying.",
+   "understands": "an open door and a quiet corridor with doors",
+   "open_question": "and if you ask others?",
+   "new_info": "an open door and a quiet corridor with doors",
+   "emotion": "insight",
+   "visual_aid": "real",
+   "device": "real shot r14",
+   "exit_risk": "low",
+   "reward": "insight"
+  },
+  {
+   "t0": 40.4,
+   "t1": 42.8,
+   "sees": "an open door and a quiet corridor with doors",
+   "hears": "That survey went out partly through hospices, where people are already dying.",
+   "understands": "an open door and a quiet corridor with doors",
+   "open_question": "and if you ask others?",
+   "new_info": "an open door and a quiet corridor with doors",
+   "emotion": "insight",
+   "visual_aid": "real",
+   "device": "real shot r14",
+   "exit_risk": "low",
+   "reward": "insight"
+  },
+  {
+   "t0": 42.8,
+   "t1": 44.7,
+   "sees": "on the balcony the camera goes from the notebook to his face",
+   "hears": "Mayo Clinic researchers asked families instead.",
+   "understands": "on the balcony the camera goes from the notebook to his face",
+   "open_question": "what did families say?",
+   "new_info": "on the balcony the camera goes from the notebook to his face",
+   "emotion": "curiosity",
+   "visual_aid": "real",
+   "device": "real shot r15",
+   "exit_risk": "low",
+   "reward": "curiosity"
+  },
+  {
+   "t0": 44.7,
+   "t1": 46.6,
+   "sees": "on the balcony the camera goes from the notebook to his face",
+   "hears": "Mayo Clinic researchers asked families instead.",
+   "understands": "on the balcony the camera goes from the notebook to his face",
+   "open_question": "what did families say?",
+   "new_info": "on the balcony the camera goes from the notebook to his face",
+   "emotion": "curiosity",
+   "visual_aid": "real",
+   "device": "real shot r15",
+   "exit_risk": "low",
+   "reward": "curiosity"
+  },
+  {
+   "t0": 46.6,
+   "t1": 50.0,
+   "sees": "279 globes wake in a wave, the camera travels low",
+   "hears": "They gathered 279 of these moments.",
+   "understands": "279 globes wake in a wave, the camera travels low",
+   "open_question": "how many were near the end?",
+   "new_info": "279 globes wake in a wave, the camera travels low",
+   "emotion": "awe",
+   "visual_aid": "ours",
+   "device": "ours shot g16",
+   "exit_risk": "low",
+   "reward": "awe"
+  },
+  {
+   "t0": 50.0,
+   "t1": 52.275,
+   "sees": "the camera rises; 145 go out and 134 stay lit",
+   "hears": "After almost half of them, the person lived more than six months.",
+   "understands": "the camera rises; 145 go out and 134 stay lit",
+   "open_question": "six months?",
+   "new_info": "the camera rises; 145 go out and 134 stay lit",
+   "emotion": "surprise",
+   "visual_aid": "ours",
+   "device": "ours shot g17",
+   "exit_risk": "low",
+   "reward": "surprise"
+  },
+  {
+   "t0": 52.275,
+   "t1": 54.55,
+   "sees": "the camera rises; 145 go out and 134 stay lit",
+   "hears": "After almost half of them, the person lived more than six months.",
+   "understands": "the camera rises; 145 go out and 134 stay lit",
+   "open_question": "six months?",
+   "new_info": "the camera rises; 145 go out and 134 stay lit",
+   "emotion": "surprise",
+   "visual_aid": "ours",
+   "device": "ours shot g17",
+   "exit_risk": "low",
+   "reward": "surprise"
+  },
+  {
+   "t0": 54.55,
+   "t1": 57.2,
+   "sees": "he opens the curtain; the colors of the seasons cross the light",
+   "hears": "Six MONTHS?",
+   "understands": "he opens the curtain; the colors of the seasons cross the light",
+   "open_question": "is there proof on camera?",
+   "new_info": "he opens the curtain; the colors of the seasons cross the light",
+   "emotion": "hope",
+   "visual_aid": "augmented",
+   "device": "augmented shot r18",
+   "exit_risk": "low",
+   "reward": "hope"
+  },
+  {
+   "t0": 57.2,
+   "t1": 59.765,
+   "sees": "a shelf of family photos lights up one by one",
+   "hears": "In another study, cameras recorded a woman naming her family in photos.",
+   "understands": "a shelf of family photos lights up one by one",
+   "open_question": "how long did it last?",
+   "new_info": "a shelf of family photos lights up one by one",
+   "emotion": "tenderness",
+   "visual_aid": "ours",
+   "device": "ours shot s19",
+   "exit_risk": "low",
+   "reward": "tenderness"
+  },
+  {
+   "t0": 59.765,
+   "t1": 62.33,
+   "sees": "a shelf of family photos lights up one by one",
+   "hears": "In another study, cameras recorded a woman naming her family in photos.",
+   "understands": "a shelf of family photos lights up one by one",
+   "open_question": "how long did it last?",
+   "new_info": "a shelf of family photos lights up one by one",
+   "emotion": "tenderness",
+   "visual_aid": "ours",
+   "device": "ours shot s19",
+   "exit_risk": "low",
+   "reward": "tenderness"
+  },
+  {
+   "t0": 62.33,
+   "t1": 64.13,
+   "sees": "a dark room, he opens the curtain; one ring closes in the light",
+   "hears": "It lasted five minutes.",
+   "understands": "a dark room, he opens the curtain; one ring closes in the light",
+   "open_question": "and after?",
+   "new_info": "a dark room, he opens the curtain; one ring closes in the light",
+   "emotion": "time",
+   "visual_aid": "augmented",
+   "device": "augmented shot r20",
+   "exit_risk": "low",
+   "reward": "time"
+  },
+  {
+   "t0": 64.13,
+   "t1": 66.75,
+   "sees": "one slow band of sun crosses all the photos",
+   "hears": "She lived 20 more months.",
+   "understands": "one slow band of sun crosses all the photos",
+   "open_question": "how can a brain do it?",
+   "new_info": "one slow band of sun crosses all the photos",
+   "emotion": "peace",
+   "visual_aid": "ours",
+   "device": "ours shot s21",
+   "exit_risk": "low",
+   "reward": "peace"
+  },
+  {
+   "t0": 66.75,
+   "t1": 70.1,
+   "sees": "the mint voice line breaks into pieces that hang in the air",
+   "hears": "But how can a damaged brain do that?",
+   "understands": "the mint voice line breaks into pieces that hang in the air",
+   "open_question": "how?",
+   "new_info": "the mint voice line breaks into pieces that hang in the air",
+   "emotion": "puzzle",
+   "visual_aid": "augmented",
+   "device": "augmented shot r22",
+   "exit_risk": "low",
+   "reward": "puzzle"
+  },
+  {
+   "t0": 70.1,
+   "t1": 72.25,
+   "sees": "he looks out at the trees; the channel name stands over the live take",
+   "hears": "This is Stories X-Ray: real life,",
+   "understands": "he looks out at the trees; the channel name stands over the live take",
+   "open_question": "how?",
+   "new_info": "he looks out at the trees; the channel name stands over the live take",
+   "emotion": "anticipation",
+   "visual_aid": "augmented",
+   "device": "augmented shot r23",
+   "exit_risk": "medium: brand line",
+   "reward": "anticipation"
+  },
+  {
+   "t0": 72.25,
+   "t1": 74.4,
+   "sees": "he looks out at the trees; the channel name stands over the live take",
+   "hears": "This is Stories X-Ray: real life,",
+   "understands": "he looks out at the trees; the channel name stands over the live take",
+   "open_question": "how?",
+   "new_info": "he looks out at the trees; the channel name stands over the live take",
+   "emotion": "anticipation",
+   "visual_aid": "augmented",
+   "device": "augmented shot r23",
+   "exit_risk": "medium: brand line",
+   "reward": "anticipation"
+  },
+  {
+   "t0": 74.4,
+   "t1": 76.35,
+   "sees": "the writing hand becomes its own X-ray, bones following the real joints",
+   "hears": "explained by science.",
+   "understands": "the writing hand becomes its own X-ray, bones following the real joints",
+   "open_question": "what is inside?",
+   "new_info": "the writing hand becomes its own X-ray, bones following the real joints",
+   "emotion": "wonder",
+   "visual_aid": "augmented",
+   "device": "augmented shot r24x",
+   "exit_risk": "low",
+   "reward": "wonder"
+  },
+  {
+   "t0": 76.35,
+   "t1": 78.95,
+   "sees": "the radio from her room; the mint line turns it into a true X-ray with broken wires",
+   "hears": "Think of an old radio. Worn-out wires. Quiet for years.",
+   "understands": "the radio from her room; the mint line turns it into a true X-ray with broken wires",
+   "open_question": "can it still play?",
+   "new_info": "the radio from her room; the mint line turns it into a true X-ray with broken wires",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot d25",
+   "exit_risk": "low",
+   "reward": "curiosity"
+  },
+  {
+   "t0": 78.95,
+   "t1": 81.55,
+   "sees": "the radio from her room; the mint line turns it into a true X-ray with broken wires",
+   "hears": "Think of an old radio. Worn-out wires. Quiet for years.",
+   "understands": "the radio from her room; the mint line turns it into a true X-ray with broken wires",
+   "open_question": "can it still play?",
+   "new_info": "the radio from her room; the mint line turns it into a true X-ray with broken wires",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot d25",
+   "exit_risk": "low",
+   "reward": "curiosity"
+  },
+  {
+   "t0": 81.55,
+   "t1": 84.3,
+   "sees": "a current tries two dead wires, finds one way through, tubes light in order and it plays",
+   "hears": "Then one night, it plays.",
+   "understands": "a current tries two dead wires, finds one way through, tubes light in order and it plays",
+   "open_question": "what does that mean?",
+   "new_info": "a current tries two dead wires, finds one way through, tubes light in order and it plays",
+   "emotion": "awe",
+   "visual_aid": "ours",
+   "device": "ours shot s27",
+   "exit_risk": "low",
+   "reward": "awe"
+  },
+  {
+   "t0": 84.3,
+   "t1": 86.025,
+   "sees": "a pale haze over his notebook thins and the drawing was there all the time",
+   "hears": "So maybe the memories weren't all erased.",
+   "understands": "a pale haze over his notebook thins and the drawing was there all the time",
+   "open_question": "where were they?",
+   "new_info": "a pale haze over his notebook thins and the drawing was there all the time",
+   "emotion": "hope",
+   "visual_aid": "augmented",
+   "device": "augmented shot r28",
+   "exit_risk": "low",
+   "reward": "hope"
+  },
+  {
+   "t0": 86.025,
+   "t1": 87.75,
+   "sees": "a pale haze over his notebook thins and the drawing was there all the time",
+   "hears": "So maybe the memories weren't all erased.",
+   "understands": "a pale haze over his notebook thins and the drawing was there all the time",
+   "open_question": "where were they?",
+   "new_info": "a pale haze over his notebook thins and the drawing was there all the time",
+   "emotion": "hope",
+   "visual_aid": "augmented",
+   "device": "augmented shot r28",
+   "exit_risk": "low",
+   "reward": "hope"
+  },
+  {
+   "t0": 87.75,
+   "t1": 90.5,
+   "sees": "lamp light climbs the shelf and stops short of the last photo",
+   "hears": "Maybe some were just out of reach.",
+   "understands": "lamp light climbs the shelf and stops short of the last photo",
+   "open_question": "what lets them through?",
+   "new_info": "lamp light climbs the shelf and stops short of the last photo",
+   "emotion": "longing",
+   "visual_aid": "ours",
+   "device": "ours shot s29",
+   "exit_risk": "low",
+   "reward": "longing"
+  },
+  {
+   "t0": 90.5,
+   "t1": 92.45,
+   "sees": "inside the radio, the current crosses a joint lost in shadow",
+   "hears": "What lets them through? Nobody knows yet.",
+   "understands": "inside the radio, the current crosses a joint lost in shadow",
+   "open_question": "so what do we do?",
+   "new_info": "inside the radio, the current crosses a joint lost in shadow",
+   "emotion": "mystery",
+   "visual_aid": "ours",
+   "device": "ours shot s30",
+   "exit_risk": "low",
+   "reward": "mystery"
+  },
+  {
+   "t0": 92.45,
+   "t1": 94.4,
+   "sees": "inside the radio, the current crosses a joint lost in shadow",
+   "hears": "What lets them through? Nobody knows yet.",
+   "understands": "inside the radio, the current crosses a joint lost in shadow",
+   "open_question": "so what do we do?",
+   "new_info": "inside the radio, the current crosses a joint lost in shadow",
+   "emotion": "mystery",
+   "visual_aid": "ours",
+   "device": "ours shot s30",
+   "exit_risk": "low",
+   "reward": "mystery"
+  },
+  {
+   "t0": 94.4,
+   "t1": 97.55,
+   "sees": "he listens and looks away; the mint line",
+   "hears": "So what do we do now?",
+   "understands": "he listens and looks away; the mint line",
+   "open_question": "what?",
+   "new_info": "he listens and looks away; the mint line",
+   "emotion": "love",
+   "visual_aid": "augmented",
+   "device": "augmented shot r31",
+   "exit_risk": "low",
+   "reward": "love"
+  },
+  {
+   "t0": 97.55,
+   "t1": 99.275,
+   "sees": "he stands in a courtyard and looks up: he has come to see someone",
+   "hears": "In the Mayo study, the most common thing before",
+   "understands": "he stands in a courtyard and looks up: he has come to see someone",
+   "open_question": "what was it?",
+   "new_info": "he stands in a courtyard and looks up: he has come to see someone",
+   "emotion": "curiosity",
+   "visual_aid": "real",
+   "device": "real shot r32",
+   "exit_risk": "low",
+   "reward": "curiosity"
+  },
+  {
+   "t0": 99.275,
+   "t1": 101.0,
+   "sees": "he stands in a courtyard and looks up: he has come to see someone",
+   "hears": "In the Mayo study, the most common thing before",
+   "understands": "he stands in a courtyard and looks up: he has come to see someone",
+   "open_question": "what was it?",
+   "new_info": "he stands in a courtyard and looks up: he has come to see someone",
+   "emotion": "curiosity",
+   "visual_aid": "real",
+   "device": "real shot r32",
+   "exit_risk": "low",
+   "reward": "curiosity"
+  },
+  {
+   "t0": 101.0,
+   "t1": 102.85,
+   "sees": "he raises his arm in greeting",
+   "hears": "these moments was a visit.",
+   "understands": "he raises his arm in greeting",
+   "open_question": "so visits cause it?",
+   "new_info": "he raises his arm in greeting",
+   "emotion": "warmth",
+   "visual_aid": "real",
+   "device": "real shot r33",
+   "exit_risk": "low",
+   "reward": "warmth"
+  },
+  {
+   "t0": 102.85,
+   "t1": 105.35,
+   "sees": "her room, evening: the radio keeps only its ember",
+   "hears": "But visits may not cause them.",
+   "understands": "her room, evening: the radio keeps only its ember",
+   "open_question": "then what?",
+   "new_info": "her room, evening: the radio keeps only its ember",
+   "emotion": "honesty",
+   "visual_aid": "ours",
+   "device": "ours shot s34",
+   "exit_risk": "low",
+   "reward": "honesty"
+  },
+  {
+   "t0": 105.35,
+   "t1": 108.5,
+   "sees": "another night, the lamp and the radio come up by themselves",
+   "hears": "Often, nothing special happened at all.",
+   "understands": "another night, the lamp and the radio come up by themselves",
+   "open_question": "so what now?",
+   "new_info": "another night, the lamp and the radio come up by themselves",
+   "emotion": "wonder",
+   "visual_aid": "ours",
+   "device": "ours shot s35",
+   "exit_risk": "low",
+   "reward": "wonder"
+  },
+  {
+   "t0": 108.5,
+   "t1": 111.05,
+   "sees": "he walks down the dark hall into the light",
+   "hears": "So tomorrow, he's going back.",
+   "understands": "he walks down the dark hall into the light",
+   "open_question": "to hear it again?",
+   "new_info": "he walks down the dark hall into the light",
+   "emotion": "resolve",
+   "visual_aid": "real",
+   "device": "real shot r36",
+   "exit_risk": "low",
+   "reward": "resolve"
+  },
+  {
+   "t0": 111.05,
+   "t1": 113.5,
+   "sees": "morning: two cups of tea next to his photo and the radio",
+   "hears": "Just to be with her.",
+   "understands": "morning: two cups of tea next to his photo and the radio",
+   "open_question": "none: closed",
+   "new_info": "morning: two cups of tea next to his photo and the radio",
+   "emotion": "peace",
+   "visual_aid": "ours",
+   "device": "ours shot s37",
+   "exit_risk": "low",
+   "reward": "peace"
+  }
+ ],
+ "payoff": {
+  "type": "explanation + image",
+  "answers_macroloop": "Some memories may not be erased, only out of reach; nobody knows what opens the way",
+  "text": "So maybe the memories weren't all erased."
+ },
+ "rewatch": {
+  "used": true,
+  "how": "the last frame is his photo next to the radio, the first frame is his face"
+ },
+ "share_reason": "Anyone with a parent or grandparent with dementia sends it to a brother or sister.",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 11,
+   "verbal_hook": 14,
+   "curiosity": 13,
+   "universal_identification": 10,
+   "originality": 9,
+   "microhook_capacity": 8,
+   "payoff": 9,
+   "educational_depth": 5,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 5
+  },
+  "penalties": [],
+  "total": 89
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "Too sad to finish",
+   "change": "The turn at 36 s goes to daylight, and the end is a morning with two cups"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "The famous number (most die within days) misleads",
+   "change": "The video says how that survey was sent and gives the later study, with moments and not people"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "Two studies in a row",
+   "change": "They look different (one goes dark, one stays half lit) and a person or place comes back between them"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "His wife needs context",
+   "change": "A cold reader confused who she was: now the first words are His wife, and the daughter says Mom"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "A radio is not a brain",
+   "change": "It is introduced with Think of, it was already in her room, and the brain is never drawn over it"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "A light going out can read as death",
+   "change": "One ember always stays in the dial"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "Where is the X-ray?",
+   "change": "The hand that writes and the inside of the radio are true X-rays"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "Dementia videos use hospital beds and sad piano",
+   "change": "No patient, no bed, no hospital: a radio, a lamp and a visit"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "20-34 s first study",
+  "70-74 s channel name"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "04_first_frame": "pass",
+  "05_first_second": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "17_audiovisual": "pending",
+  "18_sound": "pending",
+  "19_sync": "pending",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "22_technical": "pending",
+  "23_identity": "pass",
+  "24_final_editorial": "pending"
+ }
+}

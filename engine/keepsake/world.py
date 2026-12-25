@@ -149,7 +149,7 @@ def room(group,img=None):
         S.add(quad((RP[0]+.112,RP[1]+.186,RP[2]-RD/2-.012),(.0001,0,0),(0,.0001,0),em=(1,1,1)))
     if img is not None:photo(S,(-.30,ty,2.80),.150,.195,img,math.pi+.30-math.pi,.14)
     # wall: a clock and two old frames
-    S.put('wall_clock',(-.52,1.72,Zb-.02),math.pi,.85) if os.path.exists(P+'wall_clock') else None
+    S.put('wall_clock',(-.52,1.72,Zb-.02),math.pi,.85) if False else None
     S.put('book_encyclopedia_set_01',(-.16,ty-.0,2.98),0,.0001) if False else None
     ln=two({'type':'diffuse','reflectance':{'type':'rgb','value':[.55,.55,.50]}});curtain(S,X0+.02,X0+.02,0,0,1,ln) if False else None
     # curtains along the left wall

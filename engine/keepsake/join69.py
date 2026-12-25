@@ -1,0 +1,85 @@
+"""own shots: 15 -> 60 fps by optical flow, the X-ray sweep and the current that finds its way. join69.py <out ids|still>"""
+import sys,os,cv2,glob,subprocess,math,numpy as np
+sys.path[:0]=['/tmp/w69','/home/claude/repo/engine/flesh'];import smooth
+from world import paths,dead,tr,proj,TB
+import shots69 as Z
+W,H=1080,1920;ss=Z.ss;GOLD=np.array([96,190,255],'f4');MINT=np.array([219,232,134],'f4')
+def frames(k):
+    for p in sorted(glob.glob(f'/tmp/w69/fr/{k}/*.jpg')):yield cv2.imread(p)
+P=paths();PP=np.concatenate([P[k] for k in('in','a','b','c','d','e')]);s_=np.r_[0,np.cumsum(np.linalg.norm(np.diff(PP,axis=0),axis=1))];S_=s_/s_[-1];DD=dead()
+def pol(l,Q,cam,w,v=255):
+    x,y,z=proj(cam,tr(Q),W,H);ok=z>.05
+    if ok.sum()>1:cv2.polylines(l,[np.int32(np.stack([x,y],1)[ok]*16)],False,v,w,cv2.LINE_AA,4)
+def glow(f,l,k=1.,col=GOLD):
+    a=cv2.resize(l,(270,480),interpolation=cv2.INTER_AREA);g=cv2.resize(cv2.GaussianBlur(a,(0,0),2.4),(W,H)).astype('f4')*1.5+cv2.resize(cv2.GaussianBlur(a,(0,0),13),(W,H)).astype('f4')*1.9;v=(l*.9+g)/255*k;return np.clip(f+v[...,None]*col+np.maximum(l/255.*k-.4,0)[...,None]*(255-col)*1.2,0,255).astype(np.uint8)
+def part(a,b):
+    m=(S_>=a)&(S_<=b);return PP[m]
+TO=[S_[np.argmin(np.hypot(PP[:,0]-x,PP[:,2]-z)+np.abs(PP[:,1]-.066))] for x,z in TB]
+def tubes(l,cam,t,on,hz=0):
+    for i,(x,z) in enumerate(TB):
+        q=on[i]
+        if q<=.01:continue
+        h=.10 if i%2==0 else .12;a=np.linspace(0,1,90);r=.0050;Q=np.stack([x+r*np.cos(a*14*6.283),.066+.030+a*(h*.66-.03),z+r*np.sin(a*14*6.283)],1);m=np.zeros_like(l);pol(m,Q,cam,5,int(255*min(1,q)));l[:]=cv2.max(l,m)
+def cur27(f,t):
+    cam=Z.D2(t);l=np.zeros((H,W),np.uint8)
+    for j,(a,b) in((1,(81.68,82.02)),(3,(82.05,82.38))): # two dead wires tried first
+        if a<=t<=b+.25:
+            u=ss(a,b,t);Q=DD[j];n=len(Q);m=np.zeros_like(l);pol(m,Q[max(0,int(n*(u-.45))):max(2,int(n*u))],cam,7,int(255*(1-ss(b,b+.25,t))));l=cv2.max(l,m)
+    u=ss(82.30,83.30,t)
+    if u>0:
+        m=np.zeros_like(l);pol(m,part(0,u),cam,6,int(150+60*ss(83.3,83.5,t)));l=cv2.max(l,m)
+        if u<1:pol(l,part(max(0,u-.06),u),cam,11)
+        tubes(l,cam,t,[ss(q,q+.10,u) for q in TO])
+    f=glow(f,l,.95+.10*math.sin(t*31)*math.sin(t*13))
+    if t>83.30: # it plays: the cone moves, rings of sound leave it, everything turns gold
+        w=t-83.30;l=np.zeros((H,W),np.uint8);A=np.linspace(0,6.2832,90)
+        for q in range(4):
+            r=.030+((w*.16+q*.045)%.18);a=max(0,1-r/.19)*ss(0,.25,w);pol(l,np.stack([-.098+r*np.cos(A),.150+r*np.sin(A),np.full(90,.012)],1),cam,5,int(230*a)) if a>.03 else None
+        f=glow(f,l,.8);x,y,_=proj(cam,tr(np.array([[-.03,.12,.09]])),W,H);yy,xx=np.mgrid[0:240,0:135];g=np.exp(-((xx*8-x[0])**2+(yy*8-y[0])**2)/(2*520.**2)).astype('f4');f=np.clip(f+cv2.resize(g,(W,H))[...,None]*GOLD*.30*ss(0,.45,w),0,255).astype(np.uint8)
+    return f
+JO=np.array([-.092,.040,.12]) # the joint we cannot see into
+def cur30(f,t):
+    cam=Z.D3(t);x,y,_=proj(cam,tr(JO[None]),W,H);yy,xx=np.mgrid[0:240,0:135];d=np.hypot(xx*8+4-x[0],(yy*8+4-y[0]));k=1+.5*ss(91.9,94.0,t);sh=np.clip(1-d/(150*k),0,1);sh=cv2.resize((sh*sh*(3-2*sh)).astype('f4'),(W,H));f=(f*(1-.985*np.clip(sh*1.9,0,1))[...,None]).astype(np.uint8);l=np.zeros((H,W),np.uint8)
+    sj=S_[np.argmin(np.linalg.norm(PP-JO,axis=1))]
+    def pulse(a,b,s0,s1,v=255):
+        if a<=t<=b+.3:u=(t-a)/(b-a);q=s0+(s1-s0)*min(u,1);m=np.zeros_like(l);pol(m,part(max(0,q-.05),q),cam,10,int(v*(1-ss(b,b+.3,t))));l[:]=cv2.max(l,m)
+    m=np.zeros_like(l);pol(m,part(0,sj),cam,5,120);l=cv2.max(l,m);m=np.zeros_like(l);pol(m,part(sj,1),cam,5,int(120*ss(91.97,92.3,t)));l=cv2.max(l,m)
+    for a in(90.55,91.30,92.55,93.55):pulse(a,a+.62,max(0,sj-.36),sj)
+    for a in(91.97,93.20):pulse(a,a+.7,sj,1)
+    tubes(l,cam,t,[1,.95*1,1,1,1] if t>92.3 else [ss(91.97,92.3,t),1,1,1,1]);l=(l*(1-np.clip(sh*2.2,0,1))).astype(np.uint8)
+    f=glow(f,l,.9)
+    q=max(0,1-abs(t-91.97)/.12) # one spark of light behind the shadow
+    if q>0:f=np.clip(f+sh[...,None]*GOLD*.55*q,0,255).astype(np.uint8)
+    return f
+def out(k):
+    if k=='d25':
+        n=int(round((81.55-76.35)*60))+2;A=smooth.resample(frames('s25'),15,60,int((79.6-76.35)*60));B=smooth.resample(frames('x26'),15,60,int((81.65-78.3)*60)+1);a=b=None;y0=np.arange(H,dtype='f4')[:,None]
+        for i in range(n):
+            t=76.35+i/60;a=next(A,a)
+            if t>=78.3-1e-6:b=next(B,b)
+            if t<78.42 or b is None:yield a;continue
+            u=ss(78.42,79.45,t);y=1500-1300*u
+            if t>79.5:o=b.copy()
+            else:
+                m=np.clip((y0-y)/2,0,1)[...,None];ln=(np.exp(-((y0-y)/2.4)**2)+.16*np.exp(-np.abs(y0-y)/34))[...,None];o=np.clip(a*(1-m)+b*m+ln*MINT*(1-ss(79.35,79.5,t)),0,255).astype(np.uint8)
+            if t>80.1: # dust; one spark waits at the edge
+                l=np.zeros((H,W),np.uint8);r=np.random.default_rng(4)
+                for j in range(26):x=r.uniform(120,960)+18*math.sin(t*.9+j);yv=r.uniform(620,1230)+(t-80)*r.uniform(-14,18);cv2.circle(l,(int(x*16),int(yv*16)),int(r.uniform(1.2,2.6)*16),int(120*ss(80.1,80.6,t)*r.uniform(.4,1)),-1,cv2.LINE_AA,4)
+                q=ss(81.05,81.4,t);m=np.zeros_like(l);pol(m,part(0,.045),Z.D1(t),6,int(255*q));o=glow(np.clip(o+cv2.GaussianBlur(l,(0,0),1.2)[...,None]*.6,0,255).astype(np.uint8),m,.9)
+            yield o
+    else:
+        src=dict(s27='x27',s30='x30').get(k,k);a,b=(Z.T.get(src) or G.T[src]);n=int(round((b-a)*60))
+        for i,f in enumerate(smooth.resample(frames(src),15,60,n)):
+            t=a+i/60;yield cur27(f,t) if k=='s27' else cur30(f,t) if k=='s30' else f
+import globeshots as G
+if __name__=='__main__':
+    if sys.argv[1]=='still':
+        o=[]
+        for k,t,i in(('x27',82.2,None),('x27',82.9,None),('x27',84.0,None),('x30',91.5,None),('x30',93.4,None)):
+            f=cv2.imread(f'/tmp/w69/fr/{k}/{int(round((t-Z.T[k][0])*15)):04d}.jpg');o.append(cv2.resize((cur27 if k=='x27' else cur30)(f,t),(486,864),interpolation=cv2.INTER_AREA))
+        cv2.imwrite('/tmp/w69/L.jpg',np.hstack(o))
+    else:
+        for k in sys.argv[1:]:
+            p=f'/tmp/w69/clips/{k}.mp4';w=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','60','-i','-','-c:v','libx264','-crf','11','-preset','veryfast','-g','15','-bf','0','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',p],stdin=subprocess.PIPE)
+            for f in out(k):w.stdin.write(f.tobytes())
+            w.stdin.close();w.wait();print(k,flush=True)
