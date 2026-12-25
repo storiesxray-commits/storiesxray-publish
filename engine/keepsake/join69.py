@@ -58,8 +58,8 @@ def cur30(f,t):
         r=np.random.default_rng(int(t*30));n=9;u=np.linspace(0,1,n);L=math.hypot(x[1]-x[0],y[1]-y[0]);nx,ny=-(y[1]-y[0])/L,(x[1]-x[0])/L
         for w_ in(9,4):
             j_=r.uniform(-1,1,n)*np.sin(np.pi*u)*L*.32;pt=np.stack([x[0]+(x[1]-x[0])*u+nx*j_,y[0]+(y[1]-y[0])*u+ny*j_],1);cv2.polylines(l,[np.int32(pt*16)],False,int(255*arc),w_,cv2.LINE_AA,4)
-    tubes(l,cam,t,[.30+.70*on]*5);f=glow(f,l,.8)
-    if arc>.02:yy,xx=np.mgrid[0:240,0:135];g=np.exp(-((xx*8-x.mean())**2+(yy*8-y.mean())**2)/(2*230.**2)).astype('f4');f=np.clip(f+cv2.resize(g,(W,H))[...,None]*GOLD*.26*arc,0,255).astype(np.uint8)
+    tubes(l,cam,t,[.26+.26*on]*5);f=glow(f,l,.6)
+    if arc>.02:yy,xx=np.mgrid[0:240,0:135];g=np.exp(-((xx*8-x.mean())**2+(yy*8-y.mean())**2)/(2*230.**2)).astype('f4');f=np.clip(f+cv2.resize(g,(W,H))[...,None]*GOLD*.12*arc,0,255).astype(np.uint8)
     return f
 def door(f,t):
     """the picture is the moonlit room; the light of the opened door and the man's shadow are worked out for every frame on the real surfaces"""
@@ -74,6 +74,30 @@ def rec(f,t):
     l=np.zeros((H,W),np.uint8);x0,x1,y0,y1,n=96,984,236,1236,84
     for x,y,a,b in((x0,y0,1,1),(x1,y0,-1,1),(x0,y1,1,-1),(x1,y1,-1,-1)):cv2.polylines(l,[np.int32([[x,y+b*n],[x,y],[x+a*n,y]])],False,255,5,cv2.LINE_AA)
     f=cv2.addWeighted(f,1,cv2.cvtColor(l,8),.72*q,0);b=q*(1 if ((t-58.75)%1.)<.62 else .18);m=np.zeros((H,W),np.uint8);cv2.circle(m,(160*16,300*16),19*16,255,-1,cv2.LINE_AA,4);g=cv2.GaussianBlur(m[200:400,60:260],(0,0),16);m=m.astype('f4')/255;v=m;v[200:400,60:260]+=g/255.*.7;return np.clip(f*(1-np.minimum(v,1)[...,None]*b)+v[...,None]*b*np.array([52,48,235]),0,255).astype(np.uint8)
+GEO=dict(sh=(lambda t:(*Z.path(Z.KS,t),39),2.86),s04=(lambda t:(*Z.path(Z.K4,t),46),2.74))
+def geo(k):
+    """between two rendered pictures the camera is KNOWN: both are moved to the exact view first, optical flow only handles what is left (depth, light)"""
+    cf,zp=GEO[k];a,b=Z.T[k];n=int(round((b-a)*60));F=list(sorted(glob.glob(f'/tmp/w69/fr/{k}/*.jpg')));pl=np.array([[-.45,.75,zp],[.45,.75,zp],[.45,1.75,zp],[-.45,1.75,zp]]);cur={}
+    def im(j):
+        j=min(j,len(F)-1)
+        if j not in cur:
+            for q in [q for q in cur if q<j-1]:cur.pop(q)
+            cur[j]=cv2.imread(F[j])
+        return cur[j]
+    P=lambda t:np.stack(proj(cf(t),pl,W,H)[:2],1).astype('f4')
+    def view(j,t):
+        M=cv2.getPerspectiveTransform(P(a+j/15),P(t));return cv2.warpPerspective(im(j),M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE),cv2.warpPerspective(np.full((H//4,W//4),255,np.uint8),np.diag([.25,.25,1])@M@np.diag([4,4,1]),(W//4,H//4))
+    for i in range(n):
+        q=i/4;j=int(q);u=q-j;t=a+i/60
+        if u<.02 or j+1>=len(F):yield im(j).copy();continue
+        A,ma=view(j,t);B,mb=view(j+1,t);w=cv2.erode(ma,np.ones((5,5)),borderValue=0) if ma.min()<255 else ma;wa=cv2.GaussianBlur(w,(0,0),3).astype('f4')/255;w=cv2.erode(mb,np.ones((5,5)),borderValue=0) if mb.min()<255 else mb;wb=cv2.GaussianBlur(w,(0,0),3).astype('f4')/255
+        g=cv2.resize(cv2.cvtColor(A,6),(270,480),interpolation=cv2.INTER_AREA).astype('f4');cn=cv2.GaussianBlur(cv2.dilate(np.abs(g-cv2.GaussianBlur(g,(0,0),3)),np.ones((7,7))),(0,0),4);cn=cv2.resize(np.clip((cn-3)/6,0,1),(W,H))
+        F2=[]
+        for fl in smooth.flows(A,B):mg=np.hypot(fl[...,0],fl[...,1])+1e-6;F2.append(fl*(cn*np.minimum(1,26/mg))[...,None])
+        o=smooth.between(A,B,u,F2)
+        if min(wa.min(),wb.min())<.99:
+            e=np.minimum(wa,wb);e=cv2.resize(e,(W,H))[...,None];s_=(1-u)*wa+u*wb+1e-4;x=cv2.resize(((1-u)*wa)/s_,(W,H))[...,None];o=np.clip(o*e+(A*x+B*(1-x))*(1-e),0,255).astype(np.uint8)
+        yield o
 def out(k):
     if k=='d25':
         n=int(round((81.55-76.35)*60))+2;A=smooth.resample(frames('s25'),15,60,int((79.6-76.35)*60));B=smooth.resample(frames('x26'),15,60,int((81.65-78.3)*60)+1);a=b=None;y0=np.arange(H,dtype='f4')[:,None]
@@ -90,6 +114,8 @@ def out(k):
                 for j in range(26):x=r.uniform(120,960)+18*math.sin(t*.9+j);yv=r.uniform(620,1230)+(t-80)*r.uniform(-14,18);cv2.circle(l,(int(x*16),int(yv*16)),int(r.uniform(1.2,2.6)*16),int(120*ss(80.1,80.6,t)*r.uniform(.4,1)),-1,cv2.LINE_AA,4)
                 q=ss(81.05,81.4,t);m=np.zeros_like(l);pol(m,part(0,.045),Z.D1(t),6,int(255*q));o=glow(np.clip(o+cv2.GaussianBlur(l,(0,0),1.2)[...,None]*.6,0,255).astype(np.uint8),m,.9)
             yield o
+    elif k in GEO:
+        for f in geo(k):yield f
     else:
         src=dict(s27='x27',s30='x30').get(k,k);a,b=(Z.T.get(src) or G.T[src]);n=int(round((b-a)*60))
         for i,f in enumerate(smooth.resample(frames(src),15,60,n)):

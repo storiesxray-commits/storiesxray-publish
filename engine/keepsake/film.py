@@ -9,9 +9,9 @@ T0=dict(s01=0,s04=7.02,h07=20.1,gA=23.1,gW=37.6,gB=46.6,sh=56.9,d25=76.35,s27=81
 OWN={'s04','h07','sh','d25','s29','s34','s35','s37','s27','s30'}
 # join into shot: (kind, seconds before the cut, seconds after, options)
 J=dict(r02=('hole',.52,.24,{}),r03=('cut',),s04=('pan',.30,.34,dict(d=1,y=1010)),r05=('rack',.34,.36,{}),r06=('cut',),h07=('rack',.36,.40,dict(a=(330,900),b=(820,900))),gA=('thru',.36,.40,dict(a=(560,800),b=(560,900),z=2.6,zb=1.5)),
- r12=('rack',.38,.40,{}),r13=('cut',),gW=('thru',.40,.42,dict(a=(560,470),b=(560,900),z=2.4,zb=1.25)),r15=('rack',.36,.40,{}),gB=('thru',.42,.40,dict(a=(170,1330),b=(540,1200),z=3.4,zb=1.5)),
- r18=('thru',.40,.42,dict(a=(540,960),b=(300,800),z=2.6,zb=1.2)),sh=('light',.30,.40,dict(d=1)),r23=('light',.30,.45,dict(d=1)),d25=('rack',.38,.42,dict(b=(540,900))),s27=('thru',.34,.34,dict(a=(560,960),b=(540,900),z=2.1,zb=1.12)),r28=('rack',.30,.42,dict(a=(560,760),b=(420,1000))),
- s29=('thru',.40,.40,dict(a=(430,900),b=(540,1300),z=1.9,zb=1.3)),s30=('thru',.42,.40,dict(a=(680,330),b=(540,900),z=4.6,zb=1.25)),r31=('rack',.34,.42,{}),r32=('pan',.24,.34,dict(d=1)),s34=('pan',.30,.36,dict(d=1)),s35=('mix',.20,.30,{}),r36=('thru',.52,.36,dict(a=(330,1010),b=(450,560),z=4.2,zb=1.15)),s37=('pan',.24,.34,dict(d=1)))
+ r12=('rack',.38,.40,{}),r13=('cut',),gW=('thru',.40,.42,dict(a=(560,470),b=(560,900),z=2.4,zb=1.25)),r15=('rack',.36,.40,{}),gB=('thru',.42,.40,dict(a=(170,1330),b=(540,1200),z=3.4,zb=1.5,g=1.7,m=(.48,.80))),
+ r18=('thru',.40,.42,dict(a=(540,960),b=(300,800),z=3.0,zb=1.2,g=1.7,m=(.48,.80))),sh=('light',.30,.40,dict(d=1)),r23=('light',.30,.24,dict(d=1)),d25=('rack',.28,.32,dict(b=(540,900))),s27=('thru',.34,.34,dict(a=(560,960),b=(540,900),z=2.1,zb=1.12)),r28=('rack',.30,.42,dict(a=(560,760),b=(420,1000))),
+ s29=('thru',.40,.40,dict(a=(430,900),b=(540,1300),z=1.9,zb=1.3)),s30=('thru',.55,.40,dict(a=(680,330),b=(540,900),z=5.2,zb=1.25,g=1.5,m=(.55,.85))),r31=('rack',.34,.42,{}),r32=('pan',.24,.34,dict(d=1)),s34=('pan',.30,.36,dict(d=1)),s35=('mix',.20,.30,{}),r36=('thru',.62,.36,dict(a=(238,985),b=(450,560),z=6.5,zb=1.15,g=1.5,m=(.56,.85))),s37=('pan',.24,.34,dict(d=1)))
 class R:
     def __init__(s,k):s.k=k;s.c=cv2.VideoCapture(C+k+'.mp4');s.n=int(s.c.get(7));s.i=-1;s.f=None
     def at(s,t):
@@ -21,7 +21,7 @@ class R:
             ok,f=s.c.read();s.i+=1
             if ok:s.f=f
         return s.f
-_r={}
+_r={};PUSH=dict(s35=(105.35,108.5,1.13,(420,960)),d25=(76.35,81.55,1.12,(560,960)))
 def get(k,t):
     if k not in _r:
         for q in list(_r):
@@ -29,6 +29,7 @@ def get(k,t):
         _r[k]=R(k)
     f=_r[k].at(t);over=max(0,(T0[k]-t),t-(T0[k]+(_r[k].n-1)/F))
     if over>0:f=zoom(f,(540,900),1+.05*over)      # past the end of a clip the camera keeps going
+    if k in PUSH:a_,b_,z_,p_=PUSH[k];f=zoom(f,p_,1+(z_-1)*min(max((t-a_)/(b_-a_),0),1))
     if k in OWN:   # our worlds are filmed by the same hand as the real ones
         a=.10*math.sin(t*.9+1)+.05*math.sin(t*2.3);M=cv2.getRotationMatrix2D((540,960),a,1.014);M[0,2]+=5*math.sin(t*1.1)+2*math.sin(t*2.7+2);M[1,2]+=4.5*math.sin(t*.83+.6)+2*math.sin(t*3.1);f=cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
     return f
@@ -58,13 +59,13 @@ def rad(f,p,k,n=7):
 def holemask(f):
     g=cv2.cvtColor(f,6);d=(cv2.GaussianBlur(g,(0,0),1.5)<24).astype(np.uint8);d[:300]=0;d[1500:]=0;d=cv2.morphologyEx(d,cv2.MORPH_OPEN,np.ones((9,9)));n,l,st,ce=cv2.connectedComponentsWithStats(d);b=[(st[i,4],i) for i in range(1,n) if 250<ce[i][0]<1000 and 400<ce[i][1]<1200 and st[i,2]<700];i=max(b)[1];m=cv2.morphologyEx((l==i).astype(np.uint8),cv2.MORPH_CLOSE,np.ones((15,15)));return cv2.GaussianBlur(m*1.,(0,0),2.2).astype('f4'),(float(st[i,0]+st[i,2]/2),float(st[i,1]+st[i,3]/2)),st[i,2]
 def join(k,pk,t,c):
-    kd,p,q,o=J[k];u=(t-c+p)/(p+q);A,B=get(pk,t),get(k,t)
+    kd,p,q,o=J[k];u=min(max((t-c+p)/(p+q),0),1);A,B=get(pk,t),get(k,t)
     if kd=='mix':return lmix(A,B,ss(0,1,u))
     if kd=='rack':
         r=44*math.sin(math.pi*u)**1.3;m=ss(.30,.70,u);a,b=o.get('a',(540,900)),o.get('b',(540,900));x=ss(0,1,u);mv=(b[0]-a[0]),(b[1]-a[1])
         A=zoom(A,a,1+.16*x*x,(a[0]+mv[0]*x*.55,a[1]+mv[1]*x*.55));B=zoom(B,b,1+.16*(1-x)**2,(b[0]-mv[0]*(1-x)*.55,b[1]-mv[1]*(1-x)*.55));return lmix(bokeh(A,r),bokeh(B,r),m)
     if kd=='thru':
-        e=u**2.6;z=o['z']**e;v=o['z']**((min(u+.03,1))**2.6)/z-1;A=rad(zoom(A,o['a'],z,(o['a'][0]+(540-o['a'][0])*e,o['a'][1]+(900-o['a'][1])*e)),(540,900),min(v*1.6,.16));y=(1-u)**2.6;zb=o['zb']**y;B=zoom(B,o['b'],zb,(o['b'][0]+(540-o['b'][0])*y,o['b'][1]+(900-o['b'][1])*y));r=34*math.sin(math.pi*min(max((u-.18)/.82,0),1))**1.4;return lmix(bokeh(A,r),bokeh(B,r),ss(.38,.72,u))
+        g_=o.get('g',2.6);e=u**g_;z=o['z']**e;v=o['z']**((min(u+.03,1))**g_)/z-1;A=rad(zoom(A,o['a'],z,(o['a'][0]+(540-o['a'][0])*e,o['a'][1]+(900-o['a'][1])*e)),(540,900),min(v*1.6,.16));y=(1-u)**2.6;zb=o['zb']**y;B=zoom(B,o['b'],zb,(o['b'][0]+(540-o['b'][0])*y,o['b'][1]+(900-o['b'][1])*y));r=34*math.sin(math.pi*min(max((u-.18)/.82,0),1))**1.4;return lmix(bokeh(A,r),bokeh(B,r),ss(*o.get('m',(.38,.72)),u))
     if kd=='pan':
         d=o['d'];e=lambda w:ss(0,1,w)*.55+.45*ss(.12,.88,w);x=e(u);sp=(e(min(u+.02,1))-e(max(u-.02,0)))/.04/((p+q)*F)*W*1.10;bl=int(abs(sp)*.75)|1;g=int(.10*W);X=x*(W+g);o_=np.zeros((H,W*2+g,3),np.uint8);L,Rr=(A,B) if d>0 else (B,A);o_[:,:W]=L;o_[:,W+g:]=Rr
         s=np.linspace(0,1,g)[None,:,None];L1,R1=cv2.blur(L[:,-12:],(23,81))[:,-1:],cv2.blur(Rr[:,:12],(23,81))[:,:1];wl=(L1[:,:].astype('f4')*(1-s)+R1.astype('f4')*s)*(.10+.9*np.abs(2*s-1)**1.6);o_[:,W:W+g]=wl.astype(np.uint8);a=X if d>0 else (W+g)-X;f=cv2.warpAffine(o_,np.float32([[1,0,-a],[0,1,0]]),(W,H),flags=cv2.INTER_LINEAR);return cv2.blur(f,(bl,1)) if bl>2 else f

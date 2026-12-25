@@ -45,7 +45,7 @@ A={
 'gB':('They gathered 279 of these moments. After almost half of them, the person lived more than six months.','ours','one take: 279 lamps wake in a wave; the camera rises; 145 go out and 134 stay lit','surprise','six months?'),
 'r18':('Six MONTHS?','augmented','he opens the curtain; the colors of the seasons cross the light','hope','is there proof on camera?'),
 'sh':('In another study, cameras recorded a woman naming her family in photos. It lasted five minutes. She lived 20 more months.','ours','one long look at a shelf: the photos light up one by one, go dark, and a slow band of sun crosses them all','tenderness','how can a brain do it?'),
-'r23':('But how can a damaged brain do that? This is Stories X-Ray: real life, explained by science.','augmented','one long take from behind, he looks at the trees; the channel name stands over the live take','anticipation','how?'),
+'r23':('But how can a damaged brain do that? This is Stories X-Ray: real life, explained by science.','augmented','one long take from behind: light runs along the real branches in front of him like a brain, goes dark, and finds one way through; then the channel name stands over the live take','anticipation','how?'),
 'd25':('Think of an old radio. Worn-out wires. Quiet for years.','ours','the radio from her room; the mint line turns it into a true X-ray with broken wires','curiosity','can it still play?'),
 's27':('Then one night, it plays.','ours','a current tries two dead wires, finds one way through, tubes light in order and it plays','awe','what does that mean?'),
 'r28':("So maybe the memories weren't all erased.",'augmented','a clean ruled page; the drawing comes up out of the paper','hope','where were they?'),

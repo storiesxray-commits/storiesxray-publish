@@ -18,6 +18,12 @@ def A(group,cups):
     return S.build()
 SH=[(-.135,1.62,'p2',.150,.185,.13),(.125,1.62,'p0',.160,.194,-.10),(-.120,1.27,'p3',.205,.167,.08),(.130,1.27,'p1',.210,.157,-.08),(-.02,.94,'p4',.235,.168,.04)]
 SY=1.27;SZ=2.90
+from scipy.interpolate import PchipInterpolator as _PI
+def path(K,t):
+    """a hand-held path through key positions: it goes in, it stays, it comes back"""
+    T_=[k[0] for k in K];e=_PI(T_,np.array([k[1] for k in K]))(min(max(t,T_[0]),T_[-1]));g=_PI(T_,np.array([k[2] for k in K]))(min(max(t,T_[0]),T_[-1]));return tuple(map(float,e)),tuple(map(float,g))
+KS=[(56.9,(.06,1.37,.98),(.03,1.33,2.9)),(58.7,(.03,1.40,1.16),(.0,1.37,2.9)),(60.15,(-.10,1.66,2.02),(-.115,1.69,2.9)),(60.55,(-.07,1.63,2.02),(-.08,1.66,2.9)),(61.75,(.06,1.24,1.96),(.01,1.16,2.9)),(62.15,(.05,1.23,1.92),(.01,1.17,2.9)),(63.25,(.0,1.34,1.16),(.0,1.31,2.9)),(67.1,(.25,1.40,1.33),(.0,1.31,2.9))]
+K4=[(7.0,(-.14,1.18,1.25),(.0,.93,2.8)),(8.05,(-.145,1.17,1.29),(-.01,.93,2.8)),(8.95,(-.245,1.06,1.98),(-.185,.895,2.8)),(10.15,(-.25,1.05,2.05),(-.19,.892,2.8)),(10.95,(-.19,1.12,1.62),(-.08,.91,2.8)),(11.9,(-.18,1.12,1.60),(-.07,.91,2.8))]
 _TX={}
 def face(F,k):
     """the couple's photo: 0 = his head torn out, 1 = he is there"""
@@ -64,21 +70,21 @@ def lampA(t,sid):
 def frame(sid,t):
     a,b=T[sid];u=(t-a)/(b-a)
     if sid in('s04','s34','s35','s37','s25','h07'):
-        cam={'s04':(mix((-.14,1.18,1.25),(-.20,1.08,1.62),u),mix((.0,.93,2.8),(-.095,.905,2.8),u),46),
+        cam={'s04':(*path(K4,t),46),
              's34':(mix((.98,1.36,.95),(.92,1.34,1.05),u),(.04,.93,2.8),46),'s35':(mix((.36,1.26,1.22),(.10,1.16,1.50),u),mix((.0,.93,2.8),(-.07,.91,2.8),u),46),
              's37':(mix((-.36,1.12,1.70),(-.30,1.08,1.80),u),mix((-.17,.87,2.8),(-.175,.87,2.8),u),44),'s25':D1(t),'h07':(mix((-.10,1.12,1.42),(.47,1.075,2.33),u**1.5*(1.6-.6*u)),mix((.10,.92,2.8),(.52,1.050,2.83),ss(0,.62,u)),44)}[sid]
         cups={'s04':((-.13,2.64,.6),),'s34':((-.13,2.64,.6),),'s35':((-.13,2.64,.6),),'s37':((-.255,2.61,.6),(-.075,2.60,2.5)),'s25':(),'h07':((-.13,2.64,.6),)}[sid]
-        L,k=lampA(t,sid);fo=faceon(sid,t);m=face(F_('m'+sid,lambda:A('moon',cups)),fo)(cam,every=1 if sid=='h07' else 4,extra=lambda si,al,ok:dialglow(si,al,ok,k*1.15))
+        L,k=lampA(t,sid);fo=faceon(sid,t);m=face(F_('m'+sid,lambda:A('moon',cups)),fo)(cam,every=1 if sid=='h07' else 2 if sid=='s04' and t>8 else 4,extra=lambda si,al,ok:dialglow(si,al,ok,k*1.15))
         if sid=='s37':c=m*np.array([2.5,2.05,1.5])*1.6
         else:
             c=m*{'s04':.95,'s34':1.05,'s35':.85,'s25':1.05,'h07':.9}[sid]
-            if L>.001 or sid in('s04','s35','h07'):c=c+face(F_('l'+sid,lambda:A('lamp',cups)),fo)(cam,every=1 if sid=='h07' else 4)*L*.62
+            if L>.001 or sid in('s04','s35','h07'):c=c+face(F_('l'+sid,lambda:A('lamp',cups)),fo)(cam,every=1 if sid=='h07' else 2 if sid=='s04' and t>8 else 4)*L*.62
         return tone(bloom(c,.07),1.12)
     if sid=='sh': # one long look at her shelf: named one by one, five minutes, then the months go by as one band of sun
-        e1=ss(57.2,62.6,t);e2=ss(62.2,67.0,t);cam=(mix(mix((.05,1.36,.92),(.0,1.32,1.22),e1),(.25,1.40,1.33),e2),mix((.03,1.33,2.9),(.0,1.31,2.9),e1),39);v=ss(63.55,64.25,t)
+        e1=ss(57.2,62.6,t);e2=ss(62.2,67.0,t);cam=(*path(KS,t),39);v=ss(63.55,64.25,t)
         on=[ss(q-.10,q+.38,t)*(1-v) for q in(60.37,60.71,60.94,61.30,61.52)];xb=-.75+1.55*(t-64.0)/2.75
         g=lambda p:.045+sum(dr.exp(-dr.square((p.x-SH[i][0])/.12)-dr.square((p.y-SH[i][1]-.09)/.13))*on[i] for i in range(5))*1.2+1.6*v*dr.exp(-dr.square((p.x-xb+(p.y-SY)*.45)/.17))
-        return tone(bloom(F_('ash',lambda:C('amb'))(cam)*(.80+.35*v)+F_('wsh',lambda:C('lamp'))(cam,gain=g)*(np.array([1.,1.,1.])+v*np.array([.15,.08,0])),.05),1.08)
+        return tone(bloom(F_('ash',lambda:C('amb'))(cam,every=2 if 58.6<t<63.4 else 4)*(.80+.35*v)+F_('wsh',lambda:C('lamp'))(cam,gain=g,every=2 if 58.6<t<63.4 else 4)*(np.array([1.,1.,1.])+v*np.array([.15,.08,0])),.05),1.08)
     if sid in('s19','s21','s29'):
         cam={'s19':(mix((.03,1.34,1.02),(.0,1.32,1.22),u),mix((.03,1.33,2.9),(.0,1.30,2.9),u),38),
              's21':(mix((.42,1.44,1.25),(.24,1.40,1.32),u),mix((.03,1.32,2.9),(.0,1.32,2.9),u),40),

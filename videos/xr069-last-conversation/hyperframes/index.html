@@ -39,7 +39,7 @@
       const IN = (t, ...L) => L.some((id) => { const q = S.find((x) => x[0] === id); return t >= q[1] - .001 && t < q[2]; });
       const TOP = ["s04", "h07", "gA", "gB", "r15", "d25", "s27", "r28", "s34", "s35", "s37"];
       X.captions2({ seed: "xr069-last-conversation", size: 76, chars: 40, words: 8, lockPos: true, cuts: S.map((x) => x[1]).filter((x) => x > 0),
-        pos: (t) => (IN(t, "gA", "gB", "gW") ? 190 : IN(t, "r02") ? 1500 : IN(t, "r12", "r03") ? 1390 : IN(t, "r36") ? 1440 : IN(t, ...TOP) ? 250 : "bottom"),
+        pos: (t) => (IN(t, "gA", "gB", "gW", "r02") ? 190 : IN(t, "r12", "r03") ? 1390 : IN(t, "r36") ? 1440 : IN(t, ...TOP) ? 250 : "bottom"),
         split: [18.62, 39.29, 44.2, 72.95],
         show: { "6": "6%", "124": "124", "279": "279", "20": "20", percent: "" },
         keys: ["name", "said", "back", "gone", "better", "lucid", "episode", "scared", "clear", "week", "goodbye", "hospices", "half", "six", "months", "photos", "damaged", "wires", "plays", "erased", "reach", "nobody", "visit", "nothing", "her"], big: [],

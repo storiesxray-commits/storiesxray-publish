@@ -4,12 +4,12 @@ S='/tmp/cv/';O='/tmp/w69/clips/';FP=24
 #   out a,b | clip | source s | left edge of the 607 px window a->b | zoom a->b | exposure | warmth | up px
 T=dict(   # every take carries ~.5 s before and after its cut: the joins (film.py) need it
  r02=(2.0,5.1,'old-mans-face-y',2.15,735,740,1,1.05,1.40,.35,0), r03=(4.1,7.6,'an-old-man-answering',5.25,760,760,1.03,1.08,1.75,.1,-20),
- r05=(11.0,14.8,'old-man-making-a-call',8.4,870,880,1.05,1.12,1.55,.1,40), r06=(13.6,21.0,'an-old-man-looking-out',20.2,800,800,1,1.12,1.6,.1,0),
+ r05=(11.0,14.8,'old-man-making-a-call',8.4,870,880,1.05,1.12,1.55,.1,40), r06=(13.6,21.0,'an-old-man-looking-out',20.2,800,830,1,1.24,1.6,.1,0),
  r12=(33.3,36.5,'an-old-man-answering',11.25,770,775,1.12,1.18,1.75,.1,0), r13=(35.65,38.6,'old-man-concentrating',.0,850,840,1,1.07,1.28,.0,0),
  r15=(42.2,47.2,'old-man-flipping',8.4,930,370,1.03,1.0,1.12,.0,0), r18=(54.2,57.8,'an-old-man-looking-out',.0,690,800,1,1.05,1.6,.1,0),
  r23=(66.1,77.0,'old-man-standing-on-his',.4,730,740,1,1.13,1.06,.0,0), r28=(83.7,88.4,'old-man-drawing-a',9.0,380,400,1,1.06,1.05,.1,0),
  r31=(93.8,98.2,'old-man-standing-on-a-',.1,600,700,1,1.06,1.10,.0,0), r32=(97.3,103.5,'old-man-greeting',.0,985,860,1,1.05,1.14,.0,0),
- r36=(107.9,111.7,'an-old-man-leaving',2.95,640,700,1.12,1.24,1.75,.15,-60))
+ r36=(107.9,111.7,'an-old-man-leaving',2.95,640,700,1.12,1.24,2.2,.15,-60))
 SPD=dict(r14=.66)
 W,H=1080,1920;X=np.arange(256)/255.;MINT=np.array([219,232,134],'f4')
 ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(min(max((x-a)/(b-a),0),1))
@@ -83,7 +83,7 @@ def base(k):
             if ok:f=g
             else:print(k,'source ends',i,n)
             cur+=1
-        u=i/max(1,n-1);q=cv2.warpAffine(f,aff(k,u),(W,H),flags=cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REPLICATE);s=cv2.GaussianBlur(q,(0,0),2.4);yield a+i/FP,i,cv2.LUT(cv2.addWeighted(q,1.55,s,-.55,0),L)
+        u=i/max(1,n-1);q=cv2.warpAffine(f,aff(k,u if k!='r06' else .3*u+.7*ss(17.0,18.0,a+i/FP)),(W,H),flags=cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REPLICATE);s=cv2.GaussianBlur(q,(0,0),2.4);yield a+i/FP,i,cv2.LUT(cv2.addWeighted(q,1.55,s,-.55,0),L)
 def writer(p,fps=24):return subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r',str(fps),'-i','-','-c:v','libx264','-crf','12','-preset','veryfast','-g','15','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',p],stdin=subprocess.PIPE)
 if __name__=='__main__':
     ks=list(T) if sys.argv[2]=='all' else sys.argv[2].split(',')
