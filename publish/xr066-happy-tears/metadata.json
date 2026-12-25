@@ -10,7 +10,7 @@
   ],
   "series": "X-Ray Everyday",
   "status": "hold",
-  "hold_reason": "25/12: second edit finished (see PRODUCTION.md); joins review by an independent reviewer, metadata of the new cuts and qa pending. Not to be scheduled yet.",
+  "hold_reason": "25/12 10:31: owner rejected edits 1 and 2 (many pieces, not well explained). Start again from PLAN_V3.md. Never schedule this file.",
   "title": "happy tears might mean one word: stay",
   "experiment": {
     "engine": "hyperframes",

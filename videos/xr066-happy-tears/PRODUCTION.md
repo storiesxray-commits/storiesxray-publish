@@ -1,3 +1,5 @@
+# ALTO (25/12 10:45): el dueño rechazó también el montaje 2. Seguir PLAN_V3.md; no rehacer con las voces viejas.
+
 # xr066: re-edición "una película" (25/12/2026)
 - EN CURSO desde el 25/12 10:15 Córdoba por la sesión nueva del chat "continuar". No duplicar.
 - Motivo: regla UNA PELÍCULA; el armado anterior usa ~15 personas distintas.
