@@ -1,0 +1,241 @@
+{
+  "render_style": "hyperframes",
+  "language": "en-US",
+  "category": "Education",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
+  ],
+  "series": "X-Ray Everyday",
+  "status": "ready",
+  "title": "a piece of you never left your mom. literally",
+  "experiment": {
+    "engine": "hyperframes",
+    "engine_note": "Real takes + our own ray-traced worlds (engine/flesh, C): blood, placenta wall, chromosomes, eight tubes, heart, baby in the womb, 59 brains of light. No Blender. The mother mouse is real (public-domain US Army film, 1957).",
+    "universe": "X-Ray Everyday",
+    "format": "lab",
+    "lab_id": "H07",
+    "topic_type": "body-biology-family",
+    "duration_bucket": "long",
+    "duration_s": 115.8,
+    "duration_note": "Owner 24/12: explain well, do not rush, up to 2 minutes. 248 words, 129 wpm.",
+    "x01": "none",
+    "hook_type": "intimate_body_claim",
+    "technique": "A real woman at a mirror whose X-ray lights up with her son's cell; a real belly that opens into womb, cord and placenta; macro worlds of blood, wall, DNA, tubes, heart and brains; a colour code (mint = the son's cells, amber = the mother's)",
+    "loop": true,
+    "cta": "none",
+    "voice": "xr1",
+    "tone": "awe",
+    "voices": [
+      "xr1",
+      "xr7"
+    ],
+    "multi_voice": true,
+    "voice_tempo": 1.0,
+    "opening": "kiss_passes_the_light",
+    "ending": "loop_seconds_before_the_kiss",
+    "brand_line": "This is Stories X-Ray. The science of you.",
+    "brand_line_family": "personal",
+    "brand_line_note": "Family 'personal' (not used in the last 3)",
+    "brand_position": "pre_key",
+    "brand_sting_variant": "C (transparent, over the live take)",
+    "footage": true,
+    "subject": "body",
+    "why_this_form": "The claim is about cells hidden in a loved body, so the proof has to be seen inside a real one: a person first, then her inside.",
+    "caption_look": {
+      "line": "scale",
+      "key": "flip",
+      "key2": "underline",
+      "big": "wipe",
+      "num": "growcount",
+      "exit": "fade"
+    }
+  },
+  "description": "Eight women with sons gave blood in 1996. Six still carried male DNA, one of them 27 years after the birth. It's called fetal microchimerism.\n\nA few of a baby's cells slip through the placenta, and some stay. In 2012 a team tested the brains of 59 women: 63% had male DNA, most likely from sons.\n\nWhat those cells do in people is still unknown. The heart experiments were in mice, and they disagree.\n\nEverything inside the body here, from the bloodstream to the 59 glowing brains, was built from scratch for this one. The families on screen are actors, free stock from Coverr and Mixkit, and the mother mouse is from a 1957 US Army film in the public domain.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC40117\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3458919/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3365532/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC11350564/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC408407/\nhttps://www.nature.com/articles/nri.2017.38\nhttps://www.scientificamerican.com/article/fetal-cells-microchimerism/\n\n#microchimerism #pregnancy #mom #biology",
+  "tags": [
+    "fetal microchimerism",
+    "microchimerism",
+    "baby cells in mother",
+    "fetal cells in mother's brain",
+    "male DNA in women's brains",
+    "pregnancy facts",
+    "mother and child cells",
+    "placenta",
+    "Y chromosome in women",
+    "human body explained"
+  ],
+  "pinned_comment": "Moms: did you know a few of your kids' cells might still be in you right now?",
+  "caption_instagram": "Your mom may still have a few of your cells in her blood. And in some adults, a few of hers are still around too.\n\nWomen who'd had sons were tested years later, and six out of eight still carried them. One had given birth 27 years before.\n\nSend this to your mom without any explanation and tell us what she answers.\n\n#mom #science #pregnancy #biology",
+  "human_angle": "Instead of a generic 'amazing pregnancy facts' list, it follows one question a mom would actually ask (my son is still inside me?) through the two measured findings: fetal cells in a mother's blood 27 years after the birth (Bianchi 1996) and male DNA in 63 % of 59 women's brains (Chan 2012), and ends on the reverse: your mom's cells in you.",
+  "promise_check": "0:00 the claim over a real mother and son; 0:11-0:23 how they cross the placenta; 0:26-0:45 the 1996 blood test, 6 of 8, 27 years; 0:48-1:01 why the body does not throw them out; 1:01-1:21 what they might do (mice, mixed results, unknown in people); 1:25-1:40 the 59 brains; 1:43-1:55 it goes both ways.",
+  "sensitive_review": "Health/pregnancy, curiosity science only, no medical advice. Limits are spoken: 8 women, 59 brains, 'most likely', mouse results that disagree, 'in people, nobody knows yet', 'in some adults'. No disease claims. The children appear only in loving family scenes with their mother; no fear attached to them. The filmed people are not said to have any condition.",
+  "qa_words_ok": [
+    "microchimerism",
+    "bianchi",
+    "hutch",
+    "chimera",
+    "coverr",
+    "mixkit"
+  ],
+  "writing": {
+    "title_form": "minúscula",
+    "desc_form": "arranca con una escena del estudio",
+    "desc_len": "corta",
+    "pinned_type": "pregunta"
+  },
+  "brand": {
+    "score": 90,
+    "x01": "none",
+    "narrator": "xr1",
+    "voices": {
+      "narrator": "xr1",
+      "mom": "xr7"
+    },
+    "palette": "cool window light (now), warm window light (then), deep blood reds inside; mint = the son's cells, amber = the mother's",
+    "score_detail": {
+      "novelty": 4
+    },
+    "craft_score": 8.9
+  },
+  "everyday": {
+    "concept": "During pregnancy a few fetal cells cross the placenta into the mother and some stay for decades (fetal microchimerism): male fetal cells were found in a mother's blood 27 years after the birth (Bianchi 1996) and male DNA in the brains of 63 % of 59 women (Chan 2012). Maternal cells also persist in children into adulthood.",
+    "question": "Do a baby's cells stay inside the mother?",
+    "phenomenon": "Fetal (and maternal) microchimerism",
+    "evidence": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC40117",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3458919/"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Bianchi et al. 1996, PNAS: male fetal progenitor cells persist in maternal blood for as long as 27 years postpartum (6 of 8 nonpregnant women who had sons)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC40117"
+    },
+    {
+      "title": "Chan et al. 2012, PLoS ONE: male microchimerism in the human female brain (37 of 59 women, 63 %)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3458919/"
+    },
+    {
+      "title": "Kara et al. 2012: fetal cells home to the injured maternal heart in pregnant mice and become heart cells",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3365532/"
+    },
+    {
+      "title": "Newer mouse study: a detrimental role of fetal cells after heart injury",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11350564/"
+    },
+    {
+      "title": "Maloney et al. 1999: microchimerism of maternal origin persists into adult life",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC408407/"
+    },
+    {
+      "title": "Nature Reviews Immunology 2017: immunological implications of pregnancy-induced microchimerism (tolerance)",
+      "url": "https://www.nature.com/articles/nri.2017.38"
+    },
+    {
+      "title": "Scientific American: fetal cells cross the placenta",
+      "url": "https://www.scientificamerican.com/article/fetal-cells-microchimerism/"
+    }
+  ],
+  "seo": {
+    "keyword": "fetal microchimerism",
+    "playlist": "X-Ray Everyday: your body, explained",
+    "questions": [
+      {
+        "q": "Do a baby's cells stay in the mother after pregnancy?",
+        "a": "Some do. Fetal cells cross the placenta during pregnancy and a few persist for decades; a 1996 study found them in six of eight women who had had sons, one of them 27 years after the birth."
+      },
+      {
+        "q": "Can a son's DNA be in his mother's brain?",
+        "a": "A 2012 autopsy study found male DNA in the brains of 63 % of 59 women, most likely from pregnancies with sons."
+      },
+      {
+        "q": "Are my mother's cells in my body?",
+        "a": "Possibly. Maternal cells cross to the baby during pregnancy and have been found in adults (maternal microchimerism)."
+      }
+    ],
+    "title_alts": [
+      "Your son's cells may still be inside you, 27 years later",
+      "6 of 8 moms still had their sons' cells in their blood"
+    ]
+  },
+  "brand_sting": {
+    "blender": "C",
+    "at": 81.45,
+    "dur": 4.0
+  },
+  "thumbnail": {
+    "time": 1.3,
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "protect": [
+      250,
+      560,
+      980,
+      1000
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "glow": "#86E8DB",
+    "font": "space-grotesk",
+    "tilt": 2,
+    "text_y": 120,
+    "band": 0,
+    "lines": [
+      {
+        "text": "HIS CELLS"
+      },
+      {
+        "text": "NEVER LEFT",
+        "color": "#86E8DB"
+      }
+    ],
+    "variants": [
+      {},
+      {
+        "lines": [
+          {
+            "text": "STILL"
+          },
+          {
+            "text": "INSIDE MOM",
+            "color": "#86E8DB"
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "text": "27 YEARS"
+          },
+          {
+            "text": "LATER",
+            "color": "#86E8DB"
+          }
+        ]
+      }
+    ],
+    "pick": 0,
+    "saturation": 1.05,
+    "contrast": 1.05,
+    "design_note": "Family: real frame + thick text + one accent. For this topic: the kiss above, her X-ray below, and the same mint light in both.",
+    "split": {
+      "time": 6.35,
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "zoom": 1.3,
+      "at": 1150,
+      "shift": 330
+    }
+  },
+  "id": "xr061-piece-of-you",
+  "duration_s": 115.8,
+  "publish_time_local": "17:49"
+}

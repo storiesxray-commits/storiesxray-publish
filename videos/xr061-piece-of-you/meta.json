@@ -9,13 +9,12 @@
   "youtube"
  ],
  "series": "X-Ray Everyday",
- "status": "hold",
- "hold_reason": "Final render and independent review in progress (24/12).",
+ "status": "ready",
  "title": "a piece of you never left your mom. literally",
  "thumb_time": 5.6,
  "experiment": {
   "engine": "hyperframes",
-  "engine_note": "Real takes + our own ray-traced worlds (engine/flesh, C): blood, placenta wall, chromosomes, eight tubes, heart, sleeping mouse, baby in the womb, 59 brains of light. No Blender.",
+  "engine_note": "Real takes + our own ray-traced worlds (engine/flesh, C): blood, placenta wall, chromosomes, eight tubes, heart, baby in the womb, 59 brains of light. No Blender. The mother mouse is real (public-domain US Army film, 1957).",
   "universe": "X-Ray Everyday",
   "format": "lab",
   "lab_id": "H07",
@@ -45,9 +44,17 @@
   "brand_sting_variant": "C (transparent, over the live take)",
   "footage": true,
   "subject": "body",
-  "why_this_form": "The claim is about cells hidden in a loved body, so the proof has to be seen inside a real one: a person first, then her inside."
+  "why_this_form": "The claim is about cells hidden in a loved body, so the proof has to be seen inside a real one: a person first, then her inside.",
+  "caption_look": {
+   "line": "scale",
+   "key": "flip",
+   "key2": "underline",
+   "big": "wipe",
+   "num": "growcount",
+   "exit": "fade"
+  }
  },
- "description": "Eight women who'd had sons gave blood for a study in 1996. Six still carried male DNA, and one had given birth 27 years before.\n\nIt's called fetal microchimerism. A few of a baby's cells slip through the placenta, and some stay. In 2012 a team tested the brains of 59 women: 63% had male DNA, most likely from sons.\n\nWhat those cells do in people is still unknown. The heart experiments were in mice, and they disagree.\n\nEverything inside the body here, from the bloodstream to the 59 glowing brains, was built from scratch for this one. The families on screen are actors, free stock from Coverr and Mixkit, and the mother mouse is from a 1957 US Army film in the public domain.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC40117\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3458919/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3365532/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC11350564/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC408407/\n\n#microchimerism #pregnancy #mom #biology",
+ "description": "Eight women with sons gave blood in 1996. Six still carried male DNA, one of them 27 years after the birth. It's called fetal microchimerism.\n\nA few of a baby's cells slip through the placenta, and some stay. In 2012 a team tested the brains of 59 women: 63% had male DNA, most likely from sons.\n\nWhat those cells do in people is still unknown. The heart experiments were in mice, and they disagree.\n\nEverything inside the body here, from the bloodstream to the 59 glowing brains, was built from scratch for this one. The families on screen are actors, free stock from Coverr and Mixkit, and the mother mouse is from a 1957 US Army film in the public domain.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC40117\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3458919/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3365532/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC11350564/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC408407/\nhttps://www.nature.com/articles/nri.2017.38\nhttps://www.scientificamerican.com/article/fetal-cells-microchimerism/\n\n#microchimerism #pregnancy #mom #biology",
  "tags": [
   "fetal microchimerism",
   "microchimerism",
@@ -90,7 +97,8 @@
   "palette": "cool window light (now), warm window light (then), deep blood reds inside; mint = the son's cells, amber = the mother's",
   "score_detail": {
    "novelty": 4
-  }
+  },
+  "craft_score": 8.9
  },
  "everyday": {
   "concept": "During pregnancy a few fetal cells cross the placenta into the mother and some stay for decades (fetal microchimerism): male fetal cells were found in a mother's blood 27 years after the birth (Bianchi 1996) and male DNA in the brains of 63 % of 59 women (Chan 2012). Maternal cells also persist in children into adulthood.",
@@ -147,6 +155,10 @@
     "q": "Are my mother's cells in my body?",
     "a": "Possibly. Maternal cells cross to the baby during pregnancy and have been found in adults (maternal microchimerism)."
    }
+  ],
+  "title_alts": [
+   "Your son's cells may still be inside you, 27 years later",
+   "6 of 8 moms still had their sons' cells in their blood"
   ]
  },
  "brand_sting": {
@@ -155,17 +167,17 @@
   "dur": 4.0
  },
  "thumbnail": {
-  "time": 5.6,
-  "zoom": 1.06,
+  "time": 1.3,
+  "zoom": 1.0,
   "focus": [
    0.5,
    0.5
   ],
   "protect": [
-   300,
-   700,
-   800,
-   1300
+   250,
+   560,
+   980,
+   1000
   ],
   "circle": false,
   "rays": false,
@@ -173,7 +185,7 @@
   "glow": "#86E8DB",
   "font": "space-grotesk",
   "tilt": 2,
-  "text_y": 230,
+  "text_y": 120,
   "band": 0,
   "lines": [
    {
@@ -212,6 +224,16 @@
   "pick": 0,
   "saturation": 1.05,
   "contrast": 1.05,
-  "design_note": "Family: real frame + thick text + one accent. Element for this topic: the Mint cell riding inside the blood vessel (the son's cell in the mother)"
+  "design_note": "Family: real frame + thick text + one accent. For this topic: the kiss above, her X-ray below, and the same mint light in both.",
+  "split": {
+   "time": 6.35,
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "zoom": 1.3,
+   "at": 1150,
+   "shift": 330
+  }
  }
 }

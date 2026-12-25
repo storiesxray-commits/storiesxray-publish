@@ -1,0 +1,67 @@
+{
+  "content_id": "xr-061",
+  "repo_id": "xr061-piece-of-you",
+  "sha256": "0461bbf39e93a916fa05a52f2ff720856c9e6cf5709d6f496b717d16060b9877",
+  "file_size_bytes": 89586020,
+  "duration_seconds": 115.8,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 60.0,
+  "video_bit_rate": 6049575,
+  "faststart": true,
+  "title_youtube": "a piece of you never left your mom. literally",
+  "description_youtube": "Eight women with sons gave blood in 1996. Six still carried male DNA, one of them 27 years after the birth. It's called fetal microchimerism.\n\nA few of a baby's cells slip through the placenta, and some stay. In 2012 a team tested the brains of 59 women: 63% had male DNA, most likely from sons.\n\nWhat those cells do in people is still unknown. The heart experiments were in mice, and they disagree.\n\nEverything inside the body here, from the bloodstream to the 59 glowing brains, was built from scratch for this one. The families on screen are actors, free stock from Coverr and Mixkit, and the mother mouse is from a 1957 US Army film in the public domain.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC40117\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3458919/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3365532/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC11350564/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC408407/\nhttps://www.nature.com/articles/nri.2017.38\nhttps://www.scientificamerican.com/article/fetal-cells-microchimerism/\n\n#microchimerism #pregnancy #mom #biology",
+  "caption_instagram": "Your mom may still have a few of your cells in her blood. And in some adults, a few of hers are still around too.\n\nWomen who'd had sons were tested years later, and six out of eight still carried them. One had given birth 27 years before.\n\nSend this to your mom without any explanation and tell us what she answers.\n\n#mom #science #pregnancy #biology",
+  "tags": [
+    "fetal microchimerism",
+    "microchimerism",
+    "baby cells in mother",
+    "fetal cells in mother's brain",
+    "male DNA in women's brains",
+    "pregnancy facts",
+    "mother and child cells",
+    "placenta",
+    "Y chromosome in women",
+    "human body explained"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Bianchi et al. 1996, PNAS: male fetal progenitor cells persist in maternal blood for as long as 27 years postpartum (6 of 8 nonpregnant women who had sons)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC40117"
+    },
+    {
+      "title": "Chan et al. 2012, PLoS ONE: male microchimerism in the human female brain (37 of 59 women, 63 %)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3458919/"
+    },
+    {
+      "title": "Kara et al. 2012: fetal cells home to the injured maternal heart in pregnant mice and become heart cells",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3365532/"
+    },
+    {
+      "title": "Newer mouse study: a detrimental role of fetal cells after heart injury",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11350564/"
+    },
+    {
+      "title": "Maloney et al. 1999: microchimerism of maternal origin persists into adult life",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC408407/"
+    },
+    {
+      "title": "Nature Reviews Immunology 2017: immunological implications of pregnancy-induced microchimerism (tolerance)",
+      "url": "https://www.nature.com/articles/nri.2017.38"
+    },
+    {
+      "title": "Scientific American: fetal cells cross the placenta",
+      "url": "https://www.scientificamerican.com/article/fetal-cells-microchimerism/"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "17:49",
+  "checks_failed": []
+}
