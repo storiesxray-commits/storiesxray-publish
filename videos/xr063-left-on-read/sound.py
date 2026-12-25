@@ -15,9 +15,11 @@ def put(x, at, g=.01, *a, **k): return _put(x, at + (LATE if at > 21.4 else 0), 
 def zaps(a, b, g=.007, step=.062): [put(bp(rng.standard_normal(int(SR * .05)), 1800, 7000)[:len(t_(.05))] * np.exp(-t_(.05) * 60), a + k * step, g + .003 * (k % 3 == 0)) for k in range(int((b - a) / step))]; put(hum(b - a), a, .005)
 def scrape(d=.35): t = t_(d); return bp(rng.standard_normal(len(t)), 240, 1700) * np.sin(np.pi * t / d) ** .7 * (.6 + .4 * np.sin(2 * np.pi * 21 * t))      # stone against stone: a guess that does not fit
 def fallin(a, g): put(whoosh(.36), a - .36, .012); put(stone(), a, g); put(grit(.6), a + .02, .018)
+def jam(a, g=.055): put(whoosh(.34), a - .34, .012); put(stone(), a, g); put(scrape(.3), a + .02, .022)      # a guess lands askew and catches
+def drop(a): put(scrape(.16), a - .03, .018); put(whoosh(.32), a, .010)
 # her phone goes down, "Seen", the dots start and stop
 put(air(2.7), 0, .010); put(cloth(.3), 0.0, .018); put(thump(120, .16), .26, .09); put(click(900, .05), .26, .05); put(pop(), .32, .030); [put(tick(k % 2 == 0), 1.32 + k * .16, .006) for k in range(5)]; put(sweep(520, 300, .2), 2.03, .008)
-put(air(2.0, .3), 2.7, .007); put(cloth(.4), 2.7, .010); fallin(3.86, .085); put(whoosh(.3), 4.56, .010)
+put(air(2.0, .3), 2.7, .007); put(wind(2.1), 2.7, .009); jam(3.80, .075); drop(4.44)
 [put(tick(k % 2 == 0), 6.08 + k * .25, .014) for k in range(6)]; put(wind(1.55), 6.05, .012)
 put(scan(.95), 7.90, .020); put(sweep(300, 760, .9), 8.6, .005); [put(tick(k % 2 == 0), 8.8 + k * .12, .003) for k in range(8)]
 [(put(glass(), a, .010), put(click(900, .04), a, .012)) for a in (10.33, 10.52, 10.76)]; put(thump(60, .4), 10.78, .06); put(wind(1.4), 10.0, .008); put(air(1.9, .3), 11.4, .008); put(cloth(.7), 11.9, .012)
@@ -35,15 +37,13 @@ put(beads(1.0, 30), 36.85, .007); put(whoosh(.5), 36.77, .010); put(thump(44, .7
 [(put(thump(58, .16), 40.65 + k * .78, .055), put(thump(50, .16), 40.83 + k * .78, .035)) for k in range(3)]; put(hum(1.6), 42.9, .004); put(thump(56, .5), 44.48, .08); put(zap(.18), 44.48, .014); zaps(44.48, 45.05, .007)
 # why: the alarm in the head, soft and round, never a siren
 def bell2(): t = t_(.55); return (np.sin(2 * np.pi * 740 * t) + .5 * np.sin(2 * np.pi * 1110 * t)) * np.exp(-t * 7.5) * np.minimum(1, t / .012)
-put(air(1.4, .3), 45.1, .008); put(cloth(.4), 45.3, .010); put(scan(.9), 46.55, .020); [put(bell2(), 47.50 + .92 * k, .010) for k in range(4)]; [put(thump(52, .3), 47.50 + .92 * k, .045) for k in range(4)]
-put(wind(2.4), 50.83, .011); [(put(whoosh(.36), a - .10, .011), put(scrape(.35), a + .20, .020)) for a in (52.26 - LATE, 53.38 - LATE)]; put(whoosh(.3), 52.92 - LATE, .009); put(scrape(.8), 53.80 - LATE, .010)
+put(wind(1.4), 45.1, .010); jam(46.98 - LATE); put(scan(.9), 46.55, .020); [put(bell2(), 47.50 + .92 * k, .010) for k in range(4)]; [put(thump(52, .3), 47.50 + .92 * k, .045) for k in range(4)]
+put(wind(2.4), 50.83, .011); jam(52.60 - LATE); drop(53.02 - LATE); jam(53.78 - LATE)
 put(sweep(300, 760, 1.0), 55.40 - LATE, .009); put(scan(1.0), 55.40 - LATE, .014); put(sweep(760, 300, .7), 56.75 - LATE, .008); put(scan(.7), 56.75 - LATE, .012); put(hum(2.0), 56.55, .003); put(scan(.35), 57.05, .016); put(pop(1200), 57.38, .022); put(scan(.35), 57.95, .016); put(pop(1400), 58.28, .022)
 # back to the phone: maybe, maybe
-put(air(4.8, .3), 58.6, .007); put(cloth(.5), 61.9, .012); put(wind(6.1), 64.84 - LATE, .011); [(put(whoosh(.36), a - .10, .011), put(scrape(.35), a + .20, .022), put(thump(54, .3), a + .40, .045)) for a in (66.34 - LATE, 67.74 - LATE, 69.14 - LATE)]; [put(whoosh(.3), a - LATE, .009) for a in (67.38, 68.66)]; put(scrape(.9), 69.95 - LATE, .010)
+put(air(4.8, .3), 58.6, .007); put(cloth(.5), 61.9, .012); put(wind(6.1), 64.84 - LATE, .011); [jam(a - LATE) for a in (66.76, 68.10, 69.60)]; drop(67.30 - LATE)
 [put(bell2(), a, .010) for a in (69.72, 70.54)]; [put(thump(52, .3), a, .045) for a in (69.72, 70.54)]
 put(wind(3.4), 71.45, .013)
-for a, o in ((72.45, 72.94), (73.70, 73.92), (74.68, None)):
-    put(whoosh(.36), a - .36, .012); put(stone(), a, .085); put(grit(.6), a + .02, .018)
-    if o: put(whoosh(.3), o, .008)
+[jam(a - LATE, .070) for a in (73.48, 74.56, 75.66)]; [drop(a - LATE) for a in (73.86, 74.96, 76.10)]
 put(cloth(.4), 75.0, .010); [put(tick(k % 2 == 0), 77.23 + k * .16, .005) for k in range(6)]; put(sweep(520, 300, .2), 78.28, .007); put(wind(1.8), 78.7, .010); put(cloth(.8), 79.2, .014)
 put(wind(3.3), 80.48, .013); put(whoosh(.6), 81.41, .020); put(stone(), 81.83, .05); put(bell(392), 82.28, .004)

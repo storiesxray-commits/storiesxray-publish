@@ -1,8 +1,8 @@
 {
  "mix": {
-  "real": 17.1,
-  "augmented": 32.4,
-  "ours": 50.5
+  "real": 13.0,
+  "augmented": 34.1,
+  "ours": 52.9
  },
  "clips": [
   {
@@ -18,18 +18,6 @@
    "why_this_part": "the hands land the phone in the first quarter second; afterwards the empty desk lets the chat act"
   },
   {
-   "name": "51395",
-   "page": "https://mixkit.co/free-stock-video/girl-using-her-cell-phone-in-her-bed-waiting-to-51395/",
-   "author": "Mixkit",
-   "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
-   "downloaded": "2026-12-24",
-   "shows": "woman lying down looking at her phone",
-   "used_for": "s03",
-   "xray": false,
-   "warnings": [],
-   "why_this_part": "eyes open on the phone, before she rolls over"
-  },
-  {
    "name": "51396",
    "page": "https://mixkit.co/free-stock-video/face-of-a-sleepy-girl-using-her-cell-phone-51396/",
    "author": "Mixkit",
@@ -40,18 +28,6 @@
    "xray": false,
    "warnings": [],
    "why_this_part": "eyes open, phone in hand, no smile"
-  },
-  {
-   "name": "51401",
-   "page": "https://mixkit.co/free-stock-video/profile-face-of-a-sleepy-girl-looking-out-the-window-51401/",
-   "author": "Mixkit",
-   "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
-   "downloaded": "2026-12-24",
-   "shows": "profile at a night window",
-   "used_for": "s05: 'But why?'",
-   "xray": false,
-   "warnings": [],
-   "why_this_part": "looking out, mouth closed, before the yawn"
   },
   {
    "name": "51402",

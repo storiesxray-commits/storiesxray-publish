@@ -97,28 +97,12 @@
    "earns_place": "the real screen on a real desk: the dots stop where you look for them every day"
   },
   {
-   "id": "s03",
-   "t0": 2.7,
-   "t1": 3.38,
-   "words": "Okay.",
-   "kind": "real",
-   "see": "her face lit by the phone in bed",
-   "sound": "see sound.py at 2.70 s",
-   "music": "slow open question in minor; it resolves on 'You don't know yet'",
-   "transition": "straight cut on the first word of the phrase",
-   "search": "done: see footage.json",
-   "fallback": "another part of the same series",
-   "role": "feeling",
-   "because": "the dots stopped, so we see who is waiting",
-   "earns_place": "her real eyes on the phone: nobody can draw that small held breath"
-  },
-  {
    "id": "g1",
-   "t0": 3.38,
+   "t0": 2.7,
    "t1": 4.8,
-   "words": "They're busy.",
+   "words": "Okay. They're busy.",
    "kind": "ours",
-   "see": "the place under her message: a guess, 'busy', drops into the reply-shaped hole and falls out again",
+   "see": "the same words and the same 'Seen' as on her phone, now on a wall; under them the empty place of the answer; a guess, 'busy', jams askew and drops through",
    "sound": "see sound.py at 3.38 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
@@ -126,7 +110,7 @@
    "fallback": "none",
    "bank_area": 0,
    "role": "shows_consequence",
-   "because": "she makes up the first answer herself and the hole where it should be appears"
+   "because": "the dots stopped: we go into the space under her message, where the answer should be"
   },
   {
    "id": "s04",
@@ -150,7 +134,7 @@
    "t1": 7.6,
    "words": "Minutes pass.",
    "kind": "ours",
-   "see": "the hole stays empty while the lamp crosses it like hours; the shadow of her message swings",
+   "see": "the hole stays empty while 'Seen 1 min ago' becomes 48 and the lamp crosses like hours",
    "sound": "see sound.py at 6.05 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
@@ -245,8 +229,8 @@
    "t0": 17.8,
    "t1": 19.2,
    "words": "In one study, people",
-   "kind": "real",
-   "see": "a volunteer watches, face lit by a screen",
+   "kind": "augmented",
+   "see": "the volunteer in front of the study's screen, six rocks on it",
    "sound": "see sound.py at 17.80 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
@@ -254,7 +238,7 @@
    "fallback": "another part of the same series",
    "role": "opens_question",
    "because": "she asks for proof, so we go to somebody who took part",
-   "earns_place": "a real volunteer: the study was done on people"
+   "earns_place": "a real person whose face is lit by the test he is doing"
   },
   {
    "id": "screen",
@@ -433,20 +417,20 @@
    "earns_place": "the same real hand as before, so the comparison is fair"
   },
   {
-   "id": "s05",
+   "id": "g8",
    "t0": 46.437,
    "t1": 47.837,
    "words": "But why?",
-   "kind": "real",
-   "see": "her profile at the night window",
+   "kind": "ours",
+   "see": "the word 'why?' falls into the hole and jams too: a question nothing closes",
    "sound": "see sound.py at 46.44 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
-   "search": "done: see footage.json",
-   "fallback": "another part of the same series",
+   "search": "none: built by us",
+   "fallback": "none",
    "role": "opens_question",
-   "because": "it is proven, so she asks why",
-   "earns_place": "her real profile keeps the question hers and not a lecture's"
+   "because": "it is proven, and she is left with a new hole",
+   "bank_area": 0
   },
   {
    "id": "alarm",
@@ -486,7 +470,7 @@
    "t1": 54.587,
    "words": "while there's still something to figure out.",
    "kind": "ours",
-   "see": "two more guesses, 'asleep?' and 'mad at me?', come down and stop half way: nothing fits",
+   "see": "two more guesses, 'asleep?' and 'mad at me?', jam askew: nothing fits",
    "sound": "see sound.py at 52.16 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
@@ -563,10 +547,10 @@
   {
    "id": "g6",
    "t0": 64.837,
-   "t1": 71.007,
-   "words": "They saw it. Maybe it's fine. Maybe it's over. That's your 50-50.",
+   "t1": 68.587,
+   "words": "They saw it. Maybe it's fine. Maybe it's over.",
    "kind": "ours",
-   "see": "her message, and the camera comes down to the hole that is still empty; 'fine' does not fit, 'over' does not fit, 'fine|over' stays trembling half way",
+   "see": "her message, 'Seen', and the hole that is still empty; 'fine' jams and drops, 'over' jams",
    "sound": "see sound.py at 64.84 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
@@ -575,6 +559,22 @@
    "bank_area": 0,
    "role": "answers",
    "because": "inside the message again: the hole is the half-open rock, 'fine' or 'over', and nothing fits"
+  },
+  {
+   "id": "g7",
+   "t0": 68.587,
+   "t1": 71.007,
+   "words": "That's your 50-50.",
+   "kind": "ours",
+   "see": "from the side: one stone that says 'fine | over' stays jammed half way",
+   "sound": "see sound.py at 64.84 s",
+   "music": "slow open question in minor; it resolves on 'You don't know yet'",
+   "transition": "straight cut on the first word of the phrase",
+   "search": "none: built by us",
+   "fallback": "none",
+   "bank_area": 0,
+   "role": "answers",
+   "because": "both guesses are possible at once, like the half-open rock"
   },
   {
    "id": "alarm2",
@@ -598,7 +598,7 @@
    "t1": 76.237,
    "words": "and your brain fills the silence with guesses.",
    "kind": "ours",
-   "see": "her message on a wall; stones fall into the gap under it: too much? wrong person? it's over",
+   "see": "too much? wrong person? it's over: the guesses jam and drop, one after another",
    "sound": "see sound.py at 73.04 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
@@ -674,9 +674,9 @@
   }
  ],
  "mix": {
-  "real": 17.1,
-  "augmented": 32.4,
-  "ours": 50.5
+  "real": 13.0,
+  "augmented": 34.1,
+  "ours": 52.9
  },
  "attacks": [
   {
@@ -724,11 +724,11 @@
  "adaptation": "24/12, after the owner watched the first cut ('que se entienda mucho mejor... a veces las voces no coinciden con lo que se ve'): one phone and one point of view (hers), the experiment told step by step, the reason why it happens, and every phrase shows literally what it says. Wording checked against the paper: the most extreme odds were 90/10, so the script says 'almost certain'.",
  "visual_idea": {
   "image": "the reply-shaped hole under her message",
-  "why_it_explains": "what hurts is not a bad answer but an empty place that nothing closes: a clear no fits and ends it, a guess never fits",
+  "why_it_explains": "what hurts is not a bad answer but an empty place that nothing closes: a clear no fits flush, every guess jams askew",
   "stages": [
    {
     "shot": "g1",
-    "state": "a first guess drops in and falls out"
+    "state": "a first guess jams askew and drops through"
    },
    {
     "shot": "g2",

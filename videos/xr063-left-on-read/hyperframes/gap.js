@@ -8,7 +8,7 @@ in vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }`;
 precision highp float;
 #define AA __AA__
 out vec4 O;
-uniform vec2 R; uniform vec3 CAM, AIM; uniform float FOV, SLAB, DUST, T, WARM; uniform vec3 LK; uniform sampler2D TX;      // TX: r = sentence, g = 'No.' height, b = 'No.' soft
+uniform vec2 R; uniform vec3 CAM, AIM; uniform float FOV, SLAB, DUST, T, WARM, TILT; uniform vec3 LK; uniform sampler2D TX;      // TX: r = sentence, g = 'No.' height, b = 'No.' soft
 const vec3 MINT=vec3(.24,.80,.70);
 float h1(vec3 p){ p=fract(p*.3183099+vec3(.71,.113,.419)); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 float n3(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*f*(f*(f*6.-15.)+10.); return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z); }
@@ -21,11 +21,12 @@ float slot(vec3 p){ return rbox(p-vec3(0.,-.55,-1.0),vec3(1.38,.625,2.6),.07); }
 float shaft(vec3 p){ return rbox(p-vec3(0.,1.0,-1.66),vec3(1.38,6.5,1.55),.07); }
 float wall(vec3 p,int o){ float d=p.z; float w=max(d,-min(slot(p),shaft(p))); if(o>3&&abs(w)<.05) w+=.010*(fbm(p*vec3(1.6,1.6,1.),o)-.5)+.0010*n3(p*60.); return w; }
 vec2 uvS(vec3 p){ return vec2((p.x/1.33+1.)*.5,(p.y/.60+1.)*.25+.0); }
-float stone(vec3 p,int o){ vec3 q=p-SC-vec3(0.,SLAB,0.); float d=rbox(q,SB,.055); if(abs(d)<.08){ d+=.030*(fbm(q*vec3(2.6,3.4,2.6)+4.,o)-.5); if(o>3&&q.z>.30){ float e=texture(TX,uvS(q)).b; d+=.050*smoothstep(.15,.85,e); } } return d; }
+vec3 loc(vec3 p){ vec3 q=p-SC-vec3(0.,SLAB,0.); float c=cos(TILT),n=sin(TILT); return vec3(c*q.x+n*q.y,-n*q.x+c*q.y,q.z); }   // the stone's own frame: a guess jams a few degrees askew
+float stone(vec3 p,int o){ vec3 q=loc(p); float d=rbox(q,SB,.055); if(abs(d)<.08){ d+=.034*(fbm(q*vec3(2.6,3.4,2.6)+4.,o)-.5)+(o>5?.012*(fbm(q*17.,3)-.5):0.); if(o>3&&q.z>.30){ float e=texture(TX,uvS(q)).b; d+=.050*smoothstep(.15,.85,e); } } return d; }
 float glass(vec3 p){ return rbox(p-GC,GB,.17); }
 float solid(vec3 p,int o,out int m){ float a=wall(p,o),b=stone(p,o); m=a<b?0:1; return min(a,b); }
 float shadow(vec3 o,vec3 l,float mx){ float t=.02,r=1.; int m; for(int i=0;i<40;i++){ float h=min(solid(o+l*t,2,m),glass(o+l*t)+.02); r=min(r,7.*h/t); t+=clamp(h,.015,.25); if(r<.005||t>mx)break; } r=clamp(r,0.,1.); return r*r*(3.-2.*r); }
-vec3 shade(vec3 p,vec3 n,vec3 rd,int m){ vec3 al; float gl=.10; if(m==0){ float f=fbm(p*vec3(3.,3.,2.),5); al=mix(vec3(.030,.040,.052),vec3(.062,.078,.095),f); gl=.16; } else { vec3 q=p-vec3(0.,SLAB,0.); float f=fbm(q*4.+2.,6),g=fbm(q*21.,3); al=mix(vec3(.21,.185,.165),vec3(.46,.42,.37),smoothstep(.3,.7,f))*(.65+.7*g); vec3 s=q-SC; if(s.z>.30) al=mix(al,vec3(.86,.80,.68),smoothstep(.45,.62,texture(TX,uvS(s)).g)*.92); }
+vec3 shade(vec3 p,vec3 n,vec3 rd,int m){ vec3 al; float gl=.10; if(m==0){ float f=fbm(p*vec3(3.,3.,2.),5); al=mix(vec3(.030,.040,.052),vec3(.062,.078,.095),f); gl=.16; } else { vec3 s=loc(p),q=s+SC; float f=fbm(q*4.+2.,6),g=fbm(q*26.,4),st=fbm(vec3(q.x*1.6,q.y*6.,q.z*1.6)+3.,5),cr=abs(n3(q*vec3(2.1,3.4,2.1)+1.9*vec3(fbm(q*5.,4)))-.5); al=mix(vec3(.225,.185,.15),vec3(.50,.43,.35),smoothstep(.38,.62,f*.72+st*.28)); al*=.48+1.05*g; al*=1.-.70*exp(-cr*70.)*smoothstep(.46,.60,n3(q*2.3+7.)); al*=.80+.42*n3(q*74.)*n3(q*41.+5.)*1.6; if(s.z>.30) al=mix(al,vec3(.86,.80,.68),smoothstep(.45,.62,texture(TX,uvS(s)).g)*.92); }
   vec3 L=LK-p; float ld=length(L); L/=ld; float k=max(dot(n,L),0.)*shadow(p+n*.01,L,ld)*15./(ld*ld); vec3 c=al*vec3(1.,.70,.44)*k*1.9*WARM; vec3 hv=normalize(L-rd); c+=vec3(1.,.72,.45)*gl*pow(max(dot(n,hv),0.),30.)*k;
   { vec3 g=vec3(clamp(p.x,GC.x-1.12,GC.x+1.12),GC.y-.26,GC.z)-p; float gd=length(g); vec3 u=g/gd; c+=al*MINT*max(dot(n,u)*.75+.25,0.)*1.25/(gd*gd+.16); c+=MINT*gl*pow(max(dot(n,normalize(u-rd)),0.),18.)*.40/(gd*gd+.3); }                          // the sentence is a lamp
   int j; float ao=0.,s=1.; for(int i=1;i<6;i++){ float h=.03*float(i*i)*.6; ao+=(h-min(solid(p+n*h,3,j),1.))*s; s*=.6; } c*=clamp(1.-2.1*ao,.03,1.); c+=al*vec3(.10,.14,.22)*.10; float dk=smoothstep(-.35,-2.3,p.z); return c*(1.-.985*dk); }
@@ -39,7 +40,7 @@ vec3 render(vec3 ro,vec3 rd,vec2 fc){ float t=0.; int m; bool g=false; vec3 p; f
   // frosted glass: its own light, thicker = deeper colour, letters sit 6 cm inside
   vec3 lp=p+r2*clamp((p.z-(GC.z+.08))/max(-r2.z,.08),0.,.4); vec2 uv=vec2((lp.x-GC.x)/1.30*.5+.5,.5+((lp.y-GC.y)/.36*.5+.5)*.5); float tx=(abs(lp.x-GC.x)<1.3&&abs(lp.y-GC.y)<.36)?texture(TX,uv).r:0.;
   vec3 body=MINT*(.085+.40*exp(-pow((p.y-GC.y+.34)/.20,2.))+.10*exp(-pow((p.y-GC.y-.34)/.08,2.))+.05*n3(p*vec3(3.,9.,3.))); vec3 c=mix(trace(q,normalize(r2+.05*vec3(n3(q*40.)-.5,n3(q*41.+3.)-.5,0.)),.03,60)*vec3(.35,.95,.85),body,.72); c=mix(c,vec3(.93,1.,.97)*1.25,tx*.97);
-  vec3 L=normalize(LK-p); c+=vec3(1.,.80,.58)*pow(max(dot(n,normalize(L-rd)),0.),90.)*.85+fr*vec3(.10,.17,.22)+MINT*fr*.8; float ed=1.-abs(n.z); c+=MINT*.42*pow(ed,1.6); return c+dust(ro,rd,fc); }
+  vec3 L=normalize(LK-p); c+=vec3(1.,.80,.58)*pow(max(dot(n,normalize(L-rd)),0.),90.)*.80*smoothstep(.03,.30,1.-abs(n.z))+fr*vec3(.10,.17,.22)+MINT*fr*.8; float ed=1.-abs(n.z); c+=MINT*.42*pow(ed,1.6); return c+dust(ro,rd,fc); }
 void main(){ vec3 acc=vec3(0.); vec3 w=normalize(AIM-CAM),u=normalize(cross(w,vec3(0,1,0))),v=cross(u,w); float f=1./tan(FOV*.5); for(int s=0;s<AA*AA;s++){ vec2 o=(vec2(s%AA,s/AA)+.5)/float(AA); vec2 px=gl_FragCoord.xy-.5+o; vec2 q=(2.*px-R)/R.y; acc+=aces(render(CAM,normalize(q.x*u+q.y*v+f*w),px)*1.05); } O=vec4(pow(acc/float(AA*AA),vec3(1./2.2)),1.); }`;
   let gl, pr, U = {}, W, H;
   const cache = {};
@@ -53,12 +54,12 @@ void main(){ vec3 acc=vec3(0.); vec3 w=normalize(AIM-CAM),u=normalize(cross(w,ve
       W = cv.width; H = cv.height; gl = cv.getContext("webgl2", { preserveDrawingBuffer: true, antialias: false }); pr = gl.createProgram();
       for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS.replace("__AA__", aa)]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(pr, h); }
       gl.linkProgram(pr); gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      const a = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); for (const n of ["R", "CAM", "AIM", "FOV", "SLAB", "DUST", "T", "WARM", "LK"]) U[n] = gl.getUniformLocation(pr, n);
+      const a = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); for (const n of ["R", "CAM", "AIM", "FOV", "SLAB", "DUST", "T", "WARM", "LK", "TILT"]) U[n] = gl.getUniformLocation(pr, n);
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1024, 1024, 0, gl.RGBA, gl.UNSIGNED_BYTE, sheet("Are we okay?", "No.")); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
     },
     draw(o) {
       const key = (o.msg || "Are we okay?") + "|" + (o.say || "No.") + (o.low ? "low" : ""); if (GAP.key !== key) { GAP.key = key; cache[key] = cache[key] || sheet(o.msg || "Are we okay?", o.say || "No.", o.low); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1024, 1024, 0, gl.RGBA, gl.UNSIGNED_BYTE, cache[key]); }
-      gl.viewport(0, 0, W, H); gl.uniform2f(U.R, W, H); gl.uniform3f(U.CAM, ...o.cam); gl.uniform3f(U.AIM, ...o.aim); gl.uniform1f(U.FOV, o.fov || .7); gl.uniform1f(U.SLAB, o.slab); gl.uniform1f(U.DUST, o.dust); gl.uniform1f(U.T, o.t); gl.uniform1f(U.WARM, o.warm ?? 1); gl.uniform3f(U.LK, ...(o.lk || [-2.9, 2.6, 3.6]));   // the lamp can travel: hours passing
+      gl.viewport(0, 0, W, H); gl.uniform2f(U.R, W, H); gl.uniform3f(U.CAM, ...o.cam); gl.uniform3f(U.AIM, ...o.aim); gl.uniform1f(U.FOV, o.fov || .7); gl.uniform1f(U.SLAB, o.slab); gl.uniform1f(U.DUST, o.dust); gl.uniform1f(U.T, o.t); gl.uniform1f(U.WARM, o.warm ?? 1); gl.uniform1f(U.TILT, o.tilt || 0); gl.uniform3f(U.LK, ...(o.lk || [-2.9, 2.6, 3.6]));   // the lamp can travel: hours passing
       gl.enable(gl.SCISSOR_TEST); const n = 120; for (let y = 0; y < H; y += n) { gl.scissor(0, y, W, n); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish(); } gl.disable(gl.SCISSOR_TEST);
     },
     /* s09, film clock: free fall (0.42 s) that lands on 'no' (14.25), one small bounce of 2 cm */
