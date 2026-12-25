@@ -1322,7 +1322,9 @@
    "verification": "pendiente",
    "sources_checked": [],
    "note": "Aprobado por el dueño 23/12/2026: miedo o angustia cotidiana muy de adentro + algo que la gente no sabe. Verificar estudios antes del guion.",
-   "status": "todo",
+   "status": "claimed",
+   "claimed_by": "xr073",
+   "claimed_at": "2026-12-25T10:50:00-03:00",
    "novelty": 4,
    "added_by": "dueño 23/12/2026"
   },
