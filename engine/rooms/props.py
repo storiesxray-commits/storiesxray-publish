@@ -53,8 +53,8 @@ def leafbsdf(seed=1):
     r=np.random.default_rng(seed);c=np.zeros((32,32,3));g=r.random((32,32,1));c=np.array([.055,.155,.028])*(1-g)+np.array([.16,.30,.055])*g;c=np.where(r.random((32,32,1))>.96,np.array([.35,.33,.09]),c);t=bmp(c**(1/2.2)*255);t['filter_type']='nearest';t2=dict(t)
     return {'type':'twosided','bsdf':{'type':'roughplastic','diffuse_reflectance':t,'alpha':.25}}
 HH=2.25
-def hedge(build=True,phase=0.):
-    S=Scene();floor_(S,pbr('gravel_floor_03',.7,tint=(1.5,1.4,1.25)));r=np.random.default_rng(5);core=flat([.012,.03,.008],.9);P=[];N=[]
+def hedge(build=True,phase=0.,bare=False):
+    S=Scene();floor_(S,pbr('gravel_floor_03',.7,tint=(1.5,1.4,1.25)));r=np.random.default_rng(5);core=flat([.05,.13,.025] if bare else [.012,.03,.008],.9);P=[];N=[]
     T_=.75
     for p,q,n in walls():
         L=np.linalg.norm(q-p);u=(q-p)/L;a=p;b=q-n*T_;e=u*T_*.0;S.add(box((min(a[0],b[0]),0,min(a[1],b[1])),(max(a[0],b[0]),HH-.04,max(a[1],b[1])),core))
@@ -72,7 +72,8 @@ def hedge(build=True,phase=0.):
         S0,S1=-e0,L+e1
         k=int((S1-S0)*HH*1900);s=S0+r2.random(k)*(S1-S0);y=r2.random(k)**.85*HH;c=p+u*s[:,None]-n*(T_+.01+.06*r2.random(k)+.04*np.sin(s*2.3+y*2))[:,None];P.append(np.stack([c[:,0],y,c[:,1]],1));N.append(np.tile([-n[0],.35,-n[1]],(k,1)))
         k=int((S1-S0)*OV*2*3200);s=S0+r2.random(k)*(S1-S0);w=r2.random(k)*OV;sd=r2.random(k)<.5;w=np.where(sd,-w,T_-.05+w);c=p+u*s[:,None]-n*w[:,None];P.append(np.stack([c[:,0],HH-.05-.5*np.abs(np.where(sd,w,w-T_))+r2.random(k)*.08,c[:,1]],1));N.append(np.stack([np.where(sd,n[0],-n[0])*.7,np.ones(k),np.where(sd,n[1],-n[1])*.7],1))
-    P=np.concatenate(P);N=np.concatenate(N);P=P+(np.sin(P[:,[2]]*3+P[:,[1]]*2+phase)*[.006,.003,.004]);V,F,uv=leaves(P,N,.034,3);S.add(mesh(V,F,uv,leafbsdf()))
+    if not bare:
+        P=np.concatenate(P);N=np.concatenate(N);P=P+(np.sin(P[:,[2]]*3+P[:,[1]]*2+phase)*[.006,.003,.004]);V,F,uv=leaves(P,N,.034,3);S.add(mesh(V,F,uv,leafbsdf()))
     S.add(quad((3,-.03,4.6),(30,0,0),(0,0,-30),pbr('leafy_grass',.42,tint=(.24,.46,.17))))
     S.sky=[.7,.9,1.25];S.ex=({'sky':{'type':'envmap','filename':P0+'sky.hdr','scale':.9,'to_world':T().rotate([0,1,0],60)},'sun':{'type':'directional','direction':[-.55,-1,.35],'irradiance':{'type':'rgb','value':[9,7.9,6.1]}}})
     return S.build(S.ex) if build else S
@@ -145,9 +146,9 @@ def coinpose(t,tf):
     if u>0:v=min(u,1);ph+=w*1.05*(v+1.6*v**3)
     c,s=math.cos(tilt),math.sin(tilt);X=np.array([[1,0,0],[0,c,-s],[0,s,c]]);Y=np.array([[math.cos(ph),0,math.sin(ph)],[0,1,0],[-math.sin(ph),0,math.cos(ph)]]);A=Y@X
     M=np.eye(4);M[:3,:3]=A*3.2;M[:3,3]=[0,R*abs(s)+th/2*abs(c),0];return M
-def coin(tf=2.1):
+def coin(tf=2.1,bare=False):
     """the junction again, very low; the coin is on a flat stone (drawn 3.2 x real size, like a macro lens)"""
-    S=hedge.__wrapped__() if hasattr(hedge,'__wrapped__') else hedge(build=False);o=np.array([6,0.,11.9])
+    S=hedge.__wrapped__() if hasattr(hedge,'__wrapped__') else hedge(build=False,bare=bare);o=np.array([6,0.,11.9])
     S.add(box(o-[.17,.0,.15],o+[.17,.035,.17],pbr('stone_tile_wall',3.,tint=(1.1,1.1,1.05))));A=np.eye(4);A[:3,3]=o+[0,.035,0]
     if tf is None:return S.build(S.ex)
     S.m,f=coinmesh(S,A@coinpose(0,tf));S.coin=lambda t:setmesh(S,S.m,f(A@coinpose(t,tf)));S.o=S.o;S.c=o;return S.build(S.ex)

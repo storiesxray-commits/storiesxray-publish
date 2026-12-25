@@ -251,7 +251,7 @@ def s29(t,D,e):
     gl=cv2.resize(cv2.GaussianBlur(cv2.resize(add,(270,480)),(0,0),9),(W,H));return f+add+gl*.7+ramp(v)
 def s30(t,D,e):return rf('s30',t*30*min(1,48/(D*30))).astype('f4')
 def s31(t,D,e):
-    land=2.2;g=e(TM[23][2][-1][1])+.25;return at('G1',min(max(round((t-g+land)*30),16),95))
+    land=2.2;g=e(TM[23][2][-1][1])+.25;return push(at('G1',min(max(round((t-g+land)*30),16),95)),1.0+.045*t/D,430,1060)
 def s32(t,D,e):
     c=e(w(24,"can't"));k=1-ss(c-.1,c+.75,t);lag=round(13*k);o=1-ss(c+.75,c+1.15,t);i=t*30
     return rf('s32',i).astype('f4') if o<=0 else twin('s32',i,lag,scaleat(1-.10*k,150*k,540,1500),o,k>.05) if k>.03 else rf('s32',i).astype('f4')*(1-.3*o*mk('s32',i)[...,None])+ghost(rf('s32',i),mk('s32',i))*o*.8
