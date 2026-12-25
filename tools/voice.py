@@ -222,6 +222,19 @@ def multi():
                 g["words"] = [dict(w=w["w"], s=(w["s"] - L if w["s"] >= c else w["s"]), e=(w["e"] - L if w["e"] > c + L else (c if w["e"] > c else w["e"]))) for w in g["words"]]
             g["seg"] = x
             g["trail"] = max(0.0, len(x) / sr - g["words"][-1]["e"])
+    # optional "add_pause" (xr067): {"line": {"word": seconds}} opens real silence after that word (both counted from 1), cut at the quietest instant of the gap.
+    # Slower film without touching the voice itself: no stretching, no new take.
+    for li, ps in (cfg.get("add_pause") or {}).items():
+        g = segs[int(li) - 1]; fr = int(0.005 * sr)
+        for wk, add in sorted(((int(k), float(v)) for k, v in ps.items()), reverse=True):
+            x = g["seg"]; wa, wb = g["words"][wk - 1], g["words"][wk]; lo = int((wa["s"] + .6 * (wa["e"] - wa["s"])) * sr); hi = max(int(wb["s"] * sr), lo + 4 * fr)
+            en = [np.mean(x[j:j + fr] ** 2) for j in range(lo, hi - fr, fr)]; c = lo + int(np.argmin(en)) * fr + fr // 2
+            db_ = 10 * np.log10(np.mean(x[max(c - fr // 2, 0):c + fr // 2] ** 2) + 1e-12)
+            if db_ > -38: print(f"add_pause line {li} word {wk}: no silence there ({db_:.0f} dB), skipped"); continue
+            fz = int(.008 * sr); z = c + int(add * sr); y = np.concatenate([x[:c], np.zeros(z - c, np.float32), x[c:]]).astype(np.float32); y[c - fz:c] *= np.linspace(1, 0, fz); y[z:z + fz] *= np.linspace(0, 1, fz); g["seg"] = y
+            for q, w in enumerate(g["words"]):
+                if q >= wk: w["s"] += add; w["e"] += add
+                elif w["e"] > c / sr: w["e"] = c / sr
     out = [np.zeros(int(sr * 0.03), dtype=np.float32)]; t = 0.03; meta = []; seams = []
     keepS = [i for i in range(len(S)) if not (len(S[i]) > 3 and S[i][3] == "drop")]   # 4th item "drop": spoken in the take, left out of the film (xr063: a line replaced without re-recording the rest)
     S[:] = [S[i] for i in keepS]; segs = {k: segs[i] for k, i in enumerate(keepS)}; n = len(S)

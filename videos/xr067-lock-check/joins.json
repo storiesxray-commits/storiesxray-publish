@@ -1,0 +1,95 @@
+{
+ "spine": {
+  "person": "",
+  "place": "",
+  "series": "",
+  "share": null
+ },
+ "joins": [
+  {
+   "at": 10.34,
+   "from": "s01",
+   "to": "s02",
+   "link": "",
+   "carries": "",
+   "score": null
+  },
+  {
+   "at": 18.03,
+   "from": "s02",
+   "to": "s03",
+   "link": "",
+   "carries": "",
+   "score": null
+  },
+  {
+   "at": 21.07,
+   "from": "s03",
+   "to": "s04",
+   "link": "",
+   "carries": "",
+   "score": null
+  },
+  {
+   "at": 25.32,
+   "from": "s04",
+   "to": "s05",
+   "link": "",
+   "carries": "",
+   "score": null
+  },
+  {
+   "at": 30.75,
+   "from": "s05",
+   "to": "s06",
+   "link": "",
+   "carries": "",
+   "score": null
+  },
+  {
+   "at": 35.78,
+   "from": "s06",
+   "to": "s07",
+   "link": "",
+   "carries": "",
+   "score": null
+  },
+  {
+   "at": 41.2,
+   "from": "s07",
+   "to": "s08",
+   "link": "",
+   "carries": "",
+   "score": null
+  },
+  {
+   "at": 50.07,
+   "from": "s08",
+   "to": "s09",
+   "link": "",
+   "carries": "",
+   "score": null
+  },
+  {
+   "at": 53.23,
+   "from": "s09",
+   "to": "s10",
+   "link": "",
+   "carries": "",
+   "score": null
+  },
+  {
+   "at": 57.15,
+   "from": "s10",
+   "to": "s11",
+   "link": "",
+   "carries": "",
+   "score": null
+  }
+ ],
+ "one_film": {
+  "score": null,
+  "by": "",
+  "note": ""
+ }
+}

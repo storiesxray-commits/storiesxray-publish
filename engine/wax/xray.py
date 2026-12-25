@@ -64,7 +64,7 @@ def dist():
     if _dist is None:
         m = (cv2.GaussianBlur((x.under() > .02).astype(np.float32), (0, 0), 1.5) > .5).astype(np.uint8); _dist = (cv2.distanceTransform(1 - m, cv2.DIST_L2, cv2.DIST_MASK_PRECISE) - cv2.distanceTransform(m, cv2.DIST_L2, cv2.DIST_MASK_PRECISE)) / x.PX
     return _dist
-def on_wax(o, cam, tgt, prints, line=None, grow=0., alpha=1., wd=.028, fov=.80):
+def on_wax(o, cam, tgt, prints, line=None, grow=0., alpha=1., wd=.028, fov=.80, low=None):
     """prints = [(dx, dy, rot, strength)]: the outline of each press. line = height of the scan (above it is lit); grow = the outline opens like a voice"""
     if alpha <= 0: return o
     ht, w = o.shape[:2]; Hm = homog(cam, tgt, fov, w, ht, .06); tot = np.zeros((x.H, x.W), np.float32); Y = (np.arange(x.H, dtype=np.float32) / (x.H - 1) * 2 - 1)[:, None] * x.EY
@@ -74,4 +74,25 @@ def on_wax(o, cam, tgt, prints, line=None, grow=0., alpha=1., wd=.028, fov=.80):
         g = d - grow; tot = np.maximum(tot, s * (np.exp(-(g / wd) ** 2) + .22 * np.exp(-(g / (wd * 5)) ** 2)))
     if line is not None: tot = tot * np.clip((Y - line) / .1, 0, 1); tot = np.maximum(tot, np.exp(-((Y - line) / .035) ** 2) + .25 * np.exp(-((Y - line) / .25) ** 2))
     A = np.array([[2 * x.EX / (x.W - 1), 0, -x.EX], [0, 2 * x.EY / (x.H - 1), -x.EY], [0, 0, 1]]); a = np.clip(cv2.warpPerspective(tot, Hm @ A, (w, ht), flags=cv2.INTER_LINEAR), 0, 1.2) * alpha
+    if low: a = a * np.clip((low + .05 - np.arange(ht) / ht) / .06, 0, 1)[:, None]      # clear of the captions
     return _add(o, np.float32([.16, 1.05, .84]), a, np.clip(a * 1.1, 0, .92))
+
+def ring(o, cam, tgt, grow, alpha, fov=.98):
+    """the voice opens from the edge of the keyhole over the brass"""
+    ht, w = o.shape[:2]; X, Y = np.meshgrid(np.arange(TW) / R0 - HX, Y1 - np.arange(TH) / R0); g = hole2(X, Y) - grow; m = (np.exp(-(g / .045) ** 2) + .25 * np.exp(-(g / .22) ** 2)).astype(np.float32)
+    a = np.clip(cv2.warpPerspective(m, homog(cam, tgt, fov, w, ht, 0.) @ np.array([[1 / R0, 0, -HX], [0, -1 / R0, Y1], [0, 0, 1]]), (w, ht), flags=cv2.INTER_LINEAR), 0, 1.2) * alpha
+    return _add(o, np.float32([.16, 1.05, .84]), a, np.clip(a, 0, .9))
+def tally(o, cam, tgt, marks, mint=0., y0=3.36, y1=3.92, fov=.98):
+    """marks scratched in the brass above the keyhole, five and five: marks[i] = 0..1 how much of it is there; the first one can glow mint"""
+    if not any(m > 0 for m in marks): return o
+    ht, w = o.shape[:2]; r = R0 * 2; D = np.zeros((int(1.2 * r), int(5.2 * r)), np.uint8); G = np.zeros_like(D); oy = y1 + .3; R_ = np.random.default_rng(4)
+    for i, m in enumerate(marks):
+        g, k = divmod(i, 5); x0 = -2.02 + 1.07 * g; j = R_.normal(0, .018, 4)
+        a, b = ((x0 + .17 * k + j[0], y1 + j[1]), (x0 + .17 * k + .02 + j[2], y0 + j[3])) if k < 4 else ((x0 - .12, y0 + .10 + j[1]), (x0 + .66, y1 - .10 + j[3]))
+        if m <= 0: continue
+        e = (a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m); q = [tuple(int(v * 16) for v in ((p[0] + 2.6) * r, (oy - p[1]) * r)) for p in (a, e)]; cv2.line(D, q[0], q[1], 255, 9, cv2.LINE_AA, 4)
+        if i == 0 and mint: cv2.line(G, q[0], q[1], 255, 9, cv2.LINE_AA, 4)
+    M = homog(cam, tgt, fov, w, ht, 0.) @ np.array([[1 / r, 0, -2.6], [0, -1 / r, oy], [0, 0, 1]]); f = lambda im, dx=0, dy=0, s=0: cv2.warpPerspective(cv2.GaussianBlur(np.roll(im, (dy, dx), (0, 1)), (0, 0), s) if s else np.roll(im, (dy, dx), (0, 1)), M, (w, ht), flags=cv2.INTER_AREA).astype(np.float32) / 255
+    d, hi = f(D), np.clip(f(D, 5, 6, 1.5) - f(D), 0, 1); o *= (1 - .80 * d)[..., None]; o += np.float32([.95, .66, .34]) * (hi * .55)[..., None] + np.float32([.42, .28, .13]) * (f(D, -2, -2, 2.) * d * .5)[..., None]
+    if mint: g_ = f(G) + .5 * f(G, 0, 0, 16.); o += np.float32([.30, 1.25, 1.0]) * (g_ * mint)[..., None]
+    return o

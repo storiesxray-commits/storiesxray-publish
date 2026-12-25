@@ -75,10 +75,11 @@ static inline float hole2(float x,float y){float a=sqrtf(x*x+(y-1.05f)*(y-1.05f)
 static inline float smax(float a,float b,float k){return -smin(-a,-b,k);}
 static float plate(V p){float h=hole2(p.x,p.y);float a=smax(-h,fabsf(p.z+1.1f)-1.1f,.16f);float lip=smax(-(h-.02f),mx(h-.50f,fabsf(p.z)-.20f),.07f);float gr=fabsf(h-.86f)-.035f+mx(0,-(p.y+.5f))*.05f;   /* the engraved line dies out before the captions */return mx(smin(a,lip,.05f),-mx(gr,-(p.z+.05f)));}
 static float khk(V p){if(!HKK)return 9;float X=p.x,Y=p.y-KYO;float c=cosf(KA),s=sinf(KA);float lx=-(c*Y+s*X),lz=c*X-s*Y,ly=-(p.z-KZ)-5.6f;   // tip (local y=-5.6) at world z=KZ
- float bd=sqrtf(X*X+Y*Y)-2.7f;if(bd>.5f)return bd;return mx(key_sdf(lx,ly,lz),mn(hole2(p.x,p.y),p.z+.30f));}   // turned, the bit is hidden inside the brass
+ float bd=sqrtf(X*X+Y*Y)-2.7f;if(bd>.5f)return bd;return mx(mx(key_sdf(lx,ly,lz),ly-1.6f),mn(hole2(p.x,p.y),p.z+.30f));}   // turned, the bit is hidden inside the brass
 static inline float mapk(V p,int*w){float a=plate(p),b=khk(p);if(w)*w=b<a;return mn(a,b);}
 static V nk(V p){float e=.004f,b=mapk(p,0);return nrm(v(mapk(add(p,v(e,0,0)),0)-b,mapk(add(p,v(0,e,0)),0)-b,mapk(add(p,v(0,0,e)),0)-b));}
-static int trk(V o,V d,float tm,int st,float*T,int*w){float t=.01f;for(int k=0;k<st;k++){V p=add(o,mul(d,t));if(p.z<VZ)return 0;float e=mapk(p,w);if(e<.0018f){*T=t;return 1;}t+=e*.92f;if(t>tm)return 0;}*T=t;return 0;}
+static float*ALP;void setalpha(float*a){ALP=a;}   // how much of each pixel looks straight out through the hole
+static int trk(V o,V d,float tm,int st,float*T,int*w){float t=.01f;for(int k=0;k<st;k++){V p=add(o,mul(d,t));if(p.z<(HKK?-16.f:VZ))return 0;float e=mapk(p,w);if(e<.0018f){*T=t;return 1;}t+=e*.92f;if(t>tm)return 0;}*T=t;return 0;}
 static V away(V o,V d,int m){if(d.z<-.02f){float t=(VZ-o.z)/d.z;return vid(m,o.x+d.x*t,o.y+d.y*t);}float u=.5f+.5f*d.y;float b=sst(.72f,.95f,dot(d,nrm(v(-.55f,.62f,.55f)))),c=sst(.80f,.97f,dot(d,nrm(v(.75f,-.1f,.62f))));return add(mul(v(.022f,.022f,.025f),.4f+u),add(mul(v(.36f,.27f,.17f),b),mul(v(.07f,.13f,.14f),c)));}   // out through the hole, or back into the dark lock
 static V brass(V p,V n,V d,unsigned*s,int isk,int depth){
  float sc=nz(p.x*7,p.y*7+p.z*3),br=nz(p.x*1.1f+p.z*.7f,p.y*1.3f);float sm=isk?.10f:.13f+.08f*(br*.5f+.5f);V f0=isk?v(.90f,.68f,.40f):v(.86f,.58f,.26f);f0=mul(f0,.72f+.28f*br);f0=mul(f0,1-.10f*fabsf(sc));
@@ -93,20 +94,21 @@ void hole(float*o,int W,int H,const float*v0,const float*v1,const float*v2,int v
  for(int j=0;j<H;j++)for(int i=0;i<W;i++){unsigned s=(j*15485863u^i*32452843u^seed*49979687u)|1u;rn(&s);rn(&s);rn(&s);V A=v(0,0,0);
   for(int q=0;q<spp;q++){float px=((i+rf(&s))/W*2-1)*k*W/H,py=(1-(j+rf(&s))/H*2)*k;V d=nrm(add(F,add(mul(R,px),mul(U,py))));V P=add(C,mul(d,foc/dot(d,F)));float r=ap*sqrtf(rf(&s)),t=6.2832f*rf(&s);V O=add(C,add(mul(R,r*cosf(t)),mul(U,r*sinf(t))));V dd=nrm(sub(P,O));float T;int w;V c;
    if(trk(O,dd,30,120,&T,&w)){V p=add(O,mul(dd,T)),n=nk(p);c=brass(p,n,dd,&s,w,0);}
-   else{float t2=(VZ-C.z)/d.z;c=vid(0,C.x+d.x*t2,C.y+d.y*t2);}   // her: always sharp, from the lens centre
+   else{float t2=(VZ-C.z)/d.z;if(ALP)ALP[(long)j*W+i]+=1.f/spp;c=vid(0,C.x+d.x*t2,C.y+d.y*t2);}   // her: always sharp, from the lens centre
    float m=mx(c.x,mx(c.y,c.z));if(m>6)c=mul(c,6/m);A=add(A,c);}
   float*q=o+((long)j*W+i)*3;q[0]=A.x/spp;q[1]=A.y/spp;q[2]=A.z/spp;}}
 void setmap(const float*hm,int w,int h){Hm=hm;HW=w;HH=h;}
 // ---------- TUNNEL: the keyway becomes a railway tunnel; a white glove points at the signal; red lamps on the ribs are the mistakes
 static float TZ,HNX,HNY,HNZ,SIGZ;static V SIGC;static const float*LON;static int NL;
 static inline float cap(V p,V a,V b,float r){V pa=sub(p,a),ba=sub(b,a);float h=cl(dot(pa,ba)/dot(ba,ba),0,1);V q=sub(pa,mul(ba,h));return sqrtf(dot(q,q))-r;}
-static float glove(V p,int*m){V q=sub(p,v(HNX,HNY,TZ+HNZ));float bd=sqrtf(dot(q,q))-2.2f;if(bd>.6f){*m=2;return bd;}
+static float glove(V p,int*m){V q=sub(p,v(HNX,HNY,TZ+HNZ));{float y=q.y,z=q.z;q.y=y*.9903f+z*.139f;q.z=z*.9903f-y*.139f;}   /* aims up at the signal */float bd=sqrtf(dot(q,q))-2.2f;if(bd>.6f){*m=2;return bd;}
  // right hand seen from behind: palm, index straight ahead on the LEFT edge, three fingers folded, thumb open to the left
  float d=box(q.x-.03f,q.y+.02f,q.z-.06f,.235f,.135f,.27f,.12f);
- d=smin(d,cap(q,v(-.15f,.03f,-.18f),v(-.17f,.07f,-.52f),.082f),.05f);d=smin(d,cap(q,v(-.17f,.07f,-.52f),v(-.20f,.09f,-.98f),.070f),.02f);
- for(int i=0;i<3;i++){float x=.0f+.125f*i,y=.04f-.025f*i;d=smin(d,cap(q,v(x,y,-.18f),v(x,y-.05f,-.40f),.078f),.03f);d=smin(d,cap(q,v(x,y-.05f,-.40f),v(x,y-.20f,-.36f),.074f),.02f);}
- d=smin(d,cap(q,v(-.15f,-.05f,.14f),v(-.34f,.01f,-.10f),.080f),.06f);d=smin(d,cap(q,v(-.34f,.01f,-.10f),v(-.38f,.07f,-.34f),.066f),.02f);
- d=smin(d,cap(q,v(.03f,-.04f,.28f),v(.04f,-.07f,.62f),.155f),.09f);d+=.006f*sinf(q.z*52)*sst(.36f,.44f,q.z);   // knitted cuff
+ d=smin(d,cap(q,v(-.15f,.03f,-.18f),v(-.17f,.07f,-.52f),.080f),.07f);d=smin(d,cap(q,v(-.17f,.07f,-.52f),v(-.185f,.085f,-.74f),.069f),.05f);d=smin(d,cap(q,v(-.185f,.085f,-.74f),v(-.20f,.09f,-.97f),.060f),.045f);
+ for(int i=0;i<3;i++){float x=.0f+.125f*i,y=.04f-.025f*i;d=smin(d,cap(q,v(x,y,-.18f),v(x,y-.05f,-.40f),.076f),.06f);d=smin(d,cap(q,v(x,y-.05f,-.40f),v(x,y-.20f,-.36f),.070f),.05f);}
+ d=smin(d,cap(q,v(-.15f,-.05f,.14f),v(-.34f,.01f,-.10f),.080f),.06f);d=smin(d,cap(q,v(-.34f,.01f,-.10f),v(-.38f,.07f,-.34f),.060f),.05f);
+ d=smin(d,cap(q,v(.03f,-.04f,.28f),v(.04f,-.07f,.62f),.155f),.09f);d+=.006f*sinf(q.z*52)*sst(.36f,.44f,q.z);if(d<.05f){float bk=sst(.02f,.09f,q.y)*(1-sst(.16f,.26f,fabsf(q.z-.05f)));for(int i=0;i<3;i++){float e=q.x-(-.05f+.105f*i)-.03f*q.z;d-=.0075f*bk*expf(-e*e/(.010f*.010f));}
+  d+=.0075f*sinf(q.z*31+sinf(q.x*13)*1.6f+q.y*9)*(1-sst(.05f,.22f,fabsf(q.z-.26f)))+.0045f*sinf(q.z*24+q.x*7)*sst(-.2f,-.45f,q.z)*(1-sst(-.8f,-.95f,q.z));}   /* stitched back, creases at wrist and knuckles */   // knitted cuff
  float s=cap(q,v(.04f,-.08f,.80f),v(.12f,-.26f,2.4f),.245f);s=fabsf(s+.03f)-.03f;s=mx(s,-(q.z-.66f));*m=s<d?3:2;return mn(d,s);}
 static float tun(V p,int*m){float h=hole2(p.x*.92f,p.y*.92f)*1.06f;float zz=p.z/2.6f;zz=(zz-floorf(zz)-.5f)*2.6f;float br=.018f*(sst(.42f,.5f,fabsf(p.z*2.2f-floorf(p.z*2.2f)-.5f))+sst(.42f,.5f,fabsf((atan2f(p.y-.8f,p.x)*4.6f+floorf(p.z*2.2f)*.5f)-floorf(atan2f(p.y-.8f,p.x)*4.6f+floorf(p.z*2.2f)*.5f)-.5f)));
  float d=-(h)+br;*m=0;float rib=smax(-(h+.20f),fabsf(zz)-.17f,.05f);if(rib<d){d=rib;*m=1;}
@@ -124,9 +126,9 @@ void tunnel(float*o,int W,int H,float cz,float roll,float hx,float hy,float hz,f
    if(hit){int u;float e=.004f+.0006f*T,z0=tun(p,&u);V n=nrm(v(tun(add(p,v(e,0,0)),&u)-z0,tun(add(p,v(0,e,0)),&u)-z0,tun(add(p,v(0,0,e)),&u)-z0));
     float ao=1;for(int g=1;g<5;g++){float t=.09f*g;ao-=mx(t-tun(add(p,mul(n,t)),&u),0)*(1.5f/g);}ao=cl(ao,.12f,1);
     V al,f0;float gl;float w=.5f+.5f*nz(p.x*2.1f+p.z,p.y*2.3f+p.z*.7f);
-    if(m==2){al=v(.86f,.84f,.79f);f0=v(.03f,.03f,.03f);gl=14;}else if(m==3){al=v(.018f,.024f,.045f);f0=v(.04f,.04f,.05f);gl=22;}else if(m==1){al=v(.10f,.062f,.026f);f0=v(.62f,.40f,.17f);gl=46;}else if(m==6){al=v(.05f,.045f,.04f);f0=v(.72f,.64f,.54f);gl=70;}else if(m==7){al=v(.012f,.012f,.012f);f0=v(.10f,.09f,.08f);gl=30;}else if(m==5){al=mul(v(.075f,.046f,.026f),.6f+.6f*w);f0=v(.03f,.03f,.03f);gl=16;}else if(m==4){al=mul(v(.040f,.036f,.032f),.5f+.8f*w);f0=v(.04f,.04f,.04f);gl=24;}else{al=mul(v(.115f,.072f,.042f),.45f+.75f*w);f0=v(.07f,.055f,.04f);gl=26;}
+    if(m==2){float we=nz(p.x*95,(p.z-cz)*95)*.10f+nz(p.y*88,(p.z-cz)*70)*.08f;n=nrm(add(n,v(we,we*.6f,-we)));al=mul(v(.60f,.57f,.51f),.90f+.35f*we);f0=v(.03f,.03f,.03f);gl=14;}else if(m==3){al=v(.018f,.024f,.045f);f0=v(.04f,.04f,.05f);gl=22;}else if(m==1){al=v(.10f,.062f,.026f);f0=v(.62f,.40f,.17f);gl=46;}else if(m==6){al=v(.05f,.045f,.04f);f0=v(.72f,.64f,.54f);gl=70;}else if(m==7){al=v(.012f,.012f,.012f);f0=v(.10f,.09f,.08f);gl=30;}else if(m==5){al=mul(v(.075f,.046f,.026f),.6f+.6f*w);f0=v(.03f,.03f,.03f);gl=16;}else if(m==4){al=mul(v(.040f,.036f,.032f),.5f+.8f*w);f0=v(.04f,.04f,.04f);gl=24;}else{al=mul(v(.115f,.072f,.042f),.45f+.75f*w);f0=v(.07f,.055f,.04f);gl=26;}
     #define LT(P,COL,SH) {V l=sub(P,p);float D2=dot(l,l),D=sqrtf(D2);l=mul(l,1/D);float nl=dot(n,l);if(nl>0){float sh=1;if(SH){float t=.05f;int mm;for(int g=0;g<34&&t<D-.5f;g++){float e2=tun(add(p,mul(l,t)),&mm);if(e2<.003f){sh=0;break;}sh=mn(sh,9*e2/t);t+=mx(e2,.03f);}}V hv=nrm(sub(l,d));float s1=powf(mx(dot(n,hv),0),gl)*(gl+8)*.04f;c=add(c,mul(had(COL,add(al,mul(f0,s1))),nl*sh/(D2+.35f)));}}
-    LT(add(C,v(.5f,1.0f,1.2f)),v(15.f,10.f,5.6f),m!=2&&m!=3)
+    LT(add(C,v(.5f,1.0f,1.2f)),m==2?v(7.5f,5.2f,3.1f):v(15.f,10.f,5.6f),m!=2&&m!=3)
     LT(add(sp,v(0,0,.35f)),mul(SIGC,15.f),1)
     for(int g=0;g<nl;g++){V lp=lampp(g);if(fabsf(lp.z-p.z)<4.2f){V co=lon[g]>0?mul(v(.62f,.055f,.030f),lon[g]):mul(v(.05f,.30f,.24f),-lon[g]);LT(add(lp,v(lp.x>0?-.18f:.18f,0,.22f)),co,0)}}
     c=mul(c,ao);if(m==2)c=add(c,mul(al,.018f));}

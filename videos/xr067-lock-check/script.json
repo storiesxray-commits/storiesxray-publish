@@ -1,69 +1,69 @@
 {
  "lang": "en-us",
- "tone": "story",
+ "tone": "insider",
  "voice": "xr12",
  "seed": 6701,
  "sentences": [
   [
    "Did you lock the door?",
-   0.4
+   0.8
   ],
   [
    "[nervous laugh] Yes. I think. Hold on.",
-   0.4,
+   0.6,
    "kate"
   ],
   [
    "Careful. Checking can make you LESS sure.",
-   0.4
+   0.7
   ],
   [
    "Wait, what? How?",
-   0.4,
+   0.7,
    "kate"
   ],
   [
    "Think of a memory as a key pressed in wax. Press it once, and every tooth is there.",
-   0.4
+   0.6
   ],
   [
    "Press the same spot again and again, and it smears.",
-   0.4
+   0.7
   ],
   [
    "Scientists tested this with a stove. People checked it over and over. Their answers stayed mostly right. But the picture went blurry, and they stopped trusting it.",
-   0.4
+   0.8
   ],
   [
    "So going back wears it out. Then why can't I remember the FIRST time?",
-   0.4,
+   0.8,
    "kate"
   ],
   [
    "Because your hands did it on autopilot. The key turned, but your mind was elsewhere. No print.",
-   0.4
+   0.9
   ],
   [
    "So how do I make it stick?",
-   0.4,
+   0.6,
    "kate"
   ],
   [
    "This is Stories X-Ray. Here's how to check only once.",
-   0.4
+   0.95
   ],
   [
    "Japanese train drivers point at every signal, and say it out loud. That forces you to pay attention. In one railway test, mistakes dropped by almost 85 percent.",
-   0.4
+   0.7
   ],
   [
    "So I point at the lock and say it?",
-   0.4,
+   0.7,
    "kate"
   ],
   [
    "Look. Point. Say it. One deep print. Now walk away.",
-   0.4
+   0.8
   ],
   [
    "[whispers] Locked.",
@@ -74,10 +74,37 @@
  "cast": {
   "kate": "xr2"
  },
- "max_gap": 0.35,
- "max_pause": 0.45,
+ "max_gap": 0.75,
+ "max_pause": 0.95,
  "tempo": 1.0,
  "gain_db": {
   "15": 7
+ },
+ "add_pause": {
+  "5": {
+   "10": 0.35
+  },
+  "7": {
+   "6": 0.3,
+   "12": 0.45,
+   "17": 0.4
+  },
+  "8": {
+   "6": 0.3
+  },
+  "9": {
+   "7": 0.3,
+   "15": 0.35
+  },
+  "12": {
+   "12": 0.3,
+   "18": 0.3
+  },
+  "14": {
+   "1": 0.15,
+   "2": 0.15,
+   "4": 0.2,
+   "7": 0.3
+  }
  }
 }
