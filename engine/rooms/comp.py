@@ -251,7 +251,8 @@ def s29(t,D,e):
     gl=cv2.resize(cv2.GaussianBlur(cv2.resize(add,(270,480)),(0,0),9),(W,H));return f+add+gl*.7+ramp(v)
 def s30(t,D,e):return rf('s30',t*30*min(1,48/(D*30))).astype('f4')
 def s31(t,D,e):
-    land=2.2;g=e(TM[23][2][-1][1])+.25;return push(at('G1',min(max(round((t-g+land)*30),16),95)),1.0+.045*t/D,430,1060)
+    land=2.2;g=e(TM[23][2][-1][1])+.25;f=at('G1',min(max(round((t-g+land)*30),16),95));r_=np.maximum(f[...,2],f[...,0]);ex=np.maximum(f[...,1]-1.06*r_,0)*np.clip((YY-770)/40,0,1)*.88   # metal reflects the hedge, but it must stay a silver coin
+    f=f.copy();f[...,1]-=ex*.72;f[...,0]+=ex*.24;f[...,2]+=ex*.30;w_=(np.clip(ex/10,0,1)*.62)[...,None];f=f*(1-w_)+f.mean(-1,keepdims=True)*np.array([1.16,1.14,1.12],'f4')*w_;return push(f,1.0+.045*t/D,430,1060)
 def s32(t,D,e):
     c=e(w(24,"can't"));k=1-ss(c-.1,c+.75,t);lag=round(13*k);o=1-ss(c+.75,c+1.15,t);i=t*30
     return rf('s32',i).astype('f4') if o<=0 else twin('s32',i,lag,scaleat(1-.10*k,150*k,540,1500),o,k>.05) if k>.03 else rf('s32',i).astype('f4')*(1-.3*o*mk('s32',i)[...,None])+ghost(rf('s32',i),mk('s32',i))*o*.8
@@ -268,8 +269,8 @@ def s36(t,D,e):
 def s37(t,D,e):
     from shots import DOLL
     i=min(round(t*30),101);cam=DOLL(i/101.);f=at('B_DOLL',i);g=geo('Bt');from lib import mi;import lib
-    F_=lib.Film.__new__(lib.Film);F_.S=g;P,n=lib.Film.center(F_,cam,W,H);sky=(P[...,0]>5e3);b=e(w(27,'build'));h=-.1+3.1*ss(b-.1,b+.9,t);v=xpass(('E','grid'),cam,.8,fade=.02);wall=(np.abs(np.abs(P[...,0])-2.15)<.13)|(P[...,2]<.06)|(P[...,2]>9.54);kill=((P[...,1]<h)&wall).astype('f4');kill=cv2.GaussianBlur(kill,(0,0),1.2)[...,None]
-    img=np.where(sky[...,None],DARK,f);img=img*(1-kill*.86)+DARK*kill*.5;vis=np.where(sky,1,.25+.75*kill[...,0]);return img+ramp(v*vis)
+    F_=lib.Film.__new__(lib.Film);F_.S=g;P,n=lib.Film.center(F_,cam,W,H);sky=(P[...,0]>5e3);b=e(w(27,'cause'));h=-.1+3.1*ss(b-.1,b+.9,t);v=xpass(('E','grid'),cam,.8,fade=.02);wall=(np.abs(np.abs(P[...,0])-2.15)<.13)|(P[...,2]<.06)|(P[...,2]>9.54);kill=((P[...,1]<h)&wall).astype('f4');kill=cv2.GaussianBlur(kill,(0,0),1.2)[...,None]
+    img=np.where(sky[...,None],DARK,f);img=img*(1-kill*.86)+DARK*kill*.5;vis=np.where(sky,1,kill[...,0]);return img+ramp(v*vis)
 def s38(t,D,e):return rf('s38',t*30*min(1,89/(D*30))).astype('f4')
 def s39(t,D,e):
     """a room he has never been in; its layout draws itself, and he is already there"""

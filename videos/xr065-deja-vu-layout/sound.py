@@ -75,7 +75,7 @@ put(air(L_("s32"), .3), c("s32"), .009); put(np.flip(breath(.8)), wd(24, 3) - .1
 put(air(L_("s33"), .35), c("s33"), .010); put(scan(1.0), wd(25, 4) - .25, .020)
 put(whoosh(1.4), c("s34"), .012); put(shimmer(L_("s34")), c("s34"), .0035); put(sweep(240, 700, 1.4), wd(25, 9) - .4, .006); put(ring(3100), wd(25, 12), .007)
 put(air(L_("s35")), c("s35"), .012); put(hall(L_("s36")), c("s36"), .020); put(step(), c("s36") + .4, .02)
-put(hum(L_("s37")), c("s37"), .004); put(whoosh(1.2), c("s37") + .3, .009); put(scan(1.0), wd(27, 8) - .1, .018)
+put(hum(L_("s37")), c("s37"), .004); put(whoosh(1.2), c("s37") + .3, .009); put(scan(1.0), wd(27, 6) - .1, .018)
 # resolution
 [put(step(), c("s38") + .3 + .7 * k, .020) for k in range(5)]; put(air(L_("s38"), .3), c("s38"), .008)
 put(air(L_("s39"), .35), c("s39"), .010); put(scan(1.3), wd(28, 11) - .25, .020); put(breath(.9), wd(28, 14) - .75, .024); put(shimmer(1.6), wd(28, 14) - .2, .005); put(thump(48, 1.0), wd(28, 14) + .1, .07)
