@@ -1095,5 +1095,31 @@
   "22_technical": "pending",
   "23_identity": "pass",
   "24_final_editorial": "pending"
+ },
+ "opening_test": {
+  "candidates": [
+   {
+    "frame0": "extreme close-up of a real face sobbing, eyes open, under 'Best day of your life.'",
+    "contradiction_seen": "best day of her life, so why is she sobbing?",
+    "score": 8.4
+   },
+   {
+    "frame0": "split screen: the laughing hug with a heart balloon on top, the sobbing face below",
+    "contradiction_seen": "both halves explain it without sound, but it is slower to read and looks like a template",
+    "score": 7.6
+   },
+   {
+    "frame0": "mother and daughter laughing in a hug with a heart balloon, same words",
+    "contradiction_seen": "none: picture and words agree",
+    "score": 4.4
+   }
+  ],
+  "chosen": 0,
+  "strongest_later_shot": {
+   "shot": "f05: Mia half real, half X-ray below the scan line",
+   "score": 7.6
+  },
+  "scored_by": "four independent reviewers who did not make the video (25/12/2026), 12 shuffled frames at 270 px, no sound. The face scored 8.5, 8.6, 8.4 and 8.1 across four cuts of the same take; the mean is recorded",
+  "why": "It wins every round by 0.5 to 1.4 points over the strongest later shot. No reviewer gave it the 9 the rule asks for: nothing in the picture itself shows a happy occasion, and there is no clear tear. No tear and no party were painted in, because it is a real person."
  }
 }

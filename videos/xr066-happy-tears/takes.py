@@ -3,7 +3,7 @@ import sys,subprocess,cv2,numpy as np
 W0=sys.argv[1]; P='emotionally-talking-by-mobile-phone-rpkkoummqw'; MD='mother-and-daughter-hugging-each-other-ge49dshhap'; CRY='face-of-a-very-sad-woman-crying-43851'; GM='happy-couple-win-at-a-video-game-jmfhvoqfkg'; TN='tennis-player-reacts-to-winning-a-tennis-match-ouvy49ulie'
 #      out start,end   clip   source s   left edge a->b   zoom a->b  exposure  warmth
 T=dict(                                                            # last value: how far up the window is moved (px of the source)
- r01=(0,2.27,CRY,.0,535,520,1,1.04,1.55,.2,0), r02=(2.27,4.1,MD,.10,1050,690,1,1.03,1.22,.0,0),   # opening 25/12: a real sobbing face on "Best day of your life", then the smile that sinks into the hug
+ r01=(0,2.27,CRY,7.77,472,415,1.13,1.17,1.95,.2,-200), r02=(2.27,4.1,MD,.10,1050,690,1,1.03,1.22,.0,0),   # opening 25/12: a real sobbing face on "Best day of your life", then the smile that sinks into the hug
  r03=(4.1,5.0,P,12.9,640,640,1.04,1.06,1.45,.25,0), r04=(5.0,7.1,P,8.35,790,790,1.10,1.13,1.45,.25,0), r05=(7.1,9.3,P,10.45,790,740,1.0,1.0,1.45,.25,0),
  r06=(9.3,11.25,'a-guy-surprises-his-loving-girlfriend-with-a-gift-qnnrnuuyej',4.2,600,600,1.10,1.14,1.22,.2,45),
  r07=(11.25,13.05,'couple-meeting-up-and-hugging-mewimlp43p',16.0,780,870,1,1.03,.98,.15,0),
@@ -28,9 +28,13 @@ def lut(ex,wm):                                                    # one look: s
 def clean(f,p=[None]):                                             # r01: the green lens reflection on the chin goes, the cold cast gets warmer; the face itself is untouched
     y0,y1,x0,x1=1500,1980,1380,1750; r=f[y0:y1,x0:x1].astype(np.float32); d=cv2.GaussianBlur(np.minimum(r[...,1],r[...,2])-r[...,0]+.6*(r[...,1]-r[...,2]),(0,0),7); _,v,_,q=cv2.minMaxLoc(d); q=(q[0]+x0,q[1]+y0)
     if p[0] is None or np.hypot(q[0]-p[0][0],q[1]-p[0][1])<60: p[0]=q
+    D=np.zeros((160,160),np.uint8); cv2.ellipse(D,(80,80),(26,40),0,0,360,255,-1); z=f[1469:1629,1528:1688]; zi=cv2.inpaint(z,D,5,cv2.INPAINT_TELEA); da=cv2.GaussianBlur(D,(0,0),5).astype(np.float32)[...,None]/255; f=f.copy(); f[1469:1629,1528:1688]=np.uint8(z*(1-da)+zi*da)   # second lens dot, fixed on the glass
     X0,Y0=int(p[0][0]),int(p[0][1]); R=130; b=f[Y0-R:Y0+R,X0-R:X0+R]; s=cv2.resize(b,None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA); m=np.zeros(s.shape[:2],np.uint8); cv2.ellipse(m,(R//4,R//4),(17,17),0,0,360,255,-1)
     g=cv2.resize(cv2.inpaint(s,m,4,cv2.INPAINT_TELEA),(2*R,2*R),interpolation=cv2.INTER_CUBIC).astype(np.float32); a=cv2.GaussianBlur(cv2.resize(m,(2*R,2*R)),(0,0),9).astype(np.float32)[...,None]/255; n=np.random.default_rng(X0+Y0).normal(0,2,g.shape[:2]).astype(np.float32)[...,None]
-    f=f.copy(); f[Y0-R:Y0+R,X0-R:X0+R]=np.uint8(np.clip(b*(1-a)+(g+n)*a,0,255)); return np.uint8(np.clip(f*np.float32([.86,.97,1.10]),0,255))
+    f=f.copy(); f[Y0-R:Y0+R,X0-R:X0+R]=np.uint8(np.clip(b*(1-a)+(g+n)*a,0,255)); return f
+def warm(g):                                                       # r01: the cold night grade becomes the cream room of the next shot; green haze and blue lens dots lose their colour. The face, its light and its tears are not touched
+    o=g.astype(np.float32)*np.float32([.80,.98,1.22]); m=o.mean(2,keepdims=True); e=np.clip((np.maximum(o[...,1],o[...,0]*1.08)-o[...,2]*.99)/16,0,1); e=cv2.GaussianBlur(cv2.resize(e,(270,480),interpolation=cv2.INTER_AREA),(0,0),1.2); e=cv2.resize(e,(g.shape[1],g.shape[0]))[...,None]*.85
+    o=np.clip(o*(1-e)+m*np.float32([.86,.97,1.16])*e,0,255); m=o.mean(2,keepdims=True); o=m*np.float32([.93,.985,1.06])+(o-m)*np.float32([.80,.80,.80]); return np.uint8(np.clip(255*np.power(np.clip(o,0,255)/255,.90),0,255))
 def frames(k):
     a,b,c,src,x0,x1,z0,z1,ex,wm,up=T[k]; n=int(np.ceil((b-a)*24))+2; cap=cv2.VideoCapture(f'{W0}/{c}.mp4'); cap.set(cv2.CAP_PROP_POS_FRAMES,int(round(src*24))); L=lut(ex,wm); last=None
     for i in range(n):
@@ -38,7 +42,7 @@ def frames(k):
         if not ok: print(k,'source ends at frame',i,'of',n); f=last
         last=f; f=clean(f) if k=='r01' else f; u=i/max(1,n-1); e=u*u*(3-2*u); z=z0+(z1-z0)*u; w,h=607.5/z,1080/z; cx=x0+(x1-x0)*e+303.75; cy=540-(1-1/z)*60-up; cx=min(max(cx,w/2),1920-w/2); cy=min(max(cy,h/2),1080-h/2)
         A=np.float32([[1080/w,0,540-cx*1080/w],[0,1920/h,960-cy*1920/h]]); A[:,:2]/=f.shape[0]/1080; g=cv2.warpAffine(f,A,(1080,1920),flags=cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REPLICATE)
-        q=cv2.GaussianBlur(g,(0,0),2.4); sh=.2 if k=='r01' else .55; g=cv2.addWeighted(g,1+sh,q,-sh,0); yield cv2.LUT(g,L)
+        q=cv2.GaussianBlur(g,(0,0),2.4); sh=.45 if k=='r01' else .55; g=cv2.addWeighted(g,1+sh,q,-sh,0); g=cv2.LUT(g,L); yield warm(g) if k=='r01' else g
 def writer(p): return subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','24','-i','-','-c:v','libx264','-crf','12','-preset','veryfast','-g','15','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',p],stdin=subprocess.PIPE)
 if __name__=='__main__':
     for k in (T if sys.argv[2]=='all' else sys.argv[2].split(',')):

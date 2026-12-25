@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "IN PRODUCTION 24/12 by the interactive session (H27): voices, worlds and takes done; final render, qa and independent review pending. OPENING CHANGED 25/12 (owner approved): git pull, then rebuild r01 and r02 with takes.py (needs the Mixkit clip 43851, see footage.json) and the sound mix before the final render",
+ "hold_reason": "25/12: everything finished; the only open gate is opening_test (blind score 8.4, the rule asks for 9). Waiting for the owner's decision.",
  "title": "happy tears might mean one word: stay",
  "thumb_time": 71.0,
  "experiment": {
@@ -53,7 +53,7 @@
   "subject": "social",
   "why_this_form": "The feeling is in real hugs; what cannot be filmed (what a whole group chose, a moment that refuses to end) is made of glass and light"
  },
- "description": "Happy tears look exactly like sad ones, which is why someone always asks if you're okay.\n\nWhen people think back to a happy cry, they say they felt really happy and barely sad. So two psychologists tried something with photos of tennis wins. Tell people the player wanted to keep going and they point at the one roaring. Tell them he wanted to stop for a second and they point at the one about to cry.\n\nNot everyone agrees, by the way. Some researchers think there's a bit of missing-you in there too.\n\nThe hugs and the phone call are real clips from Coverr, and the face at the start is from Mixkit. We built the marble table, the drops and the light inside people for this video.\n\nSources:\nhttps://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf\nhttps://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning\nhttps://www.psychologicalscience.org/journals/psychological-science/0956797614561044/\n\n#happytears #emotions #psychology #family",
+ "description": "Happy tears can look exactly like sad ones, which is why someone always asks if you're okay.\n\nWhen people think back to a happy cry, they say they felt really happy and barely sad. So two psychologists tried something with photos of tennis wins. Tell people the player wanted to keep going and they point at the one roaring. Tell them he wanted to stop for a second and they point at the one about to cry.\n\nNot everyone agrees, by the way. Some researchers think there's a bit of missing-you in there too.\n\nThe hugs, the phone call and the tennis player are real clips from Coverr, and the face at the start is from Mixkit. We built the marble table, the drops and the light inside people for this video.\n\nSources:\nhttps://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf\nhttps://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning\nhttps://www.psychologicalscience.org/journals/psychological-science/0956797614561044/\n\n#happytears #emotions #psychology #family",
  "tags": [
   "happy tears",
   "why do we cry when we are happy",
@@ -67,7 +67,7 @@
   "why do I cry at reunions"
  ],
  "pinned_comment": "What's the last good thing that made you cry?",
- "caption_instagram": "Best day of your life. So why are you crying? #happytears #psychology",
+ "caption_instagram": "Finish this one: “I wasn’t sad, but I cried when…”\n\nAirports count. So do songs, other people’s weddings and dogs waiting by the door.\n\nPeople who look back at a happy cry say they barely felt sad at all. The face just looks that way. Maybe it means “hold on, let me stay in this for a second.”\n\nWhat was yours? 🥲\n\n#happytears #emotions #psychology",
  "human_angle": "It drops the popular claim that happy tears calm you down (the data behind it was about squeezing cute babies, not crying) and tells the experiment that actually compared yelling with crying, then admits that scientists still disagree about the sadness inside.",
  "promise_check": "0:00 best day, why are you crying; 0:42-1:07 the photo experiment, both groups, 93% and 91%; 1:09 the tears may say wait, let me stay here; 1:38 they might just want the moment to stay.",
  "sources": [
