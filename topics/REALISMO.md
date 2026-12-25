@@ -38,7 +38,7 @@ Antes de buscar tomas o escribir código, anotar en `meta.json` → `experiment.
 - Probar 3 aperturas distintas en cuadros sueltos, verlas a 270 px de ancho y elegir una; anotar en `xr3.json` por qué ganó.
 
 ## La mezcla (dueño, 24/12/2026: "escenas reales para generar mucho interés y la gente se quede, pero todo lo otro sea nuestro")
-**Regla vigente (dueño, 25/12/2026 10:25: "solo plano video sin ninguna animación nuestra en esa escena puede máximo entre 30 a 35 %… si tiene radiografía ya es otra cosa"): video plano ≤ 26 % (bajado por él a las 10:30), solo como apoyo.** Medido en segundos de pantalla:
+**Regla vigente (dueño, 25/12/2026 10:25: "solo plano video sin ninguna animación nuestra en esa escena puede máximo entre 30 a 35 %… si tiene radiografía ya es otra cosa"): video plano entre 18 y 26 %, según lo que necesite cada tema (última cifra, 10:41; arriba de 26 % no sale), solo como apoyo.** Medido en segundos de pantalla:
 - **Video plano (`real`, máximo 26 %):** una toma de banco sin ninguna animación nuestra en esa escena. Color, grano, subtítulos o la placa no la sacan de esta categoría.
 - **Toma con animación nuestra (`augmented`):** radiografía, pantalla nuestra o un gráfico que actúa y explica dentro de la escena. NO cuenta como video plano. Presencia real en total (plana + con animación, y planos `ours` con `bank_area` ≥ 25 %): al menos 30 %.
 - **Todo nuestro (≥ 50 %, sin contar las tomas con radiografía; dueño, 25/12/2026):** mundos, objetos, cortes, experimentos y mecanismos hechos por código, con volumen, luz, materiales y movimiento. Nunca placa suelta, caricatura ni dibujo plano.
