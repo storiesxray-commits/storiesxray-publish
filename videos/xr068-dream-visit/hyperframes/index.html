@@ -17,7 +17,7 @@
       #foot { position: absolute; left: 0; bottom: 0; width: 1080px; height: 860px; z-index: 28; background: linear-gradient(rgba(5,4,3,0), rgba(5,4,3,.50) 42%, rgba(5,4,3,.60)); }
       #head { position: absolute; left: 0; top: 0; width: 1080px; height: 760px; z-index: 28; background: linear-gradient(rgba(5,4,3,.58), rgba(5,4,3,.42) 55%, rgba(5,4,3,0)); }
       .lab { position: absolute; z-index: 29; font-family: "SGr"; font-weight: 700; color: #fff; opacity: 0; text-shadow: 0 3px 18px rgba(0,0,0,.75); white-space: nowrap; }
-      .c2l { text-wrap: balance; left: 50px !important; width: 980px !important; }
+      .c2l { font-weight: 700 !important; text-wrap: balance; left: 50px !important; width: 980px !important; }
       html.clean #subs { opacity: 0 !important; }
     </style>
   </head>
@@ -27,23 +27,23 @@
       <div id="clips"></div>
       <audio id="mix" class="clip" data-start="0" data-duration="98" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
       <div id="grain"></div><div id="foot"></div><div id="head"></div>
-      <div class="lab" id="lf" style="left:700px;top:1180px;font-size:50px;color:#86E8DB">THE FRONT</div>
-      <div class="lab" id="lo" style="left:70px;top:880px;font-size:46px">remembers dreams often</div>
-      <div class="lab" id="lr" style="left:70px;top:1400px;font-size:46px">hardly ever remembers one</div>
+      <div class="lab" id="lf" style="left:690px;top:430px;font-size:58px;color:#86E8DB">THE FRONT</div>
+      <div class="lab" id="lo" style="left:70px;top:884px;font-size:54px">remembers dreams often</div>
+      <div class="lab" id="lr" style="left:70px;top:1418px;font-size:54px">hardly ever remembers one</div>
       <div id="subs"></div>
     </div>
     <script>
       const X = window.XR, sm = X.sm, D = 98, $ = (i) => document.getElementById(i), S = window.SHOTS.map((s) => [s.id, s.start, Math.min(s.end, D)]);
       $("clips").outerHTML = S.map(([id, a, b], i) => `<div class="cam" id="c${id}" style="z-index:${1 + i % 19}"><video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${a}" data-duration="${(b - a + (i < S.length - 1 ? .02 : 0)).toFixed(3)}" data-track-index="${3 + i % 2}"></video></div>`).join("");
-      if (window.TIMING_FULL) TIMING_FULL.sentences[0].words[0].s = -0.3;   // frame 0 reads without sound
-      const at = (t) => (S.find((x) => t >= x[1] - .001 && t < x[2]) || S[S.length - 1])[0], TOP = new Set(["s01", "s12", "s36", "s25", "s29", "s39", "s33", "s35", "s38", "s26"]), SOFT = new Set(["s01", "s05", "s21", "s24", "s27", "s31", "s32", "s16", "s18", "s39", "s13", "s26", "s29", "s22", "s23"]);
-      X.captions2({ seed: "xr068-dream-visit", size: 82, chars: 22, lockPos: true, cuts: S.map((x) => x[1]).filter((x) => x > 0),
-        pos: (t) => (TOP.has(at(t)) ? "top" : "bottom"), show: { percent: "", "86": "86%", "86.": "86%" },
+      if (window.TIMING_FULL) TIMING_FULL.sentences[0].words.slice(0, 2).forEach((w) => { w.s = -0.3; });   // frame 0 reads without sound
+      const at = (t) => (S.find((x) => t >= x[1] - .001 && t < x[2]) || S[S.length - 1])[0], TOP = new Set(["s01", "s12", "s36", "s25", "s29", "s39", "s33", "s35", "s38", "s26", "s14", "s34"]), SOFT = new Set(["s01", "s05", "s21", "s24", "s27", "s31", "s32", "s16", "s18", "s39", "s26", "s29", "s22", "s23"]);
+      X.captions2({ seed: "xr068-dream-visit", size: 88, chars: 21, lockPos: true, cuts: S.map((x) => x[1]).filter((x) => x > 0),
+        pos: (t) => (TOP.has(at(t)) ? "top" : "bottom"), show: { any: "ANY", ANY: "ANY", percent: "", "86": "86%", "86.": "86%" },
         keys: ["died.", "talked", "dad.", "coffee.", "healthy.", "sick", "close.", "march.", "quieter.", "feelings", "memories", "real.", "gone.", "never", "love", "brother.", "remember", "morning.", "him?", "comfort.", "eaten."], big: ["268", "86%", "ANY"],
         look: { line: "focus", key: "lift", key2: "ink", big: "grow", num: "count", exit: "fade" } });
       X.life((t) => {
         for (const [id, a, b] of S) $("c" + id).style.opacity = t >= a - .001 && t < b ? 1 : 0;
-        const id = at(t), top = TOP.has(id), k = SOFT.has(id) ? .45 : 1; $("head").style.opacity = top ? k : 0; $("foot").style.opacity = top ? 0 : k;
+        const id = at(t), top = TOP.has(id), k = SOFT.has(id) ? .45 : 1; $("head").style.opacity = top ? k : 0; $("foot").style.opacity = id === "s29" ? 1 : top ? 0 : k;
         const L = (e, a, b, y) => { const q = sm(a, a + .35, t) * (1 - sm(b - .2, b, t)); $(e).style.opacity = q.toFixed(3); $(e).style.transform = `translateY(${((1 - sm(a, a + .5, t)) * y).toFixed(1)}px)`; };
         L("lf", 37.55, 39.28, 22); L("lo", 73.35, 76.13, 22); L("lr", 74.95, 76.13, 22);
       });
