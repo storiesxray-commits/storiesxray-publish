@@ -1,8 +1,8 @@
 {
  "mix": {
-  "real": 15.4,
-  "augmented": 29.3,
-  "ours": 55.3
+  "real": 1.3,
+  "augmented": 44.4,
+  "ours": 54.3
  },
  "clips": [
   {
@@ -12,8 +12,8 @@
    "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
    "downloaded": "2026-12-24",
    "shows": "a young man looks around a big empty hall",
-   "used_for": "s01, s02, s16, s20, s29a, s30 (Sam) and his X-ray in s39",
-   "why_this_part": "s01 8.85 s: face lit from behind, head turning, lips closed; s29a 3.0 s: chin up, looking around; s30 0.0 s: turns towards us",
+   "used_for": "s01, s02, s05, s16, s20, s22 (Sam) and his X-ray in s06, s29a, s30, s39",
+   "why_this_part": "s01 8.85 s: face lit from behind, head turning, lips closed; s05 6.6 s: head down, then up; s22 4.7 s: he lowers his head",
    "xray": true,
    "warnings": [
     "the print on his shirt is painted out, followed frame by frame",
@@ -27,8 +27,8 @@
    "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
    "downloaded": "2026-12-24",
    "shows": "the same young man from behind in a tiled corridor",
-   "used_for": "s03, s05, s32, s38",
-   "why_this_part": "s03: the snap of the head lands on KNOW; s05: he turns to the bright door",
+   "used_for": "s03, s32, s38 and, out of focus from behind, s04, s29a, s30, s33",
+   "why_this_part": "s03: the snap of the head lands on KNOW; his back is always the same take, so he is who sees each place",
    "xray": true,
    "warnings": [
     "marks on the tiles kept out of the crop where possible"
@@ -53,34 +53,24 @@
    "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
    "downloaded": "2026-12-24",
    "shows": "a man puts on a VR headset",
-   "used_for": "s08, s10, s17a",
-   "why_this_part": "s08: the headset arrives over the eyes on 'reality'; s17a: headset up, eyes down; s10: the front plate faces us",
+   "used_for": "s08",
+   "why_this_part": "the headset arrives over the eyes on 'reality'",
    "xray": false,
    "warnings": []
   },
   {
-   "name": "an-adult-man-using-his-vr-headset-agakexfagj",
-   "page": "https://coverr.co/videos/an-adult-man-using-his-vr-headset-agakexfagj",
+   "name": "a-man-using-a-vr-headset-7atatyzbyj",
+   "page": "https://coverr.co/videos/a-man-using-a-vr-headset-7atatyzbyj",
    "author": "Coverr",
    "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
    "downloaded": "2026-12-24",
-   "shows": "the same man in profile with the headset",
-   "used_for": "s08b, s19a",
-   "why_this_part": "his head turns slowly: 'looked around'",
+   "shows": "the same man, the headset face on",
+   "used_for": "s08b, s10, s17a, s19a, s25",
+   "why_this_part": "the front glass is clean and faces us: it shows what he sees",
    "xray": false,
-   "warnings": []
-  },
-  {
-   "name": "an-adult-man-using-vr-glasses-while-standing-gotnmu2dmz",
-   "page": "https://coverr.co/videos/an-adult-man-using-vr-glasses-while-standing-gotnmu2dmz",
-   "author": "Coverr",
-   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
-   "downloaded": "2026-12-24",
-   "shows": "the same man standing, turning with the headset on",
-   "used_for": "s25",
-   "why_this_part": "the turn has already begun",
-   "xray": false,
-   "warnings": []
+   "warnings": [
+    "the take is smaller than the frame; its dark edges are carried up and down out of focus"
+   ]
   },
   {
    "name": "going-up-the-stairs-of6sztsion",

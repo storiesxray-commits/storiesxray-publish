@@ -3,7 +3,7 @@
   "person": "Sam, the young man with glasses",
   "place": "the empty building he walks through (hall, corridor, stairs)",
   "series": "Coverr, same shoot: looking around an abandoned house, walking down a hallway, going up the stairs, hiding face from the sun",
-  "share": 0.65
+  "share": 0.64
  },
  "joins": [
   {
@@ -11,7 +11,7 @@
    "from": "s01",
    "to": "s02",
    "link": "same_scene",
-   "carries": "same hall and same man, now wide and alone: the double is gone",
+   "carries": "same man, same double beside him, wider: now the double goes",
    "score": null
   },
   {
@@ -27,7 +27,7 @@
    "from": "s03",
    "to": "s04",
    "link": "eyeline",
-   "carries": "he turns his head to the side and we see the room he is looking at",
+   "carries": "he turns his head and, over his shoulder, we see the room he looks at",
    "score": null
   },
   {
@@ -35,23 +35,23 @@
    "from": "s04",
    "to": "s05",
    "link": "thread",
-   "carries": "the mint lines drawn on the room become his mint double leaving his body",
+   "carries": "the mint furniture becomes the mint edge of his double",
    "score": null
   },
   {
    "at": 13.0,
    "from": "s05",
    "to": "s06",
-   "link": "thread",
-   "carries": "the mint light of the double becomes the first lines of a floor",
+   "link": "same_scene",
+   "carries": "the double stays exactly where it was and the hall goes dark around it",
    "score": null
   },
   {
    "at": 16.97,
    "from": "s06",
    "to": "s08",
-   "link": "contrast",
-   "carries": "from the drawn place to the person who will be put inside it",
+   "link": "match_shape",
+   "carries": "the built place closes into the shape of the headset glass, where the headset is",
    "score": null
   },
   {
@@ -59,15 +59,15 @@
    "from": "s08",
    "to": "s08b",
    "link": "same_scene",
-   "carries": "same act: headset on, now seen from the side",
+   "carries": "the headset is on, now face on",
    "score": null
   },
   {
-   "at": 19.37,
+   "at": 20.87,
    "from": "s08b",
    "to": "s09",
    "link": "through",
-   "carries": "his head turns and we go through the headset into the aquarium",
+   "carries": "we go in through the picture on the glass",
    "score": null
   },
   {
@@ -75,15 +75,15 @@
    "from": "s09",
    "to": "s10",
    "link": "through",
-   "carries": "out through the headset: its face still glows with the aquarium's blue",
+   "carries": "out of the aquarium: it is still on the glass",
    "score": null
   },
   {
    "at": 23.87,
    "from": "s10",
    "to": "s11",
-   "link": "light",
-   "carries": "the warm light that came on in the headset is the light of the waiting room",
+   "link": "through",
+   "carries": "we go in through the waiting room on the glass",
    "score": null
   },
   {
@@ -131,15 +131,15 @@
    "from": "s16",
    "to": "s17a",
    "link": "eyeline",
-   "carries": "he looks around the shape; the volunteer looks down, searching for it",
+   "carries": "he looks at the couches; on the volunteer's glass the first room is still there",
    "score": null
   },
   {
    "at": 42.77,
    "from": "s17a",
    "to": "s17",
-   "link": "through",
-   "carries": "we enter the memory he is searching",
+   "link": "match_shape",
+   "carries": "the aquarium on the glass is the aquarium we stand in, both going out",
    "score": null
   },
   {
@@ -154,24 +154,24 @@
    "at": 48.93,
    "from": "s18",
    "to": "s19a",
-   "link": "thread",
-   "carries": "the plan that glowed through the waiting room is drawn in front of the headset",
+   "link": "match_shape",
+   "carries": "the couch outlines stay for a moment and become the two plans",
    "score": null
   },
   {
    "at": 51.33,
    "from": "s19a",
    "to": "s19",
-   "link": "match_shape",
-   "carries": "the two plans move under two tanks, same drawings",
+   "link": "match_motion",
+   "carries": "the two plans leave the glass and slide under the tank",
    "score": null
   },
   {
    "at": 56.6,
    "from": "s19",
    "to": "s20",
-   "link": "light",
-   "carries": "the light of the tanks goes down to his dark profile and the line scans it",
+   "link": "match_shape",
+   "carries": "the plan from under the tank is the plan inside his head",
    "score": null
   },
   {
@@ -179,23 +179,23 @@
    "from": "s20",
    "to": "s21",
    "link": "through",
-   "carries": "into his head: the plan found there, in space",
+   "carries": "into his head through its own outline",
    "score": null
   },
   {
    "at": 62.93,
    "from": "s21",
    "to": "s22",
-   "link": "match_shape",
-   "carries": "the empty shape becomes an empty frame",
+   "link": "through",
+   "carries": "out again: the head around the same picture",
    "score": null
   },
   {
    "at": 66.6,
    "from": "s22",
    "to": "s23",
-   "link": "contrast",
-   "carries": "from the old frame to his foot on a stair: he objects",
+   "link": "same_scene",
+   "carries": "same man, same building, he starts to climb",
    "score": null
   },
   {
@@ -203,7 +203,7 @@
    "from": "s23",
    "to": "s24",
    "link": "same_scene",
-   "carries": "the same stairs and the same steps go on under the name",
+   "carries": "the same stairs, the same double ahead",
    "score": null
   },
   {
@@ -211,7 +211,7 @@
    "from": "s24",
    "to": "s25",
    "link": "contrast",
-   "carries": "he leaves the frame and the person who was tested enters",
+   "carries": "he and the double leave the frame; the volunteer enters",
    "score": null
   },
   {
@@ -219,7 +219,7 @@
    "from": "s25",
    "to": "s26",
    "link": "through",
-   "carries": "what the person in the headset sees: the tour",
+   "carries": "we go in through the tour on the glass",
    "score": null
   },
   {
@@ -227,7 +227,7 @@
    "from": "s26",
    "to": "s27",
    "link": "thread",
-   "carries": "the mint thread of the tour is lifted and laid on the garden",
+   "carries": "the thread of the tour is laid on the garden",
    "score": null
   },
   {
@@ -235,15 +235,15 @@
    "from": "s27",
    "to": "s28",
    "link": "through",
-   "carries": "we come down to eye height onto the path with the thread",
+   "carries": "down onto the path with the thread",
    "score": null
   },
   {
    "at": 89.03,
    "from": "s28",
    "to": "s29a",
-   "link": "eyeline",
-   "carries": "left or right: he looks, with his double",
+   "link": "same_scene",
+   "carries": "the same fork, now with him and his double in it",
    "score": null
   },
   {
@@ -251,23 +251,23 @@
    "from": "s29a",
    "to": "s29",
    "link": "match_shape",
-   "carries": "heads side by side become headsets side by side",
+   "carries": "two heads side by side become headsets side by side",
    "score": null
   },
   {
    "at": 94.7,
    "from": "s29",
    "to": "s30",
-   "link": "eyeline",
-   "carries": "he turns his eyes up to wait for the result",
+   "link": "same_scene",
+   "carries": "back at the fork, the double leaves",
    "score": null
   },
   {
    "at": 96.43,
    "from": "s30",
    "to": "s31",
-   "link": "match_motion",
-   "carries": "his turn ends and the coin is turning",
+   "link": "same_scene",
+   "carries": "the garden path and its hedge, now with a coin on it",
    "score": null
   },
   {
@@ -282,8 +282,8 @@
    "at": 100.93,
    "from": "s32",
    "to": "s33",
-   "link": "eyeline",
-   "carries": "from behind him we see the room ahead",
+   "link": "same_scene",
+   "carries": "his back stays, out of focus: the room is what he sees now",
    "score": null
   },
   {
@@ -299,7 +299,7 @@
    "from": "s34",
    "to": "s35",
    "link": "light",
-   "carries": "out of the dark of the many rooms into the glare: he looks for the answer",
+   "carries": "the light that searched the rooms grows into the sun",
    "score": null
   },
   {
@@ -307,31 +307,31 @@
    "from": "s35",
    "to": "s36",
    "link": "same_scene",
-   "carries": "the same take goes on, his hand opens against the sun",
+   "carries": "the same take, the same unfinished lines",
    "score": null
   },
   {
    "at": 109.3,
    "from": "s36",
    "to": "s37",
-   "link": "light",
-   "carries": "the glare is left behind; the only lit thing on the dark is the room",
+   "link": "thread",
+   "carries": "the lines that never closed are now closed boxes around one lit room",
    "score": null
   },
   {
    "at": 112.5,
    "from": "s37",
    "to": "s38",
-   "link": "match_motion",
-   "carries": "we were going away from the room, he goes on walking away",
+   "link": "through",
+   "carries": "out through the door of the model and he is walking",
    "score": null
   },
   {
    "at": 115.87,
    "from": "s38",
    "to": "s39",
-   "link": "through",
-   "carries": "he goes through the bright door and this is the room behind it",
+   "link": "eyeline",
+   "carries": "he walks on and this is the room he comes to",
    "score": null
   }
  ],

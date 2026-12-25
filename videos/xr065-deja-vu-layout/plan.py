@@ -5,46 +5,46 @@ L = [x.split() for x in subprocess.run(["/opt/rt/bin/python", "comp.py", "--list
 CUT = [(a[0], float(a[1]), float(a[1]) + float(a[2])) for a in L[:-1]]; TOT = float(L[-1][0])
 K = {}
 for l in """s01|augmented|You've been here before.|Sam looks around a hall he does not know; his own X-ray is already standing beside him, a moment ahead|unease|how could he have been here?
-s02|real|Except you haven't.|the same hall, wide: he is alone, looking up at the walls|contradiction|then why does it feel like it?
-s03|real|Wait. I KNOW this moment.|from behind in a tiled corridor, he snaps his head to the side on KNOW|recognition|what did he recognise?
-s04|augmented|That's déjà vu. A brand-new place that feels old.|a brand-new empty room; on 'old', X-ray furniture fades in on the bare floor|recognition|where does the old feeling come from?
-s05|augmented|And I can tell what happens next!|his X-ray leaves his body and turns first; he does the same a moment later|thrill|can he really tell?
-s06|ours|So scientists found a way to cause that feeling.|a mint floor grid; walls and a doorway rise out of it: a place being built|curiosity|how?
+s02|augmented|Except you haven't.|his double breaks up on 'haven't' and he is alone in the hall|contradiction|then why does it feel like it?
+s03|augmented|Wait. I KNOW this moment.|from behind in a tiled room, he snaps his head to the side on KNOW and the lines of the place light up around him|recognition|what did he recognise?
+s04|augmented|That's déjà vu. A brand-new place that feels old.|over his shoulder: a brand-new empty room; on 'feels old' the mint line leaves X-ray furniture on the bare floor|recognition|where does the old feeling come from?
+s05|augmented|And I can tell what happens next!|head down; his X-ray raises its head first, he does the same a moment later; at the end only the double is left|thrill|can he really tell?
+s06|ours|So scientists found a way to cause that feeling.|the double alone in the dark while a floor, walls and a door are built around him; that place closes into the glass of a headset|curiosity|how?
 s08|real|With virtual reality.|a volunteer settles a headset over his eyes|curiosity|what will he see?
-s08b|real|People looked around|the headset from the side, his head turning|curiosity|which places?
-s09|ours|a lot of places. One was an aquarium.|walking into a blue aquarium hall: five long tanks with fish, ripples on the ceiling|wonder|what is special about it?
-s10|augmented|Later, they|the face of the headset: the blue goes out, a warm light comes on|anticipation|where now?
-s11|ours|stepped into a place they'd never seen. A waiting room.|the same walk, now in a doctor's waiting room with five green couches|calm|what has this to do with fish?
+s08b|augmented|People looked around a lot of places.|the headset face on: garden, corridor, bedroom pass over its glass; the last one is the aquarium and we go in|curiosity|which places?
+s09|ours|One was an aquarium.|inside the glass: a blue aquarium hall, five long tanks with fish, ripples on the ceiling|wonder|what is special about it?
+s10|augmented|Later,|on the glass the aquarium goes out and a waiting room comes on; we go in|anticipation|where now?
+s11|ours|they stepped into a place they'd never seen. A waiting room.|the same walk, now in a doctor's waiting room with five green couches|calm|what has this to do with fish?
 s12|ours|Those look nothing alike.|aquarium above, waiting room below, moving together|disbelief|or do they?
 s13|ours|Now strip both rooms down.|the mint line comes down from the ceiling and leaves only the X-ray of every couch|suspense|what is underneath?
 s14|ours|Where there was a fish tank, there's a couch.|five white fish-tank skeletons come down one by one and fit over the five couches|revelation|all five?
 s15|ours|Different room. Same layout.|from straight above: the aquarium becomes the waiting room, five mint rectangles do not move|click|so what did people feel?
-s16|augmented|It's the same skeleton.|Sam stands inside the X-ray of both rooms and looks around|awe|did his brain notice?
-s17a|real|Often, they couldn't|the volunteer with the headset pushed up, eyes down, searching his memory|effort|what is missing?
+s16|augmented|It's the same skeleton.|Sam inside the X-ray: around him the white tanks turn into the couches, in the same five places|awe|did his brain notice?
+s17a|augmented|Often, they couldn't|on the glass of the headset the aquarium blurs and goes out|effort|what is missing?
 s17|ours|remember the aquarium.|the aquarium seen from the far end: its tanks go dark one after another|loss|is it all gone?
 s18|ours|But the matching room still gave them more déjà vu.|the waiting room grows over the lines that survived; on 'déjà vu' the old layout glows through it|recognition|how much more?
-s19a|augmented|With the same layout, déjà vu came|the headset in profile; two identical floor plans light up in front of it|focus|how often?
-s19|ours|27 percent of the time. With a different one, 17.|water rises to 27 in one glass tank and to 17 in the other, on a scale from empty to full|proof|so part of us remembers?
+s19a|augmented|With the same layout, déjà vu|two identical floor plans light up on the glass|focus|how often?
+s19|ours|came 27 percent of the time. With a different one, 17.|the two plans slide under a glass tank and water rises to 27 percent; beside it, with a different plan, to 17|proof|so part of us remembers?
 s20|augmented|So some part of me remembered?|the mint line crosses Sam's head: inside it, the floor plan of the room|wonder|which part?
-s21|ours|Your brain may know the shape, but not the place.|walking around the skeleton of the room; colour tries to settle on it and slides off|insight|then what is that feeling?
-s22|ours|The feeling of a memory, without the memory.|an old frame under a warm lamp holds the aquarium, out of focus; on 'without' the picture is gone|ache|and the future part?
-s23|augmented|But I still knew what was COMING.|he climbs the stairs of the same building; the mint line shows what is ahead of him before his foot gets there|tension|did he?
-s24|augmented|This is Stories X-Ray, where strange feelings get explained.|the channel name over the same walk: he turns the corner and only the lines of the place stay|anticipation|was the feeling right?
-s25|real|They tested that too.|the volunteer, full height, looks around a place we cannot see|curiosity|how?
+s21|ours|Your brain may know the shape, but not the place.|inside his head: the shape of the room; the picture of the aquarium tries to stay on it and slips off|insight|then what is that feeling?
+s22|augmented|The feeling of a memory, without the memory.|his X-ray head holds the aquarium, out of focus; on 'without' the picture goes and only the glow stays|ache|and the future part?
+s23|augmented|But I still knew what was COMING.|he climbs the stairs; his double is already several steps ahead|tension|did he?
+s24|augmented|This is Stories X-Ray, where strange feelings get explained.|the channel name over the same walk: the double turns the corner before him|anticipation|was the feeling right?
+s25|augmented|They tested that too.|left and right arrows on the glass of the headset, then the tour comes on and we go in|curiosity|how?
 s26|ours|People watched a video tour, turn after turn.|a tour through brick corridors with paintings, a mint thread along every turn|flow|and then?
 s27|ours|Then a new place, same turns.|a hedge garden from above: the same thread comes down and fits its path|recognition|what will they be asked?
-s28|ours|The video stopped before the last turn. Left, or right?|eye height in the garden: we stop before the last corner; light falls left, then right|suspense|which way?
-s29a|augmented|During déjà vu,|Sam and his X-ray, side by side again|recognition|are they sure?
+s28|ours|The video stopped before the last turn. Left, or right?|eye height in the garden: we stop before the last corner; the thread turns left, then right|suspense|which way?
+s29a|ours|During déjà vu,|he stands at the fork; his double is already leaning to one side|recognition|are they sure?
 s29|ours|about half of them really felt they knew.|ten headsets on a shelf; on 'half' five light up, each with an arrow|confidence|were they right?
-s30|real|And were they right?|Sam turns to look, waiting for the answer|hope|were they?
+s30|ours|And were they right?|the double goes off to the right and he looks after it|hope|were they?
 s31|ours|No more than if they'd guessed.|a coin spins between the two ways and falls flat on 'guessed'|deflation|so it isn't the future?
 s32|augmented|So I can't see the future.|from behind: his X-ray, one step ahead, goes back into his body|acceptance|then what is it?
-s33|augmented|No. But you may have seen|a hotel bedroom for the first time; the mint line draws its shape|curiosity|seen what?
-s34|ours|this layout before, and you can't say where.|that bedroom's skeleton becomes one of hundreds; a light searches and passes over the match|vertigo|is it always that?
-s35|real|Is it always that?|Sam looks up into the light and raises a hand|doubt|is it?
-s36|real|Nobody knows.|the same take: against the glare there is nothing to make out|honesty|why not?
-s37|ours|This is one cause they could test.|the waiting room from outside, alone on the dark grid; its walls turn back into lines|perspective|what do I do next time?
-s38|real|Next time, don't ask what happens next.|Sam from behind walks towards a bright doorway|resolve|what should I ask?
+s33|augmented|No. But you may have|over his shoulder: a hotel bedroom for the first time; the mint line draws its shape|curiosity|seen what?
+s34|ours|seen this layout before, and you can't say where.|that bedroom's lines among seven other places; the light finds the one with the same bed, loses it and becomes the sun|vertigo|is it always that?
+s35|augmented|Is it always that?|against the sun, the lines of a place begin to draw around him|doubt|is it?
+s36|augmented|Nobody knows.|the lines never close; they flicker and go out|honesty|why not?
+s37|ours|This is one cause they could test.|the waiting room as one small lit model among dark boxes nobody has opened; we go through its door|perspective|what do I do next time?
+s38|augmented|Next time, don't ask what happens next.|his double runs ahead again; this time he lets it fade and keeps walking|resolve|what should I ask?
 s39|augmented|Ask where you've seen this layout before.|a room he has never been in: its layout draws itself, and his X-ray is already standing there|chill|where have I seen this?""".split("\n"):
     i, k, words, see, emo, q = l.split("|"); K[i] = dict(kind=k, words=words, see=see, emotion=emo, q=q)
 assert [c[0] for c in CUT] == list(K), set(K) ^ {c[0] for c in CUT}
@@ -56,12 +56,11 @@ t["adaptation"] = "Re-timed to the recorded voices. After a cold read the script
 json.dump(t, open(f"{V}/treatment.json", "w"), indent=1, ensure_ascii=False)
 # ---- footage
 LC = "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)"
-F = [("looking-around-an-abandoned-house-t9oa6liehz", "a young man looks around a big empty hall", "s01, s02, s16, s20, s29a, s30 (Sam) and his X-ray in s39", "s01 8.85 s: face lit from behind, head turning, lips closed; s29a 3.0 s: chin up, looking around; s30 0.0 s: turns towards us", True, ["the print on his shirt is painted out, followed frame by frame", "graffiti pillar left out (the take is cut before 16 s)"]),
- ("walking-down-a-hallway-nu9hwi6ehn", "the same young man from behind in a tiled corridor", "s03, s05, s32, s38", "s03: the snap of the head lands on KNOW; s05: he turns to the bright door", True, ["marks on the tiles kept out of the crop where possible"]),
+F = [("looking-around-an-abandoned-house-t9oa6liehz", "a young man looks around a big empty hall", "s01, s02, s05, s16, s20, s22 (Sam) and his X-ray in s06, s29a, s30, s39", "s01 8.85 s: face lit from behind, head turning, lips closed; s05 6.6 s: head down, then up; s22 4.7 s: he lowers his head", True, ["the print on his shirt is painted out, followed frame by frame", "graffiti pillar left out (the take is cut before 16 s)"]),
+ ("walking-down-a-hallway-nu9hwi6ehn", "the same young man from behind in a tiled corridor", "s03, s32, s38 and, out of focus from behind, s04, s29a, s30, s33", "s03: the snap of the head lands on KNOW; his back is always the same take, so he is who sees each place", True, ["marks on the tiles kept out of the crop where possible"]),
  ("empty-room-with-a-window-peegts0hp9", "a brand-new empty room, slow slide", "s04", "bare floor and corner visible the whole time, so the old furniture can stand on it", False, []),
- ("a-man-putting-a-vr-headset-on-ve43reixko", "a man puts on a VR headset", "s08, s10, s17a", "s08: the headset arrives over the eyes on 'reality'; s17a: headset up, eyes down; s10: the front plate faces us", False, []),
- ("an-adult-man-using-his-vr-headset-agakexfagj", "the same man in profile with the headset", "s08b, s19a", "his head turns slowly: 'looked around'", False, []),
- ("an-adult-man-using-vr-glasses-while-standing-gotnmu2dmz", "the same man standing, turning with the headset on", "s25", "the turn has already begun", False, []),
+ ("a-man-putting-a-vr-headset-on-ve43reixko", "a man puts on a VR headset", "s08", "the headset arrives over the eyes on 'reality'", False, []),
+ ("a-man-using-a-vr-headset-7atatyzbyj", "the same man, the headset face on", "s08b, s10, s17a, s19a, s25", "the front glass is clean and faces us: it shows what he sees", False, ["the take is smaller than the frame; its dark edges are carried up and down out of focus"]),
  ("going-up-the-stairs-of6sztsion", "the same man climbing the stairs of the same building", "s23, s24", "each foot lands on a step we already see; he leaves the frame under the channel name", False, []),
  ("hotel-room-tour-thlihgx1i6", "walking into a hotel room", "s33, s39", "s33: bed and headboard side on; s39: the moment of entering", False, []),
  ("hiding-face-from-the-sun-evmgz38a02", "the same man blinded by the sun", "s35, s36", "from the first glare to the open hand: he tries to see and cannot", False, [])]

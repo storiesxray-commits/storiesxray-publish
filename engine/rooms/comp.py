@@ -174,7 +174,7 @@ def s06(t,D,e):
     b=e(w(5,'scientists'));u=ss(b-.1,b+1.5,t);cam=(tuple(np.array((0,.75,-5.4))+np.array((0,.80,5.0))*(.35*t/D+.65*ss(0,D,t))),(0,1.1,5),62)
     g=.30+.70*ss(0,1.0,t);v=xpass(('E','grid'),cam,1.35,clip=lambda p:(p.y<.03+2.9*u)&((p.x*p.x+(p.z-3)*(p.z-3))<(1+13*g)**2),fade=.05)
     d5=END['s05']-BEG['s05'];j=(d5+t)*30*.82+12;A=np.float32(A5(d5,d5,lambda T:T-BEG['s05']));z=1-.42*ss(0,1.9,t);A=np.float32([[z,0,540*(1-z)-150*ss(0,1.9,t)],[0,z,1130*(1-z)]])@np.vstack([A,[0,0,1]]).astype('f4');w_=lambda x:cv2.warpAffine(x,A,(W,H),borderMode=cv2.BORDER_CONSTANT)
-    G=ghost(rf('s05',j),mk('s05',j))*np.clip((XX-8)/190,0,1)[...,None]**1.4;bot=np.clip((1920*z+1130*(1-z)-YY)/(60+420*(1-z)),0,1) if z<.995 else np.ones((H,W),'f4');fd=np.clip(1-(YY-(1130+(1500-1130)*z))/330,0,1) if z<.995 else 1;G=w_(G)*(bot*np.where(z<.995,fd,1))[...,None];mg=w_(mk('s05',j));img=DARK+ramp(v*(1-.75*mg))+G*.92
+    G=ghost(rf('s05',j),mk('s05',j))*np.clip((XX-8)/190,0,1)[...,None]**1.4*(1-(1-np.clip((1070-XX)/210,0,1))*ss(.4,1.2,t))[...,None];bot=np.clip((1920*z+1130*(1-z)-YY)/(60+420*(1-z)),0,1) if z<.995 else np.ones((H,W),'f4');fd=np.clip(1-(YY-(1130+(1500-1130)*z))/330,0,1) if z<.995 else 1;G=w_(G)*(bot*np.where(z<.995,fd,1))[...,None];mg=w_(mk('s05',j));img=DARK+ramp(v*(1-.75*mg))+G*.92
     k=ss(D-.62,D-.04,t)
     if k>0:
         im=cv2.resize(img[480:1480].astype('f4'),(740,400));q=np.array([540,980,1080,1000,0.])*(1-k)+np.array([690,250,960,520,7.])*k;q[2:4]=np.array([1500,2300])*(1-k)+q[2:4]*k if k<1 else q[2:4];s=np.array([1080,1920.]) ;z2=1-.50*k;cx,cy=540+(690-540)*k,960+(250-960)*k;B=np.float32([[z2,0,cx-540*z2],[0,z2,cy-960*z2]]);f2=cv2.warpAffine(img,B,(W,H));rw,rh=1080+(960-1080)*k,1920+(500-1920)*k;m=np.zeros((H,W),np.uint8);cv2.fillPoly(m,[np.int32(rrect(cx,cy,rw,rh,10+100*k,7*k)*16)],255,cv2.LINE_AA,4);m=m.astype('f4')[...,None]/255;img=f2*m+np.array([9,7,6],'f4')*(1-m)
@@ -193,7 +193,7 @@ def lens(f,k,col):
     c=caus(XX/210,YY/210,0)[...,None] if False else 1;return f*(1-.35*k*s)+np.array(col,'f4')*(s*.62*c+gl*.30)*k
 def s08(t,D,e):return lift(rf('s08',t*30).astype('f4'))
 def lift(f,k=1.35,g=.80):return 255*np.power(np.clip(f/255.,0,1),g)*min(k,1.12)
-PLACES=lambda:[glass(at('C1',60),420),glass(at('C2E',20),520),glass(at('F1',40),500),glass(rf('s33',20).astype('f4'),720)]
+PLACES=lambda:[glass(at('C1',60),420),glass(at('C2E',20),520),glass(rf('s04',20).astype('f4'),900),glass(rf('s33',20).astype('f4'),720)]
 def s08b(t,D,e):
     """he turns, and one place after another passes over the glass; the last one is the aquarium and we go in"""
     i=t*30;f=lift(rf('s08b',i).astype('f4'));q=box('s08b',i);a0=e(w(7,'around'))-.25;st=(D-.62-a0)/4;k=(t-a0)/max(st,.1);P=PLACES();j=int(np.clip(k,0,4));A=glass(at('A_K1',0),520);sh=lambda p,x:np.roll(p,int(x),1);im=(P+[A])[j].astype('f4');nx=min(max((k-j)*st/.10,0),1)
