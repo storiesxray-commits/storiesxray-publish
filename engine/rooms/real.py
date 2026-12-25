@@ -32,7 +32,7 @@ def go(k):
     q=subprocess.Popen(['ffmpeg','-v','error','-ss',str(a),'-t',str(d),'-i',p,'-an','-vf',f'fps=30,scale=-2:{H}:flags=lanczos,crop=3412:{H}','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE);w=F.writer(f'real/{k}.mp4');mw=None;sg=None;pm=None;ft=None
     if mask or pr:
         import mediapipe as mp;sg=mp.solutions.selfie_segmentation.SelfieSegmentation(model_selection=0);mw=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','gray','-s','540x960','-r','30','-i','-','-c:v','ffv1',f'real/{k}_m.mkv'],stdin=subprocess.PIPE)
-    QQ=(quads_k(k) if k in KEY else quads(k)) if pr else None;i=0
+    QQ=quads_h(k) if k in HAND else (quads_k(k) if k in KEY else quads(k)) if pr else None;i=0
     while True:
         b=q.stdout.read(3412*H*3)
         if len(b)<3412*H*3:break
@@ -40,7 +40,7 @@ def go(k):
         if sg:
             s=cv2.resize(f,(540,960),interpolation=cv2.INTER_AREA);m=sg.process(cv2.cvtColor(s,cv2.COLOR_BGR2RGB)).segmentation_mask.astype('f4');m=np.clip(cv2.ximgproc.guidedFilter(cv2.cvtColor(s,cv2.COLOR_BGR2GRAY).astype('f4')/255,m,8,1e-3),0,1);m=np.clip((m-.35)/.4,0,1);pm=m if pm is None else .65*m+.35*pm
             mw.stdin.write((pm*255).astype(np.uint8).tobytes())
-            if pr:f=fill(f,QQ[min(i,len(QQ)-1)]-[x,0],pm)
+            if pr:f=fill(f,QQ[min(i,len(QQ)-1)]-[x,0],pm,(1.01,1.05) if k in HAND else (1.13,1.10))
         w.stdin.write(F.grade(f,lut,sat).tobytes());i+=1
     w.stdin.close();w.wait();mw and (mw.stdin.close(),mw.wait());print(k,i,flush=True)
 REF={'s29a':[(3.2,[(866,646),(904,622),(962,880),(880,890)]),(4.4,[(898,684),(922,662),(989,942),(912,950)])],'s01':[(10.0,[(423,767),(763,691),(786,1080),(464,1152)])],'s20':[(11.0,[(576,753),(886,681),(910,1058),(612,1130)]),(11.8,[(673,570),(916,535),(900,816),(683,820)]),(12.5,[(735,480),(916,475),(892,752),(722,746)])],'s30':[(.2,[(727,632),(950,596),(953,832),(746,850)])]}
@@ -87,16 +87,22 @@ def quads_k(k):
     for i,q in walk(K[-1][0],K[-1][1],len(G)-1).items():Z[i]=q
     for i,q in walk(K[0][0],K[0][1],0).items():Z[i]=q
     return np.array(Z)*2
-def fill(f,Q,m):
+HAND={'s30': {0: [(750, 630), (961, 593), (968, 800), (771, 828)], 9: [(717, 632), (944, 597), (946, 814), (737, 840)], 18: [(707, 635), (938, 599), (939, 814), (734, 842)], 27: [(729, 630), (950, 594), (958, 806), (758, 831)], 36: [(777, 632), (971, 601), (985, 797), (809, 828)], 45: [(792, 632), (940, 601), (948, 795), (812, 821)], 54: [(811, 614), (909, 595), (918, 784), (825, 803)], 63: [(840, 601), (903, 591), (921, 778), (858, 800)]}, 's01': {0: [(648, 620), (823, 601), (851, 893), (682, 949)], 9: [(551, 664), (798, 636), (819, 954), (588, 982)], 18: [(434, 713), (747, 664), (766, 1005), (477, 1055)], 27: [(388, 746), (737, 686), (750, 1061), (432, 1117)], 36: [(442, 752), (786, 681), (805, 1061), (486, 1128)], 45: [(502, 771), (836, 696), (860, 1072), (544, 1145)], 54: [(548, 779), (877, 698), (897, 1078), (593, 1150)], 63: [(576, 748), (899, 670), (925, 1050), (619, 1117)]}}
+def quads_h(k):
+    """corners placed by hand every 9 frames, smooth curve in between"""
+    from scipy.interpolate import PchipInterpolator as P
+    S30=HAND[k];n=sorted(S30);z=P(n,np.float32([S30[i] for i in n]).reshape(len(n),8))(np.clip(np.arange(90),0,63));return z.reshape(-1,4,2)*2
+def fill(f,Q,m,g=(1.13,1.10)):
     """cloth over the print: smooth membrane from the cloth around it, plus fine weave"""
-    s=cv2.resize(f,(270,480),interpolation=cv2.INTER_AREA).astype('f4');q=Q/4.;c=q.mean(0);q=c+(q-c)*np.float32([1.13,1.10]);z=np.zeros((480,270),np.uint8);cv2.fillPoly(z,[q.astype(int)],255);z=cv2.dilate(z,np.ones((5,5),np.uint8))
+    s=cv2.resize(f,(270,480),interpolation=cv2.INTER_AREA).astype('f4');q=Q/4.;c=q.mean(0);q=c+(q-c)*np.float32(g);z=np.zeros((480,270),np.uint8);cv2.fillPoly(z,[q.astype(int)],255);z=cv2.dilate(z,np.ones((5,5),np.uint8))
     if not z.any():return f
-    body=cv2.resize(m,(270,480))>.75;hole=z>0;src=(~hole)&body&(s[...,2]-s[...,1]<30)&(s.max(-1)>95)
+    body=cv2.resize(m,(270,480))>.75;hole=z>0;src=(~hole)&body&(cv2.dilate((s[...,2]-s[...,1]>=26).astype(np.uint8),np.ones((13,13),np.uint8))==0 if g[0]<1.05 else s[...,2]-s[...,1]<30)&(s.max(-1)>95)
     A=s*src[...,None];w=src.astype('f4');fl=np.zeros_like(s);W_=np.zeros((480,270),'f4')
+    tight=g[0]<1.05
     for g in(4,8,16,32,64):b=cv2.GaussianBlur(A,(0,0),g);bw=cv2.GaussianBlur(w,(0,0),g);k=1/(g**2.2);fl+=b*k;W_+=bw*k
     fl/=np.maximum(W_,1e-6)[...,None];fl=np.where(hole[...,None],fl,s)
     for _ in range(60):fl=np.where(hole[...,None],cv2.blur(fl,(5,5)),s)
-    big=cv2.resize(fl,(W,H),interpolation=cv2.INTER_CUBIC);al=cv2.GaussianBlur(cv2.resize(z,(W,H),interpolation=cv2.INTER_LINEAR),(0,0),7).astype('f4')[...,None]/255;al*=np.clip(cv2.resize(m,(W,H))*3-1.4,0,1)[...,None]
+    big=cv2.resize(fl,(W,H),interpolation=cv2.INTER_CUBIC);al=cv2.GaussianBlur(cv2.resize(z,(W,H),interpolation=cv2.INTER_LINEAR),(0,0),7).astype('f4')[...,None]/255;al*=1 if tight else np.clip(cv2.resize(m,(W,H))*3-1.4,0,1)[...,None]
     n=np.random.default_rng(1).normal(0,1.6,(H,W,1)).astype('f4');return np.clip(f*(1-al)+(big+n)*al,0,255).astype(np.uint8)
 if __name__=='__main__':
     for k in(sys.argv[1:] or S):go(k)
