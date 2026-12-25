@@ -47,7 +47,7 @@ def X():
     import xr;return xr
 def skel(*a):
     if a not in _x:
-        if len(_x)>2:_x.clear()
+        if len(_x)>8:_x.clear()
         _x[a]=X().skel(*a)
     return _x[a]
 def xpass(a,cam,k=1.,spp=3,**kw):
@@ -270,7 +270,7 @@ def make(k,still=None):
     os.makedirs('cut',exist_ok=True);o=F_writer(f'cut/{k}.mp4');n=round(D*FPS)+(1 if k!='s39' else 0)
     for i in range(n):
         img=f(min(i,round(D*FPS)-1)/FPS,D,e);img=grain(img,i) if k in OURS else img;o.stdin.write(np.clip(img,0,255).astype(np.uint8).tobytes())
-    o.stdin.close();o.wait();print(k,n,flush=True)
+    o.stdin.close();o.wait();print(k,n,flush=True);_x.clear();_v.clear()
 def F_writer(p):return subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-crf','12','-preset','medium','-g','15','-pix_fmt','yuv420p','-movflags','+faststart',p],stdin=subprocess.PIPE)
 if __name__=='__main__':
     a=sys.argv[1:]

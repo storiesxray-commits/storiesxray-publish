@@ -16,7 +16,7 @@ FPS=30
 def dim(t0,step=.38):
     """tanks go dark one after another; every point keeps the share of light of the tanks still on"""
     def at(t):
-        k=[1-ez(min(max((t-t0-step*i)/.45,0),1)) for i in(4,2,0,3,1)]
+        k=[dr.opaque(mi.Float,float(1-ez(min(max((t-t0-step*i)/.45,0),1)))) for i in(4,2,0,3,1)]
         def g(p):
             n=mi.Float(0);d=mi.Float(1e-6)
             for (x,z,a),q in zip(UN,k):
@@ -25,6 +25,7 @@ def dim(t0,step=.38):
         return g
     return at
 def water(t):
+    t=dr.opaque(mi.Float,float(t))
     def g(p):
         w=mi.Bool(False)
         for x,z,a in UN:

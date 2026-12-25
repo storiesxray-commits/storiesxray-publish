@@ -56,8 +56,9 @@ def model(name,to=np.eye(4),tint=None,sel=None,rough=None,nor=True,recolor=None)
         if al is not None:b={'type':'mask','opacity':bmp(al[::-1],True),'bsdf':b}
         out.append((v,np.asarray(m.faces),uv,b,N))
     return out
-_n=[0]
+_n=[0];BONES=[False]   # BONES: X-ray scenes keep only the shapes (no textures in memory)
 def mesh(v,f,uv=None,b=None,N=None,em=None):
+    if BONES[0]:b=uv=N=None
     _n[0]+=1;p=f'ply/{os.getpid()}_{_n[0]}.ply';v=np.asarray(v,'f4');f=np.asarray(f,'i4');c=[v];pr=['x','y','z']
     if N is not None:c.append(np.asarray(N,'f4'));pr+=['nx','ny','nz']
     if uv is not None:c.append(np.asarray(uv,'f4'));pr+=['u','v']
@@ -103,12 +104,12 @@ def rays(cam,W,H,spp,seed,ap=0.,foc=4.):
     """cam=(eye,look,vfov deg,roll)"""
     e,l,fov=cam[:3];roll=cam[3] if len(cam)>3 else 0;e,l=np.array(e,float),np.array(l,float);w=l-e;w/=np.linalg.norm(w);up=np.array(cam[4] if len(cam)>4 else(0,1,0),float);r=np.cross(up,w);r/=np.linalg.norm(r);u=np.cross(w,r);r=-r*-1
     if roll:c,q=math.cos(roll),math.sin(roll);r,u=r*c+u*q,u*c-r*q
-    N=W*H*spp;sm=mi.load_dict({'type':'independent','sample_count':spp});sm.seed(seed,N);i=dr.arange(mi.UInt32,N)//spp
-    j=sm.next_2d();x=mi.Float(i%W)+j.x;y=mi.Float(i//W)+j.y;t=math.tan(math.radians(fov)/2);X=(2*x/W-1)*t*W/H;Y=(1-2*y/H)*t
-    R,U,Wv,E=[mi.Vector3f(*map(float,q)) for q in(r,u,w,e)];d=Wv+R*X+U*Y
+    N=W*H*spp;sm=mi.load_dict({'type':'independent','sample_count':spp});sm.seed(dr.opaque(mi.UInt32,seed),N);i=dr.arange(mi.UInt32,N)//spp
+    j=sm.next_2d();x=mi.Float(i%W)+j.x;y=mi.Float(i//W)+j.y;t=math.tan(math.radians(fov)/2);X0=(2*x/W-1)*W/H;Y0=(1-2*y/H)
+    R,U,Wv,E=[mi.Vector3f(*[dr.opaque(mi.Float,float(c_)) for c_ in q]) for q in(r,u,w,e)];t,ap_,foc_=dr.opaque(mi.Float,t),dr.opaque(mi.Float,float(ap)),dr.opaque(mi.Float,float(foc));X,Y=X0*t,Y0*t;d=Wv+R*X+U*Y
     o=mi.Point3f(E)
     if ap>0:
-        q=mi.warp.square_to_uniform_disk(sm.next_2d());off=(R*q.x+U*q.y)*ap;pf=o+d*foc;o=o+off;d=pf-o
+        q=mi.warp.square_to_uniform_disk(sm.next_2d());off=(R*q.x+U*q.y)*ap_;pf=o+d*foc_;o=o+off;d=pf-o
     ray=mi.Ray3f(o,dr.normalize(d))
     return ray,sm,i
 def acc(v,i,W,H,spp):
@@ -150,8 +151,8 @@ class Film:
         s.warm=warm
         s.S,s.W,s.H,s.w,s.h,s.spp,s.hs,s.depth,s.amin,s.cl=S,W,H,W//div,H//div,spp,hs,depth,amin,clampv;s.p=None;s.I=mi.load_dict({'type':'path','max_depth':depth,'rr_depth':5});s.n=0
     def center(s,cam,W,H):
-        i=dr.arange(mi.UInt32,W*H);e,r,u,w,t=basis(cam);X=(2*(mi.Float(i%W)+.5)/W-1)*t*W/H;Y=(1-2*(mi.Float(i//W)+.5)/H)*t;R,U,Wv=[mi.Vector3f(*map(float,q)) for q in(r,u,w)]
-        si=s.S.sc.ray_intersect(mi.Ray3f(mi.Point3f(*map(float,e)),dr.normalize(Wv+R*X+U*Y)));ok=si.is_valid();P=dr.select(ok,si.p,mi.Point3f(1e4));n=dr.select(ok,si.n,0);return np.array(P).T.reshape(H,W,3).astype('f4'),np.array(n).T.reshape(H,W,3).astype('f4')
+        i=dr.arange(mi.UInt32,W*H);e,r,u,w,t=basis(cam);op=lambda q:[dr.opaque(mi.Float,float(c_)) for c_ in q];t=dr.opaque(mi.Float,t);X=(2*(mi.Float(i%W)+.5)/W-1)*t*W/H;Y=(1-2*(mi.Float(i//W)+.5)/H)*t;R,U,Wv=[mi.Vector3f(*op(q)) for q in(r,u,w)]
+        si=s.S.sc.ray_intersect(mi.Ray3f(mi.Point3f(*op(e)),dr.normalize(Wv+R*X+U*Y)));ok=si.is_valid();P=dr.select(ok,si.p,mi.Point3f(1e4));n=dr.select(ok,si.n,0);return np.array(P).T.reshape(H,W,3).astype('f4'),np.array(n).T.reshape(H,W,3).astype('f4')
     def light(s,cam,spp,seed):
         S,w,h=s.S,s.w,s.h;ray,sm,i=rays(cam,w,h,spp,seed);sc=S.sc;si=sc.ray_intersect(ray);ok=si.is_valid();ft=si.bsdf().eval_features(si,ok);al=dr.select(ok,ft.diffuse_albedo+ft.specular_reflectance,0);em=si.emitter(sc).eval(si,ok)
         al=dr.select(dr.max(em)>0,1,dr.maximum(al,.02));L,_=s.I.sample(sc,sm,ray,None,True);E=dr.minimum(L,s.cl)/al;E=dr.minimum(dr.select(ok,E,L),s.cl*1.5);nn=dr.select(ok,si.n,0)

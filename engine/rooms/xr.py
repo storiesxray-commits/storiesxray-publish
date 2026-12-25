@@ -19,6 +19,10 @@ def tedge(S,x,z,a):
         for y in(.02,.42,1.42):S.add(tube(R((p[0],y,p[1])),R((q[0],y,q[1])),.008))
         S.add(tube(R((p[0],0,p[1])),R((p[0],1.42,p[1])),.008))
 def skel(which,part='all'):
+    import lib,gc;lib.BONES[0]=True
+    try:return _skel(which,part)
+    finally:lib.BONES[0]=False;lib._c.clear();gc.collect()
+def _skel(which,part='all'):
     """part: all | units (only the five) | shell"""
     o=rooms.shell;rooms.shell=edges;ob=Scene.build
     try:

@@ -122,6 +122,7 @@ SPEC=[((.95,.45,.04),(.95,.93,.9),'bars',0,.115),((.95,.85,.08),(.02,.02,.03),'b
 LEAF=max(range(3),key=lambda k:len(trimesh.load(P+'potted_plant_02/potted_plant_02.gltf').geometry[trimesh.load(P+'potted_plant_02/potted_plant_02.gltf').graph[trimesh.load(P+'potted_plant_02/potted_plant_02.gltf').graph.nodes_geometry[k]][1]].faces))
 def ripples(t,k=1.):
     """light thrown by the moving water on ceiling and floor"""
+    t=dr.opaque(mi.Float,float(t))
     def f(si,al,ok):
         p=si.p;up=dr.abs(si.n.y);w=mi.Float(0)
         for x,z,_ in UN:w+=dr.exp(-(dr.square(p.x-x*.8)+dr.square(p.z-z))/1.5)
