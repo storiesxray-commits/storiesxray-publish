@@ -421,7 +421,7 @@
     const norm = (w) => w.toLowerCase().replace(/[.,!?…:"]/g, "");
     const ACR = new Set(["DNA", "RNA", "CEO", "USA", "NASA", "ADHD", "UV", "TV", "AI", "MIT", "NYU", "UCLA", "FDA", "CDC", "WHO", "MRI", "CT", "ER", "IQ", "GPS", "PNAS", ...(opt.acronyms || [])]);
     const chunks = [], seenNum = new Set(); let kIdx = 0;
-    for (const S of tm.sentences) S.words.forEach((w, i) => { const p = S.words[i - 1]; if (p && w.s < p.e && p.e < w.e) w.s = Math.max(p.e + .02, w.e - .42); });   // the aligner gives a word after a full stop the whole pause: its caption came early and wiped the end of the phrase before ("healthy people.", "in a while?")
+    for (const S of tm.sentences) S.words.forEach((w, i) => { const p = S.words[i - 1]; if (p && w.s >= 0 && w.s < p.e && p.e < w.e) w.s = Math.max(p.e + .02, w.e - .42); });   // the aligner gives a word after a full stop the whole pause: its caption came early and wiped the end of the phrase before ("healthy people.", "in a while?"). A negative start is on purpose: that word must be readable in frame 0
     for (const S of tm.sentences) { let cur = [];
       const flush = () => { if (cur.length) chunks.push({ sp: S.speaker || "narrator", sent: S.i, ws: cur }); cur = []; };
       for (const w of S.words) { let d = show[w.w] ?? show[norm(w.w)] ?? w.w; if (d === "") { if (cur.length) cur[cur.length - 1].e = w.e; continue; }
