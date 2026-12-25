@@ -14,9 +14,17 @@ def spread(P,k,lim):
     return np.array(c)
 K1=np.zeros(124,bool);K1[spread(P1,8,(.40,.66))]=True
 K2=np.zeros(279,bool);K2[rng.choice(279,134,False)]=True;assert K1.sum()==8 and K2.sum()==134
-T=dict(g09=(23.42,28.0),g11=(30.48,34.0),g16=(46.6,50.05),g17=(50.0,54.6))
+T=dict(gB=(46.6,54.6),gA=(23.1,34.4),gW=(37.6,43.2),g09=(23.42,28.0),g11=(30.48,34.0),g16=(46.6,50.05),g17=(50.0,54.6))
+_o=[((i+.5*(j%2))*.112,j*.112*.866) for i in range(-34,35) for j in range(-52,14)];_o=np.array([q for q in _o if np.hypot(q[0],q[1]/1.7)>np.hypot(P1[:,0],P1[:,1]/1.7).max()+.05 and np.hypot(q[0]/3.2,(q[1]+1.7)/2.9)<1]);_o+=rng.uniform(-.012,.012,_o.shape);PW_=np.r_[P1,_o];tw=np.r_[t1,rng.uniform(0,1,len(_o))]
+S0=int(np.argmin(np.hypot(*(P1-np.array([.13,.22])).T)))
 def state(k,t):
     a,b=T[k];u=(t-a)/(b-a);e=u*u*(3-2*u)
+    if k=='gA': # one take: out of one lamp, over the 124, up, and down to 8
+        d=(P1[:,1]*-1+.86)/1.72;on=ss(0,.30,t-(23.95+1.35*d+.12*t1));on[S0]=1.;cl=ss(0,.42,t-(27.10+.35*d));d2=1-R1;off=ss(0,.42,t-(30.72+1.15*d2+.10*t1));cl[S0]=max(cl[S0],1-ss(24.2,25.2,t));B=on*(.22+.78*cl)*np.where(K1,1.,1-off);q=np.array([P1[S0,0],.064,P1[S0,1]])
+        w=float(ss(23.1,25.6,t));v=float(ss(28.0,31.4,t));c1=mx(q+np.array([.01,.025,.13]),mx((.34,.44,1.42),(.20,.50,1.22),min(max((t-23.4)/4.6,0),1)),w);c2=mx((0,1.72,1.05),(0,2.02,.62),float(ss(30.0,34.4,t)));L=mx(q,(0,.03,.08),w);k_=.47+.15*v
+        ey=mx(c1,c2,v);return P1,t1,B*k_/.47,ey,mx(L,(0,0,.04),v),mx(44,46,v),mx(.004,.004,v),float(np.linalg.norm(ey-L))*(1-v)+1.55*v,.9+.1*v
+    if k=='gW': # the survey asked at one end of the table; everybody else was there all the time
+        v=float(ss(38.7,42.2,t));B=np.r_[np.where(K1,1.,0),np.full(len(_o),.62)*ss(0,1.0,t-(39.2+np.clip((.8-_o[:,1])/4.,0,1)*2.3+.35*tw[124:]))];ey=mx(mx((.10,.55,1.25),(.06,.62,1.30),u),(0,2.05,2.55),v);l=mx((0,.02,.15),(0,0,-.75),v);return PW_,tw,B,ey,l,mx(42,50,v),.004,float(np.linalg.norm(ey-l)),1.0
     if k=='g09':
         d=(P1[:,1]*-1+.86)/1.72;on=ss(0,.30,t-(23.46+1.45*d+.12*t1));cl=ss(0,.42,t-(27.10+.35*d));B=on*(.22+.78*cl);return P1,t1,B,mx((.34,.44,1.42),(.20,.50,1.22),u),mx((0,.03,.10),(0,.03,.02),u),44,.007,1.0,.9
     if k=='g11':
@@ -27,11 +35,15 @@ def state(k,t):
 _g={}
 def fr(k,t):
     P,tn,B,e,l,f,ap,foc,amb=state(k,t);n=len(P)
-    if n not in _g:_g[n]=GL(1080,1920,9,n)
-    a=_g[n](e,l,f,ap,foc,1.05,amb,int(t*1000)%9973,np.c_[P,B*{'g09':.47,'g11':.62,'g16':.42,'g17':.50}[k],tn])[...,::-1]
+    if n not in _g:_g[n]=GL(1080,1920,9 if n<400 else 6,n)
+    a=_g[n](e,l,f,ap,foc,1.05,amb,int(t*1000)%9973,np.c_[P,B*{'gA':.47,'gW':.60,'g09':.47,'g11':.62,'g16':.42,'g17':.50}[k],tn])[...,::-1]
     s=cv2.resize(a,(270,480),interpolation=cv2.INTER_AREA);hi=cv2.subtract(s,np.full_like(s,165));g=cv2.addWeighted(cv2.GaussianBlur(hi,(0,0),4),.5,cv2.GaussianBlur(hi,(0,0),18),.6,0);return cv2.add(a,cv2.resize(g,(1080,1920)))
 if __name__=='__main__':
-    if sys.argv[1]=='still':
+    if sys.argv[1]=='at':
+        o=[]
+        for q in sys.argv[2:]:k,t=q.split(':');t0=time.time();o.append(cv2.resize(fr(k,float(t)),(360,640),interpolation=cv2.INTER_AREA));print(q,round(time.time()-t0,1),flush=True)
+        cv2.imwrite('/tmp/w69/G.jpg',np.hstack(o))
+    elif sys.argv[1]=='still':
         o=[cv2.resize(fr(k,t),(432,768),interpolation=cv2.INTER_AREA) for k,t in(('g09',24.4),('g09',27.8),('g11',33.6),('g16',48.2),('g17',50.9),('g17',54.4))];cv2.imwrite('/tmp/w69/G.jpg',np.vstack([np.hstack(o[:3]),np.hstack(o[3:])]))
     else:
         for k in sys.argv[2:]:

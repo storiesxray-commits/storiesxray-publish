@@ -5,6 +5,10 @@ from world import paths,dead,tr,proj,TB
 import shots69 as Z
 W,H=1080,1920;ss=Z.ss;GOLD=np.array([96,190,255],'f4');MINT=np.array([219,232,134],'f4')
 def frames(k):
+    if k=='gB':   # one take: they wake, and the tide goes out
+        for i in range(51):yield cv2.imread(f'/tmp/w69/fr/g16/{i:04d}.jpg')
+        for p in sorted(glob.glob('/tmp/w69/fr/g17/*.jpg')):yield cv2.imread(p)
+        return
     for p in sorted(glob.glob(f'/tmp/w69/fr/{k}/*.jpg')):yield cv2.imread(p)
 P=paths();PP=np.concatenate([P[k] for k in('in','a','b','c','d','e')]);s_=np.r_[0,np.cumsum(np.linalg.norm(np.diff(PP,axis=0),axis=1))];S_=s_/s_[-1];DD=dead()
 def pol(l,Q,cam,w,v=255):
@@ -35,22 +39,41 @@ def cur27(f,t):
         w=t-83.30;l=np.zeros((H,W),np.uint8);A=np.linspace(0,6.2832,90)
         for q in range(4):
             r=.030+((w*.16+q*.045)%.18);a=max(0,1-r/.19)*ss(0,.25,w);pol(l,np.stack([-.098+r*np.cos(A),.150+r*np.sin(A),np.full(90,.012)],1),cam,5,int(230*a)) if a>.03 else None
-        f=glow(f,l,.8);x,y,_=proj(cam,tr(np.array([[-.03,.12,.09]])),W,H);yy,xx=np.mgrid[0:240,0:135];g=np.exp(-((xx*8-x[0])**2+(yy*8-y[0])**2)/(2*520.**2)).astype('f4');f=np.clip(f+cv2.resize(g,(W,H))[...,None]*GOLD*.30*ss(0,.45,w),0,255).astype(np.uint8)
+        f=glow(f,l,.7);x,y,_=proj(cam,tr(np.array([[-.03,.12,.09]])),W,H);yy,xx=np.mgrid[0:240,0:135];g=np.exp(-((xx*8-x[0])**2+(yy*8-y[0])**2)/(2*520.**2)).astype('f4');f=np.clip(f+cv2.resize(g,(W,H))[...,None]*GOLD*.17*ss(0,.45,w),0,255).astype(np.uint8)
     return f
 JO=np.array([-.092,.040,.12]) # the joint we cannot see into
 def cur30(f,t):
-    cam=Z.D3(t);x,y,_=proj(cam,tr(JO[None]),W,H);yy,xx=np.mgrid[0:240,0:135];d=np.hypot(xx*8+4-x[0],(yy*8+4-y[0]));k=1+.45*ss(91.9,94.0,t);d=d*(1+.10*np.sin(np.arctan2(yy*8-y[0],xx*8-x[0])*3+t*.7)+.06*np.sin(np.arctan2(yy*8-y[0],xx*8-x[0])*5-t));sh=np.clip(1-d/(430*k),0,1);sh=cv2.resize((sh*sh*(3-2*sh)).astype('f4'),(W,H));m_=(.90*np.clip(sh*1.15,0,1))[...,None];bl=cv2.resize(cv2.GaussianBlur(cv2.resize(f,(135,240),interpolation=cv2.INTER_AREA),(0,0),13),(W,H));f=(f*(1-m_)+(bl*.24+np.array([15,13,8]))*m_).astype(np.uint8);l=np.zeros((H,W),np.uint8)
-    sj=S_[np.argmin(np.linalg.norm(PP-JO,axis=1))]
+    """the joint is open: the current arrives, waits, and twice it jumps. Nobody touched anything"""
+    cam=Z.D3(t);l=np.zeros((H,W),np.uint8);sj=S_[np.argmin(np.linalg.norm(PP-JO,axis=1))];g0,g1=sj-.016,sj+.016
     def pulse(a,b,s0,s1,v=255):
         if a<=t<=b+.3:u=(t-a)/(b-a);q=s0+(s1-s0)*min(u,1);m=np.zeros_like(l);pol(m,part(max(0,q-.05),q),cam,10,int(v*(1-ss(b,b+.3,t))));l[:]=cv2.max(l,m)
-    m=np.zeros_like(l);pol(m,part(0,sj),cam,5,120);l=cv2.max(l,m);m=np.zeros_like(l);pol(m,part(sj,1),cam,5,int(120*ss(91.97,92.3,t)));l=cv2.max(l,m)
-    for a in(90.55,91.30,92.55,93.55):pulse(a,a+.62,max(0,sj-.36),sj)
-    for a in(91.97,93.20):pulse(a,a+.7,sj,1)
-    tubes(l,cam,t,[1,.95*1,1,1,1] if t>92.3 else [ss(91.97,92.3,t),1,1,1,1]);l=(l*(1-np.clip(sh*1.7,0,1))).astype(np.uint8)
-    f=glow(f,l,.9)
-    q=max(0,1-abs(t-91.97)/.12) # one spark of light behind the shadow
-    if q>0:f=np.clip(f+sh[...,None]*GOLD*.55*q,0,255).astype(np.uint8)
+    J=(91.97,93.60);on=max(ss(q,q+.10,t)*(1-ss(q+.75,q+1.25,t)) for q in J)
+    m=np.zeros_like(l);pol(m,part(0,g0),cam,6,135);l=cv2.max(l,m);m=np.zeros_like(l);pol(m,part(g1,1),cam,6,int(60+110*on));l=cv2.max(l,m)
+    for a in(90.55,91.30,92.85):pulse(a,a+.66,max(0,g0-.36),g0)
+    for a in J:pulse(a+.04,a+.66,g1,1)
+    A_,B_=PP[np.argmin(abs(S_-g0))],PP[np.argmin(abs(S_-g1))];x,y,_=proj(cam,tr(np.stack([A_,B_])),W,H)
+    for q in(0,1):cv2.circle(l,(int(x[q]*16),int(y[q]*16)),int((8+3*math.sin(t*14+q*2)+5*on)*16),235,-1,cv2.LINE_AA,4)
+    arc=max((1-ss(q+.05,q+.42,t))*(t>=q) for q in J)
+    if arc>.02:
+        r=np.random.default_rng(int(t*30));n=9;u=np.linspace(0,1,n);L=math.hypot(x[1]-x[0],y[1]-y[0]);nx,ny=-(y[1]-y[0])/L,(x[1]-x[0])/L
+        for w_ in(9,4):
+            j_=r.uniform(-1,1,n)*np.sin(np.pi*u)*L*.32;pt=np.stack([x[0]+(x[1]-x[0])*u+nx*j_,y[0]+(y[1]-y[0])*u+ny*j_],1);cv2.polylines(l,[np.int32(pt*16)],False,int(255*arc),w_,cv2.LINE_AA,4)
+    tubes(l,cam,t,[.30+.70*on]*5);f=glow(f,l,.8)
+    if arc>.02:yy,xx=np.mgrid[0:240,0:135];g=np.exp(-((xx*8-x.mean())**2+(yy*8-y.mean())**2)/(2*230.**2)).astype('f4');f=np.clip(f+cv2.resize(g,(W,H))[...,None]*GOLD*.26*arc,0,255).astype(np.uint8)
     return f
+def door(f,t):
+    """the picture is the moonlit room; the light of the opened door and the man's shadow are worked out for every frame on the real surfaces"""
+    import mitsuba as mi
+    global _DF
+    if '_DF' not in globals():_DF=Z.F_('ms34',lambda:Z.A('moon',((-.13,2.64,.6),)));x=np.linspace(0,8,40000)[:,None].repeat(3,1);y=Z.tone(x,1.12)[:,0];_DF.inv=np.interp(np.arange(256)/255.,y,x[:,0]).astype('f4')
+    a,b=Z.T['s34'];u=(t-a)/(b-a);cam=(Z.mix((.98,1.36,.95),(.92,1.34,1.05),u),(.04,.93,2.8),46);P,_=_DF.center(cam,W,H);p=mi.Point3f(*[mi.Float(P[...,q].ravel()) for q in(0,1,2)]);g=np.array(Z.doorlight(p,t)).reshape(H,W).astype('f4');g=np.where(P[...,2]>5e3,0,g);R_=Z.RP;dl=(abs(P[...,0]-R_[0]-.112)<.089)&(abs(P[...,1]-R_[1]-.186)<.052)&(P[...,2]<R_[2]-Z.world.RD/2+.02);g=np.where(dl,g*.22,g);g=cv2.GaussianBlur(g,(0,0),1.5)[...,None]
+    c=_DF.inv[f];c=c+c/1.05*g*np.array([.62,1.45,2.6],'f4')*1.5;return (Z.tone(c,1.12)*255).astype(np.uint8)
+def rec(f,t):
+    q=ss(58.75,58.95,t)*(1-ss(61.95,62.2,t))
+    if q<=0:return f
+    l=np.zeros((H,W),np.uint8);x0,x1,y0,y1,n=96,984,236,1236,84
+    for x,y,a,b in((x0,y0,1,1),(x1,y0,-1,1),(x0,y1,1,-1),(x1,y1,-1,-1)):cv2.polylines(l,[np.int32([[x,y+b*n],[x,y],[x+a*n,y]])],False,255,5,cv2.LINE_AA)
+    f=cv2.addWeighted(f,1,cv2.cvtColor(l,8),.72*q,0);b=q*(1 if ((t-58.75)%1.)<.62 else .18);m=np.zeros((H,W),np.uint8);cv2.circle(m,(160*16,300*16),19*16,255,-1,cv2.LINE_AA,4);g=cv2.GaussianBlur(m[200:400,60:260],(0,0),16);m=m.astype('f4')/255;v=m;v[200:400,60:260]+=g/255.*.7;return np.clip(f*(1-np.minimum(v,1)[...,None]*b)+v[...,None]*b*np.array([52,48,235]),0,255).astype(np.uint8)
 def out(k):
     if k=='d25':
         n=int(round((81.55-76.35)*60))+2;A=smooth.resample(frames('s25'),15,60,int((79.6-76.35)*60));B=smooth.resample(frames('x26'),15,60,int((81.65-78.3)*60)+1);a=b=None;y0=np.arange(H,dtype='f4')[:,None]
@@ -58,10 +81,10 @@ def out(k):
             t=76.35+i/60;a=next(A,a)
             if t>=78.3-1e-6:b=next(B,b)
             if t<78.42 or b is None:yield a;continue
-            u=ss(78.42,79.45,t);y=1500-1300*u
+            u=(t-78.42)/1.03;u=u*(.55+.45*u) if u>0 else 0;y=1500-1620*u
             if t>79.5:o=b.copy()
             else:
-                m=np.clip((y0-y)/2,0,1)[...,None];ln=(np.exp(-((y0-y)/2.4)**2)+.16*np.exp(-np.abs(y0-y)/34))[...,None];o=np.clip(a*(1-m)+b*m+ln*MINT*(1-ss(79.35,79.5,t)),0,255).astype(np.uint8)
+                m=np.clip((y0-y)/2,0,1)[...,None];ln=(np.exp(-((y0-y)/2.4)**2)+.16*np.exp(-np.abs(y0-y)/34))[...,None];o=np.clip(a*(1-m)+b*m+ln*MINT,0,255).astype(np.uint8)
             if t>80.1: # dust; one spark waits at the edge
                 l=np.zeros((H,W),np.uint8);r=np.random.default_rng(4)
                 for j in range(26):x=r.uniform(120,960)+18*math.sin(t*.9+j);yv=r.uniform(620,1230)+(t-80)*r.uniform(-14,18);cv2.circle(l,(int(x*16),int(yv*16)),int(r.uniform(1.2,2.6)*16),int(120*ss(80.1,80.6,t)*r.uniform(.4,1)),-1,cv2.LINE_AA,4)
@@ -70,12 +93,12 @@ def out(k):
     else:
         src=dict(s27='x27',s30='x30').get(k,k);a,b=(Z.T.get(src) or G.T[src]);n=int(round((b-a)*60))
         for i,f in enumerate(smooth.resample(frames(src),15,60,n)):
-            t=a+i/60;yield cur27(f,t) if k=='s27' else cur30(f,t) if k=='s30' else f
+            t=a+i/60;yield cur27(f,t) if k=='s27' else cur30(f,t) if k=='s30' else door(f,t) if k=='s34' else f
 import globeshots as G
 if __name__=='__main__':
     if sys.argv[1]=='still':
         o=[]
-        for k,t,i in(('x27',82.2,None),('x27',82.9,None),('x27',84.0,None),('x30',91.5,None),('x30',93.4,None)):
+        for k,t,i in(('x27',82.2,None),('x27',82.9,None),('x27',84.0,None),('x30',91.2,None),('x30',92.05,None)):
             f=cv2.imread(f'/tmp/w69/fr/{k}/{int(round((t-Z.T[k][0])*15)):04d}.jpg');o.append(cv2.resize((cur27 if k=='x27' else cur30)(f,t),(486,864),interpolation=cv2.INTER_AREA))
         cv2.imwrite('/tmp/w69/L.jpg',np.hstack(o))
     else:

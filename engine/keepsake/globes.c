@@ -31,7 +31,7 @@ static int trace(V o,V d,float*T,V*N,int*part,int skip){ // grid walk on xz whil
     float nx=mx<mz?mx:mz;if(H&&*T<nx)break;if(mx<mz){x+=sx;t=mx;mx+=dx;}else{z+=sz;t=mz;mz+=dz;}}
   return H;}
 static V light(V p,V N,int self){ // globes as soft spheres
-  V s=v(0,0,0);for(int i=0;i<n;i++){float b=G[i*4+2];if(b<.002f||i==self)continue;V d=su(v(G[i*4],CY+.004f,G[i*4+1]),p);float q=dt(d,d);if(q>1.6f)continue;float r=sqrtf(q),c=dt(d,N)/r;c=(c+R/r*.55f)/(1+R/r*.55f);if(c<=0)continue;float w=b*c*R*R/(q+R*R*.35f)*(q<1.2f?1:(1.6f-q)/.4f);
+  V s=v(0,0,0);for(int i=0;i<n;i++){float b=G[i*4+2];if(b<.002f||i==self)continue;V d=su(v(G[i*4],CY+.004f,G[i*4+1]),p);float q=dt(d,d);float QM=n>400?.42f:1.6f;if(q>QM)continue;float r=sqrtf(q),c=dt(d,N)/r;c=(c+R/r*.55f)/(1+R/r*.55f);if(c<=0)continue;float w=b*c*R*R/(q+R*R*.35f)*(q<QM*.6f?1:(QM-q)/(QM*.4f));
     // base of the lamp shades the table right under it
     if(p.y<.001f){float h=sqrtf(d.x*d.x+d.z*d.z);float k=(h-BR*.9f)/(BR*1.5f);w*=k<0?.04f:k>1?1:.04f+.96f*k*k*(3-2*k);}
     s=ad(s,mu(warm(G[i*4+3]),w));}

@@ -13,11 +13,33 @@ def cup(S,x,z,ry=0):
     v,f,n=lathe([(.0001,.060),(.0384,.060)],c,'y',48);S.add(mesh(v,f,v[:,:2],TEA,n))
     a=np.linspace(-1.35,1.35,24);q=np.stack([.036+.022*np.cos(a),.040+.021*np.sin(a),0*a],1);co,si=math.cos(ry),math.sin(ry);q=np.stack([q[:,0]*co,q[:,1],q[:,0]*si],1)+np.array(c);v,f,n=tube(q,.0040,10);S.add(mesh(v,f,None,CUP,n))
 def A(group,cups):
-    bd=Scene.build;Scene.build=lambda s,e={}:s;S=room(group,im('him'));Scene.build=bd
+    bd=Scene.build;Scene.build=lambda s,e={}:s;_p=world.photo;world.photo=lambda S,c,w,h,img,ry=0,tilt=.16,fr=None:_p(S,(-.30,RP[1],2.80),.205,.1815,im('torn'),.10,.13,fr);S=room(group,im('torn'));world.photo=_p;Scene.build=bd
     for c in cups:cup(S,*c)
     return S.build()
 SH=[(-.135,1.62,'p2',.150,.185,.13),(.125,1.62,'p0',.160,.194,-.10),(-.120,1.27,'p3',.205,.167,.08),(.130,1.27,'p1',.210,.157,-.08),(-.02,.94,'p4',.235,.168,.04)]
 SY=1.27;SZ=2.90
+_TX={}
+def face(F,k):
+    """the couple's photo: 0 = his head torn out, 1 = he is there"""
+    if not _TX:_TX['a'],_TX['b']=[np.asarray(im(n)).astype('f4')/255 for n in('torn','whole')]
+    if id(F) not in _TX:
+        P=mi.traverse(F.S.sc);sh=_TX['a'].shape;q=[x for x in P.keys() if x.endswith('.data') and tuple(getattr(P[x],'shape',()))[:2]==sh[:2]];assert len(q)==1,q;_TX[id(F)]=(P,q[0],[None])
+    P,q,l=_TX[id(F)];k=round(float(k),2)
+    if l[0]!=k:
+        x=_TX['a']*(1-k)+_TX['b']*k;x=(x*255+.5).astype(np.uint8);P[q]=type(P[q])(x);P.update();l[0]=k
+    return F
+def faceon(sid,t):
+    if sid=='s04':return ss(8.35,8.95,t)*(1-ss(10.25,10.75,t))
+    if sid=='s35':return ss(106.9,107.8,t)
+    return 1. if sid=='s37' else 0.
+def doorlight(p,t):
+    """someone opens the door behind us and comes in: warm light and a man's shadow on the wall (point light in the corridor)"""
+    D=(.55,1.45,-1.6);k=(3.05-D[2])/dr.maximum(p.z-D[2],.05);x=D[0]+(p.x-D[0])*k;y=D[1]+(p.y-D[1])*k
+    e=lambda a,b,q:dr.square(dr.clip((q-a)/(b-a),0,1))*(3-2*dr.clip((q-a)/(b-a),0,1))
+    o=ss(102.85,103.75,t);xr=.62;xl=xr-1.35*o;lit=e(xl-.03,xl+.03,x)*(1-e(xr-.04,xr+.04,x))*(1-e(1.98,2.06,y))
+    xc=.86-.80*ss(103.25,105.2,t);by=.012*math.sin((t-103)*7)
+    head=dr.sqrt(dr.square((x-xc)/(.098-.018*dr.clip((1.62+by-y)/.12,0,1)))+dr.square((y-1.605-by)/.128));ear=dr.sqrt(dr.square((dr.abs(x-xc)-.088)/.013)+dr.square((y-1.595-by)/.026));head=dr.minimum(head,ear);neck=dr.maximum(dr.abs(x-xc)/(.062+.5*dr.square(dr.clip(1.47+by-y,0,.2))*4),dr.abs(y-1.43-by)/.12);v=dr.clip((1.445+by-y)/.24,0,1);sw=.245*dr.sqrt(dr.sqrt(dr.maximum(1-dr.square(dr.square(1-v)),0))*dr.sqrt(v));body=dr.select(y<1.445+by,dr.abs(x-xc)/dr.maximum(sw,.01),9.)
+    m=dr.minimum(dr.minimum(head,neck),body);return .02+o*lit*(.10+.90*e(.93,1.10,m))
 def C(group):
     S=Scene();Zb=3.05;S.add(quad((0,1.6,Zb),(-2,0,0),(0,1.2,0),pbr('beige_wall_001',.6,tint=(.62,.66,.60))));wd=pbr('oak_veneer_01',1.1,rough=.34,tint=(.72,.50,.33))
     for y in(1.62,1.27,.94,.60,1.98):smoothbox(S,(-1.05,y-.026,2.76),(1.05,y,3.05),.006,wd,1.3)
@@ -36,23 +58,27 @@ def F_(key,mk,**k):
 XC=lambda i:SH[i][0]
 def lampA(t,sid):
     if sid=='s04':u=ss(7.55,8.95,t)*(1-ss(10.2,10.95,t));return u,max(.055,u)
+    if sid=='h07':u=.30+.70*ss(20.5,22.6,t);return u,max(.055,u*.4)
     if sid=='s35':u=ss(105.9,107.9,t)*.85;return u,max(.055,u)
     return 0,.055
 def frame(sid,t):
     a,b=T[sid];u=(t-a)/(b-a)
-    if sid in('s04','s34','s35','s37','s25'):
-        cam={'s04':(mix((-.26,1.24,.82),(-.16,1.14,1.12),u),mix((.05,.97,2.8),(.045,.94,2.8),u),46),
-             's34':(mix((.98,1.36,.95),(.92,1.34,1.05),u),(.04,.93,2.8),46),'s35':(mix((.92,1.34,1.05),(.80,1.28,1.22),u),(.04,.93,2.8),46),
-             's37':(mix((-.62,1.16,1.72),(-.50,1.10,1.90),u),mix((-.135,.88,2.8),(-.155,.875,2.8),u),45),'s25':D1(t)}[sid]
-        cups={'s04':((-.13,2.64,.6),),'s34':((-.13,2.64,.6),),'s35':((.31,2.66,2.4),),'s37':((-.155,2.63,.6),(.035,2.60,2.5)),'s25':()}[sid]
-        L,k=lampA(t,sid);m=F_('m'+sid,lambda:A('moon',cups))(cam,extra=lambda si,al,ok:dialglow(si,al,ok,k*1.15))
-        if sid=='s37':c=m*np.array([2.5,2.05,1.5])*1.35
+    if sid in('s04','s34','s35','s37','s25','h07'):
+        cam={'s04':(mix((-.14,1.18,1.25),(-.20,1.08,1.62),u),mix((.0,.93,2.8),(-.095,.905,2.8),u),46),
+             's34':(mix((.98,1.36,.95),(.92,1.34,1.05),u),(.04,.93,2.8),46),'s35':(mix((.36,1.26,1.22),(.10,1.16,1.50),u),mix((.0,.93,2.8),(-.07,.91,2.8),u),46),
+             's37':(mix((-.36,1.12,1.70),(-.30,1.08,1.80),u),mix((-.17,.87,2.8),(-.175,.87,2.8),u),44),'s25':D1(t),'h07':(mix((-.10,1.12,1.42),(.47,1.075,2.33),u**1.5*(1.6-.6*u)),mix((.10,.92,2.8),(.52,1.050,2.83),ss(0,.62,u)),44)}[sid]
+        cups={'s04':((-.13,2.64,.6),),'s34':((-.13,2.64,.6),),'s35':((-.13,2.64,.6),),'s37':((-.255,2.61,.6),(-.075,2.60,2.5)),'s25':(),'h07':((-.13,2.64,.6),)}[sid]
+        L,k=lampA(t,sid);fo=faceon(sid,t);m=face(F_('m'+sid,lambda:A('moon',cups)),fo)(cam,every=1 if sid=='h07' else 4,extra=lambda si,al,ok:dialglow(si,al,ok,k*1.15))
+        if sid=='s37':c=m*np.array([2.5,2.05,1.5])*1.6
         else:
-            c=m*{'s04':.95,'s34':1.05,'s35':.85,'s25':1.05}[sid]
-            if sid=='s34':  # corridor light comes in from the door behind us
-                pass
-            if L>.001 or sid in('s04','s35'):c=c+F_('l'+sid,lambda:A('lamp',cups))(cam)*L*.62
+            c=m*{'s04':.95,'s34':1.05,'s35':.85,'s25':1.05,'h07':.9}[sid]
+            if L>.001 or sid in('s04','s35','h07'):c=c+face(F_('l'+sid,lambda:A('lamp',cups)),fo)(cam,every=1 if sid=='h07' else 4)*L*.62
         return tone(bloom(c,.07),1.12)
+    if sid=='sh': # one long look at her shelf: named one by one, five minutes, then the months go by as one band of sun
+        e1=ss(57.2,62.6,t);e2=ss(62.2,67.0,t);cam=(mix(mix((.05,1.36,.92),(.0,1.32,1.22),e1),(.25,1.40,1.33),e2),mix((.03,1.33,2.9),(.0,1.31,2.9),e1),39);v=ss(63.55,64.25,t)
+        on=[ss(q-.10,q+.38,t)*(1-v) for q in(60.37,60.71,60.94,61.30,61.52)];xb=-.75+1.55*(t-64.0)/2.75
+        g=lambda p:.045+sum(dr.exp(-dr.square((p.x-SH[i][0])/.12)-dr.square((p.y-SH[i][1]-.09)/.13))*on[i] for i in range(5))*1.2+1.6*v*dr.exp(-dr.square((p.x-xb+(p.y-SY)*.45)/.17))
+        return tone(bloom(F_('ash',lambda:C('amb'))(cam)*(.80+.35*v)+F_('wsh',lambda:C('lamp'))(cam,gain=g)*(np.array([1.,1.,1.])+v*np.array([.15,.08,0])),.05),1.08)
     if sid in('s19','s21','s29'):
         cam={'s19':(mix((.03,1.34,1.02),(.0,1.32,1.22),u),mix((.03,1.33,2.9),(.0,1.30,2.9),u),38),
              's21':(mix((.42,1.44,1.25),(.24,1.40,1.32),u),mix((.03,1.32,2.9),(.0,1.32,2.9),u),40),
@@ -65,7 +91,7 @@ def frame(sid,t):
         else:
             yl=.80+.93*ss(a+.05,89.35,t);dm=1-.25*ss(89.4,90.4,t);g=lambda p:(.03+1.15/(1+dr.exp((p.y+(p.x)*.9-yl-.03)/.022)))*dm
         m=F_('a'+sid,lambda:C('amb'))(cam);l=F_('w'+sid,lambda:C('lamp'))(cam,gain=g)
-        return tone(bloom(m*(.5 if sid!='s21' else 1.0)+l*(np.array([1.15,1.08,1.0]) if sid=='s21' else 1.),.05),1.05)
+        return tone(bloom(m*({'s19':1.15,'s29':.5}.get(sid,1.0))+l*(np.array([1.15,1.08,1.0]) if sid=='s21' else 1.),.05),1.05)
     if sid in('x26','x27','x30'):
         S=_S.setdefault('XR',None) or XR();_S['XR']=S;cam={'x26':D1,'x27':D2,'x30':D3}[sid](t)
         c=xray(S,cam,1080,1920,4,int(t*100),layers=16,pw=2.4,base=.010,fade=.35);b_=~np.isfinite(c);c=np.where(b_,cv2.medianBlur(np.nan_to_num(c,nan=0,posinf=0,neginf=0).astype('f4'),5),c);c=c*1.05
@@ -74,7 +100,7 @@ def frame(sid,t):
 def D1(t):e=ss(76.35,82.2,t)*.6+.4*(t-76.35)/5.5;return (mix((.13,1.10,1.18),(.03,.96,1.52),e),mix((.05,.90,2.8),(.05,.888,2.8),e),40)
 def D2(t):u=(t-81.55)/2.75;return (mix((.30,1.02,2.20),(-.18,.95,2.24),u),mix((.12,.84,2.80),(-.02,.85,2.80),u),44)
 def D3(t):u=(t-90.5)/3.9;return (mix((-.34,1.10,2.36),(-.27,.985,2.50),u),mix((-.075,.825,2.80),(-.085,.82,2.80),u),42)
-T=dict(s04=(7.02,11.7),s34=(102.85,105.35),s35=(105.35,108.6),s37=(111.05,113.45),s25=(76.35,79.6),s19=(57.2,62.35),s21=(64.13,66.8),s29=(87.75,90.6),x26=(78.3,81.65),x27=(81.55,84.4),x30=(90.5,94.5))
+T=dict(h07=(20.1,23.6),sh=(56.9,67.1),s04=(7.02,11.7),s34=(102.85,105.35),s35=(105.35,108.6),s37=(111.05,113.45),s25=(76.35,79.6),s19=(57.2,62.35),s21=(64.13,66.8),s29=(87.75,90.6),x26=(78.3,81.65),x27=(81.55,84.4),x30=(90.5,94.5))
 if __name__=='__main__':
     T0=time.time()
     if sys.argv[1]=='fix':
@@ -86,7 +112,7 @@ if __name__=='__main__':
         cv2.imwrite(f'st_{sys.argv[2]}.jpg',np.hstack(o))
     else:
         for k in sys.argv[2:]:
-            _S.clear();a,b=T[k];os.makedirs(f'fr/{k}',exist_ok=True);n=int(round((b-a)*FPS))+1
+            _S.clear();_TX.clear();a,b=T[k];os.makedirs(f'fr/{k}',exist_ok=True);n=int(round((b-a)*FPS))+1
             if len(os.listdir(f'fr/{k}'))>=n:continue
             for i in range(n):
                 p=f'fr/{k}/{i:04d}.jpg'
