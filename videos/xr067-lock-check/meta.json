@@ -25,16 +25,15 @@
   "voice": "xr12",
   "tone": "insider",
   "voices": [
-   "xr12",
-   "xr2"
+   "xr12"
   ],
-  "multi_voice": true,
+  "multi_voice": false,
   "voice_tempo": 1.0,
-  "brand_line": "This is Stories X-Ray. Here's how to check only once.",
+  "brand_line": "This is Stories X-Ray. Here's how to stop going back.",
   "brand_line_family": "promesa",
-  "brand_position": "pre_key",
+  "brand_position": "pre_payoff",
   "footage": true,
-  "duration_s": 68.498,
+  "duration_s": 49.688,
   "hook_type": "question_aimed_at_viewer_from_inside_a_lock",
   "technique": "One place, the inside of a lock: a real woman seen through the keyhole, a mint X-ray that shows the bolt move, a key that prints itself in wax (one press sharp, five presses five outlines that disagree, a key that never touches, one press on purpose) and a keyway that becomes a railway tunnel where 17 of 20 red lamps go out",
   "opening": "xray_of_a_lock_with_a_real_woman_staring_through_the_keyhole",
@@ -47,7 +46,8 @@
    "big": "wipe",
    "num": "growcount",
    "exit": "fade"
-  }
+  },
+  "voice_choice": "one voice: the story is 'you'; a second voice added nothing in the cold reads"
  },
  "sources": [
   {
