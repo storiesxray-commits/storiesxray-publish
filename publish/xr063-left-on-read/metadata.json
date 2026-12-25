@@ -9,7 +9,7 @@
     "youtube"
   ],
   "series": "X-Ray Everyday",
-  "status": "ready",
+  "status": "hold",
   "title": "Being left on read can stress you more than a no",
   "experiment": {
     "engine": "hyperframes",
@@ -207,5 +207,6 @@
   },
   "id": "xr063-left-on-read",
   "duration_s": 85.2,
-  "publish_time_local": "19:18"
+  "publish_time_local": "19:18",
+  "hold_reason": "Pulled from the schedule 25/12/2026 10:57 (owner 10:52: take down scheduled videos that miss the new rules, rework, upload again). 28 % entirely ours (min 50) and loose bank clips. Being re-edited: loose clips replaced by one idea of our own, the reply-shaped hole under her message. CLAIMED by the 25/12 10:52 chat session."
 }
