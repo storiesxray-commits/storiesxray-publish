@@ -109,20 +109,21 @@ def field(kind,P1=None,P2=None,A1=None,A2=None,lamp=True):
     cups(S,P2,A2,glow=None if kind=='room' else 3.2,n=48)
     if kind=='room' and lamp: S.add(soft((-3.4,3.0,4.4),(0,0,2.),1.5,1.1,(6.,7.4,10.)));S.add(soft((3.0,2.2,-.4),(0,0,1.6),.9,.8,(8.5,5.9,3.5)))
     return S.build()
-def ggain(P,g,sig=.10):
+def ggain(P,g,sig=.10,wall=True):
     """gain of the glow film at every point: that of the nearest glowing cup"""
     X0,Z0,n=-2.,-1.,(400,700);xs=X0+np.arange(n[0])*.01;zs=Z0+np.arange(n[1])*.01;XX,ZZ=np.meshgrid(xs,zs);d=np.stack([np.hypot(XX-x,ZZ-z) for x,z in P]);idx=d.argmin(0)
     def make(vals):
         v=np.asarray(vals,'f4');v=v[:,None] if v.ndim==1 else v;m=v[idx];m=cv2.GaussianBlur(m,(0,0),sig*10);m=m[...,None] if m.ndim==2 else m;T_=[mi.Float(np.ascontiguousarray(m[...,j]).ravel()) for j in range(m.shape[2])]
         def f(p):
-            ix=mi.UInt32(dr.clip((p.x-X0)*100,0,n[0]-1));iz=mi.UInt32(dr.clip((p.z-Z0)*100,0,n[1]-1));o=[dr.gather(mi.Float,q,iz*n[0]+ix) for q in T_];return o[0] if len(o)==1 else mi.Color3f(*o)
+            wl=1. if wall else dr.select((p.z>.13)|(p.y<-.05),0.,1.)
+            ix=mi.UInt32(dr.clip((p.x-X0)*100,0,n[0]-1));iz=mi.UInt32(dr.clip((p.z-Z0)*100,0,n[1]-1));o=[dr.gather(mi.Float,q,iz*n[0]+ix) for q in T_];return o[0] if len(o)==1 else mi.Color3f(*o)*wl
         return f
     return make
 def sill(kind,cupsx,rings,ledges=((0.,),),lamp=1.):
     """white painted ledges in front of a dawn window; cupsx = [(x,y,z,angle)]"""
     S=Scene();w=flat((.62,.60,.57),.45);
     for (y,) in ledges: S.add(rbox((-1.4,y-.045,-.12),(1.4,y,.16),.006,w))
-    S.add(quad((0,.2,.17),(1.4,0,0),(0,.9,0),flat((.40,.42,.46),.9)) if len(ledges)>1 else quad((0,-.6,.17),(1.4,0,0),(0,.58,0),flat((.40,.42,.46),.9)))
+    S.add(quad((0,.2,.17),(1.4,0,0),(0,.9,0),flat((.30,.36,.46),.9)) if len(ledges)>1 else quad((0,-.6,.17),(1.4,0,0),(0,.58,0),flat((.40,.42,.46),.9)))
     for y in sorted({c[1] for c in cupsx}):
         q=[c for c in cupsx if c[1]==y];V,F,N=many(cup_geo(80),[(c[0],c[2]) for c in q],[c[3] for c in q]);S.add(mesh(V+[0,y,0],F,None,CER(),N));V,F,_=many(coffee_geo(),[(c[0],c[2]) for c in q],[0]*len(q));S.add(mesh(V+[0,y,0],F,None,COF,None,em=None if kind=='room' else (3.2,3.2,3.2)))
     for x,y,z in rings:
