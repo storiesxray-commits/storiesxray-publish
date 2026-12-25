@@ -1,6 +1,6 @@
 """STORY GATE (owner 25/12/2026: "muchos no tienen relación uno de otro, muchos no cuentan bien el tema... solo los videos de bancos máximo 30 %, todo lo otro lo tenés que desarrollar vos").
 Two halves:
-  PLAN  (part of director.py, xr065+): bank footage <= 30 % of the running time COUNTING retouched takes, one visual idea that grows, a reason for every shot, an opening that is never a bare stock take.
+  PLAN  (part of director.py, xr065+): bank footage 30-40 % of the running time COUNTING retouched takes (owner 25/12, second message: "un mínimo 30 % y un máximo 40 %... más apoyos"), each take there to support something, one visual idea that grows, a reason for every shot, an opening that is never a bare stock take.
   FILM  (part of qa.py, xr065+): somebody who has read nothing watches the exported file, tells the topic back and judges every shot. videos/<id>/story.json, tied to the SHA-256 of that exact file.
   python3 tools/story.py bank <id>       # measured bank share, shot by shot
   python3 tools/story.py plan <id>       # exit 2 until the plan passes
@@ -10,7 +10,7 @@ Two halves:
 A shot counts as bank time when its kind is "real" or "augmented", or when it is "ours" but a bank take fills >= 25 % of the picture ("bank_area": 0-1)."""
 import hashlib, json, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-FROM, MAX_BANK, MIN_SHOT, MIN_TELL, AREA = 65, 30.0, 7, 9, .25
+FROM, MIN_BANK, MAX_BANK, MIN_SHOT, MIN_TELL, AREA = 65, 30.0, 40.0, 7, 9, .25
 ROLES = {"opens_question", "shows_cause", "shows_proof", "shows_consequence", "answers", "feeling", "brand"}
 def num(v): m = re.match(r"xr(\d+)", v); return int(m[1]) if m else 0
 def applies(v): return num(v) >= FROM
@@ -25,7 +25,9 @@ def plan(v, d=None):
     if not S: return ["story_shots_missing"]
     b = bank(S)
     if b > MAX_BANK + .05: e.append(f"bank_footage_{b:.0f}%_of_the_video(max {MAX_BANK:.0f}, retouched takes included)")
+    if b < MIN_BANK - .05: e.append(f"bank_footage_{b:.0f}%_of_the_video(min {MIN_BANK:.0f})")
     for s in S:
+        if is_bank(s) and len(str(s.get("earns_place") or "")) < 15: e.append(f"{s.get('id')}:earns_place_missing(what this real take helps to feel or understand that we could not build)")
         if s.get("kind") == "ours" and "bank_area" not in s: e.append(f"{s.get('id')}:bank_area_missing(0 if nothing from a bank is on screen)")
         if s.get("role") not in ROLES: e.append(f"{s.get('id')}:role_invalid({'|'.join(sorted(ROLES))})")
         if len(str(s.get("because") or "")) < 15: e.append(f"{s.get('id')}:because_missing(what the previous shot left open and this one moves forward)")
@@ -75,7 +77,7 @@ if __name__ == "__main__":
     c, v = sys.argv[1:3]; S = (load(v, "treatment.json") or {}).get("shots") or []
     if c == "bank":
         for s in S: print(f"{s['id']:>6} {float(s['t0']):6.2f}-{float(s['t1']):6.2f} {'BANK' if is_bank(s) else 'ours'} {s.get('kind')}")
-        print(f"bank footage: {bank(S):.1f} % (max {MAX_BANK:.0f})")
+        print(f"bank footage: {bank(S):.1f} % (allowed {MIN_BANK:.0f}-{MAX_BANK:.0f})")
     elif c == "blind": print(BLIND.replace("{MP4}", f"{ROOT}/out/{v}/{v}.mp4").replace("{RANGES}", json.dumps([[s["id"], s["t0"], s["t1"]] for s in S])))
     elif c == "template":
         p = f"{ROOT}/videos/{v}/story.json"

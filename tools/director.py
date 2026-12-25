@@ -36,7 +36,6 @@ def devices_check(vid, d):
         if not os.path.exists(p): continue
         for y in json.load(open(p)).get("devices") or []:
             e += [f"{x.get('device')}:already_used_in_{v}" for x in D if same(x.get("device"), y.get("device"))]
-    e += [f"{s.get('id')}:earns_place_missing" for s in d.get("shots") or [] if s.get("kind") in ("real", "augmented") and len(str(s.get("earns_place") or "")) < 15]
     return e
 
 def check(vid):
@@ -86,7 +85,7 @@ def check(vid):
     al = sum(sec.values()); r = 100 * sec["real"] / al
     if r > 30: e.append(f"too_much_plain_footage_{r:.0f}%(max 30)")
     import story
-    if story.applies(vid): e += story.plan(vid, d)   # bank <= 30 % in total, one idea that grows, every shot with a reason (owner 25/12/2026)
+    if story.applies(vid): e += story.plan(vid, d)   # bank 30-40 % in total, one idea that grows, every shot with a reason (owner 25/12/2026)
     elif sec["real"] + sec["augmented"] <= 0: e.append("no_real_scene")
     return e
 
