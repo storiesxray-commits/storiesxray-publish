@@ -54,10 +54,11 @@ def footage_check(vid):
 # Monetization shield (owner 24/12/2026, topics/REALISMO.md "Licencia y monetización"), from xr065
 BANKS = {"mixkit.co": "Mixkit", "coverr.co": "Coverr", "dareful.com": "Dareful", "nasa.gov": "NASA", "cdc.gov": "CDC", "archive.org": "Internet Archive", "vecteezy.com": "Vecteezy", "videezy.com": "Videezy"}
 def rights_check(foot, desc):
-    """own work >= 60 % of screen time; only known banks; licence usable on a monetised channel; the description names each bank and what we made"""
+    """own work >= 45 % of screen time (story.MIN_OURS); only known banks; licence usable on a monetised channel; the description names each bank and what we made"""
+    import story
     e = []; low = desc.lower(); mx = foot.get("mix") or {}
     try:
-        if float(mx["ours"]) < 59.9: e.append(f"own_work_{float(mx['ours']):.0f}%(min 60 fully ours)")
+        if float(mx["ours"]) < story.MIN_OURS - .05: e.append(f"own_work_{float(mx['ours']):.0f}%(min {story.MIN_OURS:.0f} fully ours)")
     except (KeyError, TypeError, ValueError): pass      # mix_missing is already reported
     for c in foot.get("clips", []):
         i = c.get("name", "?"); host = (re.match(r"https://([^/]+)", str(c.get("page", ""))) or [0, ""])[1].lower(); lic = str(c.get("license", ""))

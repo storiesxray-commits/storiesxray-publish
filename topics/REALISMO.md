@@ -41,7 +41,7 @@ Antes de buscar tomas o escribir código, anotar en `meta.json` → `experiment.
 **Regla vigente (dueño, 25/12/2026 10:25: "solo plano video sin ninguna animación nuestra en esa escena puede máximo entre 30 a 35 %… si tiene radiografía ya es otra cosa"): video plano ≤ 30–35 %, solo como apoyo.** Medido en segundos de pantalla:
 - **Video plano (`real`, máximo 35 %):** una toma de banco sin ninguna animación nuestra en esa escena. Color, grano, subtítulos o la placa no la sacan de esta categoría.
 - **Toma con animación nuestra (`augmented`):** radiografía, pantalla nuestra o un gráfico que actúa y explica dentro de la escena. NO cuenta como video plano. Presencia real en total (plana + con animación, y planos `ours` con `bank_area` ≥ 25 %): al menos 30 %.
-- **Todo nuestro (≥ 40 %):** mundos, objetos, cortes, experimentos y mecanismos hechos por código, con volumen, luz, materiales y movimiento. Nunca placa suelta, caricatura ni dibujo plano.
+- **Todo nuestro (≥ 45 %, sin contar las tomas con radiografía; dueño, 25/12/2026):** mundos, objetos, cortes, experimentos y mecanismos hechos por código, con volumen, luz, materiales y movimiento. Nunca placa suelta, caricatura ni dibujo plano.
 - **Una idea visual por video** (`visual_idea` en `treatment.json`): una imagen propia que explica el tema y crece en ≥ 3 etapas. Los demás planos salen de ella o vuelven a ella.
 - Cada toma de banco lleva `earns_place`: qué ayuda a sentir o entender que nosotros no podríamos construir.
 - Cada plano lleva `role` y `because` (qué dejó abierto el anterior y qué avanza este). Nunca más de 8 s lejos del protagonista de la historia, que puede ser un objeto o un mundo nuestro.
@@ -69,7 +69,7 @@ Antes de buscar tomas o escribir código, anotar en `meta.json` → `experiment.
   y gráficos hechos para ese tema. **Nunca un pase de tomas de banco con voz encima:** al menos 70 % del tiempo en pantalla con trabajo nuestro visible.
 - La persona filmada nunca queda mal: no decir ni insinuar que ELLA tiene un trastorno, una adicción, una enfermedad o hizo algo malo.
 - **Blindaje de monetización (dueño, 24/12/2026: "que un gran porcentaje sea nuestro, creado y con la identidad del sistema"; lo frena `qa.py` desde xr065, `shotplan.rights_check`):**
-  (1) **≥ 40 % del tiempo TODO nuestro** en cualquier tipo de tema; video plano de banco ≤ 35 % (dueño, 25/12/2026); la toma con radiografía no cuenta como plana.
+  (1) **≥ 45 % del tiempo TODO nuestro, sin contar las tomas con radiografía,** en cualquier tipo de tema; video plano de banco ≤ 35 % (dueño, 25/12/2026); la toma con radiografía no cuenta como plana.
   (2) **Descripción:** una o dos frases, escritas distinto cada vez, que digan qué hicimos nosotros para ESE video y nombren cada banco usado. No pegar la lista de 10 a 15 links (los créditos no dan derechos y parece un compilado): la lista completa con página y licencia es `footage.json`. Excepción: CC BY exige autor y link.
   (3) Solo bancos conocidos; nada "Restricted", NC, ND, SA ni editorial. No afirmar en la descripción nada que no sea cierto (las voces son sintéticas: no decir "nuestras voces").
   (4) Si llega un reclamo de Content ID: mirar `footage.json`, y disputar solo si la licencia de ese clip lo respalda.
