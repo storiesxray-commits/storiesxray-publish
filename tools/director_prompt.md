@@ -33,7 +33,7 @@ ONE FILM, NOT STOCK CLIPS IN A ROW (owner 25/12/2026, his main complaint). The v
 Add to treatment.json: "spine": {"person","place","series","thread"}. Shots may last up to 12 s.
 
 OURS FIRST, ONE IDEA (owner 25/12/2026; overrides anything above or in REALISMO.md that conflicts, including "no stretch longer than 8 s without a real person or place"):
-   a) PLAIN BANK FOOTAGE (kind "real": nothing of ours moving in the shot) IS AT MOST 28 % OF THE RUNNING TIME, always as SUPPORT for our animation. A take with our X-ray or animation acting on it is "augmented": it is not plain and does not count in that limit.
+   a) PLAIN BANK FOOTAGE (kind "real": nothing of ours moving in the shot) IS AT MOST 23 TO 26 % OF THE RUNNING TIME (plan for 23; above 26 it is blocked), always as SUPPORT for our animation. A take with our X-ray or animation acting on it is "augmented": it is not plain and does not count in that limit.
       Colour, grain, captions or the logo alone do not make a shot "augmented": our animation has to explain something in it. At least 50 % is entirely ours ("ours"; augmented takes do not count here); real people or places, plain or augmented, fill at least 30 %.
       For "ours" shots set "bank_area" (0-1, part of the picture filled by a bank take; 0 if none). 0.25 or more counts as real presence, never as plain footage.
    b) VISUAL IDEA, decided before the shot list: one image or mechanism of ours that EXPLAINS this topic (not a decoration of it). It appears early, changes at least 3 times and pays off at the end.
@@ -57,7 +57,7 @@ NEVER THE SAME WAY OF EXPLAINING (owner 25/12/2026: think every idea to the extr
    List what the last 8 videos used (treatment.json "devices"; for older ones read their shots) and do not repeat it: not the same metaphor, own world, way of counting or way in.
    Renaming an old device is repeating it. Only the channel's signatures stay: mint line, 3D X sting, captions. Techniques and code may be reused, the picture people see may not.
    Real footage is there for impact, to explain or to connect. For each real/augmented shot write "earns_place": what it gives that our own animation could not, and how it touches the shots next to it.
-   If removing it loses nothing, it is filler: cut it. Plain bank footage stays at 28 % at most (see OURS FIRST).
+   If removing it loses nothing, it is filler: cut it. Plain bank footage stays at 26 % at most (see OURS FIRST).
 Add to treatment.json: "devices": [{"idea": "what must be understood", "kind": "quantity|time|mechanism|comparison|emotion|other", "device": "2-5 word name of the visual form",
    "shot": id, "rejected": ["other form", "other form"], "why_best": "..."}], at least 3, all different.
 
