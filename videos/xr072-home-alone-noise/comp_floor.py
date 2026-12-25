@@ -20,9 +20,9 @@ def grain(img, f, k=5.):
 def vign(img): return img * (1.12 - .5 * np.clip(np.hypot((XX - 540) / 900, (YY - 900) / 1250), 0, 1) ** 2)[..., None]
 BG = np.dstack([np.full((H, W), v, 'f4') for v in (16, 11, 7)])   # BGR: near-black, a little cold
 def frame(shot, i, n):
-    d = f'/tmp/w72/fr/{shot}'; u = i / max(n - 1, 1); x = np.load(f'{d}/x_{i:04d}.npy').astype('f4')
+    d = f'/tmp/w72/fr/{shot}'; u = i / max(n - 1, 1); x = np.nan_to_num(np.load(f'{d}/x_{i:04d}.npy').astype('f4'), nan=0., posinf=0., neginf=0.)
     if shot == 's10':
-        ph = cv2.imread(f'{d}/{i:04d}.png').astype('f4'); xl = BG * .6 + xr_light(x)
+        ph = cv2.imread(f'{d}/{i:04d}.png').astype('f4'); ph = 255 * (ph / 255) ** .72 * 1.18;    xl = BG * .6 + xr_light(x)
         y = H * (-.05 + 1.15 * ss(.18, .82, u))                        # the line comes down over ~1.6 s, starting after the cut has settled
         m = np.clip((y - YY) / 18 + .5, 0, 1)[..., None]                 # above the line: X-ray; below: the floor as it looks
         out = xl * m + ph * (1 - m); out = scan(out, y, ss(.12, .22, u) * (1 - ss(.9, 1, u)))

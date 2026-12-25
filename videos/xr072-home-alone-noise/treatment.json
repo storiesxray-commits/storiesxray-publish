@@ -1,14 +1,15 @@
 {
  "about": "Everyone has frozen at a creak in an empty home with the heart already pounding; by the end you know the noise was most likely the house shrinking as it cools, that in experiments the very same bang makes people blink harder in the dark than in the light, and that the brain jumps on purpose, like a smoke alarm that would rather go off for toast than miss a fire, while nobody yet knows exactly why darkness does it to us.",
  "subject": "body",
- "why_this_form": "The noise belongs to the house but the story belongs to the body: the scare is a reflex (a blink that starts a jump) that the dark makes bigger. So one real woman (Mia, the 'you') carries the film in one flat on one night, the real hallway is the second character, and our inside goes into two places: under the floor (joists and a pipe shrinking: the noise explained) and into bodies (her heart, the volunteer's blink and flinch, the alarm in her head). The study is told as a lamp that goes on and off on the SAME volunteer, which is exactly what the experiments did and what 'lights on, dark' means to anyone. Different from xr071 (also home alone, also 'Hello?'): no bed, no phone, she is awake on a sofa with a lamp, the first X-ray goes into the house and not into a head, and the experiment is a blink trace, not a beep game.",
+ "why_this_form": "REDESIGN 25/12 after the footage search: the first chosen treatment, 'Mia and the Lamp' (one actress on a sofa, 12 gestures), is dead on feasibility (would score 4): no free commercially licensed series of one actress at home at night with those gestures exists on the usable banks (Coverr free is 1080p and its 4K is paid; Mixkit offered only a horror B&W clip, a chess clip and an actress who is crying/distressed, which we must not present as fear nor imply a disorder; Pexels/Pixabay are blocked). The script already speaks in second person ('You're home alone'), so the film becomes FIRST PERSON: the viewer is Mia, her voice is the inner voice, and we never see her face (only her hand on the lamp, from her eyes). The noise belongs to the house and the story to the body, so the real takes are PLACES and OBJECTS of one flat at night (hallway, door ajar, boards, curtain, window, frost, smoke detector, toast) plus ONE real volunteer man for the study, and our inside goes under the floor and into bodies. This also separates it from xr071 (home alone, 'Hello?', a visible woman in bed with a phone): here there is no visible protagonist at all, the first X-ray goes into the house, and the experiment is a blink trace.",
  "retell": "One reading, my words: you are alone, you hear a creak, your heart races before you know what it was; you think it was a step. The narrator says the noise is real but it is the house: at night it cools and wood and pipes shrink, the floor moves and creaks. Mia asks why a creak feels so scary in the dark. Scientists played sudden bangs through headphones to people with lights on and off and measured their blinks; a blink is the start of a jump, so a bigger blink means a bigger scare; in the dark the same bang gave a bigger blink. Then the channel line. Why does the brain think 'person' and not 'wind'? Like a smoke alarm that goes off for toast so it never misses a fire: jumping for nothing costs seconds, missing an intruder could cost your life, so the brain chooses the dangerous guess (the smoke detector principle). Why the dark? Rats, night animals, are jumpier in light; we, day animals, are jumpier in the dark; nobody knows exactly why. So it was the house, probably; the pounding heart proves your alarm works, not that someone is there.",
  "newcomer_flags": [
-  "'Wood and pipes shrink a tiny bit' - a newcomer does not picture pipes inside a floor: shown as an X-ray under the boards (s10-s12) on the exact words.",
-  "'Some with the lights on, some in the dark' sounds like two groups; in the sources each person went through light and dark phases. Picture fixed: the SAME man, lamp on then off (s17-s18), so the image never implies two groups.",
-  "'A blink is the first part of a jump' - not obvious; shown as the startle chain on one real body in order: lids, then shoulders, then head (s21).",
-  "'Same noise. Bigger blink.' only lands if both rows share one identical burst; s24 draws one glyph above both traces, shape only, no numbers.",
-  "'It's proof your alarm works' - 'alarm' must already mean the smoke alarm in her head; set up by the chamber rhyme in s31-s32 and paid off in s49.",
+  "'You' with a second voice could confuse: Mia's lines are whispered, close, and always over a first-person picture (your hand, your doorway), so her voice reads as your own inner voice; the narrator always speaks over places, the study or our X-rays.",
+  "'Wood and pipes shrink a tiny bit' - shown as an X-ray under the boards (s10-s12) on the exact words.",
+  "'Some with the lights on, some in the dark' sounds like two groups; in the sources each person went through light and dark phases: the SAME volunteer, his room lit then dark (s17-s18).",
+  "'A blink is the first part of a jump' - shown as the startle chain in order on the volunteer's traced X-ray (s21).",
+  "'Same noise. Bigger blink.' lands only with one identical burst above both rows (s24, shape only, no numbers).",
+  "'It's proof your alarm works' - 'alarm' is set up by the detector-to-head rhyme (s31-s32) and paid off on the real detector (s49).",
   "'Scientists aren't sure yet' must not look like an answer: the scan stops halfway (s45)."
  ],
  "treatments": [
@@ -49,30 +50,31 @@
    }
   },
   {
-   "name": "Mia and the Lamp",
-   "idea": "Mia is the 'you': awake on a sofa, one lamp, a dark hallway. The lamp is the engine: she switches it off when she asks why the dark is scarier, the volunteer's lamp goes on and off in the study, and she switches hers back on at the end. Her body, the house and the volunteer are X-rayed in turn.",
-   "frame0": "Mia from behind on a sofa, mug coming down, head already turning to a black doorway.",
-   "first_2_5s": "0.0 her head turns / 1.16 cut to her POV: the empty hallway / 2.03 the creak lands on an empty floor / 2.5 nothing there.",
-   "way_in": "First into the house (under the floor), then into bodies (heart, eye, the alarm in her head).",
-   "memorable_image": "The same lamp click in two worlds: the volunteer's lab and her living room, and the blink trace that grows when it goes dark.",
-   "ending": "She switches the lamp back on, laughs, sits with her mug; the chamber in her head blinks once and goes quiet; she glances at the doorway again (loop).",
-   "risk": "Looking like 'scared woman stock' and like xr071 (home alone, 'Hello?'). Fixed in attacks: no bed, no phone, the first X-ray goes into the house, one actress, and every real shot carries a precise gesture.",
+   "name": "You Are Mia: First Person, One Lamp",
+   "idea": "The viewer IS Mia: the whole real part is first person in one flat at night (lamp, mug, window, hallway, curtain, smoke detector, your own hand). Mia's voice is the inner voice of 'you'. The lamp is the engine: your hand turns it off at 'dark', the volunteer's room goes dark in the study, your hand turns it back on at the end. The house, a volunteer and the alarm in your head are X-rayed in turn.",
+   "frame0": "First person from the sofa: a warm lamp and a steaming mug by a rain-black window, handheld breath, already moving.",
+   "first_2_5s": "0.0 lamp, mug, rain window / 1.16 your eyes go to the dark hallway, door ajar / 2.03 the creak lands on an empty floor / 2.5 nothing there.",
+   "way_in": "First into the house (under the floor), then into bodies (your heart from below the frame, your head from behind, the volunteer's eye and flinch, the alarm).",
+   "memorable_image": "Your own hand switching the lamp off, the volunteer's room going dark, and the dark blink trace climbing past the light one.",
+   "ending": "Your lamp back on, the empty hallway warm, the real smoke detector blinks once steady on 'works', tilt to the lamp and window of frame 0 (loop).",
+   "risk": "Without a face, the scare can feel cold and like a property walk-through; the volunteer comes from a single 8.3 s 1080p clip. Fixed in attacks.",
    "scores": {
-    "stops_scroll": 9,
+    "stops_scroll": 8,
     "clarity": 9,
     "curiosity_to_the_end": 8,
     "explains_the_science": 9,
-    "feasible_perfectly": 8,
-    "originality_vs_last_5": 8
+    "feasible_perfectly": 9,
+    "originality_vs_last_5": 9
    }
   }
  ],
- "chosen": "Mia and the Lamp",
+ "chosen": "You Are Mia: First Person, One Lamp",
  "stolen_from_others": [
   "From The House Is Talking: the creak recorded once and reused sample-identical at 2.03 and 21.35, and the X-ray floor whose joint closes exactly on 'creaks' (HOUSE BONES).",
   "From The House Is Talking: frost growing on her window with the cold air made visible, so 'the air cools' is a cause you can see.",
   "From Same Bang, Two Rooms: the two stacked blink traces under one identical burst glyph, shape only, as the key image of 'Same noise. Bigger blink.'",
-  "From Same Bang, Two Rooms: real silence from 47.40 to 48.98 before the dark spike rises."
+  "From Same Bang, Two Rooms: real silence from 47.40 to 48.98 before the dark spike rises.",
+  "From the dead 'Mia and the Lamp': the lamp click as the engine and the loop back to the lamp of frame 0, now done by your own hand in first person."
  ],
  "shots": [
   {
@@ -81,12 +83,12 @@
    "t1": 1.16,
    "words": "You're home alone.",
    "kind": "real",
-   "see": "FRAME 0, already moving: MIA from behind-left on a sofa in a dim living room, one warm lamp, blue window light; she is lowering a mug and her head is already turning towards a dark open doorway behind her. Thumbnail reads without sound: a woman alone, a black doorway. Locked-off, slight handheld breath.",
-   "sound": "room tone of a quiet flat, fridge hum, mug touching the table at 0.10",
-   "music": "no music; one low sustained note fades in under the room tone",
+   "see": "FRAME 0, already moving, FIRST PERSON: what YOU see from the sofa: a warm lamp and a steaming mug by a rain-streaked black window, slight handheld breath; the window is the only cold light. No face anywhere in the film: the viewer is Mia.",
+   "sound": "room tone of a quiet flat, rain on glass, fridge hum",
+   "music": "no music; one low sustained note fades in",
    "transition": "hard open, no fade",
-   "search": "mixkit: woman alone living room night lamp sofa looks behind",
-   "fallback": "coverr list: night home woman; coverr find woman lamp night (a-woman-quietly-reading-a-book-near-a-lamp-at-home-ejw97jyeqj)"
+   "search": "coverr: [EXCLUDED: Coverr marks cozy-rainy-evening as AI-generated] Mixkit 4K: hand with a mug by a lamp at night (verify info; check that it is not AI-made and that no hands of a different person show)",
+   "fallback": "coverr: warming-up-hands-on-a-mug-3kazpjhxzt (mug only, crop hands out); mixkit search: lamp mug window rain night"
   },
   {
    "id": "s02",
@@ -94,12 +96,12 @@
    "t1": 3.1,
    "words": "And you hear a noise.",
    "kind": "real",
-   "see": "Her point of view: the dark hallway, empty, old wooden floor in a stripe of streetlight, a door ajar at the end. Nothing moves. On 'noise' (2.03) the frame holds, only the sound happens.",
-   "sound": "THE CREAK (one wooden floor creak, recorded once and reused at 21.35) exactly at 2.03; room tone drops 3 dB",
+   "see": "Your eyes turn: whip-free pan-cut to the dark hallway, empty, wooden floor in a stripe of streetlight, door ajar at the end. On 'noise' (2.03) nothing moves; only the sound happens.",
+   "sound": "THE CREAK (one wooden floor creak, recorded once, reused sample-identical at 21.35) exactly at 2.03; room tone drops 3 dB",
    "music": "the note cuts dead at 2.03",
-   "transition": "cut on 'And' as her head finishes the turn (eyeline match)",
-   "search": "coverr: scary-hallway-jjpk1jfe8u / walking-down-a-hallway-nu9hwi6ehn (verify with coverr.py info); mixkit: dark hallway apartment night wooden floor",
-   "fallback": "coverr: a-shadow-on-a-wooden-floor-04otusifny; archive.org PD: empty corridor night"
+   "transition": "cut on 'And' with a 4-frame sound lead of the hallway's colder room tone",
+   "search": "coverr: scary-hallway-jjpk1jfe8u (verify info; dark empty hallway, door ajar)",
+   "fallback": "coverr: walking-down-a-hallway-nu9hwi6ehn; mixkit search: dark hallway apartment night door ajar"
   },
   {
    "id": "s03",
@@ -107,12 +109,12 @@
    "t1": 4.75,
    "words": "Hello? Is someone there?",
    "kind": "real",
-   "see": "MIA close, three-quarter, half her face in lamp light, eyes wide towards the hallway, lips barely moving (whisper). She does not stand yet.",
-   "sound": "her breath; room tone; nothing else",
-   "music": "silence: only a very low pulse, felt not heard",
-   "transition": "cut on her breath before 'Hello' (sound leads image by 4 frames)",
-   "search": "mixkit: scared woman looking at something off camera night apartment",
-   "fallback": "coverr list: scared; coverr: pensive-woman-in-hallway"
+   "see": "POV walking slowly into the hallway, handheld, camera at eye height, the door ajar getting closer: you go and look. Mia's whisper is your own inner voice.",
+   "sound": "your own soft steps on wood, breath, room tone",
+   "music": "silence: a very low pulse, felt not heard",
+   "transition": "cut on the breath before 'Hello' (sound leads image)",
+   "search": "coverr: walking-down-a-hallway-nu9hwi6ehn (verify info; must read as a home hallway at night after grade, no office signs)",
+   "fallback": "coverr: pensive-woman-in-hallway (background plate only, frame without her); mixkit search: pov walking dark corridor home night"
   },
   {
    "id": "s04",
@@ -120,12 +122,12 @@
    "t1": 7.05,
    "words": "Your heart is already pounding.",
    "kind": "augmented",
-   "see": "Same MIA shot, slightly tighter. The mint line drops across her chest: under it her X-ray (skeleton tracked by footage.py) and a small X-ray heart behind the sternum beating fast, beats landing on 'heart' and 'pounding'. Outside the line she is still real and still frozen.",
-   "sound": "heartbeat (low, felt) on every visible beat, first one on 'heart' 5.25; soft X-ray sweep",
+   "see": "Same POV take, you stop. The mint line drops from the top of frame; at the bottom edge, where you would see your own chest if you looked down, our X-ray ribcage rises into frame with a small heart behind the sternum beating fast, beats on 'heart' (5.25) and 'pounding'. Above it the real hallway stays still.",
+   "sound": "heartbeat (low, felt) on every visible beat; soft X-ray sweep",
    "music": "pulse becomes the heartbeat itself",
-   "transition": "the mint line enters on 'Your' from the top of frame",
-   "search": "same MIA clip (longer piece, no cut in the take)",
-   "fallback": "another part of the same series where she is still and frontal"
+   "transition": "the mint line enters on 'Your' from the top",
+   "search": "same hallway POV take (a longer still piece, no cut inside)",
+   "fallback": "coverr: walking-down-a-hallway-nu9hwi6ehn; mixkit search: dark hallway apartment night door ajar"
   },
   {
    "id": "s05",
@@ -133,10 +135,10 @@
    "t1": 9.85,
    "words": "Before you even know what it was.",
    "kind": "ours",
-   "see": "Full frame inside her head (our render, entered from her real face by the line of s04): the X-ray skull, a sound ripple entering the ear on 'Before'; below, the heart keeps hammering in frame; behind the eyes the hallway she is picturing is only a blank grey shape on 'know' (no answer yet). No labels.",
-   "sound": "heartbeat continues; a faint muffled echo of the creak as the ripple enters the ear",
+   "see": "YOUR HEAD 1/2: our X-ray head seen from behind, facing the same hallway shape (continues the POV axis): a sound ripple enters the ear on 'Before'; behind the eyes the picture of the hallway is only a blank grey shape on 'know' (no answer yet). No labels.",
+   "sound": "heartbeat continues; a muffled echo of the creak as the ripple enters the ear",
    "music": "heartbeat + a single rising tone",
-   "transition": "continuous: the same take, the line moves up",
+   "transition": "continuous: the line climbs from the chest to the head",
    "search": "",
    "fallback": ""
   },
@@ -146,12 +148,12 @@
    "t1": 10.5,
    "words": "It sounded like a",
    "kind": "real",
-   "see": "MIA rises half off the sofa, hand to her mouth, eyes dropping to the floor of the hallway.",
-   "sound": "sofa fabric rustle on the movement",
+   "see": "Your eyes drop to the floor: the hallway boards in close-up, a shadow lying across them.",
+   "sound": "a breath caught; room tone",
    "music": "tone holds",
-   "transition": "cut on the rise (action cut)",
-   "search": "mixkit: woman stands up scared hand over mouth night",
-   "fallback": "same series, any take where she stands"
+   "transition": "tilt-down cut (eyeline)",
+   "search": "coverr: a-shadow-on-a-wooden-floor-04otusifny (verify info)",
+   "fallback": "lower part of the coverr: scary-hallway-jjpk1jfe8u (verify info; dark empty hallway, door ajar)"
   },
   {
    "id": "s07",
@@ -159,12 +161,12 @@
    "t1": 12.65,
    "words": "FOOTSTEP.",
    "kind": "augmented",
-   "see": "The hallway floor from s02, low and close. On 'FOOTSTEP' (10.60) a faint mint outline of a shoe print glows on one board, like a guess, and fades by 12.4: clearly her imagination, no foot, no person.",
-   "sound": "a soft, hollow single step sound under the word, then nothing",
+   "see": "Same boards. On 'FOOTSTEP' (10.60) a faint mint outline of a shoe print glows on one board, like a guess, and fades by 12.4: clearly your imagination, no foot, no person.",
+   "sound": "a soft hollow single step under the word, then nothing",
    "music": "tone stops at 10.60, a beat of silence",
    "transition": "cut exactly on 'FOOTSTEP'",
-   "search": "same hallway clip as s02, a lower part of the frame",
-   "fallback": "coverr: a-shadow-on-a-wooden-floor-04otusifny"
+   "search": "coverr: a-shadow-on-a-wooden-floor-04otusifny (same take, a later piece)",
+   "fallback": "coverr: scary-hallway-jjpk1jfe8u (verify info; dark empty hallway, door ajar)"
   },
   {
    "id": "s08",
@@ -172,12 +174,12 @@
    "t1": 14.95,
    "words": "That noise was probably real.",
    "kind": "real",
-   "see": "The same hallway, wider and steadier: empty, coat on a hook, a radiator under the window. Light from the street. Nobody. The narrator's calm voice over an honest, empty place.",
-   "sound": "room tone, a distant car passing outside",
-   "music": "a warm, curious motif starts (felted piano, two notes)",
+   "see": "The hallway wide and steady, from the doorway: empty, honest, streetlight on the floor. The narrator's calm voice over a place with nobody in it.",
+   "sound": "room tone, a distant car outside",
+   "music": "a warm curious motif starts (felted piano, two notes)",
    "transition": "cut on 'That'",
-   "search": "mixkit: empty apartment hallway night radiator window",
-   "fallback": "coverr: walking-down-a-hallway-nu9hwi6ehn (a still part)"
+   "search": "coverr: scary-hallway-jjpk1jfe8u (verify info; dark empty hallway, door ajar) (wide, locked piece)",
+   "fallback": "coverr: empty-room-with-a-window-peegts0hp9 graded night"
   },
   {
    "id": "s09",
@@ -185,12 +187,12 @@
    "t1": 17.35,
    "words": "At night, the air cools.",
    "kind": "augmented",
-   "see": "Her real window from inside: frost creeping across the glass (real timelapse); on 'cools' our faint blue X-ray of cold air sliding down the glass and spreading across the floor towards the hallway (the cause, made visible).",
-   "sound": "a very faint wind outside, glass tick",
+   "see": "Your window from inside: frost creeping across the glass (real timelapse); on 'cools' our faint blue X-ray of cold air sliding down the glass and across the floor towards the hallway.",
+   "sound": "faint wind, a glass tick",
    "music": "motif continues",
    "transition": "cut on 'At night'",
-   "search": "mixkit: frost forming on window timelapse night",
-   "fallback": "dareful or archive.org PD: ice crystals growing on glass timelapse"
+   "search": "mixkit search: frost forming on window timelapse (prefer 4K)",
+   "fallback": "dareful / archive.org (PD or CC BY declared): ice crystals growing on glass timelapse"
   },
   {
    "id": "s10",
@@ -198,10 +200,10 @@
    "t1": 19.75,
    "words": "Wood and pipes shrink a tiny bit,",
    "kind": "ours",
-   "see": "HOUSE BONES 1/3: from the real floor of s08 the mint line drops through the boards into our X-ray of what is under them: wooden joists and a copper pipe running along them, lit cold blue. On 'shrink' both pull in by a visible hair (marked as magnified: tiny gap glows at the joint).",
+   "see": "HOUSE BONES 1/3: from the real floor of s08 the mint line drops through the boards into our X-ray of what is under them: wooden joists and a copper pipe running along them, lit cold blue. On 'shrink' both pull in by a visible hair (marked as magnified: tiny gap glows at the joint). Kept, already rendered.",
    "sound": "deep wood groan, metal tick on 'pipes' and 'shrink'",
    "music": "motif thins",
-   "transition": "the line carries us down through the floor (way in)",
+   "transition": "the line carries us from the real floor of s08 down through the boards (way in)",
    "search": "",
    "fallback": ""
   },
@@ -211,7 +213,7 @@
    "t1": 21.1,
    "words": "the floor shifts,",
    "kind": "ours",
-   "see": "HOUSE BONES 2/3: one board slides a fraction against its nail as the joist under it shrinks; the nail head catches light.",
+   "see": "HOUSE BONES 2/3: one board slides a fraction against its nail as the joist under it shrinks; the nail head catches light. Kept, already rendered.",
    "sound": "a small dry rub of wood on metal at 'shifts' 20.39",
    "music": "motif holds one note",
    "transition": "continuous camera move along the joist",
@@ -224,7 +226,7 @@
    "t1": 22.5,
    "words": "and it creaks.",
    "kind": "ours",
-   "see": "HOUSE BONES 3/3: the same board from below in X-ray; as its joint closes a mint pulse runs along its edge on 'creaks' (21.35). No foot anywhere: the board made the noise.",
+   "see": "HOUSE BONES 3/3: the same board from below in X-ray; as its joint closes a mint pulse runs along its edge on 'creaks' (21.35). No foot anywhere: the board made the noise. Kept, already rendered.",
    "sound": "THE SAME CREAK as at 2.03, sample-identical, at 21.35",
    "music": "motif lands, then breathes",
    "transition": "continuous move up the joist to the board",
@@ -237,12 +239,12 @@
    "t1": 25.1,
    "words": "Okay. But why does a creak",
    "kind": "real",
-   "see": "MIA lets out a breath, shoulders drop, a half-relieved look; then her eyes go back to the dark doorway.",
-   "sound": "her exhale on 'Okay'; room tone",
+   "see": "Back on the sofa, POV: the lit lamp in the dark room, the black doorway soft behind it. You exhale on 'Okay'; on 'why' your hand enters frame towards the lamp.",
+   "sound": "your exhale on 'Okay'; room tone",
    "music": "motif pauses",
-   "transition": "cut on her exhale",
-   "search": "same MIA series: relieved exhale then glances aside",
-   "fallback": "same series"
+   "transition": "cut on the exhale",
+   "search": "coverr: touch-lamp-tlxcxdbmcx (the ONE hand clip for 'you': lamp in a dark room, a hand touches it; verify info and that no face/brand shows)",
+   "fallback": "coverr: a-woman-gently-touching-a-bedside-lamp-grih5ozusy (hand insert only, face cropped out; then it replaces touch-lamp in s13/s14/s39/s46, never mixed)"
   },
   {
    "id": "s14",
@@ -250,25 +252,25 @@
    "t1": 27.85,
    "words": "feel SO scary in the dark?",
    "kind": "augmented",
-   "see": "MIA reaches and switches off the lamp (real gesture); on 'dark' (27.04) the room falls to window-blue, her face half visible. If the series has no lamp-off take, we lower the lamp in grade on a take where her hand is near the switch.",
-   "sound": "lamp switch click on 27.04, room tone darker",
+   "see": "Your hand touches the lamp and it goes off on 'dark' (27.04, gesture chosen in the frame strip): the room falls to window-blue. Only grade help: the blue rim from the window is matched to s09.",
+   "sound": "lamp click on 27.04, room tone darker",
    "music": "low drone enters",
-   "transition": "cut on her reaching hand",
-   "search": "mixkit: woman turns off lamp living room night",
-   "fallback": "coverr: a-woman-gently-touching-a-bedside-lamp-grih5ozusy / touch-lamp-tlxcxdbmcx (insert of the hand only)"
+   "transition": "continuous take",
+   "search": "coverr: touch-lamp-tlxcxdbmcx (the ONE hand clip for 'you': lamp in a dark room, a hand touches it; verify info and that no face/brand shows)",
+   "fallback": "coverr: a-woman-gently-touching-a-bedside-lamp-grih5ozusy (hand insert only, face cropped out; then it replaces touch-lamp in s13/s14/s39/s46, never mixed)"
   },
   {
    "id": "s15",
    "t0": 27.85,
    "t1": 30.0,
    "words": "Scientists tested that.",
-   "kind": "real",
-   "see": "VOLUNTEER sits down in a small room and puts on over-ear headphones, desk lamp on. A real place, plain, no logos.",
-   "sound": "chair creak, headphone cups clicking on",
+   "kind": "augmented",
+   "see": "THE VOLUNTEER (the only other person in the film, one man throughout): real man putting on over-ear headphones (source 0.5-2.65 s), in the tall panel; his room graded down to a plain test-room look, map softened by blur, no logos.",
+   "sound": "headphone cups clicking on",
    "music": "a clean pulse, lab-like but warm",
    "transition": "cut on 'Scientists' as his hands lift the headphones",
-   "search": "coverr: a-young-man-puts-on-headphones-8rifx5ibmz / putting-headphones-on-b6uzxeoo4y (verify info; no brand visible)",
-   "fallback": "coverr: woman-puts-headphones-on-vecaztvsp7 (then the volunteer is a woman for the whole film); mixkit: man puts on headphones indoors"
+   "search": "coverr: close-up-of-a-young-man-putting-on-his-headphones (verify with coverr.py info; 1920x1080 source: shown as a 1080x1458 panel = 800x1080 source crop at 1.35x max, top/bottom bands = blurred extension of his own room, captions in the bands; never a full 9:16 crop)",
+   "fallback": "coverr: a-young-man-puts-on-headphones-8rifx5ibmz / putting-headphones-on-b6uzxeoo4y (only if the WHOLE film switches to that man; one person per character)"
   },
   {
    "id": "s16",
@@ -276,12 +278,12 @@
    "t1": 33.75,
    "words": "People wore headphones and heard sudden loud bangs.",
    "kind": "augmented",
-   "see": "Closer on the VOLUNTEER, still, eyes open. On 'bangs' (32.96) our sound burst (a thin mint shockwave) enters the headphone cup, drawn in the room's perspective, and his eyes snap shut: entry chosen so his natural blink lands on 32.96 (check the strip at 4+ fps). No explosion, no gun.",
-   "sound": "short white-noise burst at 32.96, kept 12 dB under the voice",
+   "see": "He sits still, attentive (source 3.5-7.25 s). On 'bangs' (32.96) our thin mint shockwave enters the headphone cup; entry point chosen so a natural blink of his lands on 32.96 (strip at >= 4 fps); if he has none, the shockwave lands and a small trace at the panel's foot spikes instead. Never a fake blink painted on his face.",
+   "sound": "short white-noise burst at 32.96, 12 dB under the voice",
    "music": "pulse stops 0.3 s before 'bangs'",
    "transition": "cut on 'People'",
-   "search": "same volunteer clip, a take with a clear blink",
-   "fallback": "same series, any frontal take; blink retimed by choosing in/out, never by speed change"
+   "search": "coverr: close-up-of-a-young-man-putting-on-his-headphones (verify with coverr.py info; 1920x1080 source: shown as a 1080x1458 panel = 800x1080 source crop at 1.35x max, top/bottom bands = blurred extension of his own room, captions in the bands; never a full 9:16 crop)",
+   "fallback": "coverr: a-young-man-puts-on-headphones-8rifx5ibmz / putting-headphones-on-b6uzxeoo4y (only if the WHOLE film switches to that man; one person per character)"
   },
   {
    "id": "s17",
@@ -289,12 +291,12 @@
    "t1": 35.5,
    "words": "Some with the lights on,",
    "kind": "augmented",
-   "see": "Same VOLUNTEER framing, desk lamp clearly on in frame, warm. The burst glyph again at the cup. This is ROUND 1.",
-   "sound": "the same burst, smaller in the mix; lamp hum",
+   "see": "Same man, warm grade, his room as filmed (lights on). The burst glyph again at the cup. ROUND 1.",
+   "sound": "the same burst, smaller; a light hum",
    "music": "pulse resumes",
    "transition": "cut on 'Some'",
-   "search": "same volunteer clip",
-   "fallback": "same"
+   "search": "coverr: close-up-of-a-young-man-putting-on-his-headphones (verify with coverr.py info; 1920x1080 source: shown as a 1080x1458 panel = 800x1080 source crop at 1.35x max, top/bottom bands = blurred extension of his own room, captions in the bands; never a full 9:16 crop) (a different 1.75 s piece of 3.5-8.3 s)",
+   "fallback": "coverr: a-young-man-puts-on-headphones-8rifx5ibmz / putting-headphones-on-b6uzxeoo4y (only if the WHOLE film switches to that man; one person per character)"
   },
   {
    "id": "s18",
@@ -302,12 +304,12 @@
    "t1": 36.8,
    "words": "some in the dark.",
    "kind": "augmented",
-   "see": "The SAME man, same chair: the lamp clicks off on 'some' (35.56) and he sits in near-dark, blue rim light. One person in both conditions, as in the studies (each person did light and dark phases).",
-   "sound": "lamp click at 35.56",
+   "see": "The SAME man, same chair: on 'some' (35.56) his room falls to near-dark (graded down, cold blue rim): one person in both conditions, as in the studies (each person had light and dark phases). The cut echoes your own lamp-off of s14.",
+   "sound": "a light switch click at 35.56",
    "music": "pulse drops an octave",
-   "transition": "the lamp-off itself is the cut",
-   "search": "same volunteer clip, graded dark (masked lamp)",
-   "fallback": "same"
+   "transition": "the light-off itself is the cut",
+   "search": "coverr: close-up-of-a-young-man-putting-on-his-headphones (verify with coverr.py info; 1920x1080 source: shown as a 1080x1458 panel = 800x1080 source crop at 1.35x max, top/bottom bands = blurred extension of his own room, captions in the bands; never a full 9:16 crop) (graded dark)",
+   "fallback": "coverr: a-young-man-puts-on-headphones-8rifx5ibmz / putting-headphones-on-b6uzxeoo4y (only if the WHOLE film switches to that man; one person per character)"
   },
   {
    "id": "s19",
@@ -328,25 +330,25 @@
    "t1": 41.25,
    "words": "Blinked?",
    "kind": "real",
-   "see": "MIA in the dark room, one eyebrow up, unconvinced.",
+   "see": "POV in your dark room: the black doorway seen from the sofa, the lamp now an unlit shape in the foreground. 'Blinked?' is your own doubt.",
    "sound": "room tone",
    "music": "pulse paused",
-   "transition": "cut on her eyebrow lift",
-   "search": "same MIA series, skeptical look",
-   "fallback": "same series"
+   "transition": "cut on 'Blinked'",
+   "search": "coverr: scary-hallway-jjpk1jfe8u (verify info; dark empty hallway, door ajar) (doorway framing, dark grade)",
+   "fallback": "coverr: empty-room-with-a-window-peegts0hp9 graded night"
   },
   {
    "id": "s21",
    "t0": 41.25,
    "t1": 43.55,
    "words": "A blink is the first part of a jump.",
-   "kind": "augmented",
-   "see": "The VOLUNTEER's X-ray (footage.py skeleton) at the burst: eyelids light first on 'first part', then the shoulders lift and the head ducks on 'jump': the startle chain read in order on a real body.",
+   "kind": "ours",
+   "see": "VOLUNTEER X-RAY 1/2: our X-ray of the volunteer's upper body traced from his still take (so pose and headphones are his): eyelids light first on 'first part', then the shoulders lift and the head ducks on 'jump': the startle chain in order. Ours, because the real man never flinches in the source.",
    "sound": "burst, then a body thump on 'jump'",
    "music": "pulse",
-   "transition": "cut on 'A blink'",
-   "search": "same volunteer clip, the take where he flinches",
-   "fallback": "mixkit: man startled flinch at loud noise indoors (same actor or skip)"
+   "transition": "cut on 'A blink' from the dark room",
+   "search": "",
+   "fallback": ""
   },
   {
    "id": "s22",
@@ -354,7 +356,7 @@
    "t1": 45.9,
    "words": "Bigger blink, bigger scare.",
    "kind": "ours",
-   "see": "BLINK TRACES 1/3: two eye traces side by side: a small spike paired with a small shoulder lift; a tall spike paired with a big duck. No numbers, no units.",
+   "see": "BLINK TRACES 1/3: two eye traces side by side: a small spike paired with a small shoulder lift; a tall spike paired with a big duck. No numbers, no units. Kept, already rendered.",
    "sound": "two ticks, the second louder",
    "music": "pulse",
    "transition": "the trace from s19 slides in",
@@ -367,12 +369,12 @@
    "t1": 47.75,
    "words": "And in the dark?",
    "kind": "real",
-   "see": "MIA, now in the dark (lamp off since s14), leans in, waiting for the answer.",
+   "see": "POV: slow push towards the dark hallway door ajar (the place of the noise), as you wait for the answer.",
    "sound": "room tone only",
    "music": "music STOPS at 47.40: real silence before the key fact",
    "transition": "cut on 'And'",
-   "search": "same MIA series, leaning forward",
-   "fallback": "same series"
+   "search": "coverr: scary-hallway-jjpk1jfe8u (verify info; dark empty hallway, door ajar) (push-in piece)",
+   "fallback": "coverr: walking-down-a-hallway-nu9hwi6ehn; mixkit search: dark hallway apartment night door ajar"
   },
   {
    "id": "s24",
@@ -380,7 +382,7 @@
    "t1": 50.55,
    "words": "Same noise. Bigger blink.",
    "kind": "ours",
-   "see": "BLINK TRACES 2/3, the key image: two traces stacked, LIGHT (warm, lamp icon) above, DARK (blue) below, the same burst glyph above both on 'Same noise'; on 'Bigger' (48.98) the dark spike climbs past the light one. Shape only, no values.",
+   "see": "BLINK TRACES 2/3, the key image: two traces stacked, LIGHT (warm, lamp icon) above, DARK (blue) below, the same burst glyph above both on 'Same noise'; on 'Bigger' (48.98) the dark spike climbs past the light one. Shape only, no values. Kept, already rendered.",
    "sound": "silence, then one identical burst on both rows, then a low hit on 'Bigger'",
    "music": "silence until 48.98, then one low note",
    "transition": "cut on 'Same'",
@@ -396,7 +398,7 @@
    "see": "Inside the headphone (our render): the same mint shockwave as s16, identical size and shape, travels into an X-ray ear in the dark. The sound did not change.",
    "sound": "the identical burst",
    "music": "drone returns softly",
-   "transition": "push from the volunteer's headphone cup into it",
+   "transition": "push from the volunteer's headphone cup (traces fade) into it",
    "search": "",
    "fallback": ""
   },
@@ -406,10 +408,10 @@
    "t1": 55.5,
    "words": "It made the same scare bigger.",
    "kind": "ours",
-   "see": "Full-frame X-ray of the VOLUNTEER's upper body (our render traced from his take, so the pose is his): the flinch chain now brighter and bigger: lids, shoulders, head duck.",
+   "see": "VOLUNTEER X-RAY 2/2: the same traced figure in the dark: the flinch chain now brighter and bigger (lids, shoulders, head duck).",
    "sound": "a deeper body thump on 'bigger'",
    "music": "drone swells",
-   "transition": "continuous take",
+   "transition": "continuous",
    "search": "",
    "fallback": ""
   },
@@ -419,12 +421,12 @@
    "t1": 60.4,
    "words": "You're on Stories X-Ray, where we explain it all with science.",
    "kind": "augmented",
-   "see": "BRAND STING (sting_C.webm, 4 s, 55.38-59.38) over a LIVE shot: MIA standing at the hallway threshold in the dark, slow push in, she breathes and glances once into the hallway; scene softly blurred and darkened under the name; her face kept off-centre so no face sits behind the X.",
-   "sound": "sting sound (mix.py) under the voice; room tone",
-   "music": "music lifts into the sting and resolves to a held chord",
+   "see": "BRAND STING (sting_C.webm, 4 s, 55.38-59.38) over a LIVE real place: your POV, the curtain at your dark open window stirring in the draft, slow push in (the same take continues into s28, so the scene under the name is alive and the sting rides into the next question). No face behind the X. Scene softly blurred and darkened under the name by hf_build.",
+   "sound": "sting sound (mix.py) under the voice; draft, curtain rings",
+   "music": "music lifts into the sting, resolves to a held chord",
    "transition": "sting rides over the cut, no black",
-   "search": "same MIA series, standing at a doorway in the dark",
-   "fallback": "coverr: pensive-woman-in-hallway (only if she is the same actress; else another take of MIA)"
+   "search": "coverr: curtain-blowing-in-the-wind-uqvt3hxbio (verify info; graded to night)",
+   "fallback": "mixkit search: curtain blowing open window night"
   },
   {
    "id": "s28",
@@ -432,12 +434,12 @@
    "t1": 64.05,
    "words": "So why does your brain guess a person, not the wind?",
    "kind": "augmented",
-   "see": "Real curtain moving in a draft at a dark open window of her flat. On 'person' (62.42) the folds briefly line up into a faint mint human outline (her guess); on 'wind' (63.48) it falls back into plain cloth.",
-   "sound": "draft, curtain rings; a held breath on 'person'",
+   "see": "Same curtain take, closer. On 'person' (62.42) the folds briefly line up into a faint mint human outline (your guess); on 'wind' (63.48) it falls back into plain cloth.",
+   "sound": "draft; a held breath on 'person'",
    "music": "tense held chord",
-   "transition": "cut on 'So why'",
-   "search": "coverr: curtain-blowing-in-the-wind-uqvt3hxbio (verify info)",
-   "fallback": "mixkit: curtain blowing open window night"
+   "transition": "continuous take after the sting",
+   "search": "coverr: curtain-blowing-in-the-wind-uqvt3hxbio",
+   "fallback": "mixkit search: white curtain wind window"
   },
   {
    "id": "s29",
@@ -445,12 +447,12 @@
    "t1": 65.7,
    "words": "Think of a smoke alarm.",
    "kind": "real",
-   "see": "A real smoke detector on a white ceiling, its small light blinking.",
+   "see": "A real smoke detector on your white ceiling, its small light blinking.",
    "sound": "room tone, faint LED tick",
    "music": "the warm motif returns, playful",
    "transition": "cut on 'smoke alarm'",
-   "search": "mixkit: smoke detector ceiling close up",
-   "fallback": "archive.org PD / CDC PHIL: smoke alarm ceiling"
+   "search": "mixkit search: smoke detector ceiling",
+   "fallback": "coverr list smoke detector; archive.org PD smoke alarm"
   },
   {
    "id": "s30",
@@ -458,12 +460,12 @@
    "t1": 67.65,
    "words": "It goes off for burnt toast,",
    "kind": "real",
-   "see": "Toast pops from a toaster trailing a thin smoke; same kitchen night light.",
-   "sound": "toaster pop on 'goes off' 65.93 + alarm beep-beep-beep on 'toast' 67.08",
+   "see": "Toast pops from a toaster trailing a thin smoke; night kitchen light.",
+   "sound": "toaster pop on 'goes off' 65.93 + beep-beep-beep on 'toast' 67.08",
    "music": "motif hiccups with the beep",
    "transition": "cut on the pop",
    "search": "coverr: toast-coming-out-of-the-toaster-s9j0kyhhgs (verify info)",
-   "fallback": "coverr: putting-bread-in-a-toaster-urjxfehmp9 + our smoke"
+   "fallback": "coverr: putting-bread-in-a-toaster-urjxfehmp9 + our thin smoke"
   },
   {
    "id": "s31",
@@ -471,7 +473,7 @@
    "t1": 69.6,
    "words": "so it never misses a fire.",
    "kind": "ours",
-   "see": "SMOKE ALARM INSIDE 1/3: the same detector seen in X-ray: a wisp of smoke drifts into its sensing chamber and the alarm trips instantly; behind it a small, warm glow of fire on 'fire'.",
+   "see": "SMOKE ALARM INSIDE 1/3: the same detector seen in X-ray: a wisp of smoke drifts into its sensing chamber and the alarm trips instantly; behind it a small, warm glow of fire on 'fire'. Kept, already rendered.",
    "sound": "the alarm chirp inside, muffled",
    "music": "motif",
    "transition": "the mint line cuts open the detector (way in)",
@@ -484,7 +486,7 @@
    "t1": 71.8,
    "words": "Your brain is set the same way.",
    "kind": "ours",
-   "see": "Inside MIA's head (entered from her real profile, end of s31 matches the shape): the same chamber shape as the smoke detector sits there, glowing: the alarm is in her too. Visual rhyme only, no anatomy labels.",
+   "see": "YOUR HEAD 2/2: the same X-ray head from behind as s05; the smoke detector's chamber shape match-cuts into it and sits there glowing: the alarm is in you too. Visual rhyme only, no anatomy labels.",
    "sound": "X-ray sweep; a quiet chirp echo",
    "music": "motif",
    "transition": "match cut on the chamber shape",
@@ -497,12 +499,12 @@
    "t1": 74.7,
    "words": "Jumping at nothing costs a few seconds.",
    "kind": "real",
-   "see": "MIA flinches at a small sound, then laughs at herself and relaxes: a jump that cost her nothing but a moment.",
-   "sound": "a tiny click off-screen at 71.85, her short laugh",
+   "see": "Back in the real kitchen: the toast sits on the toaster, the wisp of smoke thins and is gone. A false alarm that cost a few seconds, nothing more.",
+   "sound": "the beeping stops; kitchen room tone",
    "music": "motif light",
-   "transition": "cut on her flinch (action)",
-   "search": "mixkit: woman startled at home then laughs relieved",
-   "fallback": "same series, any startle; else hold on her relaxing"
+   "transition": "cut on 'Jumping'",
+   "search": "coverr: toast-coming-out-of-the-toaster-s9j0kyhhgs (the later piece, after the pop)",
+   "fallback": "coverr: putting-bread-in-a-toaster-urjxfehmp9"
   },
   {
    "id": "s34",
@@ -510,7 +512,7 @@
    "t1": 77.8,
    "words": "Missing a real intruder could cost your life.",
    "kind": "ours",
-   "see": "X-RAY HALLWAY 1/2 (cost scale): in our X-ray hallway, a balance: a small stopwatch already sits on the light pan; on 'intruder' (75.88) a faint X-ray figure appears behind a frosted door (no weapon, no face); on 'life' (77.28) her X-ray heart drops onto the other pan and slams it down.",
+   "see": "X-RAY HALLWAY 1/2 (cost scale): in our X-ray hallway, a balance: a small stopwatch already sits on the light pan; on 'intruder' (75.88) a faint X-ray figure appears behind a frosted door (no weapon, no face); on 'life' (77.28) an X-ray heart drops onto the other pan and slams it down.",
    "sound": "low boom on 'life'",
    "music": "music drops to a single low string",
    "transition": "cut on 'Missing'",
@@ -536,12 +538,12 @@
    "t1": 82.9,
    "words": "So it would rather be wrong.",
    "kind": "real",
-   "see": "MIA, arms crossed, slow nod, almost amused.",
-   "sound": "room tone",
+   "see": "Your POV back at the window: the curtain is just cloth moving in the draft. The 'person' was wrong, and that is fine.",
+   "sound": "draft, curtain rings",
    "music": "motif breathes",
-   "transition": "cut on the nod",
-   "search": "same MIA series",
-   "fallback": "same series"
+   "transition": "cut on 'So'",
+   "search": "coverr: curtain-blowing-in-the-wind-uqvt3hxbio (a different piece from s27/s28)",
+   "fallback": "mixkit search: curtain blowing window"
   },
   {
    "id": "s37",
@@ -549,7 +551,7 @@
    "t1": 86.2,
    "words": "Better many false alarms than one missed fire.",
    "kind": "ours",
-   "see": "SMOKE ALARM INSIDE 2/3: a ceiling of many detectors, all blinking over little toast wisps (false alarms); the camera finds the one that stays dark on 'missed fire' while a warm glow grows below it.",
+   "see": "SMOKE ALARM INSIDE 2/3: a ceiling of many detectors, all blinking over little toast wisps (false alarms); the camera finds the one that stays dark on 'missed fire' while a warm glow grows below it. Kept, already rendered.",
    "sound": "many soft chirps, then one silence on 'missed'",
    "music": "motif, then a gap",
    "transition": "pull back from the single detector of s31",
@@ -562,7 +564,7 @@
    "t1": 89.95,
    "words": "Scientists call it the smoke detector principle.",
    "kind": "ours",
-   "see": "SMOKE ALARM INSIDE 3/3: The X-ray detector of s31 turns slowly; its light blinks once on 'principle'; the term 'smoke detector principle' appears in the captions in mint.",
+   "see": "SMOKE ALARM INSIDE 3/3: The X-ray detector of s31 turns slowly; its light blinks once on 'principle'; the term 'smoke detector principle' appears in the captions in mint. Kept, already rendered.",
    "sound": "scan sweep, a single clean chirp on 'principle'",
    "music": "motif resolves",
    "transition": "continuous turn",
@@ -575,12 +577,12 @@
    "t1": 91.4,
    "words": "But why does the",
    "kind": "real",
-   "see": "MIA in the dark reaches towards the lamp and stops halfway.",
-   "sound": "room tone, her sleeve",
+   "see": "Your hand in the dark reaches towards the unlit lamp and stops halfway.",
+   "sound": "room tone, a sleeve",
    "music": "drone returns",
-   "transition": "cut on her reaching",
-   "search": "same MIA series",
-   "fallback": "same series"
+   "transition": "cut on the reach",
+   "search": "coverr: touch-lamp-tlxcxdbmcx (the ONE hand clip for 'you': lamp in a dark room, a hand touches it; verify info and that no face/brand shows) (hand-in piece before the touch)",
+   "fallback": "coverr: a-woman-gently-touching-a-bedside-lamp-grih5ozusy (hand insert only, face cropped out; then it replaces touch-lamp in s13/s14/s39/s46, never mixed)"
   },
   {
    "id": "s39b",
@@ -588,7 +590,7 @@
    "t1": 93.95,
    "words": "DARK make it worse?",
    "kind": "ours",
-   "see": "BLINK TRACES 3/3: the two traces from s24 return; on 'DARK' (91.48) the dark row pulses, taller, and a mint question shape hangs over the gap between the rows.",
+   "see": "BLINK TRACES 3/3: the two traces from s24 return; on 'DARK' (91.48) the dark row pulses, taller, and a mint question shape hangs over the gap between the rows. Kept, already rendered.",
    "sound": "low hit on 'DARK'",
    "music": "drone returns",
    "transition": "cut on 'DARK'",
@@ -601,12 +603,12 @@
    "t1": 96.05,
    "words": "Rats are night animals,",
    "kind": "real",
-   "see": "A real rat, sniffing in a dim night scene.",
+   "see": "A real rat sniffing in a dim night scene.",
    "sound": "tiny claws, night ambience",
-   "music": "a quick, light motif",
+   "music": "a quick light motif",
    "transition": "cut on 'Rats'",
-   "search": "mixkit: rat night close up; coverr list: rat",
-   "fallback": "archive.org PD / CDC PHIL: Norway rat footage (a mouse is NOT a fallback)"
+   "search": "mixkit search: rat night; coverr list rat (license per clip)",
+   "fallback": "archive.org PD / CDC PHIL rat footage (a mouse is NOT a fallback)"
   },
   {
    "id": "s41",
@@ -627,12 +629,12 @@
    "t1": 99.85,
    "words": "We're day animals,",
    "kind": "augmented",
-   "see": "People walking on a sunny street in bright daylight; the mint line passes and one walker shows an X-ray skeleton for a beat (a day animal, relaxed).",
+   "see": "People walking on a sunny street in bright daylight; the mint line passes and one walker shows an X-ray skeleton for a beat (a day animal, relaxed). Faces small and far, no one recognisable as a character.",
    "sound": "street ambience, birds",
    "music": "motif brightens",
    "transition": "cut on 'We're'",
-   "search": "mixkit: people walking sunny street daylight; coverr list: street",
-   "fallback": "dareful: city street sunny day"
+   "search": "mixkit search: people walking sunny street (prefer 4K)",
+   "fallback": "coverr: cobblestone-pavement-with-people-walking-euzmljmoww"
   },
   {
    "id": "s43",
@@ -640,12 +642,12 @@
    "t1": 101.75,
    "words": "and we get jumpier in the dark.",
    "kind": "augmented",
-   "see": "The VOLUNTEER in the dark again, his X-ray flinch big: the same lab man, so the viewer already knows this picture.",
+   "see": "The VOLUNTEER again in his darkened room (s18 grade), the mint line crosses and his X-ray flinch fires big: the viewer already knows this man.",
    "sound": "the burst + body thump",
    "music": "drone",
    "transition": "cut on 'and we'",
-   "search": "same volunteer clip",
-   "fallback": "same"
+   "search": "coverr: close-up-of-a-young-man-putting-on-his-headphones (verify with coverr.py info; 1920x1080 source: shown as a 1080x1458 panel = 800x1080 source crop at 1.35x max, top/bottom bands = blurred extension of his own room, captions in the bands; never a full 9:16 crop) (dark grade)",
+   "fallback": "coverr: a-young-man-puts-on-headphones-8rifx5ibmz / putting-headphones-on-b6uzxeoo4y (only if the WHOLE film switches to that man; one person per character)"
   },
   {
    "id": "s44",
@@ -653,12 +655,12 @@
    "t1": 103.45,
    "words": "Why exactly?",
    "kind": "real",
-   "see": "MIA at her window, looking out at the dark street.",
+   "see": "Your POV through the window at the dark street: a streetlamp, nobody.",
    "sound": "faint wind",
    "music": "music thins to one note",
    "transition": "cut on 'Why'",
-   "search": "same MIA series, at a window",
-   "fallback": "same series"
+   "search": "coverr: a-city-view-through-a-window-ifstcjddur graded night (verify info)",
+   "fallback": "coverr: street-lamp-illuminating-the-night-sky-vnm6jmzuyd"
   },
   {
    "id": "s45",
@@ -666,7 +668,7 @@
    "t1": 105.95,
    "words": "Scientists aren't sure yet.",
    "kind": "ours",
-   "see": "FLAT PLAN (one use): our X-ray of her flat from above, rooms in mint lines, her lamp a warm dot; the scanning line crosses half the plan and stops; the rest stays unscanned on 'yet'. Honest: nobody knows.",
+   "see": "FLAT PLAN (one use): our X-ray of your flat from above, rooms in mint lines, your lamp a warm dot; the scanning line crosses half the plan and stops; the rest stays unscanned on 'yet'. Honest: nobody knows.",
    "sound": "the sweep stalls",
    "music": "one note held",
    "transition": "pull up from the window",
@@ -679,12 +681,12 @@
    "t1": 107.95,
    "words": "So it was just the house.",
    "kind": "real",
-   "see": "MIA switches the lamp back on with a nervous laugh: the room is warm and ordinary again; the hallway behind her is just a hallway.",
-   "sound": "lamp click on 106.0, her small laugh",
+   "see": "Your hand switches the lamp back on with a nervous laugh: warm light; beyond it the doorway is just a doorway.",
+   "sound": "lamp click on 106.0, a small laugh",
    "music": "the warm motif returns",
    "transition": "the lamp-on is the cut",
-   "search": "same MIA series, lamp on",
-   "fallback": "same series; or the s14 take reversed in grade (never played backwards)"
+   "search": "coverr: touch-lamp-tlxcxdbmcx (the ONE hand clip for 'you': lamp in a dark room, a hand touches it; verify info and that no face/brand shows) (the on gesture)",
+   "fallback": "coverr: a-woman-gently-touching-a-bedside-lamp-grih5ozusy (hand insert only, face cropped out; then it replaces touch-lamp in s13/s14/s39/s46, never mixed); or the s14 take with the grade reversed (never played backwards)"
   },
   {
    "id": "s47",
@@ -705,12 +707,12 @@
    "t1": 111.7,
    "words": "isn't proof someone's there.",
    "kind": "real",
-   "see": "The hallway, now lit by her lamp, empty; the board that creaked in plain view, just a board.",
-   "sound": "room tone, the fridge hum back",
+   "see": "The hallway, now warm from your lamp, empty; the board that creaked in plain view, just a board.",
+   "sound": "room tone, fridge hum back",
    "music": "motif",
    "transition": "cut on 'isn't'",
-   "search": "same hallway clip as s02 (lit part / brighter grade)",
-   "fallback": "same"
+   "search": "coverr: scary-hallway-jjpk1jfe8u (verify info; dark empty hallway, door ajar) (brighter grade)",
+   "fallback": "coverr: a-shadow-on-a-wooden-floor-04otusifny warm grade"
   },
   {
    "id": "s49",
@@ -718,52 +720,63 @@
    "t1": 114.873,
    "words": "It's proof your alarm works.",
    "kind": "augmented",
-   "see": "MIA sits back with her mug (closing the gesture of s01); the line crosses her head: the small chamber glows once, steady, and goes quiet on 'works'. Last frame: she glances at the doorway again, which loops into frame 0.",
+   "see": "The real smoke detector of s29 on your ceiling; the mint line crosses it, its chamber glows once, steady, on 'alarm' and goes quiet on 'works'. Last 0.4 s: a slow tilt down towards the lamp and the window of frame 0 (loop).",
    "sound": "one soft chirp on 'alarm', then room tone; a last faint creak far away at 114.6 for the loop",
-   "music": "chord resolves on 'works', a 0.5 s tail",
+   "music": "chord resolves on 'works', 0.5 s tail",
    "transition": "cut on 'It's'",
-   "search": "same MIA series, sitting with mug",
-   "fallback": "same series"
+   "search": "mixkit search: smoke detector ceiling (same clip as s29, a later piece)",
+   "fallback": "archive.org PD smoke alarm"
   }
  ],
  "mix": {
-  "real": 29.1,
-  "augmented": 29.4,
-  "ours": 41.6
+  "real": 27.2,
+  "augmented": 29.2,
+  "ours": 43.6
  },
  "attacks": [
   {
-   "problem": "Seconds 27.9-55.5 are a lab block (the same weak zone as xr063's 19-42 s). A bored viewer leaves when it turns into graphs.",
-   "fix": "The lab is one real man and one real lamp; every graph is entered from him (eye, headphone, his own skeleton) and Mia cuts in at every question (s20 'Blinked?', s23 'And in the dark?'), so no stretch passes 8 s without a real person or place (longest all-ours run 7.75 s) and the lamp click mirrors her own."
+   "problem": "No face: a first-person flat at night can feel like a real-estate walk-through, and the 'home alone' fear needs a body.",
+   "fix": "Every real shot is motivated by YOUR eyes and hand (look at the hallway, walk to it, look down at the boards, reach for the lamp), the camera breathes handheld at eye height in the POV takes, your heart rises from the bottom of frame in s04, Mia's whisper is close and dry, and sound carries the body (steps, breath, heartbeat). The film still opens on a creak and an empty doorway at 2.03."
   },
   {
-   "problem": "'Some with the lights on, some in the dark' could be drawn as two groups or two different people, which the sources do not say (each person went through light and dark phases).",
-   "fix": "One volunteer, one chair: the lamp is on in s17 and clicks off on 'some' in s18. The traces in s24 are labelled only by a lamp icon and a dark row, with no numbers or units."
+   "problem": "The volunteer exists in ONE 8.3 s, 1920x1080 daylight clip; it must cover 6 shots (s15-s18, s43) without looking blown up or repeated, and he never flinches.",
+   "fix": "He is shown in a tall 1080x1458 panel (800x1080 source crop, 1.35x max) with blurred extensions of his own room above and below; s15 uses 0.5-2.65 s, s16 3.5-7.25 s, s17/s18/s43 different pieces of 3.5-8.3 s in different crops and grades (lit, dark); his flinch is only ever our X-ray traced from his pose (s21, s26), never painted on his face, and the blink on 'bangs' is used only if the strip shows a natural one."
   },
   {
-   "problem": "The most dangerous pictures claim more than the source: a real footstep, an intruder figure, a gun-like 'bang', or a fire burning a house.",
-   "fix": "The footstep is a fading mint guess-outline on an empty board (s07); the 'person' is the curtain folds lining up for a beat (s28) and a faceless outline behind frosted glass only on 'intruder' (s34); the bang is a thin shockwave, white noise 12 dB under the voice; the fire is a small warm glow under a detector."
+   "problem": "Hands of different people for 'you' (lamp, mug) would break one-person-per-character.",
+   "fix": "Only ONE clip shows hands (touch-lamp: s13, s14, s39, s46); the mug in s01 is shown without hands. If touch-lamp fails its license or shows a face, the bedside-lamp clip replaces it in all four shots, never mixed."
   },
   {
-   "problem": "'Scared woman at night' is the most clichéd stock there is, and xr071 just used home alone + 'Hello?'. Risk of looking like a template and of a second actress sneaking in.",
-   "fix": "One actress from one series for all of Mia's shots (license read clip by clip; not the xr063 51385-51406 actress), never in bed and never with a phone; frame 0 shows her lowering a mug mid-turn; the first way in is the HOUSE, not her head; and the hallway is a real character reused for s02, s07, s08, s48 from the same clip."
+   "problem": "8-second rule and mix: the lab block and the smoke detector block are long stretches of our renders.",
+   "fix": "Longest all-ours run is 7.75 s (s24-s26, 47.75-55.5) and it is bracketed by the real hallway (s23) and the real curtain under the sting (s27); s37+s38 (7.05 s) sits after the real curtain (s36) and before your real hand (s39). Mix real 27.2 / augmented 29.2 / ours 43.6 (REALISMO: real <= 30, ours >= 40). Own sets: HOUSE BONES 3, BLINK TRACES 3, SMOKE ALARM 3, YOUR HEAD 2, VOLUNTEER X-RAY 2, X-RAY HALLWAY 2, EYE MACRO, INSIDE HEADPHONE, X-RAY RAT, FLAT PLAN, HEART 1 each."
   },
   {
-   "problem": "Mix: the first draft was 35 % plain footage and 17 % ours, failing REALISMO (real <= 30, ours >= 40) and the monetisation shield.",
-   "fix": "Inside moments turned into full own renders entered from the real take (her skull s05, eye macro s19, inside the headphone s25, the volunteer's skeleton s26, her alarm s32, the detector s31/s37/s38, the honest flat plan s45, the slowing heart s47) and 'But why does the DARK' split so the trace returns on 'DARK'. Now real 29.1 / augmented 29.4 / ours 41.6; each own set used at most 3 times (HOUSE BONES 3, BLINK TRACES 3, SMOKE ALARM INSIDE 3, X-RAY HALLWAY 2, EYE MACRO 1, FLAT PLAN 1)."
+   "problem": "All takes must look like the same flat on the same night (owner's footage rule) although they come from different series (Coverr hallway, curtain, toaster; Mixkit frost, detector; the cozy lamp clip).",
+   "fix": "One grade for the flat: tungsten lamp 2900 K vs window blue, same black level and grain, rain/wind ambience continuous across s01-s49; the frame-0 lamp take sets the window, the frost and the curtain are graded to it; daylight only for the street (s42) and the volunteer (lit phase), which are explicitly elsewhere."
   },
   {
-   "problem": "Brand sting at 55.6 could sit on a dead frame or a face behind the X, and cut the momentum right after the key fact.",
-   "fix": "sting_C rides over a live, longer take of Mia at the hallway threshold in the dark (s27, 4.9 s), face off-centre, and lands right before the second big question ('why a person, not the wind?'), the turn into the smoke detector principle."
+   "problem": "Pictures that claim more than the source: a real footstep, an intruder, a gun-like bang, a fire burning a house, two groups of volunteers.",
+   "fix": "Footstep = fading mint guess-outline on empty boards; 'person' = curtain folds for a beat, faceless outline behind frosted glass only on 'intruder'; bang = thin shockwave, white noise 12 dB under the voice; fire = a small glow under a detector; one volunteer whose own room goes dark."
   },
   {
-   "problem": "Rats could be swapped for mice if no rat clip is found, which would say something the source does not.",
-   "fix": "Fallback is archive.org public domain or CDC PHIL rat footage only; a mouse is explicitly not allowed. If no clean rat exists, s40 becomes an X-ray rat render entered from a real dark night shot and the mix is re-measured."
+   "problem": "Rats could be swapped for mice; 1080p clips enlarged for 9:16 would look soft.",
+   "fix": "Rat fallback only archive.org PD or CDC PHIL rat footage, else an X-ray rat render from a real dark night plate. Every real clip: 4K original if free, otherwise 1080p cropped from the original at <= 1.35x (panel or partial frame, never a soft full 9:16 blow-up); clips that need more are replaced."
   },
   {
-   "problem": "Feasibility of exact gestures: a natural blink on 'bangs' (32.96), a lamp-off by Mia on 'dark' (27.04).",
-   "fix": "Strip the take at >= 4 fps and choose entry so the natural blink lands on the word (never retime speed); if the Mia series has no lamp gesture, a hand-on-switch insert from the same series plus a masked grade; both written as fallbacks in the shots."
+   "problem": "Coverr's 'cozy-rainy-evening-warm-lamp-and-mug-by-window' is flagged isAiGenerated=true by Coverr itself",
+   "fix": "excluded; frame 0 comes from a Mixkit 4K take (hand, mug, lamp at night), checked with mixkit.py info"
+  },
+  {
+   "problem": "Free Coverr files are 1080p (their 4K originals are paid): a full 9:16 crop is 1.78x and soft",
+   "fix": "full-frame real takes only from Mixkit 4K; Coverr 1080p clips only inside a panel, a window or a screen of our world at <= 1.35x"
   }
  ],
- "directed_by": "independent agent"
+ "directed_by": "independent agent",
+ "kept": [
+  "Script, voices and timing unchanged (114.873 s); every shot boundary kept, so the HOUSE BONES / BLINK TRACES / SMOKE ALARM renders still sit on their words.",
+  "Own sets already rendered and kept as they are: s10/s11/s12 HOUSE BONES, s22/s24/s39b BLINK TRACES, s31/s37/s38 SMOKE ALARM.",
+  "The lamp as engine (off on 'dark' 27.04, the volunteer's lights off on 'some' 35.56, back on at 106.0), the creak sample reused at 2.03 and 21.35, real silence 47.40-48.98, the curtain 'person' guess, the honest half-scanned flat plan.",
+  "Brand sting sting_C at 55.38-59.38 over a live real place (now the curtain at your window, a take that continues under s28).",
+  "One person per character: Mia = one pair of hands from one clip (touch-lamp) and never a face; the volunteer = one man from one clip in all his shots."
+ ]
 }

@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "IN PRODUCTION (H16). Done 24/12 22:37 run: script after two cold reads, voices (xr10 + xr9, 114.9 s, ~140 wpm), sources, director treatment PASS ('Mia and the Lamp', 50 shots, real 29.1 / augmented 29.4 / ours 41.6). Pending: choose takes (one actress for Mia, not the xr063 one; compare >=4 per shot, frame strip), footage.json with licenses, plan.py phrase-by-image table, own X-ray worlds (house joists/pipe, blink traces, smoke-alarm chamber), sound, render, qa, independent review vs xr063. Scheduled after xr065-xr071, which are ahead in the queue.",
+ "hold_reason": "IN PRODUCTION (H16). Done: script after two cold reads, voices (114.9 s), sources, director treatment PASS, redesigned 25/12 to first person ('You Are Mia: First Person, One Lamp') because no free licensed series of one actress at home at night exists on the usable banks. Our worlds written and committed: floor.py + comp_floor.py (s10-s12 house bones, rendered once and checked: floor X-ray could use stronger near joists, the 'creaks' pulse should travel along the board), blink.py (s22, s24, s39b eyeblink traces, rendered), alarm.py (s31, s38, s37 smoke detector + its X-ray chamber, stills checked). Plates are not in the repo: re-render with those scripts (/tmp/w72). BLOCKER for the real takes: free Coverr files are 1080p (4K is paid) and too soft for a 9:16 frame; Mixkit is the source for full-frame takes but rate-limits (~10 page views per hour), has no smoke-detector clip and only Christmas pet rats. Coverr 'cozy-rainy-evening...' is AI-generated: excluded. Pending: choose and license each real take (hallway, door, curtain, window, floor, lamp hand, toast, street, volunteer), footage.json, plan.py table, sound, index.html, render, qa, independent review vs xr063.",
  "title": "",
  "experiment": {
   "engine": "hyperframes",
@@ -33,7 +33,9 @@
   "brand_line": "You're on Stories X-Ray, where we explain it all with science.",
   "brand_line_family": "científica",
   "brand_position": "mid",
-  "footage": true
+  "footage": true,
+  "subject": "body",
+  "why_this_form": "The script speaks in second person ('You're home alone'): the viewer is the one in the dark flat, so the real part is first person (places and objects at night, her hand at most); the X-ray goes first into the house (it really creaks), then into the startle (blink traces) and the smoke-alarm logic."
  },
  "sources": [
   {
