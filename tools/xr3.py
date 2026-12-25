@@ -62,7 +62,7 @@ FACT = re.compile(r"\b(study|studies|scientists?|researchers?|found|measured|pro
 
 def template(vid):
     d = vdir(vid); s = json.load(open(f"{d}/script.json")); m = json.load(open(f"{d}/meta.json"))
-    lines = [clean(x[0]) for x in s["sentences"]]
+    lines = [clean(x[0]) for x in s["sentences"] if not (len(x) > 3 and x[3] == "drop")]
     dur = (m.get("experiment") or {}).get("duration_s") or 0
     t = {"_doc": "System 3.0 production record, see topics/SYSTEM_3.md. Fill every field honestly; xr3.py check audits it.",
          "idea_id": "", "topic": m.get("title", ""), "central_question": "", "duration_estimated_s": 0, "duration_real_s": dur,
@@ -91,7 +91,7 @@ def check(vid, quiet=False):
     p = f"{d}/xr3.json"
     if not os.path.exists(p): return ["xr3_missing (python tools/xr3.py template <id>)"], W
     x = json.load(open(p)); s = json.load(open(f"{d}/script.json")); m = json.load(open(f"{d}/meta.json"))
-    lines = [clean(t[0]) for t in s["sentences"]]
+    lines = [clean(t[0]) for t in s["sentences"] if not (len(t) > 3 and t[3] == "drop")]   # a dropped line is not in the film (same as qa.py)
     dur = float(x.get("duration_real_s") or (m.get("experiment") or {}).get("duration_s") or 0)
     if dur <= 0: E.append("duration_real_s_missing")
     # HOOK LAB
