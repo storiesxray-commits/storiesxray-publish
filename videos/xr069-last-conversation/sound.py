@@ -74,7 +74,7 @@ put(pencil(1.8), 74.45, .020); put(scan(.85), 74.5, .024)
 put(room(5.2), 76.35, .009); put(radio_hiss(4.9), 76.4, .0055); put(cloth(.3), 76.9, .006); put(scan(1.05), 78.42, .026); put(zap(.12), 79.7, .006); put(zap(.10), 80.05, .005); put(zap(.10), 81.15, .006)
 put(zap(.30), 81.70, .012, pan=.3); put(zap(.30), 82.07, .012, pan=-.3); put(sweep(180, 520, 1.0), 82.3, .010)
 for k in range(5): put(tone1(196 * 1.12 ** k, .5), 82.45 + .17 * k, .008)
-put(tune(NOTES + NOTES[2:3] + NOTES[1:2], .40), 83.33, .040); put(fil(1.4), 83.3, .008)
+put(tune(NOTES + NOTES[2:3] + NOTES[1:2], .40), 83.33, .016); put(tune(NOTES[1:3], .44), 83.86, .022); put(fil(1.4), 83.3, .008)
 # 14. not erased; out of reach
 put(pencil(3.0), 84.4, .022); put(air(3.4), 84.3, .008); put(tune(NOTES, .46, .4), 85.3, .009); put(tone1(440, 1.6), 87.1, .010)
 put(room(2.7), 87.75, .008); put(fil(2.6), 87.8, .007); put(sweep(150, 260, 1.4), 87.85, .006); put(tune(NOTES[:3], .5, 2.6), 88.9, .008)
