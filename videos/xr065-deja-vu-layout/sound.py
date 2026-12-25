@@ -37,7 +37,7 @@ put(air(3.2), c("s03"), .008); put(cloth(.35), wd(3, 3) - .1, .030); put(thump(6
 put(air(L_("s04")), c("s04"), .010); put(birds(L_("s04")), c("s04"), .0022); put(scan(1.0), wd(4, 9) - .35, .020); put(shimmer(1.2), wd(4, 9) - .1, .003); put(glass(), wd(4, 9) + .1, .006)
 put(air(L_("s05"), .3), c("s05"), .009); put(breath(.7), c("s05") + .15, .024); put(cloth(.45), wd(5, 7), .022); put(step(), wd(5, 7) + .35, .022)
 # a place being built; the headset
-put(hum(L_("s06")), c("s06"), .004); put(scan(1.3), c("s06") + .05, .014); [put(thump(58 + 6 * k, .3), wd(6, 5) + .22 * k, .045) for k in range(4)]; put(whoosh(.7), c("s06") + 2.6, .010)
+put(hum(L_("s06")), c("s06"), .004); put(scan(1.3), c("s06") + .05, .014); [put(thump(58 + 6 * k, .3), wd(6, 2) + .1 + .34 * k, .045) for k in range(4)]; put(whoosh(.7), c("s06") + 2.6, .010)
 put(air(2.4, .3), c("s08"), .008); put(cloth(.5), c("s08") + .1, .024); put(click(520, .06), wd(7, 3) + .1, .06); put(thump(90, .2), wd(7, 3) + .1, .05); put(cloth(.4), c("s08b") + .2, .014)
 # water hall / quiet room, the same steps in both
 put(water(L_("s09") + .5), c("s09") - .15, .022); put(drops(L_("s09")), c("s09"), .006); [put(step(), c("s09") + .35 + .78 * k, .022) for k in range(4)]

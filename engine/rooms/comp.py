@@ -91,7 +91,7 @@ def s04(t,D,e):
 def s05(t,D,e):
     a=ss(.25,.9,t);n=e(w(4,'next'));lag=int(16*a);return twin('s05',t*30*.80,lag,scaleat(1.0,35+185*ss(.3,max(n,1.2),t)),a,True)
 def s06(t,D,e):
-    b=e(w(5,'way'));u=ss(b-.15,b+1.15,t);x=X();cam=(tuple(np.array((0,.75,-5.4))+np.array((0,.75,4.2))*ss(0,D,t)),(0,1.1,5),62)
+    b=e(w(5,'scientists'));u=ss(b-.1,b+1.5,t);x=X();cam=(tuple(np.array((0,.75,-5.4))+np.array((0,.80,5.3))*(.35*t/D+.65*ss(0,D,t))),(0,1.1,5),62)
     g=.30+.70*ss(0,1.0,t);v=xpass(('E','grid'),cam,1.25,clip=lambda p:(p.y<.03+2.9*u)&((p.x*p.x+(p.z-3)*(p.z-3))<(1+13*g)**2),fade=.05);return DARK+ramp(v)
 def s07(t,D,e):return rf('s07',t*30+4).astype('f4')
 def lens(f,k,col):
@@ -146,7 +146,7 @@ def s15(t,D,e):
 def s16(t,D,e):
     from shots import mix
     u=t/D;cam=(mix((-.5,1.35,-1.2),(.15,1.35,-.2),.5*u+.5*ss(0,1,u)),mix((.2,.75,8),(0,.8,9),u),66);v=soft(xpass(('AB',),cam,1.0,clip=lambda p:p.z>.9));bg=DARK+ramp(v)
-    i=12+t*30;f=rf('s20',i).astype('f4');m=mk('s20',i);m=np.clip((cv2.GaussianBlur(cv2.erode(m,np.ones((5,5))),(0,0),2.2)-.12)/.8,0,1)[...,None];lum=f.mean(-1,keepdims=True);g=(f*.55+lum*.45)*np.array([.98,.80,.62],'f4')*.62;d=cv2.distanceTransform((m[...,0]>.5).astype(np.uint8),cv2.DIST_L2,3);rim=(np.exp(-d/16.)*(m[...,0]))[...,None];g=g+MINT*rim*.42;return bg*(1-m)+g*m
+    i=10+t*24;f=rf('s01',i).astype('f4');m=mk('s01',i);m=np.clip((cv2.GaussianBlur(cv2.erode(m,np.ones((5,5))),(0,0),2.2)-.12)/.8,0,1)[...,None];lum=f.mean(-1,keepdims=True);g=(f*.55+lum*.45)*np.array([.98,.80,.62],'f4')*.62;d=cv2.distanceTransform((m[...,0]>.5).astype(np.uint8),cv2.DIST_L2,3);rim=(np.exp(-d/16.)*(m[...,0]))[...,None];g=g+MINT*rim*.42;return bg*(1-m)+g*m
 def k4x(i):
     from shots import K4
     return xpass(('B','units'),K4(i/233.),.8)*.5+xpass(('E',),K4(i/233.),.9)*.7+sum(poly(P,.5,True,3) for P in rect_units(K4(i/233.),.02))
@@ -166,6 +166,11 @@ def s19(t,D,e):
         m=np.zeros((H,W),np.uint8);cv2.fillPoly(m,[np.int32(c[[0,1,5,4]]*16)],255,cv2.LINE_AA,4);m=m.astype('f4')[...,None]/255;s=np.zeros((H,W),np.uint8);cv2.fillPoly(s,[np.int32(c[[0,1,2,3]]*16)],255,cv2.LINE_AA,4);s=s.astype('f4')[...,None]/255
         ca=(np.abs(np.sin(XX/46+np.sin(YY/39+t*1.7)+t*1.3)+np.sin(YY/52-t*1.1+np.sin(XX/61)))<.16).astype('f4');ca=cv2.GaussianBlur(ca,(0,0),5)[...,None]
         img=img*(1-m)+(img*np.array([.98,.70,.16],'f4')*(.62+.5*ca)+np.array([34,18,2],'f4'))*m;img=img*(1-s*.75)+np.array([250,232,170],'f4')*s*.62;img+=ramp(poly(c[[0,1]],.55,False,3))
+    tk=np.zeros((H,W),np.uint8)
+    for (x,z),sg in zip(props.TKS,(1,-1)):   # same scale on both tanks, on the edge that faces the other one
+        for k in range(21):
+            y=TY+TH*k/20;ln=.075 if k%5==0 else .035;a_,_=pj(cam,[(x+sg*(TW-.012),y,-TD-.003),(x+sg*(TW-.012-ln),y,-TD-.003)]);cv2.line(tk,tuple(np.int32(a_[0]*16)),tuple(np.int32(a_[1]*16)),255,4,cv2.LINE_AA,4)
+    img=img*(1-tk.astype('f4')[...,None]/255*.8)
     v=np.zeros((H,W),'f4');A=plan(118);B2=plan(118,[(.12,.70,.55,.80),(.68,.45,.88,.70),(.15,.30,.33,.55),(.42,.10,.62,.30),(.70,.12,.90,.24)])
     for k,(x,z) in enumerate(props.TKS):
         o=ss(.0,.35,t) if k==0 else ss(a17-1.0,a17-.6,t)
@@ -187,7 +192,9 @@ def s21(t,D,e):
     a=math.radians(-24+40*ss(0,D,t)*.5+20*t/D);r=6.4;cam=((math.sin(a)*r,3.5,5.0-math.cos(a)*r),(0,.45,5.0),56);v=soft(xpass(('B','units'),cam,1.35)+xpass(('E',),cam,.9));n=e(w(16,'not'));k=ss(n-.1,n+.55,t)*(1-ss(D-.55,D,t))
     img=DARK+ramp(v)
     if k>0:
-        f=cv2.GaussianBlur(fog(t),(0,0),6)*np.clip(cv2.GaussianBlur((v>.05).astype('f4'),(0,0),42)*2.2,0,1);mixc=np.clip((np.sin(XX/260+t*1.4)+1)/2,0,1)[...,None];col=np.array([150,92,28],'f4')*mixc+np.array([92,108,62],'f4')*(1-mixc);img=img+col*(f*k*(1-.5*ss(n+.5,D,t)))[...,None]
+        # a colour tries to settle on it, first water blue, then the green of the couches, and slides off
+        s_=np.clip(cv2.GaussianBlur(cv2.resize(v,(270,480)),(0,0),4)*1.9,0,1);s_=cv2.resize(s_,(W,H));u=(t-n)/max(D-n,.1);x_=XX/W;band=lambda q:np.exp(-((x_-(-.45+1.95*q))/.34)**2)
+        img=img*(1-.35*(s_*k*(band(u*1.25)+band(u*1.25-.45)).clip(0,1))[...,None])+np.array([190,112,22],'f4')*(s_*band(u*1.25)*k)[...,None]+np.array([84,112,52],'f4')*(s_*band(u*1.25-.45)*k)[...,None]
     return img
 def s22(t,D,e):return fr('F1',t*30)
 def depthring(k):return np.hypot((XX-540)/1.05,(YY-770))*k
@@ -214,7 +221,7 @@ def geo(n):
         import shots;_x.clear();_x[('g',n)]=shots.scene(n)
     return _x[('g',n)]
 def s26(t,D,e):
-    import shots;i=min(round(t*30*min(1,125/(D*30))),125);cam=shots.R['C1'][1](i/125.);v=thread(cam,geo('gal'),0,0,9.2+i/125.*8.5);return at('C1',i)+ramp(v*.95)
+    import shots;i=min(round(t*30*min(1,125/(D*30))),125);cam=shots.R['C1'][1](i/125.);v=thread(cam,geo('gal'),0,0,99);f=at('C1',i);g=f.mean(-1,keepdims=True);f=(g+(f-g)*.66)*np.array([1.10,1.0,.92],'f4');return f+ramp(v*.95)   # quieter brick, so the thread leads
 def s27(t,D,e):
     from shots import C2H
     i=min(round(t*30),107);sm=e(w(19,'same'));h=4.2*(1-ss(.35,sm+.25,t))**1.5;v=thread(C2H(i/107.),geo('hed') if h<.05 else None,h,0,99,ss(.1,.5,t));f=at('C2H',i);return f*(1-.12*ss(.1,.5,t))+ramp(v*1.1)

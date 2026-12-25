@@ -30,17 +30,17 @@ def build():
             for i in range(4):j=(i+1)%4;f_+=[[k+i,k+j,k+4+i],[k+j,k+4+j,k+4+i]]
             k+=8
         return np.array(v_),np.array(f_)
-    for zz,nx,ny in((17,1,2),(27,2,4),(40,3,6),(58,5,9)):   # an archive: rooms on invisible shelves, layer behind layer
+    for zz,nx,ny in((18,1,2),(34,2,4),(56,4,7)):   # an archive: rooms on invisible shelves, layer behind layer
         for i in range(-nx,nx+1):
             for j in range(-ny,ny+1):
                 if zz==17 and (i==0 or abs(j)<1):continue
-                if zz==40 and i==1 and j==1:continue
+                if zz==34 and i==1 and j==1:continue
                 off=(zz//10)%2*3.6;p=(i*7.6+off*(.5 if i<0 else -.5)+r.uniform(-.5,.5),j*5.2+r.uniform(-.4,.4),zz+r.uniform(-1.5,1.5));v,f=put(room(r.randrange(4),r),p,r.uniform(-.55,.55),1.,.016+.0009*zz);V.append(v);F.append(f+n);n+=len(v)
     S.add(mesh(np.concatenate(V),np.concatenate(F)));A=S.build()
-    T_=Scene();v,f=put(room('bed',r),(7.2,5.2,40),.35,1.12,.055);T_.add(mesh(v,f));B=T_.build();M=Scene();v,f=put(room('bed',r),(0,0,5.0),.35,1.,.014);M.add(mesh(v,f));return A,B,M.build()
+    T_=Scene();v,f=put(room('bed',r),(6.6,5.4,34),.35,1.15,.05);T_.add(mesh(v,f));B=T_.build();M=Scene();v,f=put(room('bed',r),(0,0,5.0),.35,1.,.014);M.add(mesh(v,f));return A,B,M.build()
 def layer(t,D,tm,tc):
     if 's' not in _s:_s['s']=build()
     A,B,M=_s['s'];u=t/D;e=1-(1-u)**2.2;cam=((0,.9,-.6-7.5*e),(0,.0,24),56);x=lambda s,k:xray(s,cam,1080,1920,3,layers=14,fade=.012,pw=1.2,base=.10)*k
     sw=ez(min(max((t-tm+.5)/max(tc+.6-tm+.5,.3),0),1));Y,X_=np.mgrid[0:1920,0:1080];lx,ly=-250+1700*sw,1250-900*sw;sp=np.exp(-(((X_-lx)/300)**2+((Y-ly)/360)**2))
-    a=x(A,.30)*(.55+1.6*sp*(t>tm-.5))*min(1,t/.5);b=x(B,1.);d=max(0,1-abs(lx-740)/330);g=x(M,.8)*(1.1-.45*e);v=a+b*(.55+1.3*d)+g
+    a=x(A,.34)*(.42+1.9*sp*(t>tm-.5))*min(1,t/.5);b=x(B,1.);d=max(0,1-abs(lx-740)/330);g=x(M,.8)*(1.1-.45*e);v=a+b*(.75+1.8*d)+g
     return v+cv2.GaussianBlur(np.minimum(v,1.3),(0,0),8)*.5

@@ -195,7 +195,7 @@ class Film:
                 ix=mi.UInt32(dr.clip(x0+dx,0,w-1));iy=mi.UInt32(dr.clip(y0+dy,0,h-1));j=iy*w+ix;q=dr.gather(mi.Point3f,Pb,j);n=dr.gather(mi.Vector3f,Nb,j)
                 gx=dx-fx;gy=dy-fy;we=dr.exp(-(gx*gx+gy*gy)*1.1);ge=dr.exp(-dr.square(dr.dot(q-si.p,si.n)/tol))*dr.power(dr.maximum(dr.dot(n,si.n),0),8);ge=dr.select(ok,ge,dr.select(q.x>5e3,1,0));ww=we*(ge+1e-5);ac+=dr.gather(mi.Color3f,Db,j)*ww;wt+=ww
                 if Rb is not None:rr+=dr.gather(mi.Color3f,Rb,j)*we*.13
-        c=ac/wt*al
+        c=dr.select(ok,ac/wt*al,si.emitter(sc).eval(si))   # the real sky, at full resolution
         if gain is not None:c=c*gain(si.p)
         if extra is not None:c=c+extra(si,al,ok)
         if S.glass:
