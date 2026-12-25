@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "IN PRODUCTION 25/12 13:45 Cordoba (H14): script V2 closed (2 cold reads, 8/10), new voices recorded, own 3D worlds done (engine/wax: lock, wax, tunnel), whole film in film.py, first cut rendering. Others: take another topic.",
+ "hold_reason": "OWNER 25/12 16:32: 'no se entiende bien'. V3 finished but rejected (blind viewer: clarity 5.5). Rewrite in PLAN_V4.md: one idea, one voice, no wax metaphor, full-screen people. Do not schedule V3.",
  "title": "You checked the lock TWICE. That's why you're not sure",
  "experiment": {
   "engine": "hyperframes",
