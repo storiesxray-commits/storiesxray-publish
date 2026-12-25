@@ -40,7 +40,7 @@ def footage_check(vid):
         import story
         if r > story.MAX_PLAIN + .05: e.append(f"too_much_plain_footage_{r:.0f}%(max {story.MAX_PLAIN:.0f})")
         if story.applies(vid):   # owner 25/12/2026 10:25: only plain footage is limited; a take with our X-ray is not plain
-            if r + g < story.MIN_REAL - .05: e.append(f"real_presence_{r + g:.0f}%(min {story.MIN_REAL:.0f})")
+            if r + g <= 0: e.append("no_bank_footage(there is always some)")
             S = (story.load(vid, "treatment.json") or {}).get("shots") or []
             if S and abs(story.plain(S) - r) > 2: e.append(f"mix_says_{r:.0f}%_plain_but_the_shots_add_up_to_{story.plain(S):.0f}%")
     n = len({c.get("page") for c in json.load(open(fp)).get("clips", [])})

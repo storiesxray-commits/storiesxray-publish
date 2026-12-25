@@ -33,8 +33,8 @@ ONE FILM, NOT STOCK CLIPS IN A ROW (owner 25/12/2026, his main complaint). The v
 Add to treatment.json: "spine": {"person","place","series","thread"}. Shots may last up to 12 s.
 
 OURS FIRST, ONE IDEA (owner 25/12/2026; overrides anything above or in REALISMO.md that conflicts, including "no stretch longer than 8 s without a real person or place"):
-   a) PLAIN BANK FOOTAGE (kind "real": nothing of ours moving in the shot) IS 18 TO 26 % OF THE RUNNING TIME: you choose what THIS story needs and say why in "why_this_form" (above 26 it is blocked; under 18 only if the topic asks for it), always as SUPPORT for our animation. A take with our X-ray or animation acting on it is "augmented": it is not plain and does not count in that limit.
-      Colour, grain, captions or the logo alone do not make a shot "augmented": our animation has to explain something in it. At least 50 % is entirely ours ("ours"; augmented takes do not count here); real people or places, plain or augmented, fill at least 30 %.
+   a) PLAIN BANK FOOTAGE (kind "real": nothing of ours moving in the shot) IS 18 TO 26 % OF THE RUNNING TIME: you choose what THIS story needs and say why in "why_this_form" (above 26 it is blocked; under 18 is fine too, but never zero bank footage), always as SUPPORT for our animation. A take with our X-ray or animation acting on it is "augmented": it is not plain and does not count in that limit.
+      Colour, grain, captions or the logo alone do not make a shot "augmented": our animation has to explain something in it. At least 50 % is entirely ours ("ours"; augmented takes do not count here); there is always some bank footage, plain or augmented.
       For "ours" shots set "bank_area" (0-1, part of the picture filled by a bank take; 0 if none). 0.25 or more counts as real presence, never as plain footage.
    b) VISUAL IDEA, decided before the shot list: one image or mechanism of ours that EXPLAINS this topic (not a decoration of it). It appears early, changes at least 3 times and pays off at the end.
       Test it: could someone draw it on a napkin and explain the topic with it? If it would fit another topic, throw it away.
