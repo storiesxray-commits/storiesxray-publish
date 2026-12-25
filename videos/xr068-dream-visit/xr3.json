@@ -92,12 +92,12 @@
   ]
  },
  "first_frame": {
-  "visual": "An empty chair across the table; in the coffee, a real man's face, alive and moving",
+  "visual": "A cup of coffee fills the frame; in the coffee, a real man's face, eyes open, a ring of liquid crossing his cheek",
   "verbal": "'They died.' on screen from frame 0",
   "audio": "a liquid note and a warm chord",
   "emotional": "tenderness and a chill",
   "cognitive": "who is in the cup if the chair is empty?",
-  "motion": "steam climbs, the face turns, the camera falls into the coffee"
+  "motion": "the ring opens over his face, he turns his eyes, the camera falls in"
  },
  "windows": {
   "0-0.3": "empty chair, face in the coffee, first words",
@@ -468,8 +468,22 @@
   },
   {
    "t0": 35.15,
-   "t1": 39.3,
+   "t1": 37.4,
    "sees": "INSIDE, visit 1: a brain of light in the dark, side view, front to the right, slow turn (organ engine, matte tissue with light under it, no gore). On 'vivid' (3",
+   "hears": "When dreams get vivid, the front of your brain gets quieter.",
+   "understands": "the front is quieter, feeling stays on",
+   "open_question": "so nobody checks?",
+   "new_info": "how vivid dreams work",
+   "emotion": "tender",
+   "visual_aid": "ours",
+   "device": "the mint edge leaves the brain as a line and enters the kitchen",
+   "exit_risk": "medium",
+   "reward": "how vivid dreams work"
+  },
+  {
+   "t0": 37.4,
+   "t1": 39.3,
+   "sees": "the mint edge marks the front, and only the front goes dim blue",
    "hears": "When dreams get vivid, the front of your brain gets quieter.",
    "understands": "the front is quieter, feeling stays on",
    "open_question": "so nobody checks?",
@@ -496,8 +510,22 @@
   },
   {
    "t0": 42.8,
-   "t1": 46.8,
+   "t1": 44.45,
    "sees": "INSIDE, visit 2, a new and closer angle from below: the front dim and out of focus, the depth burning gold. One warm glow swells on 'feelings' (43.41), a second",
+   "hears": "But feelings and memories stay switched on.",
+   "understands": "the front is quieter, feeling stays on",
+   "open_question": "so nobody checks?",
+   "new_info": "how vivid dreams work",
+   "emotion": "tender",
+   "visual_aid": "ours",
+   "device": "enter the gold; it becomes his skin",
+   "exit_risk": "medium",
+   "reward": "how vivid dreams work"
+  },
+  {
+   "t0": 44.45,
+   "t1": 46.8,
+   "sees": "a second glow swells on 'memories', then both beat together",
    "hears": "But feelings and memories stay switched on.",
    "understands": "the front is quieter, feeling stays on",
    "open_question": "so nobody checks?",
@@ -915,5 +943,31 @@
   "19_sync": "pending",
   "22_technical": "pending",
   "24_final_editorial": "pending"
+ },
+ "opening_test": {
+  "candidates": [
+   {
+    "frame0": "a cup of coffee fills the frame; a real old man's face is in the coffee, 'They died.' above",
+    "contradiction_seen": "a face where a reflection should be, and the dead talking: both land at once",
+    "score": 7.5
+   },
+   {
+    "frame0": "the same man, close, in daylight, looking up, 'They died.'",
+    "contradiction_seen": "none visible: a drama clip",
+    "score": 4.1
+   },
+   {
+    "frame0": "the man from behind making coffee under a MARCH calendar, 'They died.'",
+    "contradiction_seen": "mild: cozy kitchen against the text",
+    "score": 4.0
+   }
+  ],
+  "chosen": 0,
+  "strongest_later_shot": {
+   "shot": "s13: 268 pairs of cups, 231 lit",
+   "score": 5.0
+  },
+  "scored_by": "three independent reviewers who did not make the video (25/12/2026), five shuffled frames at 270 px, no sound; winner 7.6, 7.3, 7.6; means recorded",
+  "why": "Wins every round by 2.3 to 2.8 points over everything else. No reviewer gave the 9 the rule asks for. After each round it was rebuilt: closer cup, face towards us, darker coffee, real rings, text off the cup."
  }
 }
