@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "IN PRODUCTION 24/12 (H30): voices, director, worlds, render, qa and review pending.",
+ "hold_reason": "IN PRODUCTION 25/12 08:55 Cordoba by the xr061 session (H30): director, takes, worlds, render, qa and review pending. Others: take another topic.",
  "title": "",
  "experiment": {
   "engine": "hyperframes",
