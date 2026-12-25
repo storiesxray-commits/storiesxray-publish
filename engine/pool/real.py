@@ -150,7 +150,7 @@ def s07():yield from takes(US(),0.,2.5,745,(1.,1.10),y=.55,ex=1.15)
 def s08():yield from takes(LO(),9.,1.5,690,(1.,1.03),ex=1.12)
 def s12():yield from takes(SC(),8.9,2.32,lambda u:440+40*u,(1.,1.06),ex=1.5,g=.80)
 def s17():yield from takes(SC(),3.4,1.85,lambda u:640+80*u,(1.,1.03),ex=1.5,g=.80)
-def s20():yield from takes(SM(),2.92,2.0,lambda u:690+40*u,(1.,1.05),ex=1.55,g=.84)
+def s20():yield from takes(SM(),2.92,2.35,lambda u:690+40*u,(1.,1.05),ex=1.55,g=.84)
 def s22():yield from care(15.6,1.35,x=lambda u:330+10*u,z=(1.10,1.16),y=.05)
 def s23():   # a real sound comes from outside, reaches the ear, wakes the place that hears
     A=care(3.4,3.3,x=235,z=(1.,1.05));P_=track(A,(420,330));M=Mat()
@@ -227,7 +227,13 @@ def s19():   # the squares, no beep; the ring opens from inside her head
     def ex(q,t,i,b,A):
         y=-60+1500*io(.55,1.75,t);u=t-2.50;q=ring(q,(540,860),30+950*io(-.15,1.6,u),1.7*ss(0,.15,u),None,MINT,w=95,base=.75) if u>0 else q;return scan(q,y,float(ss(-40,60,y)*(1-ss(1250,1430,y))))
     yield from vol(LI(),0.,3.0,fol(KL,0,2.85),(1.02,1.10),lambda t:pulse(t,.10,.7)+.55*ss(2.3,2.6,t),speed=.95,extra=ex)
-SH=dict(s01=1.6,s01b=1.25,s01c=1.25,s01d=1.25,s02=2.78,s04=1.95,s07=2.5,s08=1.5,s09=1.85,s12=2.32,s14=3.1,s15=3.4,s16=2.0,s17=1.85,s18=4.2,s19=3.0,s20=2.0,s22=1.35,s23=3.3,s25=2.4,s26=2.35,s27=3.5,s30=2.65,s31=3.75,s32=1.6,s36=1.65,s37=4.95)
+ST=lambda:C('a-student-studying');SL=lambda:C('girl-waking-up')
+def s05b():yield from takes(ST(),1.0,1.40,lambda u:800-30*u,(1.06,1.12),y=.12,ex=1.05,g=.92)   # college students: one real one, late, alone
+def s10b():yield from vol(LI(),.7,1.55,fol(KL,.7,1.55),(1.10,1.16),lambda t:0.)   # listen for a beep: she does it with us
+def s28b():   # asleep, and something under the blanket stirs; night light
+    b=lut(.92,.98,.30,(1.20,1.0,.80))
+    for i,f in enumerate(read(SL(),1.75,1.66,lambda u:640+15*u,(1.12,1.20),y=.08)):yield fin(f,b)
+SH=dict(s05b=1.40,s10b=1.55,s28b=1.66,s01=1.6,s01b=1.25,s01c=1.25,s01d=1.25,s02=2.78,s04=1.95,s07=2.5,s08=1.5,s09=1.85,s12=2.32,s14=3.1,s15=3.4,s16=2.0,s17=1.85,s18=4.2,s19=3.0,s20=2.35,s22=1.35,s23=3.3,s25=2.4,s26=2.35,s27=3.5,s30=2.65,s31=3.75,s32=1.6,s36=1.65,s37=4.95)
 def run(n,st):
     if st:
         a=[f for i,f in enumerate(globals()[n]())];k=[a[int(j)] for j in np.linspace(2,len(a)-3,5)];cv2.imwrite(f'{O}st_{n}.jpg',np.hstack([cv2.resize(x,(270,480),interpolation=cv2.INTER_AREA) for x in k]));print(n,len(a),flush=True);return

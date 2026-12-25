@@ -12,7 +12,7 @@
  "status": "hold",
  "hold_reason": "IN PRODUCTION 25/12 (H24): renders, qa and independent review pending",
  "title": "You heard your name. NOBODY called you.",
- "thumb_time": 101.9,
+ "thumb_time": 0.9,
  "experiment": {
   "engine": "hyperframes",
   "engine_note": "Real licensed footage (Coverr) with rings of light on the walls and a brain inside a real head, plus own worlds: a ray-traced pool (engine/pool) and a path-traced night hallway (engine/house)",
@@ -159,17 +159,17 @@
   ]
  },
  "thumbnail": {
-  "time": 101.9,
+  "time": 0.9,
   "zoom": 1.0,
   "focus": [
    0.5,
    0.5
   ],
   "protect": [
-   60,
-   150,
-   720,
-   1010
+   230,
+   330,
+   860,
+   1300
   ],
   "circle": false,
   "rays": false,
@@ -177,11 +177,11 @@
   "glow": false,
   "font": "anton",
   "tilt": 0,
-  "text_y": 1330,
+  "text_y": 1400,
   "band": 0,
   "lines": [
    {
-    "text": "WHO SAID THAT?"
+    "text": "NOBODY CALLED"
    }
   ],
   "variants": [
@@ -189,16 +189,16 @@
    {
     "lines": [
      {
-      "text": "NOBODY CALLED",
+      "text": "WHO SAID IT?",
       "color": "#86E8DB"
      }
     ],
-    "text_y": 1330
+    "text_y": 1400
    },
    {
     "lines": [
      {
-      "text": "WHO SAID THAT?"
+      "text": "NOBODY CALLED"
      }
     ],
     "font": "space-grotesk"
@@ -207,7 +207,7 @@
   "pick": 0,
   "saturation": 1.08,
   "contrast": 1.06,
-  "design_note": "Element: the brain glowing inside a real head, the ring leaving it"
+  "design_note": "Element: a man from behind, facing his own name glowing in his empty house"
  },
  "brand_sting": {
   "at": 46.85,

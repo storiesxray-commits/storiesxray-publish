@@ -40,19 +40,19 @@ for a in (27.20, 28.60): put(real(), a, .30); put(hall(), a + .02, .045); put(sw
 put(page(.4), 31.2, .012); put(room(2.2), 31.1, .007); put(thump(52, .6), 33.62, .080)
 # 6. Yale: beeps leak out of the headphones, the missing one is a hole
 put(room(3.2), 36.4, .008)
-for a in (36.75, 37.75, 38.75): put(bp(real(1000, .28), 700, 1500), a, .085); put(click(420, .03), a, .012)
-for a in (.10, .55, 1.0, 1.45, 1.90): put(bp(real(1000, .16), 700, 1500), 39.5 + a, .080); put(click(420, .03), 39.5 + a, .012)
+for a in (36.75, 37.75, 38.75): put(bp(real(1000, .28), 700, 1500), a, .024); put(click(420, .03), a, .012)
+for a in (.10, .55, 1.0, 1.45, 1.90): put(bp(real(1000, .16), 700, 1500), 39.5 + a, .022); put(click(420, .03), 39.5 + a, .012)
 put(click(420, .03), 42.02, .012); put(room(2.0), 42.9, .008); put(cloth(.7), 43.6, .020)
 put(room(1.9), 44.9, .007); put(page(.5), 45.3, .018)
 # 7. where it gets strange
-put(tile(7.0), 46.75, .006); put(click(420, .03), 51.05, .012); put(scanl(1.1), 51.5, .018); put(ghost(1.0), 52.5, .034); put(hall(1.2), 53.45, .016)
+put(tile(7.0), 46.75, .006); put(click(420, .03), 51.05, .012); put(scanl(1.1), 51.5, .018); put(ghost(1.0), 52.5, .022); put(hall(1.2), 53.45, .011)
 put(room(2.0), 53.95, .009); put(page(.4), 54.1, .010); put(swell(1.6, 293.7), 54.2, .014)
-put(tile(2.8), 55.95, .007); put(click(420, .03), 56.25, .014); put(ghost(1.0), 56.0, .040); put(hall(1.6), 56.98, .022); put(whoosh(.9), 57.3, .006)
+put(tile(2.8), 55.95, .007); put(click(420, .03), 56.25, .014); put(ghost(1.0), 56.0, .032); put(hall(1.6), 56.98, .022); put(whoosh(.9), 57.3, .006)
 # 8. the brain
 put(room(1.4), 58.75, .007); put(lamp(1.4), 58.75, .0030)
 put(room(3.3), 60.1, .007); put(scanl(1.1), 60.35, .024); put(drip(760), 61.75, .030, pan=.7); put(swell(1.4, 330.), 62.1, .012); put(blip(700, .18), 63.0, .016)
-put(tile(3.0), 63.4, .006); put(drip(520), 63.50, .070); put(drip(560), 64.30, .070); put(ghost(.9, 540), 64.35, .022); put(swell(1.2, 270.), 65.12, .014)
-put(room(2.4), 66.35, .007); put(ghost(1.0), 66.45, .030); put(swell(1.6, 220.), 67.4, .016)
+put(tile(3.0), 63.4, .006); put(drip(520), 63.50, .044); put(drip(560), 64.30, .052); put(ghost(.9, 540), 64.35, .015); put(swell(1.2, 270.), 65.12, .009)
+put(room(2.4), 66.35, .007); put(ghost(1.0), 66.45, .030); put(swell(1.6, 220.), 67.4, .012)
 put(page(.6), 68.8, .026); put(thump(150, .10), 69.6, .020); put(cloth(.4), 70.4, .014)
 # 9. your name
 put(room(3.5), 71.1, .006)
@@ -61,7 +61,7 @@ put(night(6.6), 74.6, .010); put(breath(1.7), 75.0, .010); put(breath(1.8), 76.9
 put(whoosh(1.3), 77.7, .008); put(swell(1.4, 293.7), 78.75, .022); put(bell(587.3), 78.88, .014); put(bell(880), 79.02, .010); put(blip(520, .12), 80.40, .010, pan=-.4); put(blip(470, .12), 80.48, .010, pan=.4)
 # 10. the quiet house
 put(lamp(1.5), 81.2, .0040); put(clock(), 81.5, .010, pan=-.5); put(clock(), 82.5, .006, pan=-.5)
-put(room(3.7), 83.85, .006); put(ghost(1.6, 440), 84.2, .008, pan=-.5); put(ghost(1.6, 520), 84.6, .008, pan=.5); put(swell(2.6, 220.), 85.9, .020)
+put(room(3.7), 83.85, .006); put(ghost(1.6, 440), 84.2, .008, pan=-.5); put(ghost(1.6, 520), 84.6, .008, pan=.5); put(swell(2.6, 220.), 85.9, .013)
 put(room(1.6), 87.6, .008); put(breath(1.0), 88.2, .012)
 # 11. common; and when to ask for help
 put(tile(7.6), 89.2, .006)
@@ -71,4 +71,4 @@ put(swell(2.2, 293.7), 95.2, .022); put(bell(440), 95.30, .010)
 # 12. tonight
 put(room(1.7), 96.85, .008); put(clock(), 97.0, .010, pan=-.5); put(clock(), 98.0, .010, pan=-.5)
 put(room(4.9), 98.5, .007); put(swell(2.0), 98.5, .014); put(scanl(1.2), 100.75, .022); put(thump(56, .4), 101.6, .045); put(thump(56, .4), 102.0, .035); put(swell(1.4, 293.7), 101.9, .022)
-put(tile(2.0), 103.45, .007); put(ghost(1.7, 293.7), 103.75, .010)
+put(tile(2.0), 103.45, .004); put(ghost(1.7, 293.7), 103.75, .006)

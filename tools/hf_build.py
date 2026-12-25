@@ -153,7 +153,7 @@ if os.path.getsize(final) > 89.5e6:
     enc = ["-map", "0:v", "-c:v", "libx264", "-preset", "medium", "-profile:v", "high", "-b:v", f"{kb}k", "-maxrate", "12M", "-bufsize", "24M", "-bf", "0", "-g", str(a.fps // 2), "-flags", "+cgop",
            "-x264-params", "aq-mode=3:deblock=-1,-1", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-r", str(a.fps), "-passlogfile", f"{OUT}/x264pass"]
     run("ffmpeg", "-y", "-loglevel", "error", "-i", raw, *enc, "-t", str(d_), "-pass", "1", "-an", "-f", "null", "/dev/null")
-    run("ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-i", final, *enc, "-map", "1:a", "-c:a", "copy", "-pass", "2", "-shortest", "-movflags", "+faststart", "-use_editlist", "0", tmp)
+    run("ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-i", final, *enc, "-map", "1:a", "-c:a", "copy", "-pass", "2", "-t", str(d_), "-movflags", "+faststart", "-use_editlist", "0", tmp)
     os.replace(tmp, final)
 shutil.rmtree(f"{OUT}/hf_clean", ignore_errors=True)
 meta = json.load(open(f"{V}/meta.json"))
