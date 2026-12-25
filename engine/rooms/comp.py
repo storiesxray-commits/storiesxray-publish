@@ -85,7 +85,7 @@ def s02(t,D,e):return rf('s02',2+t*30).astype('f4')
 def s03(t,D,e):  # the turn of the head lands on KNOW
     return push(rf('s03',t*30+max(0,round((1.30-e(w(2,'know')))*30))).astype('f4'),1.02+.02*t/D)
 def s04(t,D,e):
-    f=rf('s04',t*30).astype('f4');a=ss(e(w(3,'old'))-.25,e(w(3,'old'))+.55,t);import old
+    f=rf('s04',t*30).astype('f4');a=ss(e(w(3,'place')),e(w(3,'feels'))+.5,t);import old
     return f if a<=0 else f*(1-.18*a)+ramp(old.layer(t))*a
 def s05(t,D,e):
     a=ss(.25,.9,t);n=e(w(4,'next'));lag=int(16*a);return twin('s05',t*30*.80,lag,scaleat(1.0,35+185*ss(.3,max(n,1.2),t)),a,True)
@@ -99,9 +99,10 @@ def lens(f,k,col):
     if n<2:return f
     m=(lb==1+np.argmax(st[1:,4])).astype('f4');s=cv2.GaussianBlur(m,(0,0),5)[...,None];gl=cv2.resize(cv2.GaussianBlur(cv2.resize(m,(270,480)),(0,0),22),(W,H))[...,None]
     c=caus(XX/210,YY/210,0)[...,None] if False else 1;return f*(1-.35*k*s)+np.array(col,'f4')*(s*.62*c+gl*.30)*k
-def s08(t,D,e):return rf('s08',t*30).astype('f4')*1.18
-def s08b(t,D,e):return rf('s08b',t*30).astype('f4')*1.12
-def s17a(t,D,e):return rf('s17a',t*30).astype('f4')*1.25
+def s08(t,D,e):return lift(rf('s08',t*30).astype('f4'))
+def lift(f,k=1.35,g=.80):return 255*np.power(np.clip(f/255.,0,1),g)*min(k,1.12)
+def s08b(t,D,e):return lift(rf('s08b',t*30).astype('f4'))
+def s17a(t,D,e):return lift(rf('s17a',t*30).astype('f4'))
 def s29a(t,D,e):
     a=ss(.1,.7,t);return push(twin('s29a',t*30,12,scaleat(.96,-290),a),1.02+.03*t/D)
 def s19a(t,D,e):
@@ -243,7 +244,9 @@ def s33(t,D,e):
 def s34(t,D,e):
     import many;return DARK*.7+ramp(many.layer(t,D,e(w(25,'before')),e(w(25,"can't"))))
 def s35(t,D,e):return rf('s35',t*30).astype('f4')*1.15
-def s36(t,D,e):return rf('s36',t*30).astype('f4')*1.1
+def s36(t,D,e):
+    f=rf('s36',t*30).copy();r=f[440:700,250:425];m=cv2.dilate((r.max(-1)>42).astype(np.uint8),np.ones((13,13)));f[440:700,250:425]=cv2.inpaint(r,m,7,cv2.INPAINT_TELEA)   # a shop sign (third-party brand) is painted out
+    return f.astype('f4')*1.1
 def s37(t,D,e):
     from shots import DOLL
     i=min(round(t*30),101);cam=DOLL(i/101.);f=at('B_DOLL',i);g=geo('Bt');from lib import mi;import lib

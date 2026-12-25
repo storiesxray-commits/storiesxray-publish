@@ -65,7 +65,7 @@ F = [("looking-around-an-abandoned-house-t9oa6liehz", "a young man looks around 
  ("scary-hallway-jjpk1jfe8u", "walking down a long dark corridor", "s23, s24", "steady walk, doors on both sides, no face behind the channel name", False, []),
  ("hotel-room-tour-thlihgx1i6", "walking into a hotel room", "s33, s39", "s33: bed and headboard side on; s39: the moment of entering", False, []),
  ("tourist-looks-around-a-hotel-v4lfv05en9", "a traveller with a hat at dusk", "s35", "silhouette turning, nobody recognisable", False, []),
- ("an-alleyway-in-spain-ito9es58kx", "a narrow alley", "s36", "moving forward, bright end", False, [])]
+ ("an-alleyway-in-spain-ito9es58kx", "a narrow alley", "s36", "moving forward, bright end", False, ["a shop sign with a brand name is painted out"])]
 json.dump(dict(mix=mix, clips=[dict(name=n, page=f"https://coverr.co/videos/{n}", author="Coverr", license=LC, downloaded="2026-12-24", shows=s, used_for=u, why_this_part=w, xray=x, warnings=wr) for n, s, u, w, x, wr in F],
   models="Poly Haven (CC0): furniture, plants, rocks, picture frame, textures and sky of the photoreal rooms; polyhaven.com/license"), open(f"{V}/footage.json", "w"), indent=1, ensure_ascii=False)
 # ---- meta
