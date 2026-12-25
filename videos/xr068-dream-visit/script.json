@@ -1,0 +1,102 @@
+{
+ "lang": "en-us",
+ "tone": "awe",
+ "voice": "xr10",
+ "seed": 6801,
+ "sentences": [
+  [
+   "They died. Last night, they talked to you.",
+   0.45
+  ],
+  [
+   "[whispers] I dreamed about my dad. He was just making coffee.",
+   0.4,
+   "nora"
+  ],
+  [
+   "How did he look?",
+   0.35
+  ],
+  [
+   "Healthy. Like he was never sick.",
+   0.45,
+   "nora"
+  ],
+  [
+   "People say that a lot. In the dream, they're not sick anymore.",
+   0.45
+  ],
+  [
+   "So it's not just me?",
+   0.35,
+   "nora"
+  ],
+  [
+   "Not even close. Researchers asked 268 people who had lost a partner. 86 percent had dreamed about them.",
+   0.5
+  ],
+  [
+   "But he died in March. Why didn't I remember that, in the dream?",
+   0.4,
+   "nora"
+  ],
+  [
+   "When dreams get vivid, the front of your brain gets quieter. That's the part that checks if things make sense.",
+   0.4
+  ],
+  [
+   "But feelings and memories stay switched on.",
+   0.4
+  ],
+  [
+   "So he feels completely real. And usually, nothing says: wait. He's gone.",
+   0.5
+  ],
+  [
+   "[sighs] My brother never dreams about him. He's scared it means he didn't love him enough.",
+   0.45,
+   "nora"
+  ],
+  [
+   "This is Stories X-Ray. And this part is for your brother.",
+   0.35
+  ],
+  [
+   "The same researchers asked why some people never have this dream.",
+   0.4
+  ],
+  [
+   "The strongest clue was simple. How often you remember ANY dream.",
+   0.55
+  ],
+  [
+   "So he could be dreaming about Dad, and just not remember?",
+   0.4,
+   "nora"
+  ],
+  [
+   "He could. Most dreams are gone by morning.",
+   0.5
+  ],
+  [
+   "[softly] Was it really him?",
+   0.5,
+   "nora"
+  ],
+  [
+   "Science can't answer that. But many people say a dream like this brought them comfort.",
+   0.5
+  ],
+  [
+   "He asked me if I'd eaten. [pause]",
+   0.1,
+   "nora"
+  ]
+ ],
+ "cast": {
+  "nora": "xr11"
+ },
+ "max_gap": 0.4,
+ "max_pause": 0.5,
+ "tempo": 1.0
+}

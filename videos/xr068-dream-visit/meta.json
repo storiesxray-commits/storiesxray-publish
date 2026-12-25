@@ -1,0 +1,12 @@
+{
+ "render_style": "hyperframes", "language": "en-US", "category": "Education", "made_for_kids": false,
+ "altered_or_synthetic_realistic": false, "publish_timezone": "America/New_York", "platforms": ["youtube"],
+ "series": "X-Ray Everyday", "status": "hold", "hold_reason": "IN PRODUCTION 24/12 (H28, claimed by xr068)", "title": "",
+ "experiment": {"engine": "hyperframes", "universe": "X-Ray Everyday", "format": "lab", "lab_id": "H28", "topic_type": "grief-dreams", "duration_bucket": "long", "x01": "none", "loop": false, "cta": "none", "voice": "xr10", "tone": "awe", "voices": ["xr10", "xr11"], "multi_voice": true, "voice_tempo": 1.0, "brand_line": "This is Stories X-Ray. And this part is for your brother.", "brand_line_family": "promesa", "brand_position": "pre_payoff", "footage": true},
+ "sources": [
+  {"title": "Black, Belicki & Emberley-Ralph (2019), Dreaming 29(1): 268 adults who lost a partner in the past 2 years, 86.2% recalled dreaming of them; general dream recall was the main predictor; retrospective questionnaires", "url": "https://www.psypost.org/2019/04/why-do-some-people-dream-of-deceased-loved-ones-but-other-dont-53440"},
+  {"title": "Black, doctoral thesis, Brock University: frequency of general dream recall was the primary predictor; grief intensity, openness and attachment had indirect effects", "url": "https://brocku.scholaris.ca/items/bcccfe1a-51c9-4d3b-8b1b-e6e3988dca66"},
+  {"title": "Wright et al. (2014), survey of 278 bereaved people: 58% dreamed of the deceased; common themes include the deceased free of illness; effects included comfort, acceptance and also sadness", "url": "https://pubmed.ncbi.nlm.nih.gov/23449603/"},
+  {"title": "Nir & Tononi (2010), Trends in Cognitive Sciences: brain activity in REM sleep; most dreaming goes unreported", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814941"}],
+ "sensitive_review": "Grief, treated gently: no message from beyond is claimed or denied, no advice, no promise that the dream heals. The partner study is described as a partner study. Nora is a character, not a real case."
+}

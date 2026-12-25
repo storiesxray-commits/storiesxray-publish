@@ -1,0 +1,681 @@
+{
+ "about": "You have woken up from a dream of someone who died and did not know whether to feel lucky or broken. By the end you know why it felt completely real, and that never having the dream was linked mostly to how rarely someone remembers any dream, not shown to be a lack of love.",
+ "subject": "invisible",
+ "why_this_form": "A dream cannot be filmed, but Nora hands us an object: 'He was just making coffee.' An everyday cup turns into the dream itself. It can reflect a man who is not in the chair, stay lit when it is remembered, or leave only a ring when it is lost, so one object explains the hook, the study, the brain and the brother. It is tender, it needs no bodies or ghosts, and a cup on a table is something a CPU ray marcher can render photoreal.",
+ "retelling": "Someone you lost talks to you in a dream. Nora dreamed of her dad making coffee, healthy. It is common: in a study of 268 people who had lost a partner, 86 percent had dreamed of them. She did not remember he was dead because the checking part of the brain is quieter in vivid dreams while feeling and memory stay on. Her brother never dreams of him and fears it means little love. The best clue in the study was how often a person remembers any dream. So he may dream and forget. Whether it was really him, science cannot say. Many people felt comforted. Dad asked if she had eaten.",
+ "script_flags": [
+  {
+   "line": "They died. Last night, they talked to you.",
+   "problem": "'They' has no owner.",
+   "picture_fix": "Empty chair plus reflection in the same frame."
+  },
+  {
+   "line": "268 people who had lost a partner",
+   "problem": "Nora lost her father, not a partner; the jump can be missed.",
+   "picture_fix": "Cups come in pairs, and the label says partner."
+  },
+  {
+   "line": "Why didn't I remember that",
+   "problem": "'that' = his death in March.",
+   "picture_fix": "The calendar loses the word MARCH."
+  },
+  {
+   "line": "the part that checks if things make sense",
+   "problem": "Abstract.",
+   "picture_fix": "The mint line checks objects one by one and dies before Dad."
+  },
+  {
+   "line": "How often you remember ANY dream",
+   "problem": "Easy to hear as 'how often you dream'.",
+   "picture_fix": "REMEMBERS OFTEN / RARELY ledges."
+  },
+  {
+   "line": "Most dreams are gone by morning",
+   "problem": "The source speaks of dreams that go unreported.",
+   "picture_fix": "Cups lift off and leave rings; no figure on screen."
+  }
+ ],
+ "treatments": [
+  {
+   "name": "The Cup Across the Table",
+   "idea": "Protagonist: a cup of coffee on a kitchen table. The chair across is empty, but the coffee still reflects him. One rule for the whole film: light inside a cup is a dream somebody remembers. A cup that leaves only a ring is a dream lost by morning. Point of view: the person sitting at the table.",
+   "frame0": "Seat-height view over a white cup on a dark table under a warm lamp. The chair opposite is EMPTY. In the coffee, a real grey-haired man is looking around, alive, eyes open.",
+   "first_2_5s": "0.0 steam moving, his reflection turning, empty chair behind ('They died'). 0.96 'Last night': slow push toward the coffee. 1.48 'night': his head turns in the reflection. 2.1 cut into the coffee: his real face fills the frame. 2.22 'talked': one soft ring crosses his face.",
+   "way_in": "Through the surface of the coffee, always. The mint X-ray line is the part of us that CHECKS: it dies short of him in the dream, and it reveals the cup that left only a ring.",
+   "memorable_image": "A reflection in a cup, and nobody in the chair.",
+   "ending": "'He asked me if I'd eaten': his hands put the coffee down, and on 'eaten' we are back at the table: a plate is set for us, the chair is empty, the cup is warm.",
+   "risk": "The reflection must be readable at 270 px wide and look like liquid, not like a video sticker.",
+   "scores": {
+    "stops_scroll": 9,
+    "clarity": 9,
+    "curiosity_to_the_end": 9,
+    "explains_the_science": 8,
+    "feasible_perfectly": 8,
+    "originality_vs_last_5": 9
+   }
+  },
+  {
+   "name": "The Floor of Lanterns (producer's draft)",
+   "idea": "Protagonist: a crowd. One hundred sleepers seen from above, a lantern over each pillow is the dream, dawn puts most of them out. Point of view: a camera over the night. Engine: scale and counting.",
+   "frame0": "Dad's warm face, then one bed from above with a lantern over it.",
+   "first_2_5s": "Dad's face on 'They died'; at 0.96 cut to a dark bed from above; on 'talked' the lantern lights with Dad inside.",
+   "way_in": "The camera drops into a lantern.",
+   "memorable_image": "Eighty-six lanterns floating over one hundred beds.",
+   "ending": "Dad's hands and the cup.",
+   "risk": "Rows of still bodies in the dark read as a ward or a morgue, and a light rising from a body reads as a soul leaving. That is horror and also a claim the script refuses to make. It also repeats the field of lit windows of xr064 and the 100 tiles of xr067, and Dad would be 40 pixels wide inside a lantern.",
+   "scores": {
+    "stops_scroll": 7,
+    "clarity": 7,
+    "curiosity_to_the_end": 7,
+    "explains_the_science": 7,
+    "feasible_perfectly": 6,
+    "originality_vs_last_5": 4
+   }
+  },
+  {
+   "name": "Nobody at the Door",
+   "idea": "Protagonist: the part of the mind that checks who comes in. The sleeping brain is a dark house, the porch light is the checker, and tonight it is off, so Dad walks in and nobody asks. Point of view: from inside the hallway. Engine: who let him in?",
+   "frame0": "A dark hallway, a door opening, a warm courtyard behind, a man's shape in it.",
+   "first_2_5s": "Door opens on 'They died'; the figure steps in on 'talked'; cut to his hand on the table.",
+   "way_in": "The hallway becomes the front of the brain, its lamps going out room by room.",
+   "memorable_image": "A small porch lamp that never turns on.",
+   "ending": "The door stays ajar with kitchen light under it.",
+   "risk": "A dark figure entering a house at night is a horror opening. The real 'entering' take also shows him in a black medical mask after second 5. It explains the brain well and the brother badly.",
+   "scores": {
+    "stops_scroll": 8,
+    "clarity": 7,
+    "curiosity_to_the_end": 8,
+    "explains_the_science": 8,
+    "feasible_perfectly": 5,
+    "originality_vs_last_5": 8
+   }
+  },
+  {
+   "name": "The Brother's Empty Night",
+   "idea": "Protagonist: the one who does NOT dream. A real man is awake at night with a verdict on himself: I did not love him enough. The film is his defence, and the evidence is the study. Point of view: the brother. Engine: is he guilty?",
+   "frame0": "A man alone at night, face lit by a phone, not reading it.",
+   "first_2_5s": "His face on 'They died'; empty table beside him on 'Last night'; Dad's reflection only in the window on 'talked to you'.",
+   "way_in": "The mint line looks for a dream in his night and finds a trace of one.",
+   "memorable_image": "A coffee ring where a cup must have been.",
+   "ending": "He turns the phone off; the kitchen light is still on.",
+   "risk": "The script reaches the brother only at 55 s, so for almost a minute the picture would tell a different story from the voice. There is only one usable take of him.",
+   "scores": {
+    "stops_scroll": 6,
+    "clarity": 5,
+    "curiosity_to_the_end": 8,
+    "explains_the_science": 7,
+    "feasible_perfectly": 7,
+    "originality_vs_last_5": 8
+   }
+  }
+ ],
+ "chosen": "The Cup Across the Table",
+ "stolen_from_others": [
+  "From the draft: cool waking life against warm dream, the sunrise that takes the dreams, the door on 'He's gone', Dad's hands at the end",
+  "From Nobody at the Door: the checker as a character, played by the mint line that goes out before reaching Dad",
+  "From The Brother's Empty Night: the ring that proves a cup could have been there, and the cold cup in front of him"
+ ],
+ "world_rules": [
+  "Light in a cup = a dream somebody remembers. Ring = a dream not kept. Mint = checking or possibility, never proof of a visit.",
+  "Own sets: kitchen table 3 visits, long table 3, morning sill 3, brain 2. All but the brain share one cup, one ray marcher and different light.",
+  "Dad is always the same actor, Nora is the beige-sweater actress, the brother is the white-tee man."
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "t0": 0,
+   "t1": 2.1,
+   "words": "They died. Last night,",
+   "kind": "augmented",
+   "see": "KITCHEN TABLE, visit 1 (ray-marched: dark oak, plain white cup in the proportions of Dad's real mug, warm hanging lamp, one wooden chair opposite). Camera at seat height, looking down about 45 degrees over the cup. Upper third: the EMPTY chair, clear. Lower half: the coffee, a wide ellipse, and in it DAD's real face, bright, eyes open, turning (old-man-looking-at-a-building clip 3.0-5.1, mirrored, background crushed to coffee brown, slight Fresnel fade at the rim). Steam already moving at frame 0. Slow push from 0.96.",
+   "sound": "room tone of a kitchen at night from frame 0, one tiny ceramic tick at 0.0",
+   "music": "one soft felt-piano note at 0.2, nothing under 'died'",
+   "transition": "push into the coffee, cut on 'they'",
+   "search": "IN HAND: old-man-looking-at-a-building; old man grey hair face looking around",
+   "fallback": "IN HAND: old-mans-reflection-in-the-glass clip 8-10; elderly man face portrait eyes open. Never close-up-of-an-old-mans-face: his eyes look shut"
+  },
+  {
+   "id": "s02",
+   "t0": 2.1,
+   "t1": 3.55,
+   "words": "they talked to you.",
+   "kind": "augmented",
+   "see": "We are inside the coffee: DAD very close and real, warm, lifting his head from the cup, eyes open (old-man-sipping-coffee clip 11.6-13.1). On 'talked' (2.22) one soft ring of liquid crosses the picture and clears; dark cup rim still visible in the corners. Do not fake lip movement.",
+   "sound": "the room tone closes to a warm underwater hush; one low drop on 2.22",
+   "music": "second piano note, a warm low string enters",
+   "transition": "ring clears; cut to cold daylight",
+   "search": "IN HAND: old-man-sipping-coffee; old man drinking coffee close up profile",
+   "fallback": "elderly man kitchen close up warm light"
+  },
+  {
+   "id": "s03",
+   "t0": 3.55,
+   "t1": 5.7,
+   "words": "I dreamed about my dad.",
+   "kind": "real",
+   "see": "NORA sits on the edge of her bed looking out at a grey morning, long dark hair, knitted top, her face in shadow. Cool blue grade: waking life is cool, the dream is warm (woman-relaxing-on-her-bed clip 0.4-2.55, crop on her and the window).",
+   "sound": "sheet rustle on the cut, distant morning birds, very low",
+   "music": "string holds, thin",
+   "transition": "dissolve through her window's light into kitchen gold on 'He' (heard at about 5.7)",
+   "search": "IN HAND: woman-relaxing-on-her-bed; woman sitting on bed morning window sad",
+   "fallback": "woman dark hair bedroom window dawn back"
+  },
+  {
+   "id": "s04",
+   "t0": 5.7,
+   "t1": 8.15,
+   "words": "He was just making coffee.",
+   "kind": "augmented",
+   "see": "DAD from behind at the stove, stirring, cardigan, white hair (old-man-pouring-sugar-into-coffee clip 0.5-2.95). Relit gold from the lamp side. On 'coffee' (6.69) light comes up inside his cup and real-looking steam climbs in front of the tiles. The edges of the kitchen fall into soft brown dark: this is how every dream shot looks.",
+   "sound": "spoon turning in a mug, exactly with his hand; small gas hum",
+   "music": "piano states the four-note theme in time with the spoon",
+   "transition": "match on his hand to the glass door",
+   "search": "IN HAND: old-man-pouring-sugar-into-coffee; old man kitchen making coffee from behind",
+   "fallback": "elderly man stirring cup kitchen counter"
+  },
+  {
+   "id": "s05",
+   "t0": 8.15,
+   "t1": 9.95,
+   "words": "How did he look?",
+   "kind": "real",
+   "see": "The question is held back from us: DAD only through the panes of a wooden glass door, bars crossing his face (old-mans-reflection-in-the-glass clip 2.4-4.2). The camera drifts; we almost see him.",
+   "sound": "spoon muffled behind glass",
+   "music": "theme stops on an open note",
+   "transition": "the bar of the door wipes to the next shot",
+   "search": "IN HAND: old-mans-reflection-in-the-glass; old man behind glass kitchen",
+   "fallback": "elderly man seen through window glass"
+  },
+  {
+   "id": "s06",
+   "t0": 9.95,
+   "t1": 13.4,
+   "words": "Healthy. Like he was never sick.",
+   "kind": "real",
+   "see": "The answer: DAD upright, clear eyes, shoulders open, in full bright daylight, looking up and around (old-man-looking-at-a-building clip 2.4-5.85; after 6.0 he turns his back. It overlaps the s01 take on purpose: the face we saw in the coffee, now clear; brighter and warmer than anything before). No X-ray and no graphic: his face is the information.",
+   "sound": "the hush opens to air and light wind on 'Healthy' (10.09)",
+   "music": "warm chord opens on 'Healthy', first real harmony",
+   "transition": "he turns his head; cut on the turn",
+   "search": "IN HAND: old-man-looking-at-a-building; healthy elderly man smiling looking up daylight",
+   "fallback": "senior man portrait outdoors bright"
+  },
+  {
+   "id": "s07",
+   "t0": 13.4,
+   "t1": 15.7,
+   "words": "People say that a lot.",
+   "kind": "ours",
+   "see": "THE LONG TABLE, visit 1, very low, at cup height. One lit cup in sharp focus; on 'say' (14.40) the next lights from inside, on 'a lot' (14.98) many more, running away into blur. Light in the cup means somebody remembers a dream. No people, no beds.",
+   "sound": "soft ceramic hum per cup, rising a tone each",
+   "music": "low string pulse begins",
+   "transition": "focus travels to one far cup, we enter its light"
+  },
+  {
+   "id": "s08",
+   "t0": 15.7,
+   "t1": 18.3,
+   "words": "In the dream, they're not sick anymore.",
+   "kind": "augmented",
+   "see": "Seen through a cup's gold rim: DAD on a balcony by the sea, raising his arm high and easily to wave (old-man-waving-to-his-neighbor clip 3.6-6.2). The arm is up on 'not sick' (17.0). Crop out the shop front and its signs. Steam at the edges, warm grade over the grey sky.",
+   "sound": "sea air, cloth of the sleeve",
+   "music": "theme answered by a cello",
+   "transition": "his arm comes down; cut to her",
+   "search": "IN HAND: old-man-waving-to-his-neighbor; old man waving balcony",
+   "fallback": "senior man arm raised outdoors from behind"
+  },
+  {
+   "id": "s09",
+   "t0": 18.3,
+   "t1": 20.6,
+   "words": "So it's not just me?",
+   "kind": "real",
+   "see": "NORA at her window, leaning out, profile, looking for someone who is not in the street (woman-looking-out-a-window-mmdgwjk90e clip 7.2-9.5). Cool daylight.",
+   "sound": "window frame creak, faint street",
+   "music": "music thins to one held note",
+   "transition": "cut on 'Not'",
+   "search": "IN HAND: woman-looking-out-a-window-mmdgwjk90e; woman dark hair looking out window",
+   "fallback": "woman beige sweater window profile"
+  },
+  {
+   "id": "s10",
+   "t0": 20.6,
+   "t1": 23.2,
+   "words": "Not even close. Researchers",
+   "kind": "ours",
+   "see": "THE LONG TABLE, visit 2. TWO cups side by side, touching, both steaming: a couple. On 'close' (21.60) the camera rises and backs away, fast then easing, and there are pairs of cups everywhere on a dark wood plane.",
+   "sound": "air of the rise, a wide soft hum",
+   "music": "pulse grows",
+   "transition": "continuous rise"
+  },
+  {
+   "id": "s11",
+   "t0": 23.2,
+   "t1": 25.35,
+   "words": "asked 268 people",
+   "kind": "ours",
+   "see": "Same rise, now at 60 degrees: 268 pairs, one per person asked, laid in loose rows that fill the vertical frame. The number 268 sits low in the frame with PEOPLE ASKED, set flat on the table in perspective, landing on 'two hundred' (23.75).",
+   "sound": "one wooden tap when the number lands",
+   "music": "pulse steady",
+   "transition": "cut on 'who'"
+  },
+  {
+   "id": "s12",
+   "t0": 25.35,
+   "t1": 27.05,
+   "words": "who had lost a partner.",
+   "kind": "augmented",
+   "see": "One of them: the real silhouette of a man, arms folded, alone at a big window (silhouette-of-a-man-by-the-balcony clip 1-2.7). Ours in the dark foreground, on a table edge that hides the lower frame: two cups. On 'lost' (25.83) one of them stops steaming.",
+   "sound": "room goes quieter; the steam hiss of one cup stops",
+   "music": "pulse drops out for a second",
+   "transition": "cut on '86'",
+   "search": "IN HAND: silhouette-of-a-man-by-the-balcony; person alone window silhouette",
+   "fallback": "elderly person alone by window back light"
+  },
+  {
+   "id": "s13",
+   "t0": 27.05,
+   "t1": 30.0,
+   "words": "86 percent had dreamed about them.",
+   "kind": "ours",
+   "see": "Back above the pairs: in every pair the second cup is now cold. On '86' (27.19) the light returns inside the cold cups in one wave from the camera outward: exactly 231 of 268 (86.2 %), 37 stay dark, scattered. '86%' large, then under it 'dreamed about their partner'.",
+   "sound": "a wave of small warm chimes, very low, one long breath",
+   "music": "harmony opens fully, first arrival",
+   "transition": "hard cut to cool daylight on 'But'"
+  },
+  {
+   "id": "s14",
+   "t0": 30.0,
+   "t1": 32.3,
+   "words": "But he died in March.",
+   "kind": "real",
+   "see": "NORA close, profile, eyes down, light on her cheek; she is remembering it (woman-looking-out-her-window-bij38mh0p7 clip 15.8-18.1). Nothing added.",
+   "sound": "the street through the glass, distant",
+   "music": "music out",
+   "transition": "dissolve on 'Why ... I' to the warm kitchen",
+   "search": "IN HAND: woman-looking-out-her-window-bij38mh0p7; sad woman profile window",
+   "fallback": "woman looking down window daylight close"
+  },
+  {
+   "id": "s15",
+   "t0": 32.3,
+   "t1": 35.15,
+   "words": "Why didn't I remember that, in the dream?",
+   "kind": "augmented",
+   "see": "The same warm kitchen; DAD stirs, back to us (old-man-pouring-sugar-into-coffee clip 7.5-10.35; static camera). On the plain tiles to the right hangs our paper wall calendar, corner-pinned and lit by the lamp: MARCH. On 'remember' (32.90) the ink lifts off the page like steam. By 'dream' (34.46) the page is blank and he is still stirring.",
+   "sound": "spoon as in s04; paper breath when the ink goes",
+   "music": "spoon theme, one note missing",
+   "transition": "push toward his head, darkness of the cabinets becomes the next background",
+   "search": "IN HAND: old-man-pouring-sugar-into-coffee; old man kitchen back static",
+   "fallback": "senior man kitchen counter locked shot"
+  },
+  {
+   "id": "s16",
+   "t0": 35.15,
+   "t1": 39.3,
+   "words": "When dreams get vivid, the front of your brain gets quieter.",
+   "kind": "ours",
+   "see": "INSIDE, visit 1: a brain of light in the dark, side view, front to the right, slow turn (organ engine, matte tissue with light under it, no gore). On 'vivid' (36.64) gold runs through all of it. On 'front' (37.49) a mint edge marks the front. On 'quieter' (38.72) only the front falls to dim blue; it dims, it does not switch off. Small label FRONT.",
+   "sound": "deep soft pulse; on 38.72 one layer of the sound drops away",
+   "music": "music loses its top voice on 'quieter'",
+   "transition": "the mint edge leaves the brain as a line and enters the kitchen"
+  },
+  {
+   "id": "s17",
+   "t0": 39.3,
+   "t1": 42.8,
+   "words": "That's the part that checks if things make sense.",
+   "kind": "augmented",
+   "see": "The mint line walks into Dad's kitchen as the checker. It passes the stove and the cup, and each gets a brief X-ray outline: fine, fine ('checks', 40.71). It reaches the blank calendar and slows; next would be DAD (old-man-pouring-sugar-into-coffee clip 10.5-14.0). On 'sense' (42.01) it thins and goes out one step before him. He never notices.",
+   "sound": "fine electric sweep, two soft ticks, then the sweep dies on 42.0",
+   "music": "single held note",
+   "transition": "the spot where the line went out becomes the glow of the next shot",
+   "search": "IN HAND: old-man-pouring-sugar-into-coffee; old man kitchen back static",
+   "fallback": "senior man kitchen counter locked shot"
+  },
+  {
+   "id": "s18",
+   "t0": 42.8,
+   "t1": 46.8,
+   "words": "But feelings and memories stay switched on.",
+   "kind": "ours",
+   "see": "INSIDE, visit 2, a new and closer angle from below: the front dim and out of focus, the depth burning gold. One warm glow swells on 'feelings' (43.41), a second on 'memories' (44.52), each with its word; on 'on' (46.31) both beat together. No anatomical names.",
+   "sound": "two low warm tones, one per glow",
+   "music": "cello returns with the theme",
+   "transition": "enter the gold; it becomes his skin"
+  },
+  {
+   "id": "s19",
+   "t0": 46.8,
+   "t1": 49.65,
+   "words": "So he feels completely real.",
+   "kind": "real",
+   "see": "DAD so close that we see pores, white lashes, the eye moving and blinking (old-man-sipping-coffee clip 17.0-19.85). On 'real' (49.09) he breathes out. No haze and no frame: here the dream looks as real as life.",
+   "sound": "his breath, cup on the counter",
+   "music": "theme complete, very quiet",
+   "transition": "cut on the blink",
+   "search": "IN HAND: old-man-sipping-coffee; old man eye close up macro",
+   "fallback": "elderly man face extreme close up"
+  },
+  {
+   "id": "s20",
+   "t0": 49.65,
+   "t1": 52.05,
+   "words": "And usually, nothing says:",
+   "kind": "ours",
+   "see": "THE PAGE: the blank calendar paper of s15, macro, raking warm light, visible fibres, a shadow of steam crossing it. On 'nothing' (51.01) the letters MARCH start to surface in the paper, very faint, and sink again. The warning almost arrives.",
+   "sound": "paper breath, reversed; his spoon still turning somewhere behind",
+   "music": "music holds its breath",
+   "transition": "hard cut on 'wait'"
+  },
+  {
+   "id": "s21",
+   "t0": 52.05,
+   "t1": 54.75,
+   "words": "wait. He's gone.",
+   "kind": "real",
+   "see": "The kitchen is gone. A dark hallway, a warm courtyard beyond the door, DAD from behind, his hand on the door (old-man-closing-a-door clip 8.1-10.8). On 'gone' (53.69) the door is closing and the band of gold on the wall narrows; cut while a line of light is still there, never on black. Crush him to a plain silhouette: he is wearing a face mask in this take. No creak, no sting.",
+   "sound": "one soft latch at the end, dry",
+   "music": "silence from 'wait' to the latch",
+   "transition": "the last line of light becomes the edge of a phone",
+   "search": "IN HAND: old-man-closing-a-door; old man leaving door silhouette warm light",
+   "fallback": "man walking out door backlit from behind"
+  },
+  {
+   "id": "s22",
+   "t0": 54.75,
+   "t1": 57.2,
+   "words": "My brother never dreams about him.",
+   "kind": "real",
+   "see": "THE BROTHER, a man in a white tee, alone at a table at night, eyes down on a phone he is not really reading (a-man-looking-at-his-phone-in-his-home-late-at-night clip 0.5-2.95). Green-blue night grade.",
+   "sound": "fridge hum, empty room",
+   "music": "one low string, bare",
+   "transition": "same take, closer",
+   "search": "IN HAND: a-man-looking-at-his-phone-in-his-home-late-at-night; man night phone alone table",
+   "fallback": "young man alone at night kitchen table"
+  },
+  {
+   "id": "s23",
+   "t0": 57.2,
+   "t1": 59.8,
+   "words": "He's scared it means he didn't love him enough.",
+   "kind": "augmented",
+   "see": "Closer on his face (a-man-looking-at-his-phone-in-his-home-late-at-night clip 7.0-9.6). Ours, blurred in the foreground, covering the headphones: a cup, cold, no light, no steam. On 'love' (58.80) focus moves from his eyes to that dark cup and back on 'enough' (59.12).",
+   "sound": "hum, a small swallow of air",
+   "music": "string bends down, unresolved",
+   "transition": "the dark of the cup carries the sting",
+   "search": "IN HAND: a-man-looking-at-his-phone-in-his-home-late-at-night; man night phone alone table",
+   "fallback": "young man thinking night close face"
+  },
+  {
+   "id": "s24",
+   "t0": 59.8,
+   "t1": 62.6,
+   "words": "This is Stories X-Ray.",
+   "kind": "ours",
+   "see": "Channel sting v3 (transparent X), built over our dark coffee surface: the bars lock on 'Stories' (61.12), the right half turns to X-ray, red dot, name readable by 61.73 and held to 62.35. Slower light than usual; same mark.",
+   "sound": "the channel's own sting sound at half level",
+   "music": "sting resolves into the string",
+   "transition": "the dot's glow becomes the lamp over his table"
+  },
+  {
+   "id": "s25",
+   "t0": 62.6,
+   "t1": 64.65,
+   "words": "And this part is for your brother.",
+   "kind": "augmented",
+   "see": "THE BROTHER again, wide enough to see the table (a-man-looking-at-his-phone-in-his-home-late-at-night clip 11-13.05). A warm lamp comes up over him on 'your brother' (63.80); the cold cup now stands in focus in front of him: we are going to look into it.",
+   "sound": "lamp switch on 63.80",
+   "music": "theme starts again from its first note",
+   "transition": "descend into the dark cup",
+   "search": "IN HAND: a-man-looking-at-his-phone-in-his-home-late-at-night; man night phone alone table",
+   "fallback": "young man alone at night kitchen table"
+  },
+  {
+   "id": "s26",
+   "t0": 64.65,
+   "t1": 67.95,
+   "words": "The same researchers asked why some people",
+   "kind": "ours",
+   "see": "THE LONG TABLE, visit 3, cup height this time: we glide fast past pairs glowing gold and slow down on 'why' (67.03): ahead, one pair whose second cup stayed dark, one of the 37.",
+   "sound": "glow hum passing by left and right, then thinning",
+   "music": "pulse returns, curious",
+   "transition": "continuous glide"
+  },
+  {
+   "id": "s27",
+   "t0": 67.95,
+   "t1": 70.3,
+   "words": "never have this dream.",
+   "kind": "ours",
+   "see": "We stop over that dark cup and look in. On 'never' (68.06) the coffee reflects the lamp and an empty chair, nobody else. It is a clean, whole, good cup: nothing about it is broken.",
+   "sound": "everything near silent, one drip",
+   "music": "music waits",
+   "transition": "the lamp in the coffee becomes morning light"
+  },
+  {
+   "id": "s28",
+   "t0": 70.3,
+   "t1": 72.65,
+   "words": "The strongest clue was simple.",
+   "kind": "real",
+   "see": "A STRANGER, one of the people of the world, waking: fair hair, blanket, a hand going to her eyes, first second of the day (girl-waking-up-and-using-phone clip 4.6-6.95; before the phone; crop to face and pillow). On 'simple' (72.14) her hand is at her face. Hair, bed and warm cloth make it clear she is not Nora.",
+   "sound": "blanket, a waking breath",
+   "music": "one bright high note",
+   "transition": "cut on her gesture",
+   "search": "IN HAND: girl-waking-up-and-using-phone; person waking up bed morning overhead",
+   "fallback": "man waking up in bed morning light"
+  },
+  {
+   "id": "s29",
+   "t0": 72.65,
+   "t1": 76.15,
+   "words": "How often you remember ANY dream.",
+   "kind": "ours",
+   "see": "THE MORNING SILL, visit 1 (ray-marched window ledge, dawn outside). Two ledges, one above the other: two people. Above, a sleeper who remembers a lot: on 'remember' (73.87) cup after cup lights with any dream at all, a sea, a staircase, a red balloon, and among them one gold cup. Below, someone who rarely remembers: plain coffee rings, and no gold cup either. On 'ANY' (74.55) all the colours above brighten. Labels: REMEMBERS OFTEN / RARELY.",
+   "sound": "a different tiny sound per cup: wave, step, wind",
+   "music": "theme spreads over several instruments",
+   "transition": "the lower ledge's empty ring holds, cut to Nora"
+  },
+  {
+   "id": "s30",
+   "t0": 76.15,
+   "t1": 78.6,
+   "words": "So he could be dreaming",
+   "kind": "real",
+   "see": "NORA puts her hand on the window handle and opens it; an idea arriving (woman-looking-out-a-window-mmdgwjk90e clip 1.2-3.65). Cool light, a little warmer than before.",
+   "sound": "window slides, air comes in",
+   "music": "music lifts one step",
+   "transition": "cut on the opening",
+   "search": "IN HAND: woman-looking-out-a-window-mmdgwjk90e; woman opening window",
+   "fallback": "woman dark hair opens window morning"
+  },
+  {
+   "id": "s31",
+   "t0": 78.6,
+   "t1": 80.2,
+   "words": "about Dad, and just",
+   "kind": "augmented",
+   "see": "KITCHEN TABLE, visit 2, the brother's night. A cup exists only as a mint outline, a possibility. On 'Dad' (78.75) it turns solid and DAD is in the coffee, stirring in gold (old-mans-reflection clip 7.0-8.55, mirrored; after 8.6 he turns away).",
+   "sound": "outline drawn like a finger on glass, spoon far away",
+   "music": "theme, up to its last note but one",
+   "transition": "same camera, cut on not",
+   "search": "IN HAND: old-mans-reflection-in-the-glass; old man behind glass kitchen",
+   "fallback": "IN HAND: old-man-looking-at-a-building clip 3-6"
+  },
+  {
+   "id": "s31b",
+   "t0": 80.2,
+   "t1": 81.6,
+   "words": "not remember?",
+   "kind": "ours",
+   "see": "Same visit, same camera. On 'not' (80.23) the light goes down; at 'remember' (80.54) the cup thins into steam and only a wet RING stays on the wood.",
+   "sound": "the spoon stops; only the room",
+   "music": "the last note never comes",
+   "transition": "hold on the ring"
+  },
+  {
+   "id": "s32",
+   "t0": 81.6,
+   "t1": 82.8,
+   "words": "He could.",
+   "kind": "ours",
+   "see": "The ring, very close, dark wood grain. On 'could' (82.15) the mint line crosses it and for a moment the X-ray outline of the cup stands on it, empty: he COULD have had it. We do not show Dad here, because nobody can say he was there.",
+   "sound": "the sweep, soft and complete this time",
+   "music": "one confident low note",
+   "transition": "rise with the outline into dawn"
+  },
+  {
+   "id": "s33",
+   "t0": 82.8,
+   "t1": 85.65,
+   "words": "Most dreams are gone by morning.",
+   "kind": "ours",
+   "see": "THE MORNING SILL, visit 2, seen along the ledge. Night cups glow in a long row; sunrise crosses from the far end and, as it touches them, most lift into bright steam ('gone', 83.94) and leave rings that dry on 'morning' (84.43). A few stay, still lit. No number: the script gives none.",
+   "sound": "soft hush like a tide going out, first birds",
+   "music": "music lifts off layer by layer",
+   "transition": "steam whitens into her window"
+  },
+  {
+   "id": "s34",
+   "t0": 85.65,
+   "t1": 87.75,
+   "words": "Was it really him?",
+   "kind": "real",
+   "see": "NORA turns from the window and we finally see her face (woman-looking-out-a-window-mmdgwjk90e clip 14.2-15.95 at 0.83x; after 16.0 she walks out of frame). The only time she faces us. Nothing added.",
+   "sound": "air, no effects",
+   "music": "silence",
+   "transition": "hold her eyes, cut on 'Science'",
+   "search": "IN HAND: woman-looking-out-a-window-mmdgwjk90e; woman turns face from window",
+   "fallback": "woman dark hair looking at camera sad soft light"
+  },
+  {
+   "id": "s35",
+   "t0": 87.75,
+   "t1": 89.65,
+   "words": "Science can't answer that.",
+   "kind": "ours",
+   "see": "THE MORNING SILL, visit 3, one cup with gold light inside, no face visible. The mint line comes along the ledge, reaches the cup on 'answer' (88.87), stops at the rim and lowers its light. It does not go in. The X-ray has a limit and says so.",
+   "sound": "sweep that slows and stops, no tick",
+   "music": "one open note",
+   "transition": "the gold of the cup carries over"
+  },
+  {
+   "id": "s36",
+   "t0": 89.65,
+   "t1": 92.1,
+   "words": "But many people say a dream like this",
+   "kind": "augmented",
+   "see": "The man at the window from s12 again (silhouette-of-a-man-by-the-balcony clip 7.5-9.95), the same two cups in front. On 'dream' (91.51) the cup that had gone cold carries light again, still without steam: it is a memory, not a return.",
+   "sound": "room air, faint hum of the cup",
+   "music": "cello, theme, plain",
+   "transition": "light spreads to the edge of frame",
+   "search": "IN HAND: silhouette-of-a-man-by-the-balcony; person alone window silhouette",
+   "fallback": "elderly person alone by window back light"
+  },
+  {
+   "id": "s37",
+   "t0": 92.1,
+   "t1": 94.5,
+   "words": "brought them comfort.",
+   "kind": "augmented",
+   "see": "NORA on her bed, the s03 take later (clip 3.4-5.8). The cold room warms: on 'comfort' (93.29) our gold light crosses the bed and reaches her shoulder, and a cup of ours glows out of focus in the foreground. She stays as she is: no smile is invented.",
+   "sound": "sheet, birds a little closer than at the start",
+   "music": "harmony of 'Healthy' returns, softer",
+   "transition": "cut on her stillness",
+   "search": "IN HAND: woman-relaxing-on-her-bed; woman sitting on bed morning window",
+   "fallback": "woman dark hair bedroom window dawn back"
+  },
+  {
+   "id": "s38",
+   "t0": 94.5,
+   "t1": 95.85,
+   "words": "He asked me if I'd",
+   "kind": "real",
+   "see": "DAD's real hands at the counter, closing the coffee jar (old-man-making-a-cup-of-coffee clip 14.3-15.65). Crop ABOVE the mug, hands only: the mug is covered in printed 'Times Square / Wall Street' text. Warm grade.",
+   "sound": "jar lid turning, close",
+   "music": "theme, piano alone",
+   "transition": "his downward gesture lands in the next cut",
+   "search": "IN HAND: old-man-making-a-cup-of-coffee; old man hands coffee cup",
+   "fallback": "elderly hands stirring cup close"
+  },
+  {
+   "id": "s39",
+   "t0": 95.85,
+   "t1": 97.9,
+   "words": "eaten.",
+   "kind": "ours",
+   "see": "KITCHEN TABLE, visit 3, the exact camera of frame 0. The chair is empty. The coffee holds only warm light, no face. On 'eaten' (95.93) we notice what is new: a plate with bread, set on OUR side. Steam moves; hold to the end, no fade to black, so the replay goes straight back to his reflection.",
+   "sound": "plate settling on wood at 95.95, then kitchen room tone alone",
+   "music": "last piano note, unresolved to match the first",
+   "transition": "loops to frame 0"
+  }
+ ],
+ "mix": {
+  "real": 28.9,
+  "augmented": 28.3,
+  "ours": 42.8
+ },
+ "attacks": [
+  {
+   "problem": "Draft: 100 beds from above in the dark, with lights rising over bodies, looks like a ward or a morgue and like souls leaving.",
+   "fix": "Beds and lanterns removed. The object is the one in the script, a cup of coffee, and nobody is shown lying down in the dark."
+  },
+  {
+   "problem": "Draft: a third counting field after the windows of xr064 and the tiles of xr067.",
+   "fix": "The field appears as pairs of cups that carry the meaning (a couple, one goes cold, its light returns), for under 6 s, and never as a neutral grid."
+  },
+  {
+   "problem": "Draft: 86 of 100 beds silently turns a study of bereaved PARTNERS into sleepers in general.",
+   "fix": "268 pairs, one per person asked; 231 second cups relight. The screen says 'dreamed about their partner'."
+  },
+  {
+   "problem": "Frame 0 of the draft is an old man's face: pretty, no contradiction, looks like a stock portrait.",
+   "fix": "Frame 0 is an empty chair with the man reflected in the coffee. The contradiction needs no sound."
+  },
+  {
+   "problem": "The clip called close-up-of-an-old-mans-face has lowered, almost shut eyes; under 'They died' it looks like a body.",
+   "fix": "Banned from the film. The hook uses the daylight take where his eyes are open and he moves."
+  },
+  {
+   "problem": "old-man-entering-his-apartment and old-man-closing-a-door show him in a black face mask: illness, against 'never sick'.",
+   "fix": "The first is not used. The second only from behind, crushed to silhouette, cut before the profile reads."
+  },
+  {
+   "problem": "36 to 47 s: a bored viewer leaves during the brain explanation.",
+   "fix": "The brain is broken into two short visits; between them the mint line becomes a character that checks the kitchen and dies one step before Dad."
+  },
+  {
+   "problem": "'Nothing says: wait. He's gone' with a door closing to black could play as horror or as a second death.",
+   "fix": "No creak, no hit, cut with a line of light left; the next picture is a person."
+  },
+  {
+   "problem": "The X-ray outline over the ring could claim that the brother did dream of Dad.",
+   "fix": "It is an outline and it is empty in 'He could'. Dad appears only inside Nora's question, and as an outline first."
+  },
+  {
+   "problem": "'How often you remember ANY dream' was a lantern blinking: nobody would understand it.",
+   "fix": "Two ledges, two people: many cups of any dream with one gold, against rings and no gold. The cause is visible at a glance."
+  },
+  {
+   "problem": "'Many people' could become a promise that dreams heal.",
+   "fix": "Only the man of s12 and Nora, no invented smiles, light but no steam. The script's 'say' is respected; the source also reports sadness, so no triumphant music."
+  },
+  {
+   "problem": "Two women on screen could confuse who is Nora.",
+   "fix": "The waking stranger is fair-haired, seen once, from above, in warm cloth. Nora is always dark-haired, beige and by a window. The bed take keeps Nora's face in shadow because it may be another actress."
+  },
+  {
+   "problem": "coverr+ watermark on looking-at-old-man-images.",
+   "fix": "Not used."
+  },
+  {
+   "problem": "The mug in the real take is covered in New York place names; shop signs in the waving take.",
+   "fix": "Both stay out of the crop; our own cup is plain white."
+  },
+  {
+   "problem": "Many takes from one dark, green series could look like a stock reel.",
+   "fix": "Two grades with a meaning: cool is awake, gold is the dream. Plain footage stays under 30 % and never two plain shots in a row of the same subject without a new fact."
+  }
+ ],
+ "directed_by": "independent agent"
+}
