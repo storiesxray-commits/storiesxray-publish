@@ -1,0 +1,47 @@
+# Renders the frames of a film.py video at full quality, split in parts that run at the same time (public repo: free minutes).
+# gh workflow run film.yml -f video=xr067-lock-check -f takes="slug slug" -f parts='[0,1,...]' ; the parts come back as artifacts film-<n>
+name: film
+on:
+  workflow_dispatch:
+    inputs:
+      video: { required: true, type: string }
+      takes: { required: true, type: string, description: "Coverr slugs, space separated" }
+      parts: { required: true, type: string, description: "JSON list of part numbers" }
+      of: { required: true, type: string }
+      fps: { required: true, type: string, default: "30" }
+      spp: { required: true, type: string, default: "10" }
+permissions:
+  contents: read
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.parts) }}
+    env:
+      VIDEO: ${{ inputs.video }}
+      TAKES: ${{ inputs.takes }}
+      OF: ${{ inputs.of }}
+      FPS: ${{ inputs.fps }}
+      SPP: ${{ inputs.spp }}
+      PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /tools/
+            /engine/wax/
+            /videos/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy opencv-python-headless requests && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Takes
+        run: mkdir -p takes && for s in $TAKES; do python tools/coverr.py get "$s" takes || (sleep 20 && python tools/coverr.py get "$s" takes); sleep 3; done; ls -la takes
+      - name: Frames
+        run: python "videos/$VIDEO/film.py" takes frames 1080 "$FPS" "$SPP" part "$PART" "$OF" && ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "film-${{ matrix.part }}", path: frames, retention-days: 3, compression-level: 0 }
