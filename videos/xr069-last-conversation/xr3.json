@@ -92,15 +92,15 @@
   ]
  },
  "first_frame": {
-  "visual": "an older man, very close, eyes down, already breathing and moving",
+  "visual": "a framed portrait of a man whose face is hidden by fog on the glass, drops already sliding",
   "verbal": "'His wife hadn't known his name' readable from frame 0",
   "audio": "one breath and a radio hiss that is almost air",
   "emotional": "the fear of being forgotten by someone you love",
-  "cognitive": "why is he so quiet?",
-  "motion": "slow push and his own breath"
+  "cognitive": "a portrait without a face: who is he?",
+  "motion": "slow push, the fog breathes and drops slide"
  },
  "windows": {
-  "0-0.3": "the face, already moving",
+  "0-0.3": "the portrait without a face",
   "0.3-1": "his wife hadn't known",
   "1-2": "his name in years",
   "2-3": "cut on Then: the same man looks up and smiles",
@@ -221,7 +221,8 @@
    "id": "C5",
    "line": [
     9,
-    10
+    10,
+    11
    ],
    "claim": "Mayo Clinic researchers asked families instead. They gathered 279 of these moments. After almost half of them, the person lived more than six months.",
    "source_url": "https://www.usagainstalzheimers.org/sites/default/files/Typology%20of%20Lucid%20Episodes_A-LIST%202024%20(1).pdf",
@@ -312,16 +313,16 @@
   {
    "t0": 0.0,
    "t1": 2.6,
-   "sees": "the husband, very close, eyes down",
+   "sees": "a framed portrait in her dark room; breath fog sits exactly over the face, so nobody can tell who it is",
    "hears": "His wife hadn't known his name in years.",
-   "understands": "the husband, very close, eyes down",
-   "open_question": "what happened?",
-   "new_info": "the husband, very close, eyes down",
-   "emotion": "ache",
-   "visual_aid": "real",
-   "device": "real shot r01",
+   "understands": "a framed portrait in her dark room; breath fog sits exactly over the face, so nobody can tell who it is",
+   "open_question": "who is he?",
+   "new_info": "a framed portrait in her dark room; breath fog sits exactly over the face, so nobody can tell who it is",
+   "emotion": "unease",
+   "visual_aid": "ours",
+   "device": "ours shot s01",
    "exit_risk": "low",
-   "reward": "ache"
+   "reward": "unease"
   },
   {
    "t0": 2.6,
@@ -989,7 +990,7 @@
  },
  "rewatch": {
   "used": true,
-  "how": "the last frame is his photo next to the radio, the first frame is his face"
+  "how": "the last frame is his photo, clear, next to the radio, the first frame is that same photo under fog"
  },
  "share_reason": "Anyone with a parent or grandparent with dementia sends it to a brother or sister.",
  "viral_score": {

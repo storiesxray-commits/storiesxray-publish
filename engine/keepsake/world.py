@@ -115,7 +115,7 @@ def photo(S,c,w,h,img,ry=0,tilt=.16,fr=None):
     """standing frame with a print of ours"""
     M=trimesh.transformations.concatenate_matrices(trimesh.transformations.translation_matrix(c),trimesh.transformations.rotation_matrix(ry,[0,1,0]),trimesh.transformations.rotation_matrix(tilt,[1,0,0]))
     X=lambda v:(M[:3,:3]@np.asarray(v,float).T).T+M[:3,3];fr=fr or flat([.50,.33,.14],.35,metal=1);t=.011;m=.012
-    V=X([(-w/2,t,0),(w/2,t,0),(w/2,t+h,0),(-w/2,t+h,0)]);S.add(mesh(V,[[0,2,1],[0,3,2]],np.array([[0,1],[1,1],[1,0],[0,0]],float),two({'type':'roughplastic','diffuse_reflectance':bmp(img),'alpha':.08,'nonlinear':False})))
+    V=X([(-w/2,t,0),(w/2,t,0),(w/2,t+h,0),(-w/2,t+h,0)]);S.add(mesh(V,[[0,2,1],[0,3,2]],np.array([[0,1],[1,1],[1,0],[0,0]],float),two({'type':'diffuse','reflectance':bmp(img)})))
     for lo,hi in(((-w/2-m,0,-.008),(w/2+m,t+.002,.012)),((-w/2-m,t+h-.002,-.008),(w/2+m,2*t+h,.012)),((-w/2-m,0,-.008),(-w/2+.002,2*t+h,.012)),((w/2-.002,0,-.008),(w/2+m,2*t+h,.012))):
         b=rboxm(lo,hi,.0035,2);S.add(mesh(X(b.vertices),b.faces,None,fr,(M[:3,:3]@np.asarray(b.vertex_normals).T).T))
 def curtain(S,x0,x1,z,y0,y1,b,amp=.028,k=9,seed=0):

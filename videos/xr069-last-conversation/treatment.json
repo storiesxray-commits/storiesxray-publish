@@ -93,17 +93,15 @@
  ],
  "shots": [
   {
-   "id": "r01",
+   "id": "s01",
    "t0": 0,
    "t1": 2.6,
    "words": "His wife hadn't known his name in years.",
-   "kind": "real",
-   "see": "the husband, very close, eyes down",
+   "kind": "ours",
+   "see": "a framed portrait in her dark room; breath fog sits exactly over the face, so nobody can tell who it is",
    "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
    "music": "one held low piano note from 0.0",
-   "transition": "hard cut in the silence before 'Then' (2.6)",
-   "search": "Coverr 'close-up-of-an-old-mans-face' (already reserved in footage.json), src 1.0-3.6",
-   "fallback": "Coverr 'old-man-sipping-coffee', src 14-17, same face in profile"
+   "transition": "hard cut in the silence before 'Then' (2.6)"
   },
   {
    "id": "r02",
@@ -534,9 +532,9 @@
   }
  ],
  "mix": {
-  "real": 24.0,
+  "real": 21.7,
   "augmented": 31.1,
-  "ours": 44.9
+  "ours": 47.2
  },
  "continuity": {
   "one_person": "Only the grey-cardigan man. He never lies down, is never X-rayed at the head and never sits in her chair.",

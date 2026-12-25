@@ -43,8 +43,8 @@ def frame(sid,t):
     if sid in('s04','s34','s35','s37','s25'):
         cam={'s04':(mix((-.26,1.24,.82),(-.16,1.14,1.12),u),mix((.05,.97,2.8),(.045,.94,2.8),u),46),
              's34':(mix((.98,1.36,.95),(.92,1.34,1.05),u),(.04,.93,2.8),46),'s35':(mix((.92,1.34,1.05),(.80,1.28,1.22),u),(.04,.93,2.8),46),
-             's37':(mix((-.62,1.16,1.72),(-.50,1.10,1.90),u),mix((-.20,.88,2.8),(-.22,.875,2.8),u),41),'s25':D1(t)}[sid]
-        cups={'s04':((-.13,2.64,.6),),'s34':((-.13,2.64,.6),),'s35':((.31,2.66,2.4),),'s37':((-.13,2.64,.6),(.02,2.62,2.5)),'s25':()}[sid]
+             's37':(mix((-.62,1.16,1.72),(-.50,1.10,1.90),u),mix((-.135,.88,2.8),(-.155,.875,2.8),u),45),'s25':D1(t)}[sid]
+        cups={'s04':((-.13,2.64,.6),),'s34':((-.13,2.64,.6),),'s35':((.31,2.66,2.4),),'s37':((-.155,2.63,.6),(.035,2.60,2.5)),'s25':()}[sid]
         L,k=lampA(t,sid);m=F_('m'+sid,lambda:A('moon',cups))(cam,extra=lambda si,al,ok:dialglow(si,al,ok,k*1.15))
         if sid=='s37':c=m*np.array([2.5,2.05,1.5])*1.35
         else:
@@ -68,7 +68,7 @@ def frame(sid,t):
         return tone(bloom(m*(.5 if sid!='s21' else 1.0)+l*(np.array([1.15,1.08,1.0]) if sid=='s21' else 1.),.05),1.05)
     if sid in('x26','x27','x30'):
         S=_S.setdefault('XR',None) or XR();_S['XR']=S;cam={'x26':D1,'x27':D2,'x30':D3}[sid](t)
-        c=xray(S,cam,1080,1920,4,int(t*100),layers=16,pw=2.4,base=.010,fade=.35);c=c*1.05
+        c=xray(S,cam,1080,1920,4,int(t*100),layers=16,pw=2.4,base=.010,fade=.35);b_=~np.isfinite(c);c=np.where(b_,cv2.medianBlur(np.nan_to_num(c,nan=0,posinf=0,neginf=0).astype('f4'),5),c);c=c*1.05
         g=cv2.resize(cv2.GaussianBlur(cv2.resize(np.minimum(c,1.5),(270,480),interpolation=cv2.INTER_AREA),(0,0),6),(1080,1920));d=c*.85+g*.35
         o=d[...,None]*MINT+np.maximum(d-.75,0)[...,None]*.7;yy=np.linspace(0,1,1920)[:,None,None];bg=np.array([.010,.022,.030])*(1.25-abs(yy-.45));return np.clip(1-np.exp(-(o*1.25+bg)),0,1)**(1/1.55)
 def D1(t):e=ss(76.35,82.2,t)*.6+.4*(t-76.35)/5.5;return (mix((.13,1.10,1.18),(.03,.96,1.52),e),mix((.05,.90,2.8),(.05,.888,2.8),e),40)
@@ -77,7 +77,10 @@ def D3(t):u=(t-90.5)/3.9;return (mix((-.34,1.10,2.36),(-.27,.985,2.50),u),mix((-
 T=dict(s04=(7.02,11.7),s34=(102.85,105.35),s35=(105.35,108.6),s37=(111.05,113.45),s25=(76.35,79.6),s19=(57.2,62.35),s21=(64.13,66.8),s29=(87.75,90.6),x26=(78.3,81.65),x27=(81.55,84.4),x30=(90.5,94.5))
 if __name__=='__main__':
     T0=time.time()
-    if sys.argv[1]=='still':
+    if sys.argv[1]=='fix':
+        k=sys.argv[2];a=T[k][0]
+        for i in map(int,sys.argv[3].split(',')):cv2.imwrite(f'fr/{k}/{i:04d}.jpg',(frame(k,a+i/FPS)*255).astype(np.uint8)[...,::-1],[1,96])
+    elif sys.argv[1]=='still':
         o=[]
         for t in map(float,sys.argv[3:]):o.append(cv2.resize((frame(sys.argv[2],t)*255).astype(np.uint8)[...,::-1],(540,960),interpolation=cv2.INTER_AREA));print(t,time.time()-T0,flush=True)
         cv2.imwrite(f'st_{sys.argv[2]}.jpg',np.hstack(o))

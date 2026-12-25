@@ -30,7 +30,7 @@ def cur27(f,t):
         m=np.zeros_like(l);pol(m,part(0,u),cam,6,int(150+60*ss(83.3,83.5,t)));l=cv2.max(l,m)
         if u<1:pol(l,part(max(0,u-.06),u),cam,11)
         tubes(l,cam,t,[ss(q,q+.10,u) for q in TO])
-    f=glow(f,l,.95+.10*math.sin(t*31)*math.sin(t*13))
+    f=glow(f,l,(1-.30*ss(83.3,83.6,t))*.95+.10*math.sin(t*31)*math.sin(t*13))
     if t>83.30: # it plays: the cone moves, rings of sound leave it, everything turns gold
         w=t-83.30;l=np.zeros((H,W),np.uint8);A=np.linspace(0,6.2832,90)
         for q in range(4):
@@ -39,14 +39,14 @@ def cur27(f,t):
     return f
 JO=np.array([-.092,.040,.12]) # the joint we cannot see into
 def cur30(f,t):
-    cam=Z.D3(t);x,y,_=proj(cam,tr(JO[None]),W,H);yy,xx=np.mgrid[0:240,0:135];d=np.hypot(xx*8+4-x[0],(yy*8+4-y[0]));k=1+.5*ss(91.9,94.0,t);sh=np.clip(1-d/(150*k),0,1);sh=cv2.resize((sh*sh*(3-2*sh)).astype('f4'),(W,H));f=(f*(1-.985*np.clip(sh*1.9,0,1))[...,None]).astype(np.uint8);l=np.zeros((H,W),np.uint8)
+    cam=Z.D3(t);x,y,_=proj(cam,tr(JO[None]),W,H);yy,xx=np.mgrid[0:240,0:135];d=np.hypot(xx*8+4-x[0],(yy*8+4-y[0]));k=1+.45*ss(91.9,94.0,t);d=d*(1+.10*np.sin(np.arctan2(yy*8-y[0],xx*8-x[0])*3+t*.7)+.06*np.sin(np.arctan2(yy*8-y[0],xx*8-x[0])*5-t));sh=np.clip(1-d/(430*k),0,1);sh=cv2.resize((sh*sh*(3-2*sh)).astype('f4'),(W,H));m_=(.90*np.clip(sh*1.15,0,1))[...,None];bl=cv2.resize(cv2.GaussianBlur(cv2.resize(f,(135,240),interpolation=cv2.INTER_AREA),(0,0),13),(W,H));f=(f*(1-m_)+(bl*.24+np.array([15,13,8]))*m_).astype(np.uint8);l=np.zeros((H,W),np.uint8)
     sj=S_[np.argmin(np.linalg.norm(PP-JO,axis=1))]
     def pulse(a,b,s0,s1,v=255):
         if a<=t<=b+.3:u=(t-a)/(b-a);q=s0+(s1-s0)*min(u,1);m=np.zeros_like(l);pol(m,part(max(0,q-.05),q),cam,10,int(v*(1-ss(b,b+.3,t))));l[:]=cv2.max(l,m)
     m=np.zeros_like(l);pol(m,part(0,sj),cam,5,120);l=cv2.max(l,m);m=np.zeros_like(l);pol(m,part(sj,1),cam,5,int(120*ss(91.97,92.3,t)));l=cv2.max(l,m)
     for a in(90.55,91.30,92.55,93.55):pulse(a,a+.62,max(0,sj-.36),sj)
     for a in(91.97,93.20):pulse(a,a+.7,sj,1)
-    tubes(l,cam,t,[1,.95*1,1,1,1] if t>92.3 else [ss(91.97,92.3,t),1,1,1,1]);l=(l*(1-np.clip(sh*2.2,0,1))).astype(np.uint8)
+    tubes(l,cam,t,[1,.95*1,1,1,1] if t>92.3 else [ss(91.97,92.3,t),1,1,1,1]);l=(l*(1-np.clip(sh*1.7,0,1))).astype(np.uint8)
     f=glow(f,l,.9)
     q=max(0,1-abs(t-91.97)/.12) # one spark of light behind the shadow
     if q>0:f=np.clip(f+sh[...,None]*GOLD*.55*q,0,255).astype(np.uint8)

@@ -1,23 +1,11 @@
 {
  "licence_check": "24/12/2026: every clip read with tools/coverr.py before download: real footage, not AI, not premium, not sponsored. Coverr licence: free for commercial use, no attribution needed (https://coverr.co/license).",
  "mix": {
-  "real": 24.0,
+  "real": 21.7,
   "augmented": 31.1,
-  "ours": 44.9
+  "ours": 47.2
  },
  "clips": [
-  {
-   "name": "face-down",
-   "page": "https://coverr.co/videos/close-up-of-an-old-mans-face-zpubieuzum",
-   "author": "Coverr",
-   "license": "Coverr free licence (commercial use)",
-   "downloaded": "2026-12-24",
-   "shows": "an older man, very close, eyes down",
-   "used_for": "r01",
-   "why_this_part": "stillness before the news",
-   "xray": false,
-   "warnings": []
-  },
   {
    "name": "smile",
    "page": "https://coverr.co/videos/old-mans-face-yvxtg2z4nw",
