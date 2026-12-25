@@ -36,6 +36,7 @@ jobs:
           sparse-checkout: |
             /tools/
             /engine/wax/
+            /engine/door/
             /engine/flesh/smooth.py
             /videos/
           sparse-checkout-cone-mode: false
