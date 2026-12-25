@@ -1,8 +1,8 @@
 {
  "mix": {
-  "real": 25.1,
-  "augmented": 47.0,
-  "ours": 27.9
+  "real": 17.1,
+  "augmented": 32.4,
+  "ours": 50.5
  },
  "clips": [
   {
@@ -12,7 +12,7 @@
    "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
    "downloaded": "2026-12-24",
    "shows": "two hands put a green-screen phone on a desk",
-   "used_for": "p01, p02, p05, p06, p17, p18, p16, half, p20: her phone (our chat on the screen)",
+   "used_for": "p01, p02, p17, p20: her phone (our chat on the screen)",
    "xray": false,
    "warnings": [],
    "why_this_part": "the hands land the phone in the first quarter second; afterwards the empty desk lets the chat act"
@@ -102,49 +102,13 @@
    "why_this_part": "the back of the head; later the hands go to the face"
   },
   {
-   "name": "39838",
-   "page": "https://mixkit.co/free-stock-video/man-working-in-an-office-at-night-39838/",
-   "author": "Mixkit",
-   "license": "Mixkit Stock Video Free License (read on the clip's own download button: commercial and monetised YouTube allowed)",
-   "downloaded": "2026-12-24",
-   "shows": "a man sits down and works at a computer at night",
-   "used_for": "busy",
-   "why_this_part": "he is already typing: 'busy' reads without sound",
-   "xray": false,
-   "warnings": []
-  },
-  {
-   "name": "watch-timelapse",
-   "page": "https://coverr.co/videos/watch-timelapse-pwia6ge0zd",
-   "author": "Coverr",
-   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read: isPremium false, isAiGenerated false)",
-   "downloaded": "2026-12-24",
-   "shows": "the hands of a watch in fast motion",
-   "used_for": "clock",
-   "why_this_part": "the hands visibly move",
-   "xray": false,
-   "warnings": []
-  },
-  {
-   "name": "girl-waking-up",
-   "page": "https://coverr.co/videos/girl-waking-up-and-using-phone-rpv1qpabdn",
-   "author": "Coverr",
-   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read: isPremium false, isAiGenerated false)",
-   "downloaded": "2026-12-24",
-   "shows": "a woman asleep under a blanket",
-   "used_for": "calm",
-   "why_this_part": "before she wakes: calm breathing",
-   "xray": false,
-   "warnings": []
-  },
-  {
    "name": "guy-anxiously-watching",
    "page": "https://coverr.co/videos/a-guy-anxiously-watching-football-dvjijpbein",
    "author": "Coverr",
    "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read: isPremium false, isAiGenerated false)",
    "downloaded": "2026-12-24",
    "shows": "a young man watches a screen, tense, hands to his mouth (screen cropped out)",
-   "used_for": "face, anx, alarm, graph",
+   "used_for": "face, anx, alarm",
    "why_this_part": "first still and attentive, then hands clasped: the gesture of waiting",
    "xray": false,
    "warnings": []
@@ -158,18 +122,6 @@
    "shows": "an open hand",
    "used_for": "hand, hand2: cut out, X-ray bones follow its joints",
    "why_this_part": "the hand is open and complete",
-   "xray": false,
-   "warnings": []
-  },
-  {
-   "name": "puzzle-pieces",
-   "page": "https://coverr.co/videos/puzzle-pieces-on-a-table-gkyqmuine8",
-   "author": "Coverr",
-   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read: isPremium false, isAiGenerated false)",
-   "downloaded": "2026-12-24",
-   "shows": "loose puzzle pieces on a dark table",
-   "used_for": "puzzle",
-   "why_this_part": "the camera travels over many loose pieces",
    "xray": false,
    "warnings": []
   }

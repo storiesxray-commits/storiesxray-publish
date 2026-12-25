@@ -75,7 +75,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "opens_question",
+   "because": "the first thing anybody who has waited recognises: hands, a night desk, the word Seen",
+   "earns_place": "a real phone in real hands makes the message yours before anything is explained"
   },
   {
    "id": "p02",
@@ -88,7 +91,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "shows_consequence",
+   "because": "she saw it was read, so she waits for the answer: the dots start and stop",
+   "earns_place": "the real screen on a real desk: the dots stop where you look for them every day"
   },
   {
    "id": "s03",
@@ -101,20 +107,26 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "feeling",
+   "because": "the dots stopped, so we see who is waiting",
+   "earns_place": "her real eyes on the phone: nobody can draw that small held breath"
   },
   {
-   "id": "busy",
+   "id": "g1",
    "t0": 3.38,
    "t1": 4.8,
    "words": "They're busy.",
-   "kind": "real",
-   "see": "a man working late at a computer: what she tells herself",
+   "kind": "ours",
+   "see": "the place under her message: a guess, 'busy', drops into the reply-shaped hole and falls out again",
    "sound": "see sound.py at 3.38 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
-   "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "search": "none: built by us",
+   "fallback": "none",
+   "bank_area": 0,
+   "role": "shows_consequence",
+   "because": "she makes up the first answer herself and the hole where it should be appears"
   },
   {
    "id": "s04",
@@ -127,20 +139,26 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "feeling",
+   "because": "the excuse did not hold, so the worse one arrives",
+   "earns_place": "her face going flat is the line itself, no drawing says it"
   },
   {
-   "id": "clock",
+   "id": "g2",
    "t0": 6.05,
    "t1": 7.6,
    "words": "Minutes pass.",
-   "kind": "real",
-   "see": "the hands of a watch run in fast motion",
+   "kind": "ours",
+   "see": "the hole stays empty while the lamp crosses it like hours; the shadow of her message swings",
    "sound": "see sound.py at 6.05 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
-   "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "search": "none: built by us",
+   "fallback": "none",
+   "bank_area": 0,
+   "role": "shows_consequence",
+   "because": "neither guess stayed, so time goes over the same empty hole"
   },
   {
    "id": "s06",
@@ -153,20 +171,26 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "shows_cause",
+   "because": "the hole is empty, so something has to fill it: her brain, seen through",
+   "earns_place": "the X-ray needs a real head to open: it is her, not a diagram"
   },
   {
-   "id": "p05",
+   "id": "g3",
    "t0": 10.0,
    "t1": 11.42,
    "words": "What did I SAY?!",
-   "kind": "augmented",
-   "see": "her own message, reread word by word: Are, we, okay",
+   "kind": "ours",
+   "see": "the camera reads her own sentence word by word: ARE, WE, OKAY?",
    "sound": "see sound.py at 10.00 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
-   "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "search": "none: built by us",
+   "fallback": "none",
+   "bank_area": 0,
+   "role": "shows_consequence",
+   "because": "the brain starts with her own words, so she reads them again one by one"
   },
   {
    "id": "s08",
@@ -179,33 +203,26 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "opens_question",
+   "because": "rereading got her nowhere: awake, she turns towards us",
+   "earns_place": "a real sleepless look at us asks the question with her"
   },
   {
-   "id": "p06",
+   "id": "g4",
    "t0": 13.4,
-   "t1": 14.88,
-   "words": "A clear no",
-   "kind": "augmented",
-   "see": "the same chat: this time a reply lands, No.",
+   "t1": 16.32,
+   "words": "A clear no might stress you less.",
+   "kind": "ours",
+   "see": "a stone, 'No.', falls into the hole and fits exactly: it is closed, the light goes warm and still",
    "sound": "see sound.py at 13.40 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
-   "search": "done: see footage.json",
-   "fallback": "another part of the same series"
-  },
-  {
-   "id": "calm",
-   "t0": 14.88,
-   "t1": 16.32,
-   "words": "might stress you less.",
-   "kind": "real",
-   "see": "a woman sleeping calmly",
-   "sound": "see sound.py at 14.88 s",
-   "music": "slow open question in minor; it resolves on 'You don't know yet'",
-   "transition": "straight cut on the first word of the phrase",
-   "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "search": "none: built by us",
+   "fallback": "none",
+   "bank_area": 0,
+   "role": "opens_question",
+   "because": "we test the strange part in the same hole: a clear no does fit"
   },
   {
    "id": "s11",
@@ -218,7 +235,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "feeling",
+   "because": "she does not buy that a no is better",
+   "earns_place": "her real disbelief is the viewer's own"
   },
   {
    "id": "face",
@@ -231,7 +251,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "opens_question",
+   "because": "she asks for proof, so we go to somebody who took part",
+   "earns_place": "a real volunteer: the study was done on people"
   },
   {
    "id": "screen",
@@ -244,7 +267,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "shows_cause",
+   "because": "we sit behind him to see what he was looking at",
+   "earns_place": "his real head in front puts us in the chair"
   },
   {
    "id": "s14",
@@ -257,7 +283,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "shows_cause",
+   "because": "he has to guess one of those rocks, so we open it",
+   "bank_area": 0
   },
   {
    "id": "s10",
@@ -270,7 +299,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "shows_cause",
+   "because": "there is a snake, and it means something",
+   "bank_area": 0
   },
   {
    "id": "hand",
@@ -283,7 +315,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "shows_consequence",
+   "because": "the current that climbed the snake arrives in a hand",
+   "earns_place": "a real palm turning into bone makes the shock land on you"
   },
   {
    "id": "s11k",
@@ -296,7 +331,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "shows_cause",
+   "because": "now the odds: first the rock that is almost surely a snake",
+   "bank_area": 0
   },
   {
    "id": "s15",
@@ -309,7 +347,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "shows_cause",
+   "because": "then the other rock: the line stops half way",
+   "bank_area": 0
   },
   {
    "id": "two",
@@ -322,7 +363,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "opens_question",
+   "because": "both options are known, so we have to choose the worst",
+   "bank_area": 0
   },
   {
    "id": "s17",
@@ -335,7 +379,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "opens_question",
+   "because": "she bets on the sure one",
+   "bank_area": 0
   },
   {
    "id": "s18",
@@ -348,7 +395,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "answers",
+   "because": "it was the other: the half-open rock",
+   "bank_area": 0
   },
   {
    "id": "anx",
@@ -361,7 +411,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "shows_proof",
+   "because": "what the half-open rock does to the volunteer",
+   "earns_place": "real clasped hands: the stress of waiting on a real body"
   },
   {
    "id": "hand2",
@@ -374,7 +427,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "shows_proof",
+   "because": "compared with the hand that knows the shock is coming",
+   "earns_place": "the same real hand as before, so the comparison is fair"
   },
   {
    "id": "s05",
@@ -387,7 +443,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "opens_question",
+   "because": "it is proven, so she asks why",
+   "earns_place": "her real profile keeps the question hers and not a lecture's"
   },
   {
    "id": "alarm",
@@ -400,7 +459,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "shows_cause",
+   "because": "the answer is inside the waiting head",
+   "earns_place": "the volunteer we know, seen through"
   },
   {
    "id": "alarmb",
@@ -413,33 +475,42 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "shows_cause",
+   "because": "the alarm does not go off: we get closer",
+   "earns_place": "the same head, closer"
   },
   {
-   "id": "puzzle",
+   "id": "g5",
    "t0": 52.16,
    "t1": 54.587,
    "words": "while there's still something to figure out.",
-   "kind": "real",
-   "see": "hundreds of loose puzzle pieces, nothing solved yet",
+   "kind": "ours",
+   "see": "two more guesses, 'asleep?' and 'mad at me?', come down and stop half way: nothing fits",
    "sound": "see sound.py at 52.16 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
-   "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "search": "none: built by us",
+   "fallback": "none",
+   "bank_area": 0,
+   "role": "shows_cause",
+   "because": "it stays on because nothing fits: two more guesses try"
   },
   {
    "id": "graph",
    "t0": 54.587,
    "t1": 57.887,
    "words": "And the people whose stress rose and fell with the doubt",
-   "kind": "augmented",
-   "see": "over the volunteer, two lines rise and fall together: doubt and stress",
+   "kind": "ours",
+   "see": "a closed rock is opened by the line; doubt is highest exactly half way and stress follows it, then both fall",
    "sound": "see sound.py at 54.59 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
-   "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "search": "none: built by us",
+   "fallback": "none",
+   "bank_area": 0,
+   "role": "shows_proof",
+   "because": "if doubt keeps it on, stress has to follow doubt: in the same rock, it does"
   },
   {
    "id": "screen2",
@@ -452,7 +523,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "shows_consequence",
+   "because": "and following it helped: he finds the snakes",
+   "earns_place": "the same volunteer in the same chair, now finding them"
   },
   {
    "id": "back",
@@ -465,7 +539,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "brand",
+   "because": "with the reason in hand we return to her",
+   "earns_place": "her real face under the name: we come back to a person"
   },
   {
    "id": "p17",
@@ -478,46 +555,26 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "opens_question",
+   "because": "her phone, exactly as we left it",
+   "earns_place": "the same real desk and screen as in the first second"
   },
   {
-   "id": "p18",
+   "id": "g6",
    "t0": 64.837,
-   "t1": 66.207,
-   "words": "They saw it.",
-   "kind": "augmented",
-   "see": "closer on her phone: Seen",
+   "t1": 71.007,
+   "words": "They saw it. Maybe it's fine. Maybe it's over. That's your 50-50.",
+   "kind": "ours",
+   "see": "her message, and the camera comes down to the hole that is still empty; 'fine' does not fit, 'over' does not fit, 'fine|over' stays trembling half way",
    "sound": "see sound.py at 64.84 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
-   "search": "done: see footage.json",
-   "fallback": "another part of the same series"
-  },
-  {
-   "id": "p16",
-   "t0": 66.207,
-   "t1": 68.587,
-   "words": "Maybe it's fine. Maybe it's over.",
-   "kind": "augmented",
-   "see": "where the reply should be, two dotted guesses: All good! / It's over.",
-   "sound": "see sound.py at 66.21 s",
-   "music": "slow open question in minor; it resolves on 'You don't know yet'",
-   "transition": "straight cut on the first word of the phrase",
-   "search": "done: see footage.json",
-   "fallback": "another part of the same series"
-  },
-  {
-   "id": "half",
-   "t0": 68.587,
-   "t1": 71.007,
-   "words": "That's your 50-50.",
-   "kind": "augmented",
-   "see": "the screen in halves, like the two rocks: All good! / It's over.",
-   "sound": "see sound.py at 68.59 s",
-   "music": "slow open question in minor; it resolves on 'You don't know yet'",
-   "transition": "straight cut on the first word of the phrase",
-   "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "search": "none: built by us",
+   "fallback": "none",
+   "bank_area": 0,
+   "role": "answers",
+   "because": "inside the message again: the hole is the half-open rock, 'fine' or 'over', and nothing fits"
   },
   {
    "id": "alarm2",
@@ -530,7 +587,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "shows_consequence",
+   "because": "so her own alarm stays on, like the volunteer's",
+   "earns_place": "her real head, the same X-ray as before"
   },
   {
    "id": "s23",
@@ -543,7 +603,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "shows_consequence",
+   "because": "and the stones start falling in by themselves",
+   "bank_area": 0
   },
   {
    "id": "s27",
@@ -556,7 +619,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "feeling",
+   "because": "if they are only guesses, maybe she is not hated",
+   "earns_place": "her real relief, for one second"
   },
   {
    "id": "p20",
@@ -569,7 +635,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "answers",
+   "because": "the dots come back and stop: she does not know",
+   "earns_place": "the real screen denies the relief"
   },
   {
    "id": "s29",
@@ -582,7 +651,10 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "feeling",
+   "because": "not knowing is what hurts",
+   "earns_place": "her hands over her face: the only gesture that needs no words"
   },
   {
    "id": "s30",
@@ -595,13 +667,16 @@
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
-   "fallback": "another part of the same series"
+   "fallback": "another part of the same series",
+   "role": "answers",
+   "because": "the 'No.' falls out and the hole is left: the blank is the pain",
+   "bank_area": 0
   }
  ],
  "mix": {
-  "real": 25.1,
-  "augmented": 47.0,
-  "ours": 27.9
+  "real": 17.1,
+  "augmented": 32.4,
+  "ours": 50.5
  },
  "attacks": [
   {
@@ -646,5 +721,48 @@
   }
  ],
  "directed_by": "independent agent",
- "adaptation": "24/12, after the owner watched the first cut ('que se entienda mucho mejor... a veces las voces no coinciden con lo que se ve'): one phone and one point of view (hers), the experiment told step by step, the reason why it happens, and every phrase shows literally what it says. Wording checked against the paper: the most extreme odds were 90/10, so the script says 'almost certain'."
+ "adaptation": "24/12, after the owner watched the first cut ('que se entienda mucho mejor... a veces las voces no coinciden con lo que se ve'): one phone and one point of view (hers), the experiment told step by step, the reason why it happens, and every phrase shows literally what it says. Wording checked against the paper: the most extreme odds were 90/10, so the script says 'almost certain'.",
+ "visual_idea": {
+  "image": "the reply-shaped hole under her message",
+  "why_it_explains": "what hurts is not a bad answer but an empty place that nothing closes: a clear no fits and ends it, a guess never fits",
+  "stages": [
+   {
+    "shot": "g1",
+    "state": "a first guess drops in and falls out"
+   },
+   {
+    "shot": "g2",
+    "state": "hours cross the empty hole"
+   },
+   {
+    "shot": "g4",
+    "state": "a clear No fits and closes it"
+   },
+   {
+    "shot": "g5",
+    "state": "new guesses do not fit"
+   },
+   {
+    "shot": "g6",
+    "state": "fine or over: stuck half way, the 50-50"
+   },
+   {
+    "shot": "s23",
+    "state": "the brain keeps throwing stones into it"
+   },
+   {
+    "shot": "s30",
+    "state": "the No falls out: only the blank is left"
+   }
+  ]
+ },
+ "opening": {
+  "picture": "real hands put her phone down; her message, 'Are we okay?', is already readable in frame 0",
+  "first_words": "They saw your message.",
+  "music": "one low open minor note from the first frame",
+  "effect": "the phone touches the desk at 0.26 s and 'Seen' pops at 0.32 s",
+  "together": "hand, thump, pop and the word 'saw' land inside the same half second",
+  "next_2_seconds": "the typing dots start, and stop exactly on 'reply'"
+ },
+ "reedit": "25/12 10:52 (owner: pull what misses the rules, rework, upload again). Out: office man, watch, sleeping woman, puzzle, and the graph over a blurred clip. In: one idea of our own that grows seven times. Script and voices unchanged."
 }
