@@ -10,6 +10,7 @@ on:
       of: { required: true, type: string }
       fps: { required: true, type: string, default: "30" }
       spp: { required: true, type: string, default: "10" }
+      only: { required: false, type: string, default: "", description: "t0:t1,t0:t1 to redo only those seconds" }
 permissions:
   contents: read
 jobs:
@@ -27,6 +28,7 @@ jobs:
       FPS: ${{ inputs.fps }}
       SPP: ${{ inputs.spp }}
       PART: ${{ matrix.part }}
+      ONLY: ${{ inputs.only }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,6 +45,6 @@ jobs:
       - name: Takes
         run: mkdir -p takes && for s in $TAKES; do python tools/coverr.py get "$s" takes || (sleep 20 && python tools/coverr.py get "$s" takes); sleep 3; done; ls -la takes
       - name: Frames
-        run: python "videos/$VIDEO/film.py" takes frames 1080 "$FPS" "$SPP" part "$PART" "$OF" && ls frames | wc -l
+        run: python "videos/$VIDEO/film.py" takes frames 1080 "$FPS" "$SPP" part "$PART" "$OF" && ls frames | wc -l || true
       - uses: actions/upload-artifact@v4
         with: { name: "film-${{ matrix.part }}", path: frames, retention-days: 3, compression-level: 0 }

@@ -38,20 +38,24 @@ def kh(t, img, face, key=None, push=0, px=.9, gain=1.25, ty=-.92, ray=None):
     o = x.keyhole(img, W, H, face=face, key=key, px=px * 14.1 / (d + 5.5), gain=gain, spp=SPP, cam=cam, tgt=tgt, foc=d)
     return (xr.on_lock(o, cam, tgt, *ray) if ray else o), 1.15, .35
 # ---- the wax and its history: every press is real
-B = x.base(); Q = np.random.default_rng(3); P1 = wd(4, 11) - .05; PR = [wd(5, 0) + .12, wd(5, 4) + .1, wd(5, 6) + .15, wd(5, 8) + .3]; OFF = [(0, 0, 0)] + [(*Q.normal(0, .17, 2), Q.normal(0, 2.4)) for _ in PR]; HIST = [B]
+B = x.base(); Q = np.random.default_rng(3); P1 = wd(4, 11) - .05; PR = [wd(5, 0) + .12, wd(5, 0) + .76, wd(5, 0) + 1.28, wd(5, 0) + 1.86]; OFF = [(0, 0, 0)] + [(*Q.normal(0, .17, 2), Q.normal(0, 2.4)) for _ in PR]; HIST = [B]
 for i, (dx, dy, r) in enumerate(OFF): HIST.append(x.press(HIST[-1], dx, dy, r, .42 + .01 * i, crumble=.75 if i else 0) if i < 1 else cv2.GaussianBlur(x.press(HIST[-1], dx, dy, r, .42 + .01 * i, crumble=.75), (0, 0), 2.2 + 1.2 * i))
 WORN = cv2.GaussianBlur(HIST[-1], (0, 0), 7)
-def pressing(t, times, hist, off, hi=3.1, dn=.42, up=.5, dep=.42):
+def pressing(t, times, hist, off, top=3.1, dep=.42):
     """key height and wax at time t: falls with weight, rests, lifts tacky"""
     for i, a in enumerate(times):
         dn = 2.1 if i == 0 and len(times) > 1 else .42   # the first time the key comes down slowly, never waiting
+        last = i in (0, len(times) - 1); up = .5 if last else .20; hi = top if last or (i == 1 and t < a) else 1.7      # again and again: short, quick lifts
+        if i > 1: dn = .24
+        if t < a and i > 1: hi = 1.7
         if t < a + (up + .06):
             k = e(a - dn, a, t) if t < a else 1 - e(a + .08, a + up + .06, t); z = hi + (.40 - dep - hi) * k; dx, dy, r = off[i]
+            if t < a and i > 1: px_, py_, pr_ = off[i - 1]; Kx, Ky, Kr = px_ + (dx - px_) * k, py_ + (dy - py_) * k, pr_ + (r - pr_) * k
+            else: Kx, Ky, Kr = dx, dy, r
             if t < a and z < .4 + .12: h = x.press(hist[i], dx, dy, r, max(.40 - z, .001))
             else: h = hist[i] if t < a else hist[i + 1]
-            far = (4.2 if t < a else 9.5) if i in (0, len(times) - 1) else 1.6
-            if t < a and i == 1: far = 9.5
-            return h, (dx, dy + far * (1 - k), z, -r, 7 * (1 - k))
+            far = (4.2 if t < a else 9.5) if i == 0 else 9.5 if (i == 1 and t < a) or (last and t >= a) else .9
+            return h, (Kx, Ky + far * (1 - k), z, -Kr, 7 * (1 - k))
     return hist[len(times)], None
 def wx(h, key, cam, tgt=(0, -.3, 0), light=1., lp=None, ex=1.0, ray=None): o = x.frame(h, W, H, cam=cam, tgt=tgt, key=key, spp=SPP, ns=NS, q=IQ, light=light, lp=lp); return (xr.on_wax(o, cam, tgt, **ray) if ray else o), ex, .5
 def tunnel(t, a, b):
@@ -86,7 +90,7 @@ def frame(t):
     q = 1 - (1 - np.clip(u * 1.15, 0, 1)) ** 3; return kh(t, curve(take(HER, 16.15 + (t - a) * 1.35), 2.0), (900, 660), None, push=-.9 - 2.9 * q, gain=1.0, ty=-.92 + 1.0 * q, ray=(-3.8 + 11 * e(b - .95, b - .15, t), e(a + .02, a + .19, t), 0))
 if __name__ == "__main__":
     if sys.argv[6:7] == ["still"]: T = [float(q) for q in sys.argv[7:]]
-    elif sys.argv[6:7] == ["part"]: n, of = int(sys.argv[7]), int(sys.argv[8]); T = [i / FPS for i in range(int(np.ceil((TOT + .12) * FPS)))][n::of]   # interleaved: every part costs the same
+    elif sys.argv[6:7] == ["part"]: n, of = int(sys.argv[7]), int(sys.argv[8]); T = [i / FPS for i in range(int(np.ceil((TOT + .12) * FPS)))][n::of]; O = os.environ.get("ONLY", ""); T = [t for t in T if any(float(p.split(":")[0]) <= t < float(p.split(":")[1]) for p in O.split(","))] if O else T   # interleaved: every part costs the same
     else: a, b = (float(q) for q in (sys.argv[6:8] or (0, TOT))); T = [i / FPS for i in range(int(np.ceil(a * FPS)), int(np.ceil(b * FPS)))]
     for t in T:
         f = f"{OUT}/{int(round(t * FPS)):05d}.jpg"

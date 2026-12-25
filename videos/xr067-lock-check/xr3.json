@@ -1,0 +1,688 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md. Fill every field honestly; xr3.py check audits it.",
+ "idea_id": "H14",
+ "topic": "Why checking the lock again makes you less sure",
+ "central_question": "Why does going back to check make you less sure?",
+ "duration_estimated_s": 59,
+ "duration_real_s": 59.37,
+ "hook_lab": {
+  "chosen": "Did you lock the door?",
+  "why": "Five words everybody has asked themselves, aimed at the viewer by a woman staring straight at them.",
+  "hooks": [
+   {
+    "text": "Did you lock the door?",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "Checking twice makes you less sure.",
+    "architecture": "paradox"
+   },
+   {
+    "text": "Your key leaves a print in your head.",
+    "architecture": "visual_demo"
+   },
+   {
+    "text": "You are looking at yourself from inside a lock.",
+    "architecture": "alien_perspective"
+   },
+   {
+    "text": "Stop checking the stove.",
+    "architecture": "contextual_warning"
+   },
+   {
+    "text": "Your hands locked it. You weren't there.",
+    "architecture": "unsettling_reveal"
+   },
+   {
+    "text": "Twenty checks, zero certainty.",
+    "architecture": "surprising_probability"
+   },
+   {
+    "text": "Train drivers talk to signals.",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "Pointing cut mistakes by almost 85 percent.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "You turned the car around again, didn't you?",
+    "architecture": "social_dilemma"
+   },
+   {
+    "text": "The more you look, the less you remember.",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "Point at your door right now.",
+    "architecture": "instant_experiment"
+   },
+   {
+    "text": "Memory wears out like wax.",
+    "architecture": "unexpected_consequence"
+   },
+   {
+    "text": "Nobody forgets to lock. They forget locking.",
+    "architecture": "perspective_shift"
+   },
+   {
+    "text": "What if you never check again?",
+    "architecture": "future_anticipation"
+   },
+   {
+    "text": "Why does a shut house feel open?",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "One word can end the doubt.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "Who turned it, if not your mind?",
+    "architecture": "existential_question"
+   },
+   {
+    "text": "Scientists let people check until they doubted.",
+    "architecture": "true_story"
+   },
+   {
+    "text": "Going back is the problem.",
+    "architecture": "emotional_inversion"
+   },
+   {
+    "text": "Say 'locked' out loud.",
+    "architecture": "sensory_experience"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "inside a lock in mint X-ray, a real woman stares at us through the keyhole while a key comes in",
+  "verbal": "Did you lock the door?",
+  "audio": "metal scrape of the key entering, clockwork notes already running",
+  "emotional": "being caught in a small doubt everybody hides",
+  "cognitive": "I am the lock, and she is asking me",
+  "motion": "the mint line crosses the brass, the key pushes at the lens"
+ },
+ "opening_test": {
+  "candidates": [
+   {
+    "frame0": "",
+    "contradiction_seen": "",
+    "score": null
+   },
+   {
+    "frame0": "",
+    "contradiction_seen": "",
+    "score": null
+   },
+   {
+    "frame0": "",
+    "contradiction_seen": "",
+    "score": null
+   }
+  ],
+  "chosen": 0,
+  "strongest_later_shot": {
+   "shot": "",
+   "score": null
+  },
+  "scored_by": "",
+  "why": ""
+ },
+ "windows": {
+  "0-0.3": "mint line opens the brass and her stare is already on us",
+  "0.3-1": "the key turns, the levers lift, the bolt shoots across",
+  "1-2": "the X-ray closes: we saw it lock",
+  "2-3": "'Yes. I think.': she doubts what we saw",
+  "3-5": "we lean in to her eyes: 'Hold on'",
+  "first_reward_s": 0.72
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "Why does checking make you less sure, and what do I do instead?",
+   "open_s": 6.17,
+   "close_s": 56.63,
+   "promise": "Checking can make you LESS sure",
+   "reward": "one deep print, made on purpose: look, point, say it, walk away"
+  },
+  {
+   "id": "L1",
+   "type": "conceptual",
+   "question": "How can looking again hurt a memory?",
+   "open_s": 8.19,
+   "close_s": 17.08,
+   "promise": "Wait, what? How?",
+   "reward": "the same key pressed again and again smears its own print"
+  },
+  {
+   "id": "L2",
+   "type": "consequence",
+   "question": "Then why is there no first memory?",
+   "open_s": 27.87,
+   "close_s": 35.08,
+   "promise": "Then why can't I remember the FIRST time?",
+   "reward": "hands on autopilot, no print"
+  },
+  {
+   "id": "L3",
+   "type": "visual",
+   "question": "What is on the other side of the keyhole?",
+   "open_s": 35.98,
+   "close_s": 48.06,
+   "promise": "So how do I make it stick?",
+   "reward": "17 of 20 red lamps go out"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": [
+    2,
+    5,
+    6,
+    7
+   ],
+   "claim": "People who repeatedly checked a stove stayed mostly accurate, but their memory became less vivid and detailed and they trusted it less.",
+   "source_url": "https://research-portal.uu.nl/en/publications/repeated-checking-causes-memory-distrust/",
+   "evidence": "van den Hout & Kindt 2003 (virtual gas stove): accuracy unaffected, recollections less vivid and detailed, confidence down; Radomsky 2006 repeated it with a real stove; the 2017 meta-analysis of 28 studies found a large drop in confidence and a small one in accuracy",
+   "study_type": "lab experiments and meta-analysis",
+   "quality": "high",
+   "limitations": "mostly students; long series of checks, not two",
+   "interpretation": "repeated checking can make you less sure ('can')",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": [
+    4,
+    5
+   ],
+   "claim": "A memory as a key pressed in wax: one press is sharp, repeating blurs it.",
+   "source_url": "",
+   "evidence": "own comparison, introduced with 'think of'",
+   "study_type": "metaphor",
+   "quality": "n/a",
+   "limitations": "memory is not a physical print",
+   "interpretation": "vividness is lost while the outline stays",
+   "epistemic": "EXPERIMENTO MENTAL",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": [
+    8
+   ],
+   "claim": "Habitual actions done while thinking of something else leave weak memories.",
+   "source_url": "https://www.psychologytoday.com/intl/blog/mental-mishaps/201411/why-we-have-small-memory-failures-every-day",
+   "evidence": "Ira Hyman: automatic actions performed while attention is on the next thing are poorly remembered",
+   "study_type": "expert review for the public",
+   "quality": "medium",
+   "limitations": "'No print' is the short form of a weak print",
+   "interpretation": "attention is needed to make the memory",
+   "epistemic": "CONSENSO CIENTÍFICO",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "line": [
+    11
+   ],
+   "claim": "Japanese train drivers use pointing and calling; in one 1994 railway institute test mistakes on a simple task fell by almost 85 percent.",
+   "source_url": "https://en.wikipedia.org/wiki/Pointing_and_calling",
+   "evidence": "Railway Technical Research Institute, 1994: errors reduced by almost 85 percent on a simple task when pointing and calling was used",
+   "study_type": "industry test",
+   "quality": "medium",
+   "limitations": "one old test of a simple task, not of doors",
+   "interpretation": "pointing and saying it keeps attention on the action",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": [
+    10,
+    12,
+    13
+   ],
+   "claim": "One deliberate check is a sensible use of the trick at home.",
+   "source_url": "https://en.wikipedia.org/wiki/Pointing_and_calling",
+   "evidence": "application of pointing and calling to one's own door; the film gives no figure for doors",
+   "study_type": "suggestion",
+   "quality": "low",
+   "limitations": "not tested on door locks",
+   "interpretation": "advice, not a result",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "medium",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0,
+   "t1": 2.55,
+   "sees": "the X-ray opens the lock, the key turns, the bolt shoots across; she stares at us",
+   "hears": "Did you lock the door? Yes.",
+   "understands": "it locked, we saw it",
+   "open_question": "does she know?",
+   "new_info": "it locked, we saw it",
+   "emotion": "recognition",
+   "visual_aid": "the X-ray opens the lock, the key turns, the bolt shoots across; she stares at us",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "it locked, we saw it"
+  },
+  {
+   "t0": 2.55,
+   "t1": 5.4,
+   "sees": "the key is gone; we lean in to her eyes",
+   "hears": "I think. Hold on.",
+   "understands": "she doubts her own answer",
+   "open_question": "why doubt what just happened?",
+   "new_info": "she doubts her own answer",
+   "emotion": "doubt",
+   "visual_aid": "the key is gone; we lean in to her eyes",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "she doubts her own answer"
+  },
+  {
+   "t0": 5.4,
+   "t1": 8.05,
+   "sees": "the key comes back to check",
+   "hears": "Careful. Checking can make you LESS sure.",
+   "understands": "checking can hurt",
+   "open_question": "how?",
+   "new_info": "checking can hurt",
+   "emotion": "alarm",
+   "visual_aid": "the key comes back to check",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "checking can hurt"
+  },
+  {
+   "t0": 8.05,
+   "t1": 10.34,
+   "sees": "the key leaves again and she looks at us",
+   "hears": "Wait, what? How?",
+   "understands": "she asks for us",
+   "open_question": "how can looking hurt?",
+   "new_info": "she asks for us",
+   "emotion": "curiosity",
+   "visual_aid": "the key leaves again and she looks at us",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "she asks for us"
+  },
+  {
+   "t0": 10.34,
+   "t1": 12.75,
+   "sees": "the key comes down over warm wax",
+   "hears": "Think of a memory as a key pressed in wax.",
+   "understands": "a memory is a print",
+   "open_question": "what will it leave?",
+   "new_info": "a memory is a print",
+   "emotion": "calm",
+   "visual_aid": "the key comes down over warm wax",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "a memory is a print"
+  },
+  {
+   "t0": 12.75,
+   "t1": 15.2,
+   "sees": "one press; the mint line lights every tooth of the print",
+   "hears": "Press it once, and every tooth is there.",
+   "understands": "one press is sharp",
+   "open_question": "and twice?",
+   "new_info": "one press is sharp",
+   "emotion": "satisfaction",
+   "visual_aid": "one press; the mint line lights every tooth of the print",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "one press is sharp"
+  },
+  {
+   "t0": 15.2,
+   "t1": 18.03,
+   "sees": "four more presses, the teeth melt",
+   "hears": "Press the same spot again and again, and it smears.",
+   "understands": "repeating blurs it",
+   "open_question": "does this happen to people?",
+   "new_info": "repeating blurs it",
+   "emotion": "loss",
+   "visual_aid": "four more presses, the teeth melt",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "repeating blurs it"
+  },
+  {
+   "t0": 18.03,
+   "t1": 21.07,
+   "sees": "a gas ring catches fire through the keyhole",
+   "hears": "Scientists tested this with a stove. People checked it over and over.",
+   "understands": "it was tested",
+   "open_question": "what happened to them?",
+   "new_info": "it was tested",
+   "emotion": "tension",
+   "visual_aid": "a gas ring catches fire through the keyhole",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "medium",
+   "reward": "it was tested"
+  },
+  {
+   "t0": 21.07,
+   "t1": 23.2,
+   "sees": "the worn print: clearly a key",
+   "hears": "Their answers stayed mostly right. But the picture",
+   "understands": "the shape is right",
+   "open_question": "but?",
+   "new_info": "the shape is right",
+   "emotion": "relief",
+   "visual_aid": "the worn print: clearly a key",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "medium",
+   "reward": "the shape is right"
+  },
+  {
+   "t0": 23.2,
+   "t1": 25.32,
+   "sees": "five mint outlines that do not agree",
+   "hears": "went blurry, and they stopped trusting it.",
+   "understands": "blurry, not trusted",
+   "open_question": "so is checking useless?",
+   "new_info": "blurry, not trusted",
+   "emotion": "unease",
+   "visual_aid": "five mint outlines that do not agree",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "blurry, not trusted"
+  },
+  {
+   "t0": 25.32,
+   "t1": 28.0,
+   "sees": "she looks at us as the door starts to close",
+   "hears": "So going back wears it out. Then why",
+   "understands": "she understands",
+   "open_question": "why is the first one missing?",
+   "new_info": "she understands",
+   "emotion": "insight",
+   "visual_aid": "she looks at us as the door starts to close",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "she understands"
+  },
+  {
+   "t0": 28.0,
+   "t1": 30.75,
+   "sees": "the door closes over her face",
+   "hears": "can't I remember the FIRST time?",
+   "understands": "the moment is gone",
+   "open_question": "why is there no first print?",
+   "new_info": "the moment is gone",
+   "emotion": "frustration",
+   "visual_aid": "the door closes over her face",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "the moment is gone"
+  },
+  {
+   "t0": 30.75,
+   "t1": 33.3,
+   "sees": "the key hangs over fresh wax",
+   "hears": "Because your hands did it on autopilot. The key turned,",
+   "understands": "hands alone",
+   "open_question": "where was the mind?",
+   "new_info": "hands alone",
+   "emotion": "surprise",
+   "visual_aid": "the key hangs over fresh wax",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "hands alone"
+  },
+  {
+   "t0": 33.3,
+   "t1": 35.78,
+   "sees": "the key turns and never touches; the wax is empty",
+   "hears": "but your mind was elsewhere. No print.",
+   "understands": "no attention, no print",
+   "open_question": "how do I make one?",
+   "new_info": "no attention, no print",
+   "emotion": "clarity",
+   "visual_aid": "the key turns and never touches; the wax is empty",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "no attention, no print"
+  },
+  {
+   "t0": 35.78,
+   "t1": 38.2,
+   "sees": "her silhouette in the light, through the keyhole",
+   "hears": "So how do I make it stick?",
+   "understands": "she wants the way out",
+   "open_question": "how?",
+   "new_info": "she wants the way out",
+   "emotion": "wish",
+   "visual_aid": "her silhouette in the light, through the keyhole",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "she wants the way out"
+  },
+  {
+   "t0": 38.2,
+   "t1": 41.2,
+   "sees": "the name of the channel while we go into the hole",
+   "hears": "This is Stories X-Ray. Here's how to check only once.",
+   "understands": "the answer is coming",
+   "open_question": "what is on the other side?",
+   "new_info": "the answer is coming",
+   "emotion": "expectation",
+   "visual_aid": "the name of the channel while we go into the hole",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "the answer is coming"
+  },
+  {
+   "t0": 41.2,
+   "t1": 44.2,
+   "sees": "a railway tunnel shaped like a keyhole; a white glove points, red turns mint",
+   "hears": "Japanese train drivers point at every signal, and say it out loud.",
+   "understands": "drivers point and speak",
+   "open_question": "why do they do that?",
+   "new_info": "drivers point and speak",
+   "emotion": "wonder",
+   "visual_aid": "a railway tunnel shaped like a keyhole; a white glove points, red turns mint",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "drivers point and speak"
+  },
+  {
+   "t0": 44.2,
+   "t1": 47.3,
+   "sees": "the voice travels down the tunnel",
+   "hears": "That forces you to pay attention. In one railway test,",
+   "understands": "it holds attention",
+   "open_question": "does it work?",
+   "new_info": "it holds attention",
+   "emotion": "trust",
+   "visual_aid": "the voice travels down the tunnel",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "it holds attention"
+  },
+  {
+   "t0": 47.3,
+   "t1": 50.07,
+   "sees": "twenty red lamps, seventeen go out",
+   "hears": "mistakes dropped by almost 85 percent.",
+   "understands": "almost 85 percent fewer",
+   "open_question": "would it work for me?",
+   "new_info": "almost 85 percent fewer",
+   "emotion": "amazement",
+   "visual_aid": "twenty red lamps, seventeen go out",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "almost 85 percent fewer"
+  },
+  {
+   "t0": 50.07,
+   "t1": 53.23,
+   "sees": "her again, nearer, half willing",
+   "hears": "So I point at the lock and say it?",
+   "understands": "she tries it",
+   "open_question": "will it hold?",
+   "new_info": "she tries it",
+   "emotion": "amusement",
+   "visual_aid": "her again, nearer, half willing",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "she tries it"
+  },
+  {
+   "t0": 53.23,
+   "t1": 55.2,
+   "sees": "the key reaches fresh wax and the voice opens its outline",
+   "hears": "Look. Point. Say it.",
+   "understands": "three steps",
+   "open_question": "how is the print?",
+   "new_info": "three steps",
+   "emotion": "focus",
+   "visual_aid": "the key reaches fresh wax and the voice opens its outline",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "three steps"
+  },
+  {
+   "t0": 55.2,
+   "t1": 57.15,
+   "sees": "the key lifts: the sharpest print of the film",
+   "hears": "One deep print. Now walk away.",
+   "understands": "one is enough",
+   "open_question": "can she leave?",
+   "new_info": "one is enough",
+   "emotion": "relief",
+   "visual_aid": "the key lifts: the sharpest print of the film",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "one is enough"
+  },
+  {
+   "t0": 57.15,
+   "t1": 59.37,
+   "sees": "the bolt shoots, her shadow leaves behind the glass, the line rises",
+   "hears": "Locked.",
+   "understands": "she does not look back",
+   "open_question": "",
+   "new_info": "she does not look back",
+   "emotion": "peace",
+   "visual_aid": "the bolt shoots, her shadow leaves behind the glass, the line rises",
+   "device": "our lock, wax and tunnel; her through the keyhole",
+   "exit_risk": "low",
+   "reward": "she does not look back"
+  }
+ ],
+ "payoff": {
+  "type": "action",
+  "answers_macroloop": "yes: many careless presses blur the print, one deliberate press keeps it",
+  "text": "Look. Point. Say it. One deep print. Now walk away."
+ },
+ "rewatch": {
+  "used": true,
+  "how": "the last frame, brass going dark around the bright keyhole, is where frame 0 starts"
+ },
+ "share_reason": "to send to the person who always turns the car around",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 14,
+   "verbal_hook": 14,
+   "curiosity": 13,
+   "universal_identification": 10,
+   "originality": 9,
+   "microhook_capacity": 8,
+   "payoff": 9,
+   "educational_depth": 5,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 4
+  },
+  "penalties": [],
+  "total": 91
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "A lock and a woman staring could look like an advert for locks in the first second.",
+   "change": "Frame 0 is now an X-ray with the bolt moving, not a pretty keyhole."
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "'Blurry' could be heard as 'wrong'; the finding is that answers stayed mostly right.",
+   "change": "The voice says 'mostly right' first and the print still reads as a key."
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "'28 studies' was the point where a cold reader left.",
+   "change": "That block was cut; the study lasts seven seconds."
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "The question alone is common on social media.",
+   "change": "The key, the stare and the bolt answer it in the picture before she says 'I think'."
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "Why pointing works was missing from the script.",
+   "change": "New line: that forces you to pay attention."
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "Six returns to the same keyhole may feel repeated.",
+   "change": "Each one changes: X-ray, stove, door closing, going through, nearer, bolt and shadow."
+  },
+  {
+   "role": "identity_editor",
+   "objection": "The first cut had almost no mint line, the signature of the channel.",
+   "change": "The line opens and closes the film and scans the print."
+  },
+  {
+   "role": "originality_editor",
+   "objection": "A memory fading like a photo is the usual picture.",
+   "change": "Five outlines of the same key that disagree with each other."
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "18-25 s, the study: kept to three seconds of real fire and one print that disagrees with itself"
+ ],
+ "gates": {
+  "01_originality": "pending",
+  "02_antiboredom": "pending",
+  "03_universal_curiosity": "pending",
+  "04_first_frame": "pending",
+  "05_first_second": "pending",
+  "06_immediate_clarity": "pending",
+  "07_researchable": "pending",
+  "08_scientific_verification": "pending",
+  "09_hook_matches_evidence": "pending",
+  "10_macroloop": "pending",
+  "11_microloops": "pending",
+  "12_second_by_second": "pending",
+  "13_no_redundancy": "pending",
+  "14_explanation_clarity": "pending",
+  "15_educational_depth": "pending",
+  "16_payoff": "pending",
+  "17_audiovisual": "pending",
+  "18_sound": "pending",
+  "19_sync": "pending",
+  "20_visual_originality": "pending",
+  "21_rights": "pending",
+  "22_technical": "pending",
+  "23_identity": "pending",
+  "24_final_editorial": "pending"
+ }
+}

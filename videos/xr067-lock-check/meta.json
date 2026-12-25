@@ -11,7 +11,7 @@
  "series": "X-Ray Everyday",
  "status": "hold",
  "hold_reason": "IN PRODUCTION 25/12 13:45 Cordoba (H14): script V2 closed (2 cold reads, 8/10), new voices recorded, own 3D worlds done (engine/wax: lock, wax, tunnel), whole film in film.py, first cut rendering. Others: take another topic.",
- "title": "",
+ "title": "You checked the lock TWICE. That's why you're not sure",
  "experiment": {
   "engine": "hyperframes",
   "universe": "X-Ray Everyday",
@@ -33,7 +33,21 @@
   "brand_line": "This is Stories X-Ray. Here's how to check only once.",
   "brand_line_family": "promesa",
   "brand_position": "pre_key",
-  "footage": true
+  "footage": true,
+  "duration_s": 59.37,
+  "hook_type": "question_aimed_at_viewer_from_inside_a_lock",
+  "technique": "One place, the inside of a lock: a real woman seen through the keyhole, a mint X-ray that shows the bolt move, a key that prints itself in wax (one press sharp, five presses five outlines that disagree, a key that never touches, one press on purpose) and a keyway that becomes a railway tunnel where 17 of 20 red lamps go out",
+  "opening": "xray_of_a_lock_with_a_real_woman_staring_through_the_keyhole",
+  "ending": "bolt_shoots_and_her_shadow_leaves_without_looking_back",
+  "subject": "object",
+  "caption_look": {
+   "line": "cascade",
+   "key": "flip",
+   "key2": "settle",
+   "big": "wipe",
+   "num": "growcount",
+   "exit": "up"
+  }
  },
  "sources": [
   {
@@ -61,5 +75,128 @@
    "url": "https://www.psychologytoday.com/intl/blog/mental-mishaps/201411/why-we-have-small-memory-failures-every-day"
   }
  ],
- "sensitive_review": "Everyday doubt, not a disorder: the voice never says the woman or the viewer has OCD; studies were mostly on healthy people. The fix is a habit tip, not therapy."
+ "sensitive_review": "Everyday doubt, not a disorder: the voice never says the woman or the viewer has OCD; studies were mostly on healthy people. The fix is a habit tip, not therapy.",
+ "thumb_time": 0.55,
+ "description": "Checking the door again feels like making sure. In the lab it does the opposite.\n\nPeople who checked a stove over and over still remembered it mostly right, but the memory got blurry and they trusted it less (28 studies agree).\n\nWhat helps is doing it once, on purpose: look, point, say it.\n\nhttps://research-portal.uu.nl/en/publications/repeated-checking-causes-memory-distrust/\nhttps://en.wikipedia.org/wiki/Pointing_and_calling\n\n#memory #psychology #habits",
+ "tags": [
+  "did I lock the door",
+  "did I leave the stove on",
+  "checking the door again",
+  "why checking makes you doubt",
+  "memory distrust",
+  "repeated checking study",
+  "pointing and calling",
+  "shisa kanko",
+  "autopilot habits",
+  "how memory works",
+  "X-Ray Everyday"
+ ],
+ "pinned_comment": "What do you always go back to check: the door, the stove, or the iron?",
+ "caption_instagram": "Confession time. How far from home were you the last time you turned around to check the door?\n\nThe annoying part: going back is what makes the memory fuzzy. Train drivers in Japan have a better trick, and you can steal it tonight.\n\nBe honest about the distance below 🔑\n\n#memory #psychology #habits #dailylife",
+ "human_angle": "A small daily shame nobody talks about, going back to the door, explained without calling anyone crazy: the doubt is what checking does to a normal memory. It ends with something you can do tonight.",
+ "promise_check": "0:00 the question; 0:06 'checking can make you LESS sure'; 0:18-0:25 the stove study; 0:31 why the first time leaves no print; 0:41-0:50 pointing and calling, almost 85 percent; 0:53 look, point, say it, once.",
+ "qa_words_ok": [],
+ "writing": {
+  "title_form": "MAYÚSCULA",
+  "desc_form": "contradicción primero, un dato, un consejo",
+  "desc_len": "corta",
+  "pinned_type": "pregunta"
+ },
+ "brand": {
+  "score": 93,
+  "x01": "none",
+  "narrator": "xr12",
+  "voices": {
+   "narrator": "xr12",
+   "kate": "xr2"
+  },
+  "palette": "dark brass and honey-coloured wax under one warm light; red and mint railway signals; mint X-ray",
+  "score_detail": {
+   "novelty": 4
+  }
+ },
+ "everyday": {
+  "concept": "Repeated checking keeps memory mostly accurate but lowers vividness, detail and confidence; habits done on autopilot leave a weak trace; one deliberate check (pointing and calling) fixes attention on it.",
+  "question": "Why does checking the door again make you less sure?",
+  "phenomenon": "Memory distrust from repeated checking",
+  "evidence": [
+   "https://scholarlypublications.universiteitleiden.nl/access/item%3A2949912/download",
+   "https://research-portal.uu.nl/en/publications/repeated-checking-causes-memory-distrust/",
+   "https://www.bps.org.uk/research-digest/how-anxious-checking-makes-us-doubt-our-memory"
+  ],
+  "closing_line": "Locked.",
+  "human_angle": "You are not losing your mind; you are wearing out one memory."
+ },
+ "seo": {
+  "keyword": "did I lock the door",
+  "playlist": "X-Ray Everyday: your brain vs everyday life",
+  "questions": [
+   {
+    "q": "Why can't I remember if I locked the door?",
+    "a": "Locking a door is a habit you do while thinking of something else, so the moment leaves a weak memory even though the door is locked."
+   },
+   {
+    "q": "Does checking the door again help?",
+    "a": "In lab studies, repeated checking left memory mostly accurate but less vivid and less trusted, so people ended up less sure, not more."
+   },
+   {
+    "q": "How do I stop checking the door?",
+    "a": "Do it once on purpose: look at the lock, point at it and say 'locked' out loud. Train drivers in Japan use the same idea, and in one railway test mistakes fell by almost 85 percent. If checking takes over your day, talk to a professional."
+   }
+  ],
+  "title_alts": [
+   "Did you lock the door? Don't check.",
+   "why checking the door makes you doubt it"
+  ]
+ },
+ "thumbnail": {
+  "time": 0.55,
+  "zoom": 1.0,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "protect": [
+   250,
+   420,
+   860,
+   1320
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "anton",
+  "tilt": 0,
+  "text_y": 1500,
+  "band": 0,
+  "lines": [
+   {
+    "text": "LOCKED?"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "DON'T CHECK",
+      "color": "#86E8DB"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "text": "LOCKED?"
+     }
+    ],
+    "font": "space-grotesk"
+   }
+  ],
+  "pick": 0,
+  "saturation": 1.05,
+  "contrast": 1.05,
+  "design_note": "Element: her real stare through the keyhole, the lock around it in X-ray"
+ }
 }

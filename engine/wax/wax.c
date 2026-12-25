@@ -75,7 +75,7 @@ static inline float hole2(float x,float y){float a=sqrtf(x*x+(y-1.05f)*(y-1.05f)
 static inline float smax(float a,float b,float k){return -smin(-a,-b,k);}
 static float plate(V p){float h=hole2(p.x,p.y);float a=smax(-h,fabsf(p.z+1.1f)-1.1f,.16f);float lip=smax(-(h-.02f),mx(h-.50f,fabsf(p.z)-.20f),.07f);float gr=fabsf(h-.86f)-.035f;return mx(smin(a,lip,.05f),-mx(gr,-(p.z+.05f)));}
 static float khk(V p){if(!HKK)return 9;float X=p.x,Y=p.y-KYO;float c=cosf(KA),s=sinf(KA);float lx=-(c*Y+s*X),lz=c*X-s*Y,ly=-(p.z-KZ)-5.6f;   // tip (local y=-5.6) at world z=KZ
- float bd=sqrtf(X*X+Y*Y)-2.7f;if(bd>.5f)return bd;return key_sdf(lx,ly,lz);}
+ float bd=sqrtf(X*X+Y*Y)-2.7f;if(bd>.5f)return bd;return mx(key_sdf(lx,ly,lz),mn(hole2(p.x,p.y),p.z+.30f));}   // turned, the bit is hidden inside the brass
 static inline float mapk(V p,int*w){float a=plate(p),b=khk(p);if(w)*w=b<a;return mn(a,b);}
 static V nk(V p){float e=.004f,b=mapk(p,0);return nrm(v(mapk(add(p,v(e,0,0)),0)-b,mapk(add(p,v(0,e,0)),0)-b,mapk(add(p,v(0,0,e)),0)-b));}
 static int trk(V o,V d,float tm,int st,float*T,int*w){float t=.01f;for(int k=0;k<st;k++){V p=add(o,mul(d,t));if(p.z<VZ)return 0;float e=mapk(p,w);if(e<.0018f){*T=t;return 1;}t+=e*.92f;if(t>tm)return 0;}*T=t;return 0;}
