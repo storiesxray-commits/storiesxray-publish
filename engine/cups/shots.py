@@ -17,17 +17,17 @@ _S={}
 def sc(k,f):
     if k not in _S:_S[k]=f()
     return _S[k]
-KC=((0,.262,-.185),(0,.062,.12),62.)      # frame 0 = last frame
+KC=((0,.232,-.145),(0,.058,.118),62.)      # frame 0 = last frame
 def table(t,cam,pic=None,pk=1.,glow=0.,wob=1.,st=1.,F={},stt=0.,shade=1.,sh=.20):
     if 'a' not in F: F['a']=film(sc('kr',lambda:kitchen('room')));F['b']=film(sc('kg',lambda:kitchen('glow')),hs=2)
     c=F['a'](cam,extra=picture(cam,W,H,pic,t,pk,wob=wob) if pic is not None and pk>0 else None)*shade
     if glow>.004: 
-        g=F['b'](cam); P,_=F['b'].center(cam,W,H); on=(np.abs(P[...,1]-LV)<6e-4)&(np.hypot(P[...,0],P[...,2])<R_-.003); on=cv2.GaussianBlur(on.astype('f4'),(0,0),1.2)[...,None]; c=c+g*glow*(1-on*(.90 if pic is not None else .55))
+        g=F['b'](cam); P,_=F['b'].center(cam,W,H); on=(np.abs(P[...,1]-LV)<6e-4)&(np.hypot(P[...,0],P[...,2])<R_-.003); on=cv2.GaussianBlur(on.astype('f4'),(0,0),1.2)[...,None]; c=c+g*glow*(1-on*(.90 if pic is not None else .84))
     return steam(c,cam,W,H,t+stt,k=st,hgt=sh) if st>0 else c
 def s01(t,d=2.1):
-    P=sc('p1',lambda:Pic('face.npz',.74,t0=.5,look=(1.45,1.10,.74))); k=io(.9,2.25,t); cam=(mix(KC[0],(0,.200,-.060),k),mix(KC[1],(0,LV,.012),k),62-12*k); return fin(table(t,cam,P,1.0,.13+.10*k,wob=.8+.6*k,st=.9*(1-.8*k)),1.15)
+    P=sc('p1',lambda:Pic('face01.npz',.78,t0=0.,look=(1.45,1.10,.74))); k=io(.9,2.25,t); cam=(mix(KC[0],(0,.200,-.060),k),mix(KC[1],(0,LV,.012),k),62-12*k); return fin(table(t,cam,P,1.0,.13+.10*k,wob=.8+.6*k,st=.9*(1-.8*k)),1.15)
 def s39(t,d=2.2):
-    k=io(0,2.6,t); g=.55+.06*np.sin(t*2.1); return fin(table(t,(mix((0,.255,-.165),KC[0],k),KC[1],62.),None,0,g,st=1.,stt=30,F=_PL),1.15)
+    k=io(0,2.6,t); g=.80+.06*np.sin(t*2.1); return fin(table(t,(mix((0,.255,-.165),KC[0],k),KC[1],62.),None,0,g,st=1.,stt=30,F=_PL),1.15)
 _PL={}
 def s39film():
     for n,k in(('a','room'),('b','glow')): 
@@ -40,6 +40,7 @@ def s27(t,d=2.35):
 KD=((.0,.245,-.150),(0,.055,.075),58.)
 def bare(): return kitchen('room',cup=False,extra=lambda S:wet(S))
 def wet(S):
+    S.add(soft((.06,.62,.52),(0,0,0),.07,.07,(9.,6.3,3.8)))   # what the wet ring shines with
     a=np.linspace(0,2*np.pi,97); r=np.random.default_rng(4); w=1+.10*np.interp(a,np.linspace(0,2*np.pi,9),np.r_[r.uniform(-1,1,8),0]*np.r_[0,np.ones(7),0]); V=np.concatenate([np.stack([(.0318+(q-.0318)*w)*np.cos(a),np.full(97,h),(.0318+(q-.0318)*w)*np.sin(a)],1) for q,h in((.0282,.0002),(.0300,.0012),(.0336,.0013),(.0356,.0002))]); F=np.array([f for k in range(3) for i in range(96) for f in((k*97+i,k*97+i+1,k*97+97+i),(k*97+i+1,k*97+98+i,k*97+97+i))]); S.add(mesh(V,F,None,two({'type':'roughplastic','diffuse_reflectance':{'type':'rgb','value':[.050,.020,.009]},'alpha':.04})))
 _xr={}
 def flipP(p): p.v=p.v[:,:,::-1].copy();p.al=p.al[:,:,::-1].copy();p.c=p.c.copy();p.c[:,0]=p.v.shape[2]-1-p.c[:,0];return p
@@ -53,7 +54,7 @@ def ring_room(cam):
     return _R['f'](cam)
 def s31(t,d=3.0):   # s31 + s31b in one take: outline, Dad, gone, ring. words: Dad .15, not 1.63, remember 1.94
     cam=(mix((.0,.270,-.185),KD[0],io(0,3,t)),KD[1],KD[2]); P=sc('p31',lambda:flipP(Pic('face.npz',.74,look=(1.45,1.10,.74),t0=.95))); sol=ss(.10,.42,t); c=ring_room(cam); 
-    full=table(t,cam,P,1.0*sol*(1-ss(1.45,1.85,t)),.16*sol*(1-ss(1.45,1.95,t)),st=0); e=dis(1.75,2.55,t,cam); o=outline(cam,sc('kr',lambda:kitchen('room')),lambda p:(p.y>.0005)&(p.y<.10)&(dr.sqrt(p.x*p.x+p.z*p.z)<.09)); a=(sol*e)[...,None] if np.ndim(e) else sol; c=c*(1-a)+full*a+o*.9*(1-sol)
+    full=table(t,cam,P,1.0*sol*(1-ss(1.45,1.85,t)),.16*sol*(1-ss(1.45,1.95,t)),st=0); e=dis(1.75,2.55,t,cam); o=outline(cam,sc('kr',lambda:kitchen('room')),lambda p:(p.y>.0005)&(p.y<.10)&(dr.sqrt(p.x*p.x+p.z*p.z)<.09)); a=(sol*e*(1-ss(2.25,2.6,t)))[...,None] if np.ndim(e) else sol; c=c*(1-a)+full*a+o*.9*(1-sol)
     ed=np.clip(1-np.abs(e-.5)*2.6,0,1)*(1 if 1.72<t<2.7 else 0); y=proj(cam,np.array([[0,.05,0]]),W,H); m=outline_mask(cam); c=c+cv2.GaussianBlur((ed*m).astype('f4'),(0,0),5)[...,None]*np.array([.9,.80,.66])*.35
     c=steam(c,cam,W,H,t,k=.7*sol*(1-ss(1.6,2.,t))+1.9*ss(1.8,2.2,t)*(1-ss(2.3,3.1,t)),hgt=.24); return fin(c,1.15)
 _om={}

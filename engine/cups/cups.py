@@ -45,7 +45,7 @@ def kitchen(kind,cup=True,extra=None):   # kind: room | glow
     S.put(CH,(0.03,-.74,.80),ry=CA,sc=1.0)
     if extra: extra(S)
     if cup: cups(S,[(0,0)],[-.55],glow=None if kind=='room' else 3.)
-    if kind=='room': lampshade(S,(.10,.66,.46),e=330.); S.add(soft((-2.2,.8,-.2),(0,0,.3),.5,.7,(.55,.80,1.35)));S.add(soft((.4,1.1,-1.8),(0,0,0),.9,.5,(.50,.40,.30)))
+    if kind=='room': lampshade(S,(.40,.60,.26),e=330.); S.add(soft((-2.2,.8,-.2),(0,0,.3),.5,.7,(.55,.80,1.35)));S.add(soft((-.62,.85,.30),(0,-.05,.85),.10,.10,(26.,17.,10.)));S.add(soft((.4,1.1,-1.8),(0,0,0),.9,.5,(.50,.40,.30)))
     return S.build()
 
 class Pic:

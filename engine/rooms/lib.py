@@ -148,6 +148,7 @@ def basis(cam):
 def proj(cam,P,W,H):
     e,r,u,w,t=basis(cam);d=P-e;z=np.maximum(d@w,1e-6);return ((d@r)/z/(t*W/H)+1)*W/2-.5,(1-(d@u)/z/t)*H/2-.5,d@w
 class Film:
+    tol=1.   # scale of the world for the "same surface" tests: 1 = a room, ~.35 = a cup
     """light at low resolution (path traced, reused from frame to frame, denoised) x surface at full resolution"""
     def __init__(s,S,W=1080,H=1920,div=2,spp=4,hs=4,depth=4,amin=.07,clampv=14.,warm=12):
         s.warm=warm
@@ -173,24 +174,24 @@ class Film:
         P,nc=s.center(cam,w,h);A=e;N=np.full((h,w),s.warm,'f4')
         if s.p is not None:
             pc,pP,pA,pN=s.p;x,y,z=proj(pc,P.reshape(-1,3),w,h);x=x.reshape(h,w).astype('f4');y=y.reshape(h,w).astype('f4')
-            q=cv2.remap(pP,x,y,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=(1e5,1e5,1e5));d=np.linalg.norm(P-np.array(cam[0],'f4'),axis=-1);good=(np.linalg.norm(q-P,axis=-1)<.012*d+.004)&(z.reshape(h,w)>0)
+            q=cv2.remap(pP,x,y,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=(1e5,1e5,1e5));d=np.linalg.norm(P-np.array(cam[0],'f4'),axis=-1);good=(np.linalg.norm(q-P,axis=-1)<(.012*d+.004)*s.tol)&(z.reshape(h,w)>0)
             good|=(P[...,0]>5e3)&(q[...,0]>5e3)&(q[...,0]<5e4)
             n=np.where(good,cv2.remap(pN,x,y,cv2.INTER_NEAREST),0);pa=cv2.remap(pA,x,y,cv2.INTER_CUBIC);k_=np.ones((2,2),np.uint8);x0,y0=np.floor(x),np.floor(y);f_=lambda q:cv2.remap(q,x0,y0,cv2.INTER_NEAREST);pa=np.clip(pa,f_(cv2.erode(pA,k_,anchor=(0,0))),f_(cv2.dilate(pA,k_,anchor=(0,0))))   # never past its four neighbours: no halo builds up
             if key:
-                lo=cv2.blur(e,(9,9));dv=cv2.sqrt(cv2.blur((e-lo)**2,(9,9)));pa=np.clip(pa,lo-2.2*dv-.03*lo,lo+2.2*dv+.03*lo)
+                lo=cv2.blur(e,(9,9));dv=cv2.sqrt(np.maximum(cv2.blur((e-lo)**2,(9,9)),0));pa=np.clip(pa,lo-2.2*dv-.03*lo,lo+2.2*dv+.03*lo)
                 a=np.maximum(1/(n+1),s.amin)[...,None];A=np.where(good[...,None],pa*(1-a)+e*a,e).astype('f4');N=(n+1).astype('f4')
             else: # no new light this frame: carry it along the surfaces, close the small openings from their neighbours on the same plane
                 g=good.astype('f4');A=pa*g[...,None];cp=(P*nc).sum(-1)
                 acc_=np.zeros_like(A);wt=np.zeros((h,w),'f4')
                 for dx,dy in [(i*r,j*r) for r in(1,2,4,8,16) for i in(-1,0,1) for j in(-1,0,1) if i or j]:
-                    M=np.float32([[1,0,dx],[0,1,dy]]);sh=lambda q:cv2.warpAffine(q,M,(w,h));gg=sh(g);nn=(sh(nc)*nc).sum(-1);pl=np.abs((sh(P)*nc).sum(-1)-cp);ww=gg*(np.exp(-(pl/(.01*d+.004))**2)*np.clip(nn,0,1)**4+1e-4)/(dx*dx+dy*dy);acc_+=sh(A)*ww[...,None];wt+=ww
+                    M=np.float32([[1,0,dx],[0,1,dy]]);sh=lambda q:cv2.warpAffine(q,M,(w,h));gg=sh(g);nn=(sh(nc)*nc).sum(-1);pl=np.abs((sh(P)*nc).sum(-1)-cp);ww=gg*(np.exp(-(pl/((.01*d+.004)*s.tol))**2)*np.clip(nn,0,1)**4+1e-4)/(dx*dx+dy*dy);acc_+=sh(A)*ww[...,None];wt+=ww
                 A=np.where(good[...,None],pa,acc_/np.maximum(wt,1e-9)[...,None]).astype('f4');N=np.where(good,n,1).astype('f4')
         A[P[...,0]>5e3]=np.asarray(getattr(S,'sky',(0,0,0)),'f4');s.p=(cam,P,A,N);D=A
         # full resolution surface
         sc=S.sc;W,H,k=s.W,s.H,s.hs;ray,sm,i=rays(full,W,H,k,7);si=sc.ray_intersect(ray);ok=si.is_valid();ft=si.bsdf().eval_features(si,ok);al=dr.select(ok,ft.diffuse_albedo+ft.specular_reflectance,1);em=si.emitter(sc).eval(si,ok);al=dr.select(dr.max(em)>0,1,dr.maximum(al,.02))
         sx=(((mi.Float(i%W)+.5)*2/W-1)/OV+1)*w/2-.5;sy=(((mi.Float(i//W)+.5)*2/H-1)/OV+1)*h/2-.5;x0=dr.floor(sx);y0=dr.floor(sy);fx,fy=sx-x0,sy-y0
         b=lambda q:mi.Float(np.ascontiguousarray(q,dtype='f4').ravel());Db,Pb,Nb=b(D),b(P),b(nc);Rb=b(R) if R is not None else None
-        ac=mi.Color3f(0);wt=mi.Float(0);rr=mi.Color3f(0);tol=.006*si.t+.002
+        ac=mi.Color3f(0);wt=mi.Float(0);rr=mi.Color3f(0);tol=(.006*si.t+.002)*s.tol
         for dx in range(-1,3):
             for dy in range(-1,3):
                 ix=mi.UInt32(dr.clip(x0+dx,0,w-1));iy=mi.UInt32(dr.clip(y0+dy,0,h-1));j=iy*w+ix;q=dr.gather(mi.Point3f,Pb,j);n=dr.gather(mi.Vector3f,Nb,j)
