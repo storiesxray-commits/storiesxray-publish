@@ -2,35 +2,81 @@
  "lang": "en-us",
  "tone": "story",
  "voice": "xr1",
- "seed": 6601,
+ "seed": 6631,
  "sentences": [
-  ["Best day of your life.", 0.35],
-  ["So why are you crying?", 0.4],
-  ["[laughs] I'm not sad! I swear!", 0.35, "mia"],
-  ["You're probably telling the truth.", 0.35],
-  ["People were asked to remember a happy moment that made them cry. They felt very happy. And hardly sad at all.", 0.45],
-  ["Then why does my face look heartbroken?", 0.35, "mia"],
-  ["Because big joy can come out two ways. Some people yell. Some people cry.", 0.45],
-  ["But it's the same joy?", 0.35, "mia"],
-  ["Same joy. Maybe a different message.", 0.4],
-  ["To test that, researchers showed two photos of tennis players, right after real wins.", 0.4],
-  ["One is roaring. The other looks like he's about to cry.", 0.45],
-  ["One group was told: this player wanted to keep GOING. Which photo is it?", 0.35],
-  ["93 percent picked the roar.", 0.45],
-  ["Another group was told: this player wanted to stop, and be still. Which photo now?", 0.35],
-  ["The one about to cry?", 0.35, "mia"],
-  ["This is Stories X-Ray, where we look inside the moment.", 0.35],
-  ["Yes, the sad face. 91 percent picked it.", 0.5],
-  ["So the yell says, keep going. The tears may say, wait. Let me stay here.", 0.45],
-  ["Okay. That's me every time my family comes home.", 0.35, "mia"],
-  ["And coming home has another clue. You hug them, and you're happy. But you also feel how much you missed them.", 0.45],
-  ["So it IS a little sad?", 0.35, "mia"],
-  ["Some scientists think happy tears hide a little sadness. Others don't.", 0.45],
-  ["But if someone cries on their best day, you may not need to ask what's wrong.", 0.4],
-  ["They might just want the moment to stay. [pause]", 0.1]
+  [
+   "Best morning of her life. So why is she crying?",
+   0.4
+  ],
+  [
+   "Her daughter decorated the room while she slept. Then, breakfast in bed.",
+   0.35
+  ],
+  [
+   "[laughs softly] I'm fine! I'm just... happy!",
+   0.35,
+   "mom"
+  ],
+  [
+   "She is. Happy tears and sad tears come from the same place. A tiny gland, above each eye.",
+   0.4
+  ],
+  [
+   "Okay. But why would JOY make me cry?",
+   0.35,
+   "mom"
+  ],
+  [
+   "This is Stories X-Ray. Let's look inside.",
+   0.4
+  ],
+  [
+   "Here's a clue. Two photos of the same tennis player, right after big wins.",
+   0.35
+  ],
+  [
+   "In one, he's roaring. In the other, he looks sad.",
+   0.45
+  ],
+  [
+   "Researchers told some people: in this moment, he wanted to GO. Which photo is it?",
+   0.35
+  ],
+  [
+   "93 percent picked the roar.",
+   0.45
+  ],
+  [
+   "They told others: in this moment, he wanted to pause. To stop, and be still.",
+   0.5
+  ],
+  [
+   "91 percent picked the sad face.",
+   0.45
+  ],
+  [
+   "So the sad face means... pause?",
+   0.4,
+   "mom"
+  ],
+  [
+   "Maybe that's what happy tears are saying. Not: I'm sad.",
+   0.4
+  ],
+  [
+   "[softly] Pause. Let me stay here.",
+   0.5
+  ],
+  [
+   "[softly, voice breaking] Then don't let go. [pause]",
+   0.1,
+   "mom"
+  ]
  ],
- "cast": {"mia": "xr7"},
+ "cast": {
+  "mom": "xr9"
+ },
  "max_gap": 0.35,
- "max_pause": 0.45,
+ "max_pause": 0.5,
  "tempo": 1.0
 }
