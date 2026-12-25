@@ -1,17 +1,17 @@
 """STORY GATE (owner 25/12/2026: "muchos no tienen relación uno de otro, muchos no cuentan bien el tema... solo los videos de bancos máximo 30 %, todo lo otro lo tenés que desarrollar vos").
 Two halves:
-  PLAN  (part of director.py, xr065+): PLAIN bank footage max 35 % of the running time (owner 25/12 10:25, last word: "solo plano video sin ninguna animación nuestra... máximo entre 30 a 35 %; si tiene radiografía ya es otra cosa"); real people or places, plain or with our animation on them, at least 30 %, each take there to support something, one visual idea that grows, a reason for every shot, an opening where picture, first words, music and effect are designed together (it may be a bank take if it is perfect).
+  PLAN  (part of director.py, xr065+): PLAIN bank footage max 28 % of the running time (owner 25/12 10:30, last word: "video plano máximo 28 %"; what is plain, 10:25: "solo plano video sin ninguna animación nuestra... máximo entre 30 a 35 %; si tiene radiografía ya es otra cosa"); real people or places, plain or with our animation on them, at least 30 %, each take there to support something, one visual idea that grows, a reason for every shot, an opening where picture, first words, music and effect are designed together (it may be a bank take if it is perfect).
   FILM  (part of qa.py, xr065+): somebody who has read nothing watches the exported file, tells the topic back and judges every shot. videos/<id>/story.json, tied to the SHA-256 of that exact file.
   python3 tools/story.py bank <id>       # measured bank share, shot by shot
   python3 tools/story.py plan <id>       # exit 2 until the plan passes
   python3 tools/story.py blind <id>      # brief for the blind viewer (an agent that must NOT read the repo)
   python3 tools/story.py template <id>   # videos/<id>/story.json, one entry per shot
   python3 tools/story.py film <id>       # exit 2 until the film passes
-"real" = a bank take with nothing of ours moving in it (colour, grain, captions and the logo do not count): this is what the 35 % limits. "augmented" = our X-ray or animation acts on the take: not plain.
+"real" = a bank take with nothing of ours moving in it (colour, grain, captions and the logo do not count): this is what the 28 % limits. "augmented" = our X-ray or animation acts on the take: not plain.
 "ours" with a bank take filling >= 25 % of the picture ("bank_area": 0-1) counts as real presence, never as plain."""
 import hashlib, json, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-FROM, MIN_REAL, MAX_PLAIN, MIN_OURS, MIN_SHOT, MIN_TELL, AREA = 65, 30.0, 35.0, 45.0, 7, 9, .25
+FROM, MIN_REAL, MAX_PLAIN, MIN_OURS, MIN_SHOT, MIN_TELL, AREA = 65, 30.0, 28.0, 45.0, 7, 9, .25
 ROLES = {"opens_question", "shows_cause", "shows_proof", "shows_consequence", "answers", "feeling", "brand"}
 OPENING = ("picture", "first_words", "music", "effect", "together", "next_2_seconds")
 MAX_SOUND_AT, MIN_OPEN_DB = .3, 0.0   # s until the first sound; the first 1.5 s are at least as strong as the whole video on average

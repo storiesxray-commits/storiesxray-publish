@@ -85,7 +85,7 @@ def check(vid):
     al = sum(sec.values()); r = 100 * sec["real"] / al
     import story
     if not story.applies(vid) and r > story.MAX_PLAIN + .05: e.append(f"too_much_plain_footage_{r:.0f}%(max {story.MAX_PLAIN:.0f})")
-    if story.applies(vid): e += story.plan(vid, d)   # plain bank footage max 35 %, one idea that grows, every shot with a reason (owner 25/12/2026)
+    if story.applies(vid): e += story.plan(vid, d)   # plain bank footage max 28 %, one idea that grows, every shot with a reason (owner 25/12/2026)
     elif sec["real"] + sec["augmented"] <= 0: e.append("no_real_scene")
     return e
 
