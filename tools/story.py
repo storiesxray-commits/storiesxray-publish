@@ -11,7 +11,7 @@ Two halves:
 "ours" with a bank take filling >= 25 % of the picture ("bank_area": 0-1) counts as real presence, never as plain."""
 import hashlib, json, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-FROM, MIN_REAL, MAX_PLAIN, MIN_OURS, MIN_SHOT, MIN_TELL, AREA = 65, 30.0, 28.0, 45.0, 7, 9, .25
+FROM, MIN_REAL, MAX_PLAIN, MIN_OURS, MIN_SHOT, MIN_TELL, AREA = 65, 30.0, 28.0, 50.0, 7, 9, .25
 ROLES = {"opens_question", "shows_cause", "shows_proof", "shows_consequence", "answers", "feeling", "brand"}
 OPENING = ("picture", "first_words", "music", "effect", "together", "next_2_seconds")
 MAX_SOUND_AT, MIN_OPEN_DB = .3, 0.0   # s until the first sound; the first 1.5 s are at least as strong as the whole video on average
@@ -32,7 +32,7 @@ def plan(v, d=None):
     if not S: return ["story_shots_missing"]
     p, b = plain(S), bank(S)
     if p > MAX_PLAIN + .05: e.append(f"plain_bank_footage_{p:.0f}%_of_the_video(max {MAX_PLAIN:.0f})")
-    o = share(S, "ours")   # owner 25/12 10:29: "45 % mínimo del video hecho enteramente por nosotros, sin contar los que llevan radiografía"
+    o = share(S, "ours")   # owner 25/12 10:32: "enteramente nuestro mínimo 50 %"; takes with our X-ray do not count (10:29)
     if o < MIN_OURS - .05: e.append(f"entirely_ours_{o:.0f}%_of_the_video(min {MIN_OURS:.0f}, takes with our X-ray do not count)")
     if b < MIN_REAL - .05: e.append(f"real_presence_{b:.0f}%_of_the_video(min {MIN_REAL:.0f}, plain + with our animation)")
     for s in S:
