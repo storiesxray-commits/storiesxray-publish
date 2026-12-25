@@ -14,3 +14,9 @@ a-daughter-decorates-her-moms-room-with-balloons-xbh5flszqh · daughter-preparin
 - Lectura en frío hecha: se sacó la segunda idea y el logo dejó de partir el experimento. Idea madre: **lágrimas = botón de pausa** (pausa en "crying?", rebobinar a la noche anterior, pausa en "be still", pausa y play al final).
 - El guion de arriba es el borrador; vale `script.json`. Era el mismo jugador en las dos fotos (Aragón y Bargh 2017, estudio 6).
 - `v3cut.py` = primer corte completo a 30 cps, con `sound.py` nuevo. FALTA para la versión final: 60 cps reales, radiografía con más detalle, corazones y fotos con más materia, subtítulos del canal, prueba de apertura, `joins.json`, `treatment.json`, `footage.json`, `xr3.json`, `meta.json` y miniatura nuevos, `qa.py` y revisor. Los archivos de V1 y V2 no se usan.
+
+## Versión de alta calidad, 25/12 tarde (`publish/xr066-happy-tears/video.mp4`, 1080x1920, 60 cps, 67,9 s, 88 MB, EN HOLD)
+- Radiografía: `engine/head` + `xeye.py` (anatomía 3D encajada en la cara real, entra por el ojo hasta la glándula y vuelve). Experimento: `engine/bed` + `xbed.py` (68 de 73 y 67 de 74 corazones, forman play y pausa, el tiempo se congela en el aire). Pausa final: `xhang.py`. Armado: `v3final.py` (importa `v3cut.py`). Sonido: `sound.py`.
+- Rehacer: compilar los dos motores, `lm.json` (468 puntos de la cara con mediapipe, cuadro 1,0 s de la toma mom-getting-breakfast), xeye, xbed, xhang, `v3final.py --part 0 2` y `--part 1 2`, codificar en 2 pasadas.
+- Medido: sin saltos fuera de los cortes, ningún tramo quieto > 0,5 s, -14,9 LUFS.
+- FALTA antes de programar: **video plano de banco ~35 % (24 s); el límite del dueño es 26 %**: sumar animación nuestra en 4,25-9,72 y 58,75-63,35. Prueba de apertura con revisor independiente, `joins.json`, `treatment.json`, `footage.json` (9 tomas Coverr de la misma serie), `xr3.json`, `meta.json`, miniatura, `qa.py`.

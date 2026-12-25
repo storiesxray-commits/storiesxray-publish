@@ -85,7 +85,7 @@ def table(t):                                                     # the experime
 stg=None
 def sting(t):
     global stg
-    if stg is None: subprocess.run(['ffmpeg','-v','error','-y','-c:v','libvpx-vp9','-i',R+'/engine/sting3/sting_C.webm','-vf','fps=30,format=bgra',f'{W0}/fam/st_%03d.png']); stg=sorted(x for x in os.listdir(f'{W0}/fam') if x.startswith('st_'))
+    if stg is None: subprocess.run(['ffmpeg','-v','error','-y','-c:v','libvpx-vp9','-i',R+'/engine/sting3/sting_C.webm','-vf','fps=60,format=bgra',f'{W0}/fam/st_%03d.png']); stg=sorted(x for x in os.listdir(f'{W0}/fam') if x.startswith('st_'))
     u=(t-23.95)/3.25; g=fit(raw('b',6+u*2),960,560,1.15+.1*u,lut(1.2)); k=sm(23.95,24.4,t)*(1-sm(26.8,27.2,t)); q=cv2.GaussianBlur(cv2.resize(g,(270,480)),(0,0),5); g=cv2.addWeighted(g,1-k*.9,cv2.resize(q,(W,H)),k*.9*.72,0); im=cv2.imread(f'{W0}/fam/'+stg[min(len(stg)-1,max(0,int(u*len(stg))))],-1); a=im[...,3:].astype(np.float32)/255; return np.uint8(g*(1-a)+im[...,:3]*a)
 def xray(t):                                                      # inside: one small gland above each eye, two wires, the same drop
     f=raw('m',1.0); k=sm(12.95,14.6,t); z=1.12+1.22*k+.012*max(0,t-14.6); cx,cy=820+68*k,430-190*k; g=fit(f,cx,cy,z,lut(1.25)); h=1080/z; cy=min(max(cy,h/2),1080-h/2); s=H/h; pt=lambda x,y:(W/2+(x-cx)*s,H/2+(y-cy)*s)
@@ -110,12 +110,12 @@ def frame(t):
         return icon(np.uint8(m/7*np.float32([1.06,1.02,.95])).clip(0,255),'rew',540,700,120,1-sm(4.1,4.25,t))
     if t<7.0: return fit(raw('d',2.6+(t-4.25)),1130-10*(t-4),500,1.12+.03*(t-4),lut(2.3,.95))
     if t<9.72: return fit(raw('b',.9+(t-7.0)*1.0),1010+150*sm(7.2,9.2,t),560,1.02,lut(1.22))
-    if t<12.7: return fit(raw('m',.62+(t-9.72)*.128),770+50*sm(10,12.5,t),430,1.12,lut(1.25))
+    if t<12.7: return fit(raw('m',.62+(t-9.72)*.11764),770+50*sm(10,12.5,t),430,1.12,lut(1.25))
     if t<19.55: return xray(t)
     if t<23.95: return fit(raw('p',12.7+(t-19.55)),1165+45*sm(20,23,t),500,1.0+.05*sm(20.5,23.5,t),lut(1.2))
     if t<27.2: return sting(t)
     if t<55.4: return table(t)
-    if t<58.75: return fit(raw('m',13.55+(t-55.4)*.95),950,470,1.12,lut(1.25))
+    if t<58.75: return fit(raw('m',14.35+(t-55.4)*.95),950,440,1.12,lut(1.25))
     if t<63.35: return fit(raw('h',2.7+(t-58.75)),960-15*(t-58.75),540,1.05+.02*(t-58.75),lut(1.3))
     if t<65.6:                                                    # Pause. Let me stay here.
         u=t-63.35; k=sm(63.35,63.55,t); g=fit(raw('h',7.3),891-10*u,540-10*u,1.142+.07*u,lut(1.3)); g=cold(g,k); P=[(120+840*((j*.618)%1),160+1500*((j*.377+.13)%1)-14*u,.6+1.6*((j*.271)%1)) for j in range(26)]; P=[p for p in P if not(230<p[0]<950 and 560<p[1]<1300)]; g=hearts(g,P,np.full(26,20)*k+.1,np.linspace(-.6,.6,26)); return icon(g,'pause',540,330,92,k*(1-sm(65.3,65.55,t)))

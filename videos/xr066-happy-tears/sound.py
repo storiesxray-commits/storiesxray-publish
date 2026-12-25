@@ -1,5 +1,5 @@
 # xr066 V3: one bedroom. Pause, rewind and play are heard: a soft tape stop, a rewind flutter, a click. Paper hearts for the votes.
-MUSIC.update(tension_start=27.0, tension_len=25.0, resolve=58.8, dip=50.4, dip_w=1.8, gain=1.35, sfx_duck=1.0, sting_gain=.62, motif=dict(start=0.0, bpm=60, minor=[220.0, 329.63, 440.0, 392.0, 329.63, 261.63], major=[220.0, 329.63, 440.0, 554.37, 440.0, 329.63], gain=.13))
+MUSIC.update(tension_start=27.0, tension_len=25.0, resolve=58.8, dip=50.9, dip_w=1.8, gain=1.35, sfx_duck=1.0, sting_gain=.62, motif=dict(start=0.0, bpm=60, minor=[220.0, 329.63, 440.0, 392.0, 329.63, 261.63], major=[220.0, 329.63, 440.0, 554.37, 440.0, 329.63], gain=.13))
 _put = put
 def put(x, at, g=.01, *a, **k): return _put(x, at, g * 1.35, *a, **k)
 def cloth(d=.4): t = t_(d); return bp(rng.standard_normal(len(t)), 450, 3200) * np.sin(np.pi * t / d) ** 2 * (.65 + .35 * np.sin(2 * np.pi * 7 * t))
@@ -22,16 +22,19 @@ def paper(): return bp(rng.standard_normal(int(SR * .05)), 1500, 6500) * np.exp(
 put(room(2.9), 0, .010); put(cloth(.7), .02, .030); put(cloth(.5), 1.5, .018); put(airin(.5), 2.2, .010)
 put(stop_(.5), 2.9, .045); put(click(500, .04), 2.92, .030); put(rew_(.75), 3.5, .022)
 put(room(2.8), 4.25, .008); put(cloth(.4), 4.6, .014); put(garden(2.7), 7.0, .010); put(clink(), 7.6, .016); put(clink(), 8.7, .014); put(thump(150, .12), 9.0, .04); put(clink(), 10.2, .012); put(cloth(.4), 10.6, .014)
-put(stop_(.4), 12.9, .030); put(scan(1.1), 13.3, .020); put(gold(1.2), 14.0, .014); put(bluen(1.2), 15.0, .005); put(gold(2.0), 16.1, .020)
-for k in range(3): put(drip(900 - 90 * k), 17.6 + .75 * k, .020)
+put(stop_(.4), 12.9, .030); put(scan(.9), 12.98, .026); put(gold(1.0), 14.05, .014); put(bluen(1.0), 15.1, .006); put(whoosh(1.5), 14.9, .018); put(gold(2.0), 16.15, .024)   # the scan falls, the camera goes in, both lights meet
+for k in range(7): put(drip(960 - 70 * (k % 5)), 17.0 + .27 * k, .013 + .004 * (k % 2), pan=.4 * np.sin(k * 2.3))
+put(whoosh(1.2), 17.9, .018)
 put(garden(4.2), 19.6, .010); put(cloth(.4), 19.7, .016)
 put(whoosh(.4), 28.6, .012); put(paper(), 29.1, .06); put(thump(170, .08), 29.12, .05); put(whoosh(.4), 29.3, .012); put(paper(), 29.8, .06); put(thump(160, .08), 29.82, .05)
 for a, n in ((37.9, 40), (46.4, 40)): [put(paper(), a + 1.6 * rng.random() + .3, .012 + .012 * rng.random(), pan=.6 * np.sin(k * 2.1)) for k in range(n)]
-put(click(640, .04), 41.5, .035)
-for k in range(26): put(paper(), 41.5 + .034 * k, .014, pan=.5 * np.sin(k * 1.7))
-put(whoosh(.9), 43.6, .018, pan=-.3); [put(paper(), 44.1 + 1.0 * rng.random(), .016, pan=-.4) for k in range(34)]; put(gold(1.0), 44.6, .010)
-put(stop_(.6), 49.25, .045); put(click(500, .04), 49.3, .030)
-put(whoosh(.9), 52.2, .018, pan=.3); [put(paper(), 52.7 + 1.0 * rng.random(), .016, pan=.4) for k in range(34)]; put(gold(1.4), 53.3, .014)
+for a in (40.3, 48.05):                                             # the hearts run together into the sign
+    [put(paper(), a + 1.05 * rng.random(), .013, pan=.6 * np.sin(k * 1.9)) for k in range(34)]; put(whoosh(.9), a + .15, .012)
+put(click(640, .04), 41.46, .045); put(thump(150, .10), 41.46, .05)
+for k in range(15): put(paper(), 41.8 + .12 * k, .016, pan=.5 * np.sin(k * 1.7))
+put(whoosh(.9), 43.5, .020, pan=-.3); [put(paper(), 44.0 + .8 * rng.random(), .016, pan=-.4) for k in range(34)]; put(gold(1.0), 44.5, .012); put(whoosh(.6), 45.45, .014, pan=-.6)
+put(stop_(.5), 49.25, .045); put(click(500, .04), 49.3, .040); put(whoosh(.8), 50.0, .014); put(stop_(.9), 50.45, .040)          # and time stops in the air
+put(whoosh(.9), 52.1, .020, pan=.3); [put(paper(), 52.6 + .8 * rng.random(), .016, pan=.4) for k in range(34)]; put(gold(1.4), 53.2, .016)
 put(room(3.2), 55.4, .008); put(clink(), 56.0, .010); put(room(4.4), 58.8, .008); put(cloth(.7), 59.2, .018); put(gold(2.4), 59.9, .014); put(cloth(.5), 61.6, .014)
 put(stop_(.6), 63.38, .045); put(click(500, .04), 63.4, .030)
 put(click(640, .04), 65.55, .035); put(room(2.2), 65.6, .010); put(cloth(.8), 65.7, .026); put(gold(2.0), 65.6, .020); [put(paper(), 66.2 + 1.2 * rng.random(), .012, pan=.5 * np.sin(k)) for k in range(14)]

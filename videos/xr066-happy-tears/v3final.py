@@ -25,7 +25,7 @@ def seq(d,e,t,first,last,c={}):
     if m[i] is None or m[j] is None: raise SystemExit(f'missing {d} {i}')
     return m[i],m[j],x-i,i
 def xray(t):                                                       # her real smile, and inside it, the X-ray
-    f=C.raw('m',1.0) if t>12.95 else C.raw('m',.62+(t-9.72)*.128); cx,cy,z=E.photo(t); g=C.fit(f,cx,cy,z,C.lut(1.25)).astype(np.float32); a,b,u,i=seq('xf','png',t,382,586); x=between(a,b,u,FC.setdefault('xf',{}),i); x=cv2.resize(x,(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)
+    f=C.raw('m',1.0) if t>12.95 else C.raw('m',.62+(t-9.72)*.11764); cx,cy,z=E.photo(t); g=C.fit(f,cx,cy,z,C.lut(1.25)).astype(np.float32); a,b,u,i=seq('xf','png',t,382,586); x=between(a,b,u,FC.setdefault('xf',{}),i); x=cv2.resize(x,(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)
     y=g.mean(2,keepdims=True); und=(g*.42+y*np.float32([.66,.62,.38])*.58)*.92*E.back(t); o=255-(255-und)*(255-x)/255
     line=-200+2300*sm(12.98,13.85,t); m=1/(1+np.exp(np.clip((C.YY-line)/14,-30,30)))[...,None]; o=g*(1-m)+o*m; q=t>12.98 and line<2050
     if q: d=np.abs(C.YY-line); o=o+((np.exp(-(d/2.6)**2)*1.0+np.exp(-(d/42)**2)*.32)[...,None]*np.float32([219,232,134]))
@@ -45,6 +45,6 @@ if __name__=='__main__':
     if '--stills' in sys.argv:
         for x in sys.argv[sys.argv.index('--stills')+1].split(','): cv2.imwrite(f'{W0}/fs_{float(x):06.2f}.jpg',fin(float(x),0),[1,93])
     else:
-        k=sys.argv.index('--part'); i,n=int(sys.argv[k+1]),int(sys.argv[k+2]); p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','60','-i','-','-c:v','libx264','-preset','veryfast','-crf','12','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',OUT],stdin=subprocess.PIPE)
-        for f in range(N*i//n,N*(i+1)//n): p.stdin.write(fin(f/FPS,f).tobytes())
+        k=sys.argv.index('--range' if '--range' in sys.argv else '--part'); i,n=int(sys.argv[k+1]),int(sys.argv[k+2]); p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','60','-i','-','-c:v','libx264','-preset','veryfast','-crf','12','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',OUT],stdin=subprocess.PIPE)
+        for f in (range(i,n) if '--range' in sys.argv else range(N*i//n,N*(i+1)//n)): p.stdin.write(fin(f/FPS,f).tobytes())
         p.stdin.close(); p.wait(); print('part',i,'ok')
