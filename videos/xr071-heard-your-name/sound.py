@@ -41,7 +41,7 @@ put(page(.4), 31.2, .012); put(room(2.2), 31.1, .007); put(thump(52, .6), 33.62,
 # 6. Yale: beeps leak out of the headphones, the missing one is a hole
 put(room(3.2), 36.4, .008)
 for a in (36.75, 37.75, 38.75): put(bp(real(1000, .28), 700, 1500), a, .024); put(click(420, .03), a, .012)
-for a in (.10, .55, 1.0, 1.45, 1.90): put(bp(real(1000, .16), 700, 1500), 39.5 + a, .022); put(click(420, .03), 39.5 + a, .012)
+for a in (.10, .80, 1.50): put(bp(real(1000, .16), 700, 1500), 39.5 + a, .022); put(click(420, .03), 39.5 + a, .012)
 put(click(420, .03), 42.02, .012); put(room(2.0), 42.9, .008); put(cloth(.7), 43.6, .020)
 put(room(1.9), 44.9, .007); put(page(.5), 45.3, .018)
 # 7. where it gets strange

@@ -166,10 +166,10 @@
    0.5
   ],
   "protect": [
-   230,
-   330,
-   860,
-   1300
+   150,
+   535,
+   930,
+   1420
   ],
   "circle": false,
   "rays": false,
@@ -177,11 +177,14 @@
   "glow": false,
   "font": "anton",
   "tilt": 0,
-  "text_y": 1400,
+  "text_y": 130,
   "band": 0,
   "lines": [
    {
-    "text": "NOBODY CALLED"
+    "text": "NOBODY"
+   },
+   {
+    "text": "CALLED"
    }
   ],
   "variants": [
@@ -189,18 +192,12 @@
    {
     "lines": [
      {
-      "text": "WHO SAID IT?",
-      "color": "#86E8DB"
-     }
-    ],
-    "text_y": 1400
-   },
-   {
-    "lines": [
-     {
       "text": "NOBODY CALLED"
      }
     ],
+    "text_y": 230
+   },
+   {
     "font": "space-grotesk"
    }
   ],

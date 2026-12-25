@@ -1,9 +1,9 @@
 {
  "licence_check": "24/12/2026: every clip read with tools/coverr.py before download: real footage, not AI, not premium, not sponsored. Coverr licence: free for commercial use, no attribution needed (https://coverr.co/license).",
  "mix": {
-  "real": 20.6,
-  "augmented": 37.3,
-  "ours": 42.1
+  "real": 26.9,
+  "augmented": 37.0,
+  "ours": 36.1
  },
  "clips": [
   {
@@ -13,7 +13,7 @@
    "license": "Coverr free licence (commercial use)",
    "downloaded": "2026-12-24",
    "shows": "a man reads alone at night, profile",
-   "used_for": "s01 s22 s23 s25 s32 s37",
+   "used_for": "s02b s08 s22 s23 s25 s32 s37",
    "why_this_part": "his eyes stay open and level; the curtain behind him takes the light of the rings",
    "xray": true,
    "warnings": []
@@ -61,7 +61,7 @@
    "license": "Coverr free licence (commercial use)",
    "downloaded": "2026-12-24",
    "shows": "the same man, headphones in front",
-   "used_for": "s08 s27",
+   "used_for": "s27",
    "why_this_part": "the headphones that lead to the test; the bright wall for the letters",
    "xray": false,
    "warnings": []
@@ -97,7 +97,7 @@
    "license": "Coverr free licence (commercial use)",
    "downloaded": "2026-12-24",
    "shows": "the same woman turns her head",
-   "used_for": "s16 s19",
+   "used_for": "s10b s16 s19",
    "why_this_part": "the turn on the question",
    "xray": false,
    "warnings": []
@@ -115,14 +115,50 @@
    "warnings": []
   },
   {
-   "name": "reader",
-   "page": "https://coverr.co/videos/a-woman-reading-a-book-and-giving-a-shy-smile-rskmslhfqm",
+   "name": "healthy-man",
+   "page": "https://coverr.co/videos/man-looking-at-the-camera-8qwpqcc5cz",
    "author": "Coverr",
    "license": "Coverr free licence (commercial use)",
    "downloaded": "2026-12-24",
-   "shows": "a woman looks up from her book and smiles",
+   "shows": "a young man looks into the camera",
    "used_for": "s20",
-   "why_this_part": "an ordinary evening",
+   "why_this_part": "calm, awake, ordinary: nothing wrong with him",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "doctor",
+   "page": "https://coverr.co/videos/doctor-wearing-mask-y3puzpk5d3",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a doctor in cap and mask, in profile",
+   "used_for": "s33b",
+   "why_this_part": "the advice gets a real person",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "student",
+   "page": "https://coverr.co/videos/a-student-studying-at-home-9azcwh0ea2",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a student types at her desk late at night",
+   "used_for": "s05b",
+   "why_this_part": "college students: one real one, working late, eyes on the screen",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "sleeper",
+   "page": "https://coverr.co/videos/girl-waking-up-and-using-phone-rpv1qpabdn",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a woman sleeps under a blanket and stirs",
+   "used_for": "s28b",
+   "why_this_part": "she is asleep and only the blanket moves: a sleeping brain that reacts",
    "xray": false,
    "warnings": []
   }
