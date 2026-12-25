@@ -1,0 +1,919 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md.",
+ "idea_id": "H28",
+ "topic": "you dreamed of someone who's gone",
+ "central_question": "Why do we dream of people who died, and why do some people never do?",
+ "duration_estimated_s": 98,
+ "duration_real_s": 98.0,
+ "hook_lab": {
+  "chosen": "They died. Last night, they talked to you.",
+  "why": "Topic and line approved by the owner on 24/12. Two short facts that cannot both be true, and most adults have lived it.",
+  "hooks": [
+   {
+    "text": "They died. Last night, they talked to you.",
+    "architecture": "impossible_claim"
+   },
+   {
+    "text": "He died in March. Last night he made coffee.",
+    "architecture": "unsettling_reveal"
+   },
+   {
+    "text": "Who came to see you in your sleep?",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "He's gone. So why did he feel more real than you?",
+    "architecture": "paradox"
+   },
+   {
+    "text": "There's a reason they look healthy in the dream.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "86 percent of them had the same visitor.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "You think the dream is a message. Look at what your brain switched off.",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "Why didn't you notice he was dead?",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "She dreams of him every week. Her brother never does. Same dad.",
+    "architecture": "emotional_inversion"
+   },
+   {
+    "text": "Was it really him?",
+    "architecture": "existential_question"
+   },
+   {
+    "text": "You could smell the coffee.",
+    "architecture": "sensory_experience"
+   },
+   {
+    "text": "A daughter woke up angry that it was morning.",
+    "architecture": "true_story"
+   },
+   {
+    "text": "The dream didn't lie. It just never checked.",
+    "architecture": "perspective_shift"
+   },
+   {
+    "text": "Why does grandpa come back when I sleep?",
+    "architecture": "child_question_deep_answer"
+   },
+   {
+    "text": "Out of 268 people, 231 had this dream.",
+    "architecture": "surprising_probability"
+   },
+   {
+    "text": "Nobody can tell you who that was. We can tell you why it felt real.",
+    "architecture": "documented_mystery"
+   },
+   {
+    "text": "Never dreaming of them doesn't mean what you fear.",
+    "architecture": "unexpected_consequence"
+   },
+   {
+    "text": "Imagine one more breakfast with them.",
+    "architecture": "impossible_scenario"
+   },
+   {
+    "text": "The part of you that knows he's gone was asleep.",
+    "architecture": "impossible_claim"
+   },
+   {
+    "text": "You may have seen them last night and already lost it.",
+    "architecture": "unsettling_reveal"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "An empty chair across the table; in the coffee, a real man's face, alive and moving",
+  "verbal": "'They died.' on screen from frame 0",
+  "audio": "a liquid note and a warm chord",
+  "emotional": "tenderness and a chill",
+  "cognitive": "who is in the cup if the chair is empty?",
+  "motion": "steam climbs, the face turns, the camera falls into the coffee"
+ },
+ "windows": {
+  "0-0.3": "empty chair, face in the coffee, first words",
+  "0.3-1": "he turns his face; steam",
+  "1-2": "we fall into the coffee",
+  "2-3": "a ring crosses his face on 'talked'",
+  "3-5": "she whispers: I dreamed about my dad",
+  "first_reward_s": 4.3
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "Why did he feel so real, and what does it mean if you never have the dream?",
+   "open_s": 0.0,
+   "close_s": 85.4,
+   "promise": "they talked to you",
+   "reward": "nothing in the dreaming brain checks; and never having it is linked to how rarely you remember dreams"
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "How did he look?",
+   "open_s": 8.37,
+   "close_s": 18.0,
+   "promise": "How did he look?",
+   "reward": "healthy, and many describe the same"
+  },
+  {
+   "id": "L2",
+   "type": "micro",
+   "question": "Is it just me?",
+   "open_s": 18.5,
+   "close_s": 29.7,
+   "promise": "So it's not just me?",
+   "reward": "86 % of 268 people"
+  },
+  {
+   "id": "L3",
+   "type": "micro",
+   "question": "Why didn't I remember he had died?",
+   "open_s": 30.1,
+   "close_s": 54.2,
+   "promise": "Why didn't I remember that, in the dream?",
+   "reward": "the part that checks is quieter"
+  },
+  {
+   "id": "L4",
+   "type": "consequence",
+   "question": "Does the brother love him less?",
+   "open_s": 55.1,
+   "close_s": 85.4,
+   "promise": "He's scared it means he didn't love him enough",
+   "reward": "the strongest clue was dream recall"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": [
+    4
+   ],
+   "claim": "Many people describe the dead as healthy in the dream",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/23449603/",
+   "evidence": "Survey of 278 bereaved hospice caregivers: a common theme is the deceased free of illness",
+   "study_type": "survey",
+   "quality": "medium",
+   "limitations": "self-report, one hospice sample",
+   "interpretation": "a frequent theme, not universal",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": [
+    6
+   ],
+   "claim": "268 people who had lost a partner; 86 % had dreamed of them",
+   "source_url": "https://www.psypost.org/2019/04/why-do-some-people-dream-of-deceased-loved-ones-but-other-dont-53440",
+   "evidence": "268 adults bereaved of a partner in the past 2 years; 86.2 % recalled at least one dream",
+   "study_type": "questionnaire study",
+   "quality": "medium",
+   "limitations": "online volunteers, self-report, partners only",
+   "interpretation": "very common in this group",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": [
+    8,
+    9,
+    10
+   ],
+   "claim": "In vivid dreams prefrontal areas are less active while emotion and memory areas stay active",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814941",
+   "evidence": "REM sleep: reduced dorsolateral prefrontal activity, high limbic and medial temporal activity",
+   "study_type": "review of imaging studies",
+   "quality": "high",
+   "limitations": "link to lack of insight is an interpretation; vivid dreams also occur outside REM; the script says 'usually'",
+   "interpretation": "a likely reason nothing questions the scene",
+   "epistemic": "CONSENSO CIENTÍFICO",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "line": [
+    13,
+    14
+   ],
+   "claim": "The strongest predictor of these dreams was general dream recall",
+   "source_url": "https://brocku.scholaris.ca/items/bcccfe1a-51c9-4d3b-8b1b-e6e3988dca66",
+   "evidence": "Dream recall was the primary predictor; grief intensity, openness and attachment had indirect effects",
+   "study_type": "questionnaire study",
+   "quality": "medium",
+   "limitations": "correlational; the voice says 'clue' and never that love does not matter",
+   "interpretation": "not having the dream is not shown to mean less love",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": [
+    16
+   ],
+   "claim": "Most dreams are forgotten by morning",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814941",
+   "evidence": "Sleepers woken in the lab report far more dreams than they remember at home",
+   "study_type": "review",
+   "quality": "high",
+   "limitations": "varies a lot between people",
+   "interpretation": "he may dream and not remember; the line says 'could'",
+   "epistemic": "CONSENSO CIENTÍFICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "line": [
+    18
+   ],
+   "claim": "Many people say these dreams brought comfort",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/23449603/",
+   "evidence": "Reported effects include comfort and acceptance, and also sadness",
+   "study_type": "survey",
+   "quality": "medium",
+   "limitations": "not everybody; the script says 'many people say'",
+   "interpretation": "often comforting",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "medium",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0,
+   "t1": 2.1,
+   "sees": "KITCHEN TABLE, visit 1 (ray-marched: dark oak, plain white cup in the proportions of Dad's real mug, warm hanging lamp, one wooden chair opposite). Camera at se",
+   "hears": "They died. Last night,",
+   "understands": "it is a dream of someone who died",
+   "open_question": "who, and why so real?",
+   "new_info": "the claim",
+   "emotion": "tender",
+   "visual_aid": "augmented",
+   "device": "push into the coffee, cut on 'they'",
+   "exit_risk": "low",
+   "reward": "the claim"
+  },
+  {
+   "t0": 2.1,
+   "t1": 3.55,
+   "sees": "We are inside the coffee: DAD very close and real, warm, lifting his head from the cup, eyes open (old-man-sipping-coffee clip 11.6-13.1). On 'talked' (2.22) on",
+   "hears": "they talked to you.",
+   "understands": "it is a dream of someone who died",
+   "open_question": "who, and why so real?",
+   "new_info": "the claim",
+   "emotion": "tender",
+   "visual_aid": "augmented",
+   "device": "ring clears; cut to cold daylight",
+   "exit_risk": "low",
+   "reward": "the claim"
+  },
+  {
+   "t0": 3.55,
+   "t1": 5.7,
+   "sees": "NORA sits on the edge of her bed looking out at a grey morning, long dark hair, knitted top, her face in shadow. Cool blue grade: waking life is cool, the dream",
+   "hears": "I dreamed about my dad.",
+   "understands": "Dad, just making coffee",
+   "open_question": "how did he look?",
+   "new_info": "an ordinary scene",
+   "emotion": "tender",
+   "visual_aid": "real",
+   "device": "dissolve through her window's light into kitchen gold on 'He' (heard at about 5.",
+   "exit_risk": "low",
+   "reward": "an ordinary scene"
+  },
+  {
+   "t0": 5.7,
+   "t1": 8.15,
+   "sees": "DAD from behind at the stove, stirring, cardigan, white hair (old-man-pouring-sugar-into-coffee clip 0.5-2.95). Relit gold from the lamp side. On 'coffee' (6.69",
+   "hears": "He was just making coffee.",
+   "understands": "Dad, just making coffee",
+   "open_question": "how did he look?",
+   "new_info": "an ordinary scene",
+   "emotion": "tender",
+   "visual_aid": "augmented",
+   "device": "match on his hand to the glass door",
+   "exit_risk": "low",
+   "reward": "an ordinary scene"
+  },
+  {
+   "t0": 8.15,
+   "t1": 9.95,
+   "sees": "The question is held back from us: DAD only through the panes of a wooden glass door, bars crossing his face (old-mans-reflection-in-the-glass clip 2.4-4.2). Th",
+   "hears": "How did he look?",
+   "understands": "they come back healthy",
+   "open_question": "is it only me?",
+   "new_info": "a common theme",
+   "emotion": "tender",
+   "visual_aid": "real",
+   "device": "the bar of the door wipes to the next shot",
+   "exit_risk": "low",
+   "reward": "a common theme"
+  },
+  {
+   "t0": 9.95,
+   "t1": 13.4,
+   "sees": "The answer: DAD upright, clear eyes, shoulders open, in full bright daylight, looking up and around (old-man-looking-at-a-building clip 2.4-5.85; after 6.0 he t",
+   "hears": "Healthy. Like he was never sick.",
+   "understands": "they come back healthy",
+   "open_question": "is it only me?",
+   "new_info": "a common theme",
+   "emotion": "tender",
+   "visual_aid": "real",
+   "device": "he turns his head; cut on the turn",
+   "exit_risk": "low",
+   "reward": "a common theme"
+  },
+  {
+   "t0": 13.4,
+   "t1": 15.7,
+   "sees": "THE LONG TABLE, visit 1, very low, at cup height. One lit cup in sharp focus; on 'say' (14.40) the next lights from inside, on 'a lot' (14.98) many more, runnin",
+   "hears": "People say that a lot.",
+   "understands": "they come back healthy",
+   "open_question": "is it only me?",
+   "new_info": "a common theme",
+   "emotion": "tender",
+   "visual_aid": "ours",
+   "device": "focus travels to one far cup, we enter its light",
+   "exit_risk": "low",
+   "reward": "a common theme"
+  },
+  {
+   "t0": 15.7,
+   "t1": 18.3,
+   "sees": "Seen through a cup's gold rim: DAD on a balcony by the sea, raising his arm high and easily to wave (old-man-waving-to-his-neighbor clip 3.6-6.2). The arm is up",
+   "hears": "In the dream, they're not sick anymore.",
+   "understands": "they come back healthy",
+   "open_question": "is it only me?",
+   "new_info": "a common theme",
+   "emotion": "tender",
+   "visual_aid": "augmented",
+   "device": "his arm comes down; cut to her",
+   "exit_risk": "low",
+   "reward": "a common theme"
+  },
+  {
+   "t0": 18.3,
+   "t1": 20.6,
+   "sees": "NORA at her window, leaning out, profile, looking for someone who is not in the street (woman-looking-out-a-window-mmdgwjk90e clip 7.2-9.5). Cool daylight.",
+   "hears": "So it's not just me?",
+   "understands": "268 people, 86 %",
+   "open_question": "why did it feel real?",
+   "new_info": "the number",
+   "emotion": "tender",
+   "visual_aid": "real",
+   "device": "cut on 'Not'",
+   "exit_risk": "low",
+   "reward": "the number"
+  },
+  {
+   "t0": 20.6,
+   "t1": 23.2,
+   "sees": "THE LONG TABLE, visit 2. TWO cups side by side, touching, both steaming: a couple. On 'close' (21.60) the camera rises and backs away, fast then easing, and the",
+   "hears": "Not even close. Researchers",
+   "understands": "268 people, 86 %",
+   "open_question": "why did it feel real?",
+   "new_info": "the number",
+   "emotion": "tender",
+   "visual_aid": "ours",
+   "device": "continuous rise",
+   "exit_risk": "low",
+   "reward": "the number"
+  },
+  {
+   "t0": 23.2,
+   "t1": 25.35,
+   "sees": "Same rise, now at 60 degrees: 268 pairs, one per person asked, laid in loose rows that fill the vertical frame. The number 268 sits low in the frame with PEOPLE",
+   "hears": "asked 268 people",
+   "understands": "268 people, 86 %",
+   "open_question": "why did it feel real?",
+   "new_info": "the number",
+   "emotion": "tender",
+   "visual_aid": "ours",
+   "device": "cut on 'who'",
+   "exit_risk": "low",
+   "reward": "the number"
+  },
+  {
+   "t0": 25.35,
+   "t1": 27.05,
+   "sees": "One of them: the real silhouette of a man, arms folded, alone at a big window (silhouette-of-a-man-by-the-balcony clip 1-2.7). Ours in the dark foreground, on a",
+   "hears": "who had lost a partner.",
+   "understands": "268 people, 86 %",
+   "open_question": "why did it feel real?",
+   "new_info": "the number",
+   "emotion": "tender",
+   "visual_aid": "augmented",
+   "device": "cut on '86'",
+   "exit_risk": "low",
+   "reward": "the number"
+  },
+  {
+   "t0": 27.05,
+   "t1": 30.0,
+   "sees": "Back above the pairs: in every pair the second cup is now cold. On '86' (27.19) the light returns inside the cold cups in one wave from the camera outward: exac",
+   "hears": "86 percent had dreamed about them.",
+   "understands": "268 people, 86 %",
+   "open_question": "why did it feel real?",
+   "new_info": "the number",
+   "emotion": "tender",
+   "visual_aid": "ours",
+   "device": "hard cut to cool daylight on 'But'",
+   "exit_risk": "low",
+   "reward": "the number"
+  },
+  {
+   "t0": 30.0,
+   "t1": 32.3,
+   "sees": "NORA close, profile, eyes down, light on her cheek; she is remembering it (woman-looking-out-her-window-bij38mh0p7 clip 15.8-18.1). Nothing added.",
+   "hears": "But he died in March.",
+   "understands": "the date did not reach the dream",
+   "open_question": "why not?",
+   "new_info": "the missing fact",
+   "emotion": "tender",
+   "visual_aid": "real",
+   "device": "dissolve on 'Why ... I' to the warm kitchen",
+   "exit_risk": "low",
+   "reward": "the missing fact"
+  },
+  {
+   "t0": 32.3,
+   "t1": 35.15,
+   "sees": "The same warm kitchen; DAD stirs, back to us (old-man-pouring-sugar-into-coffee clip 7.5-10.35; static camera). On the plain tiles to the right hangs our paper ",
+   "hears": "Why didn't I remember that, in the dream?",
+   "understands": "the date did not reach the dream",
+   "open_question": "why not?",
+   "new_info": "the missing fact",
+   "emotion": "tender",
+   "visual_aid": "augmented",
+   "device": "push toward his head, darkness of the cabinets becomes the next background",
+   "exit_risk": "low",
+   "reward": "the missing fact"
+  },
+  {
+   "t0": 35.15,
+   "t1": 39.3,
+   "sees": "INSIDE, visit 1: a brain of light in the dark, side view, front to the right, slow turn (organ engine, matte tissue with light under it, no gore). On 'vivid' (3",
+   "hears": "When dreams get vivid, the front of your brain gets quieter.",
+   "understands": "the front is quieter, feeling stays on",
+   "open_question": "so nobody checks?",
+   "new_info": "how vivid dreams work",
+   "emotion": "tender",
+   "visual_aid": "ours",
+   "device": "the mint edge leaves the brain as a line and enters the kitchen",
+   "exit_risk": "medium",
+   "reward": "how vivid dreams work"
+  },
+  {
+   "t0": 39.3,
+   "t1": 42.8,
+   "sees": "The mint line walks into Dad's kitchen as the checker. It passes the stove and the cup, and each gets a brief X-ray outline: fine, fine ('checks', 40.71). It re",
+   "hears": "That's the part that checks if things make sense.",
+   "understands": "the front is quieter, feeling stays on",
+   "open_question": "so nobody checks?",
+   "new_info": "how vivid dreams work",
+   "emotion": "tender",
+   "visual_aid": "augmented",
+   "device": "the spot where the line went out becomes the glow of the next shot",
+   "exit_risk": "medium",
+   "reward": "how vivid dreams work"
+  },
+  {
+   "t0": 42.8,
+   "t1": 46.8,
+   "sees": "INSIDE, visit 2, a new and closer angle from below: the front dim and out of focus, the depth burning gold. One warm glow swells on 'feelings' (43.41), a second",
+   "hears": "But feelings and memories stay switched on.",
+   "understands": "the front is quieter, feeling stays on",
+   "open_question": "so nobody checks?",
+   "new_info": "how vivid dreams work",
+   "emotion": "tender",
+   "visual_aid": "ours",
+   "device": "enter the gold; it becomes his skin",
+   "exit_risk": "medium",
+   "reward": "how vivid dreams work"
+  },
+  {
+   "t0": 46.8,
+   "t1": 49.65,
+   "sees": "DAD so close that we see pores, white lashes, the eye moving and blinking (old-man-sipping-coffee clip 17.0-19.85). On 'real' (49.09) he breathes out. No haze a",
+   "hears": "So he feels completely real.",
+   "understands": "nothing says: he is gone",
+   "open_question": "what about people who never dream it?",
+   "new_info": "the missing alarm",
+   "emotion": "a small fear",
+   "visual_aid": "real",
+   "device": "cut on the blink",
+   "exit_risk": "low",
+   "reward": "the missing alarm"
+  },
+  {
+   "t0": 49.65,
+   "t1": 52.05,
+   "sees": "THE PAGE: the blank calendar paper of s15, macro, raking warm light, visible fibres, a shadow of steam crossing it. On 'nothing' (51.01) the letters MARCH start",
+   "hears": "And usually, nothing says:",
+   "understands": "nothing says: he is gone",
+   "open_question": "what about people who never dream it?",
+   "new_info": "the missing alarm",
+   "emotion": "a small fear",
+   "visual_aid": "ours",
+   "device": "hard cut on 'wait'",
+   "exit_risk": "low",
+   "reward": "the missing alarm"
+  },
+  {
+   "t0": 52.05,
+   "t1": 54.75,
+   "sees": "The kitchen is gone. A dark hallway, a warm courtyard beyond the door, DAD from behind, his hand on the door (old-man-closing-a-door clip 8.1-10.8). On 'gone' (",
+   "hears": "wait. He's gone.",
+   "understands": "nothing says: he is gone",
+   "open_question": "what about people who never dream it?",
+   "new_info": "the missing alarm",
+   "emotion": "a small fear",
+   "visual_aid": "real",
+   "device": "the last line of light becomes the edge of a phone",
+   "exit_risk": "low",
+   "reward": "the missing alarm"
+  },
+  {
+   "t0": 54.75,
+   "t1": 57.2,
+   "sees": "THE BROTHER, a man in a white tee, alone at a table at night, eyes down on a phone he is not really reading (a-man-looking-at-his-phone-in-his-home-late-at-nigh",
+   "hears": "My brother never dreams about him.",
+   "understands": "the brother is scared",
+   "open_question": "did he love him less?",
+   "new_info": "the other side",
+   "emotion": "a small fear",
+   "visual_aid": "real",
+   "device": "same take, closer",
+   "exit_risk": "low",
+   "reward": "the other side"
+  },
+  {
+   "t0": 57.2,
+   "t1": 59.8,
+   "sees": "Closer on his face (a-man-looking-at-his-phone-in-his-home-late-at-night clip 7.0-9.6). Ours, blurred in the foreground, covering the headphones: a cup, cold, n",
+   "hears": "He's scared it means he didn't love him enough.",
+   "understands": "the brother is scared",
+   "open_question": "did he love him less?",
+   "new_info": "the other side",
+   "emotion": "a small fear",
+   "visual_aid": "augmented",
+   "device": "the dark of the cup carries the sting",
+   "exit_risk": "low",
+   "reward": "the other side"
+  },
+  {
+   "t0": 59.8,
+   "t1": 62.6,
+   "sees": "Channel sting v3 (transparent X), built over our dark coffee surface: the bars lock on 'Stories' (61.12), the right half turns to X-ray, red dot, name readable ",
+   "hears": "This is Stories X-Ray.",
+   "understands": "the brother is scared",
+   "open_question": "did he love him less?",
+   "new_info": "the other side",
+   "emotion": "a small fear",
+   "visual_aid": "ours",
+   "device": "the dot's glow becomes the lamp over his table",
+   "exit_risk": "low",
+   "reward": "the other side"
+  },
+  {
+   "t0": 62.6,
+   "t1": 64.65,
+   "sees": "THE BROTHER again, wide enough to see the table (a-man-looking-at-his-phone-in-his-home-late-at-night clip 11-13.05). A warm lamp comes up over him on 'your bro",
+   "hears": "And this part is for your brother.",
+   "understands": "the brother is scared",
+   "open_question": "did he love him less?",
+   "new_info": "the other side",
+   "emotion": "a small fear",
+   "visual_aid": "augmented",
+   "device": "descend into the dark cup",
+   "exit_risk": "low",
+   "reward": "the other side"
+  },
+  {
+   "t0": 64.65,
+   "t1": 67.95,
+   "sees": "THE LONG TABLE, visit 3, cup height this time: we glide fast past pairs glowing gold and slow down on 'why' (67.03): ahead, one pair whose second cup stayed dar",
+   "hears": "The same researchers asked why some people",
+   "understands": "dream recall was the main predictor",
+   "open_question": "could he be dreaming and forget?",
+   "new_info": "the surprise",
+   "emotion": "tender",
+   "visual_aid": "ours",
+   "device": "continuous glide",
+   "exit_risk": "medium",
+   "reward": "the surprise"
+  },
+  {
+   "t0": 67.95,
+   "t1": 70.3,
+   "sees": "We stop over that dark cup and look in. On 'never' (68.06) the coffee reflects the lamp and an empty chair, nobody else. It is a clean, whole, good cup: nothing",
+   "hears": "never have this dream.",
+   "understands": "dream recall was the main predictor",
+   "open_question": "could he be dreaming and forget?",
+   "new_info": "the surprise",
+   "emotion": "tender",
+   "visual_aid": "ours",
+   "device": "the lamp in the coffee becomes morning light",
+   "exit_risk": "medium",
+   "reward": "the surprise"
+  },
+  {
+   "t0": 70.3,
+   "t1": 72.65,
+   "sees": "A STRANGER, one of the people of the world, waking: fair hair, blanket, a hand going to her eyes, first second of the day (girl-waking-up-and-using-phone clip 4",
+   "hears": "The strongest clue was simple.",
+   "understands": "dream recall was the main predictor",
+   "open_question": "could he be dreaming and forget?",
+   "new_info": "the surprise",
+   "emotion": "tender",
+   "visual_aid": "real",
+   "device": "cut on her gesture",
+   "exit_risk": "medium",
+   "reward": "the surprise"
+  },
+  {
+   "t0": 72.65,
+   "t1": 76.15,
+   "sees": "THE MORNING SILL, visit 1 (ray-marched window ledge, dawn outside). Two ledges, one above the other: two people. Above, a sleeper who remembers a lot: on 'remem",
+   "hears": "How often you remember ANY dream.",
+   "understands": "dream recall was the main predictor",
+   "open_question": "could he be dreaming and forget?",
+   "new_info": "the surprise",
+   "emotion": "tender",
+   "visual_aid": "ours",
+   "device": "the lower ledge's empty ring holds, cut to Nora",
+   "exit_risk": "medium",
+   "reward": "the surprise"
+  },
+  {
+   "t0": 76.15,
+   "t1": 78.6,
+   "sees": "NORA puts her hand on the window handle and opens it; an idea arriving (woman-looking-out-a-window-mmdgwjk90e clip 1.2-3.65). Cool light, a little warmer than b",
+   "hears": "So he could be dreaming",
+   "understands": "most dreams are lost by morning",
+   "open_question": "was it really him?",
+   "new_info": "forgetting",
+   "emotion": "tender",
+   "visual_aid": "real",
+   "device": "cut on the opening",
+   "exit_risk": "low",
+   "reward": "forgetting"
+  },
+  {
+   "t0": 78.6,
+   "t1": 80.2,
+   "sees": "KITCHEN TABLE, visit 2, the brother's night. A cup exists only as a mint outline, a possibility. On 'Dad' (78.75) it turns solid and DAD is in the coffee, stirr",
+   "hears": "about Dad, and just",
+   "understands": "most dreams are lost by morning",
+   "open_question": "was it really him?",
+   "new_info": "forgetting",
+   "emotion": "tender",
+   "visual_aid": "augmented",
+   "device": "same camera, cut on not",
+   "exit_risk": "low",
+   "reward": "forgetting"
+  },
+  {
+   "t0": 80.2,
+   "t1": 81.6,
+   "sees": "Same visit, same camera. On 'not' (80.23) the light goes down; at 'remember' (80.54) the cup thins into steam and only a wet RING stays on the wood.",
+   "hears": "not remember?",
+   "understands": "most dreams are lost by morning",
+   "open_question": "was it really him?",
+   "new_info": "forgetting",
+   "emotion": "tender",
+   "visual_aid": "ours",
+   "device": "hold on the ring",
+   "exit_risk": "low",
+   "reward": "forgetting"
+  },
+  {
+   "t0": 81.6,
+   "t1": 82.8,
+   "sees": "The ring, very close, dark wood grain. On 'could' (82.15) the mint line crosses it and for a moment the X-ray outline of the cup stands on it, empty: he COULD h",
+   "hears": "He could.",
+   "understands": "most dreams are lost by morning",
+   "open_question": "was it really him?",
+   "new_info": "forgetting",
+   "emotion": "tender",
+   "visual_aid": "ours",
+   "device": "rise with the outline into dawn",
+   "exit_risk": "low",
+   "reward": "forgetting"
+  },
+  {
+   "t0": 82.8,
+   "t1": 85.65,
+   "sees": "THE MORNING SILL, visit 2, seen along the ledge. Night cups glow in a long row; sunrise crosses from the far end and, as it touches them, most lift into bright ",
+   "hears": "Most dreams are gone by morning.",
+   "understands": "most dreams are lost by morning",
+   "open_question": "was it really him?",
+   "new_info": "forgetting",
+   "emotion": "tender",
+   "visual_aid": "ours",
+   "device": "steam whitens into her window",
+   "exit_risk": "low",
+   "reward": "forgetting"
+  },
+  {
+   "t0": 85.65,
+   "t1": 87.75,
+   "sees": "NORA turns from the window and we finally see her face (woman-looking-out-a-window-mmdgwjk90e clip 14.2-15.95 at 0.83x; after 16.0 she walks out of frame). The ",
+   "hears": "Was it really him?",
+   "understands": "science cannot answer that; it comforted many",
+   "open_question": "what did he say?",
+   "new_info": "an honest limit",
+   "emotion": "tender",
+   "visual_aid": "real",
+   "device": "hold her eyes, cut on 'Science'",
+   "exit_risk": "low",
+   "reward": "an honest limit"
+  },
+  {
+   "t0": 87.75,
+   "t1": 89.65,
+   "sees": "THE MORNING SILL, visit 3, one cup with gold light inside, no face visible. The mint line comes along the ledge, reaches the cup on 'answer' (88.87), stops at t",
+   "hears": "Science can't answer that.",
+   "understands": "science cannot answer that; it comforted many",
+   "open_question": "what did he say?",
+   "new_info": "an honest limit",
+   "emotion": "tender",
+   "visual_aid": "ours",
+   "device": "the gold of the cup carries over",
+   "exit_risk": "low",
+   "reward": "an honest limit"
+  },
+  {
+   "t0": 89.65,
+   "t1": 92.1,
+   "sees": "The man at the window from s12 again (silhouette-of-a-man-by-the-balcony clip 7.5-9.95), the same two cups in front. On 'dream' (91.51) the cup that had gone co",
+   "hears": "But many people say a dream like this",
+   "understands": "science cannot answer that; it comforted many",
+   "open_question": "what did he say?",
+   "new_info": "an honest limit",
+   "emotion": "tender",
+   "visual_aid": "augmented",
+   "device": "light spreads to the edge of frame",
+   "exit_risk": "low",
+   "reward": "an honest limit"
+  },
+  {
+   "t0": 92.1,
+   "t1": 94.5,
+   "sees": "NORA on her bed, the s03 take later (clip 3.4-5.8). The cold room warms: on 'comfort' (93.29) our gold light crosses the bed and reaches her shoulder, and a cup",
+   "hears": "brought them comfort.",
+   "understands": "science cannot answer that; it comforted many",
+   "open_question": "what did he say?",
+   "new_info": "an honest limit",
+   "emotion": "tender",
+   "visual_aid": "augmented",
+   "device": "cut on her stillness",
+   "exit_risk": "low",
+   "reward": "an honest limit"
+  },
+  {
+   "t0": 94.5,
+   "t1": 95.85,
+   "sees": "DAD's real hands at the counter, closing the coffee jar (old-man-making-a-cup-of-coffee clip 14.3-15.65). Crop ABOVE the mug, hands only: the mug is covered in ",
+   "hears": "He asked me if I'd",
+   "understands": "he asked if she had eaten",
+   "open_question": "none: the loop closes",
+   "new_info": "the most ordinary love",
+   "emotion": "tender",
+   "visual_aid": "real",
+   "device": "his downward gesture lands in the next cut",
+   "exit_risk": "low",
+   "reward": "the most ordinary love"
+  },
+  {
+   "t0": 95.85,
+   "t1": 97.9,
+   "sees": "KITCHEN TABLE, visit 3, the exact camera of frame 0. The chair is empty. The coffee holds only warm light, no face. On 'eaten' (95.93) we notice what is new: a ",
+   "hears": "eaten.",
+   "understands": "he asked if she had eaten",
+   "open_question": "none: the loop closes",
+   "new_info": "the most ordinary love",
+   "emotion": "tender",
+   "visual_aid": "ours",
+   "device": "loops to frame 0",
+   "exit_risk": "low",
+   "reward": "the most ordinary love"
+  }
+ ],
+ "payoff": {
+  "type": "reversal + tender detail",
+  "answers_macroloop": "It feels real because the checking part is quieter; and never having it was linked mostly to dream recall",
+  "text": "He asked me if I'd eaten."
+ },
+ "rewatch": {
+  "used": true,
+  "how": "The last camera is the first one: the chair is empty again, breakfast is set, and frame 0 shows who was in the cup"
+ },
+ "share_reason": "People send it to a brother or sister who lost the same person",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 13,
+   "verbal_hook": 13,
+   "curiosity": 13,
+   "universal_identification": 10,
+   "originality": 9,
+   "microhook_capacity": 8,
+   "payoff": 9,
+   "educational_depth": 4,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 5
+  },
+  "penalties": [],
+  "total": 89
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "Dreams of the dead are a common topic online",
+   "change": "The turn is for the person who never has the dream"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "'It wasn't love' overclaims",
+   "change": "Line removed; now 'the strongest clue was simple'"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "The brain part could lose people",
+   "change": "Two short visits, and between them the checker line walks into the kitchen and dies before Dad"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "An old man in frame 0 is a stock portrait",
+   "change": "He is only in the coffee; the chair is empty"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "Rings and lit cups could be cryptic",
+   "change": "Two labelled shelves: often / hardly ever"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "Beds in the dark look like a ward",
+   "change": "Scrapped a finished world of 100 beds; cups instead"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "The brand line breaks the tender moment",
+   "change": "It is said to the brother, with a slower sting and no hit"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "Glowing fields were used in xr064",
+   "change": "Pairs of cups that mean a couple; six seconds only"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "35-43 s the brain",
+  "59.75-62.85 s brand sting"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "04_first_frame": "pass",
+  "05_first_second": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "23_identity": "pass",
+  "17_audiovisual": "pending",
+  "18_sound": "pending",
+  "19_sync": "pending",
+  "22_technical": "pending",
+  "24_final_editorial": "pending"
+ }
+}

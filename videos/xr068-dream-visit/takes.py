@@ -35,13 +35,13 @@ def over(f,sid,i,blur=0,ex=1.,scale=1.,dy=0):
     a=a[...,None]; return f*(1-a)+np.clip(c,0,1)*ex
 F_='/home/claude/repo/engine/hyperframes/fonts/'
 def font(n,s):
-    for d,_,fs in os.walk('/home/claude/repo/engine'):
+    for d,_,fs in os.walk('/home/claude/repo/assets/fonts'):
         for q in fs:
             if q.lower().startswith(n): return ImageFont.truetype(os.path.join(d,q),s)
     return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',s)
 def paper(w,h,seed=1): r=np.random.default_rng(seed);n=cv2.GaussianBlur(r.standard_normal((h,w)).astype('f4'),(0,0),1.1);n2=cv2.GaussianBlur(r.standard_normal((h,w)).astype('f4'),(0,0),3,sigmaY=.7);b=.90+.05*n/n.std()*.35+.02*n2/n2.std();return np.repeat(b[...,None],3,2)*np.array([1.,.965,.89],'f4')
 def cal():
-    w,h=520,640;p=paper(w,h);I=Image.new('L',(w,h),0);d=ImageDraw.Draw(I);f=font('anton',118);d.text((w/2,150),'MARCH',255,font=f,anchor='mm');g=font('spacegrotesk-700',34)
+    w,h=520,640;p=paper(w,h);I=Image.new('L',(w,h),0);d=ImageDraw.Draw(I);f=font('anton',150);d.text((w/2,150),'MARCH',255,font=f,anchor='mm');g=font('spacegrotesk-700',34)
     for i,c in enumerate('SMTWTFS'): d.text((62+i*66,275),c,170,font=g,anchor='mm')
     for n in range(31): d.text((62+(n%7)*66,335+(n//7)*58),str(n+1),235,font=g,anchor='mm')
     p[:26]*=np.array([.45,.16,.13],'f4');return p,np.asarray(I).astype('f4')/255
@@ -118,11 +118,11 @@ def page(only=None):   # s20: the blank paper, very close; on 'nothing' (1.36) M
         x,y=r.uniform(0,w),r.uniform(0,h);an=r.uniform(0,6.3);p=[(x,y)]
         for _k in range(9): an+=r.normal(0,.35);p.append((p[-1][0]+np.cos(an)*9,p[-1][1]+np.sin(an)*9))
         q=np.zeros((1,),'f4');cv2.polylines(hh,[np.int32(np.array(p)*8)],False,float(r.uniform(1.6,3.2)),1,cv2.LINE_AA,3)
-    hh=cv2.GaussianBlur(hh.astype('f4'),(0,0),.9);I=Image.new('L',(w,h),0);dr=ImageDraw.Draw(I);dr.text((w/2,h*.50),'MARCH',255,font=font('anton',560),anchor='mm');T=cv2.GaussianBlur(np.asarray(I).astype('f4')/255,(0,0),2.4);gx,gy=cv2.Sobel(hh,cv2.CV_32F,1,0),cv2.Sobel(hh,cv2.CV_32F,0,1);g2=cv2.resize(_ns[9][:24,:16],(w,h),interpolation=cv2.INTER_CUBIC)
+    hh=cv2.GaussianBlur(hh.astype('f4'),(0,0),.9);I=Image.new('L',(w,h),0);dr=ImageDraw.Draw(I);dr.text((w/2,h*.50),'MARCH',255,font=font('anton',430),anchor='mm');T=cv2.GaussianBlur(np.asarray(I).astype('f4')/255,(0,0),2.4);gx,gy=cv2.Sobel(hh,cv2.CV_32F,1,0),cv2.Sobel(hh,cv2.CV_32F,0,1);g2=cv2.resize(_ns[9][:24,:16],(w,h),interpolation=cv2.INTER_CUBIC)
     for i in range(N):
         t=i/30
         if only is not None and i not in only: continue
-        la=.55+.10*t;lx,ly=np.cos(la),np.sin(la);sh=np.clip(.62+.085*(gx*lx+gy*ly),0,1.5);ink=(ss(1.0,1.55,t)*(1-ss(1.75,2.3,t))*.40)*np.clip(g2*1.5+.2,0,1);p=sh*(1-T*ink);z=1.10-.05*t;M=np.float32([[W/(w/1.12)*z,0,W/2-w/2*W/(w/1.12)*z-20+16*t],[0,W/(w/1.12)*z,H/2-h/2*W/(w/1.12)*z]]);f=cv2.warpAffine(p.astype('f4'),M,(W,H),flags=cv2.INTER_AREA)[...,None]*np.array([1.18,.98,.68],'f4')
+        la=.55+.10*t;lx,ly=np.cos(la),np.sin(la);sh=np.clip(.64+.036*(gx*lx+gy*ly),0,1.5);ink=(ss(1.0,1.55,t)*(1-ss(1.75,2.3,t))*.40)*np.clip(g2*1.5+.2,0,1);p=sh*(1-T*ink);z=1.10-.05*t;M=np.float32([[W/(w/1.12)*z,0,W/2-w/2*W/(w/1.12)*z-20+16*t],[0,W/(w/1.12)*z,H/2-h/2*W/(w/1.12)*z]]);f=cv2.warpAffine(p.astype('f4'),M,(W,H),flags=cv2.INTER_AREA)[...,None]*np.array([1.18,.98,.68],'f4')
         X,Y=q4(xx),q4(yy);o=np.clip((n3(X/260+t*.25,Y/420+t*.7,3+t*.4)+n3(X/120+9,Y/260+t*1.1,20+t*.5)*.5-.62)*1.7,0,1);f=f*(1-.42*cv2.resize(cv2.GaussianBlur(o.astype('f4'),(0,0),9),(W,H)))[...,None]*(1.12-.55*ss(.35,1.25,np.hypot((xx-W*.30)/W,(yy-H*.32)/H*1.3)))[...,None]
         f=(np.clip(f,0,1)*255+.5).astype(np.uint8)[...,::-1]
         if only is not None: out.append(cv2.resize(f,(270,480),interpolation=cv2.INTER_AREA))

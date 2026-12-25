@@ -1,12 +1,201 @@
 {
- "render_style": "hyperframes", "language": "en-US", "category": "Education", "made_for_kids": false,
- "altered_or_synthetic_realistic": false, "publish_timezone": "America/New_York", "platforms": ["youtube"],
- "series": "X-Ray Everyday", "status": "hold", "hold_reason": "IN PRODUCTION 24/12 (H28, claimed by xr068)", "title": "",
- "experiment": {"engine": "hyperframes", "universe": "X-Ray Everyday", "format": "lab", "lab_id": "H28", "topic_type": "grief-dreams", "duration_bucket": "long", "x01": "none", "loop": false, "cta": "none", "voice": "xr10", "tone": "awe", "voices": ["xr10", "xr11"], "multi_voice": true, "voice_tempo": 1.0, "brand_line": "This is Stories X-Ray. And this part is for your brother.", "brand_line_family": "promesa", "brand_position": "pre_payoff", "footage": true},
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "status": "hold",
+ "hold_reason": "Final render and independent review in progress (25/12).",
+ "title": "Why they talk to you in your dreams after they're gone",
+ "experiment": {
+  "engine": "hyperframes",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
+  "lab_id": "H28",
+  "topic_type": "grief-dreams",
+  "duration_bucket": "long",
+  "x01": "none",
+  "loop": true,
+  "cta": "none",
+  "voice": "xr10",
+  "tone": "awe",
+  "voices": [
+   "xr10",
+   "xr11"
+  ],
+  "multi_voice": true,
+  "voice_tempo": 1.0,
+  "brand_line": "This is Stories X-Ray. And this part is for your brother.",
+  "brand_line_family": "promesa",
+  "brand_position": "pre_payoff",
+  "footage": true,
+  "engine_note": "Real takes + our own path-traced worlds (engine/cups: one coffee cup, 268 pairs of cups, the morning sill), a brain of light and a paper calendar on a real wall. No Blender.",
+  "duration_s": 98.0,
+  "duration_note": "Owner 24/12: explain well, do not rush.",
+  "hook_type": "impossible_everyday",
+  "technique": "A dead man reflected in the coffee of an empty chair; a lit cup is a remembered dream, a wet ring is one lost by morning",
+  "opening": "reflection_in_the_cup",
+  "ending": "chair_empty_breakfast_set",
+  "brand_line_note": "promise to the brother",
+  "brand_sting_variant": "C (transparent)",
+  "subject": "mind",
+  "why_this_form": "The script hands us the object: he was just making coffee."
+ },
  "sources": [
-  {"title": "Black, Belicki & Emberley-Ralph (2019), Dreaming 29(1): 268 adults who lost a partner in the past 2 years, 86.2% recalled dreaming of them; general dream recall was the main predictor; retrospective questionnaires", "url": "https://www.psypost.org/2019/04/why-do-some-people-dream-of-deceased-loved-ones-but-other-dont-53440"},
-  {"title": "Black, doctoral thesis, Brock University: frequency of general dream recall was the primary predictor; grief intensity, openness and attachment had indirect effects", "url": "https://brocku.scholaris.ca/items/bcccfe1a-51c9-4d3b-8b1b-e6e3988dca66"},
-  {"title": "Wright et al. (2014), survey of 278 bereaved people: 58% dreamed of the deceased; common themes include the deceased free of illness; effects included comfort, acceptance and also sadness", "url": "https://pubmed.ncbi.nlm.nih.gov/23449603/"},
-  {"title": "Nir & Tononi (2010), Trends in Cognitive Sciences: brain activity in REM sleep; most dreaming goes unreported", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814941"}],
- "sensitive_review": "Grief, treated gently: no message from beyond is claimed or denied, no advice, no promise that the dream heals. The partner study is described as a partner study. Nora is a character, not a real case."
+  {
+   "title": "Black, Belicki & Emberley-Ralph (2019), Dreaming 29(1): 268 adults who lost a partner in the past 2 years, 86.2% recalled dreaming of them; general dream recall was the main predictor; retrospective questionnaires",
+   "url": "https://www.psypost.org/2019/04/why-do-some-people-dream-of-deceased-loved-ones-but-other-dont-53440"
+  },
+  {
+   "title": "Black, doctoral thesis, Brock University: frequency of general dream recall was the primary predictor; grief intensity, openness and attachment had indirect effects",
+   "url": "https://brocku.scholaris.ca/items/bcccfe1a-51c9-4d3b-8b1b-e6e3988dca66"
+  },
+  {
+   "title": "Wright et al. (2014), survey of 278 bereaved people: 58% dreamed of the deceased; common themes include the deceased free of illness; effects included comfort, acceptance and also sadness",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23449603/"
+  },
+  {
+   "title": "Nir & Tononi (2010), Trends in Cognitive Sciences: brain activity in REM sleep; most dreaming goes unreported",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814941"
+  }
+ ],
+ "sensitive_review": "Grief, treated gently: no message from beyond is claimed or denied, no advice, no promise that the dream heals. The partner study is described as a partner study. Nora is a character, not a real case.",
+ "thumb_time": 0.0,
+ "description": "He died in March. Last night he was in the kitchen, making coffee, and he looked healthy.\n\nDreams like that are common. In one study of 268 people who had lost a partner in the past two years, 86% remembered dreaming about them. In another survey, people described loved ones free of the illness that took them.\n\nAnd if you never have that dream? The strongest link researchers found was how often you remember dreams at all.\n\nThe coffee cups, the 268 pairs, the brain and the calendar that loses its month are ours, made for this story. Dad, Nora and her brother are played by people filmed for Coverr's free library.\n\nSources:\nhttps://www.psypost.org/2019/04/why-do-some-people-dream-of-deceased-loved-ones-but-other-dont-53440\nhttps://brocku.scholaris.ca/items/bcccfe1a-51c9-4d3b-8b1b-e6e3988dca66\nhttps://pubmed.ncbi.nlm.nih.gov/23449603/\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC2814941\n\n#dreams #grief #sleep #psychology",
+ "tags": [
+  "dreaming of deceased loved ones",
+  "dream about someone who died",
+  "visitation dreams",
+  "dreaming of dead father",
+  "why do we dream of the dead",
+  "grief dreams",
+  "why don't I dream about my dad",
+  "dream recall",
+  "REM sleep brain",
+  "sleep science"
+ ],
+ "pinned_comment": "If someone you miss ever came back in a dream, what were they doing?",
+ "caption_instagram": "He asked if she'd eaten. That was the whole dream.\n\nWho came to see you in yours, and what were they doing? \n\n#dreams #grief #sleepscience",
+ "human_angle": "Not a list of dream meanings: a daughter who dreamed of her dad and a brother who never does. The useful turn is for the brother: in the study the strongest predictor was general dream recall, so not having the dream is no measure of love.",
+ "promise_check": "0:00 the dream; 0:14 looking healthy is a common theme; 0:21 268 people, 86 %; 0:35 why it feels real; 1:05 why some never have it; 1:28 what science cannot answer.",
+ "qa_words_ok": [
+  "nora"
+ ],
+ "writing": {
+  "title_form": "oración con Why",
+  "desc_form": "arranca con la escena del sueño",
+  "desc_len": "media",
+  "pinned_type": "pregunta"
+ },
+ "brand": {
+  "score": 90,
+  "x01": "none",
+  "narrator": "xr10",
+  "voices": {
+   "narrator": "xr10",
+   "nora": "xr11"
+  },
+  "palette": "awake = cool window light; the dream = warm lamp gold; mint only for the checker line and for what could have been",
+  "score_detail": {
+   "novelty": 5
+  }
+ },
+ "everyday": {
+  "concept": "Dreams of someone who died are common in bereavement; the dead often appear healthy. In vivid (REM) sleep, prefrontal areas are less active while limbic and memory-related areas stay active. The main predictor of having these dreams was general dream recall.",
+  "question": "Why do we dream about people who died, and why do some people never do?",
+  "phenomenon": "Bereavement dreams and dream recall",
+  "evidence": [
+   "https://www.psypost.org/2019/04/why-do-some-people-dream-of-deceased-loved-ones-but-other-dont-53440",
+   "https://brocku.scholaris.ca/items/bcccfe1a-51c9-4d3b-8b1b-e6e3988dca66",
+   "https://pubmed.ncbi.nlm.nih.gov/23449603/"
+  ]
+ },
+ "seo": {
+  "keyword": "dreaming of deceased loved ones",
+  "playlist": "X-Ray Everyday: your body, explained",
+  "questions": [
+   {
+    "q": "Is it normal to dream about someone who died?",
+    "a": "Yes, it is common. In a 2019 study of 268 people who lost a partner in the past two years, 86.2 % recalled dreaming of them."
+   },
+   {
+    "q": "Why don't I ever dream about my dad who died?",
+    "a": "The strongest predictor in that study was how often a person remembers dreams in general. Not having the dream is not shown to mean you loved them less."
+   },
+   {
+    "q": "Why do they look healthy in the dream?",
+    "a": "It is a common theme in surveys: people often describe the person as free of the illness. Why is not settled."
+   }
+  ]
+ },
+ "brand_sting": {
+  "blender": "C",
+  "at": 59.75,
+  "dur": 3.1
+ },
+ "thumbnail": {
+  "time": 0.0,
+  "zoom": 1.0,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "protect": [
+   250,
+   1050,
+   920,
+   1500
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": "#F3B765",
+  "font": "space-grotesk",
+  "tilt": 0,
+  "text_y": 230,
+  "band": 0,
+  "lines": [
+   {
+    "text": "HE DIED"
+   },
+   {
+    "text": "IN MARCH",
+    "color": "#F3B765"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "LAST NIGHT"
+     },
+     {
+      "text": "HE TALKED",
+      "color": "#F3B765"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "text": "WHO'S IN"
+     },
+     {
+      "text": "YOUR CUP?",
+      "color": "#F3B765"
+     }
+    ]
+   }
+  ],
+  "pick": 0,
+  "saturation": 1.05,
+  "contrast": 1.05,
+  "design_note": "Element for this topic: the face in the coffee, the empty chair behind"
+ }
 }
