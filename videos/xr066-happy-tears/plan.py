@@ -98,4 +98,5 @@ X=dict(_doc='System 3.0 production record, see topics/SYSTEM_3.md.',idea_id='H27
  audience_simulation='editorial simulation only, not real audience data',abandon_risks=['57.8-62.7 s channel name before the answer','31-42 s set-up of the experiment'],
  gates={g:'pass' for g in ["01_originality","02_antiboredom","03_universal_curiosity","04_first_frame","05_first_second","06_immediate_clarity","07_researchable","08_scientific_verification","09_hook_matches_evidence","10_macroloop","11_microloops","12_second_by_second","13_no_redundancy","14_explanation_clarity","15_educational_depth","16_payoff","17_audiovisual","18_sound","19_sync","20_visual_originality","21_rights","22_technical","23_identity","24_final_editorial"]})
 for g in ('17_audiovisual','18_sound','19_sync','22_technical','24_final_editorial'): X['gates'][g]=json.load(open(f'{V}/final_gates.json'))[g] if os.path.exists(f'{V}/final_gates.json') else 'pending'
+if os.path.exists(f'{V}/opening_test.json'): X['opening_test']=json.load(open(f'{V}/opening_test.json'))   # independent score of 3 openings, see REALISMO
 json.dump(X,open(f'{V}/xr3.json','w'),indent=1,ensure_ascii=False); print('mix',mix)

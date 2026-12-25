@@ -68,6 +68,7 @@ def template(vid):
          "idea_id": "", "topic": m.get("title", ""), "central_question": "", "duration_estimated_s": 0, "duration_real_s": dur,
          "hook_lab": {"chosen": lines[0] if lines else "", "why": "", "hooks": [{"text": "", "architecture": ""} for _ in range(20)]},
          "first_frame": {k: "" for k in ("visual", "verbal", "audio", "emotional", "cognitive", "motion")},
+         "opening_test": {"candidates": [{"frame0": "", "contradiction_seen": "", "score": None} for _ in range(3)], "chosen": 0, "strongest_later_shot": {"shot": "", "score": None}, "scored_by": "", "why": ""},
          "windows": {"0-0.3": "", "0.3-1": "", "1-2": "", "2-3": "", "3-5": "", "first_reward_s": None},
          "loops": [{"id": "L0", "type": "macro", "question": "", "open_s": 0, "close_s": None, "promise": "", "reward": ""}],
          "claims": [{"id": f"C{i+1}", "line": i, "claim": x, "source_url": "", "evidence": "", "study_type": "", "quality": "",
@@ -108,6 +109,18 @@ def check(vid, quiet=False):
     if lines and sim(ch, lines[0]) < 0.7 and norm(lines[0]) not in norm(ch) and norm(ch) not in norm(lines[0]): E.append("chosen_hook_is_not_the_first_spoken_line")
     if not (hl.get("why") or "").strip(): E.append("hook_why_missing")
     # FIRST FRAME + WINDOWS
+    n_ = re.match(r"xr(\d+)", vid)
+    if n_ and int(n_[1]) >= 66:   # owner 25/12/2026: the opening must grip MORE than anything else in the video
+        ot = x.get("opening_test") or {}; cs = [c for c in ot.get("candidates", []) if (c.get("frame0") or "").strip() and (c.get("contradiction_seen") or "").strip() and isinstance(c.get("score"), (int, float))]
+        k = ot.get("chosen"); st = (ot.get("strongest_later_shot") or {}); bs = st.get("score")
+        if len(cs) < 3: E.append(f"opening_test_only_{len(cs)}_complete_candidates(need 3)")
+        elif not isinstance(k, int) or not 0 <= k < len(cs): E.append("opening_test_no_choice")
+        else:
+            if cs[k]["score"] < max(c["score"] for c in cs): E.append("opening_is_not_the_best_candidate")
+            if cs[k]["score"] < 9: E.append(f"opening_too_weak:{cs[k]['score']}(need 9)")
+            if not isinstance(bs, (int, float)) or not (st.get("shot") or "").strip(): E.append("opening_not_compared_with_the_strongest_later_shot")
+            elif cs[k]["score"] <= bs: E.append(f"a_later_shot_grips_more_than_the_opening:{bs}>={cs[k]['score']}")
+        if not (ot.get("scored_by") or "").strip(): E.append("opening_test_not_scored_by_independent_reviewer")
     ff = x.get("first_frame", {})
     for k in ("visual", "verbal", "audio", "emotional", "cognitive", "motion"):
         if len((ff.get(k) or "").strip()) < 8: E.append(f"first_frame_{k}_missing")
