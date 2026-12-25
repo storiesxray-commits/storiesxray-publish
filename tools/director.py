@@ -2,7 +2,7 @@
 An independent agent, with fresh eyes, decides the form of the video BEFORE production. Automatic: nobody is asked to confirm.
   python3 tools/director.py prompt <id>    # brief for the agent (tools/director_prompt.md filled in)
   python3 tools/director.py check  <id>    # exit 2 until videos/<id>/treatment.json is complete and coherent (also part of qa.py from xr061)"""
-import json, os, sys
+import json, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 KEYS = ["stops_scroll", "clarity", "curiosity_to_the_end", "explains_the_science", "feasible_perfectly", "originality_vs_last_5"]
 SUBJ = ["body", "object", "place", "social", "number", "invisible"]
@@ -10,6 +10,34 @@ SUBJ = ["body", "object", "place", "social", "number", "invisible"]
 def total(vid):
     for p in (f"{ROOT}/out/{vid}/timing.json",):
         if os.path.exists(p): return float(json.load(open(p))["total"])
+
+def num(vid):
+    m = re.match(r"xr(\d+)", vid); return int(m.group(1)) if m else 0
+
+def words(s): return {w for w in re.findall(r"[a-z0-9]+", str(s).lower()) if w not in ("a", "an", "the", "of", "in", "on", "and", "with", "that", "to")}
+
+def same(a, b):
+    a, b = words(a), words(b); return bool(a and b) and len(a & b) / min(len(a), len(b)) >= .67
+
+def devices_check(vid, d):
+    """never the same way of explaining (owner 25/12/2026). Compares names only: the independent reviewer still judges the pictures"""
+    D = d.get("devices") or []; e = []; ids = {s.get("id") for s in d.get("shots") or []}
+    if len(D) < 3: e.append("fewer_than_3_devices")
+    for i, x in enumerate(D):
+        n = x.get("device") or f"device_{i}"
+        for k in ("idea", "kind", "device", "why_best"):
+            if len(str(x.get(k) or "")) < 4: e.append(f"{n}:{k}_missing")
+        if len(x.get("rejected") or []) < 2: e.append(f"{n}:needs_2_rejected_alternatives")
+        if x.get("shot") not in ids: e.append(f"{n}:shot_not_in_the_list")
+        if any(same(n, y.get("device")) for y in D[:i]): e.append(f"{n}:repeated_inside_the_video")
+    prev = sorted((v for v in os.listdir(f"{ROOT}/videos") if 0 < num(v) < num(vid)), key=num)[-8:]
+    for v in prev:
+        p = f"{ROOT}/videos/{v}/treatment.json"
+        if not os.path.exists(p): continue
+        for y in json.load(open(p)).get("devices") or []:
+            e += [f"{x.get('device')}:already_used_in_{v}" for x in D if same(x.get("device"), y.get("device"))]
+    e += [f"{s.get('id')}:earns_place_missing" for s in d.get("shots") or [] if s.get("kind") in ("real", "augmented") and len(str(s.get("earns_place") or "")) < 15]
+    return e
 
 def check(vid):
     p = f"{ROOT}/videos/{vid}/treatment.json"
@@ -48,6 +76,7 @@ def check(vid):
             j = s.get("join") or {}
             if j.get("link") not in joins.LINKS or len(str(j.get("carries") or "")) < 8: e.append(f"{s.get('id')}:join_missing(link + what survives the cut)")
         if sum((s.get("join") or {}).get("link") == "contrast" for s in S) > joins.MAX_BREAKS: e.append("too_many_hard_breaks")
+    if num(vid) >= 73: e += devices_check(vid, d)
     for a, b in zip(S, S[1:]):
         if abs(float(b["t0"]) - float(a["t1"])) > .05: e.append(f"gap_or_overlap_at_{a['t1']}")
     if float(S[0]["t0"]) > .01: e.append("does_not_start_at_0")

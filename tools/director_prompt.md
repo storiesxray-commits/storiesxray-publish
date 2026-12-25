@@ -49,6 +49,15 @@ OURS FIRST, ONE IDEA (owner 25/12/2026; overrides anything above or in REALISMO.
       Example of a pattern to break: a grid of small copies that light up to show a percentage (xr061 brains, xr064 phones, xr068 beds).
 Check with: python3 tools/story.py plan {ID}
 
+NEVER THE SAME WAY OF EXPLAINING (owner 25/12/2026: think every idea to the extreme like a film director; no pattern, keep trying new forms).
+   For every important idea in the script (a quantity, a time, a mechanism, a comparison, a feeling) invent at least 3 different ways to SHOW it, then keep the best for this topic.
+   List what the last 8 videos used (treatment.json "devices"; for older ones read their shots) and do not repeat it: not the same metaphor, own world, way of counting or way in.
+   Renaming an old device is repeating it. Only the channel's signatures stay: mint line, 3D X sting, captions. Techniques and code may be reused, the picture people see may not.
+   Real footage is there for impact, to explain or to connect. For each real/augmented shot write "earns_place": what it gives that our own animation could not, and how it touches the shots next to it.
+   If removing it loses nothing, it is filler: cut it. Plain footage stays at 30 % or less; everything else carries visible work of ours.
+Add to treatment.json: "devices": [{"idea": "what must be understood", "kind": "quantity|time|mechanism|comparison|emotion|other", "device": "2-5 word name of the visual form",
+   "shot": id, "rejected": ["other form", "other form"], "why_best": "..."}], at least 3, all different.
+
 Be concrete enough that another person could shoot it. Never invent facts. No confirmation questions: decide.
 Write videos/{ID}/treatment.json (English): {"about", "subject", "why_this_form", "visual_idea", "spine", "treatments": [3 x {"name","idea","frame0","first_2_5s","way_in","memorable_image","ending","risk","scores":{6 keys}}],
 "chosen": name, "stolen_from_others": [], "shots": [{"id","t0","t1","words","kind","see","sound","music","transition","search","fallback","join","role","because","bank_area"}], "mix": {"real","augmented","ours"}, "attacks": [{"problem","fix"}], "directed_by": "independent agent"}
