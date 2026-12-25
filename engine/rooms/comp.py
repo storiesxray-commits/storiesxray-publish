@@ -196,7 +196,16 @@ def s21(t,D,e):
         s_=np.clip(cv2.GaussianBlur(cv2.resize(v,(270,480)),(0,0),4)*1.9,0,1);s_=cv2.resize(s_,(W,H));u=(t-n)/max(D-n,.1);x_=XX/W;band=lambda q:np.exp(-((x_-(-.45+1.95*q))/.34)**2)
         img=img*(1-.35*(s_*k*(band(u*1.25)+band(u*1.25-.45)).clip(0,1))[...,None])+np.array([190,112,22],'f4')*(s_*band(u*1.25)*k)[...,None]+np.array([84,112,52],'f4')*(s_*band(u*1.25-.45)*k)[...,None]
     return img
-def s22(t,D,e):return fr('F1',t*30)
+def s22(t,D,e):
+    """the picture in the old frame is the aquarium, already out of focus; on 'without' it is gone and only the lamp stays"""
+    from shots import F1
+    i=min(round(t*30),113);f=fr('F1',i);cam=F1(i/113.);a=1-ss(e(w(16,'without'))-.25,e(w(16,'without'))+.55,t)
+    if a<=0:return f
+    if 'mem' not in _v:
+        m=at('A_K1',110)[640:1240,300:760];m=cv2.resize(m,(460,600));_v['mem']=cv2.GaussianBlur(m,(0,0),11)*1.25+12
+    X_=.352;y0,y1=1.6124-.462,1.6124+.452;q,_=pj(cam,[(-X_,y1,-.024),(X_,y1,-.024),(X_,y0,-.024),(-X_,y0,-.024)]);q=q[np.argsort(q[:,0])];l=q[:2][np.argsort(q[:2,1])];r=q[2:][np.argsort(q[2:,1])];dst=np.float32([l[0],r[0],r[1],l[1]])
+    P=cv2.getPerspectiveTransform(np.float32([[0,0],[460,0],[460,600],[0,600]]),dst);im=cv2.warpPerspective(_v['mem'],P,(W,H));mk_=np.zeros((H,W),np.uint8);cv2.fillPoly(mk_,[np.int32(dst*16)],255,cv2.LINE_AA,4);k=(cv2.GaussianBlur(mk_,(0,0),1.5).astype('f4')/255*a)[...,None]
+    sh=np.clip(f.mean(-1,keepdims=True)/95,.35,1.5);return f*(1-k)+(im*(.55+.45*sh)*np.array([.80,.95,1.05],'f4'))*k
 def depthring(k):return np.hypot((XX-540)/1.05,(YY-770))*k
 def s23(t,D,e):
     f=rf('s23',t*30).astype('f4')*1.12;c=e(w(17,'coming'));l=lines(rf('s23',t*30));l[1890:]=0;d=np.hypot((XX-540),(YY-770)*.62);r=560-430*ss(.1,c+.1,t);ring=np.exp(-((d-r)/150)**2)+.35*(d<r)*ss(c-.2,c+.3,t);return f*(1-.25*np.clip(ring,0,1))[...,None]+l*np.clip(ring,0,1)[...,None]
@@ -235,6 +244,7 @@ def s29(t,D,e):
         M=props.rig(p,ry);u=ss(hf-.1+.07*(j%5),hf+.35+.07*(j%5),t)*on[j]
         for sx in(-1,1):
             c=(M[:3,:3]@np.array([sx*.034,.002,-.0475]))+M[:3,3];ex=M[:3,:3]@np.array([.0245,0,0]);ey=np.array([0,.0245,0]);a=np.linspace(0,2*np.pi,40);P,z=pj(cam,[c+ex*math.cos(q)+ey*math.sin(q) for q in a]);m=np.zeros((H,W),np.uint8);cv2.fillPoly(m,[np.int32(P*16)],255,cv2.LINE_AA,4);m=m.astype('f4')/255
+            f=f*(1-.72*m[...,None])   # the studio light mirrored in a lens must not read as 'on'
             add+=m[...,None]*np.array([150,92,26],'f4')*(.42+.9*u)*(.9+.1*math.sin(t*2+j))
             if u>0:
                 d=-1 if j in(0,4,8) else 1;ar=[(-.55*d,0),(.50*d,0),(.12*d,.36),(.50*d,0),(.12*d,-.36)];Q,_=pj(cam,[c+ex*x_*.92+ey*y_*.92 for x_,y_ in ar]);v+=poly(Q,1.,False,5)*ss(kn-.45,kn-.1,t)*u;v+=m*.10*u

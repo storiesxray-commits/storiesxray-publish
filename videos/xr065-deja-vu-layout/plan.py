@@ -27,7 +27,7 @@ s19a|augmented|With the same layout, déjà vu came|the headset in profile; two 
 s19|ours|27 percent of the time. With a different one, 17.|water rises to 27 in one glass tank and to 17 in the other, on a scale from empty to full|proof|so part of us remembers?
 s20|augmented|So some part of me remembered?|the mint line crosses Sam's head: inside it, the floor plan of the room|wonder|which part?
 s21|ours|Your brain may know the shape, but not the place.|walking around the skeleton of the room; colour tries to settle on it and slides off|insight|then what is that feeling?
-s22|ours|The feeling of a memory, without the memory.|an old frame under a warm lamp; we come closer and there is no picture in it|ache|and the future part?
+s22|ours|The feeling of a memory, without the memory.|an old frame under a warm lamp holds the aquarium, out of focus; on 'without' the picture is gone|ache|and the future part?
 s23|augmented|But I still knew what was COMING.|walking down a dark corridor: mint lines draw each next door before we reach it|tension|did he?
 s24|augmented|This is Stories X-Ray, where strange feelings get explained.|the channel name over the same corridor, still moving|anticipation|was the feeling right?
 s25|real|They tested that too.|the volunteer, full height, looks around a place we cannot see|curiosity|how?
