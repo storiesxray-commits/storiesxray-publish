@@ -59,6 +59,7 @@ def scene(k):
     return _S[k]
 OUT='fr'
 def run(n,frames=None):
+    if n=='G1':return   # rendered by g1.py
     sc,path,L,(w,h),o=R[n];N=round(L*FPS);d=f'{OUT}/{n}';os.makedirs(d,exist_ok=True)
     A0,N1=o.get('rng',(0,N));todo=[f for f in range(A0,N1) if not os.path.exists(f'{d}/{f:04d}.jpg')] if frames is None else frames
     if not todo:return
