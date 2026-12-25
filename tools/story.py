@@ -11,7 +11,7 @@ Two halves:
 "ours" with a bank take filling >= 25 % of the picture ("bank_area": 0-1) counts as real presence, never as plain."""
 import hashlib, json, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-FROM, MIN_REAL, MAX_PLAIN, MIN_SHOT, MIN_TELL, AREA = 65, 30.0, 35.0, 7, 9, .25
+FROM, MIN_REAL, MAX_PLAIN, MIN_OURS, MIN_SHOT, MIN_TELL, AREA = 65, 30.0, 35.0, 45.0, 7, 9, .25
 ROLES = {"opens_question", "shows_cause", "shows_proof", "shows_consequence", "answers", "feeling", "brand"}
 OPENING = ("picture", "first_words", "music", "effect", "together", "next_2_seconds")
 MAX_SOUND_AT, MIN_OPEN_DB = .3, 0.0   # s until the first sound; the first 1.5 s are at least as strong as the whole video on average
@@ -23,14 +23,17 @@ def is_bank(s): return s.get("kind") in ("real", "augmented") or float(s.get("ba
 def bank(S):
     d = sum(float(s["t1"]) - float(s["t0"]) for s in S)
     return 100 * sum(float(s["t1"]) - float(s["t0"]) for s in S if is_bank(s)) / d if d > 0 else 100.0
-def plain(S):
+def plain(S): return share(S, "real")
+def share(S, kind):
     d = sum(float(s["t1"]) - float(s["t0"]) for s in S)
-    return 100 * sum(float(s["t1"]) - float(s["t0"]) for s in S if s.get("kind") == "real") / d if d > 0 else 100.0
+    return 100 * sum(float(s["t1"]) - float(s["t0"]) for s in S if s.get("kind") == kind) / d if d > 0 else 0.0
 def plan(v, d=None):
     d = d or load(v, "treatment.json") or {}; S = d.get("shots") or []; e = []
     if not S: return ["story_shots_missing"]
     p, b = plain(S), bank(S)
     if p > MAX_PLAIN + .05: e.append(f"plain_bank_footage_{p:.0f}%_of_the_video(max {MAX_PLAIN:.0f})")
+    o = share(S, "ours")   # owner 25/12 10:29: "45 % mínimo del video hecho enteramente por nosotros, sin contar los que llevan radiografía"
+    if o < MIN_OURS - .05: e.append(f"entirely_ours_{o:.0f}%_of_the_video(min {MIN_OURS:.0f}, takes with our X-ray do not count)")
     if b < MIN_REAL - .05: e.append(f"real_presence_{b:.0f}%_of_the_video(min {MIN_REAL:.0f}, plain + with our animation)")
     for s in S:
         if is_bank(s) and len(str(s.get("earns_place") or "")) < 15: e.append(f"{s.get('id')}:earns_place_missing(what this real take helps to feel or understand that we could not build)")
@@ -98,7 +101,7 @@ if __name__ == "__main__":
     c, v = sys.argv[1:3]; S = (load(v, "treatment.json") or {}).get("shots") or []
     if c == "bank":
         for s in S: print(f"{s['id']:>6} {float(s['t0']):6.2f}-{float(s['t1']):6.2f} {'PLAIN' if s.get('kind') == 'real' else 'real + our animation' if is_bank(s) else 'ours'}")
-        print(f"plain bank footage: {plain(S):.1f} % (max {MAX_PLAIN:.0f}) | real presence, plain + with our animation: {bank(S):.1f} % (min {MIN_REAL:.0f})")
+        print(f"plain bank footage: {plain(S):.1f} % (max {MAX_PLAIN:.0f}) | entirely ours: {share(S, 'ours'):.1f} % (min {MIN_OURS:.0f}) | real presence, plain + with our animation: {bank(S):.1f} % (min {MIN_REAL:.0f})")
     elif c == "blind": print(BLIND.replace("{MP4}", f"{ROOT}/out/{v}/{v}.mp4").replace("{RANGES}", json.dumps([[s["id"], s["t0"], s["t1"]] for s in S])))
     elif c == "template":
         p = f"{ROOT}/videos/{v}/story.json"
