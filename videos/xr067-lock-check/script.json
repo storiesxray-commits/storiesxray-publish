@@ -6,81 +6,68 @@
  "sentences": [
   [
    "Did you lock the door?",
-   0.35
+   0.4
   ],
   [
    "[nervous laugh] Yes. I think. Hold on.",
-   0.35,
+   0.4,
    "kate"
   ],
   [
    "Careful. Checking can make you LESS sure.",
-   0.45
-  ],
-  [
-   "Wait, what? How?",
-   0.35,
-   "kate"
-  ],
-  [
-   "Scientists had people check the same stove, again and again.",
    0.4
   ],
   [
-   "Their memory stayed mostly right. But it got blurry. Less detail. Less confidence.",
-   0.45
-  ],
-  [
-   "That's just one study, right?",
-   0.35,
+   "Wait, what? How?",
+   0.4,
    "kate"
   ],
   [
-   "28 studies. Over 1,600 people. Same pattern.",
-   0.45
+   "Think of a memory as a key pressed in wax. Press it once, and every tooth is there.",
+   0.4
   ],
   [
-   "Then why can't I remember locking it?",
-   0.35,
+   "Press the same spot again and again, and it smears.",
+   0.4
+  ],
+  [
+   "Scientists tested this with a stove. People checked it over and over. Their answers stayed mostly right. But the picture went blurry, and they stopped trusting it.",
+   0.4
+  ],
+  [
+   "So going back wears it out. Then why can't I remember the FIRST time?",
+   0.4,
    "kate"
   ],
   [
-   "Because locking is a habit. Your hands do it on autopilot. Your brain barely watches.",
-   0.45
+   "Because your hands did it on autopilot. The key turned, but your mind was elsewhere. No print.",
+   0.4
   ],
   [
-   "And every check makes it feel more familiar, and less like a real memory.",
-   0.45
-  ],
-  [
-   "So how do I make it stop?",
-   0.35,
+   "So how do I make it stick?",
+   0.4,
    "kate"
   ],
   [
    "This is Stories X-Ray. Here's how to check only once.",
-   0.35
-  ],
-  [
-   "Japanese train drivers point at each signal, and say it out loud.",
    0.4
   ],
   [
-   "In one test, it cut mistakes by almost 85 percent.",
-   0.45
+   "Japanese train drivers point at every signal, and say it out loud. That forces you to pay attention. In one railway test, mistakes dropped by almost 85 percent.",
+   0.4
   ],
   [
    "So I point at the lock and say it?",
-   0.35,
+   0.4,
    "kate"
   ],
   [
-   "Look once. Point. Say it. Then walk away.",
+   "Look. Point. Say it. One deep print. Now walk away.",
    0.4
   ],
   [
-   "[whispers] Locked. [pause]",
-   0.1,
+   "[whispers] Locked.",
+   0.4,
    "kate"
   ]
  ],

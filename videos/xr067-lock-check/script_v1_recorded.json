@@ -1,0 +1,93 @@
+{
+ "lang": "en-us",
+ "tone": "story",
+ "voice": "xr12",
+ "seed": 6701,
+ "sentences": [
+  [
+   "Did you lock the door?",
+   0.35
+  ],
+  [
+   "[nervous laugh] Yes. I think. Hold on.",
+   0.35,
+   "kate"
+  ],
+  [
+   "Careful. Checking can make you LESS sure.",
+   0.45
+  ],
+  [
+   "Wait, what? How?",
+   0.35,
+   "kate"
+  ],
+  [
+   "Scientists had people check the same stove, again and again.",
+   0.4
+  ],
+  [
+   "Their memory stayed mostly right. But it got blurry. Less detail. Less confidence.",
+   0.45
+  ],
+  [
+   "That's just one study, right?",
+   0.35,
+   "kate"
+  ],
+  [
+   "28 studies. Over 1,600 people. Same pattern.",
+   0.45
+  ],
+  [
+   "Then why can't I remember locking it?",
+   0.35,
+   "kate"
+  ],
+  [
+   "Because locking is a habit. Your hands do it on autopilot. Your brain barely watches.",
+   0.45
+  ],
+  [
+   "And every check makes it feel more familiar, and less like a real memory.",
+   0.45
+  ],
+  [
+   "So how do I make it stop?",
+   0.35,
+   "kate"
+  ],
+  [
+   "This is Stories X-Ray. Here's how to check only once.",
+   0.35
+  ],
+  [
+   "Japanese train drivers point at each signal, and say it out loud.",
+   0.4
+  ],
+  [
+   "In one test, it cut mistakes by almost 85 percent.",
+   0.45
+  ],
+  [
+   "So I point at the lock and say it?",
+   0.35,
+   "kate"
+  ],
+  [
+   "Look once. Point. Say it. Then walk away.",
+   0.4
+  ],
+  [
+   "[whispers] Locked. [pause]",
+   0.1,
+   "kate"
+  ]
+ ],
+ "cast": {
+  "kate": "xr2"
+ },
+ "max_gap": 0.35,
+ "max_pause": 0.45,
+ "tempo": 1.0
+}
