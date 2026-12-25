@@ -1,0 +1,883 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md.",
+ "idea_id": "H22",
+ "topic": "Every year feels shorter",
+ "central_question": "Where did the year go?",
+ "duration_estimated_s": 75,
+ "duration_real_s": 82.1,
+ "hook_lab": {
+  "chosen": "Wait. Didn't we JUST open this box?",
+  "why": "Everybody has said it with the same box in their hands; the months fly open by themselves while she says it.",
+  "hooks": [
+   {
+    "text": "Wait. Didn't we JUST open this box?",
+    "architecture": "new:double_take"
+   },
+   {
+    "text": "Where did the whole year go?",
+    "architecture": "personal_question"
+   },
+   {
+    "text": "Same eight minutes. Two different lengths.",
+    "architecture": "paradox"
+   },
+   {
+    "text": "577 people watched the same show in a scanner.",
+    "architecture": "extraordinary_number"
+   },
+   {
+    "text": "Your last ten years went faster than the ten before.",
+    "architecture": "false_intuition"
+   },
+   {
+    "text": "Every age says time flies. One thing changes.",
+    "architecture": "scientific_contradiction"
+   },
+   {
+    "text": "These two moons rise at the same speed.",
+    "architecture": "visual_demo"
+   },
+   {
+    "text": "Your brain cuts your life into pieces.",
+    "architecture": "unsettling_reveal"
+   },
+   {
+    "text": "An older brain opens fewer doors.",
+    "architecture": "hidden_discovery"
+   },
+   {
+    "text": "Nobody can prove why years get shorter.",
+    "architecture": "humanity_unknown"
+   },
+   {
+    "text": "You packed this box yesterday. It was a year ago.",
+    "architecture": "emotional_inversion"
+   },
+   {
+    "text": "Twelve months just left in two seconds.",
+    "architecture": "impossible_claim"
+   },
+   {
+    "text": "What if your year has fewer pieces now?",
+    "architecture": "perspective_shift"
+   },
+   {
+    "text": "Remember when summer lasted forever?",
+    "architecture": "childhood_identification"
+   },
+   {
+    "text": "Ask your dad how fast ten years went.",
+    "architecture": "social_dilemma"
+   },
+   {
+    "text": "Next December will feel even closer.",
+    "architecture": "future_anticipation"
+   },
+   {
+    "text": "Your calendar is fine. Your brain is not counting.",
+    "architecture": "inexplicable_everyday"
+   },
+   {
+    "text": "One moon, nine doors. One moon, five doors.",
+    "architecture": "extreme_comparison"
+   },
+   {
+    "text": "Can a year be made longer?",
+    "architecture": "existential_question"
+   },
+   {
+    "text": "The shortest year of your life might be this one.",
+    "architecture": "contextual_warning"
+   },
+   {
+    "text": "Look at the doors, not at the moon.",
+    "architecture": "instant_experiment"
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "a mother with wide eyes and, in front of her, a wooden calendar whose months are opening by themselves",
+  "verbal": "'Wait. Didn't we JUST open this box?' readable from frame 0",
+  "audio": "a wooden clack and the rattle of baubles on frame 0",
+  "emotional": "the small shock of a year gone",
+  "cognitive": "her face says yesterday, the doors say a year",
+  "motion": "APR is caught mid-swing; she lifts the box"
+ },
+ "windows": {
+  "0-0.3": "clack; JAN to MAR open, APR swinging, her face at its peak",
+  "0.3-1": "MAY and JUN bang open on JUST",
+  "1-2": "the box of baubles comes in; JUL and AUG",
+  "2-3": "cut to the tower: OCT flies open",
+  "3-5": "DEC hits its stop on 'year': twelve empty holes",
+  "first_reward_s": 3.9
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "Why does the year feel shorter?",
+   "open_s": 4.9,
+   "close_s": 66.7,
+   "promise": "Where did it go?",
+   "reward": "fewer, longer pieces may feel like less"
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "What is behind the closed door?",
+   "open_s": 20.2,
+   "close_s": 34.5,
+   "promise": "there's a new clue",
+   "reward": "one moon: the same eight minutes"
+  },
+  {
+   "id": "L2",
+   "type": "visual",
+   "question": "Who gets to the top first?",
+   "open_s": 38.9,
+   "close_s": 51.4,
+   "promise": "two moons, different doors",
+   "reward": "a perfect tie"
+  },
+  {
+   "id": "L3",
+   "type": "emotional",
+   "question": "Can I get more doors?",
+   "open_s": 67.4,
+   "close_s": 80.9,
+   "promise": "So how do I get more doors?",
+   "reward": "not proven; start with something new"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": 3,
+   "claim": "You're not alone. People of every age say time flies.",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/20163781/",
+   "evidence": "1,865 adults of 16-80 in two countries; respondents of all ages reported that time passes quickly",
+   "study_type": "survey",
+   "quality": "high",
+   "limitations": "self-report",
+   "interpretation": "plain wording",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": 4,
+   "claim": "But ask about the last TEN years. The older you are, the faster they seem to have gone.",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/20163781/",
+   "evidence": "Age differences were very small except for the question about how fast the last 10 years had passed",
+   "study_type": "survey",
+   "quality": "high",
+   "limitations": "the effect is modest",
+   "interpretation": "\"seem to have gone\": a feeling, not a clock",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": 6,
+   "claim": "Nobody knows for sure. But there's a new clue.",
+   "source_url": "https://www.livescience.com/health/neuroscience/new-study-reveals-why-time-seems-to-move-faster-the-older-we-get",
+   "evidence": "The authors call the link with felt time a hypothesis; an outside expert says plausible, not proven",
+   "study_type": "science journalism with the authors",
+   "quality": "medium",
+   "limitations": "one study",
+   "interpretation": "said before the clue",
+   "epistemic": "INCÓGNITA ABIERTA",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "line": 7,
+   "claim": "Scientists scanned the brains of 577 adults, young and old, while they all watched the same eight minutes of TV.",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/41028152/",
+   "evidence": "N = 577 (18-88 years) watched the same 8-minute film during fMRI",
+   "study_type": "fMRI, cross-sectional",
+   "quality": "high",
+   "limitations": "cross-sectional",
+   "interpretation": "the film was a TV episode",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": 8,
+   "claim": "Picture those eight minutes as a rising moon. Every time your brain shifts gears, a new door opens.",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/41028152/",
+   "evidence": "Neural states: periods of stable activity, found by a data-driven segmentation",
+   "study_type": "fMRI method",
+   "quality": "high",
+   "limitations": "states are measured region by region",
+   "interpretation": "\"shifts gears\" = a change of neural state; the moon and the doors are our picture of it",
+   "epistemic": "EXPERIMENTO MENTAL",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "line": [
+    9,
+    10
+   ],
+   "claim": "On average, younger brains opened more doors. Older brains opened fewer. And each one stayed open longer.",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/41028152/",
+   "evidence": "Neural states become significantly longer with increasing age, above all in visual and ventromedial prefrontal cortex; the oldest group had fewer states",
+   "study_type": "fMRI, 34 age groups",
+   "quality": "high",
+   "limitations": "not equally strong in every region; correlational",
+   "interpretation": "\"on average\"; the number of doors is illustrative and the description says it",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C7",
+   "line": [
+    12
+   ],
+   "claim": "Same moon. Same eight minutes.",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/41028152/",
+   "evidence": "everybody saw the same 8-minute film",
+   "study_type": "fMRI",
+   "quality": "high",
+   "limitations": "none",
+   "interpretation": "none",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C8",
+   "line": 14,
+   "claim": "Now stretch that over a year. With fewer doors, you look back, and it may feel like less happened. Like a shorter year.",
+   "source_url": "https://www.livescience.com/health/neuroscience/new-study-reveals-why-time-seems-to-move-faster-the-older-we-get",
+   "evidence": "Fewer, longer states may contribute to time feeling faster; the authors connect it with the old idea that more events make a period feel longer",
+   "study_type": "authors interpretation",
+   "quality": "medium",
+   "limitations": "no direct measure of felt time; a 2021 study found no link with the number of remembered events",
+   "interpretation": "\"may\"; the jump from minutes to a year is the hypothesis",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C9",
+   "line": 16,
+   "claim": "Nobody has proven that yet. But one of the researchers suggests new things, new places, and real time with other people.",
+   "source_url": "https://www.livescience.com/health/neuroscience/new-study-reveals-why-time-seems-to-move-faster-the-older-we-get",
+   "evidence": "Co-author Linda Geerligs suggests learning new things, travelling and meaningful social time",
+   "study_type": "expert opinion",
+   "quality": "low",
+   "limitations": "not tested",
+   "interpretation": "\"nobody has proven that yet\"",
+   "epistemic": "ESPECULACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0.0,
+   "t1": 2.55,
+   "sees": "Mom behind our table, eyes wide, mouth open, a box of gold baubles arriving in her hands. Front left our walnut calendar tower, months carved on its twelve doors: JAN to MAR open, APR caught mid-swing on frame 0; the res",
+   "hears": "Wait. Didn't we JUST open this box?",
+   "understands": "First image: a woman who feels it was yesterday, next to a year that is opening itself behind her back.",
+   "open_question": "where did it go?",
+   "new_info": "Mom behind our table, eyes wide, mouth open, a box of gold baubles arriving in her hands. Front left our walnut calendar",
+   "emotion": "surprise",
+   "visual_aid": "augmented",
+   "device": "augmented shot s01",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 2.55,
+   "t1": 4.6,
+   "sees": "Close on the same tower, same table, same warm bokeh behind. The last six month doors fly open bottom to top, a tiny paper trace of the season flips out behind each (snow, blossom, sun, leaf) and falls dark. On 'year' (3",
+   "hears": "That was a whole year ago.",
+   "understands": "She says it was just now; the twelve open doors show that a full year did go by.",
+   "open_question": "will they tie?",
+   "new_info": "Close on the same tower, same table, same warm bokeh behind. The last six month doors fly open bottom to top, a tiny pap",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s02",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 4.6,
+   "t1": 6.65,
+   "sees": "Full-height close-up of mom, same take: chin up, mouth open, a gold bauble rising in her hand; on 'Where' (5.44) her hand stops in the air. Crop keeps the TV screen out on the left and the child's sleeve out on the right",
+   "hears": "No way. Where did it go?",
+   "understands": "The year is open and empty; she asks the question the film must answer.",
+   "open_question": "where did it go?",
+   "new_info": "Full-height close-up of mom, same take: chin up, mouth open, a gold bauble rising in her hand; on 'Where' (5.44) her han",
+   "emotion": "recognition",
+   "visual_aid": "real",
+   "device": "real shot s03",
+   "exit_risk": "low",
+   "reward": "a true reaction"
+  },
+  {
+   "t0": 6.65,
+   "t1": 8.68,
+   "sees": "Same house by the tree. Start on dad in profile, arms stretched to the branches; our reframe glides along his arms, across the tree lights, to the boy and then mom holding him (arrives by 'age', 8.97). One take; the glid",
+   "hears": "You're not alone. People of every age say time flies.",
+   "understands": "'Where did it go?' was not only hers: the same feeling runs along the whole family line.",
+   "open_question": "will they tie?",
+   "new_info": "Same house by the tree. Start on dad in profile, arms stretched to the branches; our reframe glides along his arms, acro",
+   "emotion": "recognition",
+   "visual_aid": "real",
+   "device": "real shot s04",
+   "exit_risk": "low",
+   "reward": "a true reaction"
+  },
+  {
+   "t0": 8.68,
+   "t1": 10.7,
+   "sees": "Same house by the tree. Start on dad in profile, arms stretched to the branches; our reframe glides along his arms, across the tree lights, to the boy and then mom holding him (arrives by 'age', 8.97). One take; the glid",
+   "hears": "You're not alone. People of every age say time flies.",
+   "understands": "'Where did it go?' was not only hers: the same feeling runs along the whole family line.",
+   "open_question": "will they tie?",
+   "new_info": "Same house by the tree. Start on dad in profile, arms stretched to the branches; our reframe glides along his arms, acro",
+   "emotion": "recognition",
+   "visual_aid": "real",
+   "device": "real shot s04",
+   "exit_risk": "low",
+   "reward": "a true reaction"
+  },
+  {
+   "t0": 10.7,
+   "t1": 13.85,
+   "sees": "A walnut shelf with ten closed towers, numbered 10 to 1 years ago. A gust opens them all from 10 to 1, unhurried; they shut; then the same gust runs in half the time and leaves them rocking.",
+   "hears": "But ask about the last TEN years. The older you are, the faster they seem to have gone.",
+   "understands": "Every age says it flies; the difference between ages only shows when you ask about ten years.",
+   "open_question": "will they tie?",
+   "new_info": "A walnut shelf with ten closed towers, numbered 10 to 1 years ago. A gust opens them all from 10 to 1, unhurried; they s",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s05",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 13.85,
+   "t1": 17.0,
+   "sees": "A walnut shelf with ten closed towers, numbered 10 to 1 years ago. A gust opens them all from 10 to 1, unhurried; they shut; then the same gust runs in half the time and leaves them rocking.",
+   "hears": "But ask about the last TEN years. The older you are, the faster they seem to have gone.",
+   "understands": "Every age says it flies; the difference between ages only shows when you ask about ten years.",
+   "open_question": "will they tie?",
+   "new_info": "A walnut shelf with ten closed towers, numbered 10 to 1 years ago. A gust opens them all from 10 to 1, unhurried; they s",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s05",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 17.0,
+   "t1": 19.9,
+   "sees": "Mom again, close: eyes to the side, a breath, lips part; on 'why' (18.66) she tips her head and her eyes go down to the box. Cut before the forehead leaves the frame.",
+   "hears": "Okay. But why?",
+   "understands": "The older-faster pattern is on the table and nobody has explained it: she stops us.",
+   "open_question": "where did it go?",
+   "new_info": "Mom again, close: eyes to the side, a breath, lips part; on 'why' (18.66) she tips her head and her eyes go down to the ",
+   "emotion": "recognition",
+   "visual_aid": "real",
+   "device": "real shot s06",
+   "exit_risk": "low",
+   "reward": "a true reaction"
+  },
+  {
+   "t0": 19.9,
+   "t1": 23.3,
+   "sees": "One closed tower on the table, warm lights off behind it. 'Nobody knows': dark, a door handle trembles and stays shut. On 'clue' (22.69) the mint line crosses the front from bottom to top and the walnut turns translucent",
+   "hears": "Nobody knows for sure. But there's a new clue.",
+   "understands": "Her 'why' meets a closed door; the first look inside opens the investigation.",
+   "open_question": "is that why?",
+   "new_info": "One closed tower on the table, warm lights off behind it. 'Nobody knows': dark, a door handle trembles and stays shut. O",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s07",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 23.3,
+   "t1": 25.35,
+   "sees": "Mom in clean profile, alone in the crop. The mint line carries on upward from the tower, crosses her, and on 'brains' (24.79) her skull and brain light up from the inside, following her head. The brain holds one pattern ",
+   "hears": "Scientists scanned the brains of 577",
+   "understands": "The glow was in a box; now we learn that the real box is the brain, and that it switches state.",
+   "open_question": "is that why?",
+   "new_info": "Mom in clean profile, alone in the crop. The mint line carries on upward from the tower, crosses her, and on 'brains' (2",
+   "emotion": "surprise",
+   "visual_aid": "augmented",
+   "device": "augmented shot s08",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 25.35,
+   "t1": 27.4,
+   "sees": "Mom in clean profile, alone in the crop. The mint line carries on upward from the tower, crosses her, and on 'brains' (24.79) her skull and brain light up from the inside, following her head. The brain holds one pattern ",
+   "hears": "Scientists scanned the brains of 577",
+   "understands": "The glow was in a box; now we learn that the real box is the brain, and that it switches state.",
+   "open_question": "is that why?",
+   "new_info": "Mom in clean profile, alone in the crop. The mint line carries on upward from the tower, crosses her, and on 'brains' (2",
+   "emotion": "surprise",
+   "visual_aid": "augmented",
+   "device": "augmented shot s08",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 27.4,
+   "t1": 29.67,
+   "sees": "On our table two small scanner rings carved in walnut, side by side, a mint glow in each bore. In front of each, a tiny old wooden TV. On 'same' (29.79) both screens light at once with the identical picture: a paper roof",
+   "hears": "adults, young and old, while they all watched the same eight minutes of TV.",
+   "understands": "We saw one brain switch; now many brains get the same film, so only the brain can differ.",
+   "open_question": "will they tie?",
+   "new_info": "On our table two small scanner rings carved in walnut, side by side, a mint glow in each bore. In front of each, a tiny ",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s09",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 29.67,
+   "t1": 31.95,
+   "sees": "On our table two small scanner rings carved in walnut, side by side, a mint glow in each bore. In front of each, a tiny old wooden TV. On 'same' (29.79) both screens light at once with the identical picture: a paper roof",
+   "hears": "adults, young and old, while they all watched the same eight minutes of TV.",
+   "understands": "We saw one brain switch; now many brains get the same film, so only the brain can differ.",
+   "open_question": "will they tie?",
+   "new_info": "On our table two small scanner rings carved in walnut, side by side, a mint glow in each bore. In front of each, a tiny ",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s09",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 31.95,
+   "t1": 35.2,
+   "sees": "Push into one TV: the paper moon keeps rising, passes the screen's edge on 'rising' (34.01) and continues, at the same speed, inside a tall translucent tower standing behind it. X-ray view: one uninterrupted paper night ",
+   "hears": "Picture those eight minutes as a rising moon.",
+   "understands": "They all watched the same thing: here is that same thing, as one body that climbs.",
+   "open_question": "is that why?",
+   "new_info": "Push into one TV: the paper moon keeps rising, passes the screen's edge on 'rising' (34.01) and continues, at the same s",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s10",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 35.2,
+   "t1": 37.03,
+   "sees": "Closer on that tower, wood solid again. The mint thread from the scanner ring brings a pulse on 'shifts' (36.26): one divider clicks, and the door above it swings open on 'door' (37.66) with the moon just behind. The doo",
+   "hears": "Every time your brain shifts gears, a new door opens.",
+   "understands": "The moon says how long; now we learn what divides it: each change of brain state is a new door.",
+   "open_question": "is that why?",
+   "new_info": "Closer on that tower, wood solid again. The mint thread from the scanner ring brings a pulse on 'shifts' (36.26): one di",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s11",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 37.03,
+   "t1": 38.85,
+   "sees": "Closer on that tower, wood solid again. The mint thread from the scanner ring brings a pulse on 'shifts' (36.26): one divider clicks, and the door above it swings open on 'door' (37.66) with the moon just behind. The doo",
+   "hears": "Every time your brain shifts gears, a new door opens.",
+   "understands": "The moon says how long; now we learn what divides it: each change of brain state is a new door.",
+   "open_question": "is that why?",
+   "new_info": "Closer on that tower, wood solid again. The mint thread from the scanner ring brings a pulse on 'shifts' (36.26): one di",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s11",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 38.85,
+   "t1": 41.88,
+   "sees": "THE RACE. Camera locked. Two towers of equal height, brass plates YOUNGER ADULTS and OLDER ADULTS. Two moons climb level. Left nine short doors, right five taller ones: each opens as its moon arrives and drops almost shu",
+   "hears": "On average, younger brains opened more doors. Older brains opened fewer. And each one stayed open longer.",
+   "understands": "One door is one change; put two brains side by side and count nothing, just hear it.",
+   "open_question": "will they tie?",
+   "new_info": "THE RACE. Camera locked. Two towers of equal height, brass plates YOUNGER ADULTS and OLDER ADULTS. Two moons climb level",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s12",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 41.88,
+   "t1": 44.92,
+   "sees": "THE RACE. Camera locked. Two towers of equal height, brass plates YOUNGER ADULTS and OLDER ADULTS. Two moons climb level. Left nine short doors, right five taller ones: each opens as its moon arrives and drops almost shu",
+   "hears": "On average, younger brains opened more doors. Older brains opened fewer. And each one stayed open longer.",
+   "understands": "One door is one change; put two brains side by side and count nothing, just hear it.",
+   "open_question": "will they tie?",
+   "new_info": "THE RACE. Camera locked. Two towers of equal height, brass plates YOUNGER ADULTS and OLDER ADULTS. Two moons climb level",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s12",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 44.92,
+   "t1": 47.95,
+   "sees": "THE RACE. Camera locked. Two towers of equal height, brass plates YOUNGER ADULTS and OLDER ADULTS. Two moons climb level. Left nine short doors, right five taller ones: each opens as its moon arrives and drops almost shu",
+   "hears": "On average, younger brains opened more doors. Older brains opened fewer. And each one stayed open longer.",
+   "understands": "One door is one change; put two brains side by side and count nothing, just hear it.",
+   "open_question": "will they tie?",
+   "new_info": "THE RACE. Camera locked. Two towers of equal height, brass plates YOUNGER ADULTS and OLDER ADULTS. Two moons climb level",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s12",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 47.95,
+   "t1": 50.5,
+   "sees": "Mom in profile, smiling, looks at our two small towers in the front right; the moons climb level and one mint line joins them on \"same\".",
+   "hears": "But it's the same moon!",
+   "understands": "She sees the contradiction in the race: different doors, one moon.",
+   "open_question": "where did it go?",
+   "new_info": "Mom in profile, smiling, looks at our two small towers in the front right; the moons climb level and one mint line joins",
+   "emotion": "surprise",
+   "visual_aid": "augmented",
+   "device": "augmented shot s13",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 50.5,
+   "t1": 52.25,
+   "sees": "The exact locked frame of the race. On 'moon' (51.32) both moons touch the top on the same frame; every door stops. Stillness with moonlight dust drifting. On 'Same eight minutes' (52.07) the mint line drops from the two",
+   "hears": "Same moon. Same eight minutes.",
+   "understands": "She claimed it is the same moon; the tie proves it: equal time, different number of doors.",
+   "open_question": "so what do we do?",
+   "new_info": "The exact locked frame of the race. On 'moon' (51.32) both moons touch the top on the same frame; every door stops. Stil",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s14",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 52.25,
+   "t1": 54.0,
+   "sees": "The exact locked frame of the race. On 'moon' (51.32) both moons touch the top on the same frame; every door stops. Stillness with moonlight dust drifting. On 'Same eight minutes' (52.07) the mint line drops from the two",
+   "hears": "Same moon. Same eight minutes.",
+   "understands": "She claimed it is the same moon; the tie proves it: equal time, different number of doors.",
+   "open_question": "so what do we do?",
+   "new_info": "The exact locked frame of the race. On 'moon' (51.32) both moons touch the top on the same frame; every door stops. Stil",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s14",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 54.0,
+   "t1": 56.27,
+   "sees": "Mom from behind by the tree: she lifts a little red gnome and stretches to hang it high; the arm rises through the shot and never freezes. The 3D X sting rides over it from 54.08 to 58.08; behind the name there is only h",
+   "hears": "This is Stories X-Ray, where we open up everyday life.",
+   "understands": "After the tie the viewer needs one breath before the question that matters: what does this do to a year?",
+   "open_question": "what does it mean for a year?",
+   "new_info": "Mom from behind by the tree: she lifts a little red gnome and stretches to hang it high; the arm rises through the shot ",
+   "emotion": "recognition",
+   "visual_aid": "real",
+   "device": "real shot s15",
+   "exit_risk": "low",
+   "reward": "a true reaction"
+  },
+  {
+   "t0": 56.27,
+   "t1": 58.55,
+   "sees": "Mom from behind by the tree: she lifts a little red gnome and stretches to hang it high; the arm rises through the shot and never freezes. The 3D X sting rides over it from 54.08 to 58.08; behind the name there is only h",
+   "hears": "This is Stories X-Ray, where we open up everyday life.",
+   "understands": "After the tie the viewer needs one breath before the question that matters: what does this do to a year?",
+   "open_question": "what does it mean for a year?",
+   "new_info": "Mom from behind by the tree: she lifts a little red gnome and stretches to hang it high; the arm rises through the shot ",
+   "emotion": "recognition",
+   "visual_aid": "real",
+   "device": "real shot s15",
+   "exit_risk": "low",
+   "reward": "a true reaction"
+  },
+  {
+   "t0": 58.55,
+   "t1": 60.38,
+   "sees": "One tower with many small doors, moon climbing. On 'stretch' (59.22) the tower grows upward out of frame; the twelve month marks of the first tower appear as notches on its side: eight minutes became a year. The camera r",
+   "hears": "Now stretch that over a year. With fewer doors,",
+   "understands": "The race was eight minutes; now the same rule is tried on a whole year.",
+   "open_question": "can it be changed?",
+   "new_info": "One tower with many small doors, moon climbing. On 'stretch' (59.22) the tower grows upward out of frame; the twelve mon",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s16",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 60.38,
+   "t1": 62.2,
+   "sees": "One tower with many small doors, moon climbing. On 'stretch' (59.22) the tower grows upward out of frame; the twelve month marks of the first tower appear as notches on its side: eight minutes became a year. The camera r",
+   "hears": "Now stretch that over a year. With fewer doors,",
+   "understands": "The race was eight minutes; now the same rule is tried on a whole year.",
+   "open_question": "can it be changed?",
+   "new_info": "One tower with many small doors, moon climbing. On 'stretch' (59.22) the tower grows upward out of frame; the twelve mon",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s16",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 62.2,
+   "t1": 64.58,
+   "sees": "On 'look back' (62.52) the camera, now at the top, turns and looks down. The two towers, equal height. Moonlight falls out of every door and leaves one equal tile of light per door on the table: the left tower lays a lon",
+   "hears": "you look back, and it may feel like less happened. Like a shorter year.",
+   "understands": "Fewer doors, same moon: looking back, this is what is left to walk on.",
+   "open_question": "so what do we do?",
+   "new_info": "On 'look back' (62.52) the camera, now at the top, turns and looks down. The two towers, equal height. Moonlight falls o",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s17",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 64.58,
+   "t1": 66.95,
+   "sees": "On 'look back' (62.52) the camera, now at the top, turns and looks down. The two towers, equal height. Moonlight falls out of every door and leaves one equal tile of light per door on the table: the left tower lays a lon",
+   "hears": "you look back, and it may feel like less happened. Like a shorter year.",
+   "understands": "Fewer doors, same moon: looking back, this is what is left to walk on.",
+   "open_question": "so what do we do?",
+   "new_info": "On 'look back' (62.52) the camera, now at the top, turns and looks down. The two towers, equal height. Moonlight falls o",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s17",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 66.95,
+   "t1": 69.5,
+   "sees": "'Table frame': source crop 960x1080 scaled 1.125 fills the top 1215 px; our walnut tabletop, front edge soft, covers the bottom 705 px, so she sits BEHIND our table. Mom in profile by the suitcase, soft smile, gold ribbo",
+   "hears": "So how do I get more doors?",
+   "understands": "A short path is a sad place to stop: she asks what the viewer now wants to know.",
+   "open_question": "where did it go?",
+   "new_info": "'Table frame': source crop 960x1080 scaled 1.125 fills the top 1215 px; our walnut tabletop, front edge soft, covers the",
+   "emotion": "surprise",
+   "visual_aid": "augmented",
+   "device": "augmented shot s18",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 69.5,
+   "t1": 71.4,
+   "sees": "Close on the tall door. A thin divider, drawn only as a mint outline, comes from the side and stops a centimetre short of its slot; on 'proven' (70.53) it does not fit in and fades to a dotted outline. It stays there, wa",
+   "hears": "Nobody has proven that yet. But one of the researchers",
+   "understands": "She asks for a recipe; the honest picture is a divider that has not clicked in yet.",
+   "open_question": "will they tie?",
+   "new_info": "Close on the tall door. A thin divider, drawn only as a mint outline, comes from the side and stops a centimetre short o",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s19",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 71.4,
+   "t1": 73.3,
+   "sees": "Close on the tall door. A thin divider, drawn only as a mint outline, comes from the side and stops a centimetre short of its slot; on 'proven' (70.53) it does not fit in and fades to a dotted outline. It stays there, wa",
+   "hears": "Nobody has proven that yet. But one of the researchers",
+   "understands": "She asks for a recipe; the honest picture is a divider that has not clicked in yet.",
+   "open_question": "will they tie?",
+   "new_info": "Close on the tall door. A thin divider, drawn only as a mint outline, comes from the side and stops a centimetre short o",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s19",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 73.3,
+   "t1": 75.25,
+   "sees": "The outline becomes two small dotted doors in the tall opening. In the lower one, on 'things' (73.74), a paper parcel unties itself; in the upper one, on 'places' (74.78), paper hills unfold with a tiny road. Both stay p",
+   "hears": "suggests new things, new places,",
+   "understands": "It is not proven, so what would be worth trying? The first two suggestions, still only outlines.",
+   "open_question": "so what do we do?",
+   "new_info": "The outline becomes two small dotted doors in the tall opening. In the lower one, on 'things' (73.74), a paper parcel un",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s20",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 75.25,
+   "t1": 77.85,
+   "sees": "Very close: mom rests her cheek against her son, eyes lowered, a small smile, his cheek squeezed by hers. Lift the exposure one stop, warm to the tower's light. Ends before the second boy fully appears behind.",
+   "hears": "and real time with other people.",
+   "understands": "Things and places can be paper; other people cannot.",
+   "open_question": "does it happen to me?",
+   "new_info": "Very close: mom rests her cheek against her son, eyes lowered, a small smile, his cheek squeezed by hers. Lift the expos",
+   "emotion": "recognition",
+   "visual_aid": "real",
+   "device": "real shot s21",
+   "exit_risk": "low",
+   "reward": "a true reaction"
+  },
+  {
+   "t0": 77.85,
+   "t1": 79.85,
+   "sees": "The tower's top. A real walnut divider slides in and, on 'year' (78.56), finally clicks: a small new door stands at upper centre (x 640, y about 295). On 'start' (79.22) it swings open and the first WARM light of the who",
+   "hears": "Then this year, we start",
+   "understands": "She does not wait for proof: she makes one new door herself.",
+   "open_question": "so what do we do?",
+   "new_info": "The tower's top. A real walnut divider slides in and, on 'year' (78.56), finally clicks: a small new door stands at uppe",
+   "emotion": "curiosity",
+   "visual_aid": "ours",
+   "device": "ours shot s22",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  },
+  {
+   "t0": 79.85,
+   "t1": 82.1,
+   "sees": "Match cut: the golden star sits exactly where the warm door was. The boy's hand lets go of it on 'new' (80.5) and pulls back; the star stays, tree lights blink. Front left, soft-edged, our tower on the table with its one",
+   "hears": "with something new.",
+   "understands": "The new door in wood becomes a new thing that a family has just done.",
+   "open_question": "so what do we do?",
+   "new_info": "Match cut: the golden star sits exactly where the warm door was. The boy's hand lets go of it on 'new' (80.5) and pulls ",
+   "emotion": "surprise",
+   "visual_aid": "augmented",
+   "device": "augmented shot s23",
+   "exit_risk": "low",
+   "reward": "a new state of the doors"
+  }
+ ],
+ "payoff": {
+  "type": "explanation + image",
+  "answers_macroloop": "The same time cut into fewer, longer pieces may feel shorter when you look back",
+  "text": "Now stretch that over a year. With fewer doors, you look back, and it may feel like less happened. Like a shorter year."
+ },
+ "rewatch": {
+  "used": true,
+  "how": "people go back to check that the two moons were level all along; the last clack is the first sound"
+ },
+ "share_reason": "You send it to whoever packed that box with you last year.",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 13,
+   "verbal_hook": 13,
+   "curiosity": 12,
+   "universal_identification": 10,
+   "originality": 10,
+   "microhook_capacity": 9,
+   "payoff": 8,
+   "educational_depth": 5,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 5
+  },
+  "penalties": [],
+  "total": 90
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "A tower with dark holes means nothing in one second",
+   "change": "The twelve months are carved on the doors and April is mid-swing on frame 0"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "10 doors against 3 exaggerates the finding",
+   "change": "9 against 5, uneven, no numbers, and the description says the doors are illustrative"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "'Nobody knows for sure' over a still tower is a place to leave",
+   "change": "Three doors rattle from inside, one after another, before the X-ray"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "The box was hidden behind the tower",
+   "change": "Tower moved to the left; her face and the box are free"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "The moon appeared out of nowhere",
+   "change": "It is born on the TV everybody watches and climbs out of the screen into the tower"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "If passed doors stay open, 'stayed open longer' is not shown",
+   "change": "Every door drops almost shut when its moon leaves"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "'Older brain' may sting",
+   "change": "'On average', equal towers, same moon, a tie; mom is never put beside the older tower"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "Counting balls or phones is what the channel did before",
+   "change": "New device: one night, one moon, different doors"
+  }
+ ],
+ "opening_test": {
+  "candidates": [],
+  "chosen": 0,
+  "strongest_later_shot": {},
+  "scored_by": "pending",
+  "why": "pending"
+ },
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "19.9-22.6 s nobody knows",
+  "54-58 s channel name before the payoff"
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "23_identity": "pass",
+  "04_first_frame": "pending",
+  "05_first_second": "pending",
+  "17_audiovisual": "pending",
+  "18_sound": "pending",
+  "19_sync": "pending",
+  "22_technical": "pending",
+  "24_final_editorial": "pending"
+ }
+}

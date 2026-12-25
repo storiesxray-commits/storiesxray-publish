@@ -15,5 +15,5 @@ async def still(shot,ts,w=540,n=8,out='st'):
         for t in ts:
             t0=time.time(); d=await p.evaluate(f"async()=>{{const s=SHOTS['{shot}'];if(s.pre)await s.pre({t});X.render({t},{n},x=>s.set(x));return X.grab();}}"); open(f'{out}/{shot}_{t:07.3f}.jpg','wb').write(base64.b64decode(d.split(',')[1])); print(shot,t,round(time.time()-t0,2),'s',flush=True)
         await b.close()
-if __name__=='__main__':
+if __name__=='__main__' and 'r.py' in sys.argv[0]:
     asyncio.run(still(sys.argv[1],[float(x) for x in sys.argv[2].split(',')],int(sys.argv[3]),int(sys.argv[4])))

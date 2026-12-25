@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/lib.js"></script>
+    <style>
+      @font-face { font-family: "SGr"; src: url("assets/fonts/SpaceGrotesk-700.ttf"); font-weight: 700; }
+      @font-face { font-family: "SGr"; src: url("assets/fonts/SpaceGrotesk-500.ttf"); font-weight: 500; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0706; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      video.shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #grain { position: absolute; inset: 0; z-index: 30; opacity: .045; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      #foot { position: absolute; left: 0; bottom: 0; width: 1080px; height: 900px; z-index: 28; background: linear-gradient(rgba(8,5,4,0), rgba(8,5,4,.50) 45%, rgba(8,5,4,.55)); }
+      #headg { position: absolute; left: 0; top: 0; width: 1080px; height: 620px; z-index: 28; opacity: 0; background: linear-gradient(rgba(20,12,9,.66), rgba(20,12,9,.52) 62%, rgba(20,12,9,0)); }
+      .c2l { text-wrap: balance; left: 60px !important; width: 960px !important; }
+      html.clean #subs { opacity: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <!-- xr073 "Same Moon, Fewer Doors": one family (Coverr) and a walnut calendar tower of our own (engine/tower) on the same table. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="82.1" data-width="1080" data-height="1920" data-motion-blur="off">
+      <div id="clips"></div>
+      <audio id="mix" class="clip" data-start="0" data-duration="82.1" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="headg"></div><div id="foot"></div><div id="grain"></div>
+      <div id="subs"></div>
+    </div>
+    <script>
+      const X = window.XR, sm = X.sm, D = 82.1, $ = (i) => document.getElementById(i);
+      const S = [["s01", 0, 2.55], ["s02", 2.55, 4.6], ["s03", 4.6, 6.65], ["s04", 6.65, 10.7], ["s05", 10.7, 17.0], ["s06", 17.0, 19.9], ["s07", 19.9, 23.3], ["s08", 23.3, 27.4], ["s09", 27.4, 31.95], ["s10", 31.95, 35.2], ["s11", 35.2, 38.85], ["s12", 38.85, 47.95], ["s13", 47.95, 50.5], ["s14", 50.5, 54.0], ["s15", 54.0, 58.55], ["s16", 58.55, 62.2], ["s17", 62.2, 66.95], ["s18", 66.95, 69.5], ["s19", 69.5, 75.25], ["s21", 75.25, 77.85], ["s22", 77.85, 79.85], ["s23", 79.85, 82.1]];
+      $("clips").outerHTML = S.map(([id, a, b], i) => `<div class="cam" id="c${id}" style="z-index:${1 + i % 19}"><video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${a}" data-duration="${(b - a + .02).toFixed(3)}" data-track-index="${3 + i % 2}"></video></div>`).join("");
+      if (window.TIMING_FULL) TIMING_FULL.sentences[0].words.forEach((w, i) => { w.s = -0.6 + i * .05; });   // frame 0 reads without sound
+      const IN = (t, ...L) => L.some((id) => { const q = S.find((x) => x[0] === id); return t >= q[1] - .001 && t < q[2]; });
+      const TOP = ["s05", "s09", "s12", "s13", "s14", "s17", "s18", "s19"];
+      X.captions2({ seed: "xr073-year-shorter", size: 76, chars: 36, words: 7, lockPos: true, cuts: S.map((x) => x[1]).filter((x) => x > 0),
+        pos: (t) => (IN(Math.max(0, t + 0.1), ...TOP) ? "top" : "bottom"),
+        show: { eight: "8" }, fx: { "577": { num: "roll" } },
+        keys: ["just", "year", "flies", "ten", "faster", "why", "nobody", "clue", "brains", "577", "same", "moon", "door", "more", "fewer", "longer", "less", "shorter", "doors", "things", "places", "people", "new"], big: ["ten"],
+        prev: { line: "focus", key: "grow", big: "focus", num: "count" },
+        look: { line: "scale", key: "pop", key2: "underline", big: "stack", num: "roll", exit: "up" } });
+      X.life((t) => {
+        S.forEach(([id, a, b]) => { $("c" + id).style.opacity = t >= a - .001 && t < b ? 1 : 0; });
+        $("foot").style.opacity = IN(t, ...TOP) ? 0 : IN(t, "s01", "s22") ? .45 : .8;
+        $("headg").style.opacity = IN(t, "s13", "s18") ? 1 : IN(t, "s17", "s19") ? .6 : 0;
+      });
+      const tl = gsap.timeline({ paused: true }), clock = { t: 0 }, gr = { k: 0 };
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
+      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); $("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
+      window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; X.tick(0); tl.seek(0);
+    </script>
+  </body>
+</html>

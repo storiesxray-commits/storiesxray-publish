@@ -1,0 +1,94 @@
+{
+ "licence_check": "25/12/2026: every clip read with tools/coverr.py before download: real footage, not AI, not premium, not sponsored. Coverr licence: free for commercial use, no attribution needed (https://coverr.co/license). Wood textures and light: Poly Haven, CC0.",
+ "mix": {
+  "real": 19.7,
+  "augmented": 17.1,
+  "ours": 63.3
+ },
+ "clips": [
+  {
+   "name": "mom-talks",
+   "page": "https://coverr.co/videos/mom-talks-about-christmas-decorations-x8mgsmyu7t",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-25",
+   "shows": "mom opens a clear box of gold baubles, surprised",
+   "used_for": "s01 s03 s06",
+   "why_this_part": "the seconds when her eyes are widest and her mouth is open; the box comes into frame at 2.0 s",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "mom-ornaments",
+   "page": "https://coverr.co/videos/mom-and-sons-with-christmas-ornaments-2kk4qnkczt",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-25",
+   "shows": "the same mom in profile beside the suitcase of ornaments",
+   "used_for": "s08 s13 s18",
+   "why_this_part": "a clean profile for the X-ray; a smile that looks at where our towers stand",
+   "xray": true,
+   "warnings": []
+  },
+  {
+   "name": "mom-lifts-son",
+   "page": "https://coverr.co/videos/mom-lifts-son-so-he-can-decorate-tree-83fsdo5fzg",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-25",
+   "shows": "dad, the tree, mom holding her son",
+   "used_for": "s04",
+   "why_this_part": "one take with three ages; the reframe glides along the arms and never shows the print on his shirt",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "mom-gnome",
+   "page": "https://coverr.co/videos/mom-puts-santa-toy-on-christmas-tree-nqgpedv595",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-25",
+   "shows": "mom from behind, picks up a gnome",
+   "used_for": "s15",
+   "why_this_part": "no face behind the name of the channel; her arm keeps moving",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "mom-hugs",
+   "page": "https://coverr.co/videos/mom-hugs-her-son-near-the-christmas-tree-aau6cs4eaa",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-25",
+   "shows": "mom leans her cheek on her son",
+   "used_for": "s21",
+   "why_this_part": "the moment the two faces touch",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "boy-star",
+   "page": "https://coverr.co/videos/boy-putting-a-star-on-the-christmas-tree-wobooaytgg",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-25",
+   "shows": "a small hand lets go of the star on top of the tree",
+   "used_for": "s23",
+   "why_this_part": "the hand lets go on the word new",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "tree-bokeh",
+   "page": "https://coverr.co/videos/family-decorates-a-christmas-tree-tfijo9gw3o",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-25",
+   "shows": "the same tree, thrown far out of focus",
+   "used_for": "background of every tower shot",
+   "why_this_part": "only the tree, first 6 seconds, unrecognisable people cropped out",
+   "xray": false,
+   "warnings": []
+  }
+ ]
+}
