@@ -76,5 +76,8 @@
  },
  "max_gap": 0.35,
  "max_pause": 0.45,
- "tempo": 1.0
+ "tempo": 1.0,
+ "gain_db": {
+  "15": 7
+ }
 }

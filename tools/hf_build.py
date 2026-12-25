@@ -15,7 +15,7 @@ ap.add_argument("--fps", type=int, default=60); ap.add_argument("--no-blur", act
 a = ap.parse_args()
 VID, OUT, PY = a.vid, f"{ROOT}/out/{a.vid}", sys.executable
 V = f"{ROOT}/videos/{VID}"; HF = f"{OUT}/hf"; ENG = f"{ROOT}/engine/hyperframes"
-HFBIN = f"{ROOT}/node_modules/.bin/hyperframes"
+HFBIN = os.environ.get("HF_BIN") or f"{ROOT}/node_modules/.bin/hyperframes"   # HF_BIN = try a newer version without touching the shared one
 env = {**os.environ, "HYPERFRAMES_NO_TELEMETRY": "1", "DO_NOT_TRACK": "1"}
 def run(*cmd, **kw): print("$", " ".join(cmd)); subprocess.run(cmd, check=True, cwd=kw.pop("cwd", ROOT), env=env, **kw)
 
