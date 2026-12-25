@@ -1,0 +1,106 @@
+{
+ "lang": "en-us",
+ "tone": "mystery",
+ "voice": "xr10",
+ "seed": 7201,
+ "sentences": [
+  [
+   "You're home alone. And you hear a noise.",
+   0.5
+  ],
+  [
+   "[whispers] Hello? [pause] Is someone there?",
+   0.45,
+   "mia"
+  ],
+  [
+   "Your heart is already pounding. Before you even know what it was.",
+   0.4
+  ],
+  [
+   "[shaky] It sounded like a FOOTSTEP.",
+   0.45,
+   "mia"
+  ],
+  [
+   "That noise was probably real. At night, the air cools. Wood and pipes shrink a tiny bit, the floor shifts, and it creaks.",
+   0.5
+  ],
+  [
+   "Okay. But why does a creak feel SO scary in the dark?",
+   0.4,
+   "mia"
+  ],
+  [
+   "Scientists tested that. People wore headphones and heard sudden loud bangs. Some with the lights on, some in the dark. And they measured how hard each person blinked.",
+   0.45
+  ],
+  [
+   "[nervous] Blinked?",
+   0.35,
+   "mia"
+  ],
+  [
+   "A blink is the first part of a jump. Bigger blink, bigger scare.",
+   0.45
+  ],
+  [
+   "And in the dark?",
+   0.4,
+   "mia"
+  ],
+  [
+   "[pause] Same noise. Bigger blink.",
+   0.55
+  ],
+  [
+   "The dark didn't change the sound. It made the same scare bigger.",
+   0.45
+  ],
+  [
+   "You're on Stories X-Ray, where we explain it all with science.",
+   0.35
+  ],
+  [
+   "So why does your brain guess a person, not the wind? Think of a smoke alarm. It goes off for burnt toast, so it never misses a fire.",
+   0.45
+  ],
+  [
+   "Your brain is set the same way. Jumping at nothing costs a few seconds. Missing a real intruder could cost your life. So it picks the most dangerous guess.",
+   0.5
+  ],
+  [
+   "So it would rather be wrong.",
+   0.4,
+   "mia"
+  ],
+  [
+   "Better many false alarms than one missed fire. Scientists call it the smoke detector principle.",
+   0.5
+  ],
+  [
+   "But why does the DARK make it worse?",
+   0.4,
+   "mia"
+  ],
+  [
+   "Rats are night animals, and they get jumpier in bright light. We're day animals, and we get jumpier in the dark. Why exactly? Scientists aren't sure yet.",
+   0.5
+  ],
+  [
+   "[nervous laugh] So it was just the house.",
+   0.4,
+   "mia"
+  ],
+  [
+   "Probably. That pounding heart isn't proof someone's there. It's proof your alarm works. [pause]",
+   0.1
+  ]
+ ],
+ "cast": {
+  "mia": "xr9"
+ },
+ "max_gap": 0.35,
+ "max_pause": 0.45,
+ "tempo": 1.0
+}
