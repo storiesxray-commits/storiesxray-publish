@@ -1,0 +1,854 @@
+{
+ "about": "Everybody feels this year vanished; at the end they know that in the same eight minutes older adults' brains changed state fewer times, for longer, and that this may be a clue to why years feel shorter.",
+ "subject": "invisible",
+ "why_this_form": "Time cannot be filmed, so it gets one body (a moon that never changes speed) and its divisions get another (doors). A physical tower shows both at once and stops people confusing real time with felt time. Plain bank footage is about 20 %: mom's face asks every question and one hug cannot be faked; the explanation is all ours, so more would only decorate.",
+ "visual_idea": {
+  "image": "Same Moon, Fewer Doors: a slim walnut calendar tower with little hinged doors; behind them one paper moon climbs from bottom to top. Moon = the eight minutes. Door = one stretch of brain state.",
+  "why_it_explains": "On a napkin: two equal towers, two moons level, many doors here, few there. Same duration, different number of parts. It cannot be used for another topic because it needs both a fixed clock and a count that varies.",
+  "stages": [
+   {
+    "shot": "s02",
+    "state": "Twelve month doors flung open on darkness: the year is gone and we do not know why"
+   },
+   {
+    "shot": "s10",
+    "state": "Inside there is one uninterrupted night and one moon; dividers only cut it into parts"
+   },
+   {
+    "shot": "s12",
+    "state": "Two towers race: many short doors against few tall ones, moons locked together"
+   },
+   {
+    "shot": "s14",
+    "state": "Both moons arrive on the same frame: equal time, different doors"
+   },
+   {
+    "shot": "s16",
+    "state": "Dividers slide out over a year; doors merge while the moon keeps its speed"
+   },
+   {
+    "shot": "s17",
+    "state": "Few doors leave a short path of light to look back on"
+   },
+   {
+    "shot": "s22",
+    "state": "A new divider clicks in, a small door opens on the first warm light"
+   }
+  ]
+ },
+ "opening": {
+  "picture": "Mom frozen in real surprise with the clear box of gold baubles, and in front of her a wooden calendar tower whose month doors are already flying open by themselves.",
+  "first_words": "Wait. Didn't we JUST open this box?",
+  "music": "Tight music-box ostinato over a low string, tension present on frame 0",
+  "effect": "A wooden door clack on frame 0; the loudest clack lands on 'JUST' at 0.85 s",
+  "together": "Her face says yesterday, the doors say a year: picture and words contradict each other, and every clack is both the music's beat and a month going by.",
+  "next_2_seconds": "At 2.55 s we jump to the tower: the last six months slam open and stop on 'year', leaving twelve black openings. The question grows from 'this box' to 'where did the year go'.",
+  "takes_compared": [
+   {
+    "page": "https://coverr.co/videos/mom-talks-about-christmas-decorations-x8mgsmyu7t",
+    "why": "WON, 2.50-5.05: mouth open, eyes wide, the box in her hands and rising at 3.2; 960 px crop shows face and box and leaves the TV out"
+   },
+   {
+    "page": "https://coverr.co/videos/mom-talks-about-christmas-decorations-x8mgsmyu7t (0.30-2.85)",
+    "why": "Lost by little: the stronger face, but the box is outside the crop and 'this box' needs it; used in s03"
+   },
+   {
+    "page": "https://coverr.co/videos/mom-and-sons-with-christmas-ornaments-2kk4qnkczt",
+    "why": "Lost: she smiles in profile, calm; no contradiction in frame 0"
+   },
+   {
+    "page": "https://coverr.co/videos/boy-picking-up-christmas-decorations-jbmgwxwkr7",
+    "why": "Lost: beautiful baubles, but the child would become the protagonist and he feels no surprise"
+   },
+   {
+    "page": "https://coverr.co/videos/mom-puts-santa-toy-on-christmas-tree-nqgpedv595",
+    "why": "Lost: seen from behind, no face, reads as a pretty stock scene"
+   },
+   {
+    "page": "https://coverr.co/videos/mom-gathers-broken-christmas-ornaments-qzqtgtjqhh",
+    "why": "Lost: arms and shirt print cover the action, unreadable at phone size"
+   }
+  ]
+ },
+ "spine": {
+  "person": "Mom, the woman in the plaid shirt",
+  "place": "Her living room on the day the decorations come out, with our walnut table in front of her",
+  "series": "One Coverr family shoot: same house, clothes and tree in every take",
+  "thread": "The moon and the mint line that finds it: it leaves one shot and enters the next at the same height"
+ },
+ "creative": {
+  "wild_ideas": [
+   "One gold ribbon of fixed length cut into many small bows or a few big ones",
+   "A suitcase of ornaments with many small compartments or a few huge ones",
+   "A year of gift wrap that folds itself into few or many creases",
+   "The tree's shadow used as a sundial across the floorboards",
+   "An advent-style wooden tower with a single moon behind its doors",
+   "Impossible: the house is a music box, one tune played on a drum with many or few pins",
+   "Impossible: a whole year passes behind the wall while mom opens one box"
+  ],
+  "technique": "paper-theatre cutaway with a synchronised race",
+  "why_this_topic_needs_it": "The finding is a comparison: the same eight minutes divided differently. Only two cutaways running in sync show equal time and unequal parts in one look.",
+  "trials": [
+   {
+    "dimension": "sound",
+    "what": "Door clicks are the only percussion, dense on the left and sparse on the right",
+    "expect": "People hear the difference before it is explained"
+   },
+   {
+    "dimension": "camera",
+    "what": "Locked frame for the whole race, only moons and doors move",
+    "expect": "People compare the two towers and rewatch the tie"
+   },
+   {
+    "dimension": "light_colour",
+    "what": "Moonlight is the only light inside; warm light enters only through the last new door",
+    "expect": "The ending feels hopeful without a speech"
+   }
+  ],
+  "by": "creative director agent ab7047c8"
+ },
+ "treatments": [
+  {
+   "name": "Same Moon, Fewer Doors",
+   "idea": "Mind: a physicist who builds a working model. A year and eight minutes become one tower with a moon at constant speed; the only variable is how many doors divide it.",
+   "frame0": "Mom's shock with the box while the tower's month doors fly open in front of her",
+   "first_2_5s": "0.0 clack, doors already flapping; 0.85 loudest door on JUST; 2.1 she lifts the box; 2.55 jump to the last six doors",
+   "way_in": "The mint line turns the walnut translucent",
+   "memorable_image": "Two moons touching the top on the same frame over very different doors",
+   "ending": "One new small door opens on warm light and becomes the boy's star",
+   "risk": "Viewers may read doors as memories or the left tower as a child; brass plates say adults and doors follow brain clicks",
+   "scores": {
+    "stops_scroll": 9,
+    "clarity": 9,
+    "curiosity_to_the_end": 9,
+    "explains_the_science": 10,
+    "feasible_perfectly": 8,
+    "originality_vs_last_5": 9
+   }
+  },
+  {
+   "name": "The Night Behind the Wall",
+   "idea": "Mind: a suspense director. Mom opens one box while a whole year rushes past behind the living-room wall; something took it and we hunt for the thief.",
+   "frame0": "Mom in front of a wall whose edges leak racing daylight",
+   "first_2_5s": "Light races under the skirting board; baubles tremble; she freezes on JUST",
+   "way_in": "The mint line opens the wall",
+   "memorable_image": "Four seasons running behind a quiet woman",
+   "ending": "The wall opens and she steps toward the light",
+   "risk": "Great feeling, but the study's result needs a second metaphor; the thief suggests a culprit science does not have",
+   "scores": {
+    "stops_scroll": 9,
+    "clarity": 6,
+    "curiosity_to_the_end": 8,
+    "explains_the_science": 5,
+    "feasible_perfectly": 7,
+    "originality_vs_last_5": 8
+   }
+  },
+  {
+   "name": "The Ribbon Cut Twice",
+   "idea": "Mind: an information designer. Two gold ribbons of equal length: one is cut into many bows, the other into few; time is length and brain changes are cuts.",
+   "frame0": "Scissors closing on a taut gold ribbon next to the box",
+   "first_2_5s": "Snip on frame 0; ribbon falls in pieces; JUST on the second snip",
+   "way_in": "The mint line runs along the ribbon and shows the hidden cuts",
+   "memorable_image": "Two ribbons laid side by side, equal length, different bows",
+   "ending": "She ties one new bow with her son",
+   "risk": "Clear but static; nothing moves in time, so 'the same eight minutes' must be believed instead of seen",
+   "scores": {
+    "stops_scroll": 7,
+    "clarity": 8,
+    "curiosity_to_the_end": 6,
+    "explains_the_science": 8,
+    "feasible_perfectly": 8,
+    "originality_vs_last_5": 8
+   }
+  }
+ ],
+ "chosen": "Same Moon, Fewer Doors",
+ "stolen_from_others": [
+  "From The Night Behind the Wall: seasons flash past while she stands still (s01-s02)",
+  "From The Ribbon Cut Twice: equal lengths checked with one straight line (s13-s14)"
+ ],
+ "devices": [
+  {
+   "idea": "A whole year went by without being noticed",
+   "kind": "time",
+   "device": "month doors slamming upward",
+   "shot": "s02",
+   "rejected": [
+    "calendar pages flying off",
+    "seasons through a window"
+   ],
+   "why_best": "It is already the mechanism that will explain the topic, so the hook is also the first lesson"
+  },
+  {
+   "idea": "Older people feel the last ten years went faster",
+   "kind": "emotion",
+   "device": "one gust along ten towers",
+   "shot": "s05",
+   "rejected": [
+    "ten candles burning down",
+    "a road seen from a speeding car"
+   ],
+   "why_best": "Same ten objects, two passes: only the feeling of speed changes, never the amount of time"
+  },
+  {
+   "idea": "A change of brain state starts a new stretch",
+   "kind": "mechanism",
+   "device": "brain click unlocks hinge",
+   "shot": "s11",
+   "rejected": [
+    "gears changing in a gearbox",
+    "radio stations switching"
+   ],
+   "why_best": "One sound joins the brain in s08 and the door, so cause and effect need no text"
+  },
+  {
+   "idea": "Same eight minutes, more or fewer states",
+   "kind": "comparison",
+   "device": "two moons tied race",
+   "shot": "s12",
+   "rejected": [
+    "two bar charts",
+    "two ribbons cut differently"
+   ],
+   "why_best": "Time runs in front of the viewer, who checks the tie personally"
+  },
+  {
+   "idea": "Looking back, fewer states may feel like less happened",
+   "kind": "quantity",
+   "device": "floor tiles of moonlight",
+   "shot": "s17",
+   "rejected": [
+    "a shrinking calendar",
+    "an almost empty photo album"
+   ],
+   "why_best": "Tower height (real time) and path length (feeling) are separate things in one picture"
+  },
+  {
+   "idea": "The advice is a suggestion, not a proven result",
+   "kind": "other",
+   "device": "divider that does not click",
+   "shot": "s19",
+   "rejected": [
+    "a question mark",
+    "a stamp saying unproven"
+   ],
+   "why_best": "Honesty becomes an action, and it sets up the click that resolves the film"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "t0": 0,
+   "t1": 2.55,
+   "words": "Wait. Didn't we JUST open this box?",
+   "kind": "augmented",
+   "see": "'Table frame': source crop 960x1080 scaled 1.125 fills the top 1215 px; our walnut tabletop, front edge soft, covers the bottom 705 px, so she sits BEHIND our table. Frame 0: mom, mouth already open, eyes wide at someone off frame, clear box of gold baubles in her hands. Front right (x 800-1040, y 560-1500), sharp, our slim walnut calendar tower: twelve little month doors, the lowest three already flung open, the next ones flapping open upward one by one. On 'JUST' (0.85) the sixth door bangs open; on 'box' (2.09) she lifts the box. Behind the doors only darkness.",
+   "sound": "Frame 0: wooden door clack plus the rattle of baubles in plastic; clacks climb in pitch with the doors; low room tone",
+   "music": "Starts on frame 0: tight plucked music-box ostinato over a low held string, already tense",
+   "transition": "opens cold, already moving",
+   "role": "opens_question",
+   "because": "First image: a woman who feels it was yesterday, next to a year that is opening itself behind her back.",
+   "bank_area": 0.63,
+   "clip": {
+    "page": "https://coverr.co/videos/mom-talks-about-christmas-decorations-x8mgsmyu7t",
+    "in": 2.5,
+    "out": 5.05,
+    "crop": "x 220-1180 table frame"
+   },
+   "search": "surprised woman holding box of christmas ornaments",
+   "fallback": "woman reacting while unpacking christmas decorations",
+   "earns_place": "A real, unposed shock with the real box in her hands; no animation of ours can give that face. Our tower stands on the table in front of her, in her light."
+  },
+  {
+   "id": "s02",
+   "t0": 2.55,
+   "t1": 4.6,
+   "words": "That was a whole year ago.",
+   "kind": "ours",
+   "see": "Close on the same tower, same table, same warm bokeh behind. The last six month doors fly open bottom to top, a tiny paper trace of the season flips out behind each (snow, blossom, sun, leaf) and falls dark. On 'year' (3.66) the top door hits its stop. All twelve hang open on black; the whole run, from frame 0, is a wave with no pause.",
+   "sound": "Six accelerating clacks, then on 'year' one deeper wooden stop and a creak",
+   "music": "Ostinato climbs with the doors and hangs on an unresolved note at 'ago'",
+   "transition": "cut on the seventh door as it swings",
+   "role": "shows_proof",
+   "because": "She says it was just now; the twelve open doors show that a full year did go by.",
+   "bank_area": 0,
+   "join": {
+    "link": "thread",
+    "carries": "the tower stays at the right third, the door wave continues upward without a missed beat"
+   }
+  },
+  {
+   "id": "s03",
+   "t0": 4.6,
+   "t1": 6.65,
+   "words": "No way. Where did it go?",
+   "kind": "real",
+   "see": "Full-height close-up of mom, same take: chin up, mouth open, a gold bauble rising in her hand; on 'Where' (5.44) her hand stops in the air. Crop keeps the TV screen out on the left and the child's sleeve out on the right.",
+   "sound": "Room tone, sleeve rustle, tinsel bauble crunch",
+   "music": "Music thins to two plucked notes",
+   "transition": "cut on the last door stop to her face",
+   "role": "opens_question",
+   "because": "The year is open and empty; she asks the question the film must answer.",
+   "bank_area": 1.0,
+   "join": {
+    "link": "eyeline",
+    "carries": "her stare meets the open tower of the shot before"
+   },
+   "clip": {
+    "page": "https://coverr.co/videos/mom-talks-about-christmas-decorations-x8mgsmyu7t",
+    "in": 0.3,
+    "out": 2.35,
+    "crop": "x 300-907 full height"
+   },
+   "search": "woman surprised face holding ornament close up",
+   "fallback": "woman looking up confused at home",
+   "earns_place": "Her disbelief is the viewer's own; same person and minute as the opening, one size closer."
+  },
+  {
+   "id": "s04",
+   "t0": 6.65,
+   "t1": 10.7,
+   "words": "You're not alone. People of every age say time flies.",
+   "kind": "real",
+   "see": "Same house by the tree. Start on dad in profile, arms stretched to the branches; our reframe glides along his arms, across the tree lights, to the boy and then mom holding him (arrives by 'age', 8.97). One take; the glide is eased, 4 s. Dad's shirt print stays turned away from us.",
+   "sound": "Pine needles brushed, soft family murmur, tiny wire of lights",
+   "music": "Ostinato returns, warmer",
+   "transition": "cut on her raised hand to his raised arms",
+   "role": "shows_proof",
+   "because": "'Where did it go?' was not only hers: the same feeling runs along the whole family line.",
+   "bank_area": 1.0,
+   "join": {
+    "link": "match_motion",
+    "carries": "a lifted hand becomes lifted arms, moving to the right"
+   },
+   "clip": {
+    "page": "https://coverr.co/videos/mom-lifts-son-so-he-can-decorate-tree-83fsdo5fzg",
+    "in": 4.5,
+    "out": 8.55,
+    "crop": "607 wide, x pans 80 to 1010, eased"
+   },
+   "search": "family decorating christmas tree side view",
+   "fallback": "parents and child decorate tree together",
+   "earns_place": "Real people of different ages in one single gesture; the glide joins them without a cut."
+  },
+  {
+   "id": "s05",
+   "t0": 10.7,
+   "t1": 17.0,
+   "words": "But ask about the last TEN years. The older you are, the faster they seem to have gone.",
+   "kind": "ours",
+   "see": "Our table, very long now: ten closed towers in a row going away into the warm bokeh, camera at table height sliding slowly along the first ones. Pass 1, 'the last TEN years' (12.0-13.4): doors open in a wave from the farthest tower to the nearest, unhurried, one gust. Doors swing shut. Pass 2, 'the faster they seem to have gone' (14.8-16.3): the same wave over the same ten towers in half the time, and the gust pushes the last tower so it rocks and settles. No moon and no numbers here: this is how it FEELS, not a clock.",
+   "sound": "A long wooden ripple from far to near, then the same ripple twice as fast; the last tower rocks on the wood",
+   "music": "Two swells, the second shorter and higher; cut to a held string on 'gone'",
+   "transition": "the reframe continues to the right and lands on the row",
+   "role": "shows_proof",
+   "because": "Every age says it flies; the difference between ages only shows when you ask about ten years.",
+   "bank_area": 0,
+   "join": {
+    "link": "match_motion",
+    "carries": "the slide to the right continues at the same speed; tree lights stay as bokeh"
+   }
+  },
+  {
+   "id": "s06",
+   "t0": 17.0,
+   "t1": 19.9,
+   "words": "Okay. But why?",
+   "kind": "real",
+   "see": "Mom again, close: eyes to the side, a breath, lips part; on 'why' (18.66) she tips her head and her eyes go down to the box. Cut before the forehead leaves the frame.",
+   "sound": "Everything drops to room tone; one bauble rolls inside the box",
+   "music": "Silence under 'why', only the held string",
+   "transition": "cut on the rocking tower settling",
+   "role": "opens_question",
+   "because": "The older-faster pattern is on the table and nobody has explained it: she stops us.",
+   "bank_area": 1.0,
+   "join": {
+    "link": "eyeline",
+    "carries": "the tower stands where her eyes go"
+   },
+   "clip": {
+    "page": "https://coverr.co/videos/mom-talks-about-christmas-decorations-x8mgsmyu7t",
+    "in": 5.05,
+    "out": 7.95,
+    "crop": "x 340-947 full height"
+   },
+   "search": "woman thinking looking aside close up",
+   "fallback": "doubtful woman face home",
+   "earns_place": "The real thinking pause of the same woman; stillness after the ripples makes the question land."
+  },
+  {
+   "id": "s07",
+   "t0": 19.9,
+   "t1": 23.3,
+   "words": "Nobody knows for sure. But there's a new clue.",
+   "kind": "ours",
+   "see": "One closed tower on the table, warm lights off behind it. 'Nobody knows': dark, a door handle trembles and stays shut. On 'clue' (22.69) the mint line crosses the front from bottom to top and the walnut turns translucent like an X-ray: hinges, thin dividers, and low inside, one pale round glow waiting. We do not see yet what it is.",
+   "sound": "A handle rattles once; on 'clue' the mint scan sweep, glassy",
+   "music": "One low note, then a first shimmer on 'clue'",
+   "transition": "her glance goes down, the tower is there",
+   "role": "shows_cause",
+   "because": "Her 'why' meets a closed door; the first look inside opens the investigation.",
+   "bank_area": 0,
+   "join": {
+    "link": "eyeline",
+    "carries": "what she looked down at: same table, tower on the point where her eyes ended"
+   }
+  },
+  {
+   "id": "s08",
+   "t0": 23.3,
+   "t1": 27.4,
+   "words": "Scientists scanned the brains of 577",
+   "kind": "augmented",
+   "see": "Mom in clean profile, alone in the crop. The mint line carries on upward from the tower, crosses her, and on 'brains' (24.79) her skull and brain light up from the inside, following her head. The brain holds one pattern of glow, then switches to another with a soft click, twice (25.9, 26.8). '577' lives in the caption only.",
+   "sound": "Scan sweep continues; two small wooden clicks exactly on the two brain changes (the same click as the doors)",
+   "music": "Pulse starts, slow, scanner-like",
+   "transition": "the mint line leaves the tower and enters her frame at the same height",
+   "role": "shows_cause",
+   "because": "The glow was in a box; now we learn that the real box is the brain, and that it switches state.",
+   "bank_area": 0.63,
+   "join": {
+    "link": "thread",
+    "carries": "the mint line keeps its height and speed from tower to profile"
+   },
+   "clip": {
+    "page": "https://coverr.co/videos/mom-and-sons-with-christmas-ornaments-2kk4qnkczt",
+    "in": 5.6,
+    "out": 9.7,
+    "crop": "607 wide, x starts at 270 and follows her head left to about 180, always leaving air before her nose; the boy stays out on the right"
+   },
+   "search": "woman profile looking sideways indoor",
+   "fallback": "woman side view head still home",
+   "earns_place": "A living head to look into: the click of her brain is what each door will mean. She illustrates a brain, she is not one of the volunteers."
+  },
+  {
+   "id": "s09",
+   "t0": 27.4,
+   "t1": 31.95,
+   "words": "adults, young and old, while they all watched the same eight minutes of TV.",
+   "kind": "ours",
+   "see": "On our table two small scanner rings carved in walnut, side by side, a mint glow in each bore. In front of each, a tiny old wooden TV. On 'same' (29.79) both screens light at once with the identical picture: a paper rooftop at night and a paper moon starting to rise, frame for frame alike. From each ring a mint thread runs over the wood toward an empty tower. Slow push in. Engraved brass plates at the ring feet: YOUNGER ADULTS, OLDER ADULTS.",
+   "sound": "Low scanner hum; both TVs click on together, one shared flicker sound",
+   "music": "Pulse steady, two identical notes on 'same'",
+   "transition": "the glow in her brain becomes the glow in the bore",
+   "role": "shows_proof",
+   "because": "We saw one brain switch; now many brains get the same film, so only the brain can differ.",
+   "bank_area": 0,
+   "join": {
+    "link": "match_shape",
+    "carries": "round mint glow in the same spot: brain, then scanner bore"
+   }
+  },
+  {
+   "id": "s10",
+   "t0": 31.95,
+   "t1": 35.2,
+   "words": "Picture those eight minutes as a rising moon.",
+   "kind": "ours",
+   "see": "Push into one TV: the paper moon keeps rising, passes the screen's edge on 'rising' (34.01) and continues, at the same speed, inside a tall translucent tower standing behind it. X-ray view: one uninterrupted paper night from bottom to top, one moon, thin dividers that only cross in front of it. A tiny film perforation strip on the tower's inner wall ends exactly at the top: bottom is minute zero, top is minute eight.",
+   "sound": "Flicker of the TV fades into quiet night air; a soft bowed tone tied to the moon",
+   "music": "The moon theme is born: one long rising line",
+   "transition": "through the TV screen into the tower",
+   "role": "shows_cause",
+   "because": "They all watched the same thing: here is that same thing, as one body that climbs.",
+   "bank_area": 0,
+   "join": {
+    "link": "through",
+    "carries": "the moon itself crosses from the screen to the tower without changing speed or size"
+   }
+  },
+  {
+   "id": "s11",
+   "t0": 35.2,
+   "t1": 38.85,
+   "words": "Every time your brain shifts gears, a new door opens.",
+   "kind": "ours",
+   "see": "Closer on that tower, wood solid again. The mint thread from the scanner ring brings a pulse on 'shifts' (36.26): one divider clicks, and the door above it swings open on 'door' (37.66) with the moon just behind. The door below closes. A second pulse, a second, taller door on 'opens' (38.07). One pulse, one door, always in that order; doors of uneven height.",
+   "sound": "The brain click from s08, then hinge and clack; moon tone never stops",
+   "music": "Moon line continues, each click a percussion hit",
+   "transition": "same tower, one size closer as the wood closes",
+   "role": "shows_cause",
+   "because": "The moon says how long; now we learn what divides it: each change of brain state is a new door.",
+   "bank_area": 0,
+   "join": {
+    "link": "same_scene",
+    "carries": "same tower, the moon keeps its place in the frame and its speed"
+   }
+  },
+  {
+   "id": "s12",
+   "t0": 38.85,
+   "t1": 47.95,
+   "words": "On average, younger brains opened more doors. Older brains opened fewer. And each one stayed open longer.",
+   "kind": "ours",
+   "see": "THE RACE. Camera locked, dead still. Two towers of equal height, brass plates YOUNGER ADULTS (left) and OLDER ADULTS (right). Two moons leave the bottom on the same frame and climb level with each other. Left: many short, uneven doors clack open and shut as its moon passes. Right: few tall ones. 'younger' (40.26) the left lamp of moonlight lifts slightly; 'Older' (43.13) the right one; on 'stayed open longer' (46.37-47.7) the left goes through three doors while one tall right door just stays open. Only moons and doors move. At the end both moons are at 72 % of the height.",
+   "sound": "Doors are the only percussion: dense in the left ear, sparse in the right; the moon tone is one and the same for both",
+   "music": "Everything drops out except the moon tone and the doors",
+   "transition": "the tower splits off a twin on a 0.3 s sideways slide, then the frame locks",
+   "role": "shows_proof",
+   "because": "One door is one change; put two brains side by side and count nothing, just hear it.",
+   "bank_area": 0,
+   "join": {
+    "link": "match_shape",
+    "carries": "the moon of s11 lands on the left moon's start mark, its twin beside it"
+   }
+  },
+  {
+   "id": "s13",
+   "t0": 47.95,
+   "t1": 50.5,
+   "words": "But it's the same moon!",
+   "kind": "augmented",
+   "see": "'Table frame': source crop 960x1080 scaled 1.125 fills the top 1215 px; our walnut tabletop, front edge soft, covers the bottom 705 px, so she sits BEHIND our table. Mom in profile beside the suitcase, smiling, looking right at our two towers standing in the foreground, small. The two moons are still climbing, level (72 to 92 %), a few last doors opening. On 'same' (49.30) one hair-thin mint line joins the two moons: perfectly horizontal.",
+   "sound": "Door clacks go on, softer, inside the room; bauble rustle",
+   "music": "Moon tone holds and tightens",
+   "transition": "cut on a left door clack",
+   "role": "opens_question",
+   "because": "She sees the contradiction in the race: different doors, one moon.",
+   "bank_area": 0.63,
+   "join": {
+    "link": "thread",
+    "carries": "both moons keep height and climb rate; the clacks continue across the cut"
+   },
+   "clip": {
+    "page": "https://coverr.co/videos/mom-and-sons-with-christmas-ornaments-2kk4qnkczt",
+    "in": 0.0,
+    "out": 2.55,
+    "crop": "x 140-1100 table frame"
+   },
+   "search": "woman smiling profile looking at something",
+   "fallback": "woman watching something on table side view",
+   "earns_place": "A real face finding the trick at the same instant as the viewer; her eyeline connects room and towers."
+  },
+  {
+   "id": "s14",
+   "t0": 50.5,
+   "t1": 54.0,
+   "words": "Same moon. Same eight minutes.",
+   "kind": "ours",
+   "see": "The exact locked frame of the race. On 'moon' (51.32) both moons touch the top on the same frame; every door stops. Stillness with moonlight dust drifting. On 'Same eight minutes' (52.07) the mint line drops from the two moons to the bottom of both towers, showing one same height. Tilt nothing, add nothing.",
+   "sound": "Both moons land on one single bell; then real silence, no doors",
+   "music": "Full stop at 51.32; silence to 54.0",
+   "transition": "back to the locked frame",
+   "role": "answers",
+   "because": "She claimed it is the same moon; the tie proves it: equal time, different number of doors.",
+   "bank_area": 0,
+   "join": {
+    "link": "same_scene",
+    "carries": "same locked frame, the mint line still between the two moons"
+   }
+  },
+  {
+   "id": "s15",
+   "t0": 54.0,
+   "t1": 58.55,
+   "words": "This is Stories X-Ray, where we open up everyday life.",
+   "kind": "real",
+   "see": "Mom from behind by the tree: she lifts a little red gnome and stretches to hang it high; the arm rises through the shot and never freezes. The 3D X sting rides over it from 54.08 to 58.08; behind the name there is only hair and plain wall, no face. Focus and light soften slightly under the logo.",
+   "sound": "Room tone, pine rustle; the sting's own sounds",
+   "music": "The sting's motif in the key of the moon theme",
+   "transition": "the bell's tail carries into the room",
+   "role": "brand",
+   "because": "After the tie the viewer needs one breath before the question that matters: what does this do to a year?",
+   "bank_area": 1.0,
+   "join": {
+    "link": "match_motion",
+    "carries": "the two moons rose to the top; her hand rises to the branch"
+   },
+   "clip": {
+    "page": "https://coverr.co/videos/mom-puts-santa-toy-on-christmas-tree-nqgpedv595",
+    "in": 4.4,
+    "out": 8.95,
+    "crop": "x 100-707 full height"
+   },
+   "search": "woman hanging ornament on christmas tree from behind",
+   "fallback": "woman decorates tree back view",
+   "earns_place": "A live gesture that goes on for the full four seconds under the transparent sting, in the same house, and keeps the year's ritual present."
+  },
+  {
+   "id": "s16",
+   "t0": 58.55,
+   "t1": 62.2,
+   "words": "Now stretch that over a year. With fewer doors,",
+   "kind": "ours",
+   "see": "One tower with many small doors, moon climbing. On 'stretch' (59.22) the tower grows upward out of frame; the twelve month marks of the first tower appear as notches on its side: eight minutes became a year. The camera rises alongside at the moon's speed. On 'fewer' (61.48) dividers slide out sideways one after another and the small doors join into tall ones. The moon does not change speed.",
+   "sound": "Wood stretches with a long creak; dividers slide and drop, each one removes a click",
+   "music": "Moon theme returns, wider; percussion gets sparser with each divider",
+   "transition": "her raised hand leads up; the tower grows up",
+   "role": "shows_consequence",
+   "because": "The race was eight minutes; now the same rule is tried on a whole year.",
+   "bank_area": 0,
+   "join": {
+    "link": "match_motion",
+    "carries": "upward movement at the centre of the frame continues from her arm to the tower"
+   }
+  },
+  {
+   "id": "s17",
+   "t0": 62.2,
+   "t1": 66.95,
+   "words": "you look back, and it may feel like less happened. Like a shorter year.",
+   "kind": "ours",
+   "see": "On 'look back' (62.52) the camera, now at the top, turns and looks down. The two towers, equal height. Moonlight falls out of every door and leaves one equal tile of light per door on the table: the left tower lays a long path of tiles, the right one with few doors a short one. On 'less happened' (64.47) the short path stops and the light flickers, unsure (it MAY feel so). On 'shorter year' (65.89) one slow glide compares both ends: same towers, short path.",
+   "sound": "Each tile lands with a soft felt tap: a long run on the left, a few on the right",
+   "music": "Theme thins to three notes; unresolved",
+   "transition": "the rise ends and tips over the top",
+   "role": "answers",
+   "because": "Fewer doors, same moon: looking back, this is what is left to walk on.",
+   "bank_area": 0,
+   "join": {
+    "link": "same_scene",
+    "carries": "the same tower, moon at the top; the camera only turns"
+   }
+  },
+  {
+   "id": "s18",
+   "t0": 66.95,
+   "t1": 69.5,
+   "words": "So how do I get more doors?",
+   "kind": "augmented",
+   "see": "'Table frame': source crop 960x1080 scaled 1.125 fills the top 1215 px; our walnut tabletop, front edge soft, covers the bottom 705 px, so she sits BEHIND our table. Mom in profile by the suitcase, soft smile, gold ribbon in hand, head turning to the tower in our foreground right: the one with few tall doors, a short path of light at its foot reaching toward her. On 'more' (68.20) one tall door creaks half open at her and stops.",
+   "sound": "Ribbon rustle; one hesitant creak",
+   "music": "One warm chord, first of the film, not finished",
+   "transition": "cut from the path's end to her",
+   "role": "opens_question",
+   "because": "A short path is a sad place to stop: she asks what the viewer now wants to know.",
+   "bank_area": 0.63,
+   "join": {
+    "link": "eyeline",
+    "carries": "the path of light points at her and she looks back along it"
+   },
+   "clip": {
+    "page": "https://coverr.co/videos/mom-and-sons-with-christmas-ornaments-2kk4qnkczt",
+    "in": 3.0,
+    "out": 5.55,
+    "crop": "x 140-1100 table frame"
+   },
+   "search": "woman smiling profile holding ribbon",
+   "fallback": "woman looking at decoration on table side",
+   "earns_place": "Her real hope turns the science into a personal question; same take as s13, so the talk with the towers goes on."
+  },
+  {
+   "id": "s19",
+   "t0": 69.5,
+   "t1": 73.3,
+   "words": "Nobody has proven that yet. But one of the researchers",
+   "kind": "ours",
+   "see": "Close on the tall door. A thin divider, drawn only as a mint outline, comes from the side and stops a centimetre short of its slot; on 'proven' (70.53) it does not fit in and fades to a dotted outline. It stays there, waiting. The moon keeps climbing behind.",
+   "sound": "A slide, a tiny knock that does not click in; quiet",
+   "music": "Chord suspended; one clock-like pluck",
+   "transition": "closer on the door that creaked",
+   "role": "shows_proof",
+   "because": "She asks for a recipe; the honest picture is a divider that has not clicked in yet.",
+   "bank_area": 0,
+   "join": {
+    "link": "same_scene",
+    "carries": "the half-open tall door is on the same spot, larger"
+   }
+  },
+  {
+   "id": "s20",
+   "t0": 73.3,
+   "t1": 75.25,
+   "words": "suggests new things, new places,",
+   "kind": "ours",
+   "see": "The outline becomes two small dotted doors in the tall opening. In the lower one, on 'things' (73.74), a paper parcel unties itself; in the upper one, on 'places' (74.78), paper hills unfold with a tiny road. Both stay pale and dotted: a suggestion, not a result.",
+   "sound": "Ribbon pull; paper unfolds",
+   "music": "Two light notes, one per door",
+   "transition": "the dotted outline divides in two",
+   "role": "answers",
+   "because": "It is not proven, so what would be worth trying? The first two suggestions, still only outlines.",
+   "bank_area": 0,
+   "join": {
+    "link": "same_scene",
+    "carries": "the dotted outline stays in place and splits"
+   }
+  },
+  {
+   "id": "s21",
+   "t0": 75.25,
+   "t1": 77.85,
+   "words": "and real time with other people.",
+   "kind": "real",
+   "see": "Very close: mom rests her cheek against her son, eyes lowered, a small smile, his cheek squeezed by hers. Lift the exposure one stop, warm to the tower's light. Ends before the second boy fully appears behind.",
+   "sound": "A breath, cloth on cloth; all wood sounds stop",
+   "music": "Warm chord completes",
+   "transition": "the upper paper door opens fully and we are in the room",
+   "role": "feeling",
+   "because": "Things and places can be paper; other people cannot.",
+   "bank_area": 1.0,
+   "join": {
+    "link": "through",
+    "carries": "through the third opening, warm light on the same side of the frame"
+   },
+   "clip": {
+    "page": "https://coverr.co/videos/mom-hugs-her-son-near-the-christmas-tree-aau6cs4eaa",
+    "in": 2.4,
+    "out": 5.0,
+    "crop": "x 340-947 full height"
+   },
+   "search": "mother hugging son close up tender",
+   "fallback": "mother and child cheek to cheek",
+   "earns_place": "The tenderness cannot be built by us; it is the one suggestion that has to be real people. Same mother, same day."
+  },
+  {
+   "id": "s22",
+   "t0": 77.85,
+   "t1": 79.85,
+   "words": "Then this year, we start",
+   "kind": "ours",
+   "see": "The tower's top. A real walnut divider slides in and, on 'year' (78.56), finally clicks: a small new door stands at upper centre (x 640, y about 295). On 'start' (79.22) it swings open and the first WARM light of the whole tower pours out, a gold glow the size of the star that follows. Moon beside it, unhurried.",
+   "sound": "Slide, then the click we have been waiting for; a small hinge",
+   "music": "The moon theme comes back in major",
+   "transition": "her warmth enters the tower as light",
+   "role": "answers",
+   "because": "She does not wait for proof: she makes one new door herself.",
+   "bank_area": 0,
+   "join": {
+    "link": "light",
+    "carries": "the warm tone of the hug becomes the light behind the new door"
+   }
+  },
+  {
+   "id": "s23",
+   "t0": 79.85,
+   "t1": 82.1,
+   "words": "with something new.",
+   "kind": "augmented",
+   "see": "Match cut: the golden star sits exactly where the warm door was. The boy's hand lets go of it on 'new' (80.5) and pulls back; the star stays, tree lights blink. Front left, soft-edged, our tower on the table with its one new door glowing in the same gold; the moon behind the door keeps rising to the last frame. Crop leaves out his bare waist and dad.",
+   "sound": "Pine rustle, star wire tick on 'new', the tiny door clack answers; room tone to the end",
+   "music": "Resolves on 'new'; one bell, the same as the tie, rings out",
+   "transition": "match cut, door glow to star",
+   "role": "answers",
+   "because": "The new door in wood becomes a new thing that a family has just done.",
+   "bank_area": 0.63,
+   "join": {
+    "link": "match_shape",
+    "carries": "gold glow and gold star at the same point and size, x 640 y 295"
+   },
+   "clip": {
+    "page": "https://coverr.co/videos/boy-putting-a-star-on-the-christmas-tree-wobooaytgg",
+    "in": 9.35,
+    "out": 11.6,
+    "crop": "x 1114-1721 full height"
+   },
+   "search": "child putting star on top of christmas tree",
+   "fallback": "hand placing star on christmas tree",
+   "earns_place": "A real first of the year, done by a real hand; our lit door beside it says why it matters."
+  }
+ ],
+ "mix": {
+  "real": 0.197,
+  "augmented": 0.171,
+  "ours": 0.633
+ },
+ "newcomer_check": {
+  "retold": "A woman unpacks the decorations and cannot believe a year has gone. All ages say time flies, but older people feel it more over ten years. A scan of 577 adults watching the same eight minutes found older brains changed state less often and stayed longer in each. Over a year that may feel like less happened. New things and people might help, unproven.",
+  "lines_a_newcomer_could_miss": [
+   {
+    "line": "your brain shifts gears",
+    "help": "s08 and s11 show the brain changing pattern with the same click that opens the door"
+   },
+   {
+    "line": "opened more doors",
+    "help": "s11 teaches one door slowly before the race"
+   },
+   {
+    "line": "Now stretch that over a year",
+    "help": "s16 brings back the month notches of the first tower"
+   }
+  ]
+ },
+ "production_notes": [
+  "Every bank take is 24 fps: convert to true 60 before mounting. Full-height 607 px crops are enlarged 1.78x and can look soft, so the table frame (1.125x) is preferred when the tower is in the shot.",
+  "One constant for the moon in s12 to s14: it starts at 38.85 and touches the top at 51.32. Render the race as one animation and take s12, s13 and s14 from the same clock.",
+  "s01, s13 and s18 need the tower lit from upper left, warm, with a contact shadow on the table, and the footage's small camera drift applied to table and tower.",
+  "s08: check every X-ray frame; the profile must stay alone in the crop, moving with her.",
+  "Engraved plates are objects in the set, not cards. No door count is ever printed: heights are uneven and illustrative.",
+  "Grade s21 up about one stop; it was shot against a window."
+ ],
+ "attacks": [
+  {
+   "problem": "s01: at phone size the tower could look pasted on top of the footage",
+   "fix": "She sits behind our table: tabletop hides the join, shared light direction, contact shadow, same grain, focus falling off toward the front edge"
+  },
+  {
+   "problem": "2.5-6.6 s: the first tower and the later one use doors for months and then for brain states",
+   "fix": "No moon and no plates in the month tower; the first rule 'one click, one door' is taught in s11, and month notches return in s16 when a year is meant"
+  },
+  {
+   "problem": "s05 could teach that time really speeds up",
+   "fix": "No moon there, same ten towers in both passes, words stay at 'seem'; the constant moon arrives later as the clock"
+  },
+  {
+   "problem": "19-24 s: a bored viewer leaves when 'scientists' appears",
+   "fix": "The glow stays unidentified in s07 and the mint line jumps straight into mom's own head before the study is explained"
+  },
+  {
+   "problem": "27-48 s has no human face and could feel like a lecture",
+   "fix": "Each shot changes the state of the object, s09 is only 4.5 s, the race is audible, and mom breaks in at 47.95 exactly when the viewer has the same thought"
+  },
+  {
+   "problem": "Left tower may be linked to her children, right tower to mom",
+   "fix": "Both plates say ADULTS, the race never shares a frame with the boys, and mom looks at both towers equally in s13"
+  },
+  {
+   "problem": "s17 may claim the study measured memory or felt length of a year",
+   "fix": "The path flickers on 'may', the tiles are light and not memories, and no scene of her life is shown in them"
+  },
+  {
+   "problem": "s20 may look like a proven recipe",
+   "fix": "Doors remain pale and dotted; the only one that clicks in is hers, in s22, as a decision and not as evidence"
+  },
+  {
+   "problem": "The brand sting right after the tie may be the exit point",
+   "fix": "It covers a live rising gesture, starts after 2.7 s of tie and silence, and 'Now stretch that over a year' follows at once"
+  },
+  {
+   "problem": "The final take shows the boy's bare waist and dad's printed shirt",
+   "fix": "Narrow crop from x 1114 keeps only arm, star and tree; our tower stands front left"
+  }
+ ],
+ "directed_by": "independent director agent, xr073",
+ "virality": {
+  "who_shares_it": "A parent putting the decorations away who sends it to a partner, sibling or old friend; and adults who send it to their own mom or dad because of the 'older you are' line.",
+  "what_they_write_when_sharing": "\"This is literally us with the Christmas box\" or \"ok so it's not just me, this year did NOT happen\"",
+  "what_people_argue_about": "Whether it is the brain, or simply routine, phones or having kids; and whether new things really slow a year down. The film leaves that open honestly: 'nobody knows for sure' and 'nobody has proven that yet'.",
+  "moment_they_rewatch": "The race and its tie, 38.85 to 54.0: once told it is the same moon, people go back to check that the two moons really were level the whole time. So they must be level on every frame.",
+  "opening_verdict": "Stays if the doors read as months; swipe if not. Her face and 'JUST' are strong and the contradiction is real, but a plain wooden tower with dark holes means nothing in one second, and at the far right it sits under the app's buttons. Month names carved on the doors and a clear position fix both. A bet, not a forecast.",
+  "swipe_risks": [
+   {
+    "at": 0.3,
+    "why": "The frame reads as a pretty Christmas stock clip with a strange cabinet; nothing says the doors are a year, and x 800-1040 is under the like/comment buttons.",
+    "fix": "Carve JAN to DEC, bottom to top, large and pale on the twelve doors; move the tower left so its right edge ends by x 880 without hiding her mouth or the box. Frame 0: JAN-MAR open and APR caught mid-swing. Caption stays off tower and face."
+   },
+   {
+    "at": 11.5,
+    "why": "Ten identical towers after two calm family shots look like more furniture, and the faster second pass is easy to miss.",
+    "fix": "First wave already moving when the shot starts. Carve only 1 to 10 on the caps, no month names. Same camera and framing for both passes, the second in half the time and with the last tower rocking, so speed is the only difference."
+   },
+   {
+    "at": 23.3,
+    "why": "'Scientists scanned the brains' is where a tired viewer hears homework, and from 27.4 to 47.95 there is no face.",
+    "fix": "Brain lit by 24.8 with its first switch visible at once, not a slow fade. In s09 both TVs show the moon already moving when they light, and the push into the screen starts on 'eight minutes', so the picture never waits for the sentence."
+   },
+   {
+    "at": 38.85,
+    "why": "Nine seconds of locked frame. In the test frame every passed door stays open on both sides, which contradicts 'each one stayed open longer', and nothing says which tower is whose.",
+    "fix": "Shut each door as soon as the moon leaves it: one open door per tower, left ones snapping shut, the tall right one still open. First door moves within 0.3 s. Brass plates YOUNGER ADULTS / OLDER ADULTS readable on a phone, never under the caption. Left clicks left ear, right clicks right ear."
+   },
+   {
+    "at": 54.0,
+    "why": "The tie feels like the ending and the channel name looks like the credits: the most natural exit of the film.",
+    "fix": "Hold the tie's silence, then keep her arm rising under the logo. From 57.6 bring in the wood-stretch creak of s16 under the end of the sting, and have the tower already growing on the first frame after it."
+   },
+   {
+    "at": 69.5,
+    "why": "After 'nobody has proven that yet' the viewer may feel the payoff was withdrawn and leave before the ending.",
+    "fix": "Make the refusal an event: the divider hits the slot and bounces back on 'proven', then stays visibly waiting through s20 so its click in s22 is owed. End at 82.1 with no fade, on the same door clack as frame 0, so the replay joins."
+   }
+  ],
+  "by": "virality director agent"
+ }
+}
