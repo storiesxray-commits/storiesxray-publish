@@ -35,6 +35,12 @@ class Store:   # frames kept as high quality jpeg: long takes fit in memory
         if isinstance(i,slice):return (s[j] for j in range(*i.indices(len(s.q))))
         if i>=len(s.q):raise IndexError
         return cv2.imdecode(s.q[i],1)
+def vidf(p):
+    c=cv2.VideoCapture(p)
+    while True:
+        ok,f=c.read()
+        if not ok:return
+        yield f
 def takes(*a,ex=1.25,g=.86,**k):L=lut(ex,g);return Store(fin(f,L) for f in read(*a,**k))
 _seg=None
 def matte(f):
@@ -90,21 +96,30 @@ def s01():
     A=care(0.,1.6,x=265,z=(1.10,1.14),y=.10);M=Mat();c=(400,400)
     for i,f in enumerate(A):t=i/60;yield ring(f,c,330+250*t+120*t*t,.95*(1-.35*ss(1.1,1.6,t)),M(f),w=120)
 def s01c(still=None):   # Danny from behind in the dark hallway of his own house; at the end of it, his name, lit
-    BG=Store(resample((lambda c:iter(lambda:(lambda r:r[1] if r[0] else None)(c.read()),None))(cv2.VideoCapture('/tmp/w65/out/s01h.mp4')),30,60,76)) if still is None else [cv2.resize(still,(W,H))]*76
+    BG=Store(resample(vidf('/tmp/w65/out/s01h.mp4'),30,60,76)) if still is None else [cv2.resize(still,(W,H))]*76
     src=C('walking-down-a-hallway');pr=subprocess.Popen(['ffmpeg','-v','error','-ss','4.80','-t','1.8','-i',src,'-an','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
     def raw():
         while True:
             b=pr.stdout.read(1920*1080*3)
             if len(b)<1920*1080*3:return
             yield np.frombuffer(b,np.uint8).reshape(1080,1920,3)
-    k=1.27;A=Store(cv2.warpAffine(f,np.float32([[k,0,540-(1035+22*i/75)*k],[0,k,990-(223+20*i/75)*k]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE) for i,f in enumerate(resample(raw(),24,60,75)));pr.kill();M=Mat()
+    k=1.27;import onnxruntime as ort;net=ort.InferenceSession('/tmp/w71/u2net_human_seg.onnx',providers=['CPUExecutionProvider']);MT=[]   # u2net_human_seg (rembg release, Apache 2.0): white shirt on white tiles
+    def cut(f):
+        c=f[:,450:1620];x=(cv2.resize(c,(320,320),interpolation=cv2.INTER_AREA)[...,::-1].astype(np.float32)/255-np.float32([.485,.456,.406]))/np.float32([.229,.224,.225]);y=net.run(None,{net.get_inputs()[0].name:x.transpose(2,0,1)[None]})[0].squeeze();y=(y-y.min())/(y.max()-y.min());m=np.zeros((1080,1920),np.float32);m[:,450:1620]=cv2.resize(y,(1170,1080),interpolation=cv2.INTER_CUBIC);return cv2.ximgproc.guidedFilter(f,m,5,40.)
+    RW=Store(resample(raw(),24,60,75));RM=[cut(f) for f in RW];Q=[]
+    for m in RM:   # where the head is, frame by frame, smoothed: he walks, the picture does not jump
+        r=np.where((m[:,450:1620]>.5).sum(1)>40)[0][0];h_=m[r:r+190,450:1620]>.5;Q.append((450+np.where(h_)[1].mean(),r))
+    Q=np.array(Q,float);kk=np.exp(-.5*(np.arange(-24,25)/3.)**2);kk/=kk.sum();Q=np.stack([np.convolve(np.pad(Q[:,j],24,'edge'),kk,'valid') for j in(0,1)],1)
+    def both():
+        for i,f in enumerate(RW):T=np.float32([[k,0,540-(Q[i,0]+5*np.sin(i/60*5.5))*k],[0,k,990-Q[i,1]*k+7*np.cos(i/60*11)]]);MT.append((np.clip(cv2.warpAffine(RM[i],T,(W,H)),0,1)*255).astype(np.uint8));yield cv2.warpAffine(f,T,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+    A=Store(both());pr.kill()
     for i,f in enumerate(A):
-        t=i/60;m=M(f);m=cv2.GaussianBlur(m,(0,0),1.2);m=np.clip((m-.42)/.45,0,1)*(yy>965);lum=cv2.cvtColor(f,cv2.COLOR_BGR2GRAY).astype(np.float32)/255
+        t=i/60;m=sum(MT[j].astype(np.float32) for j in(max(i-1,0),i,min(i+1,len(MT)-1)))/765;m=cv2.GaussianBlur(m,(0,0),1.6);m=np.clip((m-.40)/.45,0,1);lum=cv2.cvtColor(f,cv2.COLOR_BGR2GRAY).astype(np.float32)/255
         fg=f.astype(np.float32)/255;fg=fg.mean(2,keepdims=True)*.72+fg*.28;v=(fg**1.55)*.40+.016;det=(lum-cv2.GaussianBlur(lum,(0,0),9))[...,None];v=np.clip(v+det*.22,0,1)*np.float32([1.10,1.05,.88])
         inn=cv2.GaussianBlur(m,(0,0),18);rim=np.clip((1-inn)*2.0,0,1)*m;up=np.clip((cv2.warpAffine(inn,np.float32([[1,0,0],[0,1,-30]]),(W,H))-inn)*2.2,0,1)*m;R=(rim**2*.10+up*.34)*(.30+1.3*lum)
         b=BG[min(i,75)].astype(np.float32)/255;o=b*(1-m[...,None])+(v+R[...,None]*np.float32([.92,1.,.55]))*m[...,None];yield np.clip(o*255,0,255).astype(np.uint8)
 def s01d(still=None):   # his real face, eyes fixed; behind him, in the empty house, his name
-    BG=Store(resample((lambda c:iter(lambda:(lambda r:r[1] if r[0] else None)(c.read()),None))(cv2.VideoCapture('/tmp/w65/out/s01h.mp4')),30,60,76)) if still is None else [cv2.resize(still,(W,H))]*76
+    BG=Store(resample(vidf('/tmp/w65/out/s01h.mp4'),30,60,76)) if still is None else [cv2.resize(still,(W,H))]*76
     pr=subprocess.Popen(['ffmpeg','-v','error','-ss','15.60','-t','1.8','-i',CA(),'-an','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
     def raw():
         while True:
