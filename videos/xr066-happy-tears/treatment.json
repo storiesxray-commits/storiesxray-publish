@@ -140,7 +140,7 @@
   {
    "id": "r03",
    "t0": 4.1,
-   "t1": 5.0,
+   "t1": 4.9,
    "words": "(laughs)",
    "kind": "real",
    "see": "Mia laughs on the phone at dusk",
@@ -152,7 +152,7 @@
   },
   {
    "id": "r04",
-   "t0": 5.0,
+   "t0": 4.9,
    "t1": 7.1,
    "words": "I'm not sad! I swear!",
    "kind": "real",
@@ -303,7 +303,7 @@
   {
    "id": "r16",
    "t0": 34.6,
-   "t1": 36.3,
+   "t1": 36.2,
    "words": "of tennis players, right after",
    "kind": "real",
    "see": "a tennis player sees the last ball go out",
@@ -315,7 +315,7 @@
   },
   {
    "id": "r17",
-   "t0": 36.3,
+   "t0": 36.2,
    "t1": 37.6,
    "words": "real wins.",
    "kind": "real",
@@ -399,10 +399,21 @@
   {
    "id": "s22",
    "t0": 51.5,
-   "t1": 55.9,
-   "words": "this player wanted to stop, and be still. Which photo now?",
+   "t1": 54.4,
+   "words": "this player wanted to stop, and be still.",
    "kind": "ours",
    "see": "74 marbles rush past, brake and stay perfectly still",
+   "sound": "Close glass rolls passing left and right; braking friction from 53.4; total silence from 54.4 to 55.2.",
+   "music": "No music from 'stop' on.",
+   "transition": "Cut in on movement, new angle. Out: silence broken by Mia's cut."
+  },
+  {
+   "id": "s23",
+   "t0": 54.4,
+   "t1": 55.9,
+   "words": "Which photo now?",
+   "kind": "ours",
+   "see": "both photos in view, the 74 wait between them: the viewer can choose",
    "sound": "Close glass rolls passing left and right; braking friction from 53.4; total silence from 54.4 to 55.2.",
    "music": "No music from 'stop' on.",
    "transition": "Cut in on movement, new angle. Out: silence broken by Mia's cut."
@@ -535,7 +546,7 @@
    "t1": 84.95,
    "words": "You hug them, and you're happy. But you also feel how much you missed them.",
    "kind": "augmented",
-   "see": "one place, two times: the line wipes her away and he is alone, then she is back",
+   "see": "the line wipes the hug away: a man alone against the clouds at dusk lowers his head; then the hug is back",
    "sound": "Wind on the hill; when the line passes the warm air goes dead and only wind stays; on the way back her steps in the grass and the thud of the hug.",
    "music": "Warm chord -> the single violin note -> warm chord again on 'them'.",
    "transition": "Cut in; the two times are joined only by the mint line. Out: cut on 'So it IS'.",

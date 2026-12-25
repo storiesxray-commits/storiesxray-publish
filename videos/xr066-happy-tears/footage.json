@@ -157,8 +157,20 @@
    "license": "Coverr free licence (commercial use)",
    "downloaded": "2026-12-24",
    "shows": "a man waits on a hill and a friend hugs him",
-   "used_for": "f31 (together and alone); the two silhouettes of the light table",
-   "why_this_part": "the same man, same place, a minute apart",
+   "used_for": "f31 (together); the two silhouettes of the light table",
+   "why_this_part": "her arms and his laugh in the sun",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "alone-clouds",
+   "page": "https://coverr.co/videos/man-in-front-of-the-clouds-suu4v0qiue",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-24",
+   "shows": "a man alone, dark against the clouds, lowers his head",
+   "used_for": "f31 (how much you missed them)",
+   "why_this_part": "the exact second his head goes down: nobody smiles on that line",
    "xray": false,
    "warnings": []
   },

@@ -3,9 +3,9 @@ One marble = one person of the study: 73 were told 'keep going' (68 chose the ro
 import sys,os,subprocess,numpy as np
 from scipy.optimize import linear_sum_assignment as LSA
 from scipy.interpolate import PchipInterpolator as PI
-FPS=30; W0=sys.argv[1]; rng=np.random.default_rng(66)
+FPS=int(os.environ.get('LTFPS',30)); W0=sys.argv[1]; rng=np.random.default_rng(66)
 sm=lambda a,b,t:(lambda u:u*u*(3-2*u))(np.clip((t-a)/(b-a),0,1)); so=lambda a,b,t:(lambda u:1-(1-u)**3)(np.clip((t-a)/(b-a),0,1))
-SPAN=dict(s15=(31.35,34.6),s18=(37.6,39.3),s19=(39.3,42.0),s20=(43.4,47.0),s21=(47.0,49.8),s22=(51.5,55.9),s24=(59.8,62.65),s25=(62.65,67.1),s26=(65.07,67.1))
+SPAN=dict(s15=(31.35,34.6),s18=(37.6,39.3),s19=(39.3,42.0),s20=(43.4,47.0),s21=(47.0,49.8),s22=(51.5,54.4),s23=(54.4,55.9),s24=(59.8,62.65),s25=(62.65,67.1),s26=(65.07,67.1))
 P=2.2
 def grid(n):                                                       # 5 rows x 15 columns in the gap between the photos
     g=np.array([((c-7)*P*1.02,(r-2)*P*1.02) for r in range(5) for c in range(15)],float); k=[0,14,74,60][:75-n]; g=np.delete(g,k,0); return g+rng.uniform(-.045,.045,g.shape)
@@ -83,6 +83,7 @@ C=dict(s15=K((31.35,(-17,13,-41),(1,0,-14),50,.20,34),(32.4,(-10,34,-44),(0,0,-6
  s20=K((43.4,(0,38,-46),(0,0,3),52,.10,60),(47.0,(0,46,-44),(0,0,6.5),52,.10,64)),
  s21=K((47.0,(0,74,-24),(0,0,13),50,.0,80),(49.8,(0,68,-14),(0,0,15.5),50,.0,76)),
  s22=K((51.5,(-21,10.5,-15),(0,0,1),46,.28,24),(53.8,(-16.5,11,-15.5),(0,0,1.5),46,.28,23),(54.6,(-16,11,-15.5),(0,0,1.6),46,.28,23),(55.9,(-15.8,11.05,-15.5),(0,0,1.6),46,.28,23)),
+ s23=K((54.4,(0,60,-44),(0,0,.5),50,.0,72),(55.9,(0,56,-41),(0,0,.5),50,.0,68)),   # which photo now? both in view, the 74 wait between them
  s25=K((62.65,(0,74,-56),(0,0,-17),50,.0,82),(67.1,(0,64,-50),(0,0,-19),50,.0,74)),
  s26=K((65.07,(9,27,-47.5),(2,0,-25.4),50,.0,33),(67.1,(6,26,-46.5),(0,0,-24.9),50,.0,32)))   # cut-in: they settle under the bowed head
 def plates(s,t):
@@ -91,7 +92,7 @@ def plates(s,t):
     return 1.,1.
 def frame(R,s,t,spp):
     c=C[s](t); d=(C[s](t+.5/FPS)-C[s](t-.5/FPS))[:3]*FPS; a,b=plates(s,t); key=-40+30*sm(31.3,34.8,t) if s=='s15' else -44.+2*np.sin(t*.5)
-    g={'s18':'m0','s19':'m0','s20':'g1','s21':'g1','s22':'g2','s24':'g2','s25':'g2','s26':'g2'}.get(s); M=np.zeros((0,12),np.float32)
+    g={'s18':'m0','s19':'m0','s20':'g1','s21':'g1','s22':'g2','s23':'g2','s24':'g2','s25':'g2','s26':'g2'}.get(s); M=np.zeros((0,12),np.float32)
     if g:
         T,Q,q,rad=R[g]; k=int(round((t-T[0])*FPS)); k=min(max(k,1),len(T)-2); v=(Q[k+1]-Q[k-1])*FPS/2; n=Q.shape[1]
         if g=='m0' and abs(t-39.3)<.05: v=v*0
@@ -106,7 +107,7 @@ if __name__=='__main__':
     for g in('g1','g2'):
         T,Q=R[g][:2]; m=min((np.hypot(*(q[:,None]-q[None]).transpose(2,0,1))+np.eye(q.shape[0])*9).min() for q in [z[np.abs(z[:,0])<24] for z in Q[::3]] if len(q)>1); print(g,'closest pair',round(float(m),2))
     e=R['g1'][1][-1]; print('round the roar',int((e[:,1]>-1).sum()),'left',int((e[:,1]<=-1).sum())); e=R['g2'][1][-1]; print('round the sad face',int((e[:,1]<0).sum()),'up',int((e[:,1]>0).sum()))
-    SPP=dict(s24=8,s15=5,s18=12,s19=12,s20=6,s21=5,s22=14,s25=5,s26=9)
+    SPP=dict(s24=8,s15=5,s18=12,s19=12,s20=6,s21=5,s22=14,s23=5,s25=5,s26=9)
     for s in (SPAN if which=='all' else which.split(',')):
         a,b=SPAN[s]; TT=[t for t in st if a<=t<b] if st else np.arange(int(round(a*FPS)),int(round(b*FPS))+1)/FPS
         if len(TT)==0: continue

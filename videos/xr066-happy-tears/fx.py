@@ -32,7 +32,7 @@ def thread(P,w):                                                   # a hair of l
     cv2.polylines(m,[np.int32(fx/2*16)],False,255,max(1,int(round(w))),cv2.LINE_AA,4); a=cv2.GaussianBlur(m,(0,0),1.6).astype(np.float32)/255; b=cv2.GaussianBlur(m,(0,0),11).astype(np.float32)/255; return cv2.resize(np.clip(a*1.1+b*1.6,0,1.4),(W//4,H//4),interpolation=cv2.INTER_AREA),cv2.resize(np.clip(a*1.1+b*1.6,0,1.4),(W,H))
 def blue(img,P,w,k):
     if k<=0: return img
-    _,m=thread(P,w); f=img.astype(np.float32)/255; return np.uint8(np.clip((1-(1-f*(1-.25*np.clip(m,0,1)[...,None]*k))*(1-np.clip(m[...,None]*k*BLUE*.86,0,.97)))*255,0,255))
+    _,m=thread(P,w); f=img.astype(np.float32)/255; lm=cv2.GaussianBlur(f.mean(2),(0,0),1.4); wd=cv2.GaussianBlur(lm,(0,0),9); m=m*np.clip(.72+2.6*(lm-wd),.30,1.05)*.80; return np.uint8(np.clip((1-(1-f*(1-.25*np.clip(m,0,1)[...,None]*k))*(1-np.clip(m[...,None]*k*BLUE*.86,0,.97)))*255,0,255))
 def mline(img,y=None,x=None,k=1.):                                 # the mint line, never a flash
     d=(YY-y if y is not None else XX-x); m=np.exp(-(d/5.)**2)*1.0+np.exp(-(d/46.)**2)*.30; return light(img,m.astype(np.float32),MINT*1.0,k*1.25) if k>0 else img
 def pose(L):
@@ -102,7 +102,7 @@ def f26():
                 u=((t-68.7)*1.15+ph[j])
                 if u<ph[j]*.0 or u>1.6: continue
                 u=u%1.0; a=u*l[-1]; p=np.array([np.interp(a,l,pts[:,k]) for k in(0,1)]); p2=np.array([np.interp(max(0,a-46),l,pts[:,k]) for k in(0,1)]); p=p+of[j]*11; p2=p2+of[j]*11; cv2.line(s,tuple(np.int32(p/4)),tuple(np.int32(p2/4)),1.,1,cv2.LINE_AA)
-            s=cv2.GaussianBlur(s,(0,0),1.3)*1.7*sm(68.7,68.95,t)
+            s=cv2.GaussianBlur(s,(0,0),2.6)*1.9*sm(68.7,68.95,t)
         yield t,light(f,np.maximum(m*.8,s),GOLD,.95*sm(68.2,68.8,t))
 def crop(cl,src,n,x,y,w,h,ex):
     c=cv2.VideoCapture(f'{W0}/{cl}.mp4'); c.set(1,int(round(src*24))); L=[]; lt=K.lut(ex,.05)
@@ -139,19 +139,21 @@ def f31():                                                         # one place, 
         ok,f=c.read()
         if not ok: T.append(T[-1]); continue
         T.append(f)
-    T=to60(T); n=int(np.ceil(5.05*FPS))+2; c.set(1,0); S=to60([c.read()[1] for _ in range(27)])[:66]; fc=cv2.CascadeClassifier(cv2.data.haarcascades+'haarcascade_profileface.xml')
+    T=to60(T); n=int(np.ceil(5.05*FPS))+2; c2=cv2.VideoCapture(f'{W0}/man-in-front-of-the-clouds-suu4v0qiue.mp4'); c2.set(1,int(2.95*24)); S=to60([c2.read()[1] for _ in range(72)]); fc=cv2.CascadeClassifier(cv2.data.haarcascades+'haarcascade_profileface.xml')
     def head(L):                                                    # the dark curls against the sky: centre of the top of the hair
         o=[]
         for f in L:
             g=cv2.cvtColor(f,cv2.COLOR_BGR2GRAY)[:, 900:1750]; d=(g<85).astype(np.uint8); d=cv2.morphologyEx(d,cv2.MORPH_OPEN,np.ones((9,9),np.uint8)); ys=np.where(d[:560].sum(1)>60)[0]; y=ys[0] if len(ys) else 120; row=np.where(d[y:y+130].sum(0)>40)[0]; o.append((900+row.mean() if len(row) else 1250,y))
         o=np.array(o,float); k=np.ones(23)/23; return np.stack([np.convolve(np.pad(o[:,i],11,'edge'),k,'valid') for i in(0,1)],1)
-    hT,hS=head(T),head(S); lt=K.lut(1.03,.1); lc=K.lut(.80,0)
+    hT=head(T); lt=K.lut(1.03,.1); lc=K.lut(2.05,0)
+    def alone(f,u):                                                 # the window follows him while he bows
+        hx=float(np.interp(u,[0,.35,.75,1],[1330,1130,960,880]))+45; hh=1012/(1.02+.05*u); w=hh*9/16; x=min(max(hx-w/2,0),1920-w); y=(1012-hh)*.8; g=cv2.warpAffine(f,np.float32([[1080/w,0,-x*1080/w],[0,1920/hh,-y*1920/hh]]),(1080,1920),flags=cv2.INTER_CUBIC); return cv2.LUT(g,lc)
     def win(f,h,z,l):
         w,hh=607.5/z,1080/z; x=min(max(h[0]-40-w/2,0),1920-w); y=min(max(h[1]-hh*.20,0),1080-hh); g=cv2.warpAffine(f,np.float32([[1080/w,0,-x*1080/w],[0,1920/hh,-y*1920/hh]]),(1080,1920),flags=cv2.INTER_LANCZOS4); q=cv2.GaussianBlur(g,(0,0),2.4); return cv2.LUT(cv2.addWeighted(g,1.5,q,-.5,0),l)
     for i in range(n):
-        t=79.9+i/FPS; a=win(T[i],hT[i],1.06,lt); a=light(a,blob(500,1120,300,1.,0,t),GOLD,.62*sm(80.4,81.2,t)); j=max(0,int((t-82.1)*FPS)); j=j%130; j=j if j<65 else 130-j; j=min(j,65); xl=1140-1280*sm(82.23,82.95,t)+1280*sm(84.30,84.90,t)
+        t=79.9+i/FPS; a=win(T[i],hT[i],1.06,lt); a=light(a,blob(500,1120,300,1.,0,t),GOLD,.62*sm(80.4,81.2,t)); j=min(max(0,int((t-82.2)*FPS)),len(S)-1); xl=1140-1280*sm(82.23,82.95,t)+1280*sm(84.30,84.90,t)
         if 82.2<t<84.95:
-            b=win(S[j],hS[j],1.06,lc); gr=cv2.cvtColor(cv2.cvtColor(b,cv2.COLOR_BGR2GRAY),cv2.COLOR_GRAY2BGR); b=cv2.addWeighted(b,.38,gr,.62,0).astype(np.float32); b=np.uint8(np.clip(b*np.float32([1.13,1.0,.84]),0,255)); m=np.clip((np.arange(W)-xl)/22,0,1).astype(np.float32)[None,:]*np.ones((H,1),np.float32); a=twin(a,b,m); a=mline(a,x=xl,k=.95*min(1,sm(82.2,82.3,t))*(1 if -60<xl<1140 else 0))
+            b=alone(S[j],j/(2.75*FPS)); gr=cv2.cvtColor(cv2.cvtColor(b,cv2.COLOR_BGR2GRAY),cv2.COLOR_GRAY2BGR); b=cv2.addWeighted(b,.62,gr,.38,0).astype(np.float32); b=np.uint8(np.clip(b*np.float32([1.16,1.0,.88]),0,255)); m=np.clip((np.arange(W)-xl)/22,0,1).astype(np.float32)[None,:]*np.ones((H,1),np.float32); a=twin(a,b,m); a=mline(a,x=xl,k=.95*min(1,sm(82.2,82.3,t))*(1 if -60<xl<1140 else 0))
         yield t,a
 def f34(): yield from hug('r34',92.7,(300,900,420,500),[(430,1330,290,.9,.2)],None,lambda t:.85*sm(93.3,94.0,t),None,93.6)
 ALL=dict(f05=f05,f09=f09,f10=f10,f13=f13,f26=f26,f30=f30,f31=f31,f33=f33,f34=f34,f35=f35)

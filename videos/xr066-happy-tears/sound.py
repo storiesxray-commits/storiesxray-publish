@@ -59,8 +59,8 @@ put(hum2(3.8), 69.5, .003); put(sweep(330, 196, 1.5), 69.55, .010); put(drip(420
 put(dusk(1.7), 73.35, .010); put(room(2.6), 75.0, .008); put(cloth(.7), 75.4, .022); put(cloth(.5), 76.2, .012)
 put(room(2.3), 77.65, .008); put(cloth(.8), 77.8, .014); put(scan(1.1), 78.6, .018); put(gold(1.2), 78.75, .012); put(bluen(1.0), 79.1, .0042)
 # 16. one place, two times
-put(wind(5.0), 79.9, .015); put(gold(1.6), 80.35, .012); put(scan(.75), 82.2, .024); put(bluen(1.9), 82.45, .0050); put(scan(.60), 84.12, .008); put(gold(.8), 84.95, .008)
-put(dusk(2.15), 84.95, .009); put(bluen(1.4), 85.6, .0035)
+put(wind(4.5), 79.9, .013); put(gold(1.6), 80.35, .012); put(scan(.75), 82.2, .024); put(bluen(1.9), 82.45, .0050); put(scan(.55), 84.05, .005); put(gold(.8), 85.0, .006)
+put(dusk(2.05), 85.0, .009); put(bluen(1.4), 85.6, .0035)
 put(wind(5.6), 87.1, .013); put(cloth(.7), 88.2, .016); put(gold(1.6), 88.85, .014); put(bluen(1.8), 89.55, .0046)
 put(garden(2.5), 92.7, .010); put(cloth(.7), 92.9, .016); put(wind(2.7), 95.2, .010); put(cloth(.6), 95.5, .014); put(gold(1.4), 96.75, .016)
 # 17. the drop stays

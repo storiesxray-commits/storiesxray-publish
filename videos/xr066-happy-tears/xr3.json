@@ -354,7 +354,7 @@
   },
   {
    "t0": 4.1,
-   "t1": 5.0,
+   "t1": 4.9,
    "sees": "Mia laughs on the phone at dusk",
    "hears": "(laughs)",
    "understands": "Mia laughs on the phone at dusk",
@@ -367,7 +367,7 @@
    "reward": "relief"
   },
   {
-   "t0": 5.0,
+   "t0": 4.9,
    "t1": 7.1,
    "sees": "Mia, eyes wide, guilty grin: honest!",
    "hears": "I'm not sad! I swear!",
@@ -564,7 +564,7 @@
   },
   {
    "t0": 34.6,
-   "t1": 36.3,
+   "t1": 36.2,
    "sees": "a tennis player sees the last ball go out",
    "hears": "of tennis players, right after",
    "understands": "a tennis player sees the last ball go out",
@@ -577,7 +577,7 @@
    "reward": "tension"
   },
   {
-   "t0": 36.3,
+   "t0": 36.2,
    "t1": 37.6,
    "sees": "her smile breaks open",
    "hears": "real wins.",
@@ -690,9 +690,9 @@
   },
   {
    "t0": 51.5,
-   "t1": 53.7,
+   "t1": 54.4,
    "sees": "74 marbles rush past, brake and stay perfectly still",
-   "hears": "this player wanted to stop, and be still. Which photo now?",
+   "hears": "this player wanted to stop, and be still.",
    "understands": "74 marbles rush past, brake and stay perfectly still",
    "open_question": "which one now?",
    "new_info": "74 marbles rush past, brake and stay perfectly still",
@@ -703,18 +703,18 @@
    "reward": "stillness"
   },
   {
-   "t0": 53.7,
+   "t0": 54.4,
    "t1": 55.9,
-   "sees": "74 marbles rush past, brake and stay perfectly still",
-   "hears": "this player wanted to stop, and be still. Which photo now?",
-   "understands": "74 marbles rush past, brake and stay perfectly still",
+   "sees": "both photos in view, the 74 wait between them: the viewer can choose",
+   "hears": "Which photo now?",
+   "understands": "both photos in view, the 74 wait between them: the viewer can choose",
    "open_question": "which one now?",
-   "new_info": "74 marbles rush past, brake and stay perfectly still",
-   "emotion": "stillness",
+   "new_info": "both photos in view, the 74 wait between them: the viewer can choose",
+   "emotion": "anticipation",
    "visual_aid": "ours",
-   "device": "ours shot s22",
+   "device": "ours shot s23",
    "exit_risk": "low",
-   "reward": "stillness"
+   "reward": "anticipation"
   },
   {
    "t0": 55.9,
@@ -873,11 +873,11 @@
   {
    "t0": 79.9,
    "t1": 82.425,
-   "sees": "one place, two times: the line wipes her away and he is alone, then she is back",
+   "sees": "the line wipes the hug away: a man alone against the clouds at dusk lowers his head; then the hug is back",
    "hears": "You hug them, and you're happy. But you also feel how much you missed them.",
-   "understands": "one place, two times: the line wipes her away and he is alone, then she is back",
+   "understands": "the line wipes the hug away: a man alone against the clouds at dusk lowers his head; then the hug is back",
    "open_question": "so it is sad?",
-   "new_info": "one place, two times: the line wipes her away and he is alone, then she is back",
+   "new_info": "the line wipes the hug away: a man alone against the clouds at dusk lowers his head; then the hug is back",
    "emotion": "ache",
    "visual_aid": "augmented",
    "device": "augmented shot f31",
@@ -887,11 +887,11 @@
   {
    "t0": 82.425,
    "t1": 84.95,
-   "sees": "one place, two times: the line wipes her away and he is alone, then she is back",
+   "sees": "the line wipes the hug away: a man alone against the clouds at dusk lowers his head; then the hug is back",
    "hears": "You hug them, and you're happy. But you also feel how much you missed them.",
-   "understands": "one place, two times: the line wipes her away and he is alone, then she is back",
+   "understands": "the line wipes the hug away: a man alone against the clouds at dusk lowers his head; then the hug is back",
    "open_question": "so it is sad?",
-   "new_info": "one place, two times: the line wipes her away and he is alone, then she is back",
+   "new_info": "the line wipes the hug away: a man alone against the clouds at dusk lowers his head; then the hug is back",
    "emotion": "ache",
    "visual_aid": "augmented",
    "device": "augmented shot f31",

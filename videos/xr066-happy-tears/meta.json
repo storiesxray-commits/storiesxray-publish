@@ -45,7 +45,7 @@
    "line": "rise",
    "key": "ink",
    "key2": "lift",
-   "big": "wipe",
+   "big": "grow",
    "num": "count",
    "exit": "fade"
   },
@@ -86,11 +86,13 @@
  ],
  "sensitive_review": "Everyday emotion, no diagnosis and no advice: 'may' and 'might' are kept in the voice. The people filmed are never said to have a problem; the opening face is used as an example of what a cry looks like, light only retouched (a lens reflection removed). No tear was added to anyone's face. The real players of the study are not named or shown: the two photos are anonymous silhouettes.",
  "qa_words_ok": [
+  "acmelab",
   "aragon",
   "bargh",
-  "vingerhoets",
+  "coverr",
   "happytears",
-  "acmelab",
+  "mixkit",
+  "vingerhoets",
   "yale"
  ],
  "writing": {
@@ -146,17 +148,17 @@
   ]
  },
  "thumbnail": {
-  "time": 70.6,
+  "time": 0.75,
   "zoom": 1.0,
   "focus": [
    0.5,
    0.5
   ],
   "protect": [
-   250,
-   470,
-   840,
-   1240
+   150,
+   120,
+   980,
+   1330
   ],
   "circle": false,
   "rays": false,
@@ -164,7 +166,7 @@
   "glow": false,
   "font": "anton",
   "tilt": 0,
-  "text_y": 1290,
+  "text_y": 1420,
   "band": 0,
   "lines": [
    {
@@ -172,29 +174,12 @@
    }
   ],
   "variants": [
-   {},
-   {
-    "lines": [
-     {
-      "text": "HAPPY TEARS?",
-      "color": "#86E8DB"
-     }
-    ],
-    "text_y": 1290
-   },
-   {
-    "lines": [
-     {
-      "text": "NOT SAD"
-     }
-    ],
-    "font": "space-grotesk"
-   }
+   {}
   ],
   "pick": 0,
   "saturation": 1.08,
   "contrast": 1.06,
-  "design_note": "Element: the drop that nearly falls, with the hug alive inside"
+  "design_note": "Element: the real sobbing face of the opening under two words that deny it"
  },
  "brand_sting": {
   "at": 57.78,
