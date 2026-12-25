@@ -68,6 +68,7 @@ def takes(vid, script):
     return out
 
 def request(vid):
+    if not re.match(r"(xr|lf)\d", vid): sys.exit(f"{vid}: only Stories X-Ray videos (xrNNN) may write to this repo. Greentech never goes here (owner 24-25/12/2026).")
     script = json.load(open(f"{ROOT}/videos/{vid}/script.json"))
     if script.get("cast"):
         reqs = []

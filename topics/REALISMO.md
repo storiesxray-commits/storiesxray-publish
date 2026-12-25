@@ -31,6 +31,8 @@ Antes de buscar tomas o escribir código, anotar en `meta.json` → `experiment.
 ## Inicio perfecto (los primeros 2 segundos)
 - **Cuadro 0:** algo reconocible, ya en movimiento y con algo que no cierra. Se entiende sin sonido y en miniatura. Nada de negro, logo, título solo ni plano general.
 - **0,0 a 0,3 s:** primer sonido real de lo que se ve + primera palabra. **≤ 1,5 s:** la contradicción completa. **≤ 2,5 s:** primer cambio de imagen, que sube la intriga.
+- **La contradicción se VE en el cuadro 0, no solo se dice (dueño, 25/12/2026: "siempre los primeros segundos de cada video son importantísimos para frenar el scroll"):** taparle el sonido y mirar solo ese cuadro con el primer subtítulo. Si imagen y texto dicen lo mismo, o parece una escena linda más, se cambia la toma. Ejemplo: xr066 abría con un abrazo bajo "Best day of your life"; ahora abre con una cara llorando.
+- **Mirar la toma antes de creerle al plan:** si el guion dice "llora", en la toma tiene que haber alguien llorando de verdad. Si no, se busca otra.
 - Probar 3 aperturas distintas en cuadros sueltos, verlas a 270 px de ancho y elegir una; anotar en `xr3.json` por qué ganó.
 
 ## La mezcla (dueño, 24/12/2026: "escenas reales para generar mucho interés y la gente se quede, pero todo lo otro sea nuestro")
