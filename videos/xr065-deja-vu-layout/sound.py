@@ -59,7 +59,7 @@ put(hall(L_("s20")), c("s20"), .014); put(scan(.8), wd(15, 3) - .3, .020); put(s
 put(hum(L_("s21")), c("s21"), .003); put(shimmer(2.2), c("s21") + .2, .003); put(sweep(300, 200, 1.0), wd(16, 8) - .1, .006)
 put(air(L_("s22"), .35), c("s22"), .009); put(clock(), c("s22") + .6, .006); put(clock(), c("s22") + 1.6, .006); put(clock(), c("s22") + 2.6, .006); put(lp(N_(.5), 700) * np.exp(-t_(.5) * 9), c("s22") + 2.0, .010)
 # corridor, the name of the channel
-put(hall(L_("s23") + L_("s24")), c("s23"), .016); [put(step(), c("s23") + .3 + .72 * k, .024) for k in range(11)]; [put(scan(.35), c("s23") + .4 + .8 * k, .010) for k in range(4)]; put(rumble(1.6), wd(17, 7) - .2, .010)
+put(hall(L_("s23") + L_("s24")), c("s23"), .016); [put(step(), c("s23") + .25 + .66 * k, .026) for k in range(10)]; put(scan(1.6), wd(17, 4) - .3, .014); put(rumble(1.6), wd(17, 7) - .2, .010)
 # second test
 put(air(1.7, .3), c("s25"), .008); put(cloth(.6), c("s25") + .3, .018)
 put(hall(L_("s26")), c("s26"), .010); [put(whoosh(.5), c("s26") + a, .009) for a in (.5, 2.5)]; put(shimmer(L_("s26")), c("s26"), .0022)

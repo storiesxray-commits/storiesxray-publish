@@ -82,7 +82,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "opens_question",
+   "because": "it is the feeling itself: his double got here before him",
+   "earns_place": "his real face caught doubting; without a person there is no feeling to explain"
   },
   {
    "id": "s02",
@@ -95,7 +98,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "opens_question",
+   "because": "the double said 'you were here'; now he is alone and nothing backs it up",
+   "earns_place": "a real hall he visibly does not know, with him small inside it"
   },
   {
    "id": "s03",
@@ -108,7 +114,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "feeling",
+   "because": "alone in the place, his body reacts as if it knew it",
+   "earns_place": "the involuntary snap of a real head: that gesture is the déjà vu"
   },
   {
    "id": "s04",
@@ -121,7 +130,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "opens_question",
+   "because": "he recognised something in a place with nothing in it: here the empty room gets an old one laid on it",
+   "earns_place": "a truly empty new room, so the old furniture we draw is clearly not there"
   },
   {
    "id": "s05",
@@ -134,7 +146,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "opens_question",
+   "because": "if it feels already lived, he believes he knows the next second: his double moves first",
+   "earns_place": "his real turn, needed for the double to be a step ahead of it"
   },
   {
    "id": "s06",
@@ -147,7 +162,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_cause",
+   "because": "to test that belief the place has to be built on purpose: walls rise from a floor",
+   "bank_area": 0
   },
   {
    "id": "s08",
@@ -160,7 +178,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_proof",
+   "because": "the built place needs somebody inside it: he puts it on",
+   "earns_place": "a real person putting the headset on tells us this was done to people"
   },
   {
    "id": "s08b",
@@ -173,7 +194,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_proof",
+   "because": "the headset is on, so now he looks around",
+   "earns_place": "the real head turning is what lets us enter what he sees"
   },
   {
    "id": "s09",
@@ -186,7 +210,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_proof",
+   "because": "what he sees when he turns: the first room",
+   "bank_area": 0
   },
   {
    "id": "s10",
@@ -199,7 +226,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_proof",
+   "because": "the same headset changes world: blue goes out, a warm light comes in",
+   "earns_place": "the real headset is the door between the two rooms"
   },
   {
    "id": "s11",
@@ -212,7 +242,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_proof",
+   "because": "through the warm light: the second room, walked exactly like the first",
+   "bank_area": 0
   },
   {
    "id": "s12",
@@ -225,7 +258,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "opens_question",
+   "because": "with both rooms walked, we can put them one above the other and doubt",
+   "bank_area": 0
   },
   {
    "id": "s13",
@@ -238,7 +274,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_cause",
+   "because": "they look different on the surface, so the surface is removed",
+   "bank_area": 0
   },
   {
    "id": "s14",
@@ -251,7 +290,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_cause",
+   "because": "with only bones left, the tanks of the first room fall exactly over the couches of the second",
+   "bank_area": 0
   },
   {
    "id": "s15",
@@ -264,7 +306,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_cause",
+   "because": "one fit could be chance: from above all five places stay put while the room changes",
+   "bank_area": 0
   },
   {
    "id": "s16",
@@ -277,7 +322,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "answers",
+   "because": "so the thing both rooms share is a skeleton, and he is standing inside it",
+   "earns_place": "Sam himself inside the shape: the experiment comes back to him"
   },
   {
    "id": "s17a",
@@ -290,7 +338,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "opens_question",
+   "because": "if they share a skeleton, do people notice? the volunteer searches his memory",
+   "earns_place": "a real face failing to remember; no drawing gives that"
   },
   {
    "id": "s17",
@@ -303,7 +354,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_consequence",
+   "because": "what he is looking for goes out, tank by tank",
+   "bank_area": 0
   },
   {
    "id": "s18",
@@ -316,7 +370,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_proof",
+   "because": "the aquarium is gone but its lines stay, and the waiting room grows on them",
+   "bank_area": 0
   },
   {
    "id": "s19a",
@@ -329,7 +386,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_proof",
+   "because": "to know if that shape matters, two plans are compared in front of the same headset",
+   "earns_place": "the volunteer keeps being the one who is measured"
   },
   {
    "id": "s19",
@@ -342,7 +402,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_proof",
+   "because": "the two plans of the last shot become two tanks: same layout fills to 27, different to 17",
+   "bank_area": 0
   },
   {
    "id": "s20",
@@ -355,7 +418,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "opens_question",
+   "because": "if it fills higher, something in him kept it: the mint line looks inside his head",
+   "earns_place": "his real head, so that the plan is found inside a person"
   },
   {
    "id": "s21",
@@ -368,7 +434,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_cause",
+   "because": "the plan found in his head is walked around: it has shape and takes no colour, no name",
+   "bank_area": 0
   },
   {
    "id": "s22",
@@ -381,7 +450,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_consequence",
+   "because": "a shape with no place feels like an old frame whose picture has gone",
+   "bank_area": 0
   },
   {
    "id": "s23",
@@ -389,12 +461,15 @@
    "t1": 70.1,
    "words": "But I still knew what was COMING.",
    "kind": "augmented",
-   "see": "walking down a dark corridor: mint lines draw each next door before we reach it",
+   "see": "he climbs the stairs of the same building; the mint line shows what is ahead of him before his foot gets there",
    "sound": "see sound.py at 66.60 s",
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "opens_question",
+   "because": "he objects: he did know what was next, and the line runs ahead of him up the stairs",
+   "earns_place": "a real foot landing on a step already drawn: that is what 'knowing' feels like"
   },
   {
    "id": "s24",
@@ -402,12 +477,15 @@
    "t1": 74.83,
    "words": "This is Stories X-Ray, where strange feelings get explained.",
    "kind": "augmented",
-   "see": "the channel name over the same corridor, still moving",
+   "see": "the channel name over the same walk: he turns the corner and only the lines of the place stay",
    "sound": "see sound.py at 70.10 s",
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "brand",
+   "because": "he goes on walking, the channel name passes over it and only the lines of the place are left",
+   "earns_place": "the same walk goes on under the name"
   },
   {
    "id": "s25",
@@ -420,7 +498,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_proof",
+   "because": "his objection was tested too: the headset again, with someone standing",
+   "earns_place": "a real person moving blind in a tour we are about to see"
   },
   {
    "id": "s26",
@@ -433,7 +514,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_proof",
+   "because": "what that person sees: a tour with a thread on every turn",
+   "bank_area": 0
   },
   {
    "id": "s27",
@@ -446,7 +530,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_proof",
+   "because": "the thread is lifted off the first tour and laid on another place: it fits",
+   "bank_area": 0
   },
   {
    "id": "s28",
@@ -459,7 +546,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "opens_question",
+   "because": "we go down onto that path and stop just before the thread's last turn",
+   "bank_area": 0
   },
   {
    "id": "s29a",
@@ -472,7 +562,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "feeling",
+   "because": "at the stop, the feeling returns: his double beside him again",
+   "earns_place": "the same face as at the start, now inside the test"
   },
   {
    "id": "s29",
@@ -485,7 +578,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_proof",
+   "because": "like him, ten people wear the headset: half of them light up with a direction",
+   "bank_area": 0
   },
   {
    "id": "s30",
@@ -498,7 +594,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "opens_question",
+   "because": "they chose; he looks up for the result",
+   "earns_place": "a real person waiting for an answer is the question"
   },
   {
    "id": "s31",
@@ -511,7 +610,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "answers",
+   "because": "the result falls flat: knowing was worth the same as a coin, on the garden's own path",
+   "bank_area": 0
   },
   {
    "id": "s32",
@@ -524,7 +626,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_consequence",
+   "because": "if it is only a coin, the double that was ahead of him has to come back into him",
+   "earns_place": "his real back, for the double to return to"
   },
   {
    "id": "s33",
@@ -537,7 +642,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "answers",
+   "because": "if not the future, then the past: the line draws the shape of a room seen for the first time",
+   "earns_place": "a real bedroom anybody has slept in, so the idea leaves the lab"
   },
   {
    "id": "s34",
@@ -550,7 +658,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "answers",
+   "because": "that shape is looked for among all the rooms ever seen; the light passes over the match",
+   "bank_area": 0
   },
   {
    "id": "s35",
@@ -558,12 +669,15 @@
    "t1": 107.93,
    "words": "Is it always that?",
    "kind": "real",
-   "see": "a traveller at dusk turns to look around",
+   "see": "Sam looks up into the light and raises a hand",
    "sound": "see sound.py at 106.00 s",
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "opens_question",
+   "because": "one answer found, one doubt left: is it always this?",
+   "earns_place": "his real gesture of trying to see"
   },
   {
    "id": "s36",
@@ -571,12 +685,15 @@
    "t1": 109.3,
    "words": "Nobody knows.",
    "kind": "real",
-   "see": "a narrow alley, the far end too bright to make out",
+   "see": "the same take: against the glare there is nothing to make out",
    "sound": "see sound.py at 107.93 s",
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_consequence",
+   "because": "he raises his hand against the glare and still cannot see",
+   "earns_place": "real sun in a real lens: nothing to make out"
   },
   {
    "id": "s37",
@@ -589,7 +706,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "answers",
+   "because": "what we do know is one room, tested: it stands alone on the grid and turns into its lines",
+   "bank_area": 0
   },
   {
    "id": "s38",
@@ -602,7 +722,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "shows_consequence",
+   "because": "with that he walks on, towards a new door",
+   "earns_place": "his real walk: he leaves with something to do"
   },
   {
    "id": "s39",
@@ -615,7 +738,10 @@
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
-   "fallback": "another part of the same take"
+   "fallback": "another part of the same take",
+   "role": "answers",
+   "because": "behind the door, the new place draws its layout and his double is already there, as in the first frame",
+   "earns_place": "a real room to test the advice on"
   }
  ],
  "mix": {
@@ -694,5 +820,47 @@
   }
  ],
  "directed_by": "independent agent",
- "adaptation": "Re-timed to the recorded voices. After a cold read the script says 'cause that feeling', '27 percent of the time with the same layout' and tells the second test step by step. The owner's rule of 24/12 (never more than 8 s without a person or a real place) added s08b, s16 (Sam inside the skeleton), s17a, s19a and s29a. The ending is his X-ray in a new room, the mirror of frame 0."
+ "adaptation": "Re-timed to the recorded voices. After a cold read the script says 'cause that feeling', '27 percent of the time with the same layout' and tells the second test step by step. The owner's rule of 24/12 (never more than 8 s without a person or a real place) added s08b, s16 (Sam inside the skeleton), s17a, s19a and s29a. The ending is his X-ray in a new room, the mirror of frame 0.",
+ "opening": {
+  "picture": "his face doubting and his own X-ray already standing one step ahead of him",
+  "first_words": "You've been here before. Except you haven't.",
+  "music": "one low note that begins backwards, then almost nothing",
+  "effect": "a step and its echo, the echo sounds first",
+  "together": "double, sentence and reversed echo all say the same thing: something arrived before him",
+  "next_2_seconds": "the same hall wide: he is alone and the sentence is denied"
+ },
+ "visual_idea": {
+  "image": "the skeleton of a place: what is left of a room when the X-ray takes its surface away",
+  "why_it_explains": "déjà vu here is exactly that: the arrangement is recognised and the place is not; seeing two rooms share one skeleton is the explanation",
+  "stages": [
+   {
+    "shot": "s04",
+    "state": "old furniture lines appear in an empty room, unexplained"
+   },
+   {
+    "shot": "s13",
+    "state": "the line strips the waiting room to its bones"
+   },
+   {
+    "shot": "s14",
+    "state": "the tanks' bones land on the couches' bones"
+   },
+   {
+    "shot": "s20",
+    "state": "the same plan is found inside his head"
+   },
+   {
+    "shot": "s27",
+    "state": "the skeleton is now a path and fits another garden"
+   },
+   {
+    "shot": "s34",
+    "state": "one skeleton lost among hundreds"
+   },
+   {
+    "shot": "s39",
+    "state": "he uses it: the new room draws its own layout"
+   }
+  ]
+ }
 }

@@ -28,8 +28,8 @@ s19|ours|27 percent of the time. With a different one, 17.|water rises to 27 in 
 s20|augmented|So some part of me remembered?|the mint line crosses Sam's head: inside it, the floor plan of the room|wonder|which part?
 s21|ours|Your brain may know the shape, but not the place.|walking around the skeleton of the room; colour tries to settle on it and slides off|insight|then what is that feeling?
 s22|ours|The feeling of a memory, without the memory.|an old frame under a warm lamp holds the aquarium, out of focus; on 'without' the picture is gone|ache|and the future part?
-s23|augmented|But I still knew what was COMING.|walking down a dark corridor: mint lines draw each next door before we reach it|tension|did he?
-s24|augmented|This is Stories X-Ray, where strange feelings get explained.|the channel name over the same corridor, still moving|anticipation|was the feeling right?
+s23|augmented|But I still knew what was COMING.|he climbs the stairs of the same building; the mint line shows what is ahead of him before his foot gets there|tension|did he?
+s24|augmented|This is Stories X-Ray, where strange feelings get explained.|the channel name over the same walk: he turns the corner and only the lines of the place stay|anticipation|was the feeling right?
 s25|real|They tested that too.|the volunteer, full height, looks around a place we cannot see|curiosity|how?
 s26|ours|People watched a video tour, turn after turn.|a tour through brick corridors with paintings, a mint thread along every turn|flow|and then?
 s27|ours|Then a new place, same turns.|a hedge garden from above: the same thread comes down and fits its path|recognition|what will they be asked?
@@ -41,8 +41,8 @@ s31|ours|No more than if they'd guessed.|a coin spins between the two ways and f
 s32|augmented|So I can't see the future.|from behind: his X-ray, one step ahead, goes back into his body|acceptance|then what is it?
 s33|augmented|No. But you may have seen|a hotel bedroom for the first time; the mint line draws its shape|curiosity|seen what?
 s34|ours|this layout before, and you can't say where.|that bedroom's skeleton becomes one of hundreds; a light searches and passes over the match|vertigo|is it always that?
-s35|real|Is it always that?|a traveller at dusk turns to look around|doubt|is it?
-s36|real|Nobody knows.|a narrow alley, the far end too bright to make out|honesty|why not?
+s35|real|Is it always that?|Sam looks up into the light and raises a hand|doubt|is it?
+s36|real|Nobody knows.|the same take: against the glare there is nothing to make out|honesty|why not?
 s37|ours|This is one cause they could test.|the waiting room from outside, alone on the dark grid; its walls turn back into lines|perspective|what do I do next time?
 s38|real|Next time, don't ask what happens next.|Sam from behind walks towards a bright doorway|resolve|what should I ask?
 s39|augmented|Ask where you've seen this layout before.|a room he has never been in: its layout draws itself, and his X-ray is already standing there|chill|where have I seen this?""".split("\n"):
@@ -62,10 +62,9 @@ F = [("looking-around-an-abandoned-house-t9oa6liehz", "a young man looks around 
  ("a-man-putting-a-vr-headset-on-ve43reixko", "a man puts on a VR headset", "s08, s10, s17a", "s08: the headset arrives over the eyes on 'reality'; s17a: headset up, eyes down; s10: the front plate faces us", False, []),
  ("an-adult-man-using-his-vr-headset-agakexfagj", "the same man in profile with the headset", "s08b, s19a", "his head turns slowly: 'looked around'", False, []),
  ("an-adult-man-using-vr-glasses-while-standing-gotnmu2dmz", "the same man standing, turning with the headset on", "s25", "the turn has already begun", False, []),
- ("scary-hallway-jjpk1jfe8u", "walking down a long dark corridor", "s23, s24", "steady walk, doors on both sides, no face behind the channel name", False, []),
+ ("going-up-the-stairs-of6sztsion", "the same man climbing the stairs of the same building", "s23, s24", "each foot lands on a step we already see; he leaves the frame under the channel name", False, []),
  ("hotel-room-tour-thlihgx1i6", "walking into a hotel room", "s33, s39", "s33: bed and headboard side on; s39: the moment of entering", False, []),
- ("tourist-looks-around-a-hotel-v4lfv05en9", "a traveller with a hat at dusk", "s35", "silhouette turning, nobody recognisable", False, []),
- ("an-alleyway-in-spain-ito9es58kx", "a narrow alley", "s36", "moving forward, bright end", False, ["a shop sign with a brand name is painted out"])]
+ ("hiding-face-from-the-sun-evmgz38a02", "the same man blinded by the sun", "s35, s36", "from the first glare to the open hand: he tries to see and cannot", False, [])]
 json.dump(dict(mix=mix, clips=[dict(name=n, page=f"https://coverr.co/videos/{n}", author="Coverr", license=LC, downloaded="2026-12-24", shows=s, used_for=u, why_this_part=w, xray=x, warnings=wr) for n, s, u, w, x, wr in F],
   models="Poly Haven (CC0): furniture, plants, rocks, picture frame, textures and sky of the photoreal rooms; polyhaven.com/license"), open(f"{V}/footage.json", "w"), indent=1, ensure_ascii=False)
 # ---- meta
@@ -118,3 +117,4 @@ P = os.path.join(V, "xr3.json"); o = json.load(open(P)) if os.path.exists(P) els
 for g in ("17_audiovisual", "18_sound", "19_sync", "22_technical", "24_final_editorial"): x["gates"][g] = (o.get("gates") or {}).get(g, "pending")   # signed only after looking at the finished file
 if "review" in o: x["review"] = o["review"]
 json.dump(x, open(P, "w"), indent=1, ensure_ascii=False)
+exec(open(os.path.join(V, "story_plan.py")).read(), {"__file__": os.path.join(os.path.abspath(V), "story_plan.py"), "__name__": "x"})

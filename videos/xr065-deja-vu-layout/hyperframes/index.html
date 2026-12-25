@@ -33,7 +33,7 @@
       const X = window.XR, sm = X.sm, D = 119.595, $ = (i) => document.getElementById(i), S = window.SHOTS.map((s) => [s.id, s.start, Math.min(s.end, D)]);
       $("clips").outerHTML = S.map(([id, a, b], i) => `<div class="cam" id="c${id}" style="z-index:${1 + i % 19}"><video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${a}" data-duration="${(b - a + (i < S.length - 1 ? .02 : 0)).toFixed(3)}" data-track-index="${3 + i % 2}"></video></div>`).join("");
       if (window.TIMING_FULL) TIMING_FULL.sentences[0].words[0].s = -0.3;   // frame 0 reads without sound
-      const at = (t) => (S.find((x) => t >= x[1] - .001 && t < x[2]) || S[S.length - 1])[0], TOP = new Set(["s19", "s39"]), DARKFOOT = new Set(["s09", "s13", "s14", "s16", "s17", "s21", "s22", "s23", "s24", "s34", "s35", "s36", "s37", "s08", "s10", "s17a", "s06"]);
+      const at = (t) => (S.find((x) => t >= x[1] - .001 && t < x[2]) || S[S.length - 1])[0], TOP = new Set(["s19", "s39"]), DARKFOOT = new Set(["s09", "s13", "s14", "s16", "s17", "s21", "s22", "s24", "s34", "s37", "s08", "s10", "s17a", "s06"]);
       X.captions2({ seed: "xr065-deja-vu-layout", size: 80, chars: 24, lockPos: true, cuts: S.map((x) => x[1]),
         pos: (t) => (TOP.has(at(t)) ? "top" : "bottom"),
         show: { percent: "", "27": "27%", "17.": "17%", "17": "17%" },

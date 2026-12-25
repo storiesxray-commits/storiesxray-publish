@@ -83,14 +83,14 @@
    "warnings": []
   },
   {
-   "name": "scary-hallway-jjpk1jfe8u",
-   "page": "https://coverr.co/videos/scary-hallway-jjpk1jfe8u",
+   "name": "going-up-the-stairs-of6sztsion",
+   "page": "https://coverr.co/videos/going-up-the-stairs-of6sztsion",
    "author": "Coverr",
    "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
    "downloaded": "2026-12-24",
-   "shows": "walking down a long dark corridor",
+   "shows": "the same man climbing the stairs of the same building",
    "used_for": "s23, s24",
-   "why_this_part": "steady walk, doors on both sides, no face behind the channel name",
+   "why_this_part": "each foot lands on a step we already see; he leaves the frame under the channel name",
    "xray": false,
    "warnings": []
   },
@@ -107,30 +107,16 @@
    "warnings": []
   },
   {
-   "name": "tourist-looks-around-a-hotel-v4lfv05en9",
-   "page": "https://coverr.co/videos/tourist-looks-around-a-hotel-v4lfv05en9",
+   "name": "hiding-face-from-the-sun-evmgz38a02",
+   "page": "https://coverr.co/videos/hiding-face-from-the-sun-evmgz38a02",
    "author": "Coverr",
    "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
    "downloaded": "2026-12-24",
-   "shows": "a traveller with a hat at dusk",
-   "used_for": "s35",
-   "why_this_part": "silhouette turning, nobody recognisable",
+   "shows": "the same man blinded by the sun",
+   "used_for": "s35, s36",
+   "why_this_part": "from the first glare to the open hand: he tries to see and cannot",
    "xray": false,
    "warnings": []
-  },
-  {
-   "name": "an-alleyway-in-spain-ito9es58kx",
-   "page": "https://coverr.co/videos/an-alleyway-in-spain-ito9es58kx",
-   "author": "Coverr",
-   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
-   "downloaded": "2026-12-24",
-   "shows": "a narrow alley",
-   "used_for": "s36",
-   "why_this_part": "moving forward, bright end",
-   "xray": false,
-   "warnings": [
-    "a shop sign with a brand name is painted out"
-   ]
   }
  ],
  "models": "Poly Haven (CC0): furniture, plants, rocks, picture frame, textures and sky of the photoreal rooms; polyhaven.com/license"

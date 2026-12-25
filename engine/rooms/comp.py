@@ -229,9 +229,13 @@ def s22(t,D,e):
     P=cv2.getPerspectiveTransform(np.float32([[0,0],[460,0],[460,600],[0,600]]),dst);im=cv2.warpPerspective(_v['mem'],P,(W,H));mk_=np.zeros((H,W),np.uint8);cv2.fillPoly(mk_,[np.int32(dst*16)],255,cv2.LINE_AA,4);k=(cv2.GaussianBlur(mk_,(0,0),1.5).astype('f4')/255*a)[...,None]
     sh=np.clip(f.mean(-1,keepdims=True)/95,.35,1.5);return f*(1-k)+(im*(.55+.45*sh)*np.array([.80,.95,1.05],'f4'))*k
 def depthring(k):return np.hypot((XX-540)/1.05,(YY-770))*k
+def ahead(f,L):
+    """above the mint line, what he has not reached yet is already its own lines"""
+    if L<=0:return f.astype('f4')
+    m=(YY<L).astype('f4')[...,None];l=lines(f,1.35);l[1890:]=0;o=f.astype('f4')*(1-.72*m)+l*m;return scanline(o,L,1-ss(1880,1935,L))
 def s23(t,D,e):
-    f=rf('s23',t*30).astype('f4')*1.12;c=e(w(17,'coming'));l=lines(rf('s23',t*30));l[1890:]=0;d=np.hypot((XX-540),(YY-770)*.62);r=560-430*ss(.1,c+.1,t);ring=np.exp(-((d-r)/150)**2)+.35*(d<r)*ss(c-.2,c+.3,t);return f*(1-.25*np.clip(ring,0,1))[...,None]+l*np.clip(ring,0,1)[...,None]
-def s24(t,D,e):return rf('s23',(END['s23']-BEG['s23']+t)*30).astype('f4')*1.12
+    n,c=e(w(17,'knew')),e(w(17,'coming'));return ahead(rf('s23',t*30),-40+800*ss(n-.3,c+.45,t))
+def s24(t,D,e):return ahead(rf('s24',t*30),760+1200*ss(.15,2.0,t))
 def s25(t,D,e):return rf('s25',t*30*min(1,72/(D*30))).astype('f4')
 def thread(cam,scn,h=0.,s0=0,s1=99,k=1.):
     """the mint thread on the floor along the walk line; hidden where a wall hides it"""
@@ -287,10 +291,8 @@ def s33(t,D,e):
     m=(YY<L)[...,None];return scanline(np.where(m,f*.42+lines(rf('s33',t*30),1.15),f),L,float(L<1935))
 def s34(t,D,e):
     import many;return DARK*.7+ramp(many.layer(t,D,e(w(25,'before')),e(w(25,"can't"))))
-def s35(t,D,e):return rf('s35',t*30).astype('f4')*1.15
-def s36(t,D,e):
-    f=rf('s36',t*30).copy();r=f[440:700,250:425];m=cv2.dilate((r.max(-1)>42).astype(np.uint8),np.ones((13,13)));f[440:700,250:425]=cv2.inpaint(r,m,7,cv2.INPAINT_TELEA)   # a shop sign (third-party brand) is painted out
-    return f.astype('f4')*1.1
+def s35(t,D,e):return rf('s35',t*30).astype('f4')
+def s36(t,D,e):return rf('s35',(END['s35']-BEG['s35']+t)*30).astype('f4')
 def s37(t,D,e):
     from shots import DOLL
     i=min((t*30),101);cam=DOLL(i/101.);f=at('B_DOLL',i);g=geo('Bt');from lib import mi;import lib

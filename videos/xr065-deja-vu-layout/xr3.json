@@ -670,44 +670,44 @@
   {
    "t0": 66.6,
    "t1": 70.1,
-   "sees": "walking down a dark corridor: mint lines draw each next door before we reach it",
+   "sees": "he climbs the stairs of the same building; the mint line shows what is ahead of him before his foot gets there",
    "hears": "But I still knew what was COMING.",
-   "understands": "walking down a dark corridor",
+   "understands": "he climbs the stairs of the same building; the mint line shows what is ahead of him before his foot gets there",
    "open_question": "did he?",
    "new_info": "But I still knew what was COMING.",
    "emotion": "tension",
-   "visual_aid": "walking down a dark corridor: mint lines draw each next door before we reach it",
+   "visual_aid": "he climbs the stairs of the same building; the mint line shows what is ahead of him before his foot gets there",
    "device": "real footage + our X-ray",
    "exit_risk": "low",
-   "reward": "walking down a dark corridor: mint lines draw each next door before we reach it"
+   "reward": "he climbs the stairs of the same building"
   },
   {
    "t0": 70.1,
    "t1": 72.47,
-   "sees": "the channel name over the same corridor, still moving",
+   "sees": "the channel name over the same walk: he turns the corner and only the lines of the place stay",
    "hears": "This is Stories X-Ray, where strange feelings get explained.",
-   "understands": "the channel name over the same corridor, still moving",
+   "understands": "the channel name over the same walk",
    "open_question": "was the feeling right?",
    "new_info": "This is Stories X-Ray, where strange feelings get explained.",
    "emotion": "anticipation",
-   "visual_aid": "the channel name over the same corridor, still moving",
+   "visual_aid": "the channel name over the same walk: he turns the corner and only the lines of the place stay",
    "device": "real footage + our X-ray",
    "exit_risk": "low",
-   "reward": "the channel name over the same corridor, still moving"
+   "reward": "the channel name over the same walk: he turns the corner and only the lines of the place stay"
   },
   {
    "t0": 72.47,
    "t1": 74.83,
-   "sees": "the channel name over the same corridor, still moving",
+   "sees": "the channel name over the same walk: he turns the corner and only the lines of the place stay",
    "hears": "This is Stories X-Ray, where strange feelings get explained.",
-   "understands": "the channel name over the same corridor, still moving",
+   "understands": "the channel name over the same walk",
    "open_question": "was the feeling right?",
    "new_info": "This is Stories X-Ray, where strange feelings get explained.",
    "emotion": "anticipation",
-   "visual_aid": "the channel name over the same corridor, still moving",
+   "visual_aid": "the channel name over the same walk: he turns the corner and only the lines of the place stay",
    "device": "real footage + our X-ray",
    "exit_risk": "low",
-   "reward": "the channel name over the same corridor, still moving"
+   "reward": "the channel name over the same walk: he turns the corner and only the lines of the place stay"
   },
   {
    "t0": 74.83,
@@ -894,30 +894,30 @@
   {
    "t0": 106.0,
    "t1": 107.93,
-   "sees": "a traveller at dusk turns to look around",
+   "sees": "Sam looks up into the light and raises a hand",
    "hears": "Is it always that?",
-   "understands": "a traveller at dusk turns to look around",
+   "understands": "Sam looks up into the light and raises a hand",
    "open_question": "is it?",
    "new_info": "Is it always that?",
    "emotion": "doubt",
-   "visual_aid": "a traveller at dusk turns to look around",
+   "visual_aid": "Sam looks up into the light and raises a hand",
    "device": "real footage",
    "exit_risk": "low",
-   "reward": "a traveller at dusk turns to look around"
+   "reward": "Sam looks up into the light and raises a hand"
   },
   {
    "t0": 107.93,
    "t1": 109.3,
-   "sees": "a narrow alley, the far end too bright to make out",
+   "sees": "the same take: against the glare there is nothing to make out",
    "hears": "Nobody knows.",
-   "understands": "a narrow alley, the far end too bright to make out",
+   "understands": "the same take",
    "open_question": "why not?",
    "new_info": "Nobody knows.",
    "emotion": "honesty",
-   "visual_aid": "a narrow alley, the far end too bright to make out",
+   "visual_aid": "the same take: against the glare there is nothing to make out",
    "device": "real footage",
    "exit_risk": "low",
-   "reward": "a narrow alley, the far end too bright to make out"
+   "reward": "the same take: against the glare there is nothing to make out"
   },
   {
    "t0": 109.3,

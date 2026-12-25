@@ -13,7 +13,8 @@ S={
 's08':('a-man-putting-a-vr-headset-on-ve43reixko',8.7,2.6,[(0,.72),(2.6,.66)],'clean',0,0,1),
 's10':('a-man-putting-a-vr-headset-on-ve43reixko',19.6,2.4,[(0,.62),(2.4,.66)],'clean',1,0,1),
 's20':(H_,10.7,3.3,[(0,.38),(3.3,.42)],'warm',1,1,1),
-'s23':('scary-hallway-jjpk1jfe8u',1.0,8.4,[(0,.5)],'night',0,0,1),
+'s23':('going-up-the-stairs-of6sztsion',.35,3.6,[(0,.50),(1.2,.46),(2.2,.44),(3.6,.47)],'warm',0,0,.80),
+'s24':('going-up-the-stairs-of6sztsion',3.15,4.8,[(0,.47),(1.6,.52),(3.2,.52),(4.8,.47)],'warm',0,0,.54),
 's25':('an-adult-man-using-vr-glasses-while-standing-gotnmu2dmz',6.0,2.4,[(0,.45)],'warm',0,0,1),
 's30':(H_,0.0,2.6,[(0,.50),(2.6,.50)],'warm',1,1,1),
 's32':(T,0.1,3.4,[(0,.52),(3.4,.52)],'warm',1,0,1),
@@ -22,28 +23,28 @@ S={
 's17a':('a-man-putting-a-vr-headset-on-ve43reixko',8.15,2.4,[(0,.60)],'clean',0,0,1),
 's19a':('an-adult-man-using-his-vr-headset-agakexfagj',11.5,3.2,[(0,.56)],'warm',0,0,1),
 's29a':(H_,3.0,2.8,[(0,.44),(2.8,.46)],'warm',1,1,1),
-'s35':('tourist-looks-around-a-hotel-v4lfv05en9',6.0,2.6,[(0,.5)],'night',0,0,1),
+'s35':('hiding-face-from-the-sun-evmgz38a02',2.85,3.4,[(0,.58),(.7,.63),(1.3,.67),(2.2,.63),(3.4,.63)],'warm',0,0,1),
 's36':('an-alleyway-in-spain-ito9es58kx',8.0,2.0,[(0,.5)],'night',0,0,1),
 's38':(T,2.15,3.0,[(0,.55),(1.0,.67),(2.0,.62),(3.0,.50)],'warm',0,0,1),
 's39':('hotel-room-tour-thlihgx1i6',4.0,4.2,[(0,.42),(4.2,.52)],'warm',0,0,1),
 }
 sys.path.insert(0,'/home/claude/storiesxray-publish/engine/flesh');import smooth
-def take(p,a,d):
+def take(p,a,d,sp=1):
     """the take as real 60 fps, in-between frames made from the native pictures (never from a repeated 30)"""
     r=subprocess.check_output(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=r_frame_rate','-of','csv=p=0',p]).decode().strip().split('/');src=int(r[0])/int(r[1])
-    q=subprocess.Popen(['ffmpeg','-v','error','-ss',str(a),'-t',str(d+.1),'-i',p,'-an','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
+    q=subprocess.Popen(['ffmpeg','-v','error','-ss',str(a),'-t',str(d*sp+.1),'-i',p,'-an','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
     def g():
         while True:
             b=q.stdout.read(1920*1080*3)
             if len(b)<1920*1080*3:return
             yield np.frombuffer(b,np.uint8).reshape(1080,1920,3)
-    return smooth.resample(g(),src,60,round(d*60))
+    return smooth.resample(g(),src*sp,60,round(d*60))
 def WR(p):return subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','60','-i','-','-c:v','libx264','-crf','10','-preset','fast','-pix_fmt','yuv420p',p],stdin=subprocess.PIPE)
 def qat(Q,i):
     i=min(max(i,0),len(Q)-1);j=int(i);return Q[j]*(1-i+j)+Q[min(j+1,len(Q)-1)]*(i-j)
 def go(k):
     clip,a,d,fo,look,mask,pr,sp=S[k];p=C+clip+'.mp4';lut,sat=F.grade_lut(look)
-    G=take(p,a,d);w=WR(f'real/{k}.mp4');mw=None;sg=None;pm=None
+    G=take(p,a,d,sp);w=WR(f'real/{k}.mp4');mw=None;sg=None;pm=None
     if mask or pr:
         import mediapipe as mp;sg=mp.solutions.selfie_segmentation.SelfieSegmentation(model_selection=0);mw=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','gray','-s','540x960','-r','60','-i','-','-c:v','ffv1',f'real/{k}_m.mkv'],stdin=subprocess.PIPE)
     QQ=quads_h(k) if k in HAND else (quads_k(k) if k in KEY else quads(k)) if pr else None;i=0
