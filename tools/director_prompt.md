@@ -45,6 +45,8 @@ OURS FIRST, ONE IDEA (owner 25/12/2026; overrides anything above or in REALISMO.
    e) EXPLAIN EVERYTHING ON SCREEN: with the sound off, picture and captions alone must let a stranger tell the topic back, cause and effect.
    f) A bank take earns its place only when something real cannot be replaced (a face, a gesture). Never to cover a sentence.
    g) THE OPENING: never a bare stock take. From frame 0 something we made is happening that the eye cannot leave, it belongs to the visual idea, and by 2.5 s it has already changed once.
+   h) NEVER THE SAME FORM TWICE (owner 25/12/2026): list how the last 5 videos showed quantities, comparisons, experiments, the inside of things and the ending; solve each of those another way here.
+      Example of a pattern to break: a grid of small copies that light up to show a percentage (xr061 brains, xr064 phones, xr068 beds).
 Check with: python3 tools/story.py plan {ID}
 
 Be concrete enough that another person could shoot it. Never invent facts. No confirmation questions: decide.
