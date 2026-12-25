@@ -1,7 +1,7 @@
 """xr065: every shot, frame by frame, tied to the words. /opt/rt/bin/python comp.py [shot ids] [--still t]   ->  cut/<id>.mp4"""
 import sys,os,json,re,math,subprocess,random
 from looks import *
-FPS=30;ROOT='/home/claude/storiesxray-publish';ID='xr065-deja-vu-layout'
+FPS=60;ROOT='/home/claude/storiesxray-publish';ID='xr065-deja-vu-layout'
 SC=json.load(open(f'{ROOT}/videos/{ID}/script.json'))['sentences']
 def timing():
     p=f'{ROOT}/out/{ID}/timing.json';o=[]
@@ -19,12 +19,31 @@ def w(i,k,n=0):
 S=lambda i:TM[i][0]-.12 if i else 0.
 c_=lambda i,k,n=0:w(i,k,n)-.10
 CUTS=[('s01',0),('s02',S(1)),('s03',S(2)),('s04',S(3)),('s05',S(4)),('s06',S(5)),('s08',S(7)),('s08b',c_(7,'people')),('s09',c_(7,'a')),('s10',S(8)),('s11',c_(8,'stepped')),('s12',S(9)),('s13',S(10)),('s14',S(11)),('s15',c_(11,'different')),('s16',S(12)),('s17a',S(13)),('s17',c_(13,'remember')),('s18',c_(13,'but')),('s19a',S(14)),('s19',c_(14,'27')-.25),('s20',S(15)),('s21',S(16)),('s22',c_(16,'the',2)),('s23',S(17)),('s24',S(18)),('s25',S(19)),('s26',c_(19,'people')),('s27',c_(19,'then')),('s28',S(20)),('s29a',S(21)),('s29',c_(21,'about')),('s30',S(22)),('s31',S(23)),('s32',S(24)),('s33',S(25)),('s34',c_(25,'this')),('s35',S(26)),('s36',S(27)),('s37',c_(27,'this')),('s38',S(28)),('s39',c_(28,'ask',1))]
-CUTS=[(a,round(b*FPS)/FPS) for a,b in CUTS];END=dict((a,CUTS[i+1][1] if i+1<len(CUTS) else TOTAL) for i,(a,b) in enumerate(CUTS));BEG=dict(CUTS)
+CUTS=[(a,round(b*30)/30) for a,b in CUTS];END=dict((a,CUTS[i+1][1] if i+1<len(CUTS) else TOTAL) for i,(a,b) in enumerate(CUTS));BEG=dict(CUTS)
 ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(min(max((x-a)/(b-a+1e-9),0),1))
-def fr(n,i):
-    d=f'fr/{n}';L=sorted(os.listdir(d));return cv2.imread(f'{d}/{L[int(min(max(i,0),len(L)-1))]}').astype('f4')
+sys.path.insert(0,ROOT+'/engine/flesh');import smooth
+_im={};_fl={}
+def img_(p):
+    if p not in _im:
+        if len(_im)>5:_im.pop(next(iter(_im)))
+        _im[p]=cv2.imread(p)
+    return _im[p]
+def mid(a,b,u,key):
+    if key not in _fl:
+        if len(_fl)>3:_fl.pop(next(iter(_fl)))
+        _fl[key]=smooth.flows(a,b)
+    return smooth.between(a,b,u,_fl[key])
+def pick(P,i):
+    """picture at a fractional place in a list of files: real in-between, not a repeat"""
+    i=min(max(i,0),len(P)-1);j=int(i+1e-6);u=i-j
+    return img_(P[j]) if u<.04 or j+1>=len(P) else mid(img_(P[j]),img_(P[j+1]),u,(P[j],))
+_ls={}
+def files(n):
+    if n not in _ls:_ls[n]=[f'fr/{n}/{q}' for q in sorted(os.listdir(f'fr/{n}'))]
+    return _ls[n]
+def fr(n,i):return pick(files(n),i).astype('f4')
 def at(n,k):  # by absolute frame number
-    return cv2.imread(f'fr/{n}/{int(k):04d}.jpg').astype('f4')
+    P=files(n);return pick(P,k-int(os.path.basename(P[0])[:4])).astype('f4')
 _v={}
 def rv(k,g=False):
     q=k+('_m' if g else '')
@@ -32,8 +51,11 @@ def rv(k,g=False):
         if len(_v)>3:_v.clear()
         _v[q]=rd(f'real/{k}_m.mkv' if g else f'real/{k}.mp4',g)
     return _v[q]
-def rf(k,i):v=rv(k);return v[int(min(max(i,0),len(v)-1))]
-def mk(k,i):v=rv(k,True);return cv2.resize(v[int(min(max(i,0),len(v)-1))],(W,H)).astype('f4')/255
+def rf(k,i):  # i counts 30ths of a second; the takes are real 60
+    v=rv(k);i=min(max(i*2,0),len(v)-1);j=int(i+1e-6);u=i-j
+    return v[j] if u<.06 or j+1>=len(v) else v[j+1] if u>.94 else mid(v[j],v[j+1],u,(k,j))
+def mk(k,i):
+    v=rv(k,True);i=min(max(i*2,0),len(v)-1);j=int(i);u=i-j;m=v[j].astype('f4')*(1-u)+v[min(j+1,len(v)-1)]*u;return cv2.resize(m,(W,H))/255
 YY,XX=np.mgrid[0:H,0:W].astype('f4')
 DARK=np.dstack([np.full((H,W),v,'f4') for v in(20,14,9)])*(1.25-.75*np.clip(np.hypot((XX-540)/1000,(YY-900)/1300),0,1))[...,None]
 def scanline(img,y,a=1.,horiz=True):
@@ -109,18 +131,18 @@ def s29a(t,D,e):
 def s19a(t,D,e):
     f=rf('s19a',t*30).astype('f4')*1.1;a=ss(.15,.7,t);b=ss(e(w(14,'layout')),e(w(14,'layout'))+.5,t);v=np.zeros((H,W),'f4');p=plan(230);d=0
     paste(v,p,850,430,a);paste(v,p,850,900,ss(.45,1.0,t));v*=(1+.35*b*math.sin(min(max(t-e(w(14,'layout')),0)*4,math.pi)));return f*(1-.55*a*np.clip((XX-600)/200,0,1)[...,None])+ramp(v+cv2.GaussianBlur(v,(0,0),9)*.8)
-def s09(t,D,e):return at('A_K1',min(round(t*30),114))
+def s09(t,D,e):return at('A_K1',min((t*30),114))
 def s10(t,D,e):
     f=rf('s10',t*30).astype('f4')*1.15;b=1-ss(.05*D,.42*D,t);a=ss(.55*D,.92*D,t);return lens(lens(f,b,(235,150,40)),a,(120,185,235))
-def s11(t,D,e):return at('B_K1',min(round(t*30),131))
+def s11(t,D,e):return at('B_K1',min((t*30),131))
 def s12(t,D,e):
     i=t*30;a,b=fr('A_K2',i),fr('B_K2',i);return np.vstack([a,b])
-KT=lambda t:min(round(t*30),83)/101.
+KT=lambda t:min((t*30),83)/101.
 def s13(t,D,e):
     from shots import K3
-    x0=e(w(10,'strip'));x1=e(w(10,'down'))+.45;L=-20+1960*ss(x0,x1,t)**1.05;b=at('B_K3',min(round(t*30),83))
+    x0=e(w(10,'strip'));x1=e(w(10,'down'))+.45;L=-20+1960*ss(x0,x1,t)**1.05;b=at('B_K3',min((t*30),83))
     if L<0:return b
-    v=soft(xpass(('B','all'),K3(min(round(t*30),83)/101.),1.15,clip=lambda p:p.y<2.85));m=(YY<L)[...,None];return scanline(np.where(m,DARK+ramp(v),b),L,1-ss(1900,1935,L))
+    v=soft(xpass(('B','all'),K3(min((t*30),83)/101.),1.15,clip=lambda p:p.y<2.85));m=(YY<L)[...,None];return scanline(np.where(m,DARK+ramp(v),b),L,1-ss(1900,1935,L))
 def X2(u):
     from shots import mix,ez
     q=ez(min(max(u,0),1));return (mix((-.1,1.75,.0),(.0,8.2,-1.9),q),mix((0,.7,5.6),(0,.2,4.9),q),74-14*q)
@@ -135,7 +157,7 @@ def s14(t,D,e):
     wh=wh+cv2.GaussianBlur(wh,(0,0),9)*.6;return DARK+ramp(v)+np.array([255,250,240],'f4')*np.clip(1-np.exp(-wh*.8),0,.92)[...,None]
 def s15(t,D,e):
     from shots import TOP
-    N=95;i=min(round(t*30),N);cam=TOP(i/N);a,b=at('A_TOP',i),at('B_TOP',i);sm=e(w(11,'same'));L=-30+1990*ss(.25,1.15,t);img=np.where((YY<L)[...,None],b,a)
+    N=95;i=min((t*30),N);cam=TOP(i/N);a,b=at('A_TOP',i),at('B_TOP',i);sm=e(w(11,'same'));L=-30+1990*ss(.25,1.15,t);img=np.where((YY<L)[...,None],b,a)
     L2=-30+1990*ss(sm+.55,sm+1.25,t);img=np.where((YY<L2)[...,None],a,img)
     for q in(L,L2):
         if 0<q<1930:img=scanline(img,q)
@@ -151,13 +173,13 @@ def k4x(i):
     from shots import K4
     return xpass(('B','units'),K4(i/233.),.8)*.5+xpass(('E',),K4(i/233.),.9)*.7+sum(poly(P,.5,True,3) for P in rect_units(K4(i/233.),.02))
 def s17(t,D,e):
-    i=min(round((BEG['s17']-BEG['s17a']+t)*30),98);a=ss(D-.9,D-.1,t);f=at('A_K4',i);return f*(1-.9*a)+DARK*.8*a+(ramp(k4x(i)*.8)*a if a>0 else 0)
+    i=min(((BEG['s17']-BEG['s17a']+t)*30),98);a=ss(D-.9,D-.1,t);f=at('A_K4',i);return f*(1-.9*a)+DARK*.8*a+(ramp(k4x(i)*.8)*a if a>0 else 0)
 def s18(t,D,e):
-    i=min(round((END['s17']-BEG['s17a']+t)*30),229);r=ss(.15,1.25,t);dv=e(w(13,'déjà'));g=1-ss(.3,1.4,t)+.75*ss(dv-.1,dv+.25,t)*(1-ss(dv+.55,dv+1.1,t));b=at('B_K4',max(i,96))
+    i=min(((END['s17']-BEG['s17a']+t)*30),229);r=ss(.15,1.25,t);dv=e(w(13,'déjà'));g=1-ss(.3,1.4,t)+.75*ss(dv-.1,dv+.25,t)*(1-ss(dv+.55,dv+1.1,t));b=at('B_K4',max(i,96))
     return DARK*.8*(1-r)+b*r*(1-.45*g*r)+(ramp(k4x(i)*.8)*g if g>.01 else 0)
 def s19(t,D,e):
     from shots import W1
-    import props;i=min(round(t*30),155);img=at('W1',i);cam=W1(i/155.);TW,TH,TD,TY=props.TW,props.TH,props.TD,props.TY;ks=[q for q,_ in TM[14][2]]
+    import props;i=min((t*30),155);img=at('W1',i);cam=W1(i/155.);TW,TH,TD,TY=props.TW,props.TH,props.TD,props.TY;ks=[q for q,_ in TM[14][2]]
     a27=e(w(14,'27'));a17=e(TM[14][2][-1][1])
     for (x,z),lv,t0 in zip(props.TKS,(.27,.17),(a27+.10,a17-.10)):
         q=max(t-t0,0);y=TY+TH*lv*(1-math.exp(-q*3.4)*(math.cos(q*5.2)))*(q>0);y=min(y,TY+TH*lv*1.05)
@@ -177,7 +199,7 @@ def s19(t,D,e):
         for j,dx in enumerate((-.125,.125)):p,_=pj(cam,[(x+dx,.62,-.42)]);paste(v,A if k==0 or j==0 else B2,p[0][0],p[0][1],o*.95)
     return img+ramp(v+cv2.GaussianBlur(v,(0,0),8)*.7)
 def s20(t,D,e):
-    i=round(t*30*min(1,72/(D*30)));f=rf('s20',i).astype('f4');m=mk('s20',i);b=e(w(15,'part'));ys,xs=np.where(cv2.resize(m,(270,480))>.6);top=np.percentile(ys,1)*4;y1=top+430;cols=np.where((cv2.resize(m,(270,480))>.6)[int(top/4):int(top/4)+60].any(0))[0];cx=(cols.min()+cols.max())*2 if len(cols) else 540
+    i=(t*30*min(1,72/(D*30)));f=rf('s20',i).astype('f4');m=mk('s20',i);b=e(w(15,'part'));ys,xs=np.where(cv2.resize(m,(270,480))>.6);top=np.percentile(ys,1)*4;y1=top+430;cols=np.where((cv2.resize(m,(270,480))>.6)[int(top/4):int(top/4)+60].any(0))[0];cx=(cols.min()+cols.max())*2 if len(cols) else 540
     L=W+40-(W+80)*ss(b-.25,b+.45,t);L2=W+40-(W+80)*ss(D-.62,D-.08,t);on=((XX>L)&~(XX>L2)).astype('f4');hd=on*np.clip((y1-YY)/90,0,1)*1.;g=ghost(rf('s20',i),m)
     img=f*(1-.80*(hd*m)[...,None])+g*(hd*m)[...,None]*.85
     p=np.zeros((H,W),'f4');paste(p,plan(150),cx,top+215);p*=on*m;img=img+ramp((p+cv2.GaussianBlur(p,(0,0),7))*1.2)
@@ -199,7 +221,7 @@ def s21(t,D,e):
 def s22(t,D,e):
     """the picture in the old frame is the aquarium, already out of focus; on 'without' it is gone and only the lamp stays"""
     from shots import F1
-    i=min(round(t*30),113);f=fr('F1',i);cam=F1(i/113.);a=1-ss(e(w(16,'without'))-.25,e(w(16,'without'))+.55,t)
+    i=min((t*30),113);f=fr('F1',i);cam=F1(i/113.);a=1-ss(e(w(16,'without'))-.25,e(w(16,'without'))+.55,t)
     if a<=0:return f
     if 'mem' not in _v:
         m=at('A_K1',110)[640:1240,300:760];m=cv2.resize(m,(460,600));_v['mem']=cv2.GaussianBlur(m,(0,0),11)*1.25+12
@@ -230,16 +252,16 @@ def geo(n):
         import shots;_x.clear();_x[('g',n)]=shots.scene(n)
     return _x[('g',n)]
 def s26(t,D,e):
-    import shots;i=min(round(t*30*min(1,125/(D*30))),125);cam=shots.R['C1'][1](i/125.);v=thread(cam,geo('gal'),0,0,99);f=at('C1',i);g=f.mean(-1,keepdims=True);f=(g+(f-g)*.66)*np.array([1.10,1.0,.92],'f4');return f+ramp(v*.95)   # quieter brick, so the thread leads
+    import shots;i=min((t*30*min(1,125/(D*30))),125);cam=shots.R['C1'][1](i/125.);v=thread(cam,geo('gal'),0,0,99);f=at('C1',i);g=f.mean(-1,keepdims=True);f=(g+(f-g)*.66)*np.array([1.10,1.0,.92],'f4');return f+ramp(v*.95)   # quieter brick, so the thread leads
 def s27(t,D,e):
     from shots import C2H
-    i=min(round(t*30),107);sm=e(w(19,'same'));h=4.2*(1-ss(.35,sm+.25,t))**1.5;v=thread(C2H(i/107.),geo('hed') if h<.05 else None,h,0,99,ss(.1,.5,t));f=at('C2H',i);return f*(1-.12*ss(.1,.5,t))+ramp(v*1.1)
+    i=min((t*30),107);sm=e(w(19,'same'));h=4.2*(1-ss(.35,sm+.25,t))**1.5;v=thread(C2H(i/107.),geo('hed') if h<.05 else None,h,0,99,ss(.1,.5,t));f=at('C2H',i);return f*(1-.12*ss(.1,.5,t))+ramp(v*1.1)
 def s28(t,D,e):
-    i=min(round(t*30),148);f=at('C2E',i);l,r=e(w(20,'left')),e(w(20,'right'));k=lambda a:ss(a-.12,a+.22,t)
+    i=min((t*30),148);f=at('C2E',i);l,r=e(w(20,'left')),e(w(20,'right'));k=lambda a:ss(a-.12,a+.22,t)
     gl=np.clip((330-XX)/300,0,1)*np.clip(1-np.abs(YY-900)/760,0,1);gr=np.clip((XX-750)/300,0,1)*np.clip(1-np.abs(YY-900)/760,0,1);warm=np.array([.55,.95,1.15],'f4');a=k(l)*(1-.55*k(r));return f*(1-.18*k(l)+(gl*a+gr*k(r))[...,None]*warm*.95)
 def s29(t,D,e):
     from shots import H1
-    import props;i=min(round(t*30),105);f=at('H1',i);cam=H1(i/110.);S_=geo('she');hf,kn=e(w(21,'half')),e(w(21,'knew'));on=[1,0,0,1,1,0,0,1,1,0];v=np.zeros((H,W),'f4');add=np.zeros((H,W,3),'f4')
+    import props;i=min((t*30),105);f=at('H1',i);cam=H1(i/110.);S_=geo('she');hf,kn=e(w(21,'half')),e(w(21,'knew'));on=[1,0,0,1,1,0,0,1,1,0];v=np.zeros((H,W),'f4');add=np.zeros((H,W,3),'f4')
     for j,(p,ry) in enumerate(S_.pos):
         M=props.rig(p,ry);u=ss(hf-.1+.07*(j%5),hf+.35+.07*(j%5),t)*on[j]
         for sx in(-1,1):
@@ -251,11 +273,14 @@ def s29(t,D,e):
     gl=cv2.resize(cv2.GaussianBlur(cv2.resize(add,(270,480)),(0,0),9),(W,H));return f+add+gl*.7+ramp(v)
 def s30(t,D,e):return rf('s30',t*30*min(1,48/(D*30))).astype('f4')
 def s31(t,D,e):
-    land=2.2;g=e(TM[23][2][-1][1])+.25;f=at('G1',min(max(round((t-g+land)*30),16),95));r_=np.maximum(f[...,2],f[...,0]);ex=np.maximum(f[...,1]-1.06*r_,0)*np.clip((YY-770)/40,0,1)*.88   # metal reflects the hedge, but it must stay a silver coin
+    land=2.2;g=e(TM[23][2][-1][1])+.25;f=at('G1',min(max(((t-g+land)*30),16),95));r_=np.maximum(f[...,2],f[...,0]);ex=np.maximum(f[...,1]-1.06*r_,0)*np.clip((YY-770)/40,0,1)*.88   # metal reflects the hedge, but it must stay a silver coin
     f=f.copy();f[...,1]-=ex*.72;f[...,0]+=ex*.24;f[...,2]+=ex*.30;w_=(np.clip(ex/10,0,1)*.62)[...,None];f=f*(1-w_)+f.mean(-1,keepdims=True)*np.array([1.16,1.14,1.12],'f4')*w_;return push(f,1.0+.045*t/D,430,1060)
 def s32(t,D,e):
     c=e(w(24,"can't"));k=1-ss(c-.1,c+.75,t);lag=round(13*k);o=1-ss(c+.75,c+1.15,t);i=t*30
-    return rf('s32',i).astype('f4') if o<=0 else twin('s32',i,lag,scaleat(1-.10*k,150*k,540,1500),o,k>.05) if k>.03 else rf('s32',i).astype('f4')*(1-.3*o*mk('s32',i)[...,None])+ghost(rf('s32',i),mk('s32',i))*o*.8
+    f=rf('s32',i).astype('f4')
+    if o<=0:return f
+    q=1-ss(.0,.30,k);A=twin('s32',i,lag,scaleat(1-.10*k,150*k,540,1500),o,True) if q<1 else f   # the double slides in behind him, then he lights up and lets go: no jump
+    return A if q<=0 else A*(1-q)+(f*(1-.3*o*mk('s32',i)[...,None])+ghost(f.astype(np.uint8),mk('s32',i))*o*.8)*q
 def s33(t,D,e):
     f=rf('s33',t*30).astype('f4');a=e(w(25,'may'));L=-40+2000*ss(a-.2,a+.75,t);
     if L<=0:return f
@@ -268,7 +293,7 @@ def s36(t,D,e):
     return f.astype('f4')*1.1
 def s37(t,D,e):
     from shots import DOLL
-    i=min(round(t*30),101);cam=DOLL(i/101.);f=at('B_DOLL',i);g=geo('Bt');from lib import mi;import lib
+    i=min((t*30),101);cam=DOLL(i/101.);f=at('B_DOLL',i);g=geo('Bt');from lib import mi;import lib
     F_=lib.Film.__new__(lib.Film);F_.S=g;P,n=lib.Film.center(F_,cam,W,H);sky=(P[...,0]>5e3);b=e(w(27,'cause'));h=-.1+3.1*ss(b-.1,b+.9,t);v=xpass(('E','grid'),cam,.8,fade=.02);wall=(np.abs(np.abs(P[...,0])-2.15)<.13)|(P[...,2]<.06)|(P[...,2]>9.54);kill=((P[...,1]<h)&wall).astype('f4');kill=cv2.GaussianBlur(kill,(0,0),1.2)[...,None]
     img=np.where(sky[...,None],DARK,f);img=img*(1-kill*.86)+DARK*kill*.5;vis=np.where(sky,1,kill[...,0]);return img+ramp(v*vis)
 def s38(t,D,e):return rf('s38',t*30*min(1,89/(D*30))).astype('f4')
@@ -277,7 +302,7 @@ def s39(t,D,e):
     i=t*30;f=rf('s39',i).astype('f4');a=e(w(28,'seen'));L=-40+2000*ss(a-.25,a+1.1,t);g=ss(e(w(28,'before'))-.35,e(w(28,'before'))+.25,t)
     m=(YY<L).astype('f4')[...,None];img=f*(1-.55*m)+lines(rf('s39',i),1.15)*m*np.clip((1900-YY)/20,0,1)[...,None]
     if g>0:
-        k=int(6+(t-e(w(28,'before')))*20)%46;A=np.float32([[.56,0,40],[0,.56,860]]);G=cv2.warpAffine(ghost(rf('s30',k),mk('s30',k)),A,(W,H));mg=cv2.warpAffine(mk('s30',k),A,(W,H))[...,None];img=img*(1-.6*mg*g)+G*g
+        k=min(max(6+(t-e(w(28,'before')))*20,0),46);A=np.float32([[.56,0,40],[0,.56,860]]);G=cv2.warpAffine(ghost(rf('s30',k),mk('s30',k)),A,(W,H));mg=cv2.warpAffine(mk('s30',k),A,(W,H))[...,None];img=img*(1-.6*mg*g)+G*g
     return scanline(img,L) if -20<L<1940 else img
 def grain(img,i):
     n=np.random.default_rng(i).normal(0,3.0,(H//2,W//2)).astype('f4');return img+cv2.resize(n,(W,H),interpolation=cv2.INTER_LINEAR)[...,None]
@@ -285,11 +310,11 @@ OURS={'s09','s11','s12','s13','s14','s15','s16','s17','s18','s19','s21','s22','s
 def make(k,still=None):
     b,D=BEG[k],END[k]-BEG[k];f=globals()[k];e=lambda T:T-b
     if still is not None:return np.clip(f(still*D,D,e),0,255).astype(np.uint8)
-    os.makedirs('cut',exist_ok=True);o=F_writer(f'cut/{k}.mp4');n=round(D*FPS)+(1 if k!='s39' else 0)
+    os.makedirs('cut',exist_ok=True);o=F_writer(f'cut/{k}.mp4');n=round(D*FPS)+(2 if k!='s39' else 0)
     for i in range(n):
         img=f(min(i,round(D*FPS)-1)/FPS,D,e);img=grain(img,i) if k in OURS else img;o.stdin.write(np.clip(img,0,255).astype(np.uint8).tobytes())
-    o.stdin.close();o.wait();print(k,n,flush=True);_x.clear();_v.clear()
-def F_writer(p):return subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-crf','12','-preset','medium','-g','15','-pix_fmt','yuv420p','-movflags','+faststart',p],stdin=subprocess.PIPE)
+    o.stdin.close();o.wait();print(k,n,flush=True);_x.clear();_v.clear();_im.clear();_fl.clear()
+def F_writer(p):return subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','60','-i','-','-c:v','libx264','-crf','12','-preset','medium','-g','30','-pix_fmt','yuv420p','-movflags','+faststart',p],stdin=subprocess.PIPE)
 if __name__=='__main__':
     a=sys.argv[1:]
     if a and a[0]=='--sheet':

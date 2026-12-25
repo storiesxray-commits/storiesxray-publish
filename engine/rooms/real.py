@@ -27,20 +27,32 @@ S={
 's38':(T,2.15,3.0,[(0,.55),(1.0,.67),(2.0,.62),(3.0,.50)],'warm',0,0,1),
 's39':('hotel-room-tour-thlihgx1i6',4.0,4.2,[(0,.42),(4.2,.52)],'warm',0,0,1),
 }
+sys.path.insert(0,'/home/claude/storiesxray-publish/engine/flesh');import smooth
+def take(p,a,d):
+    """the take as real 60 fps, in-between frames made from the native pictures (never from a repeated 30)"""
+    r=subprocess.check_output(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=r_frame_rate','-of','csv=p=0',p]).decode().strip().split('/');src=int(r[0])/int(r[1])
+    q=subprocess.Popen(['ffmpeg','-v','error','-ss',str(a),'-t',str(d+.1),'-i',p,'-an','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
+    def g():
+        while True:
+            b=q.stdout.read(1920*1080*3)
+            if len(b)<1920*1080*3:return
+            yield np.frombuffer(b,np.uint8).reshape(1080,1920,3)
+    return smooth.resample(g(),src,60,round(d*60))
+def WR(p):return subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','60','-i','-','-c:v','libx264','-crf','10','-preset','fast','-pix_fmt','yuv420p',p],stdin=subprocess.PIPE)
+def qat(Q,i):
+    i=min(max(i,0),len(Q)-1);j=int(i);return Q[j]*(1-i+j)+Q[min(j+1,len(Q)-1)]*(i-j)
 def go(k):
     clip,a,d,fo,look,mask,pr,sp=S[k];p=C+clip+'.mp4';lut,sat=F.grade_lut(look)
-    q=subprocess.Popen(['ffmpeg','-v','error','-ss',str(a),'-t',str(d),'-i',p,'-an','-vf',f'fps=30,scale=-2:{H}:flags=lanczos,crop=3412:{H}','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE);w=F.writer(f'real/{k}.mp4');mw=None;sg=None;pm=None;ft=None
+    G=take(p,a,d);w=WR(f'real/{k}.mp4');mw=None;sg=None;pm=None
     if mask or pr:
-        import mediapipe as mp;sg=mp.solutions.selfie_segmentation.SelfieSegmentation(model_selection=0);mw=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','gray','-s','540x960','-r','30','-i','-','-c:v','ffv1',f'real/{k}_m.mkv'],stdin=subprocess.PIPE)
+        import mediapipe as mp;sg=mp.solutions.selfie_segmentation.SelfieSegmentation(model_selection=0);mw=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','gray','-s','540x960','-r','60','-i','-','-c:v','ffv1',f'real/{k}_m.mkv'],stdin=subprocess.PIPE)
     QQ=quads_h(k) if k in HAND else (quads_k(k) if k in KEY else quads(k)) if pr else None;i=0
-    while True:
-        b=q.stdout.read(3412*H*3)
-        if len(b)<3412*H*3:break
-        f=np.frombuffer(b,np.uint8).reshape(H,3412,3);t=i/30;u=np.interp(t,[z[0] for z in fo],[z[1] for z in fo]);x=int(round((3412-W)*u));f=f[:,x:x+W].copy()
+    for f in G:
+        f=cv2.resize(f,(3413,H),interpolation=cv2.INTER_LANCZOS4)[:,:3412];t=i/60;u=np.interp(t,[z[0] for z in fo],[z[1] for z in fo]);x=int(round((3412-W)*u));f=f[:,x:x+W].copy()
         if sg:
-            s=cv2.resize(f,(540,960),interpolation=cv2.INTER_AREA);m=sg.process(cv2.cvtColor(s,cv2.COLOR_BGR2RGB)).segmentation_mask.astype('f4');m=np.clip(cv2.ximgproc.guidedFilter(cv2.cvtColor(s,cv2.COLOR_BGR2GRAY).astype('f4')/255,m,8,1e-3),0,1);m=np.clip((m-.35)/.4,0,1);pm=m if pm is None else .65*m+.35*pm
+            s=cv2.resize(f,(540,960),interpolation=cv2.INTER_AREA);m=sg.process(cv2.cvtColor(s,cv2.COLOR_BGR2RGB)).segmentation_mask.astype('f4');m=np.clip(cv2.ximgproc.guidedFilter(cv2.cvtColor(s,cv2.COLOR_BGR2GRAY).astype('f4')/255,m,8,1e-3),0,1);m=np.clip((m-.35)/.4,0,1);pm=m if pm is None else .41*m+.59*pm
             mw.stdin.write((pm*255).astype(np.uint8).tobytes())
-            if pr:f=fill(f,QQ[min(i,len(QQ)-1)]-[x,0],pm,(1.01,1.05) if k in HAND else (1.13,1.10))
+            if pr:f=fill(f,qat(QQ,i/2)-[x,0],pm,(1.01,1.05) if k in HAND else (1.13,1.10))
         w.stdin.write(F.grade(f,lut,sat).tobytes());i+=1
     w.stdin.close();w.wait();mw and (mw.stdin.close(),mw.wait());print(k,i,flush=True)
 REF={'s29a':[(3.2,[(866,646),(904,622),(962,880),(880,890)]),(4.4,[(898,684),(922,662),(989,942),(912,950)])],'s01':[(10.0,[(423,767),(763,691),(786,1080),(464,1152)])],'s20':[(11.0,[(576,753),(886,681),(910,1058),(612,1130)]),(11.8,[(673,570),(916,535),(900,816),(683,820)]),(12.5,[(735,480),(916,475),(892,752),(722,746)])],'s30':[(.2,[(727,632),(950,596),(953,832),(746,850)])]}
