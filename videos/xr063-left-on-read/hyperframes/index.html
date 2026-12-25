@@ -39,7 +39,7 @@
       if (window.TIMING_FULL) TIMING_FULL.sentences[0].words[0].s = -0.3;   // frame 0 reads without sound
       const IN = (t, ...L) => L.some((id) => { const q = S.find((x) => x[0] === id); return q && t >= q[1] - .001 && t < q[2]; });
       X.captions2({ seed: "xr063-left-on-read", size: 80, chars: 24, lockPos: true, cuts: CUTS,
-        pos: (t) => (IN(t, "g3") ? "top" : IN(t, "s30") ? 1385 : "bottom"),
+        pos: (t) => (IN(t, "g3") ? "top" : IN(t, "s30") ? 1385 : IN(t, "g1", "g7") ? 1465 : "bottom"),
         keys: ["saw", "reply", "hate", "ending", "no", "less", "rocks", "snake", "shock", "knew", "more", "stressful", "fine", "over", "silence", "certain", "alarm", "doubt", "better", "answer"], big: ["SAY", "blank"],
         look: { line: "focus", key: "pop", key2: "underline", big: "stack", num: "drop", exit: "blur" } });
       X.life((t) => {

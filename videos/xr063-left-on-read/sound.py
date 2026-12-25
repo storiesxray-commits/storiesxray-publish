@@ -41,9 +41,9 @@ put(wind(1.4), 45.1, .010); jam(46.98 - LATE); put(scan(.9), 46.55, .020); [put(
 put(wind(2.4), 50.83, .011); jam(52.60 - LATE); drop(53.02 - LATE); jam(53.78 - LATE)
 put(sweep(300, 760, 1.0), 55.40 - LATE, .009); put(scan(1.0), 55.40 - LATE, .014); put(sweep(760, 300, .7), 56.75 - LATE, .008); put(scan(.7), 56.75 - LATE, .012); put(hum(2.0), 56.55, .003); put(scan(.35), 57.05, .016); put(pop(1200), 57.38, .022); put(scan(.35), 57.95, .016); put(pop(1400), 58.28, .022)
 # back to the phone: maybe, maybe
-put(air(4.8, .3), 58.6, .007); put(cloth(.5), 61.9, .012); put(wind(6.1), 64.84 - LATE, .011); [jam(a - LATE) for a in (66.76, 68.10, 69.60)]; drop(67.30 - LATE)
+put(air(4.8, .3), 58.6, .007); put(cloth(.5), 61.9, .012); put(wind(6.1), 64.84 - LATE, .011); [jam(a - LATE) for a in (66.76, 68.06, 69.60)]; drop(67.26 - LATE); drop(68.42 - LATE)
 [put(bell2(), a, .010) for a in (69.72, 70.54)]; [put(thump(52, .3), a, .045) for a in (69.72, 70.54)]
 put(wind(3.4), 71.45, .013)
-[jam(a - LATE, .070) for a in (73.48, 74.56, 75.66)]; [drop(a - LATE) for a in (73.86, 74.96, 76.10)]
+[jam(a - LATE, .070) for a in (73.48, 74.59, 75.65)]; [drop(a - LATE) for a in (73.80, 74.86, 76.08)]
 put(cloth(.4), 75.0, .010); [put(tick(k % 2 == 0), 77.23 + k * .16, .005) for k in range(6)]; put(sweep(520, 300, .2), 78.28, .007); put(wind(1.8), 78.7, .010); put(cloth(.8), 79.2, .014)
 put(wind(3.3), 80.48, .013); put(whoosh(.6), 81.41, .020); put(stone(), 81.83, .05); put(bell(392), 82.28, .004)

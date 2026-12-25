@@ -40,7 +40,7 @@ vec3 render(vec3 ro,vec3 rd,vec2 fc){ float t=0.; int m; bool g=false; vec3 p; f
   // frosted glass: its own light, thicker = deeper colour, letters sit 6 cm inside
   vec3 lp=p+r2*clamp((p.z-(GC.z+.08))/max(-r2.z,.08),0.,.4); vec2 uv=vec2((lp.x-GC.x)/1.30*.5+.5,.5+((lp.y-GC.y)/.36*.5+.5)*.5); float tx=(abs(lp.x-GC.x)<1.3&&abs(lp.y-GC.y)<.36)?texture(TX,uv).r:0.;
   vec3 body=MINT*(.085+.40*exp(-pow((p.y-GC.y+.34)/.20,2.))+.10*exp(-pow((p.y-GC.y-.34)/.08,2.))+.05*n3(p*vec3(3.,9.,3.))); vec3 c=mix(trace(q,normalize(r2+.05*vec3(n3(q*40.)-.5,n3(q*41.+3.)-.5,0.)),.03,60)*vec3(.35,.95,.85),body,.72); c=mix(c,vec3(.93,1.,.97)*1.25,tx*.97);
-  vec3 L=normalize(LK-p); c+=vec3(1.,.80,.58)*pow(max(dot(n,normalize(L-rd)),0.),90.)*.80*smoothstep(.03,.30,1.-abs(n.z))+fr*vec3(.10,.17,.22)+MINT*fr*.8; float ed=1.-abs(n.z); c+=MINT*.42*pow(ed,1.6); return c+dust(ro,rd,fc); }
+  vec3 L=normalize(LK-p); c+=vec3(1.,.80,.58)*pow(max(dot(n,normalize(L-rd)),0.),90.)*.10*smoothstep(.03,.30,1.-abs(n.z))+fr*vec3(.10,.17,.22)+MINT*fr*.8; float ed=1.-abs(n.z); c+=MINT*.42*pow(ed,1.6); return c+dust(ro,rd,fc); }
 void main(){ vec3 acc=vec3(0.); vec3 w=normalize(AIM-CAM),u=normalize(cross(w,vec3(0,1,0))),v=cross(u,w); float f=1./tan(FOV*.5); for(int s=0;s<AA*AA;s++){ vec2 o=(vec2(s%AA,s/AA)+.5)/float(AA); vec2 px=gl_FragCoord.xy-.5+o; vec2 q=(2.*px-R)/R.y; acc+=aces(render(CAM,normalize(q.x*u+q.y*v+f*w),px)*1.05); } O=vec4(pow(acc/float(AA*AA),vec3(1./2.2)),1.); }`;
   let gl, pr, U = {}, W, H;
   const cache = {};

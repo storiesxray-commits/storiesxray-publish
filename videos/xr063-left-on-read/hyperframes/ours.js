@@ -7,7 +7,7 @@
   const gap = (t, cam, aim, L, o = {}) => { const s = L ? stones(t, L) : { slab: 3.4, dust: -1, j: 0 }; return { cam: [cam[0], cam[1] + s.j, cam[2]], aim: [aim[0], aim[1] + s.j, aim[2]], fov: .80, slab: s.slab, say: s.say, dust: s.dust, t, ...o }; };
   const orbit = (az, r, y, aim, o) => ({ cam: [Math.sin(az) * r, y, Math.cos(az) * r], aim, fov: .62, scan: -.2, ...o });
   /* a guess falls, jams askew half way (it does not fit), shakes, comes loose and drops through. a = starts to fall, it catches at a + .36 */
-  const tryIn = (t, a, out, sg = 1) => { const H0 = .34, d = t - a - .36, o = t - out; if (d < 0) return { slab: Math.min(3.4, H0 + 9.81 * d * d * 2.2), tilt: 0 }; if (o > 0) return { slab: Math.max(-3.4, H0 - 9.81 * o * o), tilt: sg * (.085 * Math.max(0, 1 - o / .22)) };
+  const tryIn = (t, a, out, sg = 1) => { const H0 = .34, d = t - a - .36, o = t - out; if (d < 0) return { slab: Math.min(3.4, H0 + 9.81 * d * d * 2.2), tilt: 0 }; if (o > 0) return { slab: Math.max(-3.4, H0 - 9.81 * o * o), tilt: sg * (.085 + .05 * o) };
     const c = 1 - Math.exp(-d * 11) * Math.cos(d * 24); return { slab: H0 - .05 * Math.exp(-d * 9) * Math.sin(d * 26) + .004 * Math.sin(d * 31), tilt: sg * (.085 * c + .006 * Math.sin(d * 23)) }; };
   const w3 = (t) => sm(9.9, 11.2, t);   // the camera reads her sentence word by word
   window.OURS = {
@@ -18,7 +18,7 @@
     g4: { t0: 13.4, t1: 16.36, k: "gap", f: (t) => { const k = sm(12.6, 17.4, t); return gap(t, mix([-1.10, -1.15, 7.0], [.20, -.66, 6.35], k), mix([.12, .14, 0], [.13, -.06, 0], k), [["No.", 14.19, 99]], { warm: 1 + .45 * sm(14.6, 16.2, t) }); } },
     g5: { t0: 52.16, t1: 54.63, k: "gap", f: (t) => { const k = sm(51.2, 55.8, t), a = t < 53.40, q = a ? tryIn(t, 52.24, 53.02, 1) : tryIn(t, 53.42, 99, -1); return { ...gap(t, mix([1.95, -1.35, 6.9], [1.15, -1.05, 6.3], k), [.12, -.02, 0], null), ...q, say: a ? "asleep?" : "mad at me?", low: 1, warm: .85 }; } },
     g8: { t0: 46.437, t1: 47.88, k: "gap", f: (t) => { const k = sm(45.6, 48.8, t); return { ...gap(t, mix([-1.7, -.95, 6.8], [-1.0, -.80, 6.4], k), [.13, .0, 0], null), ...tryIn(t, 46.62, 99, 1), say: "why?", low: 1, warm: .9 }; } },
-    g6: { t0: 64.837, t1: 68.63, k: "gap", f: (t) => { const k = sm(64.6, 66.5, t), n = t < 67.70 ? 0 : 1, q = n ? tryIn(t, 67.74, 99, -1) : tryIn(t, 66.40, 67.30, 1); return { ...gap(t, mix([.10, -.10, 6.3], [-.55, -.62, 6.8], k), mix([.17, .05, 0], [.13, .03, 0], k), null), ...q, say: n ? "over" : "fine", low: 1, warm: .9 }; } },
+    g6: { t0: 64.837, t1: 68.63, k: "gap", f: (t) => { const k = sm(64.6, 66.5, t), n = t < 67.69 ? 0 : 1, q = n ? tryIn(t, 67.70, 68.42, -1) : tryIn(t, 66.40, 67.26, 1); return { ...gap(t, mix([.10, -.10, 6.3], [-.55, -.62, 6.8], k), mix([.17, .05, 0], [.13, .03, 0], k), null), ...q, say: n ? "over" : "fine", low: 1, warm: .9 }; } },
     /* the doubt rock: two still views from the same camera (closed, seen through); doubt_rock.py wipes the line between them */
     g7: { t0: 68.587, t1: 71.05, k: "gap", f: (t) => { const k = sm(67.6, 72.4, t); return { ...gap(t, mix([-2.9, -1.75, 4.9], [-2.2, -1.45, 4.9], k), mix([.10, -.02, 0], [.12, -.04, 0], k), null), ...tryIn(t, 69.24, 99, 1), say: "fine|over", low: 1, warm: .95 }; } },   // closer, on "That's your 50-50"
     dr0: { t0: 0, t1: 0, k: "rock", f: () => orbit(.10, 6.0, 1.55, [0, 1.50, 0], { seed: 3.7, scan: -.4 }) },
@@ -39,7 +39,7 @@
     q3: { t0: 0, t1: 1, k: "rock", f: (t) => orbit(0.7, 6.6, 1.25, [0, .84, 0], { seed: 21.9 }) },
     q4: { t0: 0, t1: 1, k: "rock", f: (t) => orbit(-0.9, 6.6, 1.25, [0, .84, 0], { seed: 33.1 }) },
     q5: { t0: 0, t1: 1, k: "rock", f: (t) => orbit(0.1, 6.6, 1.25, [0, .84, 0], { seed: 47.7 }) },
-    s23: { t0: 73.037, t1: 76.28, k: "gap", f: (t) => { const k = sm(71.6, 78.0, t), n = t < 74.18 ? 0 : t < 75.28 ? 1 : 2, q = [tryIn(t, 73.12, 73.86, 1), tryIn(t, 74.20, 74.96, -1), tryIn(t, 75.30, 76.10, 1)][n]; return { ...gap(t, mix([-1.05, -.95, 7.0], [.80, -.38, 6.5], k), mix([.12, -.04, 0], [.13, -.12, 0], k), null), ...q, say: ["too much?", "wrong person?", "it's over"][n], low: 1 }; } },
+    s23: { t0: 73.037, t1: 76.28, k: "gap", f: (t) => { const k = sm(71.6, 78.0, t), n = t < 74.23 ? 0 : t < 75.29 ? 1 : 2, q = [tryIn(t, 73.12, 73.80, 1), tryIn(t, 74.23, 74.86, -1), tryIn(t, 75.29, 76.08, 1)][n]; return { ...gap(t, mix([-1.05, -.95, 7.0], [.80, -.38, 6.5], k), mix([.12, -.04, 0], [.13, -.12, 0], k), null), ...q, say: ["too much?", "wrong person?", "it's over"][n], low: 1 }; } },
     s30: { t0: 81.817, t1: 85.24, k: "gap", f: (t) => { const k = sm(80.8, 86.8, t); return gap(t, mix([-.62, -.80, 7.4], [.10, -.60, 6.1], k), mix([.10, .12, 0], [.13, -.16, 0], k), [["No.", 50, 82.767]]); } },
   };
 })();
