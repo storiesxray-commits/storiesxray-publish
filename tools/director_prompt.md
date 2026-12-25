@@ -44,7 +44,11 @@ OURS FIRST, ONE IDEA (owner 25/12/2026; overrides anything above or in REALISMO.
       "because": what the previous shot left open and what this one moves forward. If removing a shot loses nothing, remove it. Never "illustrates the sentence".
    e) EXPLAIN EVERYTHING ON SCREEN: with the sound off, picture and captions alone must let a stranger tell the topic back, cause and effect.
    f) A bank take earns its place only when something real cannot be replaced (a face, a gesture). Never to cover a sentence.
-   g) THE OPENING: never a bare stock take. From frame 0 something we made is happening that the eye cannot leave, it belongs to the visual idea, and by 2.5 s it has already changed once.
+   g) THE OPENING (0-2 s) decides everything, and it is picture + first words + music + effect designed as ONE hit. It may be ours or a bank take, but a bank take must be perfect:
+      compare at least 4 takes, a face or gesture already at its peak on frame 0, 4K if it exists, nothing that looks like stock, and it must belong to this story.
+      First words: 4 to 9, they hurt or intrigue, and they do not describe the picture. Music starts on frame 0 with tension already there. One effect lands on the exact gesture or word.
+      Then keep the promise: by 2.5 s the picture changes and the question gets bigger; the rest of the film stays at that level.
+      "opening": {"picture","first_words","music","effect","together": "why the four hit at once","next_2_seconds","takes_compared": [{"page","why"} x 4+ when it is a bank take]}
 Check with: python3 tools/story.py plan {ID}
 
 NEVER THE SAME WAY OF EXPLAINING (owner 25/12/2026: think every idea to the extreme like a film director; no pattern, keep trying new forms).
@@ -57,6 +61,6 @@ Add to treatment.json: "devices": [{"idea": "what must be understood", "kind": "
    "shot": id, "rejected": ["other form", "other form"], "why_best": "..."}], at least 3, all different.
 
 Be concrete enough that another person could shoot it. Never invent facts. No confirmation questions: decide.
-Write videos/{ID}/treatment.json (English): {"about", "subject", "why_this_form", "visual_idea", "spine", "treatments": [3 x {"name","idea","frame0","first_2_5s","way_in","memorable_image","ending","risk","scores":{6 keys}}],
+Write videos/{ID}/treatment.json (English): {"about", "subject", "why_this_form", "visual_idea", "opening", "spine", "treatments": [3 x {"name","idea","frame0","first_2_5s","way_in","memorable_image","ending","risk","scores":{6 keys}}],
 "chosen": name, "stolen_from_others": [], "shots": [{"id","t0","t1","words","kind","see","sound","music","transition","search","fallback","join","role","because","bank_area","earns_place"}], "mix": {"real","augmented","ours"}, "attacks": [{"problem","fix"}], "directed_by": "independent agent"}
 Modify no other file. Then run: python3 tools/director.py check {ID}   and fix your file until it says PASS.

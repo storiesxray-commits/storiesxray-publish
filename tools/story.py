@@ -1,6 +1,6 @@
 """STORY GATE (owner 25/12/2026: "muchos no tienen relación uno de otro, muchos no cuentan bien el tema... solo los videos de bancos máximo 30 %, todo lo otro lo tenés que desarrollar vos").
 Two halves:
-  PLAN  (part of director.py, xr065+): bank footage 30-40 % of the running time COUNTING retouched takes (owner 25/12, second message: "un mínimo 30 % y un máximo 40 %... más apoyos"), each take there to support something, one visual idea that grows, a reason for every shot, an opening that is never a bare stock take.
+  PLAN  (part of director.py, xr065+): bank footage 30-40 % of the running time COUNTING retouched takes (owner 25/12, second message: "un mínimo 30 % y un máximo 40 %... más apoyos"), each take there to support something, one visual idea that grows, a reason for every shot, an opening where picture, first words, music and effect are designed together (it may be a bank take if it is perfect).
   FILM  (part of qa.py, xr065+): somebody who has read nothing watches the exported file, tells the topic back and judges every shot. videos/<id>/story.json, tied to the SHA-256 of that exact file.
   python3 tools/story.py bank <id>       # measured bank share, shot by shot
   python3 tools/story.py plan <id>       # exit 2 until the plan passes
@@ -12,6 +12,8 @@ import hashlib, json, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 FROM, MIN_BANK, MAX_BANK, MIN_SHOT, MIN_TELL, AREA = 65, 30.0, 40.0, 7, 9, .25
 ROLES = {"opens_question", "shows_cause", "shows_proof", "shows_consequence", "answers", "feeling", "brand"}
+OPENING = ("picture", "first_words", "music", "effect", "together", "next_2_seconds")
+MAX_SOUND_AT, MIN_OPEN_DB = .3, 0.0   # s until the first sound; the first 1.5 s are at least as strong as the whole video on average
 def num(v): m = re.match(r"xr(\d+)", v); return int(m[1]) if m else 0
 def applies(v): return num(v) >= FROM
 def load(v, f):
@@ -31,7 +33,10 @@ def plan(v, d=None):
         if s.get("kind") == "ours" and "bank_area" not in s: e.append(f"{s.get('id')}:bank_area_missing(0 if nothing from a bank is on screen)")
         if s.get("role") not in ROLES: e.append(f"{s.get('id')}:role_invalid({'|'.join(sorted(ROLES))})")
         if len(str(s.get("because") or "")) < 15: e.append(f"{s.get('id')}:because_missing(what the previous shot left open and this one moves forward)")
-    if S[0].get("kind") == "real": e.append("opening_is_a_bare_stock_take(build it, or change the take from frame 0)")
+    op = d.get("opening") or {}   # owner 25/12, third message: "arrancar con algo de banco muy perfecto... música, efectos y qué decimos en los primeros segundos"
+    for k in OPENING:
+        if len(str(op.get(k) or "")) < 12: e.append(f"opening_{k}_missing")
+    if S[0].get("kind") == "real" and len(op.get("takes_compared") or []) < 4: e.append("opening_bank_take_needs_4_takes_compared(page + why it lost or won)")
     vi = d.get("visual_idea") or {}
     for k in ("image", "why_it_explains", "stages"):
         if not vi.get(k): e.append(f"visual_idea_{k}_missing")
@@ -45,10 +50,22 @@ def sha(p):
     with open(p, "rb") as f:
         for c in iter(lambda: f.read(1 << 20), b""): h.update(c)
     return h.hexdigest()
+def opening_sound(mp4):
+    """(seconds until the first audible sound, dB of the first 1.5 s against the whole file). Measures level only: nobody here can hear if it is good"""
+    import subprocess, numpy as np
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", mp4, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
+    w = 320; n = len(x) // w
+    if n < 100: return 99.0, -99.0
+    r = np.sqrt((x[:n * w].reshape(n, w) ** 2).mean(1) + 1e-12); full = np.sqrt((x ** 2).mean()); hit = np.flatnonzero(r > full * .1)
+    return (float(hit[0]) * w / 16000 if len(hit) else 99.0), float(20 * np.log10(np.sqrt((x[:24000] ** 2).mean()) / full + 1e-9))
 def film(v, mp4=None):
     mp4 = mp4 or f"{ROOT}/out/{v}/{v}.mp4"; d = load(v, "story.json"); e = []
     if d is None: return ["story_missing(python3 tools/story.py blind <id>, then template)"]
     if not os.path.exists(mp4) or d.get("sha256") != sha(mp4): e.append("story_was_judged_on_another_file")
+    if os.path.exists(mp4):
+        at, db = opening_sound(mp4)
+        if at > MAX_SOUND_AT: e.append(f"opening_silent_until_{at:.2f}s(max {MAX_SOUND_AT})")
+        if db < MIN_OPEN_DB: e.append(f"opening_sounds_weak:{db:.1f}dB_against_the_whole_video(min {MIN_OPEN_DB:.0f})")
     if not str(d.get("viewer") or "").strip(): e.append("no_blind_viewer")
     if len(str(d.get("told_back") or "")) < 80: e.append("viewer_did_not_tell_the_topic_back")
     t = d.get("tells_the_topic")

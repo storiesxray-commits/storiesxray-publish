@@ -29,7 +29,7 @@ Antes de buscar tomas o escribir código, anotar en `meta.json` → `experiment.
 - Dos videos seguidos nunca con el mismo `subject` y la misma entrada a la vez.
 
 ## Inicio perfecto (los primeros 2 segundos)
-- **Nunca una toma de banco pelada (dueño, 25/12/2026):** desde el cuadro 0 hay algo creado por nosotros que cambia lo que se ve; el primer plano es `ours` o `augmented`.
+- **Arranque de impacto (dueño, 25/12/2026: "arrancar con algo de banco muy perfecto… es todo: música, efectos y qué decimos en los primeros segundos"):** imagen + primera frase + música + efecto se diseñan juntos como un solo golpe (`opening` en `treatment.json`). Puede ser una toma de banco si es perfecta (≥ 4 comparadas) o algo nuestro. `tools/story.py` mide que haya sonido antes de 0,3 s y con fuerza.
 - **Cuadro 0:** algo reconocible, ya en movimiento y con algo que no cierra. Se entiende sin sonido y en miniatura. Nada de negro, logo, título solo ni plano general.
 - **0,0 a 0,3 s:** primer sonido real de lo que se ve + primera palabra. **≤ 1,5 s:** la contradicción completa. **≤ 2,5 s:** primer cambio de imagen, que sube la intriga.
 - **La contradicción se VE en el cuadro 0, no solo se dice (dueño, 25/12/2026: "siempre los primeros segundos de cada video son importantísimos para frenar el scroll"):** taparle el sonido y mirar solo ese cuadro con el primer subtítulo. Si imagen y texto dicen lo mismo, o parece una escena linda más, se cambia la toma. Ejemplo: xr066 abría con un abrazo bajo "Best day of your life"; ahora abre con una cara llorando.
