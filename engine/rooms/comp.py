@@ -51,7 +51,8 @@ def skel(*a):
         _x[a]=X().skel(*a)
     return _x[a]
 def xpass(a,cam,k=1.,spp=3,**kw):
-    m=X();c=m.xray(skel(*a),cam,W,H,spp,layers=12,**kw)*k;g=cv2.resize(cv2.GaussianBlur(cv2.resize(np.minimum(c,1.5),(270,480),interpolation=cv2.INTER_AREA),(0,0),5),(W,H));return c*.95+g*.55
+    m=X();c=sum(m.xray(skel(*a),cam,W,H,1,seed=j,layers=12,**kw) for j in range(spp))*(k/spp);g=cv2.resize(cv2.GaussianBlur(cv2.resize(np.minimum(c,1.5),(270,480),interpolation=cv2.INTER_AREA),(0,0),5),(W,H));return c*.95+g*.55
+soft=lambda v:.98*(1-np.exp(-v*1.05))
 def pj(cam,P):
     from lib import proj
     x,y,z=proj(cam,np.asarray(P,float).reshape(-1,3),W,H);return np.stack([x,y],1),z
@@ -119,19 +120,19 @@ def s13(t,D,e):
     from shots import K3
     x0=e(w(10,'strip'));x1=e(w(10,'down'))+.45;L=-20+1960*ss(x0,x1,t)**1.05;b=at('B_K3',min(round(t*30),83))
     if L<0:return b
-    v=xpass(('B','all'),K3(min(round(t*30),83)/101.),1.15);m=(YY<L)[...,None];return scanline(np.where(m,DARK+ramp(v),b),L,1-ss(1900,1935,L))
+    v=soft(xpass(('B','all'),K3(min(round(t*30),83)/101.),1.15,clip=lambda p:p.y<2.85));m=(YY<L)[...,None];return scanline(np.where(m,DARK+ramp(v),b),L,1-ss(1900,1935,L))
 def X2(u):
     from shots import mix,ez
     q=ez(min(max(u,0),1));return (mix((-.1,1.75,.0),(.0,8.2,-1.9),q),mix((0,.7,5.6),(0,.2,4.9),q),74-14*q)
 def s14(t,D,e):
     from shots import K3
     d13=END['s13']-BEG['s13'];cam=X2(ss(0,D*.92,t)) if True else 0;c0=K3(KT(d13));k=ss(0,.9,t);cam=(tuple(np.array(c0[0])*(1-k)+np.array(cam[0])*k),tuple(np.array(c0[1])*(1-k)+np.array(cam[1])*k),c0[2]*(1-k)+cam[2]*k)
-    c=ss(e(w(11,'couch'))-.1,e(w(11,'couch'))+.3,t);v=xpass(('B','room'),cam,.55,clip=lambda p:p.y<2.6)+xpass(('B','units'),cam,.9+.55*c);t0=.05;t1=e(w(11,'tank'))+.45;wh=np.zeros((H,W),'f4')
+    c=ss(e(w(11,'couch'))-.1,e(w(11,'couch'))+.3,t);v=soft(xpass(('B','room'),cam,.55,clip=lambda p:p.y<2.85)+xpass(('B','units'),cam,.9+.55*c));t0=.05;t1=e(w(11,'tank'))+.45;wh=np.zeros((H,W),'f4')
     for j,i in enumerate((0,2,1,3,4)):
         a=t0+(t1-t0-.42)*j/4;q=min(max((t-a)/.42,0),1)
         if t<a:continue
         dy=2.6*(1-q)**2.2;cc=((cam[0][0],cam[0][1]-dy,cam[0][2]),(cam[1][0],cam[1][1]-dy,cam[1][2]),cam[2]);wh+=X().xray(skel('T',i),cc,W,H,2,layers=9)*ss(0,.35,q)*(1+1.2*math.exp(-max(t-a-.42,0)*7)*(q>=1))
-    wh=wh+cv2.GaussianBlur(wh,(0,0),9)*.6;return DARK+ramp(v)+np.array([255,250,240],'f4')*np.clip(wh*.85,0,1)[...,None]
+    wh=wh+cv2.GaussianBlur(wh,(0,0),9)*.6;return DARK+ramp(v)+np.array([255,250,240],'f4')*np.clip(1-np.exp(-wh*.8),0,.92)[...,None]
 def s15(t,D,e):
     from shots import TOP
     N=95;i=min(round(t*30),N);cam=TOP(i/N);a,b=at('A_TOP',i),at('B_TOP',i);sm=e(w(11,'same'));L=-30+1990*ss(.25,1.15,t);img=np.where((YY<L)[...,None],b,a)
@@ -144,7 +145,7 @@ def s15(t,D,e):
     return img
 def s16(t,D,e):
     from shots import mix
-    u=t/D;cam=(mix((-.5,1.35,-1.2),(.15,1.35,-.2),.5*u+.5*ss(0,1,u)),mix((.2,.75,8),(0,.8,9),u),66);v=xpass(('AB',),cam,.95,clip=lambda p:p.z>.9);bg=DARK+ramp(np.minimum(v,1.05))
+    u=t/D;cam=(mix((-.5,1.35,-1.2),(.15,1.35,-.2),.5*u+.5*ss(0,1,u)),mix((.2,.75,8),(0,.8,9),u),66);v=soft(xpass(('AB',),cam,1.0,clip=lambda p:p.z>.9));bg=DARK+ramp(v)
     i=12+t*30;f=rf('s20',i).astype('f4');m=mk('s20',i);m=np.clip((cv2.GaussianBlur(cv2.erode(m,np.ones((5,5))),(0,0),2.2)-.12)/.8,0,1)[...,None];lum=f.mean(-1,keepdims=True);g=(f*.55+lum*.45)*np.array([.98,.80,.62],'f4')*.62;d=cv2.distanceTransform((m[...,0]>.5).astype(np.uint8),cv2.DIST_L2,3);rim=(np.exp(-d/16.)*(m[...,0]))[...,None];g=g+MINT*rim*.42;return bg*(1-m)+g*m
 def k4x(i):
     from shots import K4
@@ -183,7 +184,7 @@ def fog(t,s=1.):
     for a,b,c in((1/310,1/270,.35),(1/170,1/190,-.5),(1/95,1/88,.7)):v=v+np.sin(XX*a*s*2+np.sin(YY*b*2+t*c)*1.6+t*c)*np.cos(YY*b*s*2-t*c*.8+np.sin(XX*a*1.7))*(300*a+.2)
     return np.clip(v*.5+.5,0,1)
 def s21(t,D,e):
-    a=math.radians(-24+40*ss(0,D,t)*.5+20*t/D);r=6.4;cam=((math.sin(a)*r,3.5,5.0-math.cos(a)*r),(0,.45,5.0),56);v=xpass(('B','units'),cam,1.35)+xpass(('E',),cam,.9);n=e(w(16,'not'));k=ss(n-.1,n+.55,t)*(1-ss(D-.55,D,t))
+    a=math.radians(-24+40*ss(0,D,t)*.5+20*t/D);r=6.4;cam=((math.sin(a)*r,3.5,5.0-math.cos(a)*r),(0,.45,5.0),56);v=soft(xpass(('B','units'),cam,1.35)+xpass(('E',),cam,.9));n=e(w(16,'not'));k=ss(n-.1,n+.55,t)*(1-ss(D-.55,D,t))
     img=DARK+ramp(v)
     if k>0:
         f=cv2.GaussianBlur(fog(t),(0,0),6)*np.clip(cv2.GaussianBlur((v>.05).astype('f4'),(0,0),42)*2.2,0,1);mixc=np.clip((np.sin(XX/260+t*1.4)+1)/2,0,1)[...,None];col=np.array([150,92,28],'f4')*mixc+np.array([92,108,62],'f4')*(1-mixc);img=img+col*(f*k*(1-.5*ss(n+.5,D,t)))[...,None]

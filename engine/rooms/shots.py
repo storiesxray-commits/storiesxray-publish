@@ -66,7 +66,8 @@ def run(n,frames=None):
         t=f/FPS
         if hasattr(S,'fish'):S.fish.at(t)
         if hasattr(S,'coin'):S.coin(t)
-        c=F(path(f/(N-1)),extra=ripples(t) if hasattr(S,'fish') else None,gain=o['dim'](t) if 'dim' in o else None)
+        g_=o['dim'](t) if 'dim' in o else None;rp=ripples(t) if hasattr(S,'fish') else None;ex=(lambda si,al,ok:rp(si,al,ok)*g_(si.p)) if n=='A_K4' else rp
+        c=F(path(f/(N-1)),extra=ex,gain=o['dim'](t) if 'dim' in o else None)
         I.fromarray((tone(bloom(c),EXP[sc])*255).astype(np.uint8)).save(f'{d}/{f:04d}.jpg',quality=96,subsampling=0)
         print(n,f,N,round(time.time()-T0,1),flush=True)
 T0=time.time()
