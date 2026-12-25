@@ -62,6 +62,12 @@ put(room(2.3), 77.65, .008); put(cloth(.8), 77.8, .014); put(scan(1.1), 78.6, .0
 put(wind(4.5), 79.9, .013); put(gold(1.6), 80.35, .012); put(scan(.75), 82.2, .024); put(bluen(1.9), 82.45, .0050); put(scan(.55), 84.05, .005); put(gold(.8), 85.0, .006)
 put(dusk(2.05), 85.0, .009); put(bluen(1.4), 85.6, .0035)
 put(wind(5.6), 87.1, .013); put(cloth(.7), 88.2, .016); put(gold(1.6), 88.85, .014); put(bluen(1.8), 89.55, .0046)
-put(garden(2.5), 92.7, .010); put(cloth(.7), 92.9, .016); put(wind(2.7), 95.2, .010); put(cloth(.6), 95.5, .014); put(gold(1.4), 96.75, .016)
+put(room(2.5), 95.2, .008); put(gold(1.4), 96.75, .016)
 # 17. the drop stays
 put(drip(520), 97.86, .024); put(gold(2.8), 98.6, .020); put(airin(2.0), 99.6, .010)
+
+# ---- second edit (25/12): every journey between the worlds is heard, small and soft
+put(gold(1.0), 9.22, .020); put(airin(.6), 9.25, .012); put(whoosh(.75), 12.30, .016); put(drip(640), 12.98, .016)
+put(gold(.7), 23.12, .012); put(whoosh(.45), 24.22, .013, pan=.4); put(whoosh(.85), 27.0, .016)
+put(whoosh(.38), 34.55, .016); put(whoosh(.36), 37.24, .016); put(click(620, .04), 42.02, .020); put(click(560, .04), 49.82, .020)
+put(whoosh(.40), 69.10, .018, pan=-.5); put(room(2.4), 92.7, .008); put(airin(.5), 93.3, .010); put(gold(1.0), 94.95, .016); put(cloth(.6), 95.2, .014); put(whoosh(.8), 96.95, .014)

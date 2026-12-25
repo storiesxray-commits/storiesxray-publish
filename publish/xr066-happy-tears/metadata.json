@@ -10,7 +10,7 @@
   ],
   "series": "X-Ray Everyday",
   "status": "hold",
-  "hold_reason": "25/12: everything finished; the only open gate is opening_test (blind score 8.4, the rule asks for 9). Waiting for the owner's decision.",
+  "hold_reason": "25/12: second edit finished (see PRODUCTION.md); joins review by an independent reviewer, metadata of the new cuts and qa pending. Not to be scheduled yet.",
   "title": "happy tears might mean one word: stay",
   "experiment": {
     "engine": "hyperframes",
