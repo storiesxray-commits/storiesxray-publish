@@ -37,10 +37,10 @@
   ]
  },
  "opening": {
-  "picture": "Mom frozen in real surprise with the clear box of gold baubles, and in front of her a wooden calendar tower whose month doors are already flying open by themselves.",
-  "first_words": "Wait. Didn't we JUST open this box?",
+  "picture": "Her head as a glowing X-ray, skull and brain, beside our calendar tower that is emptying itself; the mint line uncovers her shocked face.",
+  "first_words": "Wait. Wasn't it JUST December?",
   "music": "Tight music-box ostinato over a low string, tension present on frame 0",
-  "effect": "A wooden door clack on frame 0; the loudest clack lands on 'JUST' at 0.85 s",
+  "effect": "A wooden clack on frame 0, the scan leaving her face, the loudest clack on JUST at 1.13 s",
   "together": "Her face says yesterday, the doors say a year: picture and words contradict each other, and every clack is both the music's beat and a month going by.",
   "next_2_seconds": "At 2.55 s we jump to the tower: the last six months slam open and stop on 'year', leaving twelve black openings. The question grows from 'this box' to 'where did the year go'.",
   "takes_compared": [
@@ -241,9 +241,9 @@
    "id": "s01",
    "t0": 0,
    "t1": 2.55,
-   "words": "Wait. Didn't we JUST open this box?",
+   "words": "Wait. Wasn't it JUST December?",
    "kind": "augmented",
-   "see": "Mom behind our table, eyes wide, mouth open, a box of gold baubles arriving in her hands. Front left our walnut calendar tower, months carved on its twelve doors: JAN to MAR open, APR caught mid-swing on frame 0; the rest fly open one by one.",
+   "see": "Mom behind our table, eyes wide, mouth open, a box of gold baubles arriving in her hands. Frame 0: her head is an X-ray, skull and brain glowing, beside our walnut calendar tower: JAN to JUN hang open and empty, JUL to SEP are flying open. The mint line sweeps left and uncovers her shocked face; OCT bangs open on JUST, NOV on December. Only DEC is left.",
    "sound": "Frame 0: wooden door clack plus the rattle of baubles in plastic; clacks climb in pitch with the doors; low room tone",
    "music": "Starts on frame 0: tight plucked music-box ostinato over a low held string, already tense",
    "transition": "opens cold, already moving",

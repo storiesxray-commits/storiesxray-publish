@@ -16,10 +16,11 @@ def moon(d, f=220., f1=None): t = t_(d); g = np.linspace(f, f1 or f, len(t)); p 
 def scanl(d=.9): t = t_(d); f = 420+800*(t/d); return (.32*np.sin(2*np.pi*np.cumsum(f)/SR)+.45*bp(rng.standard_normal(len(t)), 1800, 5200))*np.sin(np.pi*t/d)**1.5
 def felt(f=330.): t = t_(.4); return np.sin(2*np.pi*f*t)*np.exp(-t*11)*np.minimum(1, t/.008)
 def chime(f): t = t_(2.4); return (np.sin(2*np.pi*f*t)+.4*np.sin(2*np.pi*f*2.76*t)*np.exp(-t*3)+.2*np.sin(2*np.pi*f*5.4*t)*np.exp(-t*7))*np.exp(-t*1.9)
-# 1. the months fly
+# 1. the months fly; the mint line leaves her face
+put(scanl(1.0), .30, .022, pan=-.3)
 put(wood(300, .3, 1.6), 0, .085); put(thump(70, .4), 0, .10); put(rattle(.45), .02, .020); put(airin(1.6), 0, .012)
 for i, a in enumerate((-.0, .06, .15)): put(wood(330+40*i, .16), a+.04, .050, pan=.3)
-for a, g in ((.85, .070), (2.06, .055)): put(creak(.12, 240), a-.02, .004, pan=.3); put(wood(480, .16), a+.05, g, pan=.3)
+for a, g in ((1.13, .070), (1.62, .060)): put(creak(.12, 240), a-.02, .004, pan=.3); put(wood(480, .16), a+.05, g, pan=.3)
 for k in range(9): put(wood(560+30*(k % 2), .06), 2.80+.09*k, .006+.0016*k)
 put(creak(.16, 200), 3.62, .008); put(wood(270, .28, 1.6), 3.70, .080)
 put(thump(58, .5), 3.71, .085); put(creak(.5, 170), 3.85, .006); put(room(2.6), 0, .007); put(rattle(.5), 1.9, .012, pan=.4)

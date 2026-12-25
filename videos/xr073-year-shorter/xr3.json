@@ -6,11 +6,11 @@
  "duration_estimated_s": 75,
  "duration_real_s": 82.1,
  "hook_lab": {
-  "chosen": "Wait. Didn't we JUST open this box?",
-  "why": "Everybody has said it with the same box in their hands; the months fly open by themselves while she says it.",
+  "chosen": "Wait. Wasn't it JUST December?",
+  "why": "Everybody has said it in the last week of the year; the months fly open by themselves while she says it.",
   "hooks": [
    {
-    "text": "Wait. Didn't we JUST open this box?",
+    "text": "Wait. Wasn't it JUST December?",
     "architecture": "new:double_take"
    },
    {
@@ -96,19 +96,19 @@
   ]
  },
  "first_frame": {
-  "visual": "a mother with wide eyes and, in front of her, a wooden calendar whose months are opening by themselves",
-  "verbal": "'Wait. Didn't we JUST open this box?' readable from frame 0",
-  "audio": "a wooden clack and the rattle of baubles on frame 0",
+  "visual": "a woman seen as a glowing X-ray skull and, beside her, a wooden calendar emptying itself up to DEC",
+  "verbal": "'Wasn't it JUST December?' readable from frame 0",
+  "audio": "a wooden clack on frame 0 and the scan leaving her face",
   "emotional": "the small shock of a year gone",
   "cognitive": "her face says yesterday, the doors say a year",
-  "motion": "APR is caught mid-swing; she lifts the box"
+  "motion": "SEP is caught mid-swing; the mint line leaves and uncovers her shocked face"
  },
  "windows": {
-  "0-0.3": "clack; JAN to MAR open, APR swinging, her face at its peak",
-  "0.3-1": "MAY and JUN bang open on JUST",
-  "1-2": "the box of baubles comes in; JUL and AUG",
-  "2-3": "cut to the tower: OCT flies open",
-  "3-5": "DEC hits its stop on 'year': twelve empty holes",
+  "0-0.3": "clack; JAN to JUN open, JUL to SEP swinging, her skull and brain glow",
+  "0.3-1": "the mint line uncovers her shocked face",
+  "1-2": "OCT bangs open on JUST, NOV on December",
+  "2-3": "cut to the tower: only DEC is shut, and it trembles",
+  "3-5": "DEC flies open on 'year': twelve empty holes",
   "first_reward_s": 3.9
  },
  "loops": [
@@ -150,6 +150,20 @@
   }
  ],
  "claims": [
+  {
+   "id": "C0",
+   "line": 1,
+   "claim": "That was a whole year ago.",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/20163781/",
+   "evidence": "line of the story: a year has passed since last December; not a scientific claim",
+   "study_type": "story",
+   "quality": "high",
+   "limitations": "none",
+   "interpretation": "none",
+   "epistemic": "HECHO DEMOSTRADO",
+   "confidence": "high",
+   "status": "verified"
+  },
   {
    "id": "C1",
    "line": 3,
@@ -286,11 +300,11 @@
   {
    "t0": 0.0,
    "t1": 2.55,
-   "sees": "Mom behind our table, eyes wide, mouth open, a box of gold baubles arriving in her hands. Front left our walnut calendar tower, months carved on its twelve doors: JAN to MAR open, APR caught mid-swing on frame 0; the res",
-   "hears": "Wait. Didn't we JUST open this box?",
+   "sees": "Mom behind our table, eyes wide, mouth open, a box of gold baubles arriving in her hands. Frame 0: her head is an X-ray, skull and brain glowing, beside our walnut calendar tower: JAN to JUN hang open and empty, JUL to S",
+   "hears": "Wait. Wasn't it JUST December?",
    "understands": "First image: a woman who feels it was yesterday, next to a year that is opening itself behind her back.",
    "open_question": "where did it go?",
-   "new_info": "Mom behind our table, eyes wide, mouth open, a box of gold baubles arriving in her hands. Front left our walnut calendar",
+   "new_info": "Mom behind our table, eyes wide, mouth open, a box of gold baubles arriving in her hands. Frame 0: her head is an X-ray,",
    "emotion": "surprise",
    "visual_aid": "augmented",
    "device": "augmented shot s01",
@@ -818,8 +832,8 @@
   },
   {
    "role": "hook_specialist",
-   "objection": "The box was hidden behind the tower",
-   "change": "Tower moved to the left; her face and the box are free"
+   "objection": "Nobody understood 'this box' (four blind tests)",
+   "change": "The line was recorded again: Wasn't it JUST December; frame 0 is now the X-ray beside the emptying year"
   },
   {
    "role": "clarity_specialist",
@@ -843,11 +857,30 @@
   }
  ],
  "opening_test": {
-  "candidates": [],
-  "chosen": 0,
-  "strongest_later_shot": {},
-  "scored_by": "pending",
-  "why": "pending"
+  "candidates": [
+   {
+    "frame0": "her real face looking up, mouth open, behind the calendar tower that is emptying itself",
+    "contradiction_seen": "empty months, but she does not seem to look at them; reads as a pretty clip",
+    "score": 5.0
+   },
+   {
+    "frame0": "the calendar alone: only DEC is shut, every other month open and empty",
+    "contradiction_seen": "the year is gone; clear, but there is nobody in it",
+    "score": 6.0
+   },
+   {
+    "frame0": "her head as a glowing X-ray skull beside the emptying calendar",
+    "contradiction_seen": "a skull watching a year empty itself",
+    "score": 6.5
+   }
+  ],
+  "chosen": 2,
+  "strongest_later_shot": {
+   "shot": "s08: skull and brain inside her profile",
+   "score": 6.0
+  },
+  "scored_by": "fourth of four independent reviewers who did not make the video (25/12/2026), stills at 270 px, no sound; earlier rounds gave the previous openings 5, 6 and 6",
+  "why": "It beats every other opening and every later shot, but no reviewer gave it the 9 the rule asks for. All four said 'this box' was unclear: after this test the line was recorded again as 'Wasn't it JUST December?'"
  },
  "audience_simulation": "editorial simulation only, not real audience data",
  "abandon_risks": [
