@@ -18,7 +18,7 @@
   ["But it's the same moon!", 0.4, "mom"],
   ["Same moon. Same eight minutes.", 0.9],
   ["This is Stories X-Ray, where we open up everyday life.", 0.5],
-  ["Now stretch that over a year. With fewer doors, you look back, and it may feel like less happened. So it felt short.", 0.6],
+  ["Now stretch that over a year. With fewer doors, you look back, and it may feel like less happened. Like a shorter year.", 0.6],
   ["[curious] So how do I get more doors?", 0.45, "mom"],
   ["Nobody has proven that yet. But one of the researchers suggests new things, new places, and real time with other people.", 0.55],
   ["[warmly] Then this year, we start with something new.", 1.2, "mom"]
