@@ -78,6 +78,7 @@
  "max_pause": 0.95,
  "tempo": 1.0,
  "gain_db": {
+  "13": 2.5,
   "15": 7
  },
  "add_pause": {

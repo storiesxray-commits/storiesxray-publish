@@ -12,8 +12,8 @@
    "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py)",
    "downloaded": "2026-12-25",
    "shows": "a woman in a hat and coat stands in her doorway and closes the door",
-   "used_for": "s01, s01b, s05, s09, s11",
-   "why_this_part": "s01 from 6.2 s: she stops and stares at the lens, unsure; s05 from 12.7 s: the door closes across her face; s11 from 16.15 s: only her shadow behind the frosted glass, leaving",
+   "used_for": "s01, s01b, s05, s05b",
+   "why_this_part": "s01 from 6.2 s: she stops and stares, unsure; s05 2.1 back to 0.2 s: her hand returns to the lock; s05b from 12.7 s: the door closes across her face",
    "xray": true,
    "warnings": [
     "1080p landscape: only shown through the keyhole, near its real size"
@@ -26,8 +26,8 @@
    "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py)",
    "downloaded": "2026-12-25",
    "shows": "the same woman, in silhouette in the bright doorway",
-   "used_for": "s07",
-   "why_this_part": "9.2 s: standing in the light, full figure, before she leaves",
+   "used_for": "s07, s09, s11",
+   "why_this_part": "s07 8.2 s: full figure in the light before leaving; s09 14.75 to 16.4 s: her arm goes straight to the lock; s11 17.3 to 21.4 s: she pulls the door closed and the hall is empty",
    "xray": true,
    "warnings": [
     "same actress and door as the other take"
@@ -41,7 +41,7 @@
    "downloaded": "2026-12-25",
    "shows": "a gas ring is lit by hand under a pot",
    "used_for": "s03",
-   "why_this_part": "2.05 to 5.1 s: the ring is dark, catches fire exactly on the word 'stove' and burns blue",
+   "why_this_part": "2.7 to 6.1 s: the ring is dark, catches fire on 'tested' and burns blue",
    "xray": true,
    "warnings": [
     "the bright counter below the ring is darkened by the shape of the lock"

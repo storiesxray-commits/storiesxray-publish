@@ -77,7 +77,7 @@
    },
    {
     "shot": "s06",
-    "state": "the key passes over and never touches: habit leaves no print"
+    "state": "the key turns above it and never touches: habit leaves no print"
    },
    {
     "shot": "s10",
@@ -107,7 +107,7 @@
    "kind": "augmented",
    "bank_area": 0.24,
    "words": "Did you lock the door? Yes.",
-   "see": "FRAME 0: we are INSIDE the lock. The mint line is already crossing the brass and shows the bolt, the levers and the spring; through the bright keyhole a real woman in a hat stares back at us and a key comes in at the lens. The key turns, the levers lift, the bolt shoots across.",
+   "see": "FRAME 0: we are INSIDE the lock. The mint line is already crossing the brass and shows the bolt, the levers and the spring; through the bright keyhole a real woman in a hat stares back at us, her face clear, and a key comes in at the lens. The key turns, the levers lift, the bolt shoots across.",
    "sound": "key scrape on frame 0, clunk of the bolt on the turn",
    "transition": "cut in, already moving",
    "music": "one held note and a slow clockwork pulse; grows to s06, dips for the name, warm and open from s08, silent on the last word",
@@ -124,11 +124,11 @@
   {
    "id": "s01b",
    "t0": 2.55,
-   "t1": 10.344,
+   "t1": 11.53,
    "kind": "augmented",
    "bank_area": 0.24,
    "words": "I think. Hold on. Careful. Checking can make you LESS sure. Wait, what? How?",
-   "see": "The key leaves and the camera leans in to her eyes while she doubts. On 'Hold on' the mint line looks at the same bolt again: still locked, a little less sharp. The key comes back to check, and on 'LESS sure' the X-ray of the bolt goes blurry before our eyes.",
+   "see": "She doubts. On 'Hold on' the mint line looks at the same bolt again: still locked, a little less sharp. The key comes back to check, and on 'LESS sure' the X-ray of the bolt goes blurry before our eyes and stays blurry while she asks. Then the lens dives through the keyhole.",
    "sound": "coat, the key again, music holds",
    "transition": "same shot, no cut",
    "music": "one held note and a slow clockwork pulse; grows to s06, dips for the name, warm and open from s08, silent on the last word",
@@ -144,75 +144,96 @@
   },
   {
    "id": "s02",
-   "t0": 10.344,
-   "t1": 18.033,
+   "t0": 11.53,
+   "t1": 20.07,
    "kind": "ours",
    "bank_area": 0,
    "words": "Think of a memory as a key pressed in wax. Press it once, and every tooth is there. Press the same spot again and again, and it smears.",
-   "see": "The same key comes down slowly, alone, over warm honey-coloured wax. It presses and lifts: one perfect print, and the mint line scans it and lights every tooth. Then the same place four times more, never exactly the same: the teeth melt into each other.",
+   "see": "On the other side of the hole, warm wax. The key comes down slowly, presses and lifts: one perfect print, and the mint line scans it and lights every tooth. Then the same place four times more, never exactly the same: the teeth melt into each other.",
    "sound": "soft press, tacky lift, four more presses",
-   "transition": "the key keeps falling towards the place where the keyhole was",
+   "transition": "through the keyhole",
    "music": "one held note and a slow clockwork pulse; grows to s06, dips for the name, warm and open from s08, silent on the last word",
    "join": {
-    "link": "match_motion",
-    "carries": "the key"
+    "link": "through",
+    "carries": "the lens goes in through the keyhole and lands on the wax"
    },
    "role": "shows_cause",
    "because": "She came to check again, and the wax shows what the second visit does to the first."
   },
   {
    "id": "s03",
-   "t0": 18.033,
-   "t1": 21.073,
+   "t0": 20.07,
+   "t1": 23.86,
    "kind": "augmented",
    "bank_area": 0.24,
    "words": "Scientists tested this with a stove. People checked it over and over.",
-   "see": "Through the same keyhole a real gas ring, dark; on the word 'stove' it catches fire, blue all around, and keeps burning.",
-   "sound": "click and breath of gas on 'stove', then hiss",
-   "transition": "wax to the keyhole, same place",
+   "see": "Through the same keyhole a real gas ring catches fire on 'tested'. On 'checked it over and over' marks are scratched in the brass above the hole, five and five, up to twenty.",
+   "sound": "click and breath of gas, then twenty scratches",
+   "transition": "print to keyhole, same place",
    "music": "one held note and a slow clockwork pulse; grows to s06, dips for the name, warm and open from s08, silent on the last word",
    "join": {
     "link": "match_shape",
-    "carries": "the keyhole stays on the same spot and size"
+    "carries": "round bow and long shaft of the print become the round hole and its slot"
    },
    "role": "shows_proof",
-   "because": "How do we know? The lock now looks into the experiment: the other thing everybody goes back to check.",
+   "because": "How do we know? The lock now looks into the experiment, and every look is a scratch.",
    "earns_place": "Real gas catching fire is the danger people go back for; a drawn flame would not feel dangerous.",
    "search": "https://coverr.co/videos/lighting-up-the-stove-aifxrclsfa",
    "fallback": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga"
   },
   {
    "id": "s04",
-   "t0": 21.073,
-   "t1": 25.32,
+   "t0": 23.86,
+   "t1": 28.91,
    "kind": "ours",
    "bank_area": 0,
    "words": "Their answers stayed mostly right. But the picture went blurry, and they stopped trusting it.",
-   "see": "The worn print, camera sinking into it. You can still tell it is a key (right). On 'blurry' five thin mint outlines appear, one for each press, and none of them agrees with the others.",
+   "see": "Through the hole into the worn print. On 'mostly right' one clean mint outline fits it: it is still that key. On 'blurry' four more outlines appear and none of them agrees with the others.",
    "sound": "wax settling, music thins",
-   "transition": "keyhole to worn key print, same axis",
+   "transition": "through the keyhole",
    "music": "one held note and a slow clockwork pulse; grows to s06, dips for the name, warm and open from s08, silent on the last word",
    "join": {
-    "link": "match_shape",
-    "carries": "round top and long slot of both shapes"
+    "link": "through",
+    "carries": "the lens goes in through the hole, the flame fades into the ring of the print"
    },
    "role": "shows_consequence",
-   "because": "After all that checking we look at what is left: the shape is right and the detail cannot be trusted."
+   "because": "After all those marks we look at what is left: the shape is right and the detail cannot be trusted."
   },
   {
    "id": "s05",
-   "t0": 25.32,
-   "t1": 30.745,
+   "t0": 28.91,
+   "t1": 31.61,
    "kind": "augmented",
    "bank_area": 0.24,
-   "words": "So going back wears it out. Then why can't I remember the FIRST time?",
-   "see": "She looks at us through the keyhole while the mint line looks one last time and the whole lock is only fog ('wears it out'); then the door slowly closes across her face, until only wood and frosted glass are left on 'FIRST time'.",
-   "sound": "door sliding, clunk as it closes",
-   "transition": "print to keyhole, same axis",
+   "words": "So going back wears it out.",
+   "see": "The lens comes back out of the hole. Her real hand goes back to the lock and holds it, and the X-ray of the lock wears away into fog while she does.",
+   "sound": "coat, metal of the handle, low falling note",
+   "transition": "back out through the keyhole",
    "music": "one held note and a slow clockwork pulse; grows to s06, dips for the name, warm and open from s08, silent on the last word",
    "join": {
-    "link": "match_shape",
-    "carries": "the keyhole on the same spot"
+    "link": "through",
+    "carries": "the wax is seen getting small inside the keyhole"
+   },
+   "role": "shows_consequence",
+   "because": "This is what the smeared print means at her door: the hand that checks is the hand that wears it out.",
+   "earns_place": "Her real hand returning to the lock is the act itself.",
+   "search": "https://coverr.co/videos/woman-leaving-the-house-5furkonqu1",
+   "fallback": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga"
+  },
+  {
+   "id": "s05b",
+   "t0": 31.61,
+   "t1": 35.37,
+   "kind": "augmented",
+   "bank_area": 0.24,
+   "words": "Then why can't I remember the FIRST time?",
+   "see": "She looks at us while the door slowly closes across her face, until she is gone on 'FIRST time'.",
+   "sound": "door sliding",
+   "transition": "same hole, she lifts her eyes",
+   "music": "one held note and a slow clockwork pulse; grows to s06, dips for the name, warm and open from s08, silent on the last word",
+   "join": {
+    "link": "same_scene",
+    "carries": "same hole in the same place, same woman"
    },
    "role": "opens_question",
    "because": "If checking wears the print there should at least be a first one, and we watch her lose exactly that moment.",
@@ -222,47 +243,65 @@
   },
   {
    "id": "s06",
-   "t0": 30.745,
-   "t1": 35.785,
+   "t0": 35.37,
+   "t1": 41.45,
    "kind": "ours",
    "bank_area": 0,
    "words": "Because your hands did it on autopilot. The key turned, but your mind was elsewhere. No print.",
-   "see": "Fresh wax. The key hangs above it and turns by itself like a machine; its shadow crosses the wax and it never touches. On 'No print' it swings back and the wax is still perfect and empty.",
+   "see": "Through the hole. The key hangs above fresh wax and turns once around itself like a machine, never touching. It leaves; the mint line searches the empty wax and finds nothing.",
    "sound": "clockwork ticking, one clunk, no press",
-   "transition": "the key turns where the door closed",
+   "transition": "through the keyhole",
    "music": "one held note and a slow clockwork pulse; grows to s06, dips for the name, warm and open from s08, silent on the last word",
    "join": {
-    "link": "same_scene",
-    "carries": "the key"
+    "link": "through",
+    "carries": "the lens goes in, the edge of the door becomes the shaft of the key"
    },
    "role": "shows_cause",
    "because": "So that is why there is no first print: the hand did its job and nothing reached the wax."
   },
   {
-   "id": "s07",
-   "t0": 35.785,
-   "t1": 41.197,
-   "kind": "augmented",
-   "bank_area": 0.24,
-   "words": "So how do I make it stick? This is Stories X-Ray. Here's how to check only once.",
-   "see": "Her silhouette in the bright doorway through the keyhole; the lens starts to travel into the hole; the channel name lands on the living take.",
-   "sound": "street air, brand sound",
-   "transition": "empty wax to a bright empty doorway with her in it",
+   "id": "s06b",
+   "t0": 41.45,
+   "t1": 43.96,
+   "kind": "ours",
+   "bank_area": 0,
+   "words": "So how do I make it stick?",
+   "see": "The key tries again, a careless touch: a faint mark appears and melts away while she asks.",
+   "sound": "weak press, a note that slides down",
+   "transition": "same shot, no cut",
    "music": "one held note and a slow clockwork pulse; grows to s06, dips for the name, warm and open from s08, silent on the last word",
    "join": {
-    "link": "light",
-    "carries": "warm light in the centre"
+    "link": "same_scene",
+    "carries": "same wax, same light"
+   },
+   "role": "opens_question",
+   "because": "Any touch is not enough: the mark does not stick, so how?"
+  },
+  {
+   "id": "s07",
+   "t0": 43.96,
+   "t1": 47.72,
+   "kind": "augmented",
+   "bank_area": 0.24,
+   "words": "This is Stories X-Ray. Here's how to check only once.",
+   "see": "Back in the lock with all twenty scratches in the brass. Under the channel name they go one by one, and on 'once' a single one is left, glowing mint; then the lens dives into the hole.",
+   "sound": "brand sound, scratches going, one bell on 'once'",
+   "transition": "back out through the keyhole",
+   "music": "one held note and a slow clockwork pulse; grows to s06, dips for the name, warm and open from s08, silent on the last word",
+   "join": {
+    "link": "through",
+    "carries": "the wax gets small inside the hole and becomes the bright hallway"
    },
    "role": "brand",
-   "because": "Now she understands the trap and needs the way out; we go through the hole to look for it.",
-   "earns_place": "A real person standing in the light before leaving is the second in which this could still be done well.",
+   "because": "The twenty checks we counted become one: that is the promise of the second half.",
+   "earns_place": "She stands in the light at the open door, still inside: the moment in which it could be done well.",
    "search": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga",
    "fallback": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga"
   },
   {
    "id": "s08",
-   "t0": 41.197,
-   "t1": 50.071,
+   "t0": 47.72,
+   "t1": 57.49,
    "kind": "ours",
    "bank_area": 0,
    "words": "Japanese train drivers point at every signal, and say it out loud. That forces you to pay attention. In one railway test, mistakes dropped by almost 85 percent.",
@@ -279,52 +318,52 @@
   },
   {
    "id": "s09",
-   "t0": 50.071,
-   "t1": 53.231,
+   "t0": 57.49,
+   "t1": 61.04,
    "kind": "augmented",
    "bank_area": 0.24,
    "words": "So I point at the lock and say it?",
-   "see": "Back at her door: she looks straight at us, nearer now, half doubting, half willing.",
-   "sound": "street air",
-   "transition": "the far signal becomes the light behind her",
+   "see": "At her door: on 'point at the lock' her arm goes straight to the lock; on 'say it' the same ring of voice as in the tunnel opens from the keyhole over the brass.",
+   "sound": "coat, metal, ring of voice",
+   "transition": "tunnel to keyhole, same axis",
    "music": "one held note and a slow clockwork pulse; grows to s06, dips for the name, warm and open from s08, silent on the last word",
    "join": {
-    "link": "light",
-    "carries": "round light in the centre"
+    "link": "match_shape",
+    "carries": "the keyhole outline and the ring of the voice"
    },
    "role": "feeling",
-   "because": "She brings the train trick home to her own door.",
-   "earns_place": "Her real face taking it in is what makes the viewer try it.",
-   "search": "https://coverr.co/videos/woman-leaving-the-house-5furkonqu1",
+   "because": "She brings the train trick home to her own door, with the same gesture.",
+   "earns_place": "Her real arm reaching the lock is the answer being done.",
+   "search": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga",
    "fallback": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga"
   },
   {
    "id": "s10",
-   "t0": 53.231,
-   "t1": 57.145,
+   "t0": 61.04,
+   "t1": 66.16,
    "kind": "ours",
    "bank_area": 0,
    "words": "Look. Point. Say it. One deep print. Now walk away.",
-   "see": "Fresh wax. The key comes down on 'Look', reaches the wax on 'Point' and goes in deep; on 'Say it' its outline opens across the wax as mint light; it lifts on 'print' and leaves the sharpest print of the film.",
+   "see": "Through the hole to fresh wax. The key comes down on 'Look', goes in deep on 'Point'; on 'Say it' its outline opens across the wax as mint light; it lifts on 'print' and leaves the sharpest print of the film.",
    "sound": "one deep press, one bell, tacky lift, silence",
-   "transition": "keyhole to key, same axis",
+   "transition": "through the keyhole",
    "music": "one held note and a slow clockwork pulse; grows to s06, dips for the name, warm and open from s08, silent on the last word",
    "join": {
-    "link": "match_shape",
-    "carries": "keyhole and key aligned"
+    "link": "through",
+    "carries": "her arm at the lock becomes the key"
    },
    "role": "answers",
    "because": "It is the press from the beginning, done once and on purpose, and that is the whole difference."
   },
   {
    "id": "s11",
-   "t0": 57.145,
-   "t1": 59.368,
+   "t0": 66.16,
+   "t1": 68.378,
    "kind": "augmented",
    "bank_area": 0.24,
    "words": "Locked.",
-   "see": "The lock in X-ray again: the bolt shoots across on the first beat. Behind the frosted glass her shadow slides away and does not come back. The mint line rises, the brass goes dark, and the frame is ready to be frame 0 again.",
-   "sound": "bolt, silence, one word",
+   "see": "The lock in X-ray, sharp again: the bolt shoots across. Behind the hole she pulls the door closed and is gone; the hall is empty. The mint line rises, the brass goes dark, and the frame is ready to be frame 0 again.",
+   "sound": "bolt, silence, one word, door",
    "transition": "print to keyhole, same axis",
    "music": "one held note and a slow clockwork pulse; grows to s06, dips for the name, warm and open from s08, silent on the last word",
    "join": {
@@ -333,14 +372,14 @@
    },
    "role": "answers",
    "because": "She walks away without looking back, which she could not do in the first second.",
-   "earns_place": "Her real shadow leaving behind the glass ends the doubt without a word.",
-   "search": "https://coverr.co/videos/woman-leaving-the-house-5furkonqu1",
+   "earns_place": "The real door closing with nobody left behind it ends the doubt without a word.",
+   "search": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga",
    "fallback": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga"
   }
  ],
  "mix": {
-  "augmented": 49.9,
-  "ours": 50.1
+  "augmented": 45.8,
+  "ours": 54.2
  },
  "devices": [
   {
@@ -364,6 +403,17 @@
     "robot hand"
    ],
    "why_best": "The absence of a print is the answer to her question."
+  },
+  {
+   "idea": "checking again and again",
+   "kind": "quantity",
+   "device": "scratches in the brass, five and five, twenty that become one",
+   "shot": "s03",
+   "rejected": [
+    "a counter",
+    "the same flame twenty times"
+   ],
+   "why_best": "People already count days on a wall like this, and it lets the promise 'only once' be seen as one mark left."
   },
   {
    "idea": "saying it out loud",
@@ -399,7 +449,7 @@
   },
   {
    "problem": "Six returns to the keyhole could feel repeated.",
-   "fix": "Every return changes something: X-ray and key, a stove, the door closing, going through, her nearer, the bolt and her shadow leaving."
+   "fix": "Every return changes something: X-ray and key, a stove with scratches, her hand, the door closing, twenty marks that become one, her arm at the lock, the door closing for good. And most of them are entered or left through the hole, in one move."
   },
   {
    "problem": "The number 85 percent comes from one old railway test, not from door locks.",
