@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "IN PRODUCTION 24/12 (H16) by the 22:37 scheduled run: script after two cold reads, sources; voices, director, takes, worlds, render, qa and review pending.",
+ "hold_reason": "IN PRODUCTION (H16). Done 24/12 22:37 run: script after two cold reads, voices (xr10 + xr9, 114.9 s, ~140 wpm), sources, director treatment PASS ('Mia and the Lamp', 50 shots, real 29.1 / augmented 29.4 / ours 41.6). Pending: choose takes (one actress for Mia, not the xr063 one; compare >=4 per shot, frame strip), footage.json with licenses, plan.py phrase-by-image table, own X-ray worlds (house joists/pipe, blink traces, smoke-alarm chamber), sound, render, qa, independent review vs xr063. Scheduled after xr065-xr071, which are ahead in the queue.",
  "title": "",
  "experiment": {
   "engine": "hyperframes",
