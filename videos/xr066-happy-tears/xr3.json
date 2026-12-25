@@ -7,7 +7,7 @@
  "duration_real_s": 101.733,
  "hook_lab": {
   "chosen": "Best day of your life.",
-  "why": "Five plain words that anyone can fill with their own day, answered at once by the contradiction (So why are you crying?) over a real hug whose smile disappears.",
+  "why": "Five plain words that anyone can fill with their own day, said over a real face that is sobbing: the contradiction is there in frame 0, before the question names it.",
   "hooks": [
    {
     "text": "Best day of your life.",
@@ -92,18 +92,18 @@
   ]
  },
  "first_frame": {
-  "visual": "a daughter's huge smile over her mother's shoulder, already sinking into the hug",
+  "visual": "a real face, very close, sobbing: wet eyes, folded brow, mouth pulled down",
   "verbal": "'Best day of your life' readable from frame 0",
-  "audio": "a breath and cloth against cloth",
-  "emotional": "tenderness that every family knows",
-  "cognitive": "a happy face that is about to look like grief",
-  "motion": "she falls into the hug and the camera follows her face"
+  "audio": "a shaky breath, broken in two",
+  "emotional": "alarm: someone is crying right in front of me",
+  "cognitive": "best day of your life, and that face?",
+  "motion": "the mouth trembles, the brow folds, the camera eases in"
  },
  "windows": {
-  "0-0.3": "the big smile, already moving",
-  "0.3-1": "she sinks into the red sweater",
-  "1-2": "the hand arrives on her hair, the smile disappears",
-  "2-3": "So why are you crying?: shut eyes, pressed face",
+  "0-0.3": "a sobbing face fills the screen",
+  "0.3-1": "the words say best day: they do not match",
+  "1-2": "the contradiction is complete, she keeps crying",
+  "2-3": "So why are you crying?: cut to a huge smile falling into a hug",
   "3-5": "Mia laughs on the phone: not sad, I swear",
   "first_reward_s": 4.9
  },
@@ -327,25 +327,25 @@
   {
    "t0": 0.0,
    "t1": 2.27,
-   "sees": "a daughter with a huge smile sinks into her mother's arms",
+   "sees": "a real face, very close, sobbing: wet eyes, folded brow, trembling mouth",
    "hears": "Best day of your life.",
-   "understands": "a daughter with a huge smile sinks into her mother's arms",
-   "open_question": "why does it matter?",
-   "new_info": "a daughter with a huge smile sinks into her mother's arms",
-   "emotion": "joy",
+   "understands": "a real face, very close, sobbing: wet eyes, folded brow, trembling mouth",
+   "open_question": "best day? then why is she crying?",
+   "new_info": "a real face, very close, sobbing: wet eyes, folded brow, trembling mouth",
+   "emotion": "shock",
    "visual_aid": "real",
    "device": "real shot r01",
    "exit_risk": "low",
-   "reward": "joy"
+   "reward": "shock"
   },
   {
    "t0": 2.27,
    "t1": 4.1,
-   "sees": "the smile is gone: eyes shut, face pressed on her mother, a hand strokes her hair",
+   "sees": "a daughter with a huge smile sinks into her mother's arms, eyes shut, a hand on her hair",
    "hears": "So why are you crying?",
-   "understands": "the smile is gone: eyes shut, face pressed on her mother, a hand strokes her hair",
+   "understands": "a daughter with a huge smile sinks into her mother's arms, eyes shut, a hand on her hair",
    "open_question": "is she sad?",
-   "new_info": "the smile is gone: eyes shut, face pressed on her mother, a hand strokes her hair",
+   "new_info": "a daughter with a huge smile sinks into her mother's arms, eyes shut, a hand on her hair",
    "emotion": "surprise",
    "visual_aid": "real",
    "device": "real shot r02",
@@ -1004,7 +1004,7 @@
  },
  "rewatch": {
   "used": true,
-  "how": "the last shot goes into the drop where the hug of the first shot is alive with the same smile"
+  "how": "the last shot goes into the drop where the hug of the second shot is alive with the same smile"
  },
  "share_reason": "People send it to whoever cries at weddings, airports and graduations: it gives them a kind sentence.",
  "viral_score": {
@@ -1027,7 +1027,7 @@
   {
    "role": "antiviral_editor",
    "objection": "No visible tears in the opening shot, only a hug",
-   "change": "The face visibly turns from a smile to a pinched brow, and the line names the crying"
+   "change": "Replaced on 25/12: the video opens on a real sobbing face, and the hug comes with the question"
   },
   {
    "role": "scientific_researcher",
@@ -1042,7 +1042,7 @@
   {
    "role": "hook_specialist",
    "objection": "The first sentence alone is soft",
-   "change": "It is five words and the contradiction arrives at 2.3 s"
+   "change": "It is five words over a sobbing face: the contradiction is in frame 0"
   },
   {
    "role": "clarity_specialist",

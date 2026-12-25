@@ -1,5 +1,5 @@
 {
- "licence_check": "24/12/2026: every clip read with tools/coverr.py before download: real footage, not AI, not premium, not sponsored. Coverr licence: free for commercial use, no attribution needed (https://coverr.co/license).",
+ "licence_check": "24-25/12/2026: the opening face is Mixkit, licence read from its download button with tools/mixkit.py (Stock Video Free License); every other clip read with tools/coverr.py before download: real footage, not AI, not premium, not sponsored. Coverr licence: free for commercial use, no attribution needed (https://coverr.co/license).",
  "mix": {
   "real": 27.6,
   "augmented": 32.2,
@@ -7,13 +7,25 @@
  },
  "clips": [
   {
+   "name": "sobbing-face",
+   "page": "https://mixkit.co/free-stock-video/face-of-a-very-sad-woman-crying-43851/",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License (commercial use)",
+   "downloaded": "2026-12-25",
+   "shows": "a woman sobs, very close",
+   "used_for": "r01 (opening)",
+   "why_this_part": "the contradiction in frame 0: tears under the words best day",
+   "xray": false,
+   "warnings": []
+  },
+  {
    "name": "mother-daughter",
    "page": "https://coverr.co/videos/mother-and-daughter-hugging-each-other-ge49dshhap",
    "author": "Coverr",
    "license": "Coverr free licence (commercial use)",
    "downloaded": "2026-12-24",
    "shows": "a daughter hugs her mother, close",
-   "used_for": "r01 r02 f09 r12 f30 and inside the drop (s27, s36)",
+   "used_for": "r02 f09 r12 f30 and inside the drop (s27, s36)",
    "why_this_part": "the smile that sinks into the hug; then the brow that looks like grief",
    "xray": false,
    "warnings": []

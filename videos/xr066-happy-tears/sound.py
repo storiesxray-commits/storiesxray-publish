@@ -17,8 +17,8 @@ def crowd(d): t = t_(d); return (bp(rng.standard_normal(len(t)), 380, 1300) + .6
 def claps(d): t = t_(d); y = np.zeros(len(t)); [y.__setitem__(slice(i, i + 700), y[i:i + 700] + (rng.standard_normal(700) * np.exp(-np.arange(700) / 120.))[:len(y[i:i + 700])]) for i in rng.integers(0, len(t) - 700, int(d * 34))]; return bp(y, 700, 3600) * env(d, .15, .4)
 def drip(f=900): t = t_(.35); return np.sin(2 * np.pi * (f * t + 420 * t * t)) * np.exp(-t * 15) * np.minimum(1, t / .004)
 def hum2(d): t = t_(d); return (np.sin(2 * np.pi * 100 * t) + .4 * np.sin(2 * np.pi * 200 * t)) * env(d, .4, .4)
-# 1. the hug, close
-put(room(4.1), 0, .010); put(cloth(.5), .02, .030); put(cloth(.6), 1.15, .020); put(airin(.8), 1.7, .008); put(cloth(.45), 3.35, .018)
+# 1. a face that sobs, close: one shaky breath; then the smile and the hug
+put(room(4.1), 0, .010); put(airin(.35), .0, .016); put(airin(.28), .42, .012); put(airin(.55), 1.55, .012); put(cloth(.5), 2.27, .030); put(cloth(.6), 2.75, .020); put(cloth(.45), 3.35, .018)
 # 2. Mia at dusk; the line goes through her, gold
 put(dusk(5.2), 4.1, .012); put(cloth(.3), 6.5, .010); put(scan(.95), 7.68, .022); put(gold(1.5), 8.55, .016)
 # 3. remember; the hug; the drop

@@ -10,12 +10,12 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "IN PRODUCTION 24/12 by the interactive session (H27): voices, worlds and takes done; final render, qa and independent review pending",
+ "hold_reason": "IN PRODUCTION 24/12 by the interactive session (H27): voices, worlds and takes done; final render, qa and independent review pending. OPENING CHANGED 25/12 (owner approved): git pull, then rebuild r01 and r02 with takes.py (needs the Mixkit clip 43851, see footage.json) and the sound mix before the final render",
  "title": "happy tears might mean one word: stay",
  "thumb_time": 71.0,
  "experiment": {
   "engine": "hyperframes",
-  "engine_note": "Real licensed footage (Coverr) with light and X-ray inside the people, plus two own ray-traced worlds: a light table with glass marbles (engine/lighttable) and a drop with a living hug inside (engine/drop)",
+  "engine_note": "Real licensed footage (Coverr, and one Mixkit clip at the start) with light and X-ray inside the people, plus two own ray-traced worlds: a light table with glass marbles (engine/lighttable) and a drop with a living hug inside (engine/drop)",
   "universe": "X-Ray Everyday",
   "format": "lab",
   "lab_id": "H27",
@@ -36,7 +36,7 @@
   ],
   "multi_voice": true,
   "voice_tempo": 1.0,
-  "opening": "daughter_smile_sinks_into_hug",
+  "opening": "sobbing_face_under_best_day",
   "ending": "drift_into_the_drop_that_stays",
   "brand_line": "This is Stories X-Ray, where we look inside the moment.",
   "brand_line_family": "misterio",
@@ -53,7 +53,7 @@
   "subject": "social",
   "why_this_form": "The feeling is in real hugs; what cannot be filmed (what a whole group chose, a moment that refuses to end) is made of glass and light"
  },
- "description": "Happy tears look exactly like sad ones, which is why someone always asks if you're okay.\n\nWhen people think back to a happy cry, they say they felt really happy and barely sad. So two psychologists tried something with photos of tennis wins. Tell people the player wanted to keep going and they point at the one roaring. Tell them he wanted to stop for a second and they point at the one about to cry.\n\nNot everyone agrees, by the way. Some researchers think there's a bit of missing-you in there too.\n\nThe hugs and the phone call are real clips from Coverr. We built the marble table, the drops and the light inside people for this video.\n\nSources:\nhttps://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf\nhttps://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning\nhttps://www.psychologicalscience.org/journals/psychological-science/0956797614561044/\n\n#happytears #emotions #psychology #family",
+ "description": "Happy tears look exactly like sad ones, which is why someone always asks if you're okay.\n\nWhen people think back to a happy cry, they say they felt really happy and barely sad. So two psychologists tried something with photos of tennis wins. Tell people the player wanted to keep going and they point at the one roaring. Tell them he wanted to stop for a second and they point at the one about to cry.\n\nNot everyone agrees, by the way. Some researchers think there's a bit of missing-you in there too.\n\nThe hugs and the phone call are real clips from Coverr, and the face at the start is from Mixkit. We built the marble table, the drops and the light inside people for this video.\n\nSources:\nhttps://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf\nhttps://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning\nhttps://www.psychologicalscience.org/journals/psychological-science/0956797614561044/\n\n#happytears #emotions #psychology #family",
  "tags": [
   "happy tears",
   "why do we cry when we are happy",
@@ -84,7 +84,7 @@
    "url": "https://www.psychologicalscience.org/journals/psychological-science/0956797614561044/"
   }
  ],
- "sensitive_review": "Everyday emotion, no diagnosis and no advice: 'may' and 'might' are kept in the voice. The people filmed are never said to have a problem. No tear was added to anyone's face. The real players of the study are not named or shown: the two photos are anonymous silhouettes.",
+ "sensitive_review": "Everyday emotion, no diagnosis and no advice: 'may' and 'might' are kept in the voice. The people filmed are never said to have a problem; the opening face is used as an example of what a cry looks like, light only retouched (a lens reflection removed). No tear was added to anyone's face. The real players of the study are not named or shown: the two photos are anonymous silhouettes.",
  "qa_words_ok": [
   "aragon",
   "bargh",
