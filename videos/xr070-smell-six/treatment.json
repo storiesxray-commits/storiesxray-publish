@@ -1,0 +1,803 @@
+{
+ "about": "You have smelled something and been thrown back into a room you had not thought about in years; by the end you know that smells tend to bring back older memories than words or pictures do (mostly before age ten), and that the reason may be not childhood itself but that the smell got there first.",
+ "subject": "invisible",
+ "why_this_form": "A smell cannot be seen and the memory is a place, so the film never leaves one kind of place: a table. Ben's table now, grandma's table then, and between them our floured table where the experiments are laid out in dough and flour. Her footage has no face and is shot at table height: exactly what a six-year-old would see. That limit is the idea.",
+ "spine": {
+  "person": "Ben (one man, always facing right) and the hands of his grandmother (one woman, one shoot)",
+  "place": "one table: his dark oak board now, her floured steel table then; every own world is that floured table or the inside of his head",
+  "series": "ben_face, ben_loaf / gran_60, gran_47 (Coverr). Used nowhere: stove, ben_basket, ben_score",
+  "thread": "a thin ribbon of warm steam with flour specks, always travelling left to right from Ben to her and into depth; gold = first, silver = second"
+ },
+ "visual_rules": {
+  "the_spot": "Loaf, dough, ball, card, chair, ripple, handprint and hand all stand on the same place in the frame: centre x 540, y about 1270, table back edge at y 990, key light from the left. The table seems to stay still while the years change on it.",
+  "height": "Adult height = today and the science. Child height (lens under or at the table edge, two tiptoe pushes) happens three times: s02 discover, s13 grow out of it, s30 it is somebody else's turn. No child is ever shown.",
+  "grade": "One warm key from the left, olive-brown shadows for both kitchens. Her table: gold and open. His: dark and close. The flour set samples her footage for steel colour, flour and cupboards.",
+  "footage_handling": "Mirror ALL Ben face takes (he faces right; the ribbon goes from him to her). Retouch the maker's name on the temple of his glasses (readable at 4-9 s and 13-17 s). ben_loaf: scale .86-.90 and extend the black above and the dark below; never stretch edge pixels. ben_basket not used: white chef sleeves, black smartwatch and other hands break Ben. ben_score not used: razor blade adds nothing. stove not used: a third kitchen. 24 to 60 fps with smooth.py from the original. No source second is used twice except the fallback swaps written here.",
+  "scenes": "six: 1 the smell (0-11.6), 2 the test (11.6-42.7), 3 the idea of first (42.7-64.4), 4 inside (64.4-84.85), 5 her kitchen (84.85-103.85), 6 his table, their turn (103.85-end)"
+ },
+ "first_reading": {
+  "retold": "A man smells bread and sees his grandma's kitchen. In a test, older people got a word, a picture or a smell; smell memories were not more, they were older, mostly before ten. Another team thinks being first matters: the first smell tied to a thing left its own mark in a memory area, sounds did not. So grandma's bread may win because it was first. When you cook near a kid you may be making that first.",
+  "lines_a_newcomer_may_lose": [
+   {
+    "line": "Not more. OLDER.",
+    "risk": "older people or older memories?",
+    "solved_by": "s09: a strip of ages, we fly back through it exactly on OLDER"
+   },
+   {
+    "line": "Picture a chair that smells like lemon",
+    "risk": "why a chair?",
+    "solved_by": "s14 shows 'first' as a groove before the chair; gold and silver keep the order; s17 shows it was many pairs"
+   },
+   {
+    "line": "lit up a memory area in its own way",
+    "risk": "brighter? bigger?",
+    "solved_by": "s21: a different PATTERN, not a stronger light"
+   },
+   {
+    "line": "Even if they remembered both smells",
+    "risk": "sounds like a contradiction",
+    "solved_by": "s21: both ribbons stay on the chair while only gold keeps its pattern"
+   },
+   {
+    "line": "being first didn't do it",
+    "risk": "do what?",
+    "solved_by": "s23: two identical ripples, no groove"
+   }
+  ]
+ },
+ "treatments": [
+  {
+   "name": "The Same Table",
+   "idea": "Ben leans over his bread and grandma's giant hands are working on the same table. One table, three times: his, hers and the floured one between them where the experiments happen.",
+   "frame0": "A small grey-haired man with glasses, chin at table height, beside a floured hand with rings bigger than his head.",
+   "first_2_5s": "0.0 her hand pats the dough, steam runs from it into his nose; 1.1 'and you're' his eyes stay down on her hand; 1.7 'six' we sink and she grows; 2.5 cut on the press: we are under the table edge, looking up.",
+   "way_in": "The ribbon goes into his nose; at 64.4 the mint line crosses his head and we enter through the temple.",
+   "memorable_image": "The tiny grown man and the giant hand; and at the end the empty chair pulled up to HIS table.",
+   "ending": "His hands lift the loaf to us at child height, we go in through the cut and land on frame 0.",
+   "risk": "The join of the two takes in frame 0 must look like one photograph; if her arms come from his side they read as his own arms.",
+   "scores": {
+    "stops_scroll": 9,
+    "clarity": 9,
+    "curiosity_to_the_end": 9,
+    "explains_the_science": 9,
+    "feasible_perfectly": 8,
+    "originality_vs_last_5": 10
+   }
+  },
+  {
+   "name": "A Kitchen Inside the Loaf",
+   "idea": "The bread is the hero. A cut in the crust has light in it: somebody is home. Each fact opens the loaf a little more until we stand in the kitchen.",
+   "frame0": "Two hands lift a dark loaf; gold light and steam come out of the cut and something moves inside.",
+   "first_2_5s": "0.0 the loaf tilts; 0.9 the cut opens; 1.7 tiny hands move in the light; 2.5 we go in.",
+   "way_in": "Through the crust, every time.",
+   "memorable_image": "A lit kitchen in the crack of a loaf.",
+   "ending": "The loaf is closed again and handed to us.",
+   "risk": "The cut is 40 px wide at first and the scene inside is unreadable on a phone; 'six years old' is not in the picture.",
+   "scores": {
+    "stops_scroll": 8,
+    "clarity": 7,
+    "curiosity_to_the_end": 8,
+    "explains_the_science": 7,
+    "feasible_perfectly": 7,
+    "originality_vs_last_5": 9
+   }
+  },
+  {
+   "name": "I Am the Smell",
+   "idea": "First person as the ribbon itself: out of the crust, up the nose, into the brain, down a corridor of years to the oldest room.",
+   "frame0": "Extreme close-up of a nostril and glasses, steam streaming in, the lens going with it.",
+   "first_2_5s": "0.0 rushing over crust; 0.8 the nose fills the frame; 1.6 dark; 2.4 a warm kitchen far away.",
+   "way_in": "We are what goes in.",
+   "memorable_image": "Flying up into the man's face.",
+   "ending": "Out with his breath, over a new table.",
+   "risk": "Nose interior and long corridor are all invented worlds: heavy to render, slightly repellent, and Ben's story disappears for long stretches.",
+   "scores": {
+    "stops_scroll": 8,
+    "clarity": 7,
+    "curiosity_to_the_end": 8,
+    "explains_the_science": 8,
+    "feasible_perfectly": 6,
+    "originality_vs_last_5": 7
+   }
+  }
+ ],
+ "chosen": "The Same Table",
+ "stolen_from_others": [
+  "The cut in the loaf as a door: s32-s33 go home through it",
+  "Riding with the ribbon: s09 flies back through the ages behind it"
+ ],
+ "opening_test": {
+  "compared_as_stills": "/tmp/dir70/proto3.jpg (3rd picture = chosen), /tmp/dir70/proto.jpg (4th = lit loaf base, 5th = close nose), 1080x1920 rough composites",
+  "why_it_wins": "It is the only one where age and size contradict the picture without sound. The loaf is a nice food shot and the nose is a nice portrait until the voice explains them.",
+  "still_to_do": "The production session must have an independent viewer score the finished frame 0 at 270 px against s14, s21 and s30; it needs 9 or more and more than each of them.",
+  "warning": "proto.jpg 1st and proto2.jpg show the wrong version: hands entering on his side turn him into the kneader. Her arm must come from the opposite side."
+ },
+ "own_sets": [
+  {
+   "set": "A. Floured steel table",
+   "seconds": 38.4,
+   "model": [
+    "steel plane with flour as a height map that can be marked (tracks, groove, prints, ripple)",
+    "her cupboards as 5 blurred boxes",
+    "93 dough balls (displaced spheres, 6 variants) with thumb dimple",
+    "dough strip with stamped 70..10",
+    "plain wooden chair",
+    "half lemon",
+    "small fish on paper",
+    "brass bell",
+    "cup and bottle (s17 only)",
+    "handprint mask traced from gran_47 at 13 s"
+   ],
+   "shots": [
+    "s05",
+    "s09",
+    "s11",
+    "s14",
+    "s16",
+    "s18",
+    "s23",
+    "s27"
+   ]
+  },
+  {
+   "set": "B. Ben's oak board",
+   "seconds": 3.5,
+   "model": [
+    "one oak board, black behind",
+    "folded card, BREAD on one face and loaf still on the other",
+    "one lit ball"
+   ],
+   "shots": [
+    "s06"
+   ]
+  },
+  {
+   "set": "C. Brain of light",
+   "seconds": 7.3,
+   "model": [
+    "reuse engine/flesh/organ.c folds",
+    "one small deep area with a branching gold pattern",
+    "even silver glow"
+   ],
+   "shots": [
+    "s21"
+   ]
+  },
+  {
+   "pieces_for_real_takes": [
+    "steel table edge (s02, s13)",
+    "oak table edge (s30)",
+    "the chair at full size (s30)",
+    "volumetric ribbon and flour, one 2D/3D particle tool for all shots"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "t0": 0,
+   "t1": 2.5,
+   "words": "One smell, and you're six years old",
+   "kind": "augmented",
+   "see": "FRAME 0, already moving. Two real takes in one picture. Top left corner: BEN (ben_face from 1.0, mirrored so he faces RIGHT, scale about .42, touching the top and left edges so his cropped head and neck are never seen cut), tiny, grey-haired, glasses, eyes down, chin just above a floured table. Filling the rest: GRANDMA'S HAND, bigger than his whole head (gran_60 from 8.7, scale 1.6, src x offset about 625), rings, flour, flattening dough on the SPOT. Same olive-brown room, seam at y 370-460 hidden by the steam ribbon and wall tone. The ribbon rises from the dough, bends left and goes into his nose, already moving at frame 0. On 'six' (1.69) the camera sinks 60 px and her layer grows 6 % while his does not: he gets smaller beside her. Stabilise Ben (the source pans until 1.3 s).",
+   "sound": "0.00 a dough pat on the exact hand contact, then a slow nose inhale 0.3-1.0; kitchen room tone with a distant clock",
+   "music": "one soft felt-piano note under the inhale, then held air",
+   "transition": "motion of the hand pressing down continues into the next shot",
+   "captions": "bottom, y 1330-1470, on the empty table",
+   "search": "done: /tmp/f70/gran_60.mp4 (Coverr) 8.7-11.2 + done: /tmp/f70/ben_face.mp4 (Coverr) 1.0-3.5",
+   "fallback": "gran_60 9.5-12.0 with Ben from 1.6 (tested still: /tmp/dir70/proto3.jpg, third picture)"
+  },
+  {
+   "id": "s02",
+   "t0": 2.5,
+   "t1": 5.45,
+   "words": "again. / Whoa. That's my grandma's kitchen.",
+   "kind": "augmented",
+   "see": "ON TIPTOE. We are six: the lens starts below the table. A thick steel table edge (ours, ray traced, scratched, flour on the lip, very close and soft) covers the lower 60 % of the frame; above it only hanging dough and a slice of cupboards. From 3.3 to 4.5 we rise in two small pushes, as on tiptoe, and the edge drops to y 1500. Real take gran_60 from 47.0: the dough hangs from above; on 'grandma's' (4.27-4.78) her two hands come down into view and the dough lands (source 49.1). Our flour puff bursts from the landing point towards the lens. We never see her face: at that height nobody would.",
+   "sound": "cloth and a wooden creak as we stretch up; the dough SLAP at the landing frame; flour hiss",
+   "music": "second piano note, warmer; a low string enters on 'grandma's'",
+   "transition": "match on the table: the flour surface of s01 becomes the edge in front of us",
+   "captions": "bottom only after 4.5; top before",
+   "join": {
+    "link": "match_motion",
+    "carries": "The downward press: her hand is moving down at x 540, y 1150 when we cut; the picture keeps moving down at the same speed (the edge falls away as we rise). Dough stays centred on x 540."
+   },
+   "search": "done: /tmp/f70/gran_60.mp4 (Coverr) 47.0-49.95",
+   "fallback": "gran_47 24.0-26.9, same landing gesture"
+  },
+  {
+   "id": "s03",
+   "t0": 5.45,
+   "t1": 8.5,
+   "words": "When did you last think about that kitchen?",
+   "kind": "real",
+   "see": "Ben today, close, facing right, eyes down over the bread, still (ben_face 4.0-7.05, mirrored, crop so the nose sits at x 640, y 1270). The flour puff thins out and only a fine ribbon is left, entering his nostril. On 'last' (6.47) the ribbon almost stops.",
+   "sound": "her kitchen's clock slows and drops out; his dark quiet kitchen: fridge hum, one breath out",
+   "music": "piano alone, a question of three notes",
+   "transition": "the flour cloud of s02 clears over his face",
+   "captions": "top",
+   "join": {
+    "link": "thread",
+    "carries": "The flour puff fills the frame at x 640, y 1270 for 6 frames; when it thins his nostril is on that same point and the last grains keep moving left to right into it."
+   },
+   "search": "done: /tmp/f70/ben_face.mp4 (Coverr) 4.0-7.05",
+   "fallback": "ben_face 7.0-10.0"
+  },
+  {
+   "id": "s04",
+   "t0": 8.5,
+   "t1": 11.6,
+   "words": "Years ago. So why is it so CLEAR?",
+   "kind": "augmented",
+   "see": "Ben's table (ben_loaf 22.2-25.3 scaled to .88, whole loaf on the SPOT, black above extended by hand, no stretched pixels). His hand rests on the crust and lets go at the end. The steam rising from the loaf widens in the black air above it, y 250-800, and carries a blurred picture of her hands kneading (gran_60 36.0-39.1). On 'CLEAR' (10.70) that picture snaps to perfect focus inside the steam: every ring visible.",
+   "sound": "crust crackle; her kitchen heard faintly inside the steam, muffled; on CLEAR the muffling opens",
+   "music": "string rises a half step on CLEAR",
+   "transition": "he looks down, we see what he smells",
+   "captions": "top",
+   "join": {
+    "link": "eyeline",
+    "carries": "His nose points down-right at x 640, y 1270; the loaf sits exactly there, and the ribbon that entered the nostril is now leaving the crust at the same x."
+   },
+   "search": "done: /tmp/f70/ben_loaf.mp4 (Coverr) 22.2-25.3 + done: /tmp/f70/gran_60.mp4 (Coverr) 36.0-39.1",
+   "fallback": "loaf 11.0-14.1"
+  },
+  {
+   "id": "s05",
+   "t0": 11.6,
+   "t1": 18.95,
+   "words": "So scientists ran a test. They asked 93 older people for a memory from their life.",
+   "kind": "ours",
+   "see": "FLOUR TABLE visit 1: a steel table like hers, floured, same back edge height (y 990), her cupboards as soft shapes behind. One dough mound on the SPOT. On 'test' (13.85) small dough balls roll in from both sides leaving fine tracks in the flour while the camera climbs from low to straight above. On '93' (15.47) the last one stops: exactly 93 balls, each a little different, in loose curved rows. On 'memory' (17.61) a thumbprint sinks into each ball in one soft wave left to right, and a small warm light stays in every print. Rule of the film: a light in a thumbprint is one memory. The mound of the first frame is only 20 of the balls packed together.",
+   "sound": "many soft dough rolls in stereo, one last tick on '93'; thumbs into dough, low and soft, on 'memory'",
+   "music": "light pulse, plucked, curious",
+   "transition": "loaf becomes dough mound",
+   "captions": "top",
+   "join": {
+    "link": "match_shape",
+    "carries": "The loaf's outline: 1050 px wide, centre x 540, base y 1370, same warm key from the left; the dough mound has the same outline and the ribbon stands on its top."
+   }
+  },
+  {
+   "id": "s06",
+   "t0": 18.95,
+   "t1": 22.45,
+   "words": "Some were given a word. Some, a picture.",
+   "kind": "ours",
+   "see": "BEN'S BOARD (ours: same oak board, black behind, same key light). On the SPOT, where the loaf stands, a folded paper card; pressed in black ink: BREAD. One of the 93 balls, with its light, rests beside it and brightens on 'word' (20.42). On 'picture' (21.9-22.3) the card swings round on its standing edge and the back is a printed photo of Ben's loaf (a still of our clip). One object, one turn.",
+   "sound": "paper set on wood 19.1; card swing whip 21.9; tiny settle",
+   "music": "pulse continues, one instrument added per group",
+   "transition": "a ball rolls out of the top view and the camera comes down with it",
+   "captions": "top",
+   "join": {
+    "link": "through",
+    "carries": "We dive on ONE glowing ball at x 760, y 1300; it keeps that place and size while the flour around it falls into dark and becomes the oak board."
+   }
+  },
+  {
+   "id": "s07",
+   "t0": 22.45,
+   "t1": 25.45,
+   "words": "And some, only a smell.",
+   "kind": "augmented",
+   "see": "The same place, now the real loaf (ben_loaf 19.0-22.0, his hand resting). On 'only' (23.62) the light on bread and hand goes down until everything is black except the steam: a warm ribbon with flour specks, alone in the dark. On 'smell' (24.77) it curls towards us. The ball's light glows small at x 760.",
+   "sound": "the lamp fades and the room tone closes down; on 'smell' one close inhale",
+   "music": "pulse stops; a single held string",
+   "transition": "card photo turns into the bread it shows",
+   "captions": "top",
+   "join": {
+    "link": "match_shape",
+    "carries": "The loaf in the photo on the card and the real loaf: same outline, centre x 540, base y 1370; the card's paper edge dissolves outward in 5 frames."
+   },
+   "search": "done: /tmp/f70/ben_loaf.mp4 (Coverr) 19.0-22.0",
+   "fallback": "loaf 12.0-15.0"
+  },
+  {
+   "id": "s08",
+   "t0": 25.45,
+   "t1": 29.2,
+   "words": "And the smell people remembered more? / Not more.",
+   "kind": "real",
+   "see": "Out of the dark the ribbon lights Ben: ear, grey hair, glasses, eyes down (ben_face 17.3-21.05, mirrored). A small tilt in the source is kept. On 'Not more' (27.82) nothing happens on purpose: he just breathes. The ribbon leaves to the right, slightly down.",
+   "sound": "his room tone returns; a breath held on 'Not more', silence of .35 s before OLDER",
+   "music": "silence from 28.9",
+   "transition": "light returns on the ribbon",
+   "captions": "top",
+   "join": {
+    "link": "thread",
+    "carries": "The ribbon crosses the black frame from left to right at y 1100; when the light comes up it is at the same height, passing in front of his face, same speed."
+   },
+   "search": "done: /tmp/f70/ben_face.mp4 (Coverr) 17.3-21.05",
+   "fallback": "ben_face 4.0-7.75 (then s03 takes 17.3)"
+  },
+  {
+   "id": "s09",
+   "t0": 29.2,
+   "t1": 36.85,
+   "words": "OLDER. / Words and pictures mostly brought back their teens. Smells mostly brought back",
+   "kind": "ours",
+   "see": "FLOUR TABLE visit 2, one unbroken move. A long strip of rolled dough runs away from us up the frame: one life. Ages are pressed in like cookie stamps: 70 nearest, then 60, 50, 40, 30, 20, 10. On 'OLDER' (29.32) the camera launches forward low over the strip, back through the years. On 'Words' the BREAD card and on 'pictures' the photo card slide along with us; at 'teens' (34.00) they stop beside the stretch between 20 and 10 and most of their lit prints drop into it, two or three land elsewhere (mostly). On 'Smells' (34.38-35.73) the warm ribbon passes above the cards without stopping, over the stamped 10, and we follow it.",
+   "sound": "whoosh with weight on OLDER; each stamped number passes with a soft wooden tick; prints land like knuckles on dough",
+   "music": "launch: bass and pulse together, driving forward",
+   "transition": "his ribbon points the way and we follow it",
+   "captions": "top",
+   "join": {
+    "link": "match_motion",
+    "carries": "The ribbon leaves Ben's frame at x 900, y 1130 moving right and down; here it enters at that point and turns forward into depth, speed unbroken."
+   }
+  },
+  {
+   "id": "s10",
+   "t0": 36.85,
+   "t1": 39.05,
+   "words": "life before age TEN.",
+   "kind": "augmented",
+   "see": "The strip ends in real dough: her table, her hand patting it flat (gran_60 17.0-19.2, very close, low). Only here the light is golden. On 'TEN' (38.30) her fingers press and five small lights open in the prints they leave (ours, tracked to the dough).",
+   "sound": "her clock and room come back before the picture, at 36.5; finger pats in sync",
+   "music": "harmony resolves warmly on TEN",
+   "transition": "we fly past the 10 into her dough",
+   "captions": "top",
+   "join": {
+    "link": "through",
+    "carries": "The far end of the strip: a pale dough tongue at x 540, y 1200, growing; her real dough edge takes its place at the same size while the camera is still moving forward (6-frame blend under the ribbon)."
+   },
+   "search": "done: /tmp/f70/gran_60.mp4 (Coverr) 17.0-19.2",
+   "fallback": "gran_60 24.0-26.2"
+  },
+  {
+   "id": "s11",
+   "t0": 39.05,
+   "t1": 42.7,
+   "words": "And they'd thought about those memories less often.",
+   "kind": "ours",
+   "see": "FLOUR TABLE visit 2 continued: camera turns back from beyond the 10 and looks towards the teens. Beside the teens the flour is worn away by dozens of finger tracks, bare steel shining. On our side, before 10, the flour lies untouched, smooth as snow, with the lit prints in it. On 'less often' (41.46) one finger-wide track starts towards us and stops halfway.",
+   "sound": "soft finger drag in flour, stops on 'often'; big quiet",
+   "music": "thins to two notes",
+   "transition": "same table, reverse side",
+   "captions": "top",
+   "join": {
+    "link": "match_shape",
+    "carries": "Her five lit fingerprints: same arc, x 400-700, y 1200-1290; the hand has lifted away inside the last frames and the prints stay in place as the flour set takes over."
+   }
+  },
+  {
+   "id": "s12",
+   "t0": 42.7,
+   "t1": 44.35,
+   "words": "But why childhood?",
+   "kind": "real",
+   "see": "Ben close, facing right, mouth slightly open as if the question slipped out (ben_face 7.5-9.15). The ribbon hangs between his nose and the frame edge.",
+   "sound": "his room; a small breath",
+   "music": "rest",
+   "transition": "the stopped finger track points at him",
+   "captions": "top",
+   "join": {
+    "link": "thread",
+    "carries": "The half-finished track in the flour ends at x 560, y 1180; the ribbon in his shot starts at that point and rises to his nose."
+   },
+   "search": "done: /tmp/f70/ben_face.mp4 (Coverr) 7.5-9.15",
+   "fallback": "ben_face 9.2-10.8"
+  },
+  {
+   "id": "s13",
+   "t0": 44.35,
+   "t1": 48.5,
+   "words": "Another team had an idea. Maybe it's not about being a kid.",
+   "kind": "augmented",
+   "see": "Child height again, second visit: her glass jar shakes flour over the dough (gran_60 0.6-4.75), our big soft steel edge in front at y 1450. From 46.93 'not about being a kid' the lens rises smoothly from child height to adult height (edge sinks out of frame, table opens): same kitchen, but we are no longer small. The falling flour fills the lower frame with white.",
+   "sound": "flour patter from the jar, exact shakes; stool creak as we rise",
+   "music": "pulse returns, lighter, new idea",
+   "transition": "his breath out meets falling flour",
+   "captions": "top",
+   "join": {
+    "link": "thread",
+    "carries": "The ribbon's grains at x 560, y 900-1200 stop rising and start to fall: they are now the flour from her jar at the same x."
+   },
+   "search": "done: /tmp/f70/gran_60.mp4 (Coverr) 0.6-4.75",
+   "fallback": "gran_60 4.0-6.6 plus gran_47 28.0"
+  },
+  {
+   "id": "s14",
+   "t0": 48.5,
+   "t1": 51.75,
+   "words": "Maybe it's about being FIRST.",
+   "kind": "ours",
+   "see": "FLOUR TABLE visit 3: perfect untouched flour, low raking light, nothing else. One lit dough ball enters from the left and rolls across, cutting a deep clean groove; warm light runs along it. On 'FIRST' (50.28) it rests on the SPOT. A second ball follows in the same groove and leaves no new mark. This is the picture of the idea and we use it again inside the brain.",
+   "sound": "ball through flour, dry and close; stop on FIRST; the second ball almost silent",
+   "music": "one low note held under FIRST",
+   "transition": "flour settles",
+   "captions": "top",
+   "join": {
+    "link": "match_shape",
+    "carries": "White fallen flour covers y 1000-1920 at the end of the pour; here the same white field, same light from the left, first frame identical in brightness."
+   }
+  },
+  {
+   "id": "s15",
+   "t0": 51.75,
+   "t1": 53.1,
+   "words": "First at what?",
+   "kind": "real",
+   "see": "Ben, a touch wider (ben_face 9.2-10.55), glasses and nose, ribbon still.",
+   "sound": "his room, almost whisper-close",
+   "music": "held note continues",
+   "transition": "his question lands on the ball",
+   "captions": "top",
+   "join": {
+    "link": "eyeline",
+    "carries": "The ball rests at x 640, y 1270; his nose is on that point and he looks down along the same diagonal."
+   },
+   "search": "done: /tmp/f70/ben_face.mp4 (Coverr) 9.2-10.55",
+   "fallback": "ben_loaf 8.0-9.35"
+  },
+  {
+   "id": "s16",
+   "t0": 53.1,
+   "t1": 59.45,
+   "words": "Picture a chair that smells like lemon. Later, the same chair smells like fish.",
+   "kind": "ours",
+   "see": "FLOUR TABLE visit 4, a hand-high world: one small plain wooden chair stands on the SPOT in the flour. On 'chair' (54.19) it is alone. On 'lemon' (55.76) the camera, sliding in a slow arc to the right, uncovers a cut lemon beside it; a GOLD ribbon goes from the lemon into the wood of the seat and the seat edge glows gold. On 'Later' the arc goes on behind the chair, the chair back crosses the lens and hides the change of side; on 'fish' (58.82) a small silver fish on brown paper is uncovered on the other side; a PALE SILVER ribbon goes into the same seat. Gold = first, silver = second, for the rest of the film. The chair never leaves the frame.",
+   "sound": "wood set on steel 54.1; a small juicy squeeze on lemon; wet paper on fish; the arc as soft air",
+   "music": "clock-like pluck, playful; a wry half-step on 'fish'",
+   "transition": "the ball gives its place to the chair",
+   "captions": "top",
+   "join": {
+    "link": "match_shape",
+    "carries": "The SPOT x 540-640, y 1270: his nostril and the ribbon's root in one frame, the chair seat with the same ribbon above it in the next."
+   }
+  },
+  {
+   "id": "s17",
+   "t0": 59.45,
+   "t1": 62.2,
+   "words": "People learned pairs like that.",
+   "kind": "augmented",
+   "see": "Same chair, now one of three things in a row in the foreground: chair, white cup, small bottle (ours), each with a gold and a silver ribbon crossing above. Behind them, out of focus, her real hands work the dough (gran_47 41.0-43.75): the experiment lives on her table. On 'pairs' (60.95) the ribbons reach each object, gold first.",
+   "sound": "three small set-downs; her hands softly behind",
+   "music": "pluck repeats three times",
+   "transition": "camera pulls back from the chair",
+   "captions": "top",
+   "join": {
+    "link": "same_scene",
+    "carries": "The chair stays at x 540, y 1270 and same size for the first 8 frames, then the pull back shows its neighbours and her kitchen."
+   },
+   "search": "done: /tmp/f70/gran_47.mp4 (Coverr) 41.0-43.75",
+   "fallback": "gran_60 20.0-22.75"
+  },
+  {
+   "id": "s18",
+   "t0": 62.2,
+   "t1": 64.4,
+   "words": "A week later, scientists",
+   "kind": "ours",
+   "see": "FLOUR TABLE visit 4 continued: beside the chair, seven strokes appear in the flour one after another as if by a finger, 62.45-63.6; fine flour has settled on the seat. At 64.1 the MINT scan line enters from the left.",
+   "sound": "seven finger strokes in flour, even, not a rattle; the scan hum begins 64.1",
+   "music": "seven plucks, then nothing",
+   "transition": "focus moves from hands to chair",
+   "captions": "top",
+   "join": {
+    "link": "same_scene",
+    "carries": "Chair at x 540, y 1270 unchanged; the background only falls into soft dark."
+   }
+  },
+  {
+   "id": "s19",
+   "t0": 64.4,
+   "t1": 65.95,
+   "words": "scanned their brains.",
+   "kind": "augmented",
+   "see": "The line goes on across Ben (ben_face 13.5-15.05, the steadiest take: hair, temple, glasses). Behind it his real head shows as X-ray: skull line of temple and, inside, folds of light (own brain from engine/flesh, placed by hand-made track, cropped by the frame like his head). On 'brains' (65.22) the folds are fully seen. He stands for anyone: he was not in the study.",
+   "sound": "scan sweep, low hum, small glassy shimmer on 'brains'",
+   "music": "rising pad",
+   "transition": "one scan line, two pictures",
+   "captions": "top",
+   "join": {
+    "link": "match_motion",
+    "carries": "The vertical mint line: x 170 at the cut and moving right at 620 px/s in both shots, same thickness."
+   },
+   "search": "done: /tmp/f70/ben_face.mp4 (Coverr) 13.5-15.05",
+   "fallback": "ben_face 15.0-16.5"
+  },
+  {
+   "id": "s20",
+   "t0": 65.95,
+   "t1": 71.1,
+   "words": "This is Stories X-Ray, where we look inside a memory.",
+   "kind": "augmented",
+   "see": "We go in through his temple and it is her kitchen: her two hands pressing dough (gran_47 0.0-5.15), low in the frame, y > 1000, edges dissolving in soft light: a memory seen from inside. BRAND STING sting_C on top, 66.0-70.0, name over the dim cupboards, hands alive below. After the X leaves, on 'inside' (69.64) the mint line crosses her hands and their X-ray twin follows it: we look inside the memory.",
+   "sound": "sting sound; under it her room, dough pats; scan hum again on 'inside'",
+   "music": "sting chord sits in the key of the film",
+   "transition": "push into the folds of light",
+   "captions": "bottom, y 1470 max, rest of the sentence only",
+   "join": {
+    "link": "through",
+    "carries": "Push towards the brightest fold at x 640, y 700; her cupboards' window glint opens from that point, and the camera keeps pushing forward."
+   },
+   "search": "done: /tmp/f70/gran_47.mp4 (Coverr) 0.0-5.15",
+   "fallback": "gran_47 5.2-10.3"
+  },
+  {
+   "id": "s21",
+   "t0": 71.1,
+   "t1": 78.4,
+   "words": "The first smell lit up a memory area in its own way. Even if they remembered both smells.",
+   "kind": "ours",
+   "see": "BRAIN: dark, folds made of fine glowing threads, near and huge, like a landscape. The GOLD ribbon enters from the left; on 'lit up' (72.71) it reaches a small area deep in the middle and cuts a glowing groove with its own branching pattern, like the ball in the flour. On 'its own way' hold and look. On 'Even if' (75.01-76.0) the SILVER ribbon arrives by the same path: it glows too, a plain even glow beside it, and the gold pattern stays distinct. On 'both smells' (77.02) a tiny chair-shaped reflection with a gold and a silver ribbon shows in the foreground glass of threads: both are still remembered. No labels, no arrows, no size or strength claim.",
+   "sound": "electric silk; a low bloom on 'lit up'; a second, plainer tone for silver",
+   "music": "the full theme for the first time, without drums, room for the voice",
+   "transition": "bones of light become threads of light",
+   "captions": "top",
+   "join": {
+    "link": "match_shape",
+    "carries": "The X-ray lines of her fingers, fanning from x 540, y 1250 up to the left; the brain's nearest bundle of threads has the same fan at the same place, both mint-white, 8-frame blend."
+   }
+  },
+  {
+   "id": "s22",
+   "t0": 78.4,
+   "t1": 79.95,
+   "words": "And with sounds?",
+   "kind": "real",
+   "see": "Ben, ear and glasses in frame (ben_face 15.2-16.75, crop with the EAR on the SPOT side). His ear is the subject.",
+   "sound": "everything stops but the room; we hear what he hears",
+   "music": "rest",
+   "transition": "out of the head by the ear",
+   "captions": "top",
+   "join": {
+    "link": "through",
+    "carries": "The dark centre of the pattern at x 420, y 640 shrinks as we pull back and becomes the dark of his ear at that point."
+   },
+   "search": "done: /tmp/f70/ben_face.mp4 (Coverr) 15.2-16.75",
+   "fallback": "ben_face 1.6-3.0"
+  },
+  {
+   "id": "s23",
+   "t0": 79.95,
+   "t1": 84.85,
+   "words": "They tried that. With sounds, being first didn't do it.",
+   "kind": "ours",
+   "see": "FLOUR TABLE visit 5: the same chair, a small brass bell beside it. On 'sounds' (81.88) the bell rings: the flour jumps in one round ripple around the chair and settles. On 'first' (83.25) it rings again: exactly the same ripple. On 'didn't do it' (83.78) the two marks lie there, identical: neither stands out. No gold, no groove.",
+   "sound": "small bell, clean, twice, identical; flour shiver after each",
+   "music": "bell notes are the music",
+   "transition": "ear to bell",
+   "captions": "top",
+   "join": {
+    "link": "eyeline",
+    "carries": "His ear at x 420, y 640 and the bell at the same point, same size; what he hears is what we see."
+   }
+  },
+  {
+   "id": "s24",
+   "t0": 84.85,
+   "t1": 88.7,
+   "words": "So I've smelled bread a thousand times. But grandma's was first.",
+   "kind": "augmented",
+   "see": "Ben's loaf on the board (ben_loaf 12.4-16.25). The camera slides over it and behind it in the dark stands another, and another: rows of the same real loaf (cut-outs from different frames, sizes and turns, softer and darker with distance), each with a faint ribbon. We pass faster and faster. On 'grandma's' (87.33) they end, and far away one golden light: her dough under her hand (gran_60 13.0-16.8). On 'first' (88.06) we are almost there and only this ribbon is gold.",
+   "sound": "crust crackle multiplied then fading; her clock from 87.0",
+   "music": "theme forward, same drive as the ages",
+   "transition": "bell's ripple closes on the bread",
+   "captions": "top",
+   "join": {
+    "link": "match_shape",
+    "carries": "The ripple oval in flour, 1050 px wide round x 540, y 1270; the loaf's outline fills that same oval, ribbon rising from its middle."
+   },
+   "search": "done: /tmp/f70/ben_loaf.mp4 (Coverr) 12.4-16.25 + done: /tmp/f70/gran_60.mp4 (Coverr) 13.0-16.8",
+   "fallback": "single loaf, rack focus to her dough"
+  },
+  {
+   "id": "s25",
+   "t0": 88.7,
+   "t1": 92.3,
+   "words": "That may be why it's her kitchen you see.",
+   "kind": "real",
+   "see": "Her kitchen, full light, no effects: she folds the dough over itself, rings and watch near the lens (gran_47 16.6-20.2).",
+   "sound": "dough stretch and fold in sync; her room open and wide",
+   "music": "theme opens, strings",
+   "transition": "arrival",
+   "captions": "top",
+   "join": {
+    "link": "through",
+    "carries": "The small golden scene grows from x 560, y 980 until it is the whole frame; her hand is already moving to the right and goes on."
+   },
+   "search": "done: /tmp/f70/gran_47.mp4 (Coverr) 16.6-20.2",
+   "fallback": "gran_60 28.0-31.6"
+  },
+  {
+   "id": "s26",
+   "t0": 92.3,
+   "t1": 94.6,
+   "words": "Not last week's bakery.",
+   "kind": "augmented",
+   "see": "The nearest loaf of the row, close (ben_loaf 5.0-7.3, knife just touching). On 'last week's' (92.45-93.1) its ribbon thins to nothing; on 'bakery' (93.17) the light on the loaf goes out softly, .6 s, and only a little flour glitters on the board.",
+   "sound": "her room cut off with the picture; knife on crust, then nothing",
+   "music": "stops dry on the cut",
+   "transition": "deliberate break: warm room to dark board",
+   "captions": "top",
+   "join": {
+    "link": "contrast",
+    "carries": "On purpose, the only hard break: gold kitchen against cold dark loaf. Only the position stays: dough and loaf both on x 540, y 1270."
+   },
+   "search": "done: /tmp/f70/ben_loaf.mp4 (Coverr) 5.0-7.3",
+   "fallback": "ben_loaf 17.0-19.0"
+  },
+  {
+   "id": "s27",
+   "t0": 94.6,
+   "t1": 97.65,
+   "words": "Is it a perfect memory? Maybe not.",
+   "kind": "ours",
+   "see": "FLOUR TABLE visit 6: from the dark, light comes up on her HANDPRINT pressed in flour: palm, rings as two small dents. On 'Maybe not' (95.85-97.2) a breath of air crosses: two fingertips blur, one edge fills in. The print is still hers, not complete. The camera comes down from above to table height.",
+   "sound": "soft wind over flour, grains",
+   "music": "one uncertain note",
+   "transition": "light rises on flour",
+   "captions": "top",
+   "join": {
+    "link": "light",
+    "carries": "The last glitter of flour on the black board at x 480-620, y 1250; it is the first thing lit here, rim of the print at the same point."
+   }
+  },
+  {
+   "id": "s28",
+   "t0": 97.65,
+   "t1": 101.65,
+   "words": "But with a smell, people felt more like they were back there.",
+   "kind": "real",
+   "see": "Her real hand lies on the dough exactly where the print was (gran_47 11.4-15.4): weight, skin, rings, warm light, clear room. Nothing added but the ribbon. On 'back there' (100.73) she lifts the corner of the dough.",
+   "sound": "skin on dough, close; clock",
+   "music": "theme, simplest and warmest version",
+   "transition": "print becomes hand",
+   "captions": "top",
+   "join": {
+    "link": "match_shape",
+    "carries": "Print and hand: same left hand, fingers pointing left, knuckles at x 600, y 1230, same scale; 10-frame dissolve while the camera is already at table height."
+   },
+   "search": "done: /tmp/f70/gran_47.mp4 (Coverr) 11.4-15.4",
+   "fallback": "gran_60 8.0-12.0 except the part used in s01"
+  },
+  {
+   "id": "s29",
+   "t0": 101.65,
+   "t1": 103.85,
+   "words": "I'd give anything to be back there.",
+   "kind": "real",
+   "see": "Ben, closest framing, eyes down, breathing out (ben_face 10.55-12.75). The ribbon breaks up in his breath. The longest quiet in the film.",
+   "sound": "only breath and fridge hum",
+   "music": "music out",
+   "transition": "from her hand to him",
+   "captions": "top",
+   "join": {
+    "link": "eyeline",
+    "carries": "Her knuckles at x 600, y 1230; his nose and mouth on that point; the gold light of her room stays on his cheek for half a second and fades."
+   },
+   "search": "done: /tmp/f70/ben_face.mp4 (Coverr) 10.55-12.75",
+   "fallback": "ben_face 19.0-21.2"
+  },
+  {
+   "id": "s30",
+   "t0": 103.85,
+   "t1": 108.55,
+   "words": "Then remember this, next time you cook with a kid around.",
+   "kind": "augmented",
+   "see": "Child height for the third time, but this is BEN'S table now: thick oak edge (ours) huge in front, dark kitchen, his big hands and the loaf above (ben_loaf 0.0-4.7). At 106.6 the wooden chair of the experiment, full size now, slides in from the left against the table (ours, no person, no hands). On 'kid around' (107.63) we climb: the lens rises over the edge in the same two pushes as in s02 and the loaf stands before us like a hill.",
+   "sound": "chair legs scrape on floor tiles 106.6; two wooden creaks; knife on crust",
+   "music": "theme restarts from its first note, on the lower string",
+   "transition": "down from his face to under his table",
+   "captions": "top",
+   "join": {
+    "link": "match_motion",
+    "carries": "His face sinks out by a slow tilt down at x 540; the tilt goes on down past the oak edge at the same speed until we are below it."
+   },
+   "search": "done: /tmp/f70/ben_loaf.mp4 (Coverr) 0.0-4.7",
+   "fallback": "ben_loaf 15.0-19.0"
+  },
+  {
+   "id": "s31",
+   "t0": 108.55,
+   "t1": 111.45,
+   "words": "You might be making their first.",
+   "kind": "real",
+   "see": "From that height, close: his hands and knife cut the loaf (ben_loaf 8.2-11.1), enormous, crumbs, his thumb pressing the crust. On 'first' (110.31) steam comes out of the cut: it is GOLD.",
+   "sound": "saw strokes in sync; crust breaks on 'first'",
+   "music": "one bar, rising",
+   "transition": "same table, closer",
+   "captions": "top",
+   "join": {
+    "link": "same_scene",
+    "carries": "Loaf and his ringed hand stay on the same spot (x 540, y 1270; hand at x 820, y 800); only the size changes, cut on the knife stroke."
+   },
+   "search": "done: /tmp/f70/ben_loaf.mp4 (Coverr) 8.2-11.1",
+   "fallback": "ben_loaf 5.0-7.9 (then s26 takes 17.0)"
+  },
+  {
+   "id": "s32",
+   "t0": 111.45,
+   "t1": 115.1,
+   "words": "And one day, one smell could bring that kid right",
+   "kind": "augmented",
+   "see": "His two hands go round the loaf and lift it towards us (ben_loaf 26.0-29.65); as it tilts the dark cut opens to the lens. On 'one smell' (112.37) the gold ribbon pours out of the cut to us; on 'right' (114.38) the cut is centre frame, warm inside.",
+   "sound": "hands on crust, lift; long inhale starting 113.6, the inhale of second 0",
+   "music": "theme climbs and does not land",
+   "transition": "knife out, hands in",
+   "captions": "top",
+   "join": {
+    "link": "same_scene",
+    "carries": "Loaf on the SPOT, same size; the gold steam from the cut goes on without a break."
+   },
+   "search": "done: /tmp/f70/ben_loaf.mp4 (Coverr) 26.0-29.65",
+   "fallback": "ben_loaf 25.0-28.6 with our steam"
+  },
+  {
+   "id": "s33",
+   "t0": 115.1,
+   "t1": 116.669,
+   "words": "back to you.",
+   "kind": "augmented",
+   "see": "Through the cut and its steam: her table, giant again, from below; her hand comes in from the right and goes down to the dough (gran_60 7.12-8.69), Ben's corner top left still covered by gold steam that is clearing. The last frame is the frame just before frame 0: her hand touches at 0.00 and the small grey-haired man is there. The film starts again.",
+   "sound": "her clock; the inhale ends; the pat falls on frame 0",
+   "music": "last chord is the first note",
+   "transition": "into the bread and into the first picture",
+   "captions": "bottom, y 1330-1470",
+   "join": {
+    "link": "through",
+    "carries": "The dark cut at x 560, y 1000 with steam pouring left; her sleeve and hand enter through that darkness, steam keeps drifting left and up to the place of Ben's nose in frame 0."
+   },
+   "search": "done: /tmp/f70/gran_60.mp4 (Coverr) 7.12-8.69",
+   "fallback": "hold s32 and dissolve through steam to frame 0"
+  }
+ ],
+ "cut_rhythm": "33 pictures in 116.7 s, average 3.5 s, but only six scenes: most cuts keep the table and the SPOT. Real person or her hands on screen at least every 7.7 s. Sound of the next place enters 4 to 8 frames early.",
+ "mix": {
+  "real": 20.6,
+  "augmented": 37.2,
+  "ours": 42.2
+ },
+ "attacks": [
+  {
+   "problem": "Frame 0 reads as Ben kneading, or as his head on her body.",
+   "fix": "Tested with stills: his takes are mirrored, he stays in the top left corner touching two edges, only ONE arm of hers enters from the right, no apron touches his neck. Her hand is larger than his head."
+  },
+  {
+   "problem": "29-42 s is the test: numbers on a table, a bored viewer leaves.",
+   "fix": "It is one fast flight back through the ages behind the ribbon, with her real hands as the arrival at 36.85, not a chart. Longest stretch without a real person is 7.65 s."
+  },
+  {
+   "problem": "The chair, lemon and fish may look like a toy advert or a different film.",
+   "fix": "Same table, same flour, same light, same SPOT; her hands work behind it in s17, and the chair returns in s23 and, full size, at Ben's table in s30, where it finally means something."
+  },
+  {
+   "problem": "The own flour table is visited more than 3 times (older rule).",
+   "fix": "It is the spine place, which the newest rule asks for. Each visit has another scale, object and camera path, and marks left in the flour never reset inside a visit."
+  },
+  {
+   "problem": "Pictures that say more than the papers: equal groups, everybody before ten, brighter brain, silence leaves nothing.",
+   "fix": "Groups are never counted; two or three prints land outside the main stretch (mostly); gold is a different pattern, not a stronger one; both ripples stay visible and identical; seven strokes say a week; Ben is never shown in a scanner; bread cues are an illustration, so the narration never says the study used bread."
+  },
+  {
+   "problem": "Eight close shots of a man looking down can feel like the same shot.",
+   "fix": "Every return has another subject: nose (s03), hair and temple (s08), mouth (s12), glasses (s15), head X-rayed (s19), ear (s22), breath (s29). No source second repeats, and each is 1.4 to 3.8 s."
+  },
+  {
+   "problem": "Ribbon everywhere becomes a cheap overlay.",
+   "fix": "It has a source and a goal in every shot, passes behind and in front of things, is thin (20-60 px), and is absent in s14, s23, s26 end and s27. Those absences mean something."
+  },
+  {
+   "problem": "Face X-ray may fail: the head is cropped and in full profile, so automatic landmarks may not hold.",
+   "fix": "s19 lasts 1.55 s on the steadiest seconds, with a hand-made 2D track and only temple bone and folds. If it is not perfect, only the folds glow inside the hair line, no bones."
+  },
+  {
+   "problem": "1080p source cropped to 9:16 can look soft next to clean renders.",
+   "fix": "Loaf shots are scaled DOWN; faces stay at crop 608 or wider; own sets get the same grain, shallow focus and slight softness. Frame 0 uses her hand at 1.6x and Ben at .42x."
+  },
+  {
+   "problem": "'A kid' in the picture would break the no-child rule.",
+   "fix": "Child = height of the lens and an empty chair. Nobody sits on it."
+  }
+ ],
+ "corrections_made": [
+  "Dropped the stove and both basket/score takes (a third kitchen and other-looking hands)",
+  "Moved the cut before the sting to 65.95 so the sting lies over one live shot",
+  "Reduced hard breaks from 3 to 1",
+  "Replaced a bar comparison for 'not more' by silence on Ben, because the source of the script gives no amount to draw",
+  "The thousand loaves are the real loaf, not a new own set"
+ ],
+ "directed_by": "independent agent"
+}
