@@ -1,26 +1,26 @@
 {
  "candidates": [
   {
-   "frame0": "her real face looking up, mouth open, behind the calendar tower that is emptying itself",
-   "contradiction_seen": "empty months, but she does not seem to look at them; reads as a pretty clip",
-   "score": 5.0
-  },
-  {
-   "frame0": "the calendar alone: only DEC is shut, every other month open and empty",
-   "contradiction_seen": "the year is gone; clear, but there is nobody in it",
-   "score": 6.0
-  },
-  {
-   "frame0": "her head as a glowing X-ray skull beside the emptying calendar",
+   "frame0": "her head as a glowing X-ray skull beside an emptying calendar",
    "contradiction_seen": "a skull watching a year empty itself",
    "score": 6.0
+  },
+  {
+   "frame0": "a small cabinet of month doors set in her hair, brain inside",
+   "contradiction_seen": "odd, but small and in a corner",
+   "score": 6.65
+  },
+  {
+   "frame0": "the whole top of her head is a wooden calendar, doors banging open on her glowing brain",
+   "contradiction_seen": "her year is running out of her head",
+   "score": 7.0
   }
  ],
  "chosen": 2,
  "strongest_later_shot": {
-  "shot": "s08: scan of her head, the brain lights up",
-  "score": 6.5
+  "shot": "s08: mint line turns her head into skull and brain",
+  "score": 7.0
  },
- "scored_by": "fifth independent reviewer, on the final film with the new first line (25/12/2026), stills, no sound; earlier rounds gave 5, 6, 6 and 6.5",
- "why": "NOT PASSED. The skull reads at once but is gone at 0.9 s, she looks away from the calendar and only two doors open between 1 and 2.5 s. Proposed next opening: her shocked face looking AT the calendar, twelve doors slam open in under a second, JAN to DEC, last bang on 'December?', and the X-ray saved for that hit."
+ "scored_by": "independent viewers on 25/12/2026 (stills, no sound): 7 on the final file; the cut before got 7 and 7.2; earlier openings 5, 6, 6, 6.5, 6",
+ "why": "Best of nine tests, but NOT PASSED: the rule asks for 9 and for beating every later shot; it ties with s08."
 }

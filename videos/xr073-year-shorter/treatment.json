@@ -37,10 +37,10 @@
   ]
  },
  "opening": {
-  "picture": "Her head as a glowing X-ray, skull and brain, beside our calendar tower that is emptying itself; the mint line uncovers her shocked face.",
+  "picture": "The top of her head is a wooden calendar: little month doors bang open and her brain glows behind them while she gasps.",
   "first_words": "Wait. Wasn't it JUST December?",
   "music": "Tight music-box ostinato over a low string, tension present on frame 0",
-  "effect": "A wooden clack on frame 0, the scan leaving her face, the loudest clack on JUST at 1.13 s",
+  "effect": "A wooden clack on frame 0, one bang per month, the heaviest on December at 1.55 s, then twelve doors slam in half a second",
   "together": "Her face says yesterday, the doors say a year: picture and words contradict each other, and every clack is both the music's beat and a month going by.",
   "next_2_seconds": "At 2.55 s we jump to the tower: the last six months slam open and stop on 'year', leaving twelve black openings. The question grows from 'this box' to 'where did the year go'.",
   "takes_compared": [
@@ -243,7 +243,7 @@
    "t1": 2.55,
    "words": "Wait. Wasn't it JUST December?",
    "kind": "augmented",
-   "see": "Mom behind our table, eyes wide, mouth open, a box of gold baubles arriving in her hands. Frame 0: her head is an X-ray, skull and brain glowing, beside our walnut calendar tower: JAN to JUN hang open and empty, JUL to SEP are flying open. The mint line sweeps left and uncovers her shocked face; OCT bangs open on JUST, NOV on December. Only DEC is left.",
+   "see": "Mom, mouth open: the top of her head IS a walnut calendar with twelve little doors, and her brain glows behind them. JAN to AUG hang open on frame 0; SEP, OCT, NOV bang open; DEC lands on her word December; then the whole year slams shut from JAN to DEC.",
    "sound": "Frame 0: wooden door clack plus the rattle of baubles in plastic; clacks climb in pitch with the doors; low room tone",
    "music": "Starts on frame 0: tight plucked music-box ostinato over a low held string, already tense",
    "transition": "opens cold, already moving",
@@ -252,13 +252,13 @@
    "bank_area": 0.63,
    "clip": {
     "page": "https://coverr.co/videos/mom-talks-about-christmas-decorations-x8mgsmyu7t",
-    "in": 2.5,
-    "out": 5.05,
-    "crop": "x 220-1180 table frame"
+    "in": 0.08,
+    "out": 2.63,
+    "crop": "x 120-932, wall extended above"
    },
    "search": "surprised woman holding box of christmas ornaments",
    "fallback": "woman reacting while unpacking christmas decorations",
-   "earns_place": "A real, unposed shock with the real box in her hands; no animation of ours can give that face. Our tower stands on the table in front of her, in her light."
+   "earns_place": "A real, unposed shock; no animation of ours can give that face, and the calendar grows out of her own hair."
   },
   {
    "id": "s02",
@@ -266,7 +266,7 @@
    "t1": 4.6,
    "words": "That was a whole year ago.",
    "kind": "ours",
-   "see": "Close on the same tower, same table, same warm bokeh behind. The last six month doors fly open bottom to top, a tiny paper trace of the season flips out behind each (snow, blossom, sun, leaf) and falls dark. On 'year' (3.66) the top door hits its stop. All twelve hang open on black; the whole run, from frame 0, is a wave with no pause.",
+   "see": "The same twelve doors on our calendar tower: they burst open from JAN up to DEC, the last one on the word year. Nothing behind any of them.",
    "sound": "Six accelerating clacks, then on 'year' one deeper wooden stop and a creak",
    "music": "Ostinato climbs with the doors and hangs on an unresolved note at 'ago'",
    "transition": "cut on the seventh door as it swings",
@@ -283,54 +283,45 @@
    "t0": 4.6,
    "t1": 6.65,
    "words": "No way. Where did it go?",
-   "kind": "real",
-   "see": "Full-height close-up of mom, same take: chin up, mouth open, a gold bauble rising in her hand; on 'Where' (5.44) her hand stops in the air. Crop keeps the TV screen out on the left and the child's sleeve out on the right.",
+   "kind": "ours",
+   "see": "The calendar is picked up, tipped and shaken like a money box: the twelve doors flap, and on 'go' a single paper star falls out.",
    "sound": "Room tone, sleeve rustle, tinsel bauble crunch",
    "music": "Music thins to two plucked notes",
    "transition": "cut on the last door stop to her face",
    "role": "opens_question",
    "because": "The year is open and empty; she asks the question the film must answer.",
-   "bank_area": 1.0,
+   "bank_area": 0,
    "join": {
     "link": "eyeline",
     "carries": "her stare meets the open tower of the shot before"
-   },
-   "clip": {
-    "page": "https://coverr.co/videos/mom-talks-about-christmas-decorations-x8mgsmyu7t",
-    "in": 0.3,
-    "out": 2.35,
-    "crop": "x 300-907 full height"
-   },
-   "search": "woman surprised face holding ornament close up",
-   "fallback": "woman looking up confused at home",
-   "earns_place": "Her disbelief is the viewer's own; same person and minute as the opening, one size closer."
+   }
   },
   {
    "id": "s04",
    "t0": 6.65,
    "t1": 10.7,
    "words": "You're not alone. People of every age say time flies.",
-   "kind": "real",
-   "see": "Same house by the tree. Start on dad in profile, arms stretched to the branches; our reframe glides along his arms, across the tree lights, to the boy and then mom holding him (arrives by 'age', 8.97). One take; the glide is eased, 4 s. Dad's shirt print stays turned away from us.",
+   "kind": "augmented",
+   "see": "The whole family laughing, dad, mom, two boys: a small calendar of doors sits on every head. The doors begin to beat like wings, one head after another, and on 'flies' all four calendars take off.",
    "sound": "Pine needles brushed, soft family murmur, tiny wire of lights",
    "music": "Ostinato returns, warmer",
    "transition": "cut on her raised hand to his raised arms",
    "role": "shows_proof",
    "because": "'Where did it go?' was not only hers: the same feeling runs along the whole family line.",
-   "bank_area": 1.0,
+   "bank_area": 0.63,
    "join": {
     "link": "match_motion",
     "carries": "a lifted hand becomes lifted arms, moving to the right"
    },
    "clip": {
-    "page": "https://coverr.co/videos/mom-lifts-son-so-he-can-decorate-tree-83fsdo5fzg",
-    "in": 4.5,
-    "out": 8.55,
-    "crop": "607 wide, x pans 80 to 1010, eased"
+    "page": "https://coverr.co/videos/family-takes-a-selfie-near-christmas-tree-trqezma3de",
+    "in": 9.3,
+    "out": 13.35,
+    "crop": "x 985-1612 full height"
    },
    "search": "family decorating christmas tree side view",
    "fallback": "parents and child decorate tree together",
-   "earns_place": "Real people of different ages in one single gesture; the glide joins them without a cut."
+   "earns_place": "Four real ages laughing in one frame; the feeling belongs to all of them, and each head carries its own year."
   },
   {
    "id": "s05",
@@ -338,7 +329,7 @@
    "t1": 17.0,
    "words": "But ask about the last TEN years. The older you are, the faster they seem to have gone.",
    "kind": "ours",
-   "see": "A walnut shelf with ten closed towers, numbered 10 to 1 years ago. A gust opens them all from 10 to 1, unhurried; they shut; then the same gust runs in half the time and leaves them rocking.",
+   "see": "Ten towers on a shelf, numbered 10 to 1. A brass plate reads YOUR LAST 10 YEARS / AT AGE 20: a calm gust opens them. Close: the plate turns over, AT AGE 70. The same ten towers open in a third of the time.",
    "sound": "A long wooden ripple from far to near, then the same ripple twice as fast; the last tower rocks on the wood",
    "music": "Two swells, the second shorter and higher; cut to a held string on 'gone'",
    "transition": "the reframe continues to the right and lands on the row",
@@ -355,14 +346,14 @@
    "t0": 17.0,
    "t1": 19.9,
    "words": "Okay. But why?",
-   "kind": "real",
-   "see": "Mom again, close: eyes to the side, a breath, lips part; on 'why' (18.66) she tips her head and her eyes go down to the box. Cut before the forehead leaves the frame.",
+   "kind": "augmented",
+   "see": "Her head is the calendar again, every door shut and rattling; on 'why' the middle doors give way and the rest follow: her brain, alive.",
    "sound": "Everything drops to room tone; one bauble rolls inside the box",
    "music": "Silence under 'why', only the held string",
    "transition": "cut on the rocking tower settling",
    "role": "opens_question",
    "because": "The older-faster pattern is on the table and nobody has explained it: she stops us.",
-   "bank_area": 1.0,
+   "bank_area": 0.63,
    "join": {
     "link": "eyeline",
     "carries": "the tower stands where her eyes go"
@@ -371,11 +362,11 @@
     "page": "https://coverr.co/videos/mom-talks-about-christmas-decorations-x8mgsmyu7t",
     "in": 5.05,
     "out": 7.95,
-    "crop": "x 340-947 full height"
+    "crop": "x 112-1012, wall extended above"
    },
    "search": "woman thinking looking aside close up",
    "fallback": "doubtful woman face home",
-   "earns_place": "The real thinking pause of the same woman; stillness after the ripples makes the question land."
+   "earns_place": "Her real doubt, eyes searching: only a face can ask why."
   },
   {
    "id": "s07",
@@ -383,7 +374,7 @@
    "t1": 23.3,
    "words": "Nobody knows for sure. But there's a new clue.",
    "kind": "ours",
-   "see": "One closed tower on the table, warm lights off behind it. 'Nobody knows': dark, a door handle trembles and stays shut. On 'clue' (22.69) the mint line crosses the front from bottom to top and the walnut turns translucent like an X-ray: hinges, thin dividers, and low inside, one pale round glow waiting. We do not see yet what it is.",
+   "see": "One closed tower with a big brass question mark on its doors. On 'clue' the mint line rises and turns wood and question mark into light.",
    "sound": "A handle rattles once; on 'clue' the mint scan sweep, glassy",
    "music": "One low note, then a first shimmer on 'clue'",
    "transition": "her glance goes down, the tower is there",
@@ -446,7 +437,7 @@
    "t1": 35.2,
    "words": "Picture those eight minutes as a rising moon.",
    "kind": "ours",
-   "see": "Push into one TV: the paper moon keeps rising, passes the screen's edge on 'rising' (34.01) and continues, at the same speed, inside a tall translucent tower standing behind it. X-ray view: one uninterrupted paper night from bottom to top, one moon, thin dividers that only cross in front of it. A tiny film perforation strip on the tower's inner wall ends exactly at the top: bottom is minute zero, top is minute eight.",
+   "see": "The paper moon climbs out of the TV into a glass tower; a ruler of light appears beside it, 0 to 8 min: its climb IS the eight minutes.",
    "sound": "Flicker of the TV fades into quiet night air; a soft bowed tone tied to the moon",
    "music": "The moon theme is born: one long rising line",
    "transition": "through the TV screen into the tower",
@@ -482,7 +473,7 @@
    "t1": 47.95,
    "words": "On average, younger brains opened more doors. Older brains opened fewer. And each one stayed open longer.",
    "kind": "ours",
-   "see": "THE RACE. Locked view with two close-ups: on \"more doors\" the small doors of the left, on \"stayed open longer\" one tall door of the right. Two towers of equal height, brass plates YOUNGER ADULTS and OLDER ADULTS. Two moons climb level. Left nine short doors, right five taller ones: each opens as its moon arrives and drops almost shut when the moon has left.",
+   "see": "THE RACE. Locked view with two close-ups: on \"more doors\" the small doors of the left, on \"stayed open longer\" one tall door of the right. Two towers of equal height, brass plates YOUNGER ADULTS and OLDER ADULTS. Two moons climb level. Left nine short doors, right five taller ones.",
    "sound": "Doors are the only percussion: dense in the left ear, sparse in the right; the moon tone is one and the same for both",
    "music": "Everything drops out except the moon tone and the doors",
    "transition": "the tower splits off a twin on a 0.3 s sideways slide, then the frame locks",
@@ -572,7 +563,7 @@
    "t1": 62.2,
    "words": "Now stretch that over a year. With fewer doors,",
    "kind": "ours",
-   "see": "One tower grows while its moon climbs. Every small door swings shut; one mint line rises and turns nine small doors into five tall ones; the tall door at the moon opens.",
+   "see": "One tower grows while JAN to DEC write themselves along its post. The small doors swing shut; one mint line rises and turns nine small doors into five tall ones; the tall door at the moon opens.",
    "sound": "Wood stretches with a long creak; dividers slide and drop, each one removes a click",
    "music": "Moon theme returns, wider; percussion gets sparser with each divider",
    "transition": "her raised hand leads up; the tower grows up",
@@ -608,7 +599,7 @@
    "t1": 69.5,
    "words": "So how do I get more doors?",
    "kind": "augmented",
-   "see": "'Table frame': source crop 960x1080 scaled 1.125 fills the top 1215 px; our walnut tabletop, front edge soft, covers the bottom 705 px, so she sits BEHIND our table. Mom in profile by the suitcase, soft smile, gold ribbon in hand, head turning to the tower in our foreground right: the one with few tall doors, a short path of light at its foot reaching toward her. On 'more' (68.20) one tall door creaks half open at her and stops.",
+   "see": "Mom looks at a tower with only three big doors. On 'more doors' dotted mint lines sketch the shelves that would make them more.",
    "sound": "Ribbon rustle; one hesitant creak",
    "music": "One warm chord, first of the film, not finished",
    "transition": "cut from the path's end to her",
@@ -635,7 +626,7 @@
    "t1": 73.3,
    "words": "Nobody has proven that yet. But one of the researchers",
    "kind": "ours",
-   "see": "Close on the tall door. A shelf that is only a mint dotted outline comes in level from the left and stops half way: not proven.",
+   "see": "Inside the tall door the shelf is only a dotted outline, and a mint question mark turns on top of it: not proven.",
    "sound": "A slide, a tiny knock that does not click in; quiet",
    "music": "Chord suspended; one clock-like pluck",
    "transition": "closer on the door that creaked",
@@ -653,7 +644,7 @@
    "t1": 75.25,
    "words": "suggests new things, new places,",
    "kind": "ours",
-   "see": "The dotted shelf reaches its place and makes two dotted rooms: on it a present opens (new things); below, paper hills unfold in front of the moon (new places).",
+   "see": "The dotted shelf makes two dotted rooms: on it a present opens (new things); below, paper hills unfold in front of the moon (new places).",
    "sound": "Ribbon pull; paper unfolds",
    "music": "Two light notes, one per door",
    "transition": "the dotted outline divides in two",
@@ -698,7 +689,7 @@
    "t1": 79.85,
    "words": "Then this year, we start",
    "kind": "ours",
-   "see": "The tower's top. A real walnut divider slides in and, on 'year' (78.56), finally clicks: a small new door stands at upper centre (x 640, y about 295). On 'start' (79.22) it swings open and the first WARM light of the whole tower pours out, a gold glow the size of the star that follows. Moon beside it, unhurried.",
+   "see": "Top of the tower: above the moon the last small door opens on a golden sunrise.",
    "sound": "Slide, then the click we have been waiting for; a small hinge",
    "music": "The moon theme comes back in major",
    "transition": "her warmth enters the tower as light",
@@ -716,7 +707,7 @@
    "t1": 82.1,
    "words": "with something new.",
    "kind": "augmented",
-   "see": "Match cut: the golden star sits exactly where the warm door was. The boy's hand lets go of it on 'new' (80.5) and pulls back; the star stays, tree lights blink. Front left, soft-edged, our tower on the table with its one new door glowing in the same gold; the moon behind the door keeps rising to the last frame. Crop leaves out his bare waist and dad.",
+   "see": "The calendar in her head, all twelve months shut and quiet. In the middle a bigger door says NEW: on 'new' it opens and morning light pours over her face.",
    "sound": "Pine rustle, star wire tick on 'new', the tiny door clack answers; room tone to the end",
    "music": "Resolves on 'new'; one bell, the same as the tie, rings out",
    "transition": "match cut, door glow to star",
@@ -728,14 +719,14 @@
     "carries": "gold glow and gold star at the same point and size, x 640 y 295"
    },
    "clip": {
-    "page": "https://coverr.co/videos/boy-putting-a-star-on-the-christmas-tree-wobooaytgg",
-    "in": 9.35,
-    "out": 11.6,
-    "crop": "x 1114-1721 full height"
+    "page": "https://coverr.co/videos/mom-talks-about-christmas-decorations-x8mgsmyu7t",
+    "in": 2.6,
+    "out": 4.85,
+    "crop": "x 120-870, wall extended above"
    },
    "search": "child putting star on top of christmas tree",
    "fallback": "hand placing star on christmas tree",
-   "earns_place": "A real first of the year, done by a real hand; our lit door beside it says why it matters."
+   "earns_place": "The same face that lost the year is the one that opens the new door; it closes the circle with frame 0."
   }
  ],
  "mix": {

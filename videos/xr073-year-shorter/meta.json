@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "NOT PASSED 25/12/2026 18:30. Finished film, independent visual review 8.4 (no blocking defect), joins 8.6, topic told back 9/10. Blocked by: opening 6/10 (need 9 and above every later shot); 11 shots explain their phrase below 7 (s03 s04 s05 s06 s07 s10 s15 s16 s18 s19 s23); 6.5 s without a cut in s05. Next: new opening (she looks AT the calendar, 12 doors slam in under 1 s, X-ray on the last bang), see PRODUCTION.md",
+ "hold_reason": "WAITING FOR THE OWNER 25/12/2026 23:00. Third cut finished: independent visual review 8.6, nothing blocks, topic told back 9.5, one film 8.6. Does not pass by its own rules: opening 7 (needs 9 and above every later shot; ties with s08); s04 6, s06 6, s07 5, s21 6 and the logo shot 2 explain below 7; 4 plain cuts (max 3). Schedule only if Kevin says so.",
  "title": "Wasn't it JUST December? Why years feel shorter",
  "thumb_time": 0.0,
  "experiment": {
@@ -161,10 +161,10 @@
    0.5
   ],
   "protect": [
-   60,
-   500,
-   1040,
-   1080
+   190,
+   20,
+   1070,
+   900
   ],
   "circle": false,
   "rays": false,
@@ -201,7 +201,7 @@
   "pick": 0,
   "saturation": 1.08,
   "contrast": 1.05,
-  "design_note": "Element: an X-ray skull watching the year empty itself"
+  "design_note": "Element: a calendar of little doors where her skull should be, her brain glowing inside"
  },
  "brand_sting": {
   "at": 54.08,

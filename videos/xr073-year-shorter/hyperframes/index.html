@@ -31,13 +31,13 @@
     </div>
     <script>
       const X = window.XR, sm = X.sm, D = 82.1, $ = (i) => document.getElementById(i);
-      const S = [["s01", 0, 2.55], ["s02", 2.55, 4.6], ["s03", 4.6, 6.65], ["s04", 6.65, 10.7], ["s05", 10.7, 17.0], ["s06", 17.0, 19.9], ["s07", 19.9, 23.3], ["s08", 23.3, 27.4], ["s09", 27.4, 31.95], ["s10", 31.95, 35.2], ["s11", 35.2, 38.85], ["s12a", 38.85, 40.9], ["s12b", 40.9, 42.9], ["s12c", 42.9, 45.4], ["s12d", 45.4, 47.0], ["s12e", 47.0, 47.95], ["s13", 47.95, 50.5], ["s14", 50.5, 54.0], ["s15", 54.0, 58.55], ["s16", 58.55, 62.2], ["s17", 62.2, 66.95], ["s18", 66.95, 69.5], ["s19", 69.5, 75.25], ["s21", 75.25, 77.85], ["s22", 77.85, 79.85], ["s23", 79.85, 82.1]];
+      const S = [["s01", 0, 2.55], ["s02", 2.55, 4.6], ["s03", 4.6, 6.65], ["s04", 6.65, 10.7], ["s05a", 10.7, 13.55], ["s05b", 13.55, 14.75], ["s05c", 14.75, 17.0], ["s06", 17.0, 19.9], ["s07", 19.9, 23.3], ["s08", 23.3, 27.4], ["s09", 27.4, 31.95], ["s10", 31.95, 35.2], ["s11", 35.2, 38.85], ["s12a", 38.85, 40.9], ["s12b", 40.9, 42.9], ["s12c", 42.9, 45.4], ["s12d", 45.4, 47.2], ["s12e", 47.2, 47.95], ["s13", 47.95, 50.5], ["s14", 50.5, 54.0], ["s15", 54.0, 58.55], ["s16", 58.55, 62.2], ["s17", 62.2, 66.95], ["s18", 66.95, 69.5], ["s19", 69.5, 75.25], ["s21", 75.25, 77.85], ["s22", 77.85, 79.85], ["s23", 79.85, 82.1]];
       $("clips").outerHTML = S.map(([id, a, b], i) => `<div class="cam" id="c${id}" style="z-index:${1 + i % 19}"><video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${a}" data-duration="${(b - a + .02).toFixed(3)}" data-track-index="${3 + i % 2}"></video></div>`).join("");
-      if (window.TIMING_FULL) TIMING_FULL.sentences[0].words.forEach((w, i) => { w.s = -0.6 + i * .05; });   // frame 0 reads without sound
+      if (window.TIMING_FULL) { const w = TIMING_FULL.sentences[0].words; w[0].s = -0.6; w[1].s = .40; }   // frame 0 reads without sound: "Wait.", then her line lands word by word
       const IN = (t, ...L) => L.some((id) => { const q = S.find((x) => x[0] === id); return t >= q[1] - .001 && t < q[2]; });
-      const TOP = ["s05", "s09", "s12a", "s12b", "s12c", "s12d", "s12e", "s16", "s13", "s14", "s17", "s18", "s19"];
+      const TOP = ["s05a", "s05b", "s05c", "s09", "s12a", "s12b", "s12c", "s12d", "s12e", "s13", "s14", "s17", "s18", "s19"];
       X.captions2({ seed: "xr073-year-shorter", size: 76, chars: 36, words: 7, lockPos: true, cuts: S.map((x) => x[1]).filter((x) => x > 0),
-        pos: (t) => (IN(Math.max(0, t + 0.1), ...TOP) ? (IN(Math.max(0, t + 0.1), "s05", "s12a", "s12c", "s12e", "s14", "s18") ? 236 : "top") : "bottom"),
+        pos: (t) => (IN(Math.max(0, t + 0.1), ...TOP) ? (IN(Math.max(0, t + 0.1), "s05a", "s05b", "s05c", "s12a", "s12c", "s12e", "s14", "s18") ? 236 : "top") : "bottom"),
         show: { eight: "8" }, fx: { "577": { num: "roll" } },
         keys: ["just", "december?", "december", "year", "flies", "ten", "faster", "why", "nobody", "clue", "brains", "577", "same", "moon", "door", "more", "fewer", "longer", "less", "shorter", "doors", "things", "places", "people", "new"], big: ["ten"],
         prev: { line: "focus", key: "grow", big: "focus", num: "count" },
@@ -45,9 +45,9 @@
       X.life((t) => {
         S.forEach(([id, a, b]) => { $("c" + id).style.opacity = t >= a - .001 && t < b ? 1 : 0; });
         // two breaths of the film: the lens lets go of the family, the lights of their tree stay, and our wood comes into focus in front of them
-        [["s04", 10.28, 10.70, 0], ["s05", 10.70, 11.12, 1], ["s15", 58.16, 58.55, 0], ["s16", 58.55, 58.95, 1]].forEach(([id, a, b, out]) => { const k = out ? 1 - sm(a, b, t) : sm(a, b, t), e = $("c" + id); e.style.filter = k > .01 ? `blur(${(26 * k).toFixed(2)}px)` : "none"; e.style.transform = `scale(${(1 + .06 * k).toFixed(4)})`; });
-        $("foot").style.opacity = IN(t, ...TOP) ? 0 : IN(t, "s01", "s22") ? .45 : .8;
-        $("headg").style.opacity = IN(t, "s13", "s18", "s12b", "s12d", "s16") ? 1 : IN(t, "s17", "s19") ? .6 : 0;
+        [["s04", 10.28, 10.70, 0], ["s05a", 10.70, 11.12, 1], ["s15", 58.16, 58.55, 0], ["s16", 58.55, 58.95, 1]].forEach(([id, a, b, out]) => { const k = out ? 1 - sm(a, b, t) : sm(a, b, t), e = $("c" + id); e.style.filter = k > .01 ? `blur(${(26 * k).toFixed(2)}px)` : "none"; e.style.transform = `scale(${(1 + .06 * k).toFixed(4)})`; });
+        $("foot").style.opacity = IN(t, ...TOP) ? 0 : IN(t, "s22") ? .45 : .8;
+        $("headg").style.opacity = IN(t, "s13", "s18", "s12b", "s12d") ? 1 : IN(t, "s17", "s19") ? .6 : 0;
       });
       const tl = gsap.timeline({ paused: true }), clock = { t: 0 }, gr = { k: 0 };
       tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);

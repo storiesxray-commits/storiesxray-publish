@@ -1,23 +1,13 @@
 # xr073 · Every year feels shorter (H22) · HOLD
 
-Finished 82.1 s film, second full render (25/12/2026 18:18). Not scheduled: it does not pass the opening gate or the shot-by-shot blind test. Scores are the reviewers' own; do not raise them by hand.
+WAITING FOR THE OWNER 25/12/2026 23:00. Third cut finished: independent visual review 8.6, nothing blocks, topic told back 9.5, one film 8.6. Does not pass by its own rules: opening 7 (needs 9 and above every later shot; ties with s08); s04 6, s06 6, s07 5, s21 6 and the logo shot 2 explain below 7; 4 plain cuts (max 3). Schedule only if Kevin says so.
 
-| Check | Result |
-|---|---|
-| Plain bank / entirely ours | 19.7 % / 63.3 % |
-| Visual review (CRAFT, without sound) | 8.4, nothing below 8, no blocking defect |
-| Joins / one film | all >= 6 / 8.6 |
-| Blind viewer tells the topic | 9 |
-| Voice margin, loudness, true peak | 12.75 dB, -14.5, -2.8 (measured, nobody listened) |
-| **Opening** | **6 (needs 9); earlier versions 5, 6, 6, 6.5** |
-| **Shots that explain < 7** | s03 5, s04 4, s05 6, s06 4, s07 5, s10 6, s15 2 (logo), s16 5, s18 6, s19 4, s23 5 |
-| **Dynamics** | 6.5 s without a cut (10.5 to 17.0) |
+Idea: the top of her head IS a calendar of little doors with her brain behind it. It opens the film (s01), explains the family (s04), the question (s06) and the end (s23, the NEW door).
 
-## Next round
-1. Opening: her shocked face looking AT the calendar, twelve doors slam open JAN to DEC in under a second, last bang on "December?", X-ray kept for that hit. Test it as a loose clip BEFORE any full render.
-2. s05: two close-ups inside the ten years (one tower = one year), numbers in front of the doors.
-3. s10: say what the moon is before it leaves the TV. s19: dashed shelf enters later (72.5).
-4. s22: shelf already in place at 77.85. Captions "open" (47.0) must end at the cut. Cap the light on swinging doors (15.1, 61.5). s17.0 must start on another pose. Crop the boy's head at 48.0 and 67.5.
+Measured: plain bank and ours in footage.json; voice margin 12.5 dB, loudness -14.5, true peak -2.7. Nobody has listened to it.
 
-## How to rebuild
-`engine/tower/`: `shots.js` (scenes), `seq.py`/`run2.sh` (frames, resumable, ~45 per minute with 2 processes), `takes.py` (real takes), `enc2.py` (frames to clips). Then `python3 tools/hf_build.py xr073-year-shorter --skip-voice` (36 min). Footage and clips are not in the repo.
+Small things left (none blocks): olive tint on her hair at 80.7-82; dark band under the calendar over her fringe; the tower at 5-6.6 s floats; doors flap fast at 8-10 s; captions over shelves at 62-67.
+
+Fixed bug worth knowing: `takes.py` used `c.set(0, frame)`, which is milliseconds, so every take started at second 0. It is `c.set(1, frame)` now.
+
+Rebuild: `engine/tower/` -> takes.py (takes), hairlock.py and famlock.py (head tracking), seq.py / run2.sh (frames), push.py (s01), enc2.py (clips), then `python3 tools/hf_build.py xr073-year-shorter --skip-voice`.

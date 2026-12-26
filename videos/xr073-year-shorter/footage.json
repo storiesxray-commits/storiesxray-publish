@@ -1,9 +1,9 @@
 {
  "licence_check": "25/12/2026: every clip read with tools/coverr.py before download: real footage, not AI, not premium, not sponsored. Coverr licence: free for commercial use, no attribution needed (https://coverr.co/license). Wood textures and light: Poly Haven, CC0.",
  "mix": {
-  "real": 19.7,
-  "augmented": 17.1,
-  "ours": 63.3
+  "real": 8.7,
+  "augmented": 25.5,
+  "ours": 65.8
  },
  "clips": [
   {
@@ -13,9 +13,9 @@
    "license": "Coverr free licence (commercial use)",
    "downloaded": "2026-12-25",
    "shows": "mom opens a clear box of gold baubles, surprised",
-   "used_for": "s01 s03 s06",
-   "why_this_part": "the seconds when her eyes are widest and her mouth is open; the box comes into frame at 2.0 s",
-   "xray": false,
+   "used_for": "s01 s06 s23",
+   "why_this_part": "three different moments of the same take: the gasp, the doubt, the small smile of an idea",
+   "xray": true,
    "warnings": []
   },
   {
@@ -31,15 +31,15 @@
    "warnings": []
   },
   {
-   "name": "mom-lifts-son",
-   "page": "https://coverr.co/videos/mom-lifts-son-so-he-can-decorate-tree-83fsdo5fzg",
+   "name": "family-selfie",
+   "page": "https://coverr.co/videos/family-takes-a-selfie-near-christmas-tree-trqezma3de",
    "author": "Coverr",
    "license": "Coverr free licence (commercial use)",
    "downloaded": "2026-12-25",
-   "shows": "dad, the tree, mom holding her son",
+   "shows": "dad, mom and two boys squeezed together, laughing",
    "used_for": "s04",
-   "why_this_part": "one take with three ages; the reframe glides along the arms and never shows the print on his shirt",
-   "xray": false,
+   "why_this_part": "the four faces are closest and all of them laugh",
+   "xray": true,
    "warnings": []
   },
   {
@@ -63,18 +63,6 @@
    "shows": "mom lifts her son and laughs with her whole face",
    "used_for": "s21",
    "why_this_part": "her mouth opens in a laugh just as the voice says real time; the crop leaves out the print on the other shirt",
-   "xray": false,
-   "warnings": []
-  },
-  {
-   "name": "boy-star",
-   "page": "https://coverr.co/videos/boy-putting-a-star-on-the-christmas-tree-wobooaytgg",
-   "author": "Coverr",
-   "license": "Coverr free licence (commercial use)",
-   "downloaded": "2026-12-25",
-   "shows": "a small hand lets go of the star on top of the tree",
-   "used_for": "s23",
-   "why_this_part": "the hand lets go on the word new",
    "xray": false,
    "warnings": []
   },
