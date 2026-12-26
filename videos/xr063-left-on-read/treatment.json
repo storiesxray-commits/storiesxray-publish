@@ -357,16 +357,16 @@
    "t0": 38.187,
    "t1": 39.587,
    "words": "Knowing it was coming?",
-   "kind": "ours",
-   "see": "the snake's open mouth",
+   "kind": "augmented",
+   "see": "the volunteer in front of the certain snake: his hands go up to his mouth",
    "sound": "see sound.py at 38.19 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
    "search": "done: see footage.json",
    "fallback": "another part of the same series",
    "role": "opens_question",
-   "because": "she bets on the sure one",
-   "bank_area": 0
+   "because": "both options are known, so we look at who has to live them",
+   "earns_place": "a real body reacting to the sure shock: the gesture he keeps while he waits"
   },
   {
    "id": "s18",
@@ -675,8 +675,8 @@
  ],
  "mix": {
   "real": 13.0,
-  "augmented": 34.1,
-  "ours": 52.9
+  "augmented": 35.7,
+  "ours": 51.3
  },
  "attacks": [
   {

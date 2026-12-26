@@ -1,8 +1,8 @@
 {
  "mix": {
   "real": 13.0,
-  "augmented": 34.1,
-  "ours": 52.9
+  "augmented": 35.7,
+  "ours": 51.3
  },
  "clips": [
   {
