@@ -67,7 +67,7 @@
  {
   "id": "sh",
   "start": 57.2,
-  "transition": 0.7
+  "transition": 0.5
  },
  {
   "id": "bx",
@@ -123,6 +123,6 @@
  {
   "id": "s37",
   "start": 110.32,
-  "transition": 0.36
+  "transition": 0.4
  }
 ]

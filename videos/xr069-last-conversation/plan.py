@@ -15,7 +15,7 @@ JN={'r02':('same_scene','same photo, same move: the camera keeps going towards t
 'wm':('thread','the circle of the survey opens, leaves to the right and enters the wall of families as the line that visits them'),
 'gB':('thread','the same line leaves the last family, comes down and lights the first lamp'),
 'cal':('match_shape','one of the lamps that stayed lit becomes the lamp in front of the calendar, same place, same size'),
-'sh':('match_shape','the page of the calendar becomes a framed photo of the same size, and the camera goes back to her shelf'),
+'sh':('match_motion','one wall: the camera goes on along it from the calendar to her shelf'),
 'bx':('through','the camera goes into the photo she called us, and it is the photo of the two of them'),
 'd25':('through','into the lit road inside her head, out at the lit dial of her radio'),
 's27':('through','same radio, the camera goes in through its front'),
@@ -27,7 +27,7 @@ JN={'r02':('same_scene','same photo, same move: the camera keeps going towards t
 's33':('same_scene','the door closes, the room is dark again; it opens once more'),
 's35':('same_scene','the same take: the door closes, he has gone, it is night'),
 'r36':('match_shape','his young face in the photo grows until it is his old face, same profile, same smile, at a window in the morning'),
-'s37':('light','the light of his window sweeps into her room: the door opens there and he comes in')}
+'s37':('match_motion','the camera leaves his curtain and the same wall light is her room: he comes in')}
 SPINE=dict(person='one old man (one actor) and his wife in one photo',place='her room: the table with the radio, the photo of the two, the lamp, the drawer, the shelf, the wall',series='Coverr: the couple in the park (one take) and one shoot of the same old man',thread='a voice is a line of light: hers goes into the hole of the photo, the daughter\'s reaches the radio, the survey draws a circle, a visit follows it in')
 A={
 's01':("His wife hadn't known his name in years.",'ours','a living photo in a frame: they smile at each other and he is torn out of the paper in front of us; she goes on smiling at the hole','shock','who is he?'),

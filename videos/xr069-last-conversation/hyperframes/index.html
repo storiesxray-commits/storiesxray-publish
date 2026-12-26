@@ -48,7 +48,7 @@
       X.life((t) => {
         S.forEach(([id, a, b, f, p, q], i) => { const n = S[i + 1], on = t >= a - .001 && t < b + (n && n[3] ? n[3] : 0), el = $("c" + id); el.style.opacity = (on ? (f ? sm(a, a + f, t) : 1) : 0).toFixed(3); if (p && on) { const k = (t - a) / (b - a), v = p.map((x, j) => x + (q[j] - x) * k); el.style.transform = `translate(${v[1].toFixed(3)}px,${v[2].toFixed(3)}px) scale(${v[0].toFixed(5)})`; } });
         $("head").style.opacity = Math.max(sm(28.3, 29.4, t) * (1 - sm(33.4, 33.7, t)), sm(38.2, 38.8, t) * (1 - sm(42.3, 42.6, t)), sm(46.9, 47.5, t) * (1 - sm(54.0, 54.3, t)), sm(90.7, 91.1, t) * (1 - sm(94.0, 94.3, t)) * .8, sm(110.4, 110.7, t) * .85, sm(20.4, 20.7, t) * (1 - sm(23.2, 23.5, t)), sm(81.9, 82.3, t) * (1 - sm(84.0, 84.3, t)) * .9, sm(38.0, 38.4, t) * (1 - sm(42.4, 42.7, t))).toFixed(3);
-        $("foot").style.opacity = IN(t, ...TOP, "cal") ? 0 : IN(t, "dr1") ? .62 : IN(t, "wf", "wm", "sh", "dr2", "r36", "r31") ? 1 : .8;
+        $("foot").style.opacity = IN(t, ...TOP, "cal") ? 0 : IN(t, "dr1") ? .62 : IN(t, "r36") ? .5 : IN(t, "wf", "wm", "sh", "dr2", "r31") ? 1 : .8;
       });
       const tl = gsap.timeline({ paused: true }), clock = { t: 0 }, gr = { k: 0 };
       tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);

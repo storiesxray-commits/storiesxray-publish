@@ -368,8 +368,8 @@
    "because": "Is there one case we can see? One woman, her photos, five minutes, twenty months.",
    "bank_area": 0.2,
    "join": {
-    "link": "match_shape",
-    "carries": "the page of the calendar becomes a framed photo of the same size, and the camera goes back to her shelf"
+    "link": "match_motion",
+    "carries": "one wall: the camera goes on along it from the calendar to her shelf"
    },
    "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
    "music": "one held low piano note from 0.0",
@@ -593,8 +593,8 @@
    "because": "What for, if it may never happen again? To be there: two cups, and the photo is whole.",
    "bank_area": 0.08,
    "join": {
-    "link": "light",
-    "carries": "the light of his window sweeps into her room: the door opens there and he comes in"
+    "link": "match_motion",
+    "carries": "the camera leaves his curtain and the same wall light is her room: he comes in"
    },
    "sound": "second cup set down at 111.5, birds, a page turning",
    "music": "last melody note lands on 'her' and rings into the first note of the loop",

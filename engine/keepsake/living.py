@@ -61,7 +61,7 @@ def fade(P,her,f):
     if f<=0:return P
     n=np.clip(f*1.5-.25+.5*(NF[:,X0:X1]*.5+N[:,X0:X1]*.8)*(1-abs(2*f-1)*.6),0,1)*(f>0);m=(her*np.clip(n if f<1 else 1,0,1))[...,None];g=P.mean(-1,keepdims=True);return P*(1-m)+(PAP*(.86+.10*G[:,X0:X1,None])+(g-.3)*.10)*m
 def grain(o,t):q=np.random.default_rng(int(t*24));return o+cv2.resize(q.normal(0,1,(960,540)).astype('f4'),(W,H_))[...,None]*.012
-OX,OY,OZ=1172,420,1.13
+OX,OY,OZ=1146,416,.985
 _h={}
 def head():
     if not _h:

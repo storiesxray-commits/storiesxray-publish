@@ -88,7 +88,7 @@ def Dr(group):
     S=Scene();wd=pbr('oak_veneer_01',1.4,rough=.42,tint=(.62,.43,.28));fr=pbr('oak_veneer_01',1.1,rough=.34,tint=(.72,.50,.33));X=.235;Z0,Z1=-.17,.27
     S.add(quad((0,0,(Z0+Z1)/2),(X,0,0),(0,0,-(Z1-Z0)/2),wd))
     smoothbox(S,(-X-.014,0,Z0),(-X,.105,Z1),.003,wd,1.3);smoothbox(S,(X,0,Z0),(X+.014,.105,Z1),.003,wd,1.3);smoothbox(S,(-X-.014,0,Z1),(X+.014,.105,Z1+.014),.003,wd,1.3);smoothbox(S,(-X-.03,-.02,Z0-.022),(X+.03,.128,Z0),.004,fr,1.3)
-    S.add(cyl((0,.052,Z0-.040),.013,.018,flat([.62,.42,.18],.3,metal=1),32));S.add(quad((0,-.5,-.3),(2,0,0),(0,0,-2),flat([.10,.075,.06],.8)))
+    smoothbox(S,(-.013,.040,Z0-.044),(.013,.064,Z0-.022),.004,flat([.075,.045,.028],.45),1.3);S.add(quad((0,-.5,-.3),(2,0,0),(0,0,-2),flat([.10,.075,.06],.8)))
     def pr(k,cx,cz,w,a,y):
         i=im(k);h=w*i.shape[0]/i.shape[1];c,s_=math.cos(a),math.sin(a);n=14;u=np.linspace(-.5,.5,n);U,V=np.meshgrid(u,u)
         for bb,tex,dy in((.006,flat([.80,.77,.70],.8),0.),(0.,two({'type':'diffuse','reflectance':bmp(i)}),.0006)):
