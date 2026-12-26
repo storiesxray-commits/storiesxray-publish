@@ -1,204 +1,204 @@
 {
- "render_style": "hyperframes",
- "language": "en-US",
- "category": "Education",
- "made_for_kids": false,
- "altered_or_synthetic_realistic": false,
- "publish_timezone": "America/New_York",
- "platforms": [
-  "youtube"
- ],
- "series": "X-Ray Everyday",
- "status": "hold",
- "hold_reason": "25/12 10:31: owner rejected edits 1 and 2 (many pieces, not well explained). Start again from PLAN_V3.md. Never schedule this file.",
- "title": "happy tears might mean one word: stay",
- "thumb_time": 71.0,
- "experiment": {
-  "engine": "hyperframes",
-  "engine_note": "Real licensed footage (Coverr, and one Mixkit clip at the start) with light and X-ray inside the people, plus two own ray-traced worlds: a light table with glass marbles (engine/lighttable) and a drop with a living hug inside (engine/drop)",
-  "universe": "X-Ray Everyday",
-  "format": "lab",
-  "lab_id": "H27",
-  "topic_type": "emotion-family",
-  "duration_bucket": "long",
-  "duration_s": 101.73,
-  "duration_note": "Owner 24/12: up to 2 minutes when the explanation needs it",
-  "x01": "none",
-  "hook_type": "emotional_inversion_over_a_hug",
-  "technique": "Gold light means joy and one blue thread means sadness, the same in every shot; 73 and 74 glass marbles act out the study with its exact counts; a drop that nearly falls stays",
-  "loop": true,
-  "cta": "none",
-  "voice": "xr1",
-  "tone": "story",
-  "voices": [
-   "xr1",
-   "xr7"
+  "render_style": "hyperframes",
+  "language": "en-US",
+  "category": "Education",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
   ],
-  "multi_voice": true,
-  "voice_tempo": 1.0,
-  "opening": "sobbing_face_under_best_day",
-  "ending": "drift_into_the_drop_that_stays",
-  "brand_line": "This is Stories X-Ray, where we look inside the moment.",
-  "brand_line_family": "misterio",
-  "brand_position": "pre_payoff",
-  "caption_look": {
-   "line": "rise",
-   "key": "ink",
-   "key2": "lift",
-   "big": "grow",
-   "num": "count",
-   "exit": "fade"
-  },
-  "footage": true,
-  "subject": "social",
-  "why_this_form": "The feeling is in real hugs; what cannot be filmed (what a whole group chose, a moment that refuses to end) is made of glass and light"
- },
- "description": "Happy tears can look exactly like sad ones, which is why someone always asks if you're okay.\n\nWhen people think back to a happy cry, they say they felt really happy and barely sad. So two psychologists tried something with photos of tennis wins. Tell people the player wanted to keep going and they point at the one roaring. Tell them he wanted to stop for a second and they point at the one about to cry.\n\nNot everyone agrees, by the way. Some researchers think there's a bit of missing-you in there too.\n\nThe hugs, the phone call and the tennis player are real clips from Coverr, and the face at the start is from Mixkit. We built the marble table, the drops and the light inside people for this video.\n\nSources:\nhttps://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf\nhttps://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning\nhttps://www.psychologicalscience.org/journals/psychological-science/0956797614561044/\n\n#happytears #emotions #psychology #family",
- "tags": [
-  "happy tears",
-  "why do we cry when we are happy",
-  "tears of joy",
-  "crying at weddings",
-  "crying when happy",
-  "psychology of crying",
-  "dimorphous expressions",
-  "Oriana Aragon study",
-  "X-Ray Everyday",
-  "why do I cry at reunions"
- ],
- "pinned_comment": "What's the last good thing that made you cry?",
- "caption_instagram": "Finish this one: “I wasn’t sad, but I cried when…”\n\nAirports count. So do songs, other people’s weddings and dogs waiting by the door.\n\nPeople who look back at a happy cry say they barely felt sad at all. The face just looks that way. Maybe it means “hold on, let me stay in this for a second.”\n\nWhat was yours? 🥲\n\n#happytears #emotions #psychology",
- "human_angle": "It drops the popular claim that happy tears calm you down (the data behind it was about squeezing cute babies, not crying) and tells the experiment that actually compared yelling with crying, then admits that scientists still disagree about the sadness inside.",
- "promise_check": "0:00 best day, why are you crying; 0:42-1:07 the photo experiment, both groups, 93% and 91%; 1:09 the tears may say wait, let me stay here; 1:38 they might just want the moment to stay.",
- "sources": [
-  {
-   "title": "Aragón & Bargh (2017), Cognition and Emotion: happy people who yell are read as wanting to go, happy people who cry as wanting to pause (68 of 73 and 67 of 74 matched the photo)",
-   "url": "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf"
-  },
-  {
-   "title": "Ad Vingerhoets in The Psychologist (BPS, 2016): happy events also bring up harder feelings, like how much you missed someone",
-   "url": "https://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning"
-  },
-  {
-   "title": "Aragón et al. (2015), Psychological Science: intense joy often shows up as expressions we keep for negative feelings",
-   "url": "https://www.psychologicalscience.org/journals/psychological-science/0956797614561044/"
-  }
- ],
- "sensitive_review": "Everyday emotion, no diagnosis and no advice: 'may' and 'might' are kept in the voice. The people filmed are never said to have a problem; the opening face is used as an example of what a cry looks like, light only retouched (a lens reflection removed). No tear was added to anyone's face. The real players of the study are not named or shown: the two photos are anonymous silhouettes.",
- "qa_words_ok": [
-  "acmelab",
-  "aragon",
-  "bargh",
-  "coverr",
-  "happytears",
-  "mixkit",
-  "vingerhoets",
-  "yale"
- ],
- "writing": {
-  "title_form": "minúscula",
-  "desc_form": "(d) explicación charlada",
-  "desc_len": "media",
-  "pinned_type": "pregunta"
- },
- "brand": {
-  "score": 94,
-  "x01": "none",
-  "narrator": "xr1",
-  "voices": {
-   "narrator": "xr1",
-   "mia": "xr7"
-  },
-  "palette": "red sweater and warm lamps, dusk blue behind Mia, black glass with cold white light, gold inside, mint line",
-  "score_detail": {
-   "novelty": 4
-  }
- },
- "everyday": {
-  "concept": "Happy tears may carry a different message from a happy shout: pause instead of go (Aragón & Bargh 2017); whether a little sadness hides inside is still debated.",
-  "question": "If you're happy, why does your face look heartbroken?",
-  "phenomenon": "Dimorphous expressions of joy",
-  "evidence": [
-   "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf",
-   "https://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning"
-  ],
-  "closing_line": "They might just want the moment to stay.",
-  "human_angle": "You may not need to ask what's wrong."
- },
- "seo": {
-  "keyword": "happy tears",
-  "playlist": "X-Ray Everyday: your brain vs everyday life",
-  "questions": [
-   {
-    "q": "Why do we cry when we are happy?",
-    "a": "Nobody has the full answer. In a 2017 study, people linked happy crying with wanting to pause and stay in the moment, and happy shouting with wanting to keep going."
-   },
-   {
-    "q": "Are happy tears a little bit sad?",
-    "a": "People who recalled a happy cry reported strong happiness and hardly any sadness. Some researchers still think good moments also bring up harder feelings, like how much you missed someone."
-   },
-   {
-    "q": "Do happy tears calm you down?",
-    "a": "That is often repeated, but the well-known 2015 result was measured with the urge to squeeze cute babies, not with crying."
-   }
-  ],
-  "title_alts": [
-   "Best day of your life. So why are you crying?",
-   "she WON. so why does she look heartbroken"
-  ]
- },
- "thumbnail": {
-  "time": 0.75,
-  "zoom": 1.0,
-  "focus": [
-   0.5,
-   0.5
-  ],
-  "protect": [
-   150,
-   120,
-   980,
-   1290
-  ],
-  "circle": false,
-  "rays": false,
-  "badge": false,
-  "glow": false,
-  "font": "space-grotesk",
-  "tilt": 0,
-  "text_y": 1400,
-  "band": 0,
-  "lines": [
-   {
-    "text": "NOT SAD"
-   }
-  ],
-  "variants": [
-   {},
-   {
-    "lines": [
-     {
-      "text": "HAPPY TEARS?",
-      "color": "#86E8DB"
-     }
-    ]
-   },
-   {
-    "lines": [
-     {
-      "text": "NOT SAD"
-     }
+  "series": "X-Ray Everyday",
+  "status": "hold",
+  "hold_reason": "IN PRODUCTION 25/12 22:45 Cordoba by the 22:37 scheduled run: V3 (PLAN_V3.md) bring plain bank to <=26 % with our animation, then opening test, joins, treatment, footage, xr3, qa, review. Others: take another video.",
+  "title": "happy tears might mean one word: stay",
+  "thumb_time": 71.0,
+  "experiment": {
+    "engine": "hyperframes",
+    "engine_note": "Real licensed footage (Coverr, and one Mixkit clip at the start) with light and X-ray inside the people, plus two own ray-traced worlds: a light table with glass marbles (engine/lighttable) and a drop with a living hug inside (engine/drop)",
+    "universe": "X-Ray Everyday",
+    "format": "lab",
+    "lab_id": "H27",
+    "topic_type": "emotion-family",
+    "duration_bucket": "long",
+    "duration_s": 101.73,
+    "duration_note": "Owner 24/12: up to 2 minutes when the explanation needs it",
+    "x01": "none",
+    "hook_type": "emotional_inversion_over_a_hug",
+    "technique": "Gold light means joy and one blue thread means sadness, the same in every shot; 73 and 74 glass marbles act out the study with its exact counts; a drop that nearly falls stays",
+    "loop": true,
+    "cta": "none",
+    "voice": "xr1",
+    "tone": "story",
+    "voices": [
+      "xr1",
+      "xr7"
     ],
-    "font": "anton"
-   }
+    "multi_voice": true,
+    "voice_tempo": 1.0,
+    "opening": "sobbing_face_under_best_day",
+    "ending": "drift_into_the_drop_that_stays",
+    "brand_line": "This is Stories X-Ray, where we look inside the moment.",
+    "brand_line_family": "misterio",
+    "brand_position": "pre_payoff",
+    "caption_look": {
+      "line": "rise",
+      "key": "ink",
+      "key2": "lift",
+      "big": "grow",
+      "num": "count",
+      "exit": "fade"
+    },
+    "footage": true,
+    "subject": "social",
+    "why_this_form": "The feeling is in real hugs; what cannot be filmed (what a whole group chose, a moment that refuses to end) is made of glass and light"
+  },
+  "description": "Happy tears can look exactly like sad ones, which is why someone always asks if you're okay.\n\nWhen people think back to a happy cry, they say they felt really happy and barely sad. So two psychologists tried something with photos of tennis wins. Tell people the player wanted to keep going and they point at the one roaring. Tell them he wanted to stop for a second and they point at the one about to cry.\n\nNot everyone agrees, by the way. Some researchers think there's a bit of missing-you in there too.\n\nThe hugs, the phone call and the tennis player are real clips from Coverr, and the face at the start is from Mixkit. We built the marble table, the drops and the light inside people for this video.\n\nSources:\nhttps://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf\nhttps://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning\nhttps://www.psychologicalscience.org/journals/psychological-science/0956797614561044/\n\n#happytears #emotions #psychology #family",
+  "tags": [
+    "happy tears",
+    "why do we cry when we are happy",
+    "tears of joy",
+    "crying at weddings",
+    "crying when happy",
+    "psychology of crying",
+    "dimorphous expressions",
+    "Oriana Aragon study",
+    "X-Ray Everyday",
+    "why do I cry at reunions"
   ],
-  "pick": 0,
-  "saturation": 1.08,
-  "contrast": 1.06,
-  "design_note": "Element: the real sobbing face of the opening under two words that deny it"
- },
- "brand_sting": {
-  "at": 57.78,
-  "dur": 4.45
- }
+  "pinned_comment": "What's the last good thing that made you cry?",
+  "caption_instagram": "Finish this one: “I wasn’t sad, but I cried when…”\n\nAirports count. So do songs, other people’s weddings and dogs waiting by the door.\n\nPeople who look back at a happy cry say they barely felt sad at all. The face just looks that way. Maybe it means “hold on, let me stay in this for a second.”\n\nWhat was yours? 🥲\n\n#happytears #emotions #psychology",
+  "human_angle": "It drops the popular claim that happy tears calm you down (the data behind it was about squeezing cute babies, not crying) and tells the experiment that actually compared yelling with crying, then admits that scientists still disagree about the sadness inside.",
+  "promise_check": "0:00 best day, why are you crying; 0:42-1:07 the photo experiment, both groups, 93% and 91%; 1:09 the tears may say wait, let me stay here; 1:38 they might just want the moment to stay.",
+  "sources": [
+    {
+      "title": "Aragón & Bargh (2017), Cognition and Emotion: happy people who yell are read as wanting to go, happy people who cry as wanting to pause (68 of 73 and 67 of 74 matched the photo)",
+      "url": "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf"
+    },
+    {
+      "title": "Ad Vingerhoets in The Psychologist (BPS, 2016): happy events also bring up harder feelings, like how much you missed someone",
+      "url": "https://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning"
+    },
+    {
+      "title": "Aragón et al. (2015), Psychological Science: intense joy often shows up as expressions we keep for negative feelings",
+      "url": "https://www.psychologicalscience.org/journals/psychological-science/0956797614561044/"
+    }
+  ],
+  "sensitive_review": "Everyday emotion, no diagnosis and no advice: 'may' and 'might' are kept in the voice. The people filmed are never said to have a problem; the opening face is used as an example of what a cry looks like, light only retouched (a lens reflection removed). No tear was added to anyone's face. The real players of the study are not named or shown: the two photos are anonymous silhouettes.",
+  "qa_words_ok": [
+    "acmelab",
+    "aragon",
+    "bargh",
+    "coverr",
+    "happytears",
+    "mixkit",
+    "vingerhoets",
+    "yale"
+  ],
+  "writing": {
+    "title_form": "minúscula",
+    "desc_form": "(d) explicación charlada",
+    "desc_len": "media",
+    "pinned_type": "pregunta"
+  },
+  "brand": {
+    "score": 94,
+    "x01": "none",
+    "narrator": "xr1",
+    "voices": {
+      "narrator": "xr1",
+      "mia": "xr7"
+    },
+    "palette": "red sweater and warm lamps, dusk blue behind Mia, black glass with cold white light, gold inside, mint line",
+    "score_detail": {
+      "novelty": 4
+    }
+  },
+  "everyday": {
+    "concept": "Happy tears may carry a different message from a happy shout: pause instead of go (Aragón & Bargh 2017); whether a little sadness hides inside is still debated.",
+    "question": "If you're happy, why does your face look heartbroken?",
+    "phenomenon": "Dimorphous expressions of joy",
+    "evidence": [
+      "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf",
+      "https://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning"
+    ],
+    "closing_line": "They might just want the moment to stay.",
+    "human_angle": "You may not need to ask what's wrong."
+  },
+  "seo": {
+    "keyword": "happy tears",
+    "playlist": "X-Ray Everyday: your brain vs everyday life",
+    "questions": [
+      {
+        "q": "Why do we cry when we are happy?",
+        "a": "Nobody has the full answer. In a 2017 study, people linked happy crying with wanting to pause and stay in the moment, and happy shouting with wanting to keep going."
+      },
+      {
+        "q": "Are happy tears a little bit sad?",
+        "a": "People who recalled a happy cry reported strong happiness and hardly any sadness. Some researchers still think good moments also bring up harder feelings, like how much you missed someone."
+      },
+      {
+        "q": "Do happy tears calm you down?",
+        "a": "That is often repeated, but the well-known 2015 result was measured with the urge to squeeze cute babies, not with crying."
+      }
+    ],
+    "title_alts": [
+      "Best day of your life. So why are you crying?",
+      "she WON. so why does she look heartbroken"
+    ]
+  },
+  "thumbnail": {
+    "time": 0.75,
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "protect": [
+      150,
+      120,
+      980,
+      1290
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "glow": false,
+    "font": "space-grotesk",
+    "tilt": 0,
+    "text_y": 1400,
+    "band": 0,
+    "lines": [
+      {
+        "text": "NOT SAD"
+      }
+    ],
+    "variants": [
+      {},
+      {
+        "lines": [
+          {
+            "text": "HAPPY TEARS?",
+            "color": "#86E8DB"
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "text": "NOT SAD"
+          }
+        ],
+        "font": "anton"
+      }
+    ],
+    "pick": 0,
+    "saturation": 1.08,
+    "contrast": 1.06,
+    "design_note": "Element: the real sobbing face of the opening under two words that deny it"
+  },
+  "brand_sting": {
+    "at": 57.78,
+    "dur": 4.45
+  }
 }
