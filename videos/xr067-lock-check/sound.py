@@ -33,15 +33,15 @@ for i, q in enumerate(LK): photo(q, i, 1.25 if i < 3 else 1 - .03 * i)
 put(under(wd(5, 0) - wd(4, 6)), wd(4, 6), .010)
 # 4. the stove
 S0 = wd(5, 0) - .55; photo(S0 + .1, 3, 1.4); t0 = wd(5, 5); put(gas(t0 - S0 - .1), S0 + .1, .013); put(click(900, .06), t0 - .10, .030); put(flame(), t0 - .05, .035)
-for i in range(11): photo(wd(5, 7) + .1 + .13 * i, i + 4, .75)
+for i in range(8): photo(wd(5, 7) + .02 + .17 * i, i + 4, .75)
 put(bell(1318.5), wd(5, 10), .010); put(sweep(360, 140, 1.4), wd(5, 15), .009)
 # 5. they fall, the pile is pulled aside, and there is the door
 F0 = wd(6, 0) - .75; P0 = wd(6, 0) + .25; put(slide(.9), F0, .020); put(whoosh(.8), F0, .016)
 put(slide(1.1), P0, .034); [put(metal([2300 + 90 * i, 3900], .10, 40), P0 + .10 + .06 * i, .006, pan=-.1 - .05 * i) for i in range(12)]; T0 = wd(6, 8) - .35; scan(T0); put(clunk(), wd(6, 8) + .02, .040); put(bell(880), wd(6, 8), .010); rise(wd(7, 0) - .2); put(slide(.7), wd(7, 0) - .15, .014)
 # 6. the key goes in behind the name; a hand points
-put(scrape(.6), wd(7, 5), .020); P1 = wd(8, 5) + .10; put(cloth(.8), P1 - .75, .020); put(metal([1450, 2300], .25, 14), P1 + .22, .014); put(sweep(200, 260, .8), P1 - .6, .006)
+LKT = wd(8, 3) + .02; put(scrape(.5), LKT - .75, .024); pins(LKT - .55, g=.010); put(clunk(), LKT + .02, .080); put(thud(), LKT + .02, .030); put(scrape(.4), LKT + .40, .018); P1 = wd(8, 5) + .10; put(cloth(.8), P1 - .75, .020); put(metal([1450, 2300], .25, 14), P1 + .22, .014); put(sweep(200, 260, .8), P1 - .6, .006)
 # 7. "Locked.": one bolt, one photo
-scan(SAY - .75, .5); put(clunk(), SAY + .03, .090); put(thud(), SAY + .03, .035); put(sweep(300, 90, 1.2), SAY, .012); photo(wd(9, 0) - .15, 0, 1.6); put(bell(1318.5), wd(9, 0) - .10, .012)
+scan(SAY - .55, .5); put(bell(880), SAY + .05, .014); put(thud(), SAY + .03, .022); put(sweep(300, 90, 1.2), SAY, .012); photo(wd(9, 0) - .15, 0, 1.6); put(bell(1318.5), wd(9, 0) - .10, .012)
 # 8. the photo is hers now: it goes with her
-put(slide(.7), wd(10, 3) - .6, .014); put(out(TOT - wd(10, 3) + .5), wd(10, 3) - .5, .016)
+put(slide(.7), wd(10, 3) - .25, .014); put(out(TOT - wd(10, 3) + .5), wd(10, 3) - .5, .016)
 for k in range(4): put(thump(95 - 4 * k, .12), wd(10, 3) + .15 + .52 * k, .020 * .78 ** k, pan=-.1)

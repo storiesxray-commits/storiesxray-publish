@@ -1,0 +1,70 @@
+{
+ "sha256": "62c4c5b87e9387022cfed29af5d4d979c1c497a0da782df662595b0a9a75355b",
+ "viewer": "",
+ "told_back": "",
+ "tells_the_topic": null,
+ "got_lost_at": [],
+ "would_swipe_at": null,
+ "shots": [
+  {
+   "id": "s01",
+   "sees": "",
+   "explains": null,
+   "belongs": null
+  },
+  {
+   "id": "s02",
+   "sees": "",
+   "explains": null,
+   "belongs": null
+  },
+  {
+   "id": "s03",
+   "sees": "",
+   "explains": null,
+   "belongs": null
+  },
+  {
+   "id": "s04",
+   "sees": "",
+   "explains": null,
+   "belongs": null
+  },
+  {
+   "id": "s05",
+   "sees": "",
+   "explains": null,
+   "belongs": null
+  },
+  {
+   "id": "s06",
+   "sees": "",
+   "explains": null,
+   "belongs": null
+  },
+  {
+   "id": "s07",
+   "sees": "",
+   "explains": null,
+   "belongs": null
+  },
+  {
+   "id": "s08",
+   "sees": "",
+   "explains": null,
+   "belongs": null
+  },
+  {
+   "id": "s09",
+   "sees": "",
+   "explains": null,
+   "belongs": null
+  },
+  {
+   "id": "s10",
+   "sees": "",
+   "explains": null,
+   "belongs": null
+  }
+ ]
+}

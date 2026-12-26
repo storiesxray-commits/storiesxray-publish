@@ -14,11 +14,11 @@ def inside(throw, ka):
         u = np.linspace(0, 1, 160); q = np.stack([-.62 + 1.6 * u, -1.98 + .20 * np.sin(u * 2 * np.pi * 8)], 1); m = np.zeros((TH, TW), np.uint8); cv2.polylines(m, [_p(q)], False, 255, 8, cv2.LINE_AA, SH); _s += cv2.GaussianBlur(m, (0, 0), 1.2).astype(np.float32) * (.75 / 255)
     D = _s.copy(); e = 1.28 * throw; _part(D, [(-.55 + e, -1.36), (-.12 + e, -1.36), (0 + e, -1.16), (.34 + e, -1.16), (.46 + e, -1.36), (1.88 + e, -1.36), (1.95 + e, -1.29), (1.95 + e, -.61), (1.88 + e, -.54), (-.55 + e, -.54)], 1.25, r=.40, edge=.5)
     c, s = np.cos(ka), np.sin(ka); b = np.array([(-.10, .05), (-.10, -.72), (.10, -.72), (.10, .05)]); _part(D, np.stack([b[:, 0] * c - b[:, 1] * s, b[:, 0] * s + b[:, 1] * c - .95], 1), .9, r=.12); return D
-def xray(o, cam, tgt, p, throw, ka=0., fov=.62, rest=1600):
-    """p 0..1: the mint line comes down from the top to rest (px at 1920); above it the door is seen through"""
+def xray(o, cam, tgt, p, throw, ka=0., fov=.62, rest=1600, doubt=None):
+    """p 0..1: the mint line comes down from the top to rest (px at 1920); above it the door is seen through. doubt 0..1: the bolt in and the bolt out at the same time, more of one or of the other"""
     if p <= 0: return o
     ht, w = o.shape[:2]; H = homog(cam, tgt, fov, w, ht, -.15); T = np.hypot(*(np.array(cam[:2]) - tgt[:2])) ; y0 = max(proj(np.array([(-1.8, 2.31, .16)]), cam, tgt, fov, w, ht)[0, 1] * 1920 / ht, -30.); yy = y0 + (rest - y0) * min(p, 1); y = np.arange(ht, dtype=np.float32) * 1920 / ht; top = proj(np.array([(-1.8, 2.31, .16)]), cam, tgt, fov, w, ht)[0, 1]; rev = (np.clip((yy - y) / 6, 0, 1) * np.clip((np.arange(ht) - top) / 3, 0, 1))[:, None]
-    yy = max(yy, 0) if yy > 0 else yy; d = cv2.warpPerspective(inside(throw, ka), H @ A0, (w, ht), flags=cv2.INTER_AREA if w > 900 else cv2.INTER_LINEAR); d = (1 - np.exp(-1.15 * d)) * rev
+    yy = max(yy, 0) if yy > 0 else yy; d = cv2.warpPerspective(inside(throw, ka) if doubt is None else inside(0., ka) * (1 - doubt) + inside(1., ka) * doubt, H @ A0, (w, ht), flags=cv2.INTER_AREA if w > 900 else cv2.INTER_LINEAR); d = (1 - np.exp(-1.15 * d)) * rev
     o *= (1 - .84 * rev)[..., None]; o += MINT * (d ** 1.2)[..., None] * .72 + HOT * (d ** 4)[..., None] * .70 + np.float32([.004, .020, .017]) * rev[..., None]
     if p < 1.001: l = (np.exp(-((y - yy) / 5) ** 2) * 1.6 + .12 * np.exp(-((y - yy) / 26) ** 2))[:, None, None]; o += HOT * np.float32([.45, 1, .9]) * l
     return o
@@ -52,7 +52,7 @@ def stack(o, films, cam, tgt, fov=.62, dim=.985):
         M = cv2.getPerspectiveTransform(np.float32([(0, 0), (w0, 0), (w0, h0), (0, h0)]), scr); fl = cv2.INTER_AREA if w0 > np.ptp(scr[:, 0]) * 1.3 else cv2.INTER_LINEAR; a = f.get("a", 1.); W_ = lambda q: cv2.warpPerspective(q, M, (w, ht), flags=fl)
         bd = W_(body) * a; wn = W_(win) * a; I = W_(np.log(np.maximum(im, .004)) * win[..., None]); S += I * a * f.get("wt", 1.); N += wn * f.get("wt", 1.); ed = W_(edge) * a
         sh = cv2.GaussianBlur(cv2.warpPerspective(cv2.resize(body, (w0 // 4, h0 // 4)), np.diag([.25, .25, 1]) @ M @ np.diag([4, 4, 1.]), (w // 4, ht // 4)), (0, 0), max(w / 270, 1)); sh = cv2.resize(np.roll(sh, (int(ht * .0035), int(w * .006)), (0, 1)), (w, ht)); B = 1 - (1 - B) * (1 - .30 * a * sh * (1 - bd))
-        x, y = np.meshgrid(np.linspace(0, 1, w0 // 4), np.linspace(0, 1, h0 // 4)); g = f.get("gl", -1.); st = (.030 + .22 * np.exp(-(((x * .8 + y * .55) - g) / .085) ** 2) + .07 * np.exp(-(((x * .8 + y * .55) - g - .22) / .035) ** 2)).astype(np.float32) * cv2.resize(body, (w0 // 4, h0 // 4)); gg = cv2.warpPerspective(st, M @ np.diag([4, 4, 1.]), (w, ht)); add = np.maximum(add, gg * a) + ed * .30 + (bd - wn).clip(0) * .10
+        x, y = np.meshgrid(np.linspace(0, 1, w0 // 4), np.linspace(0, 1, h0 // 4)); g = f.get("gl", -1.); st = (.030 + .22 * np.exp(-(((x * .8 + y * .55) - g) / .085) ** 2) + .07 * np.exp(-(((x * .8 + y * .55) - g - .22) / .035) ** 2)).astype(np.float32) * cv2.resize(body, (w0 // 4, h0 // 4)); gg = cv2.warpPerspective(st, M @ np.diag([4, 4, 1.]), (w, ht)); add = np.maximum(add, gg * a) + ed * .30 + (bd - wn).clip(0) * .19
     k = N[..., None]; r = np.exp(S / k); r = r * (dim ** (N - 1))[..., None]; r *= (1 - B)[..., None]; return r + add[..., None] * np.float32([.93, 1., .98])
 
 _h = None

@@ -9,6 +9,7 @@
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #030405; }
       #root { position: relative; width: 100%; height: 100%; }
       #film { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #foot2 { position: absolute; left: 0; bottom: 250px; width: 1080px; height: 460px; z-index: 28; opacity: 0; background: linear-gradient(rgba(8,6,5,0), rgba(8,6,5,.66) 38%, rgba(8,6,5,.66) 66%, rgba(8,6,5,0)); }
       #foot { position: absolute; left: 0; bottom: 0; width: 1080px; height: 860px; z-index: 28; background: linear-gradient(rgba(10,5,2,0), rgba(10,5,2,.40) 45%, rgba(10,5,2,.45)); }
       .c2l { text-wrap: balance; left: 50px !important; width: 980px !important; }
       html.clean #subs { opacity: 0 !important; }
@@ -18,14 +19,15 @@
     <div id="root" data-composition-id="main" data-start="0" data-duration="49.688" data-width="1080" data-height="1920">
       <video id="film" class="clip" src="assets/film.mp4" muted playsinline data-start="0" data-duration="49.688" data-track-index="1"></video>
       <audio id="mix" class="clip" data-start="0" data-duration="49.688" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
-      <div id="foot"></div>
+      <div id="foot"></div><div id="foot2"></div>
       <div id="subs"></div>
     </div>
     <script>
       const X = window.XR, D = 49.688, S = window.SHOTS.map((s) => [s.id, s.start, s.end]);
-      X.captions2({ seed: "xr067-lock-check", size: 92, chars: 21, words: 5, lockPos: true, cuts: S.map((x) => x[1]), pos: () => "bottom",
+      X.captions2({ seed: "xr067-lock-check", size: 90, chars: 23, words: 6, lockPos: true, cuts: S.map((x) => x[1]), pos: () => "bottom",
         keys: ["door", "door?", "check.", "again.", "less", "picture", "picture.", "same.", "blur", "stove", "stove.", "right.", "locked", "memory", "blurry.", "back.", "stop.", "point", "loud.", "locked.", "attention.", "clear", "away."], big: ["LESS"],
         look: { line: "slide", key: "flip", key2: "lift", big: "wipe", num: "growcount", exit: "fade" } });
+      const f2 = document.getElementById("foot2"); X.life((t) => { f2.style.opacity = Math.max(0, Math.min(1, (t - 20.2) / .5, (28.6 - t) / .4)); });
       const tl = gsap.timeline({ paused: true }), clock = { t: 0 };
       tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
       window.__timelines["main"] = tl; X.tick(0); tl.seek(0);
