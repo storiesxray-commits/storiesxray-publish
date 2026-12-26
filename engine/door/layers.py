@@ -19,7 +19,8 @@ def xray(o, cam, tgt, p, throw, ka=0., fov=.62, rest=1600, doubt=None, bare=None
     if p <= 0: return o
     ht, w = o.shape[:2]; H = homog(cam, tgt, fov, w, ht, -.15); T = np.hypot(*(np.array(cam[:2]) - tgt[:2])) ; y0 = max(proj(np.array([(-1.8, 2.31, .16)]), cam, tgt, fov, w, ht)[0, 1] * 1920 / ht, -30.); yy = y0 + (rest - y0) * min(p, 1); y = np.arange(ht, dtype=np.float32) * 1920 / ht; top = proj(np.array([(-1.8, 2.31, .16)]), cam, tgt, fov, w, ht)[0, 1]; rev = (np.clip((yy - y) / 6, 0, 1) * np.clip((np.arange(ht) - top) / 3, 0, 1))[:, None]
     yy = max(yy, 0) if yy > 0 else yy; I = inside(throw, ka) if doubt is None else inside(0., ka) * (1 - doubt) + inside(1., ka) * doubt; fl = cv2.INTER_AREA if w > 900 else cv2.INTER_LINEAR; W_ = lambda q, z: cv2.warpPerspective(q, homog(cam, tgt, fov, w, ht, z) @ A0, (w, ht), flags=fl); F = W_(I, -.10); E = _edges(I)
-    sd_ = sum(W_(E, z) for z in (-.17, -.24, -.31, -.38, -.45)) * .24; d = F * .74 + sd_ * np.exp(-1.6 * F) + W_(I, -.52) * .16 * np.exp(-1.2 * F)      # parts have a front, sides that turn with the lens, and a back; d = (1 - np.exp(-1.15 * d)) * rev
+    sd_ = sum(W_(E, z) for z in (-.17, -.24, -.31, -.38, -.45)) * .24; d = F * .74 + sd_ * np.exp(-1.6 * F) + W_(I, -.52) * .16 * np.exp(-1.2 * F)      # parts have a front, sides that turn with the lens, and a back
+    d = (1 - np.exp(-1.15 * d)) * rev
     if bare is not None: o = o * (1 - rev)[..., None] + bare * rev[..., None]      # what is in front of the lock (a key) is only seen as its inside
     o *= (1 - .84 * rev)[..., None]; o += MINT * (d ** 1.2)[..., None] * .72 + HOT * (d ** 4)[..., None] * .70 + np.float32([.004, .020, .017]) * rev[..., None]
     if p < 1.001: l = (np.exp(-((y - yy) / 5) ** 2) * 1.6 + .12 * np.exp(-((y - yy) / 26) ** 2))[:, None, None]; o += HOT * np.float32([.45, 1, .9]) * l * min(p * 14, 1)
