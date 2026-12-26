@@ -1,0 +1,43 @@
+# Renders the opening of xr067 (engine/headdoor) in parts at the same time: gh api -X POST repos/<repo>/actions/workflows/headdoor.yml/dispatches
+name: headdoor
+on:
+  workflow_dispatch:
+    inputs:
+      parts: { required: true, type: string }
+      of: { required: true, type: string }
+      spp: { required: true, type: string, default: "12" }
+permissions:
+  contents: read
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.parts) }}
+    env:
+      OF: ${{ inputs.of }}
+      SPP: ${{ inputs.spp }}
+      PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /tools/
+            /engine/wax/
+            /engine/door/
+            /engine/headdoor/
+            /engine/flesh/smooth.py
+            /videos/xr067-lock-check/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy opencv-python-headless requests && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Head and take
+        run: mkdir -p w/takes && (for i in 1 2 3; do python tools/coverr.py get woman-leaving-the-house-5furkonqu1 w/takes && break; sleep 20; done) && cd w && bash ../engine/headdoor/get.sh
+      - name: Frames
+        run: cd w && python part.py "$PART" "$OF" "$SPP" ../videos/xr067-lock-check/film.py && ls out | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "headdoor-${{ matrix.part }}", path: w/out, retention-days: 3, compression-level: 0 }
