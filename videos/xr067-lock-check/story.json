@@ -1,71 +1,82 @@
 {
- "sha256": "0d269171cfc03b3249928e7e31ba52657041b5b1a3392ec1ad9dcae2fdbda62e",
- "viewer": "independent agent, blind, 26/12/2026 (captions and picture only, no audio)",
- "told_back": "You leave home and can't remember whether you locked the door, so you check, and check again, and end up less sure. Each look is stored like a photo, all nearly identical, so after a few checks they pile up and blur. Scientists tested it with a stove: after many checks people still remembered correctly that it was off, but trusted that memory less. So the door was probably locked the whole time; only the memory went fuzzy. The fix is to stop when you lock it, point at the lock and say 'locked' out loud, so your brain pays attention and keeps one clear picture, and then walk away.",
- "tells_the_topic": 9.5,
+ "sha256": "27d9aefc1594dcb9ebd528ee96d3b565b968509d5b747cf58eec858f3e6184df",
+ "viewer": "independent agent, 26/12/2026 (picture and captions only, no audio; it had the repo rules in its context, so not fully blind)",
+ "told_back": "You leave home and can't remember locking the door. Each check stores a near-identical picture, and the pictures blur together. In a stove test, people who checked many times still remembered correctly but trusted the memory less. Fix: lock it, stop, point, say Locked, walk away.",
+ "tells_the_topic": 9,
+ "first_3s": 8.8,
+ "after_the_end": 8.2,
+ "looks_like_stock": [],
  "got_lost_at": [],
  "would_swipe_at": {
-  "second": 16,
-  "why": "same door plate with more translucent copies from 11 to 20 s"
+  "second": 34,
+  "why": "'only the memory got blurry' feels like an ending, then the logo holds before the tip"
  },
+ "one_film": 9,
+ "visual_direction": 8.6,
  "shots": [
   {
    "id": "s01",
-   "sees": "woman behind the glass; X-ray of the lock, the bolt slides in and out",
-   "explains": 8,
+   "sees": "face-door opens, flight down the hallway",
+   "explains": 8.5,
    "belongs": true
   },
   {
    "id": "s02",
-   "sees": "her face, the keyhole, the X-ray again, she goes out of focus on 'less sure'",
-   "explains": 7,
+   "sees": "woman at the glass, lock, X-ray, she blurs",
+   "explains": 8.5,
    "belongs": true
   },
   {
    "id": "s03",
-   "sees": "translucent framed copies of the lock land one on another",
-   "explains": 7,
-   "belongs": true
-  },
-  {
-   "id": "s04",
-   "sees": "the stacked copies have become an unreadable smear",
+   "sees": "the lock becomes a picture; hallway lined with identical pictures",
    "explains": 9,
    "belongs": true
   },
   {
+   "id": "s04",
+   "sees": "pictures pile up and smear",
+   "explains": 9.5,
+   "belongs": true
+  },
+  {
    "id": "s05",
-   "sees": "flame and knob go to OFF, copies pile up, tick becomes a question mark",
-   "explains": 7,
+   "sees": "stove knob off, copies stack, tick becomes ?",
+   "explains": 8.5,
    "belongs": true
   },
   {
    "id": "s06",
-   "sees": "the blurry stack slides left and the real lock is sharp and bolted",
-   "explains": 8,
+   "sees": "stack slides aside, the bolt was locked",
+   "explains": 9,
    "belongs": true
   },
   {
    "id": "s07",
-   "sees": "a key enters and the X-ray shows it throwing the bolt",
-   "explains": 8,
+   "sees": "logo over the blurred door, then the key",
+   "explains": 5,
    "belongs": true
   },
   {
    "id": "s08",
-   "sees": "the shadow of a pointing hand touches the keyhole",
-   "explains": 7,
+   "sees": "shadow hand points at the lock",
+   "explains": 9,
    "belongs": true
   },
   {
    "id": "s09",
-   "sees": "X-ray and ring on 'Locked', then one sharp picture",
-   "explains": 7,
+   "sees": "ring on 'Locked', one sharp picture",
+   "explains": 8,
    "belongs": true
   },
   {
    "id": "s10",
-   "sees": "the picture drops and the woman walks off",
+   "sees": "her silhouette leaves",
+   "explains": 8.5,
+   "belongs": true
+  },
+  {
+   "id": "s11",
+   "sees": "back through the hallway, the face closes",
    "explains": 9,
    "belongs": true
   }

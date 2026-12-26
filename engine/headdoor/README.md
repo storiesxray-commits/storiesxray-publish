@@ -1,0 +1,4 @@
+# headdoor: a carved head whose face is a door (xr067, do not reuse the image in another topic)
+Head: MakeHuman base mesh (CC0), turned into a distance grid (`mesh.py`, `sdf.c`). `head.c` ray-marches the head, hat, coat, brass and the hallway inside; its end wall is the finished film, so the shot arrives in the film with no cut.
+Frames: 0-181 the opening, 1000-1143 the way back (the face shuts), 2000-2178 the same photo on every door. Rendered in parallel by `.github/workflows/headdoor.yml` (20 parts, about 40 min).
+`comp2.py` colour, grain and captions; `snd2.py`, `snd3.py` sound; `fin2.py` splices only the changed groups of pictures (it borrows the helpers of the xr063 splice). Lesson: the last and first frames of each shot are blended with the bare plate, or the mouldings show at the edges.
