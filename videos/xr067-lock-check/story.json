@@ -1,70 +1,73 @@
 {
- "sha256": "87d03036371908fbaa53379a12f168e91b638b1f211b66eb7364be715dfb408a",
- "viewer": "",
- "told_back": "",
- "tells_the_topic": null,
+ "sha256": "0d269171cfc03b3249928e7e31ba52657041b5b1a3392ec1ad9dcae2fdbda62e",
+ "viewer": "independent agent, blind, 26/12/2026 (captions and picture only, no audio)",
+ "told_back": "You leave home and can't remember whether you locked the door, so you check, and check again, and end up less sure. Each look is stored like a photo, all nearly identical, so after a few checks they pile up and blur. Scientists tested it with a stove: after many checks people still remembered correctly that it was off, but trusted that memory less. So the door was probably locked the whole time; only the memory went fuzzy. The fix is to stop when you lock it, point at the lock and say 'locked' out loud, so your brain pays attention and keeps one clear picture, and then walk away.",
+ "tells_the_topic": 9.5,
  "got_lost_at": [],
- "would_swipe_at": null,
+ "would_swipe_at": {
+  "second": 16,
+  "why": "same door plate with more translucent copies from 11 to 20 s"
+ },
  "shots": [
   {
    "id": "s01",
-   "sees": "",
-   "explains": null,
-   "belongs": null
+   "sees": "woman behind the glass; X-ray of the lock, the bolt slides in and out",
+   "explains": 8,
+   "belongs": true
   },
   {
    "id": "s02",
-   "sees": "",
-   "explains": null,
-   "belongs": null
+   "sees": "her face, the keyhole, the X-ray again, she goes out of focus on 'less sure'",
+   "explains": 7,
+   "belongs": true
   },
   {
    "id": "s03",
-   "sees": "",
-   "explains": null,
-   "belongs": null
+   "sees": "translucent framed copies of the lock land one on another",
+   "explains": 7,
+   "belongs": true
   },
   {
    "id": "s04",
-   "sees": "",
-   "explains": null,
-   "belongs": null
+   "sees": "the stacked copies have become an unreadable smear",
+   "explains": 9,
+   "belongs": true
   },
   {
    "id": "s05",
-   "sees": "",
-   "explains": null,
-   "belongs": null
+   "sees": "flame and knob go to OFF, copies pile up, tick becomes a question mark",
+   "explains": 7,
+   "belongs": true
   },
   {
    "id": "s06",
-   "sees": "",
-   "explains": null,
-   "belongs": null
+   "sees": "the blurry stack slides left and the real lock is sharp and bolted",
+   "explains": 8,
+   "belongs": true
   },
   {
    "id": "s07",
-   "sees": "",
-   "explains": null,
-   "belongs": null
+   "sees": "a key enters and the X-ray shows it throwing the bolt",
+   "explains": 8,
+   "belongs": true
   },
   {
    "id": "s08",
-   "sees": "",
-   "explains": null,
-   "belongs": null
+   "sees": "the shadow of a pointing hand touches the keyhole",
+   "explains": 7,
+   "belongs": true
   },
   {
    "id": "s09",
-   "sees": "",
-   "explains": null,
-   "belongs": null
+   "sees": "X-ray and ring on 'Locked', then one sharp picture",
+   "explains": 7,
+   "belongs": true
   },
   {
    "id": "s10",
-   "sees": "",
-   "explains": null,
-   "belongs": null
+   "sees": "the picture drops and the woman walks off",
+   "explains": 9,
+   "belongs": true
   }
  ]
 }

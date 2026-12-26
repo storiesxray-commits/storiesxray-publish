@@ -106,28 +106,28 @@
  "opening_test": {
   "candidates": [
    {
-    "frame0": "",
-    "contradiction_seen": "",
-    "score": null
+    "frame0": "Worried woman behind the glass; under her face the X-rayed lock with the bolt thrown",
+    "contradiction_seen": "The bolt slides in and out while she stares: locked or not?",
+    "score": 7.4
    },
    {
-    "frame0": "",
-    "contradiction_seen": "",
-    "score": null
+    "frame0": "Large close-up of her face, the lock comes after",
+    "contradiction_seen": "None in frame 0; the bolt arrives 0.8 s later",
+    "score": 6.3
    },
    {
-    "frame0": "",
-    "contradiction_seen": "",
-    "score": null
+    "frame0": "Extreme close-up of the X-rayed lock, she appears at 1.0 s",
+    "contradiction_seen": "A mechanism that moves, no human stake yet",
+    "score": 6.6
    }
   ],
   "chosen": 0,
   "strongest_later_shot": {
-   "shot": "",
-   "score": null
+   "shot": "s02, 8.75-10.25 s: her face goes out of focus on 'less sure'",
+   "score": 7.9
   },
-  "scored_by": "",
-  "why": ""
+  "scored_by": "independent agents, 25-26/12/2026",
+  "why": "A has the person, the door and the question in one frame. It does NOT reach 9 yet."
  },
  "windows": {
   "0-0.3": "her stare and the mint line already moving",

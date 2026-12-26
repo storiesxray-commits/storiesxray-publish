@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "IN PRODUCTION 25/12 night: V4 final render running (one continuous shot, engine/door)",
+ "hold_reason": "26/12: finished and watched. Passes CRAFT (8.1), one film (8.7) and the blind viewer (clarity 8, never lost, every shot >= 7). FAILS: opening 7.4 (needs 9 and to beat the strongest later shot, 7.9); art direction 7.5 (needs 8); one gap of 4.4 s without a visual event (23.7-28.1). To do in one go: a new opening (her eyes drop to the bolt, one decisive move), her back in the window at 30-34 s, HI bigger and OFF dim while the flame is on, a mint key inside the X-ray, caption split at 24.21 ('people still' / 'remembered it right.').",
  "title": "You checked the lock TWICE. That's why you're not sure",
  "experiment": {
   "engine": "hyperframes",
@@ -95,7 +95,10 @@
  "caption_instagram": "Confession time. How far from home were you the last time you turned around to check the door?\n\nThe annoying part: going back is what makes the memory fuzzy. Train drivers in Japan have a better trick, and you can steal it tonight.\n\nBe honest about the distance below 🔑\n\n#memory #psychology #habits #dailylife",
  "human_angle": "A small daily shame nobody talks about, going back to the door, explained without calling anyone crazy: every look is one more photo on the pile. It ends with something you can do tonight.",
  "promise_check": "0:00 the question; 0:07 'less sure'; 0:11-0:20 why; 0:21-0:28 the stove study; 0:31 it was locked; 0:38-0:46 the fix.",
- "qa_words_ok": ["coverr", "rayed"],
+ "qa_words_ok": [
+  "coverr",
+  "rayed"
+ ],
  "writing": {
   "title_form": "MAYÚSCULA",
   "desc_form": "contradicción primero, un dato, un consejo",
