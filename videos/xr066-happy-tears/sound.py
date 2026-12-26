@@ -1,4 +1,4 @@
-# xr066 V3: one bedroom. Pause, rewind and play are heard: a soft tape stop, a rewind flutter, a click. Paper hearts for the votes.
+# xr066 V3 round 5: the balloon's tears fill the bedroom. Water is heard from the first frame, freezes with the picture, runs backwards, and is silent at the end.
 MUSIC.update(tension_start=27.0, tension_len=25.0, resolve=58.8, dip=50.9, dip_w=1.8, gain=1.35, sfx_duck=1.0, sting_gain=.62, motif=dict(start=0.0, bpm=60, minor=[220.0, 329.63, 440.0, 392.0, 329.63, 261.63], major=[220.0, 329.63, 440.0, 554.37, 440.0, 329.63], gain=.13))
 _put = put
 def put(x, at, g=.01, *a, **k): return _put(x, at, g * 1.35, *a, **k)
@@ -19,15 +19,9 @@ def hum2(d): t = t_(d); return (np.sin(2 * np.pi * 100 * t) + .4 * np.sin(2 * np
 def stop_(d=.5): t = t_(d); return np.sin(2 * np.pi * np.cumsum(260 * (1 - t / d) ** 1.6 + 30) / SR) * env(d, .005, .12)
 def rew_(d=.75): t = t_(d); return bp(rng.standard_normal(len(t)), 900, 4200) * (.5 + .5 * np.sign(np.sin(2 * np.pi * np.cumsum(14 + 30 * t / d) / SR))) * env(d, .05, .1) + .25 * np.sin(2 * np.pi * np.cumsum(500 + 1700 * t / d) / SR) * env(d, .05, .1)
 def paper(): return bp(rng.standard_normal(int(SR * .05)), 1500, 6500) * np.exp(-t_(.05) * 70)
-put(room(2.9), 0, .010); put(cloth(.7), .02, .030); put(cloth(.5), 1.5, .018); put(airin(.5), 2.2, .010)
-put(stop_(.5), 2.5, .045); put(click(500, .04), 2.52, .030); put(rew_(.75), 3.5, .022)   # round 4: the pause lands at 2.5
-put(dusk(2.9), 4.25, .010); [put(paper(), 5.65 + 2.6 * (k / 17) ** 1.3 + .08 * rng.random(), .010 + .006 * rng.random(), pan=.5 * np.sin(k * 2.3)) for k in range(18)]   # round 4: our bed at night, the hearts land one by one
-put(garden(2.8), 6.95, .010); put(gold(1.8), 7.0, .012); put(clink(), 10.2, .012)   # the morning comes in through the window; put(cloth(.4), 10.6, .014)
 put(stop_(.4), 12.9, .030); put(scan(.9), 12.98, .026); put(gold(1.0), 14.05, .014); put(bluen(1.0), 15.1, .006); put(whoosh(1.5), 14.9, .018); put(gold(2.0), 16.15, .024)   # the scan falls, the camera goes in, both lights meet
 for k in range(7): put(drip(960 - 70 * (k % 5)), 17.0 + .27 * k, .013 + .004 * (k % 2), pan=.4 * np.sin(k * 2.3))
 put(whoosh(1.2), 17.9, .018)
-put(garden(4.2), 19.6, .010); put(cloth(.4), 19.7, .016)
-put(whoosh(.4), 28.6, .012); put(paper(), 29.1, .06); put(thump(170, .08), 29.12, .05); put(whoosh(.4), 29.3, .012); put(paper(), 29.8, .06); put(thump(160, .08), 29.82, .05)
 for a, n in ((37.9, 40), (46.4, 40)): [put(paper(), a + 1.6 * rng.random() + .3, .012 + .012 * rng.random(), pan=.6 * np.sin(k * 2.1)) for k in range(n)]
 for a in (40.3, 48.05):                                             # the hearts run together into the sign
     [put(paper(), a + 1.05 * rng.random(), .013, pan=.6 * np.sin(k * 1.9)) for k in range(34)]; put(whoosh(.9), a + .15, .012)
@@ -36,6 +30,20 @@ for k in range(15): put(paper(), 41.8 + .12 * k, .016, pan=.5 * np.sin(k * 1.7))
 put(whoosh(.9), 43.5, .020, pan=-.3); [put(paper(), 44.0 + .8 * rng.random(), .016, pan=-.4) for k in range(34)]; put(gold(1.0), 44.5, .012); put(whoosh(.6), 45.45, .014, pan=-.6)
 put(stop_(.5), 49.25, .045); put(click(500, .04), 49.3, .040); put(whoosh(.8), 50.0, .014); put(stop_(.9), 50.45, .040)          # and time stops in the air
 put(whoosh(.9), 52.1, .020, pan=.3); [put(paper(), 52.6 + .8 * rng.random(), .016, pan=.4) for k in range(34)]; put(gold(1.4), 53.2, .016)
-put(room(3.2), 55.4, .008); put(clink(), 56.0, .010); put(room(4.4), 58.8, .008); put(gold(2.4), 59.9, .014); put(whoosh(1.1), 61.6, .014); [put(paper(), 61.6 + 1.3 * rng.random(), .010 + .006 * rng.random(), pan=.5 * np.sin(k * 1.3)) for k in range(26)]   # round 4: back on the bed, the hearts let go and hang
 put(stop_(.6), 63.38, .045); put(click(500, .04), 63.4, .030)
 put(click(640, .04), 65.55, .035); put(room(2.2), 65.6, .010); put(cloth(.8), 65.7, .026); put(gold(2.0), 65.6, .020); [put(paper(), 66.2 + 1.2 * rng.random(), .012, pan=.5 * np.sin(k)) for k in range(14)]
+
+def fall(d, g=1., a=.03, r=.15): t = t_(d); n = rng.standard_normal(len(t)); return (bp(n, 420, 2600) * .8 + lp(rng.standard_normal(len(t)), 240, 3) * 1.6 + bp(rng.standard_normal(len(t)), 2600, 7800) * .28 * (.6 + .4 * lp(rng.standard_normal(len(t)), 9) * 14)) * env(d, a, r) * g   # heavy water landing in water
+def lap(d): t = t_(d); y = np.zeros(len(t)); [y.__setitem__(slice(i, i + len(q)), y[i:i + len(q)] + q[:len(y[i:i + len(q)])]) for i, q in ((int(k * SR), drip(420 + 500 * rng.random()) * (.3 + .7 * rng.random())) for k in np.arange(.05, max(.1, d - .4), .19) + .08 * rng.random())]; return y * env(d, .1, .3)
+def suck(d): t = t_(d); return bp(rng.standard_normal(len(t)), 300, 2400) * np.exp((t - d) * 3.2) * env(d, .02, .03) + .22 * np.sin(2 * np.pi * np.cumsum(160 + 900 * (t / d) ** 2) / SR) * env(d, .05, .04)
+put(thump(58, .5), 0, .085); put(splash(1.0), 0, .11, pan=.2); put(fall(2.6, 1., .004, .012), 0, .046, pan=.18); put(lap(2.55), .05, .010, pan=-.2)      # frame 0: the room is already flooding
+put(cloth(.6), .55, .022); put(cloth(.5), 1.4, .016)
+put(stop_(.5), 2.61, .040); put(click(500, .04), 2.61, .022); put(suck(.75), 3.5, .042); put(rew_(.75), 3.5, .016)                                             # frozen on 'crying?', then the water runs back up into the eyes
+put(dusk(2.75), 4.25, .010); put(cloth(.3), 4.7, .012); put(cloth(.4), 6.0, .010); put(garden(2.7), 7.0, .010); put(clink(), 8.6, .010); put(clink(), 9.3, .008)
+put(splash(.7), 19.55, .030); put(fall(4.6, 1., .02, .4), 19.55, .032); put(whoosh(.9), 23.7, .024); put(fall(3.4, .7, .4, .6), 24.1, .018, pan=.3); put(lap(3.8), 24.4, .010); put(whoosh(1.3), 27.0, .022); put(under(1.6), 27.1, .020)   # up to the balloon, down its water, the brand over the sea, in
+put(whoosh(.4), 28.6, .012); put(paper(), 29.1, .06); put(thump(170, .08), 29.12, .05); put(whoosh(.4), 29.3, .012); put(paper(), 29.8, .06); put(thump(160, .08), 29.82, .05)
+put(room(2.05), 55.4, .008); put(clink(), 56.0, .010)
+put(splash(.5), 57.45, .024); put(fall(.18, 1., .004, .012), 57.45, .046); put(stop_(.6), 57.62, .042); put(click(500, .04), 57.62, .032)                       # 'pause?': the falls stop in the air
+for k in range(9): put(glass() * .5, 58.2 + .52 * k, .004 + .003 * (k % 3), pan=.6 * np.sin(k * 2.1))                                                          # hanging drops
+put(gold(2.6), 59.9, .016)
+put(gold(1.6), 66.8, .016); put(drip(700), 67.35, .016); put(room(1.6), 66.8, .006)                                                                            # one last drop on still water
