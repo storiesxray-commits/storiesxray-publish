@@ -14,13 +14,14 @@ def inside(throw, ka):
         u = np.linspace(0, 1, 160); q = np.stack([-.62 + 1.6 * u, -1.98 + .20 * np.sin(u * 2 * np.pi * 8)], 1); m = np.zeros((TH, TW), np.uint8); cv2.polylines(m, [_p(q)], False, 255, 8, cv2.LINE_AA, SH); _s += cv2.GaussianBlur(m, (0, 0), 1.2).astype(np.float32) * (.75 / 255)
     D = _s.copy(); e = 1.28 * throw; _part(D, [(-.55 + e, -1.36), (-.12 + e, -1.36), (0 + e, -1.16), (.34 + e, -1.16), (.46 + e, -1.36), (1.88 + e, -1.36), (1.95 + e, -1.29), (1.95 + e, -.61), (1.88 + e, -.54), (-.55 + e, -.54)], 1.25, r=.40, edge=.5)
     c, s = np.cos(ka), np.sin(ka); b = np.array([(-.10, .05), (-.10, -.72), (.10, -.72), (.10, .05)]); _part(D, np.stack([b[:, 0] * c - b[:, 1] * s, b[:, 0] * s + b[:, 1] * c - .95], 1), .9, r=.12); return D
-def xray(o, cam, tgt, p, throw, ka=0., fov=.62, rest=1600, doubt=None):
+def xray(o, cam, tgt, p, throw, ka=0., fov=.62, rest=1600, doubt=None, bare=None):
     """p 0..1: the mint line comes down from the top to rest (px at 1920); above it the door is seen through. doubt 0..1: the bolt in and the bolt out at the same time, more of one or of the other"""
     if p <= 0: return o
     ht, w = o.shape[:2]; H = homog(cam, tgt, fov, w, ht, -.15); T = np.hypot(*(np.array(cam[:2]) - tgt[:2])) ; y0 = max(proj(np.array([(-1.8, 2.31, .16)]), cam, tgt, fov, w, ht)[0, 1] * 1920 / ht, -30.); yy = y0 + (rest - y0) * min(p, 1); y = np.arange(ht, dtype=np.float32) * 1920 / ht; top = proj(np.array([(-1.8, 2.31, .16)]), cam, tgt, fov, w, ht)[0, 1]; rev = (np.clip((yy - y) / 6, 0, 1) * np.clip((np.arange(ht) - top) / 3, 0, 1))[:, None]
     yy = max(yy, 0) if yy > 0 else yy; d = cv2.warpPerspective(inside(throw, ka) if doubt is None else inside(0., ka) * (1 - doubt) + inside(1., ka) * doubt, H @ A0, (w, ht), flags=cv2.INTER_AREA if w > 900 else cv2.INTER_LINEAR); d = (1 - np.exp(-1.15 * d)) * rev
+    if bare is not None: o = o * (1 - rev)[..., None] + bare * rev[..., None]      # what is in front of the lock (a key) is only seen as its inside
     o *= (1 - .84 * rev)[..., None]; o += MINT * (d ** 1.2)[..., None] * .72 + HOT * (d ** 4)[..., None] * .70 + np.float32([.004, .020, .017]) * rev[..., None]
-    if p < 1.001: l = (np.exp(-((y - yy) / 5) ** 2) * 1.6 + .12 * np.exp(-((y - yy) / 26) ** 2))[:, None, None]; o += HOT * np.float32([.45, 1, .9]) * l
+    if p < 1.001: l = (np.exp(-((y - yy) / 5) ** 2) * 1.6 + .12 * np.exp(-((y - yy) / 26) ** 2))[:, None, None]; o += HOT * np.float32([.45, 1, .9]) * l * min(p * 14, 1)
     return o
 def ring(o, cam, tgt, c, grow, a, fov=.62):
     ht, w = o.shape[:2]; X_, Y_ = np.meshgrid(np.arange(TW // 2) / R0 * 2 - HX, Y1 - np.arange(TH // 2) / R0 * 2); g = np.hypot(X_ - c[0], Y_ - c[1]) - grow; m = (np.exp(-(g / .05) ** 2) + .22 * np.exp(-(g / .25) ** 2)).astype(np.float32); S2 = np.array([[2 / R0, 0, -HX], [0, -2 / R0, Y1], [0, 0, 1]])

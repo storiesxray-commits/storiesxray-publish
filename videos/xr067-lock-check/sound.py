@@ -25,17 +25,17 @@ def slide(d=.9): t = t_(d); return bp(rng.standard_normal(len(t)), 1200, 5200) *
 put(out(wd(3, 1)), 0, .012)
 # 1. the X-ray comes down and shows the bolt in and out at once: is it locked?
 scan(0, .9, .008); put(metal([1650, 3300], .14, 30), .75, .012); rise(1.7, .8, .006); put(click(700, .05), .72, .012)
-for i, q in enumerate([.42, .86, wd(1, 5) + .02, wd(1, 7) + .02, 2.02] + [wd(2, 7) + .30 + .27 * i for i in range(5)]): put(clunk(), q, (.046 if i < 5 else .028) * (1 if i % 2 else .8), pan=.12)      # the bolt: out, in, out, in
+for i, q in enumerate([.14, .56, .98, wd(1, 5) + .02, wd(1, 7) + .02] + [wd(2, 7) + .30 + .27 * i for i in range(5)]): put(clunk(), q, (.046 if i < 5 else .028) * (1 if (i + 1) % 2 else .8), pan=.12)      # the bolt: out, in, out, in
 # 2. she checks, and checks again: a shadow, the lock, the X-ray
 put(cloth(.6), wd(2, 5) - .3, .014); put(cloth(.5), wd(2, 8) - .1, .012); scan(wd(2, 7) + .05); put(click(1200, .05), wd(2, 9), .014); rise(wd(2, 11) - .4); put(sweep(330, 150, 1.4), wd(2, 14), .008)
 # 3. every look is a photo
-LK = [wd(3, 5) + .10, wd(3, 13) + .02, wd(3, 15) + .10] + list(wd(4, 1) + np.cumsum([0, .36, .32, .28, .25, .22, .20, .18, .17, .16, .16]))
+LK = [wd(3, 5) + .10, wd(3, 13) + .02, wd(3, 14) + .55, wd(3, 16) + .30] + list(wd(4, 1) + np.cumsum([0, .36, .32, .28, .25, .22, .20, .18, .17, .16, .16]))
 for i, q in enumerate(LK): photo(q, i, 1.25 if i < 3 else 1 - .03 * i)
 put(under(wd(5, 0) - wd(4, 6)), wd(4, 6), .010)
 # 4. the stove
-S0 = wd(5, 0) - .36; photo(S0 + .1, 3, 1.4); t0 = wd(5, 5); put(gas(t0 - S0 - .1), S0 + .1, .013); put(click(900, .06), t0 - .10, .030); put(flame(), t0 - .05, .035)
+S0 = wd(5, 0) - .36; photo(S0 + .1, 3, 1.4); t0 = wd(5, 5); put(gas(t0 - S0 - .1), S0 + .1, .013); put(click(900, .06), t0 - .30, .018); put(clunk(), t0 + .02, .034); put(flame(), t0 - .05, .035)
 for i in range(8): photo(wd(5, 7) + .02 + .17 * i, i + 4, .75)
-put(bell(1318.5), wd(5, 10), .010); put(sweep(360, 140, 1.4), wd(5, 15), .009)
+put(bell(1318.5), wd(5, 13), .012); put(sweep(360, 140, 1.4), wd(5, 15), .009)
 # 5. they fall, the pile is pulled aside, and there is the door
 F0 = wd(6, 0) - .75; P0 = wd(6, 0) + .25; put(slide(.9), F0, .020); put(whoosh(.8), F0, .016)
 put(slide(1.1), P0, .034); [put(metal([2300 + 90 * i, 3900], .10, 40), P0 + .10 + .06 * i, .006, pan=-.1 - .05 * i) for i in range(12)]; T0 = wd(6, 8) - .35; scan(T0); put(clunk(), wd(6, 8) + .02, .040); put(bell(880), wd(6, 8), .010); rise(wd(7, 0) - .2); put(slide(.7), wd(7, 0) - .15, .014)
