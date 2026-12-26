@@ -338,7 +338,11 @@ def s23(t,D,e):
 def clean(f):
     """no brand on the shoe"""
     h=cv2.cvtColor(f,cv2.COLOR_BGR2HSV);m=(((h[...,0]<7)|(h[...,0]>172))&(h[...,1]>165)&(h[...,2]>60)).astype('f4');m=cv2.GaussianBlur(cv2.dilate(m,np.ones((9,9))),(0,0),4)[...,None];g=f.mean(-1,keepdims=True)*.55*np.array([.9,1,1.1]);return (f*(1-m)+g*m).astype(np.uint8)
-def s24(t,D,e):i=t*30;f=clean(rf('s24',i)).astype('f4')*.62;return twin2('s24',i,17.8,[[.70+.05*t/D,0,-100],[0,.70+.05*t/D,-12]],1,True,f,.10,False)
+def s24(t,D,e):
+    """under the name of the channel the line goes down and leaves the place in bones; his double turns the corner first"""
+    i=t*30;f=clean(rf('s24',i));L=-40+2000*ss(e(w(18,'where'))-.10,e(w(18,'where'))+.42,t);m=(YY<L).astype('f4')[...,None];g=f.astype('f4')*.62
+    if L>-30:g=g*(1-.55*m)+lines(f,1.3)*clear(f)[...,None]*m
+    o=twin2('s24',i,17.8,[[.70+.05*t/D,0,-100],[0,.70+.05*t/D,-12]],1,True,g,.10,False);return scanline(o,L,1-ss(1880,1935,L)) if L>-30 else o
 def s25(t,D,e):
     """what they tested: left or right? on the glass; then we go into the tour"""
     i=t*30;f=lift(rf('s25',i).astype('f4'));q=box('s25',i);v=np.zeros((400,740),'f4');T0=.18
@@ -386,7 +390,8 @@ def fork(k,l,r,dim=1.):
             P=np.array([(540,1960),(540,1400),(540+sg*60,1366),(540+sg*700,1350)],float);v+=poly(partial(np.vstack([P,P[::-1]]),.5*u),1.,False,9)
     return f+ramp(v)
 def s28(t,D,e):
-    st=e(w(20,'stopped'));l,r=e(w(20,'left')),e(w(20,'right'));k=lambda a:ss(a-.12,a+.25,t);return fork(t*30,k(l)*(1-.75*k(r)),k(r),1-.36*ss(st+.02,st+.24,t))
+    st=e(w(20,'stopped'));l,r=e(w(20,'left')),e(w(20,'right'));k=lambda a:ss(a-.12,a+.25,t);f=fork(t*30,k(l)*(1-.75*k(r)),k(r),1-.36*ss(st+.02,st+.14,t));z=1+.26*ss(l-.30,l+.12,t);x=540-540*ss(l-.30,l+.12,t)+1080*ss(r-.16,r+.26,t)   # he looks left, then right
+    return push(f,z,x,900) if z>1.0005 else f
 def s29a(t,D,e):
     """he is at the fork; his double already leans to one side"""
     a=ss(.05,.6,t);b=fork(148,0,.55,.64);j=6+t*20;A=np.float32([[.50,0,560+70*ss(.3,D,t)],[0,.50,560]]);w_=lambda x:cv2.warpAffine(x,A,(W,H));g=w_(ghost(rf('s30',j),mk('s30',j))*np.clip((1880-YY)/420,0,1)[...,None]);mg=w_(mk('s30',j)*np.clip((1880-YY)/420,0,1))[...,None];b=b*(1-.55*mg*a)+g*a;b=push(b,1+.05*t/D,700,900);return shoulder(b,'s32',t*30,-190,640,1.12,.85,6,1,(.95,1.0,.92))

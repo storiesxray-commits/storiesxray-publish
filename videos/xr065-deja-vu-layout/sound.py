@@ -6,7 +6,7 @@ def wd(i, j): return _wd(i, j - 1)      # words counted from 1 here
 _C = {s["id"]: s["start"] for s in cuts} if isinstance(cuts, list) and cuts and isinstance(cuts[0], dict) else {s["id"]: s["start"] for s in __import__("json").load(open(f"{ROOT}/videos/{VID}/hyperframes/shots.json"))}
 _o = list(_C); _E = {a: (_C[_o[i + 1]] if i + 1 < len(_o) else TOT) for i, a in enumerate(_o)}
 c = lambda k: _C[k]; L_ = lambda k: _E[k] - _C[k]
-MUSIC.update(voice_lift=[(0.0, 1.45, 6.5)], tension_start=6.0, tension_len=80.0, resolve=c("s38"), dip=c("s31") + .1, dip_w=.55, gain=1.12, sfx_duck=.7, motif=dict(start=0.0, bpm=54, minor=[220.0, 329.63, 246.94, 329.63, 174.61, 261.63, 220.0, 261.63], major=[220.0, 329.63, 277.18, 329.63, 185.0, 277.18, 220.0, 277.18], gain=.09))
+MUSIC.update(voice_lift=[(0.0, 1.45, 8)], tension_start=6.0, tension_len=80.0, resolve=c("s38"), dip=c("s31") + .1, dip_w=.55, gain=1.12, sfx_duck=.7, motif=dict(start=0.0, bpm=54, minor=[220.0, 329.63, 246.94, 329.63, 174.61, 261.63, 220.0, 261.63], major=[220.0, 329.63, 277.18, 329.63, 185.0, 277.18, 220.0, 277.18], gain=.09))
 N_ = lambda d: rng.standard_normal(len(t_(d)))
 def air(d, g=.35): return under(d) * g
 def hall(d): t = t_(d); return bp(N_(d), 120, 700) * env(d, .35, .35) * (.8 + .2 * np.sin(2 * np.pi * .23 * t))
@@ -32,7 +32,7 @@ def clock(): return tick(True)
 def switch(): t = t_(.12); return hp(N_(.12), 1500) * np.exp(-t * 90) + .6 * np.sin(2 * np.pi * 190 * t) * np.exp(-t * 40)
 def ring(f=3400): t = t_(.5); return (np.sin(2 * np.pi * f * t) + .6 * np.sin(2 * np.pi * f * 1.47 * t) + .3 * np.sin(2 * np.pi * f * 2.09 * t)) * np.exp(-t * 11)
 # hall: Sam and his double
-put(hall(3.0), 0, .040); put(thump(47, 1.1), 0, .26); put(step(), .0, .09); put(breath(.8), .02, .060); put(ring(1180), .02, .020); put(shimmer(1.6), 0, .008); put(step(), .62, .050); put(step(), 1.20, .24); put(np.flip(thump(47, 1.0)), .68, .10); put(breath(.5), 1.12, .16); put(thump(41, .9), 1.19, .66); put(step(), 1.75, .026); put(step(), 2.35, .024)
+put(hall(3.0), 0, .022); put(thump(47, 1.1), 0, .10); put(step(), .0, .06); put(breath(.8), .02, .034); put(ring(1180), .02, .010); put(shimmer(1.6), 0, .008); put(step(), .62, .025); put(step(), 1.20, .24); put(np.flip(thump(47, 1.0)), .68, .10); put(breath(.5), 1.12, .10); put(thump(41, .9), 1.19, .98); put(step(), 1.75, .026); put(step(), 2.35, .024)
 put(air(3.2), c("s03"), .008); put(cloth(.35), wd(3, 3) - .1, .030); put(thump(64, .4), wd(3, 3), .07); [put(step(), c("s03") + .25 + .62 * k, .018) for k in range(2)]
 put(air(L_("s04")), c("s04"), .010); put(birds(L_("s04")), c("s04"), .0022); put(scan(.62), wd(4, 8) - .37, .024); put(shimmer(1.2), wd(4, 9) - .1, .003); put(glass(), wd(4, 9) + .1, .006)
 put(air(L_("s05"), .3), c("s05"), .009); put(breath(.7), c("s05") + .05, .026); put(sweep(300, 90, .5), _E["s05"] - .45, .012); put(cloth(.45), wd(5, 7), .022); put(step(), wd(5, 7) + .35, .022)
@@ -62,7 +62,9 @@ put(hall(L_("s22")), c("s22"), .012); put(lp(water(2.2), 380) * 1.4, c("s22"), .
 # corridor, the name of the channel
 put(hall(L_("s23") + L_("s24")), c("s23"), .016); [put(step(), c("s23") + .25 + .66 * k, .026) for k in range(10)]; [put(hp(step(), 500), c("s23") + .9 + .58 * k, .016) for k in range(9)]; put(breath(.7), wd(17, 3) - .4, .020)   # his double, lighter, always a step before him
 put(rumble(1.6), wd(17, 7) - .2, .010)
+put(scan(.55), wd(18, 5) - .1, .014)
 # second test
+put(whoosh(.35), wd(20, 8) - .28, .010); put(whoosh(.35), wd(20, 10) - .14, .010)
 put(air(1.7, .3), c("s25"), .008); put(blip(620, .09), c("s25") + .22, .016); put(blip(780, .09), c("s25") + .56, .016); put(whoosh(.55), _E["s25"] - .50, .016)
 put(hall(L_("s26")), c("s26"), .010); [put(whoosh(.5), c("s26") + a, .009) for a in (.5, 2.5)]; put(shimmer(L_("s26")), c("s26"), .0022)
 put(birds(L_("s27") + L_("s28")), c("s27"), .0030); put(leaves(L_("s27") + L_("s28")), c("s27"), .007); put(hall(1.6), c("s27"), .012); put(scan(.65), c("s27") + .30, .020); put(ring(2700), wd(19, 17) + .2, .008)
