@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-25 23:06 Cordoba",
+ "quote": "Bueno dale",
+ "asked": "¿Lo programo para el 30/12 así como está, aunque el inicio tenga 7 y no 9? (told before: opening 7 and tied with the scan, five weak shots including the logo, one plain cut too many, 5.5 s without a strong visual change)",
+ "sha256": "30506a178adc7804fe0741d779e77c51243992770cece3496427d48edfe03b03",
+ "codes": [
+  "xr3:opening_too_weak:7.0(need 9)",
+  "xr3:a_later_shot_grips_more_than_the_opening:7.0>=7.0",
+  "xr3:gate_04_first_frame:fail",
+  "xr3:gate_05_first_second:fail",
+  "joins:too_many_hard_breaks:4(max 3)",
+  "story:viewer_got_lost_at:[32.0, 36.5]",
+  "story:s04:does_not_explain_its_phrase:6(min 7)",
+  "story:s06:does_not_explain_its_phrase:6(min 7)",
+  "story:s07:does_not_explain_its_phrase:5(min 7)",
+  "story:s15:does_not_explain_its_phrase:2(min 7)",
+  "story:s15:has_nothing_to_do_with_the_rest",
+  "story:s21:does_not_explain_its_phrase:6(min 7)",
+  "dynamics:5.5s_without_a_visual_event"
+ ]
+}

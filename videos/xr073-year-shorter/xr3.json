@@ -905,12 +905,12 @@
   "20_visual_originality": "pass",
   "21_rights": "pass",
   "23_identity": "pass",
-  "04_first_frame": "pending",
-  "05_first_second": "pending",
+  "04_first_frame": "fail",
+  "05_first_second": "fail",
   "17_audiovisual": "pending",
   "18_sound": "pending",
-  "19_sync": "pending",
-  "22_technical": "pending",
+  "19_sync": "pass",
+  "22_technical": "pass",
   "24_final_editorial": "pending"
  }
 }

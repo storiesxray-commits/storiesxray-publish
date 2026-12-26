@@ -157,6 +157,7 @@ if os.path.getsize(final) > CAP:
     run("ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-i", final, *enc, "-map", "1:a", "-c:a", "copy", "-pass", "2", "-t", str(d_), "-movflags", "+faststart", "-use_editlist", "0", tmp)
     os.replace(tmp, final)
 shutil.rmtree(f"{OUT}/hf_clean", ignore_errors=True)
+[os.remove(f"{OUT}/frames/{f}") for f in (os.listdir(f"{OUT}/frames") if os.path.isdir(f"{OUT}/frames") else []) if f.startswith("c_")]   # xr073: an old clean frame gave a new film the old thumbnail
 meta = json.load(open(f"{V}/meta.json"))
 if meta.get("thumbnail"): run(PY, "tools/thumbnail.py", VID)
 else: run("ffmpeg", "-y", "-loglevel", "error", "-ss", str(meta.get("thumb_time", 1.0)), "-i", final, "-frames:v", "1", "-q:v", "2", f"{OUT}/thumb.jpg")

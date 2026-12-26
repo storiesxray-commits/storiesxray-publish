@@ -1,0 +1,55 @@
+{
+  "content_id": "xr-073",
+  "repo_id": "xr073-year-shorter",
+  "sha256": "30506a178adc7804fe0741d779e77c51243992770cece3496427d48edfe03b03",
+  "file_size_bytes": 89020624,
+  "duration_seconds": 82.112,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 60.0,
+  "video_bit_rate": 8532418,
+  "faststart": true,
+  "title_youtube": "Wasn't it JUST December? Why years feel shorter",
+  "description_youtube": "Nobody can fully explain why years feel shorter. But ask a 20-year-old and a 70-year-old how fast last year went and you get almost the same answer: way too fast. The gap only shows up when you ask about the last ten years.\n\nSo what changes with age? One new clue comes from 577 adults who watched the same eight minutes of TV in a brain scanner. The older the viewer, the longer their brain stayed in each state before moving to the next.\n\nWhether that's the reason the years fly is still a guess, and the researchers say so too. Other teams haven't found that remembering more events makes the years feel longer.\n\nThe number of doors in our towers is just to show the idea, it isn't a measurement. We built the wooden calendar, the moon and the X-ray for this one; the family scenes are from Coverr.\n\nSources:\nhttps://pubmed.ncbi.nlm.nih.gov/41028152/\nhttps://pubmed.ncbi.nlm.nih.gov/20163781/\nhttps://www.livescience.com/health/neuroscience/new-study-reveals-why-time-seems-to-move-faster-the-older-we-get\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC8551580\n\n#timeflies #brain #newyear #psychology",
+  "caption_instagram": "Somewhere in your phone there's a list from January. How many things on it actually happened? 🌙\n\nTell us the one that did happen, even if it's small.\n\n(And watch the two moons. They stay level the whole time.)\n\n#timeflies #newyearseve #brainfacts",
+  "tags": [
+    "why years feel shorter",
+    "why does time go faster as you get older",
+    "time flies",
+    "time perception",
+    "brain and time",
+    "neural states",
+    "aging brain study",
+    "new year",
+    "psychology of time",
+    "X-Ray Everyday"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Lugtmeijer et al. (2025), Communications Biology: neural states get longer with age while 577 adults watch the same 8-minute film",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41028152/"
+    },
+    {
+      "title": "Friedman & Janssen (2010), Acta Psychologica: 1,865 adults of 16 to 80 say time passes quickly; age matters mostly for the last 10 years",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20163781/"
+    },
+    {
+      "title": "Live Science (2025): what the authors say, what is only a hypothesis, and the advice of co-author Linda Geerligs",
+      "url": "https://www.livescience.com/health/neuroscience/new-study-reveals-why-time-seems-to-move-faster-the-older-we-get"
+    },
+    {
+      "title": "2021 study: the number of remembered events did not predict how fast the last 5 years felt",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8551580"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "12:37",
+  "checks_failed": []
+}

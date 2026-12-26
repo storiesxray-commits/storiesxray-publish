@@ -222,8 +222,14 @@ lay = "|".join(f"{(i % cols) * 540}_{(i // cols) * 960}" for i in range(len(file
 run("ffmpeg", "-y", "-loglevel", "error", *inp, "-filter_complex", "".join(f"[{i}]" for i in range(len(files))) + f"xstack=inputs={len(files)}:layout={lay}:fill=black", "-q:v", "3", f"{OUT}/qa_mid.jpg")
 old = json.load(open(f"{OUT}/qa_report.json")) if os.path.exists(f"{OUT}/qa_report.json") else {}
 vis = old.get("visual") if (old.get("visual") or {}).get("sha256") == sha else None
+# The owner may accept named shortfalls of ONE video (videos/<id>/owner_ok.json: his words, date, exact codes). Scores stay as they are, everything else still blocks.
+_ok = f"{ROOT}/videos/{VID}/owner_ok.json"; accepted = []
+if os.path.exists(_ok):
+    _w = json.load(open(_ok)); accepted = [e for e in errs if e in _w.get("codes", [])] if _w.get("quote") and _w.get("sha256") == sha else []
+    errs = [e for e in errs if e not in accepted]
+    if accepted: print("ACCEPTED BY THE OWNER", _w.get("date"), accepted)
 rep = {"id": VID, "sha256": sha, "duration": round(dur, 3), "loudness": I, "true_peak": TP, "voice_margin_db": margin, "voice": tm.get("voice_name"),
-       "errors": errs, "visual": vis, "pass": not errs and bool(vis)}
+       "errors": errs, "accepted_by_owner": accepted, "visual": vis, "pass": not errs and bool(vis)}
 json.dump(rep, open(f"{OUT}/qa_report.json", "w"), indent=1, ensure_ascii=False)
 print(json.dumps({k: rep[k] for k in ("duration", "loudness", "true_peak", "voice_margin_db", "voice")}))
 print("ERRORS:", errs if errs else "none")

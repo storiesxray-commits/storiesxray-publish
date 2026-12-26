@@ -38,11 +38,11 @@ for s in T['shots']:
 T['opening'].update(picture="The top of her head is a wooden calendar: little month doors bang open and her brain glows behind them while she gasps.",first_words="Wait. Wasn't it JUST December?",effect='A wooden clack on frame 0, one bang per month, the heaviest on December at 1.55 s, then twelve doors slam in half a second')
 json.dump(T,open(f'{V}/treatment.json','w'),indent=1,ensure_ascii=False)
 U1='https://pubmed.ncbi.nlm.nih.gov/41028152/';U2='https://pubmed.ncbi.nlm.nih.gov/20163781/';U3='https://www.livescience.com/health/neuroscience/new-study-reveals-why-time-seems-to-move-faster-the-older-we-get';U4='https://pmc.ncbi.nlm.nih.gov/articles/PMC8551580'
-desc=f"""Ask a 20-year-old and a 70-year-old how fast last year went and you get almost the same answer: way too fast. The gap only shows up when you ask about the last ten years.
+desc=f"""Nobody can fully explain why years feel shorter. But ask a 20-year-old and a 70-year-old how fast last year went and you get almost the same answer: way too fast. The gap only shows up when you ask about the last ten years.
 
 So what changes with age? One new clue comes from 577 adults who watched the same eight minutes of TV in a brain scanner. The older the viewer, the longer their brain stayed in each state before moving to the next.
 
-Whether that's really why the years fly is still a guess, and the researchers say so too. Other teams haven't found that remembering more events makes the years feel longer.
+Whether that's the reason the years fly is still a guess, and the researchers say so too. Other teams haven't found that remembering more events makes the years feel longer.
 
 The number of doors in our towers is just to show the idea, it isn't a measurement. We built the wooden calendar, the moon and the X-ray for this one; the family scenes are from Coverr.
 
@@ -53,13 +53,13 @@ Sources:
 {U4}
 
 #timeflies #brain #newyear #psychology"""
-M={"render_style":"hyperframes","language":"en-US","category":"Education","made_for_kids":False,"altered_or_synthetic_realistic":False,"publish_timezone":"America/New_York","platforms":["youtube"],"series":"X-Ray Everyday","status":"hold","hold_reason":"WAITING FOR THE OWNER 25/12/2026 23:00. Third cut finished: independent visual review 8.6, nothing blocks, topic told back 9.5, one film 8.6. Does not pass by its own rules: opening 7 (needs 9 and above every later shot; ties with s08); s04 6, s06 6, s07 5, s21 6 and the logo shot 2 explain below 7; 4 plain cuts (max 3). Schedule only if Kevin says so.",
+M={"social_cover_shift":0,"render_style":"hyperframes","language":"en-US","category":"Education","made_for_kids":False,"altered_or_synthetic_realistic":False,"publish_timezone":"America/New_York","platforms":["youtube"],"series":"X-Ray Everyday","status":"ready",
 "title":"Wasn't it JUST December? Why years feel shorter","thumb_time":0.0,
 "experiment":{"engine":"hyperframes","engine_note":"Our own walnut calendar tower and paper moon (engine/tower, three.js) on the same table as real family takes (Coverr); X-ray head from engine/head","universe":"X-Ray Everyday","format":"lab","lab_id":"H22","topic_type":"time-perception","duration_bucket":"long","duration_s":82.1,"duration_note":"Owner 24/12: as long as the explanation needs","x01":"none","hook_type":"parent_double_take_with_months_flying","technique":"paper-theatre cutaway with a synchronised race","loop":True,"cta":"none","voice":"xr1","tone":"awe","voices":["xr1","xr2"],"multi_voice":True,"voice_tempo":1.0,"opening":"months_open_by_themselves_beside_her","ending":"new_door_becomes_the_star","brand_line":"This is Stories X-Ray, where we open up everyday life.","brand_line_family":"personal","brand_position":"pre_payoff","caption_look":{"line":"scale","key":"pop","key2":"underline","big":"stack","num":"roll","exit":"up"},"footage":True,"subject":"invisible","why_this_form":T['why_this_form']},
 "description":desc,
-"tags":["why does time go faster as you get older","why years feel shorter","time flies","time perception","brain and time","neural states","aging brain study","new year","psychology of time","X-Ray Everyday"],
+"tags":["why years feel shorter","why does time go faster as you get older","time flies","time perception","brain and time","neural states","aging brain study","new year","psychology of time","X-Ray Everyday"],
 "pinned_comment":"Which year of your life felt the longest? Ours are always the ones when we moved somewhere new.".replace("Ours are always the ones when we moved somewhere new.","Tell us how old you were."),
-"caption_instagram":"Finish this sentence before you scroll: “This year went by so fast that I still haven't ______.” 🌙\n\nThen watch the two moons. They never stop being level, promise.\n\n#timeflies #newyearseve #brainfacts",
+"caption_instagram":"Somewhere in your phone there's a list from January. How many things on it actually happened? 🌙\n\nTell us the one that did happen, even if it's small.\n\n(And watch the two moons. They stay level the whole time.)\n\n#timeflies #newyearseve #brainfacts",
 "human_angle":"Turns a brain-scan result into something you can see in one look: two towers, one moon, different doors. And says out loud what nobody has proven.",
 "promise_check":"0:00 wasn't it just December; 0:12 the last ten years; 0:39 the race of the two moons; 0:51 same eight minutes; 1:02 why it may feel shorter; 1:10 nobody has proven how to change it.",
 "sources":[{"title":"Lugtmeijer et al. (2025), Communications Biology: neural states get longer with age while 577 adults watch the same 8-minute film","url":U1},{"title":"Friedman & Janssen (2010), Acta Psychologica: 1,865 adults of 16 to 80 say time passes quickly; age matters mostly for the last 10 years","url":U2},{"title":"Live Science (2025): what the authors say, what is only a hypothesis, and the advice of co-author Linda Geerligs","url":U3},{"title":"2021 study: the number of remembered events did not predict how fast the last 5 years felt","url":U4}],

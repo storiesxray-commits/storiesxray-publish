@@ -1,4 +1,5 @@
 {
+ "social_cover_shift": 0,
  "render_style": "hyperframes",
  "language": "en-US",
  "category": "Education",
@@ -9,8 +10,7 @@
   "youtube"
  ],
  "series": "X-Ray Everyday",
- "status": "hold",
- "hold_reason": "WAITING FOR THE OWNER 25/12/2026 23:00. Third cut finished: independent visual review 8.6, nothing blocks, topic told back 9.5, one film 8.6. Does not pass by its own rules: opening 7 (needs 9 and above every later shot; ties with s08); s04 6, s06 6, s07 5, s21 6 and the logo shot 2 explain below 7; 4 plain cuts (max 3). Schedule only if Kevin says so.",
+ "status": "ready",
  "title": "Wasn't it JUST December? Why years feel shorter",
  "thumb_time": 0.0,
  "experiment": {
@@ -53,10 +53,10 @@
   "subject": "invisible",
   "why_this_form": "Time cannot be filmed, so it gets one body (a moon that never changes speed) and its divisions get another (doors). A physical tower shows both at once and stops people confusing real time with felt time. Plain bank footage is about 20 %: mom's face asks every question and one hug cannot be faked; the explanation is all ours, so more would only decorate."
  },
- "description": "Ask a 20-year-old and a 70-year-old how fast last year went and you get almost the same answer: way too fast. The gap only shows up when you ask about the last ten years.\n\nSo what changes with age? One new clue comes from 577 adults who watched the same eight minutes of TV in a brain scanner. The older the viewer, the longer their brain stayed in each state before moving to the next.\n\nWhether that's really why the years fly is still a guess, and the researchers say so too. Other teams haven't found that remembering more events makes the years feel longer.\n\nThe number of doors in our towers is just to show the idea, it isn't a measurement. We built the wooden calendar, the moon and the X-ray for this one; the family scenes are from Coverr.\n\nSources:\nhttps://pubmed.ncbi.nlm.nih.gov/41028152/\nhttps://pubmed.ncbi.nlm.nih.gov/20163781/\nhttps://www.livescience.com/health/neuroscience/new-study-reveals-why-time-seems-to-move-faster-the-older-we-get\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC8551580\n\n#timeflies #brain #newyear #psychology",
+ "description": "Nobody can fully explain why years feel shorter. But ask a 20-year-old and a 70-year-old how fast last year went and you get almost the same answer: way too fast. The gap only shows up when you ask about the last ten years.\n\nSo what changes with age? One new clue comes from 577 adults who watched the same eight minutes of TV in a brain scanner. The older the viewer, the longer their brain stayed in each state before moving to the next.\n\nWhether that's the reason the years fly is still a guess, and the researchers say so too. Other teams haven't found that remembering more events makes the years feel longer.\n\nThe number of doors in our towers is just to show the idea, it isn't a measurement. We built the wooden calendar, the moon and the X-ray for this one; the family scenes are from Coverr.\n\nSources:\nhttps://pubmed.ncbi.nlm.nih.gov/41028152/\nhttps://pubmed.ncbi.nlm.nih.gov/20163781/\nhttps://www.livescience.com/health/neuroscience/new-study-reveals-why-time-seems-to-move-faster-the-older-we-get\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC8551580\n\n#timeflies #brain #newyear #psychology",
  "tags": [
-  "why does time go faster as you get older",
   "why years feel shorter",
+  "why does time go faster as you get older",
   "time flies",
   "time perception",
   "brain and time",
@@ -67,7 +67,7 @@
   "X-Ray Everyday"
  ],
  "pinned_comment": "Which year of your life felt the longest? Tell us how old you were.",
- "caption_instagram": "Finish this sentence before you scroll: “This year went by so fast that I still haven't ______.” 🌙\n\nThen watch the two moons. They never stop being level, promise.\n\n#timeflies #newyearseve #brainfacts",
+ "caption_instagram": "Somewhere in your phone there's a list from January. How many things on it actually happened? 🌙\n\nTell us the one that did happen, even if it's small.\n\n(And watch the two moons. They stay level the whole time.)\n\n#timeflies #newyearseve #brainfacts",
  "human_angle": "Turns a brain-scan result into something you can see in one look: two towers, one moon, different doors. And says out loud what nobody has proven.",
  "promise_check": "0:00 wasn't it just December; 0:12 the last ten years; 0:39 the race of the two moons; 0:51 same eight minutes; 1:02 why it may feel shorter; 1:10 nobody has proven how to change it.",
  "sources": [

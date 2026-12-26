@@ -1,6 +1,6 @@
-# xr073 · Every year feels shorter (H22) · HOLD
+# xr073 · Every year feels shorter (H22) · 30/12/2026
 
-WAITING FOR THE OWNER 25/12/2026 23:00. Third cut finished: independent visual review 8.6, nothing blocks, topic told back 9.5, one film 8.6. Does not pass by its own rules: opening 7 (needs 9 and above every later shot; ties with s08); s04 6, s06 6, s07 5, s21 6 and the logo shot 2 explain below 7; 4 plain cuts (max 3). Schedule only if Kevin says so.
+Third cut. Visual review 8.6, nothing blocks, topic told back 9.5, one film 8.6. The opening scored 7 (the rule asks 9) and four shots plus the logo explain below 7: Kevin accepted it on 25/12/2026 23:06 (owner_ok.json). The scores were not changed.
 
 Idea: the top of her head IS a calendar of little doors with her brain behind it. It opens the film (s01), explains the family (s04), the question (s06) and the end (s23, the NEW door).
 
