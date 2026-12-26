@@ -49,7 +49,7 @@ def ringat(im,cx,cy,rad,ga,fa,white=0.,tilt=.35,k=1.,gain=1.,ry_=0,dark=0):   # 
     if white>0: g=o[...,:3].mean(2,keepdims=True); o[...,:3]=o[...,:3]*(1-white)+white*(g*.35+o[...,3:]*.95)*np.float32([1.0,1.0,1.02])
     im=im.copy(); s=(slice(Y0-y0,Y1-y0),slice(X0-x0,X1-x0)); im[Y0:Y1,X0:X1]=over(im[Y0:Y1,X0:X1],o[s],k,.25,dark); return im
 def eyes(w,h,cam): return scene(w,h,3,cam,[.55,0,0,0,0,0],2)
-turn=lambda t:-.95*(t-30); tl=lambda t:.10+.012*np.sin(t*5.1)
+turn=lambda t:.95*(t-30); tl=lambda t:.10+.012*np.sin(t*5.1)
 def ears(w,h,cam,t,beam=0,ang=None,lean=None): return scene(w,h,3,cam,[turn(t) if ang is None else ang,tl(t) if lean is None else lean,beam,1,.004*np.sin(t*17)+.004,t],2)
 # ear rings: the whole head turns at 24.9 (left), 26.1 (back)
 hd=lambda t: 1.15*sm5(24.75,25.9,t)-1.15*sm5(26.2,27.4,t)+.10*np.sin(t*.9); hliq=lag(hd,18,28.5,tau=1.5)
@@ -111,7 +111,7 @@ def pic(t):
         sh=cv2.GaussianBlur(rr_(bz+4,80),(0,0),40)[...,None]; im=bg*(1-.55*sh*(1-k)); mo=rr_(bz+5,74*(1-k)+2); im=im*(1-mo)+mo*np.float32([96,92,86]); mb=rr_(bz,70*(1-k)+2); im=im*(1-mb)+mb*np.float32([16,14,12]); ms=rr_(0,50*(1-k)+1); im=im*(1-ms)+ms*cv2.warpAffine(scr,M,(W,H),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE)
         g=np.clip(1-np.abs((np.arange(W)[None]-np.arange(H)[:,None]*.45+120-60*(t-a)))/160,0,1)[...,None]*ms*26*(1-k); return np.clip(im+g,0,255).astype(np.uint8)
     if n=='s07':
-        an=-.35+.55*u; d=6.4-1.0*sm5(0,1,u); im=up(ears(RW,RH,look((np.sin(an)*d*.8,2.2,.6+np.cos(an)*d*.82),(.05,.10,.75),.60),t)); return ringat(im,540,440,165+10*np.sin(t*3),-turn(t)*1.6,-.2-turn(t)*.55,tilt=.35)
+        an=-.35+.55*u; d=6.4-1.0*sm5(0,1,u); im=up(ears(RW,RH,look((np.sin(an)*d*.8,2.2,.6+np.cos(an)*d*.82),(.05,.10,.75),.60),t)); return ringat(im,540,440,165+10*np.sin(t*3),turn(t)*1.6,.2+turn(t)*.55,tilt=.35)
     if n=='s08':
         z=sm(0,.12,u); ca=look((-1.0,2.5,6.0),(.1,.10,.75),.42); A=film(eyes(720,640,ca)).copy() if 'e2' not in _h else _h['e2']; _h['e2']=A; B=film(ears(720,640,look((-.6+.5*u,2.5,6.0),(.1,.10,.75),.42),t)); A=cv2.resize(A,(W,960),interpolation=cv2.INTER_CUBIC); B=cv2.resize(B,(W,960),interpolation=cv2.INTER_CUBIC)
         o=sm5(40.05,40.6,t); s=np.sin((t-40.1)*7)*np.exp(-(t-40.1)*1.1)*(t>40.1)
@@ -119,15 +119,15 @@ def pic(t):
         sx=int(round(46*s)); im[:960]=np.roll(im[:960],0,1); T=cv2.warpAffine(im[:960],np.float32([[1.09,0,-48-sx],[0,1.09,-40-14*o]]),(W,960),borderMode=cv2.BORDER_REPLICATE); Bt=cv2.warpAffine(im[960:],np.float32([[1.09,0,-48+sx],[0,1.09,-40+14*o]]),(W,960),borderMode=cv2.BORDER_REPLICATE); im=np.vstack([T,Bt])
         g=int(3+13*o+8*abs(s)); im[960-g:960+g]=(10,12,8); return im
     if n=='s09': c=16.75+t-a; sc=.98-.08*u; return grade(view(take(c),1460-560*sm(.12,.85,u),2160-960*sc,sc))
-    if n=='s10': c=30.2+t-a; sc=1.05+.075*u; return grade(view(take(c),1560+60*u,2160-960*sc,sc))
+    if n=='s10': c=22.85+t-a; sc=1.0+.10*u; return grade(view(take(c),1380+230*sm(0,1,u),2160-960*sc,sc))
     if n=='s11':
-        go=sm(57.3,58.6,t); D=-(.25*(t-a)+.9*max(0,t-57.9)**1.6*.55); bm=sm5(55.15,56.3,t); an=-1.0+.55*sm5(0,1,u); im=up(ears(RW,RH,look((np.sin(an)*5.0,2.5-.3*u,1.0+np.cos(an)*4.4),(.45,.05,.85),.62),t,beam=bm,ang=D+.9,lean=-.05*sm(56.9,57.8,t)+.02)); return im
+        go=sm(57.3,58.6,t); D=-(.25*(t-a)+.9*max(0,t-57.9)**1.6*.55); bm=sm5(55.15,56.3,t); an=-1.0+.55*sm5(0,1,u); im=up(ears(RW,RH,look((np.sin(an)*5.0,2.5-.3*u,1.0+np.cos(an)*4.4),(.45,.05,.85),.62),t,beam=bm,ang=-D+.9,lean=-.05*sm(56.9,57.8,t)+.02)); return im
     if n=='s12':
         x=cab(t); h=.05; acc=(cab(t+h)-2*x+cab(t-h))/h/h; ln=-acc*.018+.05*np.sin(t*9)*sm(70.2,71.2,t); nx=[q for q,_ in STEP if q>t-.10]; lamp=0.
         if t<67.4 and nx: lamp=sm(nx[0]-.42,nx[0]-.30,t)*(1-sm(nx[0]+.0,nx[0]+.10,t))
         ppl=np.interp(t,[61.15,62.1],[0,17.99]); an=.42-.30*u; d=6.9-.7*sm(61,64,t)-.5*sm(69.5,71.5,t); im=up(scene(RW,RH,4,look((np.sin(an)*d+x*.25,1.75,np.cos(an)*d),(x*.72,.92,0),.64),[x,np.clip(ln,-.42,.42),sm(70.5,71.5,t),lamp,int(ppl)],2)); return im
     if n=='s13':
-        bm=.9*(1-sm(74.3,74.95,t)); fl=.75+.25*np.sin(t*9)*(t>73.8); an=-.45+.5*u; w=sm(74.8,75.6,t); return up(ears(RW,RH,look((np.sin(an)*5.2,2.4-.5*u,.9+np.cos(an)*4.5),(.35,.08,.80),.62),t,beam=bm*fl,ang=-.75*(t-a)-.25*w*np.sin((t-74.8)*2.4),lean=.03+w*.13*np.sin((t-74.8)*2.4)))
+        bm=.9*(1-sm(74.3,74.95,t)); fl=.75+.25*np.sin(t*9)*(t>73.8); an=-.45+.5*u; w=sm(74.8,75.6,t); return up(ears(RW,RH,look((np.sin(an)*5.2,2.4-.5*u,.9+np.cos(an)*4.5),(.35,.08,.80),.62),t,beam=bm*fl,ang=.75*(t-a)+.25*w*np.sin((t-74.8)*2.4),lean=.03+w*.13*np.sin((t-74.8)*2.4)))
     if n=='s14':
         L=-.22; dr=np.clip((t-83.05)/1.05,0,1); y=2.55-2.8*dr**1.7; sl=.35+1.6*np.exp(-max(0,t-84.05)*1.1)*(t>84.0); al=sm(84.25,85.1,t)*(1-sm(88.1,88.7,t))*(.82+.18*np.sin(t*7)); y+=.05*np.sin(t*3)*(t>84.1)
         sq=.05*np.sin((t-85.4)*8)*sm(85.4,86.4,t)*(t<87.6)+.13*sm(87.55,87.8,t)*(1-sm(87.95,88.4,t)); sl+=1.2*sm(85.5,87.5,t)*(1-sm(88.4,90,t))
@@ -135,9 +135,9 @@ def pic(t):
         x=-.02-.10*np.clip((y-.25)/1.05,0,1.0)+(.13*sm(88.2,89.4,t) if t>88 else 0)+(.10*sm(83.9,84.4,t) if t<87.85 else 0); show=t>82.9
         r6=sm5(80.75,81.4,t)*(1-sm(83.0,83.35,t)); mg=(t-80)*2.2+3*sm(82,83,t); upk=sm5(88.0,89.6,t); an=-.35+.045*(t-a); d=7.4-1.0*sm(77,79.5,t)+.5*sm(80.5,81.5,t)-1.1*sm(83.2,85.6,t)+.9*upk
         im=up(scene(RW,RH,5,look((np.sin(an)*d,.75+.5*upk,np.cos(an)*d),(-.05,.55-.25*sm(83.4,85,t)+.62*upk+.18*sm(80.5,81.5,t)*(1-sm(83.2,85,t)),0),.62),[y,1. if show else 0,L,sq,al,t*1.3 if t>88 else .6*np.sin(t*2),r6,mg,sl,(t-80)*.8,t,x],2)); return im
-    if n=='s15': c=26.6+t-a; k=sm5(95.2,96.7,t); sc=1.0-.36*k; return grade(view(take(c),1560+840*k,(2160-960)*(1-k)+615*k,sc))
+    if n=='s15': c=25.0+t-a; k=sm5(95.2,96.7,t); sc=1.0-.36*k; return grade(view(take(c),1560+840*k,(2160-960)*(1-k)+615*k,sc))
     if n=='s16':
-        c=26.6+t-S[14][1]; sc=.64-.03*u; im=grade(view(take(c),2400+30*u,615,sc)); a1=lambda t:1.5*np.sin((t-97.5)*1.15); k=sm(98.3,99.3,t); m=sm5(102.1,103.0,t); g=a1(t); f=RL(t)
+        c=33.4+t-a; sc=.64-.03*u; im=grade(view(take(c),2400+30*u,615,sc)); a1=lambda t:1.5*np.sin((t-97.5)*1.15); k=sm(98.3,99.3,t); m=sm5(102.1,103.0,t); g=a1(t); f=RL(t)
         en=sm(97.6,98.2,t); e2=sm(100.0,100.6,t); dx=215*(1-m); im=ringat(im,540-dx,640,195+150*m,g*k,f*k,white=1,k=en*(1-sm(.55,.95,m)),tilt=.3,dark=.8); return ringat(im,540+dx,640,195+150*m,g,f,k=e2,tilt=.3,dark=.6)
     if n=='s17': c=28.3+t-a; k=sm5(107.6,109.7,t); sc=.60+.02*np.sin(u*3); return grade(view(take(c),2940-560*k,2160-960*sc-(2160-960*sc-600)*k,sc))
     if n=='s18': c=13.35-(b-t); cx,sc=1530,1.125-.0*u; cy=2160-960*sc; cy0=1120; cy=min(1120,cy); return glass(grade(view(take(c),cx,cy,sc)),c,cx,cy,sc)

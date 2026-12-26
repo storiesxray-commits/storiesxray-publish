@@ -30,3 +30,10 @@ Línea blanca = lo que dicen los ojos. Línea menta = lo que dice el oído. Dent
 - Michigan 2015 (Sivak y Schoettle): 6 a 12 % de adultos de EE. UU. con mareo moderado o severo alguna vez; es estimación. Para la descripción. https://deepblue.lib.umich.edu/items/e40cd64c-f4ef-4317-9905-64e096185f6c
 - Nunca mostrar a alguien con celular en el asiento del conductor: los Tesla particulares con FSD (Supervised) exigen conductor atento. El del celular es pasajero o va en robotaxi.
 - No es un video contra Tesla: el auto no falla. No usar el logo en miniatura ni nombrar la marca en el título.
+
+# V2 (26/12, 13:30): PRIMER CORTE COMPLETO, 1:55,7
+Idea final (gana sobre "dos horizontes"): el volante es un aro de vidrio lleno de líquido que se atrasa; ese mismo aro está en el oído. Aro blanco quieto = ojos, aro menta = oído. Toma del dueño (Pexels), voz xr10 ya grabada.
+Rehacer: `track.py` (giro y vibración), `film.py s01 ... s18` (planos, 30 cps, ~2 h en 2 núcleos), copiar los mp4 a `hyperframes/`, `hf_build.py --skip-voice`.
+Mezcla medida: nuestro 48,6 % (FALTA llegar a 50), real con animación 26,8 %, real plano 24,6 %.
+Falta: OK o cambios del dueño, subir lo nuestro a >= 50 %, treatment.json / xr3.json / director, revisión independiente, maquetas a 1080 nativo y 60 cps, qa.py, miniatura, programar.
+Trampa: en las maquetas, el disco gira con ángulo CRECIENTE; al revés el auto va marcha atrás.

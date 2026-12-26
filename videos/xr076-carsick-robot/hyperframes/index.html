@@ -33,11 +33,11 @@
       const X = window.XR, sm = X.sm, D = 115.7, $ = (i) => document.getElementById(i);
       const S = [["s01",0,4.62],["s02",4.62,8.85],["s03",8.85,14.15],["s04",14.15,18.2],["s05",18.2,27.55],["s06",27.55,34.85],["s07",34.85,38.15],["s08",38.15,42.35],["s09",42.35,48.45],["s10",48.45,54.6],["s11",54.6,59.75],["s12",59.75,71.95],["s13",71.95,76.55],["s14",76.55,92.3],["s15",92.3,97.5],["s16",97.5,104.25],["s17",104.25,111.1],["s18",111.1,115.7]];
       $("clips").outerHTML = S.map(([id, a, b], i) => `<div class="cam" id="c${id}" style="z-index:${1 + i}"><video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${a}" data-duration="${(Math.min(D, b + .02) - a).toFixed(3)}" data-track-index="${3 + i % 2}"></video></div>`).join("");
-      if (window.TIMING_FULL) { const w = TIMING_FULL.sentences[0].words; w[0].s = -0.6; w[1].s = -.4; }
+      if (window.TIMING_FULL) { const w = TIMING_FULL.sentences[0].words; w.slice(0, 5).forEach((x, i) => { x.s = -0.9 + .1 * i; }); }
       const IN = (t, ...L) => L.some((id) => { const q = S.find((x) => x[0] === id); return t >= q[1] - .001 && t < q[2]; });
       const TOP = ["s01", "s02", "s03", "s04", "s09", "s17", "s18"];
       X.captions2({ seed: "xr076-carsick-robot", size: 78, chars: 34, words: 6, lockPos: true, cuts: S.map((x) => x[1]).filter((x) => x > 0),
-        pos: (t) => { const q = Math.max(0, t + .1); return IN(q, "s08") ? 880 : IN(q, "s15") ? (q < 95.4 ? 260 : "bottom") : IN(q, ...TOP) ? 260 : "bottom"; },
+        pos: (t) => { const q = Math.max(0, t + .1); return IN(q, "s08") ? 880 : IN(q, "s14") ? (q < 80.6 || (q > 83.45 && q < 87.6) ? 236 : "bottom") : IN(q, "s15") ? (q < 95.4 ? 260 : "bottom") : IN(q, ...TOP) ? 260 : "bottom"; },
         show: { seventeen: "17" }, fx: { "17": { num: "roll" } },
         keys: ["itself", "wrong", "hollow", "liquid", "behind", "inside", "three", "turn", "closed", "phone", "parked", "opposite", "fine", "driver", "warning", "coming", "push", "sicker", "nobody", "stomach", "disagreed", "poisonous", "safe", "debate", "argument", "window", "same", "computer", "horizon", "poisoned"], big: ["throw", "turning"],
         prev: { line: "scale", key: "pop", big: "stack", num: "roll" },
@@ -45,7 +45,7 @@
       X.life((t) => {
         S.forEach(([id, a, b]) => { $("c" + id).style.opacity = t >= a - .001 && t < b ? 1 : 0; });
         $("headg").style.opacity = IN(t, "s01", "s02", "s03", "s04", "s18") ? .85 : IN(t, "s09", "s17") || (IN(t, "s15") && t < 95.5) ? .7 : 0;
-        $("foot").style.opacity = IN(t, "s16", "s15") ? .75 : IN(t, "s05", "s06", "s07", "s11", "s12", "s13", "s14") ? .35 : 0;
+        $("foot").style.opacity = IN(t, "s16", "s15") ? .75 : IN(t, "s05") ? .95 : IN(t, "s06", "s07", "s11", "s12", "s13", "s14") ? .55 : 0;
       });
       const tl = gsap.timeline({ paused: true }), clock = { t: 0 }, gr = { k: 0 };
       tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
