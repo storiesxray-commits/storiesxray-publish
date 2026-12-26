@@ -291,7 +291,7 @@
    "t1": 42.8,
    "words": "That survey went out partly through hospices, where people are already dying.",
    "kind": "ours",
-   "see": "the same 124 dark lamps; the camera goes back and all round them there are thousands lit: the survey drew its circle on the one dark patch, the hospices",
+   "see": "the same 124 dark lamps; the camera goes back and all round them there are thousands lit: the survey drew its circle on the one dark patch, the hospices; everyone else is outside",
    "role": "shows_cause",
    "because": "Why not necessarily? Because of where they asked: the circle fell on the lamps that were failing.",
    "bank_area": 0,
@@ -387,8 +387,8 @@
    "earns_place": "The living couple: the X-ray works on somebody we already love.",
    "bank_area": 0,
    "join": {
-    "link": "match_motion",
-    "carries": "the camera follows the band of sun along the photos, to the one of the two of them"
+    "link": "through",
+    "carries": "the camera goes into the photo she called us, and it is the photo of the two of them"
    },
    "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
    "music": "one held low piano note from 0.0",
@@ -564,7 +564,7 @@
   {
    "id": "r36",
    "t0": 108.5,
-   "t1": 109.78,
+   "t1": 110.32,
    "words": "So tomorrow, he's going back.",
    "kind": "augmented",
    "see": "sixty years later, the same profile: it is night at his window, the sun of the next day comes up on his face and he smiles",
@@ -584,7 +584,7 @@
   },
   {
    "id": "s37",
-   "t0": 109.78,
+   "t0": 110.32,
    "t1": 113.5,
    "words": "Just to be with her.",
    "kind": "ours",
@@ -603,8 +603,8 @@
  ],
  "mix": {
   "real": 0.0,
-  "augmented": 19.8,
-  "ours": 80.2
+  "augmented": 20.3,
+  "ours": 79.7
  },
  "continuity": {
   "one_person": "Only the grey-cardigan man. He never lies down, is never X-rayed at the head and never sits in her chair.",

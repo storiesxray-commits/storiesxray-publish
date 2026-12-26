@@ -9,7 +9,7 @@ T=dict(   # every take carries ~.5 s before and after its cut: the joins (film.p
  r15=(42.2,47.2,'old-man-flipping',8.4,930,370,1.03,1.0,1.12,.0,0), r18=(54.2,57.8,'an-old-man-looking-out',.0,690,800,1,1.05,1.6,.1,0),
  r23=(66.1,77.0,'old-man-standing-on-his',.4,730,740,1,1.13,1.06,.0,0), r28=(83.7,88.4,'old-man-drawing-a',9.0,380,400,1,1.06,1.05,.1,0),
  r31=(93.8,98.2,'old-man-making-a-call',8.4,870,880,1.05,1.12,1.55,.1,40), r32=(97.3,103.5,'old-man-greeting',.0,985,860,1,1.05,1.14,.0,0),
- r36=(107.9,111.0,'an-old-man-looking-out',19.65,770,800,1.06,1.16,1.75,.1,0))
+ r36=(107.9,111.2,'an-old-man-looking-out',22.75,790,800,1.06,1.18,1.75,.1,0))
 SPD=dict(r14=.66)
 W,H=1080,1920;X=np.arange(256)/255.;MINT=np.array([219,232,134],'f4')
 ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(min(max((x-a)/(b-a),0),1))

@@ -35,7 +35,7 @@ def clocks(a, b, g=.012):
 # One film: the next place is always heard about .4 s before it is seen, and every crossing of the camera has its own soft air
 def pas(at, d=.62, g=.020, up=True): t = t_(d); x = bp(rng.standard_normal(len(t)), 180, 1500) * np.sin(np.pi * t / d) ** 2; put(x, at - d * .55, g); put(sweep(95, 150, d) if up else sweep(150, 95, d), at - d * .55, g * .45)
 # 1. the photo; her voice goes into the hole; he is alive in there
-put(room(4.7), 0, .010); put(cloth(.5), .22, .030, pan=.4); put(sweep(120, 260, .5), .10, .016, pan=.3); put(paper(.34), .0, .050); put(paper(.2), .07, .030); put(air(2.2), .1, .008); put(radio_hiss(2.4), .05, .0045); put(sweep(110, 190, 1.5), 2.95, .010); put(tone1(587.33, 1.1), 2.95, .012, pan=-.4); put(tone1(880, 1.3), 3.32, .012, pan=.2); put(lampclick(), 3.36, .026); put(fil(1.3), 3.36, .008); put(breath(.8), 3.80, .012); pas(4.6, .55, .018)
+put(room(4.7), 0, .010); put(paper(.3), .30, .034, pan=.3); put(cloth(.5), .42, .030, pan=.4); put(sweep(120, 260, .5), .30, .016, pan=.3); put(paper(.34), .0, .050); put(paper(.2), .07, .030); put(air(2.2), .1, .008); put(radio_hiss(2.4), .05, .0045); put(sweep(110, 190, 1.5), 2.95, .010); put(tone1(587.33, 1.1), 2.78, .012, pan=-.4); put(tone1(880, 1.3), 3.26, .012, pan=.2); put(lampclick(), 3.32, .026); put(fil(1.3), 3.36, .008); put(breath(.8), 3.80, .012); pas(4.6, .55, .018)
 # 2. the call; the line crosses the wall
 put(room(2.7), 4.4, .009); put(cloth(.4), 4.8, .014); put(bell(1174.66)[:int(SR * .5)] * env(.5, .001, .3), 6.44, .006); pas(7.02, .64, .024); put(zap(.3), 7.16, .008, pan=-.2)
 # 3. her room, five minutes: he comes back into the photo
@@ -111,7 +111,7 @@ put(click(820, .05), 105.45, .020); put(thump(85, .25), 105.5, .024); put(rain(3
 for q,g in ((12.42, .024), (106.32, .010), (101.64, .014)): put(lampclick(), q, g)
 # 17. he goes back
 pas(108.35, .7, .016); put(cloth(.5), 108.62, .014); put(birds(4.6), 108.7, .006)   # the photo becomes him; he opens the curtain
-put(sweep(120, 240, .9), 108.65, .010); put(tone1(587.33, 1.2), 108.95, .010, pan=-.4); put(click(820, .05), 109.62, .020); put(thump(80, .3), 109.7, .026); put(room(3.6), 109.75, .008)
-for q in (110.05, 110.6, 111.15): put(step(), q, .016)
+put(sweep(120, 240, 1.2), 108.7, .010); put(tone1(587.33, 1.2), 108.95, .010, pan=-.4); put(click(820, .05), 110.12, .020); put(thump(80, .3), 110.2, .026); put(room(3.6), 109.75, .008)
+for q in (110.45, 110.95, 111.45): put(step(), q, .016)
 put(cloth(.6), 111.95, .016); put(thump(70, .35), 112.35, .012)   # he sits down
 put(glasst(.55), 111.5, .020); put(tone1(369.99, 1.8), 111.8, .013); put(tone1(587.33, 1.7), 111.85, .008)
