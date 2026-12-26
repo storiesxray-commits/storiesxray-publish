@@ -92,12 +92,12 @@
   ]
  },
  "first_frame": {
-  "visual": "Real hands put down a phone; on it, big, her message: 'Are we okay?'",
-  "verbal": "'They saw your message' on screen from the first frame",
-  "audio": "a sleeve and glass touching wood, one low piano note",
-  "emotional": "dread everyone recognises",
-  "cognitive": "that is a message I have sent",
-  "motion": "the hands are lowering the phone"
+  "visual": "A tiny person at the rim of a pit shaped like a chat bubble, three glowing dots like moons over it, 'Are we okay?' behind",
+  "verbal": "'They saw your message' starts on screen and in the voice from the first frame",
+  "audio": "a sub drop and a wide low chord",
+  "emotional": "the dread of waiting, made a place",
+  "cognitive": "that pit is the reply that never came",
+  "motion": "the camera is already rising"
  },
  "windows": {
   "0-0.3": "the phone lands, her message is readable",

@@ -1,18 +1,22 @@
 {
- "file_sha256": "c9979c484e2de4b75e11774b5b0b24269853d182decb65bf6f0211232bb3b155",
- "reviewer": "independent agent, last pass 26/12/2026 00:35",
- "average": 8.6,
- "direccion_visual": 8.5,
- "one_film": 8.5,
- "blocking": [],
- "hard_breaks": 3,
- "caveats": [
-  "11.42 counts as 'light' in a loose reading; strictly there would be 4 hard breaks",
-  "she or her phone is about 54 % of the real footage (rule for new videos: 60 %): the study needs a second person",
-  "audio not heard by anybody"
- ],
- "blind_viewer": {
-  "file": "first re-edit cut, not this one",
-  "told_back": "Someone texts 'Are we okay?', sees it was read, gets no reply and starts inventing reasons. A clear 'no' might stress you less than silence: in a study a 50-50 chance of a shock was more stressful than an almost certain one. Stress works like an alarm that stays on while something is still open. What hurts is the blank, not the answer."
+ "file_sha256": "37b7615ba3d0bfb0d1435e83cad1e0a709c2bee67ed2eb53fdbb71958e25823f",
+ "reviewer": "see story.json; every frame outside 0-3.2 s and 28.2-29.1 s is the file reviewed on 26/12 00:35",
+ "previous_review": {
+  "file_sha256": "c9979c484e2de4b75e11774b5b0b24269853d182decb65bf6f0211232bb3b155",
+  "reviewer": "independent agent, last pass 26/12/2026 00:35",
+  "average": 8.6,
+  "direccion_visual": 8.5,
+  "one_film": 8.5,
+  "blocking": [],
+  "hard_breaks": 3,
+  "caveats": [
+   "11.42 counts as 'light' in a loose reading; strictly there would be 4 hard breaks",
+   "she or her phone is about 54 % of the real footage (rule for new videos: 60 %): the study needs a second person",
+   "audio not heard by anybody"
+  ],
+  "blind_viewer": {
+   "file": "first re-edit cut, not this one",
+   "told_back": "Someone texts 'Are we okay?', sees it was read, gets no reply and starts inventing reasons. A clear 'no' might stress you less than silence: in a study a 50-50 chance of a shock was more stressful than an almost certain one. Stress works like an alarm that stays on while something is still open. What hurts is the blank, not the answer."
+  }
  }
 }

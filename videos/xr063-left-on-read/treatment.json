@@ -69,32 +69,32 @@
    "t0": 0.0,
    "t1": 1.3,
    "words": "They saw your message.",
-   "kind": "augmented",
-   "see": "real hands put her phone on a night desk; our chat: her message to Jamie and, on 'saw', the word Seen",
+   "kind": "ours",
+   "see": "the chat is a place: a tiny person at the rim of a bottomless pit shaped like the missing reply, three typing dots the size of moons over it, her message 'Are we okay?' like a lit building; a crane rises until it reads as a chat; 'Seen' lights up on 'saw'",
    "sound": "see sound.py at 0.00 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
-   "search": "done: see footage.json",
-   "fallback": "another part of the same series",
+   "search": "none: built by us",
+   "fallback": "none",
    "role": "opens_question",
-   "because": "the first thing anybody who has waited recognises: hands, a night desk, the word Seen",
-   "earns_place": "a real phone in real hands makes the message yours before anything is explained"
+   "because": "the question is shown as something nobody has seen: waiting for a reply is standing in front of an abyss",
+   "bank_area": 0
   },
   {
    "id": "p02",
    "t0": 1.3,
    "t1": 2.7,
    "words": "They didn't reply.",
-   "kind": "augmented",
-   "see": "closer on the same phone: the typing dots appear and stop",
+   "kind": "ours",
+   "see": "on 'didn't' the dots drop into the pit one after the other and the camera falls after them into the dark",
    "sound": "see sound.py at 1.30 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
-   "search": "done: see footage.json",
-   "fallback": "another part of the same series",
+   "search": "none: built by us",
+   "fallback": "none",
    "role": "shows_consequence",
-   "because": "she saw it was read, so she waits for the answer: the dots start and stop",
-   "earns_place": "the real screen on a real desk: the dots stop where you look for them every day"
+   "because": "the reply that was being typed falls away, and we go down with it: next cut, the same hole in her wall, the lights dying inside",
+   "bank_area": 0
   },
   {
    "id": "g1",
@@ -102,7 +102,7 @@
    "t1": 4.8,
    "words": "Okay. They're busy.",
    "kind": "ours",
-   "see": "the same words and the same 'Seen' as on her phone, now on a wall; under them the empty place of the answer; a guess, 'busy', jams askew and drops through",
+   "see": "the wall with the missing reply; the three lights are still falling inside the hole and go out one by one. the same words and the same 'Seen' as on her phone, now on a wall; under them the empty place of the answer; a guess, 'busy', jams askew and drops through",
    "sound": "see sound.py at 3.38 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
@@ -293,8 +293,8 @@
    "t0": 28.287,
    "t1": 30.087,
    "words": "shock, on the hand.",
-   "kind": "augmented",
-   "see": "a real hand becomes its X-ray and the current runs through the bones",
+   "kind": "ours",
+   "see": "our X-ray of a hand, asleep; the mint line wakes it as it climbs and the current runs through the bones",
    "sound": "see sound.py at 28.29 s",
    "music": "slow open question in minor; it resolves on 'You don't know yet'",
    "transition": "straight cut on the first word of the phrase",
@@ -302,7 +302,7 @@
    "fallback": "another part of the same series",
    "role": "shows_consequence",
    "because": "the current that climbed the snake arrives in a hand",
-   "earns_place": "a real palm turning into bone makes the shock land on you"
+   "bank_area": 0
   },
   {
    "id": "s11k",
@@ -675,8 +675,8 @@
  ],
  "mix": {
   "real": 13.0,
-  "augmented": 35.7,
-  "ours": 51.3
+  "augmented": 30.4,
+  "ours": 56.6
  },
  "attacks": [
   {
@@ -757,12 +757,15 @@
   ]
  },
  "opening": {
-  "picture": "real hands put her phone down; her message, 'Are we okay?', is already readable in frame 0",
+  "picture": "a person at the rim of an abyss shaped like a chat bubble, moon-sized typing dots, 'Are we okay?' readable in frame 0",
   "first_words": "They saw your message.",
-  "music": "one low open minor note from the first frame",
-  "effect": "the phone touches the desk at 0.26 s and 'Seen' pops at 0.32 s",
-  "together": "hand, thump, pop and the word 'saw' land inside the same half second",
-  "next_2_seconds": "the typing dots start, and stop exactly on 'reply'"
+  "music": "a wide low chord already sounding in frame 0",
+  "effect": "a sub drop at 0.00; three falling tones and a rush of air from 1.60, cut dead on the cut at 2.70",
+  "together": "'Seen' lights up on the word 'saw'; the dots fall on 'didn't'",
+  "next_2_seconds": "the lights land inside the hole in the wall and go out before 'Okay.'"
  },
- "reedit": "25/12 10:52 (owner: pull what misses the rules, rework, upload again). Out: office man, watch, sleeping woman, puzzle, and the graph over a blurred clip. In: one idea of our own that grows seven times. Script and voices unchanged."
+ "reedit": {
+  "before": "25/12 10:52 (owner: pull what misses the rules, rework, upload again). Out: office man, watch, sleeping woman, puzzle, and the graph over a blurred clip. In: one idea of our own that grows seven times. Script and voices unchanged.",
+  "26/12/2026": "new opening (engine/chatpit) and our own hand X-ray instead of the bank hand; every other frame is the previous file, bit by bit"
+ }
 }

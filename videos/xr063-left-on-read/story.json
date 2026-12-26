@@ -1,0 +1,26 @@
+{
+ "sha256": "37b7615ba3d0bfb0d1435e83cad1e0a709c2bee67ed2eb53fdbb71958e25823f",
+ "viewer": "independent blind viewer, 26/12/2026 (picture and captions, no audio)",
+ "tells_the_topic": 9.5,
+ "told_back": "You send 'Are we okay?', it says Seen and no reply comes, so your brain invents endings. In a study a 50-50 chance of a shock stressed people more than an almost certain one: stress is an alarm that stays on while there is something to figure out. An unanswered message is the same 50-50. What hurts is the blank, not the answer.",
+ "got_lost_at": [],
+ "would_swipe_at": null,
+ "first_3s": {
+  "score": 8,
+  "before": 4,
+  "note": "another blind reviewer, old and new unlabelled: old 4, first new cut 7"
+ },
+ "after_the_end": {
+  "score": 8,
+  "learned": "a 50-50 chance of a shock stressed people more than an almost certain one",
+  "knew_it_before": false,
+  "image_that_stays": "the boulder half scanned"
+ },
+ "looks_like_stock": [
+  11.5,
+  42.0,
+  80.0
+ ],
+ "blocking_defects": [],
+ "note": "judged before the pass marks of 26/12 applied (they start at xr066); scores as given"
+}
