@@ -50,7 +50,7 @@ put(sweep(1300,420,.85),83.1,.012); put(splash(.8),84.0,.045); drops(84.1,10,1.2
 for k in range(4): put(beep(520,.16),84.9+.62*k,.010)
 drops(85.5,16,1.9,.016,90,240); put(rumble(1.6),85.6,.012); put(cork(),87.92,.16); put(whoosh(.7),87.9,.046); put(splash(.7),87.98,.030); put(bell(1318),88.55,.012); put(airin(1.8),89.2,.008)
 # 10 out of the window
-put(road(11.8),92.3,.010); put(whoosh(1.5),95.2,.034); put(airin(2.4),95.6,.016)
+put(road(11.8),92.3,.010); put(whoosh(1.5),95.2,.016); put(airin(2.4),95.6,.016)
 put(bell(880),97.7,.012,pan=-.3); put(bell(1109),100.05,.012,pan=.3); put(pour(2.2),98.9,.016); put(whoosh(.8),102.1,.022); put(bell(1318),102.95,.018); put(glass(),102.95,.010)
 put(road(7.),104.2,.010)
 for k in range(4): put(blip(1500+140*k,.06),104.9+.22*k,.008)
