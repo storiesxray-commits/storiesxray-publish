@@ -1,0 +1,36 @@
+{
+ "licence_check": "26/12/2026: both clips read with tools/coverr.py before download: real footage, not AI, not premium. Coverr licence: free commercial use (https://coverr.co/license). Oak texture: Poly Haven, CC0.",
+ "mix": {
+  "real": 13.1,
+  "augmented": 35.7,
+  "ours": 51.2
+ },
+ "clips": [
+  {
+   "name": "wine",
+   "page": "https://coverr.co/videos/man-drinking-white-wine-thvrj7h2ur",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-26",
+   "shows": "a man alone raises a glass, drinks, puts it down and looks aside without smiling",
+   "used_for": "s01 s03 s04 s05 s06 s07 s11 s15 p1 p2 p3 s19 s20",
+   "why_this_part": "the glass passes in front of a serious face; afterwards he looks down exactly where our glasses stand",
+   "xray": true,
+   "warnings": [
+    "print on the shirt removed"
+   ]
+  },
+  {
+   "name": "smile",
+   "page": "https://coverr.co/videos/friends-talking-at-a-restaurant-uzqvsmmuui",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-26",
+   "shows": "the same man smiles",
+   "used_for": "s02 s18",
+   "why_this_part": "the smile itself; friend, phone logo and print stay out of frame",
+   "xray": false,
+   "warnings": []
+  }
+ ]
+}

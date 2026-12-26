@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/lib.js"></script>
+    <style>
+      @font-face { font-family: "SGr"; src: url("assets/fonts/SpaceGrotesk-700.ttf"); font-weight: 700; }
+      @font-face { font-family: "SGr"; src: url("assets/fonts/SpaceGrotesk-500.ttf"); font-weight: 500; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0908; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      video.shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #grain { position: absolute; inset: 0; z-index: 30; opacity: .045; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      #vig { position: absolute; inset: 0; z-index: 27; background: radial-gradient(ellipse 85% 75% at 50% 45%, rgba(10,7,5,0) 60%, rgba(10,7,5,.38)); }
+      #foot { position: absolute; left: 0; bottom: 0; width: 1080px; height: 900px; z-index: 28; background: linear-gradient(rgba(10,7,5,0), rgba(10,7,5,.46) 45%, rgba(10,7,5,.58)); }
+      .c2l { text-wrap: balance; left: 60px !important; width: 960px !important; }
+      html.clean #subs { opacity: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <!-- xr074 "One Toast": one man at one table (Coverr) and two glasses of our own (engine/glasses) joined by a tube nobody sees. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="96.352" data-width="1080" data-height="1920" data-motion-blur="off">
+      <div id="clips"></div>
+      <audio id="mix" class="clip" data-start="0" data-duration="96.352" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="vig"></div><div id="foot"></div><div id="grain"></div>
+      <div id="subs"></div>
+    </div>
+    <script>
+      const X = window.XR, sm = X.sm, D = 96.352, $ = (i) => document.getElementById(i);
+      const S = [["s01", 0, 2.48], ["s02", 2.48, 3.4], ["s03", 3.4, 4.712], ["s04", 4.712, 6.724], ["s04b", 6.724, 8.74], ["s05", 8.74, 13.11], ["s06", 13.11, 16.77], ["s07", 16.77, 18.63], ["m1", 18.63, 20.85], ["m2", 20.85, 23.09], ["m3", 23.09, 25.41], ["m4", 25.41, 26.89], ["m5", 26.89, 29.75], ["m6", 29.75, 31.51], ["m7", 31.51, 33.297], ["m8", 33.297, 36.5], ["m9", 36.5, 38.36], ["m10", 38.36, 42.17], ["s11", 42.17, 45.97], ["s12", 45.97, 48.47], ["g1", 48.47, 51.902], ["g2", 51.902, 53.74], ["g3", 53.74, 55.22], ["g4", 55.22, 57.04], ["g5", 57.04, 59.57], ["g6", 59.57, 62.47], ["s15", 62.47, 66.92], ["b1", 66.92, 69.844], ["b2", 69.844, 72.487], ["b3", 72.487, 76.13], ["p1", 76.13, 79.49], ["p2", 79.49, 81.98], ["p3", 81.98, 84.612], ["s18", 84.612, 86.796], ["s19", 86.796, 89.272], ["q2", 89.272, 91.06], ["s20", 91.06, 96.352]];
+      $("clips").outerHTML = S.map(([id, a, b], i) => `<div class="cam" id="c${id}" style="z-index:${1 + i % 19}"><video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${a}" data-duration="${(b - a + .02).toFixed(3)}" data-track-index="${3 + i % 2}"></video></div>`).join("");
+      const at = (t) => S.find((q) => t >= q[1] - .001 && t < q[2]) || S[S.length - 1];
+      if (window.TIMING_FULL) { const w = TIMING_FULL.sentences[5].words, i = w.findIndex((x) => /hundred/.test(x.w)); w[i - 1].w = "€120."; w[i - 1].e = w[i + 3].e; w.splice(i, 4); w[w.length - 1].w = "€60."; }   // the amounts read as figures, like the cards on the table
+      X.captions2({ seed: "xr074-friend-got-rich", size: 76, chars: 34, words: 6, lockPos: true, cuts: S.map((x) => x[1]).filter((x) => x > 0),
+        pos: (t) => { const q = at(Math.max(0, t + .1))[0]; return ({"s04": 1392, "s05": 1395, "s19": 1392, "s01": 1335, "s07": 1355, "p1": 1372, "p2": 1400, "p3": 1400, "s20": 1350, "s18": 1375, "s02": 1375, "s12": 270, "b1": 270, "b2": 270, "b3": 270, "q2": 1400, "s04b": 1400, "m2": 1360, "m5": 250, "m6": 250, "m7": 236, "m8": 1400, "m9": 1395, "m10": 1400, "g1": 1400, "g2": 246, "g3": 246, "g4": 1400, "g5": 236, "g6": 1410})[q] || "bottom"; },
+        
+        keys: ["rich", "emptier", "nobody", "sting", "compares", "two", "right", "down", "won", "less", "uncomfortable", "friend", "stranger", "more", "skill", "harder", "billionaire", "miles", "next", "same", "never", "pride", "yours", "want", "full"], big: ["emptier.", "harder"],
+        prev: { line: "scale", key: "pop", big: "stack", num: "roll" },
+        look: { line: "rise", key: "sweep", key2: "pop", big: "grow", num: "drop", exit: "fade" } });
+      X.life((t) => { S.forEach(([id, a, b]) => { $("c" + id).style.opacity = t >= a - .001 && t < b ? 1 : 0; }); });
+      const tl = gsap.timeline({ paused: true }), clock = { t: 0 }, gr = { k: 0 };
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
+      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); $("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
+      window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; X.tick(0); tl.seek(0);
+    </script>
+  </body>
+</html>
