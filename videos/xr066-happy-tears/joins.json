@@ -1,0 +1,119 @@
+{
+ "spine": {
+  "person": "the mother and her daughter",
+  "place": "her bedroom",
+  "series": "one Coverr series",
+  "share": 0.95
+ },
+ "joins": [
+  {
+   "at": 2.5,
+   "from": "s01",
+   "to": "s02",
+   "link": "same_scene",
+   "carries": "same hug take, pause applied without a real cut",
+   "score": 7
+  },
+  {
+   "at": 4.25,
+   "from": "s02",
+   "to": "s03",
+   "link": "match_shape",
+   "carries": "bed sheet into our bed sheet, warm to dark blue is jarring",
+   "score": 4
+  },
+  {
+   "at": 9.72,
+   "from": "s03",
+   "to": "s04",
+   "link": "contrast",
+   "carries": "red hearts into her red sweater, cool to warm",
+   "score": 5
+  },
+  {
+   "at": 12.95,
+   "from": "s04",
+   "to": "s05",
+   "link": "through",
+   "carries": "same take, the scan line goes into her face",
+   "score": 9
+  },
+  {
+   "at": 19.55,
+   "from": "s05",
+   "to": "s06",
+   "link": "contrast",
+   "carries": "hearts on the sign echo the motif; caption 'eye.' crosses the cut",
+   "score": 4
+  },
+  {
+   "at": 23.95,
+   "from": "s06",
+   "to": "s07",
+   "link": "contrast",
+   "carries": "sign to bed under the plate; chronology breaks",
+   "score": 5
+  },
+  {
+   "at": 27.2,
+   "from": "s07",
+   "to": "s08",
+   "link": "match_shape",
+   "carries": "real sheet into our sheet",
+   "score": 7
+  },
+  {
+   "at": 33.6,
+   "from": "s08",
+   "to": "s09",
+   "link": "same_scene",
+   "carries": "camera phase inside one take",
+   "score": 9
+  },
+  {
+   "at": 37.55,
+   "from": "s09",
+   "to": "s10",
+   "link": "same_scene",
+   "carries": "camera phase inside one take",
+   "score": 9
+  },
+  {
+   "at": 45.95,
+   "from": "s10",
+   "to": "s11",
+   "link": "same_scene",
+   "carries": "camera phase, 93% and photos persist",
+   "score": 9
+  },
+  {
+   "at": 55.4,
+   "from": "s11",
+   "to": "s12",
+   "link": "contrast",
+   "carries": "result into her reaction, question hand-off",
+   "score": 5
+  },
+  {
+   "at": 58.75,
+   "from": "s12",
+   "to": "s13",
+   "link": "contrast",
+   "carries": "her 'pause?' back to the sad photo, idea only",
+   "score": 5
+  },
+  {
+   "at": 63.35,
+   "from": "s13",
+   "to": "s14",
+   "link": "thread",
+   "carries": "falling paper hearts carry into the hug",
+   "score": 7
+  }
+ ],
+ "one_film": {
+  "score": 6.5,
+  "by": "independent reviewer agent 25/12/2026 23:45",
+  "note": "two worlds alternate with mostly contrast cuts; light and colour never match; the 33-55 s bed take is fluid"
+ }
+}

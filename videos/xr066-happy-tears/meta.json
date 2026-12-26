@@ -10,7 +10,7 @@
   ],
   "series": "X-Ray Everyday",
   "status": "hold",
-  "hold_reason": "IN PRODUCTION 25/12 22:45 Cordoba by the 22:37 scheduled run: V3 (PLAN_V3.md) bring plain bank to <=26 % with our animation, then opening test, joins, treatment, footage, xr3, qa, review. Others: take another video.",
+  "hold_reason": "NOT PASSED 25/12/2026 23:50 (round 4). Mix fixed: plain bank 24.7 %, ours 56.4 %, first shot 2.5 s, dynamics PASS, director PASS. Independent review 7.5 (FAIL), opening 5.5 < later X-ray 7.5, one film 6.5, blind viewer tells the topic 9 but s03 3, s07 2, s06/s08/s12 4. ROOT CAUSE: no one is ever seen crying; this Coverr series has no visible tears, so 'why is she crying?' lives only in the caption. Next: (1) find a real happy-crying face (ideally the same mother, else rewrite the first line to what is seen, e.g. 'Best morning of her life. So why are her eyes wet?' only if wet eyes are visible); (2) s03 must show the daughter decorating (her real take with hearts falling from her hands into our bed) not an empty night bed; (3) caption 'eye.' crosses the 19.55 cut; mint keywords on the white bed are low contrast (41.5 GO); (4) match light between real room and our bed. See PRODUCTION.md.",
   "title": "Best morning of her life. So why is she crying?",
   "thumb_time": 1.2,
   "experiment": {
@@ -116,7 +116,8 @@
     "palette": "warm bedroom, red sweater and red paper hearts, striped white linen, blue moonlight, mint line",
     "score_detail": {
       "novelty": 4
-    }
+    },
+    "craft_score": 7.5
   },
   "everyday": {
     "concept": "Happy tears may carry a different message from a happy shout: pause instead of go (Aragón & Bargh 2017); whether a little sadness hides inside is still debated.",

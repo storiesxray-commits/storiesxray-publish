@@ -1,0 +1,88 @@
+{
+ "sha256": "a821be43dbba710a00783bfefcaf16a07a6cbb8855682df732f445d9bb8af81c",
+ "viewer": "independent agent with no access to the repo (25/12/2026 23:45), picture and captions only",
+ "told_back": "A mom cries on what she calls the best morning of her life; her daughter decorated the room, made breakfast and held up a Mother's Day sign. The video says happy and sad tears come from the same small gland above each eye. Then an experiment: two photos of the same tennis player after a win, one roaring, one looking sad. Told he wanted to GO, 93% picked the roar; told he wanted to pause, 91% picked the sad face. So, hedged: happy tears may not mean 'I'm sad' but 'pause, let me stay in this moment'.",
+ "tells_the_topic": 9,
+ "got_lost_at": [
+  19.5,
+  27.2,
+  28.5,
+  56.0
+ ],
+ "would_swipe_at": {
+  "second": 27.2,
+  "why": "after the plate, 'Let's look inside' is followed by an empty sheet, then silhouettes with no tie to the mom"
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "explains": 5,
+   "belongs": true
+  },
+  {
+   "id": "s02",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "s03",
+   "explains": 3,
+   "belongs": true
+  },
+  {
+   "id": "s04",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "s05",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "s06",
+   "explains": 4,
+   "belongs": true
+  },
+  {
+   "id": "s07",
+   "explains": 2,
+   "belongs": true
+  },
+  {
+   "id": "s08",
+   "explains": 4,
+   "belongs": false
+  },
+  {
+   "id": "s09",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s10",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s11",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s12",
+   "explains": 4,
+   "belongs": true
+  },
+  {
+   "id": "s13",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "s14",
+   "explains": 8,
+   "belongs": true
+  }
+ ]
+}
