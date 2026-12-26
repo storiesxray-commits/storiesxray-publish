@@ -7,8 +7,8 @@
   {
    "name": "The pile of photos",
    "idea": "The mind of an information designer: put truth and memory in one picture, one in front of the other.",
-   "frame0": "Worried face behind the glass, lock below, X-ray that stops before the bolt.",
-   "first_2_5s": "0.0 stare and mint line coming down; 0.7 it stops above the bolt; 1.7 it goes back up without telling.",
+   "frame0": "Worried face behind the glass, lock below, X-rayed: the bolt slams out and in.",
+   "first_2_5s": "0.0 she stares, the lock is open to the eye; 0.4, 0.9, 1.3 the bolt slams in, out, in; 1.7 her eyes are on it; 2.1 the X-ray closes without an answer.",
    "way_in": "X-ray of the lock.",
    "memorable_image": "A pile of blurry photos pulled aside from a perfectly sharp, locked lock.",
    "ending": "One sharp photo; she walks away.",
@@ -87,11 +87,11 @@
   ]
  },
  "opening": {
-  "picture": "A worried real face behind the glass, the lock under it, and an X-ray that stops just before showing if it is locked.",
+  "picture": "A worried real face behind the glass, the lock under it, and inside it a bolt that slams out and in.",
   "first_words": "You left home. Did you lock the door?",
   "music": "slow four-note clockwork already running",
-  "effect": "the hum of the X-ray that stops short",
-  "together": "She asks, the voice asks, the X-ray refuses: the three stop at the same point, just above the bolt.",
+  "effect": "the clunk of the bolt, out, in, out",
+  "together": "She asks, the voice asks, the bolt will not decide.",
   "next_2_seconds": "The line goes back up without telling and the lens goes to her face."
  },
  "spine": {
@@ -108,8 +108,8 @@
    "kind": "augmented",
    "bank_area": 0.35,
    "words": "You left home. Did you lock the door?",
-   "see": "FRAME 0: a worried woman stares in through the glass of a wooden door; right under her face, the lock. The mint line is already coming down over it and shows the inside: hub, latch... and it stops just above the bolt. Is it locked? We do not get to see it.",
-   "sound": "X-ray hum that stops short, room tone, clockwork notes",
+   "see": "FRAME 0: a worried woman stares in through the glass of a wooden door; right under her face, the lock. The X-ray is already open on the lock: the bolt slams out, in, out, in. Her eyes drop to it. Is it locked? It gives a different answer every time.",
+   "sound": "the bolt slamming out and in, room tone, clockwork notes",
    "transition": "opens in motion",
    "music": "slow clockwork of four notes in minor, muffled under the pile, silent before 'Locked', open in major after it",
    "join": {
@@ -129,7 +129,7 @@
    "kind": "augmented",
    "bank_area": 0.45,
    "words": "You can't remember. So you check. And check again. And somehow, you feel even LESS sure.",
-   "see": "The lens goes up to her face, down to the lock when she checks, the X-ray tries again and stops again; back to her face, and on 'less sure' even she goes out of focus.",
+   "see": "The lens goes up to her face, down to the lock when she checks, the X-ray looks again and the bolt slams out and in even faster; back to her face, and on 'less sure' even she goes out of focus.",
    "sound": "coat, a step, the X-ray hum again",
    "transition": "same shot",
    "music": "slow clockwork of four notes in minor, muffled under the pile, silent before 'Locked', open in major after it",
@@ -261,7 +261,7 @@
    "kind": "ours",
    "bank_area": 0,
    "words": "Locked. Now your brain has to pay attention. One clear picture.",
-   "see": "On 'Locked' the key turns, the X-ray shows the bolt shooting, the voice opens as a ring from the keyhole; then one single photo drops, perfectly sharp, exactly on the lock.",
+   "see": "On 'Locked' the X-ray shows the bolt out and still, the first steady answer of the film; the voice opens as a ring from the keyhole; then one single photo drops, perfectly sharp, exactly on the lock.",
    "sound": "bolt, silence, one photo, one bell",
    "transition": "same shot",
    "music": "slow clockwork of four notes in minor, muffled under the pile, silent before 'Locked', open in major after it",

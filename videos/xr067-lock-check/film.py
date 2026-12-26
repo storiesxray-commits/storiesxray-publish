@@ -48,7 +48,7 @@ def drop(t, land, dy=11., fall=.46):
     if u < 0: return None
     if u < 1: return dy * (1 - u * u), 5 * (1 - u), u * 1.6 - .3
     s = t - land; return -.10 * np.exp(-s * 9) * np.sin(s * 24) * 1.6, 2.2 * np.exp(-s * 5) * np.sin(s * 13), 1.3 + s * .9
-CAM = [(0, (-2.4, 1.2, 18.3), (-.36, .40, 0)), (wd(1, 0) - .3, (-2.1, 1.4, 16.2), (-.60, .60, 0)), (wd(1, 2) + .35, (-1.9, 3.7, 11.4), (-1.35, 3.40, 0)), (wd(1, 5) - .05, (-1.8, 3.6, 11.2), (-1.3, 3.30, 0)), (wd(1, 5) + .75, (-2.5, .0, 11.8), (.50, -1.16, 0)), (wd(1, 8) + .55, (-2.1, -.2, 11.2), (.52, -1.18, 0)),
+CAM = [(0, (-2.4, 1.2, 19.4), (-.02, .42, 0)), (2.0, (-2.3, 1.25, 17.4), (-.10, .46, 0)), (wd(1, 2) + .35, (-1.9, 3.7, 11.4), (-1.35, 3.40, 0)), (wd(1, 5) - .05, (-1.8, 3.6, 11.2), (-1.3, 3.30, 0)), (wd(1, 5) + .75, (-2.5, .0, 11.8), (.50, -1.16, 0)), (wd(1, 8) + .55, (-2.1, -.2, 11.2), (.52, -1.18, 0)),
  (wd(1, 11) + .3, (-1.7, 3.5, 11.2), (-1.3, 3.40, 0)), (we(1, 15) + .45, (-1.3, 3.8, 9.4), (-1.42, 3.60, 0)), (wd(2, 2) + .1, (-1.6, -.5, 12.2), (.16, -1.20, 0)), (wd(3, 0), (-1.2, -.7, 11.8), (.12, -1.16, 0)), (ST0 - .2, (-.9, -.8, 11.5), (.10, -1.12, 0)), (ST0 + 1.1, (-.8, -.6, 13.6), (.08, -.95, 0)),
  (FALL, (-.5, -.6, 12.8), (.08, -1.0, 0)), (PULL + 1.0, (-1.2, -.5, 15.4), (.42, -.98, 0)), (we(5, 15) + .2, (-.9, -.6, 14.9), (.46, -.98, 0)), (wd(6, 0) + .3, (-2.0, .1, 13.0), (.25, -.90, 0)), (wd(7, 0) - .5, (-2.7, 1.1, 13.4), (.60, -1.0, 0)), (PNT, (-2.9, 1.2, 12.6), (-.50, -.95, 0)), (SAY - .5, (-2.5, .9, 13.0), (.20, -.98, 0)), (SAY + .3, (-2.1, .7, 13.2), (.72, -.98, 0)), (we(8, 6), (-1.7, .4, 12.4), (.14, -1.05, 0)), (BYE, (-1.6, .4, 11.8), (.10, -1.08, 0)), (BYE + 1.35, (-1.9, 1.5, 15.4), (-.80, .62, 0)), (TOT + 1, (-1.8, 1.7, 14.6), (-.82, .75, 0))]
 _T = np.array([c[0] for c in CAM]); _V = np.array([np.r_[c[1], c[2]] for c in CAM], float); _M = np.zeros_like(_V)
@@ -69,15 +69,15 @@ def door_shot(t):
     for q in LK[:3]:
         k = sweep(t, q - .95, q + .25, .4); shk = max(shk, .55 * k); shx = shx if k <= 0 else -.4 + .8 * (t - q)
     if t > BYE - .1: pane, at, sc = cv2.LUT(np.ascontiguousarray(take(OUTW, 2.4 + 1.5 * (t - I0))), LIFT), (850, 150), .74      # she walks away
-    else: pane, at, sc = take(HER, 6.2 + .62 * min(t, 12.)), (925, 109), 1.22
+    else: pane, at, sc = take(HER, her(t)), (835, 109), 1.22
     fog = e(wd(1, 13), we(1, 15) + .2, t) * (1 - e(BYE - 1.5, BYE - 1., t))      # "less sure": even she goes out of focus
     if fog > .01: pane = cv2.GaussianBlur(np.ascontiguousarray(pane), (0, 0), .1 + 15 * fog)
     out = e(wd(2, 1), wd(2, 2), t) if t < BYE - .2 else 0      # nobody at the glass while we look at the photos: only the light of the street
     if out > 0: pane = cv2.addWeighted(np.ascontiguousarray(pane), 1 - out, np.full_like(np.ascontiguousarray(pane), (238, 236, 228)), out, 0)
     o = dr.frame(W, H, cam, tgt, pane, at=at, scale=sc, key=key, shadow=(shx, shk), spp=SPP, seed=sd(t)); ka = key[0] if key else 0; fl = []
-    # X-ray. Twice we see the bolt in AND out at once, never settling: is it locked? We only see one clear bolt when the photos are pulled aside, and on the last "Locked."
-    tease = max(.80 + .20 * e(-.2, .5, t) if t < 1.9 else 1 - e(1.9, 2.7, t) if t < 2.8 else 0, sweep(t, wd(1, 7) + .02, wd(1, 11) + .30, .55))
-    if tease > 0: o = ly.xray(o, cam, tgt, tease, throw, ka, doubt=.5 + .42 * np.sin(t * 8.5 + 1.2))
+    # X-ray. Twice the bolt slams out, in, out, in, never settling: is it locked? We only see one clear bolt when the photos are pulled aside, and on the last "Locked."
+    tease = max(.86 + .14 * e(-.2, .35, t) if t < 2.1 else 1 - e(2.1, 2.8, t) if t < 2.9 else 0, sweep(t, wd(1, 7) + .02, wd(1, 11) + .30, .55))
+    if tease > 0: o = ly.xray(o, cam, tgt, tease, flip(t), ka)
     p = max(sweep(t, TRUE, wd(6, 0) + .35, .6), sweep(t, LKT - .75, LKT + .85, .5), sweep(t, SAY - .55, we(7, 14) + .75, .5))
     # the photos of the lock
     side = e(PULL, PULL + .95, t); gone = e(wd(6, 0) - .15, wd(6, 0) + .75, t); behind = e(ST0 - .1, ST0 + .5, t) * (1 - e(FALL, FALL + .5, t))
@@ -120,6 +120,10 @@ def right(o, cam, tgt, a, al=1.):      # "still remembered it right": the mint l
     if a <= .01 or al <= .01: return o
     n = 64; u = np.linspace(-np.pi / 2, -np.pi / 2 + 2 * np.pi * a, n); w0, h0 = 830, 1080; q = np.stack([(405 + 290 * np.cos(u)) / w0 * 2 - 1, 1 - (566 + 108 * np.sin(u)) / h0 * 2], 1) * (1.98 * .91, 2.58 * .91); P3 = np.c_[q[:, 0] + .08, q[:, 1] - .05, np.full(n, 2.45)]; s = ly.proj(P3, cam, tgt, .62, W, H)
     m = np.zeros((H, W), np.uint8); cv2.polylines(m, [np.int32(np.round(s * 16))], False, 255, max(W // 170, 2), cv2.LINE_AA, 4); g = cv2.GaussianBlur(m, (0, 0), W / 70).astype(np.float32) / 255 * 1.6; m = m.astype(np.float32) / 255; k = np.clip(m + g * .5, 0, 1.2) * al; m = m * al; return o * (1 - .8 * m)[..., None] + np.float32([.18, 1.0, .82]) * k[..., None]
+FLIP = [.42, .86, wd(0, 5) + .02, wd(0, 7) + .02, 2.02] + [wd(1, 7) + .30 + .27 * i for i in range(6)]
+def flip(t): u = sum(e(q - .05, q + .05, t) * (-1 if i % 2 == 0 else 1) for i, q in enumerate(FLIP)); return 1 + u      # out, in, out, in: her memory gives a different answer each time
+def her(t):      # she looks down at the lock; then her eyes leave it while she tries to remember
+    return 12.05 + 1.30 * e(.1, 1.75, t) - 2.0 * e(2.2, 6.6, t) if t < wd(1, 6) + .35 else 6.2 + .62 * min(t, 12.)
 def frame(t): return door_shot(t)
 if __name__ == "__main__":
     if sys.argv[6:7] == ["still"]: T = [float(q) for q in sys.argv[7:]]

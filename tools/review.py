@@ -16,5 +16,6 @@ for f in files: inputs += ["-i", f]
 pad = cols * rows - len(files)
 fc = "".join(f"[{i}]" for i in range(len(files))) + (f"color=black:s=360x640:d=1[blk];" if pad else "")
 layout = "|".join(f"{(i % cols) * 360}_{(i // cols) * 640}" for i in range(len(files)))
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", f"{''.join(f'[{i}]' for i in range(len(files)))}xstack=inputs={len(files)}:layout={layout}:fill=black", "-q:v", "3", f"{OUT}/review_mid.jpg"], check=True)
+if len(files) == 1: import shutil; shutil.copy(files[0], f"{OUT}/review_mid.jpg")      # one continuous shot: nothing to stack
+else: subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", f"{''.join(f'[{i}]' for i in range(len(files)))}xstack=inputs={len(files)}:layout={layout}:fill=black", "-q:v", "3", f"{OUT}/review_mid.jpg"], check=True)
 print("review sheets:", f"{OUT}/review.jpg", f"{OUT}/review_mid.jpg")

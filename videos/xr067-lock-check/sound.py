@@ -23,8 +23,9 @@ def photo(t, i=0, g=1.):      # falls through the air, lands flat, rings a littl
 def slide(d=.9): t = t_(d); return bp(rng.standard_normal(len(t)), 1200, 5200) * np.sin(np.pi * np.minimum(1, t / d)) ** 1.6
 # the room, and her outside
 put(out(wd(3, 1)), 0, .012)
-# 1. the X-ray comes down and stops just before the bolt: is it locked?
+# 1. the X-ray comes down and shows the bolt in and out at once: is it locked?
 scan(0, .9, .008); put(metal([1650, 3300], .14, 30), .75, .012); rise(1.7, .8, .006); put(click(700, .05), .72, .012)
+for i, q in enumerate([.42, .86, wd(1, 5) + .02, wd(1, 7) + .02, 2.02] + [wd(2, 7) + .30 + .27 * i for i in range(6)]): put(clunk(), q, (.046 if i < 5 else .028) * (1 if i % 2 else .8), pan=.12)      # the bolt: out, in, out, in
 # 2. she checks, and checks again: a shadow, the lock, the X-ray
 put(cloth(.6), wd(2, 5) - .3, .014); put(cloth(.5), wd(2, 8) - .1, .012); scan(wd(2, 7) + .05); put(click(1200, .05), wd(2, 9), .014); rise(wd(2, 11) - .4); put(sweep(330, 150, 1.4), wd(2, 14), .008)
 # 3. every look is a photo
@@ -32,7 +33,7 @@ LK = [wd(3, 5) + .10, wd(3, 13) + .02, wd(3, 15) + .10] + list(wd(4, 1) + np.cum
 for i, q in enumerate(LK): photo(q, i, 1.25 if i < 3 else 1 - .03 * i)
 put(under(wd(5, 0) - wd(4, 6)), wd(4, 6), .010)
 # 4. the stove
-S0 = wd(5, 0) - .55; photo(S0 + .1, 3, 1.4); t0 = wd(5, 5); put(gas(t0 - S0 - .1), S0 + .1, .013); put(click(900, .06), t0 - .10, .030); put(flame(), t0 - .05, .035)
+S0 = wd(5, 0) - .36; photo(S0 + .1, 3, 1.4); t0 = wd(5, 5); put(gas(t0 - S0 - .1), S0 + .1, .013); put(click(900, .06), t0 - .10, .030); put(flame(), t0 - .05, .035)
 for i in range(8): photo(wd(5, 7) + .02 + .17 * i, i + 4, .75)
 put(bell(1318.5), wd(5, 10), .010); put(sweep(360, 140, 1.4), wd(5, 15), .009)
 # 5. they fall, the pile is pulled aside, and there is the door
