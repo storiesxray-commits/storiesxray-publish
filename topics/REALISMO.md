@@ -93,3 +93,13 @@ Orden: xr063 (el visto), xr064 (tiempo con tus padres), xr062 (la moto), xr061 (
 - Abrir el archivo de mayor tamaño y medirlo: varias páginas anuncian 4K y solo entregan 720.
 - Marcas, logos o personajes de terceros dentro de la toma son responsabilidad nuestra: sacarlos de cuadro.
 - **Celular con pantalla verde:** `tools/screen.py` pone nuestra pantalla y deja los dedos adelante. Ejemplo completo: `videos/xr063-left-on-read/hyperframes/make_plates.py`.
+
+## Dónde buscar (dueño, 26/12/2026: "todas las páginas que están disponibles"; probado ese día a las 09:20)
+Buscar en ≥ 4 por toma y anotar en `treatment.json` → `takes_search`. La licencia se lee en la página de CADA clip.
+- **Personas, casas, gestos:** Coverr (`tools/coverr.py`), Mixkit (`tools/mixkit.py`; responde 429 si se piden varias páginas seguidas: esperar, no insistir), Videezy y Vecteezy (solo si la licencia gratis de ese clip deja uso comercial), Beachfront B-roll (CC BY 3.0: autor y link en la descripción).
+- **Cine viejo, laboratorios, animales, familias de otra época:** archive.org (solo ítems con dominio público o CC0/CC BY declarado). Es lo que menos parece banco.
+- **Cosas que nadie filmó con un actor:** NASA (images-api.nasa.gov), NOAA Ocean Exploration, CDC PHIL, DVIDS (leer su página de uso: pide aviso de no respaldo y tapar insignias), Wikimedia Commons (CC0 o CC BY; mandar un User-Agent propio).
+- **Paisaje y texturas:** Dareful (CC BY 4.0), Free Stock Footage Archive (CC BY 4.0: granos, partículas, luces).
+- **No usar:** Motion Places (gratis solo para evaluar; publicar exige licencia paga). Frenan robots y no se saltea: Pexels, Pixabay, Videvo, Mazwai, ISO Republic, Pond5, Europeana, Library of Congress, StockSnap. Vidsplay no deja leer sus términos: no usar hasta poder leerlos.
+- **Señales de toma de banco (descartar):** actor que posa o sonríe a nada, oficina blanca, cámara lenta sin motivo, luz pareja sin origen, gesto que empieza cuando empieza el clip, belleza sin acción. **Señales buenas:** un gesto a medio hacer, algo sale un poco mal, luz de un lugar real, la persona no sabe que la miran.
+- Una segunda aparición de la misma toma no se vuelve a buscar: `"take_of": "<id del primer plano>"`.

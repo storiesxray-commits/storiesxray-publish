@@ -14,6 +14,34 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 FROM, MAX_PLAIN, MIN_OURS, MIN_SHOT, MIN_TELL, AREA = 65, 26.0, 50.0, 7, 9, .25
 ROLES = {"opens_question", "shows_cause", "shows_proof", "shows_consequence", "answers", "feeling", "brand"}
 OPENING = ("picture", "first_words", "music", "effect", "together", "next_2_seconds")
+# owner 26/12/2026 09:06, 09:11 and 09:12: understood to the extreme and "no pueda creer lo espectacular... lo que aprendió, lo que vio"; "los primeros 3 segundos... de no creer"; bank takes searched on every site we can use and that do not look like bank takes
+WOW_DONE, TAKES_FROM, MIN_FIRST3, MIN_AFTER, MIN_SITES, MIN_CANDIDATES = {65, 67, 73}, 74, 9, 8.5, 4, 8   # 65, 67, 73: judged or scheduled before the rule
+def wow_applies(v): return num(v) >= FROM and num(v) not in WOW_DONE
+def takes(v, d):
+    """how every bank take was found: treatment.json -> takes_search {shot id: {sites, candidates: [{page, why_not}], chosen, connects, not_stock}}"""
+    T, e = d.get("takes_search") or {}, []
+    for s in d.get("shots") or []:
+        if not is_bank(s): continue
+        i = s.get("id"); q = T.get(i) or T.get(s.get("take_of")) or {}; c = [x for x in q.get("candidates") or [] if isinstance(x, dict) and x.get("page")]
+        if not q: e.append(f"{i}:takes_search_missing(a second use of the same take: take_of)"); continue
+        if len(set(q.get("sites") or [])) < MIN_SITES: e.append(f"{i}:searched_on_{len(set(q.get('sites') or []))}_sites(min {MIN_SITES}; list in topics/REALISMO.md)")
+        if len(c) < MIN_CANDIDATES: e.append(f"{i}:{len(c)}_candidates_looked_at(min {MIN_CANDIDATES})")
+        if any(len(str(x.get("why_not") or "")) < 8 for x in c if x["page"] != q.get("chosen")): e.append(f"{i}:candidate_without_the_reason_it_lost")
+        for k in ("connects", "not_stock"):
+            if len(str(q.get(k) or "")) < 25: e.append(f"{i}:{k}_missing({'the gesture, look or light that ties it to the shots around it' if k == 'connects' else 'why nobody would say it comes from a bank'})")
+    return e
+def wow(d):
+    """what stays with a stranger after the last frame; judged on the exported file by the blind viewer"""
+    e = []; f, a = d.get("first_3s") or {}, d.get("after_the_end") or {}
+    if len(str(f.get("sees") or "")) < 20 or len(str(f.get("never_seen_because") or "")) < 20: e.append("first_3s_not_described(what is on screen, and what is impossible or never seen in it)")
+    if not isinstance(f.get("score"), (int, float)) or f["score"] < MIN_FIRST3: e.append(f"first_3s_do_not_stop_the_scroll:{f.get('score')}(min {MIN_FIRST3})")
+    for k, n in (("learned", 25), ("would_tell_a_friend", 20), ("image_that_stays", 15)):
+        if len(str(a.get(k) or "")) < n: e.append(f"after_the_end_{k}_missing")
+    if a.get("knew_it_before") is True: e.append("nothing_new_learned")
+    if not isinstance(a.get("score"), (int, float)) or a["score"] < MIN_AFTER: e.append(f"does_not_leave_you_amazed:{a.get('score')}(min {MIN_AFTER})")
+    if "looks_like_stock" not in d: e.append("looks_like_stock_not_judged([] if none)")
+    elif d["looks_like_stock"]: e.append(f"looks_like_stock_footage_at:{d['looks_like_stock']}")
+    return e
 MAX_SOUND_AT, MIN_OPEN_DB = .3, 0.0   # s until the first sound; the first 1.5 s are at least as strong as the whole video on average
 def num(v): m = re.match(r"xr(\d+)", v); return int(m[1]) if m else 0
 def applies(v): return num(v) >= FROM
@@ -51,6 +79,7 @@ def plan(v, d=None):
     if len(st) < 3: e.append("visual_idea_does_not_grow(needs 3+ stages: how it starts, changes and pays off)")
     ids = {s.get("id") for s in S}
     if any(not isinstance(x, dict) or x.get("shot") not in ids or len(str(x.get("state") or "")) < 8 for x in st): e.append("visual_idea_stage_without_a_real_shot")
+    if num(v) >= TAKES_FROM: e += takes(v, d)
     return e
 def sha(p):
     h = hashlib.sha256()
@@ -78,6 +107,7 @@ def film(v, mp4=None):
     t = d.get("tells_the_topic")
     if not isinstance(t, (int, float)) or t < MIN_TELL: e.append(f"topic_not_understood:{t}(min {MIN_TELL}; scored by comparing told_back with the script)")
     if d.get("got_lost_at"): e.append(f"viewer_got_lost_at:{d['got_lost_at']}")
+    if wow_applies(v): e += wow(d)
     J = {j.get("id"): j for j in d.get("shots") or []}
     want = [s["id"] for s in (load(v, "treatment.json") or {}).get("shots") or []]
     if not want: e.append("story_shots_missing")
@@ -96,7 +126,11 @@ Return only JSON:
  would_swipe_at the first second where you would have left, and why (null if you would stay)
  shots          for each time range in {RANGES}: id, sees (what is on screen), explains 0-10 (does the picture SHOW what its caption says, or just decorate it?),
                 belongs true/false (does it follow from the shot before, in the same story and world?)
-Be hard. A pretty shot that could sit in any other video gets at most 4."""
+ first_3s       sees, never_seen_because (what in it is impossible, surreal or never seen; empty if it is an ordinary shot), score 0-10 (10 = your thumb stops for sure; an ordinary person, phone, door or street, however pretty, gets at most 6)
+ after_the_end  learned (the one new thing you know now, one sentence), knew_it_before true/false, would_tell_a_friend (the exact words you would say), image_that_stays (the one picture you will remember),
+                score 0-10 (10 = you cannot believe how good it was and you send it to somebody now)
+ looks_like_stock  list of seconds where a shot looks like it comes from a footage bank: posed actor, generic smile, empty beauty shot, light or lens unlike its neighbours ([] if none)
+Do not know the pass marks and do not ask for them. Be hard. A pretty shot that could sit in any other video gets at most 4."""
 if __name__ == "__main__":
     c, v = sys.argv[1:3]; S = (load(v, "treatment.json") or {}).get("shots") or []
     if c == "bank":
@@ -106,6 +140,6 @@ if __name__ == "__main__":
     elif c == "template":
         p = f"{ROOT}/videos/{v}/story.json"
         if os.path.exists(p): sys.exit("exists")
-        json.dump({"sha256": sha(f"{ROOT}/out/{v}/{v}.mp4"), "viewer": "", "told_back": "", "tells_the_topic": None, "got_lost_at": [], "would_swipe_at": None, "shots": [{"id": s["id"], "sees": "", "explains": None, "belongs": None} for s in S]}, open(p, "w"), indent=1); print(p)
+        json.dump({"sha256": sha(f"{ROOT}/out/{v}/{v}.mp4"), "viewer": "", "told_back": "", "tells_the_topic": None, "got_lost_at": [], "would_swipe_at": None, "first_3s": {"sees": "", "never_seen_because": "", "score": None}, "after_the_end": {"learned": "", "knew_it_before": None, "would_tell_a_friend": "", "image_that_stays": "", "score": None}, "looks_like_stock": None, "shots": [{"id": s["id"], "sees": "", "explains": None, "belongs": None} for s in S]}, open(p, "w"), indent=1); print(p)
     elif c in ("plan", "film"): e = (plan if c == "plan" else film)(v); print("\n".join(e) if e else "PASS"); sys.exit(2 if e else 0)
     else: sys.exit(__doc__)
