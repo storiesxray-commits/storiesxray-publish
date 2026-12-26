@@ -1,0 +1,35 @@
+# Renders our own sets of xr076 (engine/ring) at 1080x1920, 60 fps, in parts at the same time. No bank footage is needed or stored here.
+name: ring
+on:
+  workflow_dispatch:
+    inputs:
+      parts: { required: true, type: string }
+      of: { required: true, type: string }
+      spp: { required: true, type: string, default: "3" }
+permissions:
+  contents: read
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.parts) }}
+    env: { OF: "${{ inputs.of }}", SPP: "${{ inputs.spp }}", PART: "${{ matrix.part }}", FPS: "60", FULL: "1" }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /engine/ring/
+            /engine/head/
+            /assets/fonts/
+            /videos/xr076-carsick-robot/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy scipy opencv-python-headless cairocffi && sudo apt-get install -y -qq libcairo2 fontconfig >/dev/null && mkdir -p ~/.fonts && cp assets/fonts/*.ttf ~/.fonts/ && fc-cache -f && gcc -O3 -march=native -ffast-math -fopenmp engine/head/head.c -o /tmp/head -lm
+      - run: python videos/xr076-carsick-robot/film.py part "$PART" "$OF" frames && ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "ring-${{ matrix.part }}", path: frames, retention-days: 3, compression-level: 0 }

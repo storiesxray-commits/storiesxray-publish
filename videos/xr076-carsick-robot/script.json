@@ -10,7 +10,9 @@
   ],
   [
    "Nothing is wrong with the car. So what just happened?",
-   0.5
+   0.5,
+   "narrator",
+   "drop"
   ],
   [
    "Look at the steering wheel. Now imagine it's hollow, and full of liquid.",
@@ -70,7 +72,9 @@
   ],
   [
    "The newest computer on the road is driving. And your stomach still wants to see the horizon.",
-   0.45
+   0.45,
+   "narrator",
+   "drop"
   ],
   [
    "[whispers] Relax. Nobody poisoned us.",
