@@ -14,7 +14,7 @@
  "title": "The car drives itself. Your stomach quits.",
  "thumb_time": 2.0,
  "brand_sting": {
-  "at": 48.5,
+  "at": 44.25,
   "dur": 2.9
  },
  "experiment": {
@@ -31,7 +31,7 @@
   "brand_position": "pre_key"
  },
  "human_angle": "Explains motion sickness with one object the viewer already knows: a steering wheel full of liquid that also lives in your ear.",
- "promise_check": "0:00 shows the car steering itself; 0:28 to 0:42 explains why you feel sick; 1:33 shows what helps",
+ "promise_check": "0:00 shows the car steering itself and what it does to you; 0:23 to 0:37 explains why; 1:29 shows what helps",
  "description": "Your car can steer itself now. Your inner ear was not consulted.\n\nEach ear holds three tiny loops of fluid. Turn, and the fluid trails behind. That lag is how you feel a curve in the dark. Stare at a phone and your eyes report no curve at all.\n\nThe seventeen people were in a real experiment: a windowless cabin on a 40 meter track. Unpredictable moves left them feeling worse than predictable ones. The poison story is a well known hypothesis from 1977, and researchers still argue about it. Looking outside helps many people, not everyone.\n\nPrivately owned Teslas still need an attentive driver, so the person on the phone here is a passenger.\n\nReal cabin footage: Pexels. We built the glass wheel, the ear rings, the little road, the cabin and the stomach.\n\nSources:\nhttps://researchonline.rca.ac.uk/4127/\nhttps://doi.org/10.1126/science.301659\nhttps://doi.org/10.1016/j.autneu.2006.07.019\nhttps://deepblue.lib.umich.edu/items/e40cd64c-f4ef-4317-9905-64e096185f6c\n\n#motionsickness #carsick #selfdriving #innerear",
  "tags": [
   "why do I get carsick",

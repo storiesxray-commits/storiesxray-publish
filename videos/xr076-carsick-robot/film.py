@@ -71,7 +71,7 @@ def icon(im,kind,cx,cy,r,k=1.):
     im=im.copy(); a=a[Y0-y0:Y1-y0,X0-x0:X1-x0]; sh=cv2.GaussianBlur(a,(0,0),max(1,r*.09))[...,None]*.55; q=im[Y0:Y1,X0:X1].astype(np.float32)*(1-sh); im[Y0:Y1,X0:X1]=(q*(1-a[...,None])+col*a[...,None]).clip(0,255).astype(np.uint8); return im
 def label(im,txt,cy,col,k=1.,size=58):
     if k<=.01: return im
-    sf=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,120); x=cairo.Context(sf); x.select_font_face('Space Grotesk',cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_BOLD); x.set_font_size(size); e=x.text_extents(txt); x.set_source_rgba(1,1,1,1); x.move_to(W/2-e[2]/2-e[0],78); x.show_text(txt)
+    sf=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,120); x=cairo.Context(sf); x.select_font_face('Space Grotesk Light',cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_BOLD); x.set_font_size(size); e=x.text_extents(txt); x.set_source_rgba(1,1,1,1); x.move_to(W/2-e[2]/2-e[0],78); x.show_text(txt)
     a=np.frombuffer(sf.get_data(),np.uint8).reshape(120,-1,4)[:,:W,3].astype(np.float32)[...,None]/255*k; y=int(cy-60); q=im[y:y+120].astype(np.float32); im=im.copy(); sh=cv2.GaussianBlur(a,(0,0),6)[...,None]*.6; im[y:y+120]=(q*(1-sh)*(1-a)+np.float32(col)*a).clip(0,255).astype(np.uint8); return im
 def proj(cam,p):
     pos,aim=np.array(cam[1:4]),np.array(cam[4:7]); fw=aim-pos; fw/=np.linalg.norm(fw); ri=np.cross(fw,[0,1,0]); ri/=np.linalg.norm(ri); u=np.cross(ri,fw); d=np.array(p)-pos; z=d@fw; fv=np.tan(cam[7]/2); return W/2+(d@ri/z/fv-cam[9])*H/2, H/2-(d@u/z/fv-cam[10])*H/2, H/2/fv/z
