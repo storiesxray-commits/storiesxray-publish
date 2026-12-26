@@ -16,7 +16,7 @@ def _lampA():   # one of the 134 that stay lit, near the middle: the camera goes
 # join into shot: (kind, seconds before the cut, seconds after, options)
 J=dict(r02=('cut',),r03=('thru',.24,.30,dict(a=(600,760),b=(560,640),z=1.55,zb=1.18,g=1.4,m=(.42,.62))),s04=('pan',.30,.34,dict(d=1)),s05=('cut',),wf=('match',.36,.50,{}),h07=('cut',),gA=('tilt',.30,.36,dict(d=1)),
  v12=('thru',.34,.48,dict(to=(330,700),a=(608,1000),b=(560,800),z=6.5,zb=1.25,g=1.5,m=(.55,.82))),v13=('cut',),gW=('thru',.52,.36,dict(a=(905,600),b=(540,900),z=7.0,zb=1.18,g=1.5,m=(.60,.86))),wm=('pan',.32,.36,dict(d=1)),gB=('thru',.42,.40,dict(r=24,a=(700,640),b=(540,1200),z=4.6,zb=1.4,g=1.5,m=(.52,.82))),
- cal=('thru',.46,.36,dict(a=_lampA,b=(872,1262),to=(872,1262),z=9.5,zb=1.22,g=1.5,m=(.55,.84))),sh=('pan',.36,.50,dict(d=1,open=.30)),bx=('thru',.46,.40,dict(a=(600,1180),b=(540,900),z=4.2,zb=1.35,g=1.6,m=(.52,.80))),d25=('thru',.52,.38,dict(a=(560,760),b=(540,900),z=4.2,zb=1.3,g=1.6,m=(.52,.82))),s27=('thru',.40,.34,dict(a=(560,960),b=(540,900),z=2.3,zb=1.2)),
+ cal=('thru',.46,.36,dict(a=_lampA,b=(872,1262),to=(872,1262),z=9.5,zb=1.22,g=1.5,m=(.55,.84))),sh=('pan',.36,.50,dict(d=1,open=.34,panel=1)),bx=('thru',.46,.40,dict(a=(600,1180),b=(540,900),z=4.2,zb=1.35,g=1.6,m=(.52,.80))),d25=('thru',.52,.38,dict(a=(560,760),b=(540,900),z=4.2,zb=1.3,g=1.6,m=(.52,.82))),s27=('thru',.40,.34,dict(a=(560,960),b=(540,900),z=2.3,zb=1.2)),
  dr1=('tilt',.28,.36,dict(d=1)),dr2=('cut',),s30=('tilt',.28,.36,dict(d=-1)),r31=('cut',),s32=('pan',.30,.36,dict(d=1)),s33=('cut',),s35=('cut',),r36=('match',.40,.06,{}),s37=('pan',.26,.40,dict(d=-1,open=.12)))
 class R:
     def __init__(s,k):s.k=k;s.c=cv2.VideoCapture(C+k+'.mp4');s.n=int(s.c.get(7));s.i=-1;s.f=None
@@ -67,16 +67,16 @@ def get(k,t):
         _r[k]=R(k)
     f=_r[k].at(t);over=max(0,(T0[k]-t),t-(T0[k]+(_r[k].n-1)/F))
     f=over_(k,f,t)
-    if k=='dr':g_=cv2.cvtColor(cv2.cvtColor(f,6),8);f=zoom(cv2.addWeighted(f,.80,g_,.18,0),(560,900),1.004+.006*(t-84))
+    if k=='dr':g_=cv2.cvtColor(cv2.cvtColor(f,6),8);f=zoom(cv2.addWeighted(f,.80,g_,.18,0),(560,900),1.004+.016*(t-84))
     if k=='sh' and t<60.6:f=cv2.LUT(f,_lift(1-ss(59.7,60.6,t)))
     if k=='r36':   # it is night at his window, and then it is tomorrow
         d_=ss(108.72,109.75,t);x_=GX2/W;m=np.clip((d_*1.9-x_*.9)/.5,0,1);m=m*m*(3-2*m);n=f.astype('f4');g=n.mean(-1,keepdims=True);nt=(n*.35+g*.65)*np.array([.62,.43,.33],'f4');dy=n*np.array([.93,1.05,1.14],'f4')*(1+.16*np.exp(-((GX2-200)/520)**2))[...,None];f=np.clip(nt*(1-m[...,None])+dy*m[...,None],0,255).astype(np.uint8)
-    if k=='s04' and 12.3<t<14.4:f=catch(f,t,(1000,470),12.4,14.35,2.5,1.5)
+    if k=='s04' and 12.3<t<14.4:f=catch(f,t,(1000,470),12.4,14.6,1.6,1.5)
     if k=='s04' and 15.6<t<17.2:f=catch(f,t,(1000,800),15.68,17.15,1.6,1.7)
     if k=='s33' and 105.9<t<108.6:f=catch(f,t,(760,1000),106.05,108.6,1.3,1.6)
     if k=='s32' and 101.4<t<103:f=catch(f,t,(860,960),101.62,103.6,.35)
-    if k=='s04' and t>15.3:   # lucid: close on the photo, once
-        q=ss(15.35,15.95,t);f=zoom(f,(250,1060),1+.62*q,(250+150*q,1060-110*q)) if q>0 else f
+    if k=='s04' and t>14.1:   # lucid: close on the photo, once
+        q=ss(14.15,14.75,t);f=zoom(f,(250,1060),1+.62*q,(250+150*q,1060-110*q)) if q>0 else f
     f=lean(f,t)
     if over>0:f=zoom(f,(540,900),1+.05*over)      # past the end of a clip the camera keeps going
     if k in PUSH:a_,b_,z_,p_=PUSH[k];u_=min(max((t-a_)/(b_-a_),0),1);f=zoom(f,p_,1+(z_-1)*u_*u_*(3-2*u_))
@@ -128,7 +128,10 @@ def join(k,pk,t,c):
         g_=o.get('g',2.6);e=u**g_;z=o['z']**e;v=o['z']**((min(u+.03,1))**g_)/z-1;A=rad(zoom(A,o['a'],z,(o['a'][0]+(o.get('to',(540,900))[0]-o['a'][0])*(e if 'to' not in o else ss(0,.62,u)),o['a'][1]+(o.get('to',(540,900))[1]-o['a'][1])*(e if 'to' not in o else ss(0,.62,u)))),o.get('to',(540,900)),min(v*1.6,.16));y=(1-u)**2.6;zb=o['zb']**y;T_=o.get('to',(540,900));B=zoom(B,o['b'],zb,(o['b'][0]+(T_[0]-o['b'][0])*y,o['b'][1]+(T_[1]-o['b'][1])*y));r=o.get('r',34)*math.sin(math.pi*min(max((u-.18)/.82,0),1))**1.4;return lmix(bokeh(A,r),bokeh(B,r),ss(*o.get('m',(.38,.72)),u))
     if kd=='pan':
         d=o['d'];e=lambda w:ss(0,1,w)*.55+.45*ss(.12,.88,w);x=e(u);sp=(e(min(u+.02,1))-e(max(u-.02,0)))/.04/((p+q)*F)*W*1.10;bl=int(abs(sp)*.75)|1;g=int(o.get('open',.10)*W);X=x*(W+g);o_=np.zeros((H,W*2+g,3),np.uint8);L,Rr=(A,B) if d>0 else (B,A);o_[:,:W]=L;o_[:,W+g:]=Rr
-        s=np.linspace(0,1,g)[None,:,None];L1,R1=cv2.blur(L[:,-12:],(23,81))[:,-1:],cv2.blur(Rr[:,:12],(23,81))[:,:1];s_=s*s*(3-2*s);wl=(L1[:,:].astype('f4')*(1-s_)+R1.astype('f4')*s_)*(1. if o.get('open') else (.10+.9*np.abs(2*s-1)**1.6));o_[:,W:W+g]=wl.astype(np.uint8);a=X if d>0 else (W+g)-X;f=cv2.warpAffine(o_,np.float32([[1,0,-a],[0,1,0]]),(W,H),flags=cv2.INTER_LINEAR);return cv2.blur(f,(bl,1)) if bl>2 else f
+        s=np.linspace(0,1,g)[None,:,None];L1,R1=cv2.blur(L[:,-12:],(23,81))[:,-1:],cv2.blur(Rr[:,:12],(23,81))[:,:1];s_=s*s*(3-2*s);wl=(L1[:,:].astype('f4')*(1-s_)+R1.astype('f4')*s_)*(1. if o.get('open') else (.10+.9*np.abs(2*s-1)**1.6));o_[:,W:W+g]=wl.astype(np.uint8);
+        if o.get('panel'):   # the side board of the shelf stands where the two pictures of the wall meet
+            pw=150;yy_=np.linspace(0,1,H)[:,None];xx_=np.linspace(0,1,pw)[None];r_=np.random.default_rng(3);gr=cv2.resize(cv2.GaussianBlur(r_.normal(0,1,(60,pw)).astype('f4'),(0,0),1.1),(pw,H),interpolation=cv2.INTER_CUBIC);gr/=gr.std();sh=(.62+.5*np.exp(-((xx_-.06)/.05)**2)+.10*gr*.6)*(1.05-.45*xx_)*(.75+.5*np.exp(-((yy_-.45)/.35)**2));pn=np.clip(sh[...,None]*np.array([24,38,66.]),0,255);x9=W+g-pw;o_[:,x9:W+g]=pn.astype(np.uint8);dk=np.linspace(1,.45,60)[None,:,None];o_[:,x9-60:x9]=(o_[:,x9-60:x9]*dk).astype(np.uint8)
+        a=X if d>0 else (W+g)-X;f=cv2.warpAffine(o_,np.float32([[1,0,-a],[0,1,0]]),(W,H),flags=cv2.INTER_LINEAR);return cv2.blur(f,(bl,1)) if bl>2 else f
     if kd=='tilt':
         d=o['d'];e=lambda w:ss(0,1,w)*.55+.45*ss(.12,.88,w);x=e(u);sp=(e(min(u+.02,1))-e(max(u-.02,0)))/.04/((p+q)*F)*H;bl=int(abs(sp)*.7)|1;g=int(.05*H);X=x*(H+g);o_=np.zeros((H*2+g,W,3),np.uint8);L,Rr=(A,B) if d>0 else (B,A);o_[:H]=L;o_[H+g:]=Rr;s=np.linspace(0,1,g)[:,None,None];L1,R1=cv2.blur(L[-12:],(81,23))[-1:],cv2.blur(Rr[:12],(81,23))[:1];o_[H:H+g]=((L1.astype('f4')*(1-s)+R1.astype('f4')*s)*(.22+.78*np.abs(2*s-1)**1.6)).astype(np.uint8);a=X if d>0 else (H+g)-X;f=cv2.warpAffine(o_,np.float32([[1,0,0],[0,1,-a]]),(W,H),flags=cv2.INTER_LINEAR);return cv2.blur(f,(1,bl)) if bl>2 else f
     if kd=='match':   # the same thing sits in the same place on both sides: the camera goes to it, and the world round it has changed
@@ -256,7 +259,7 @@ def mayo(f,t):   # who is asking
     import shots69 as Z;c=[(Z.WP[i][0],Z.WP[i][1]+Z.WP[i][3]/2,3.0) for i in Z.WR];tt=np.array([42.55]+[Z.WT[i] for i in Z.WR]);c=np.array([(-1.1,.95,3.0)]+c);q=np.array([min(t,tt[-1])]);x,y,_=Z.proj((*Z.path(Z.KM,t),46),Z._PI(tt,c)(q),W,H);px=SW(t)@np.array([float(x[0]),float(y[0]),1.]);return label(f,'Mayo Clinic',min(max(px[0]+30,190),W-190),px[1]-66,ss(43.1,43.4,t)*(1-ss(46.0,46.3,t)),50,(219,232,134),.95)
 def shname(f,t):
     import shots69 as Z
-    v=1-ss(63.4,63.9,t)
+    v=1-ss(62.0,62.35,t)
     for n,(q,nm) in enumerate(zip((60.37,60.71,60.94,61.30,61.52),('my daughters','my son','my brothers','my niece','us'))):
         x,y,w,h=Z.SH[n][:2]+Z.SH[n][3:5] if False else (Z.SH[n][0],Z.SH[n][1],Z.SH[n][3],Z.SH[n][4]);a,b,_=Z.proj((*Z.path(Z.KS,t),39),np.array([[x,y-.045,Z.SZ-.06]]),W,H);M=SW(t);px=M@np.array([float(a[0]),float(b[0]),1.]);z=ss(q,q+.22,t)*v
         f=label(f,nm,min(max(px[0],210),W-210),px[1]+4,z,62,(255,255,255) if nm=='us' else (219,232,134),.9)

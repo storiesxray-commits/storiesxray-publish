@@ -1,0 +1,212 @@
+{
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "status": "hold",
+ "hold_reason": "FINISHED 26/12, waiting for the owner: blind viewer tells it back 9/10 and never gets lost, but opening 8 (need 9), one film 8.0 (need 8.5), craft 7.6 (need 8), 6 shots explain <7, join 66.75 5.5, stock photos repeat on wall and shelf",
+ "title": "They forget everyone. Then one day they say your name",
+ "experiment": {
+  "engine": "hyperframes",
+  "engine_note": "Real licensed footage (Coverr, one actor) with the daughter's voice as light, plus own ray-traced worlds: her room, a tube radio inside and out, one glass globe per case (engine/keepsake)",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
+  "lab_id": "H29",
+  "topic_type": "mind-family",
+  "duration_bucket": "long",
+  "duration_s": 113.5,
+  "duration_note": "Owner 24/12: up to 2 minutes when the explanation needs it",
+  "x01": "none",
+  "hook_type": "true_story_turn",
+  "technique": "An old radio that keeps one ember; 124 and 279 glass lights with exact counts; the current finds one way through broken wires",
+  "loop": true,
+  "cta": "none",
+  "voice": "xr10",
+  "tone": "story",
+  "voices": [
+   "xr10",
+   "xr11"
+  ],
+  "multi_voice": true,
+  "voice_tempo": 1.0,
+  "opening": "face_down_then_smile",
+  "ending": "morning_two_cups_and_his_photo",
+  "brand_line": "This is Stories X-Ray: real life, explained by science.",
+  "brand_line_family": "cientifica",
+  "brand_position": "pre_payoff",
+  "caption_look": {
+   "line": "focus",
+   "key": "lift",
+   "key2": "ink",
+   "big": "stack",
+   "num": "drop",
+   "exit": "fade"
+  },
+  "footage": true,
+  "subject": "mind",
+  "why_this_form": "One man on one phone call carries the fear; what cannot be filmed (who lived, what still works inside) is made of glass, wire and light"
+ },
+ "description": "Someone with dementia who hasn't said a name in years can suddenly be clear for a few minutes. It's called a lucid episode, or paradoxical lucidity.\n\nIt scares a lot of families, because the best known survey found that most of those people died within days. But part of that survey went out through hospices. When Mayo Clinic researchers collected 279 of these moments from families, about 48% came more than six months before the end. Roughly 18% came in the last week.\n\nSo it can be a goodbye. Very often it isn't. Nobody can tell you which one you're in, and nobody knows yet what makes it happen. If someone you care for changes suddenly, their care team is the right place to ask.\n\nThe man is an actor in licensed clips from Coverr, and the scene is a typical one, not a real patient. We built the room, the radio and the lights for this video.\n\nSources:\nhttps://med.virginia.edu/perceptual-studies/wp-content/uploads/sites/360/2021/04/terminal-lucidity-PC.pdf\nhttps://www.usagainstalzheimers.org/sites/default/files/Typology%20of%20Lucid%20Episodes_A-LIST%202024%20(1).pdf\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC12871080/\nhttps://newsnetwork.mayoclinic.org/discussion/understanding-lucid-episodes-in-dementia/\n\n#dementia #alzheimers #family #memory",
+ "tags": [
+  "terminal lucidity",
+  "paradoxical lucidity",
+  "lucid episodes",
+  "dementia",
+  "alzheimers",
+  "dementia sudden clarity",
+  "why do dementia patients suddenly remember",
+  "Mayo Clinic lucid episodes study",
+  "caring for a parent with dementia",
+  "X-Ray Everyday"
+ ],
+ "pinned_comment": "If this ever happened in your family: what did they say?",
+ "caption_instagram": "She hadn't said his name in years. Then one evening, she did. Who would you want to hear your name from again? #dementia #family",
+ "human_angle": "The scary number everyone repeats came partly from hospices; the later study with families tells a softer story, and it matters to anyone sitting next to a parent.",
+ "promise_check": "0:02 she said it; 0:20-0:34 the survey, 6%; 0:43-0:54 the 279 moments, almost half more than six months; 1:17-1:34 the radio, out of reach, nobody knows; 1:37 a visit.",
+ "sources": [
+  {
+   "title": "Batthyány & Greyson (2021), Psychology of Consciousness: 124 people with dementia who became clear; about 6% lived more than a week",
+   "url": "https://med.virginia.edu/perceptual-studies/wp-content/uploads/sites/360/2021/04/terminal-lucidity-PC.pdf"
+  },
+  {
+   "title": "Griffin et al. (2024), Alzheimer's & Dementia: 279 lucid episodes reported by family caregivers; 48.0% more than six months before death, 17.9% within a week",
+   "url": "https://www.usagainstalzheimers.org/sites/default/files/Typology%20of%20Lucid%20Episodes_A-LIST%202024%20(1).pdf"
+  },
+  {
+   "title": "Gilmore-Bykovskyi et al.: lucid episodes recorded on video, one of a woman identifying relatives in photos about 20 months before death",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12871080/"
+  },
+  {
+   "title": "Mayo Clinic News Network: understanding lucid episodes in dementia",
+   "url": "https://newsnetwork.mayoclinic.org/discussion/understanding-lucid-episodes-in-dementia/"
+  }
+ ],
+ "sensitive_review": "Dementia and end of life, told without a patient, a bed or a hospital. No diagnosis, no treatment, no promise of recovery: probably not, maybe, nobody knows. The filmed man is the husband and is never said to be ill; the wife is never shown. The visits line says plainly that visits may not cause it, so no family feels guilty.",
+ "qa_words_ok": [
+  "batthyany",
+  "batthyány",
+  "greyson",
+  "bykovskyi",
+  "gilmore",
+  "mayo",
+  "alzheimers",
+  "coverr",
+  "hospices"
+ ],
+ "writing": {
+  "title_form": "oración",
+  "desc_form": "(b) dato que casi nadie cuenta",
+  "desc_len": "media",
+  "pinned_type": "pregunta"
+ },
+ "brand": {
+  "score": 94,
+  "x01": "none",
+  "narrator": "xr10",
+  "voices": {
+   "narrator": "xr10",
+   "daughter": "xr11"
+  },
+  "palette": "graphite and grey wool, walnut and amber dial, daylight green, mint line",
+  "score_detail": {
+   "novelty": 5
+  }
+ },
+ "everyday": {
+  "concept": "Lucid episodes in dementia: a few clear minutes that are often not the end, and that nobody can explain yet.",
+  "question": "If she suddenly knows you again, is it a goodbye?",
+  "phenomenon": "Paradoxical lucidity",
+  "evidence": [
+   "https://med.virginia.edu/perceptual-studies/wp-content/uploads/sites/360/2021/04/terminal-lucidity-PC.pdf",
+   "https://www.usagainstalzheimers.org/sites/default/files/Typology%20of%20Lucid%20Episodes_A-LIST%202024%20(1).pdf",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC12871080/"
+  ],
+  "closing_line": "Just to be with her.",
+  "human_angle": "He goes back without expecting it to happen again."
+ },
+ "seo": {
+  "keyword": "terminal lucidity",
+  "playlist": "X-Ray Everyday: your brain vs everyday life",
+  "questions": [
+   {
+    "q": "Why do people with dementia suddenly remember?",
+    "a": "Nobody knows yet. These clear moments are called lucid episodes or paradoxical lucidity, and they usually last minutes."
+   },
+   {
+    "q": "Does a lucid episode mean death is near?",
+    "a": "Not always. In a Mayo Clinic study of 279 episodes, 48% happened more than six months before death and about 18% within the last week."
+   },
+   {
+    "q": "What triggers a lucid episode?",
+    "a": "No cause has been proven. Families most often reported a visit just before, but in about a third of cases nothing special had happened."
+   }
+  ],
+  "title_alts": [
+   "She hadn't said his name in years",
+   "the 5 minutes nobody can explain"
+  ]
+ },
+ "thumbnail": {
+  "time": 4.2,
+  "zoom": 1.0,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "protect": [
+   120,
+   380,
+   960,
+   1230
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "anton",
+  "tilt": 0,
+  "text_y": 1310,
+  "band": 0,
+  "lines": [
+   {
+    "text": "SHE SAID IT"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "SHE KNEW ME",
+      "color": "#86E8DB"
+     }
+    ],
+    "text_y": 1310
+   },
+   {
+    "lines": [
+     {
+      "text": "5 MINUTES"
+     }
+    ],
+    "font": "space-grotesk"
+   }
+  ],
+  "pick": 0,
+  "saturation": 1.05,
+  "contrast": 1.05,
+  "design_note": "Element: the warm light on his face the second he hears it"
+ },
+ "brand_sting": {
+  "at": 70.15,
+  "dur": 4.2
+ },
+ "id": "xr069-last-conversation",
+ "duration_s": 113.52
+}

@@ -157,9 +157,9 @@
  "opening_test": {
   "candidates": [
    {
-    "frame0": "framed photo of a couple, tight: she smiles at him, his head is torn out of the paper",
-    "contradiction_seen": "a loving smile aimed at nobody; works without the text",
-    "score": 7.6
+    "frame0": "framed photo of a couple: his head is being torn out of the paper while she smiles at him",
+    "contradiction_seen": "a face rips itself out of a living photo",
+    "score": 8.0
    },
    {
     "frame0": "framed portrait of the old man, his face hidden by fog on the glass",
@@ -174,11 +174,11 @@
   ],
   "chosen": 0,
   "strongest_later_shot": {
-   "shot": "r24x: the X-ray hand that writes",
-   "score": 5.8
+   "shot": "gA 31.8 s: 124 lamps go out as seven days tick by",
+   "score": 8.0
   },
-  "scored_by": "five different blind reviewers who had not made the video (270 px, no sound)",
-  "why": "Five rounds. The couple photo got 7.4, 7.8, 8.1 and 7.6 while it was improved; the last score is the one recorded. It beats every later shot by about two points, but no reviewer gave it 9."
+  "scored_by": "blind viewer agent on the exported file",
+  "why": "Last four blind viewers of the new opening: 7.5, 8, 8, 8 (before it: 7.6). Nobody gave it 9; the last one put a later shot at the same 8."
  },
  "claims": [
   {

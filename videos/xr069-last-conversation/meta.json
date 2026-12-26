@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "IN PRODUCTION 25/12 (H29): voices, takes, worlds, sound and metadata done; final render, qa and independent review pending",
+ "hold_reason": "FINISHED 26/12, waiting for the owner: blind viewer tells it back 9/10 and never gets lost, but opening 8 (need 9), one film 8.0 (need 8.5), craft 7.6 (need 8), 6 shots explain <7, join 66.75 5.5, stock photos repeat on wall and shelf",
  "title": "They forget everyone. Then one day they say your name",
  "thumb_time": 4.2,
  "experiment": {
@@ -207,5 +207,6 @@
  "brand_sting": {
   "at": 70.15,
   "dur": 4.2
- }
+ },
+ "opening": "head_torn_out_of_living_photo"
 }
