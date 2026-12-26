@@ -104,12 +104,11 @@
   {
    "id": "s01",
    "t0": 0,
-   "t1": 2.55,
-   "kind": "augmented",
-   "bank_area": 0.35,
+   "t1": 3.0,
+   "kind": "ours",
    "words": "You left home. Did you lock the door?",
-   "see": "FRAME 0: a worried woman stares in through the glass of a wooden door; right under her face, the lock. The X-ray is already open on the lock: the bolt slams out, in, out, in. Her eyes drop to it. Is it locked? It gives a different answer every time.",
-   "sound": "the bolt slamming out and in, room tone, clockwork notes",
+   "see": "FRAME 0: a carved wooden head in her hat; its face is a door, already swinging open. Inside there is a hallway of doors and, at its end, her front door with the bolt sliding in and out. The camera flies in and arrives at the door.",
+   "sound": "a latch lets go, the wood creaks, the hallway rushes past",
    "transition": "opens in motion",
    "music": "slow clockwork of four notes in minor, muffled under the pile, silent before 'Locked', open in major after it",
    "join": {
@@ -117,14 +116,13 @@
     "carries": "the film starts here"
    },
    "role": "opens_question",
-   "because": "Opens the film: she wants to know one thing, we want to know the same, and the picture refuses to say it.",
-   "earns_place": "Her real worried stare is the doubt itself.",
-   "search": "https://coverr.co/videos/woman-leaving-the-house-5furkonqu1",
-   "fallback": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga"
+   "because": "Opens the film: the lock is fine, the doubt is inside her head, so the film starts by going in.",
+   "earns_place": "Ours: it says 'this happens in your head' without a word.",
+   "bank_area": 0
   },
   {
    "id": "s02",
-   "t0": 2.55,
+   "t0": 3.0,
    "t1": 11.2,
    "kind": "augmented",
    "bank_area": 0.45,
@@ -150,7 +148,7 @@
    "kind": "ours",
    "bank_area": 0,
    "words": "Here's why. Each time you look, your brain takes a picture. And every picture is almost the same.",
-   "see": "Back at the lock. A see-through photo of the lock falls in front of the lock, crooked, with its white edge. Then a second one. Then a third, almost the same, never quite on top.",
+   "see": "Back at the lock. A see-through photo of the lock falls in front of the lock, crooked, with its white edge. Then a second one. Then a third, almost the same, never quite on top. From 14.3 to 17.3 s the camera pulls back along the hallway of her head: every door gets the same photo, and it comes home to the pile.",
    "sound": "air, a small knock, thin acrylic ringing, once per photo",
    "transition": "same shot",
    "music": "slow clockwork of four notes in minor, muffled under the pile, silent before 'Locked', open in major after it",
@@ -275,7 +273,7 @@
   {
    "id": "s10",
    "t0": 47.0,
-   "t1": 49.568,
+   "t1": 48.72,
    "kind": "augmented",
    "bank_area": 0.32,
    "words": "Now walk away.",
@@ -292,11 +290,30 @@
    "earns_place": "Her real back walking away ends the doubt without a word.",
    "search": "https://coverr.co/videos/woman-leaving-house-with-suitcase-t1lrgumuga",
    "fallback": "https://coverr.co/videos/woman-leaving-the-house-5furkonqu1"
+  },
+  {
+   "id": "s11",
+   "t0": 48.72,
+   "t1": 51.1,
+   "kind": "ours",
+   "words": "(silence after 'walk away')",
+   "see": "Back out of the hallway and out of her head; the face shuts, the latch clicks and the mint ring answers.",
+   "sound": "wood closes, latch, one soft chord",
+   "transition": "opens in motion",
+   "music": "slow clockwork of four notes in minor, muffled under the pile, silent before 'Locked', open in major after it",
+   "join": {
+    "link": "same_scene",
+    "carries": "the film starts here"
+   },
+   "role": "answers",
+   "because": "She has one clear picture, so the door in her head can close.",
+   "earns_place": "Ours: closes the image that opened the film.",
+   "bank_area": 0
   }
  ],
  "mix": {
-  "augmented": 43.7,
-  "ours": 56.3
+  "augmented": 34.9,
+  "ours": 65.1
  },
  "devices": [
   {
