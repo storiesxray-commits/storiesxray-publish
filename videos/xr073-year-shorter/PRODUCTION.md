@@ -1,5 +1,7 @@
 # xr073 · Every year feels shorter (H22) · 30/12/2026
 
+Scheduled: YouTube nYgFeuH37eA, 30/12/2026 15:52 Cordoba (18:52Z, private until then). Instagram the same night, 21:28 to 22:28. Next free day: 2/1/2027.
+
 Third cut. Visual review 8.6, nothing blocks, topic told back 9.5, one film 8.6. The opening scored 7 (the rule asks 9) and four shots plus the logo explain below 7: Kevin accepted it on 25/12/2026 23:06 (owner_ok.json). The scores were not changed.
 
 Idea: the top of her head IS a calendar of little doors with her brain behind it. It opens the film (s01), explains the family (s04), the question (s06) and the end (s23, the NEW door).
