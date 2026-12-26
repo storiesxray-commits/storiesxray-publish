@@ -9,10 +9,11 @@ sx0, sy0, sx1, sy1 = (30, 330, 1050, 1330) if KNOW else (60, 235, 1020, 900); sr
 dst = np.float32([[-330, 250], [318, 478], [318, 1115], [-330, 1330]]); bz = np.float32([[-360, 205], [345, 446], [345, 1150], [-360, 1385]])
 P = cv2.getPerspectiveTransform(src, dst); m = np.zeros((H, W), np.float32); cv2.fillConvexPoly(m, np.int32(dst * 16), 1, cv2.LINE_AA, 4); mb = np.zeros((H, W), np.float32); cv2.fillConvexPoly(mb, np.int32(bz * 16), 1, cv2.LINE_AA, 4)
 m, mb = (cv2.GaussianBlur(x, (0, 0), 3.2)[..., None] for x in (m, mb)); xx = np.arange(W, dtype=np.float32)[None, :, None]; yy = np.arange(H, dtype=np.float32)[:, None, None]
-sp = np.exp(-((xx - 330) / 420) ** 2 - ((yy - 800) / 700) ** 2) * (xx > 330); O = []
+sp = np.exp(-((xx - 330) / 420) ** 2 - ((yy - 800) / 700) ** 2) ; edge = np.clip((xx - 300) / 60, 0, 1); O = []      # the light of the screen falls on everything in front of it, without an edge
 for i in ([st] if st is not None else range(N)):
     f = A[min(i, len(A) - 1)].astype(np.float32); f0 = f; d = 1 - .72 * np.clip((430 - xx) / 200, 0, 1); f = f * d; s = cv2.GaussianBlur(cv2.warpPerspective(B[i], P, (W, H), flags=cv2.INTER_AREA), (0, 0), 3.2).astype(np.float32) * 1.55
     key = cv2.GaussianBlur(np.clip((f0[..., 2] - 58) / 34, 0, 1), (0, 0), 1.6)[..., None] if KNOW else 0      # his hands pass in front of the screen
-    f = f * (1 - mb) + np.float32([9, 8, 7]) * mb; f = f * (1 - m) + s * m; f = f * (1 - key) + f0 * key * .94; f += (f * sp * np.float32([.34, .30, .06]) + sp * np.float32([7, 7, 2])) if KNOW else (f * sp * np.float32([.05, .20, .42]) + sp * np.float32([1.5, 4, 8])); O.append(np.clip(f, 0, 255).astype(np.uint8))
+    f = f * (1 - mb) + np.float32([9, 8, 7]) * mb; f = f * (1 - m) + s * m; C, G = (np.float32([.34, .30, .06]), np.float32([7, 7, 2])) if KNOW else (np.float32([.05, .20, .42]), np.float32([1.5, 4, 8]))
+    f = f * (1 + sp * C * edge) + sp * G * edge; f = f * (1 - key) + (f0 * .94 * (1 + sp * C) + sp * G) * key; O.append(np.clip(f, 0, 255).astype(np.uint8))
 if st is not None: cv2.imwrite(sys.argv[3], O[0])
 else: p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "60", "-i", "-", "-c:v", "libx264", "-crf", "10", "-pix_fmt", "yuv420p", sys.argv[3]], stdin=subprocess.PIPE); [p.stdin.write(o.tobytes()) for o in O]; p.stdin.close(); p.wait()
