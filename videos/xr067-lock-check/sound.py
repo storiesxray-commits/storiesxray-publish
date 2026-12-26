@@ -25,7 +25,7 @@ def slide(d=.9): t = t_(d); return bp(rng.standard_normal(len(t)), 1200, 5200) *
 put(out(wd(3, 1)), 0, .012)
 # 1. the X-ray comes down and shows the bolt in and out at once: is it locked?
 scan(0, .9, .008); put(metal([1650, 3300], .14, 30), .75, .012); rise(1.7, .8, .006); put(click(700, .05), .72, .012)
-for i, q in enumerate([.42, .86, wd(1, 5) + .02, wd(1, 7) + .02, 2.02] + [wd(2, 7) + .30 + .27 * i for i in range(6)]): put(clunk(), q, (.046 if i < 5 else .028) * (1 if i % 2 else .8), pan=.12)      # the bolt: out, in, out, in
+for i, q in enumerate([.42, .86, wd(1, 5) + .02, wd(1, 7) + .02, 2.02] + [wd(2, 7) + .30 + .27 * i for i in range(5)]): put(clunk(), q, (.046 if i < 5 else .028) * (1 if i % 2 else .8), pan=.12)      # the bolt: out, in, out, in
 # 2. she checks, and checks again: a shadow, the lock, the X-ray
 put(cloth(.6), wd(2, 5) - .3, .014); put(cloth(.5), wd(2, 8) - .1, .012); scan(wd(2, 7) + .05); put(click(1200, .05), wd(2, 9), .014); rise(wd(2, 11) - .4); put(sweep(330, 150, 1.4), wd(2, 14), .008)
 # 3. every look is a photo

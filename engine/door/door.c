@@ -58,13 +58,13 @@ void render(float*o,int W,int H,const float*cam,const float*tgt,float fov,float 
     V al,f0;float gl,spk;
     if(m<2){float x=p.x+(m?31:0),y=p.y;float w=fb(x*.55f+3,y*.07f)*2-1;float g=fb((x+w*.8f)*5.5f,y*.32f);float fi=fb(x*46.f+w*9,y*1.3f);float po=vn(x*120.f,y*6.f);float k1=cl(.15f+.75f*g+.28f*(fi-.5f),0,1);al=mixv(v(.060f,.021f,.0085f),v(.245f,.098f,.036f),k1);al=mul(al,1-.45f*sst(.80f,.93f,po)*sst(.4f,.7f,fi));
       n=nrm(add(n,v((fi-.5f)*.055f+(po-.5f)*.03f,0,0)));f0=v(.045f,.045f,.045f);gl=70;spk=.10f;}
-    else{float w=fb(p.x*2.2f,p.y*2.2f+p.z);float sc=vn(p.x*55+p.y*9,p.y*70)*.5f+vn(p.x*9,p.y*150)*.5f;al=v(.020f,.012f,.005f);f0=m==2?mixv(v(.62f,.38f,.14f),v(.96f,.68f,.30f),sst(.25f,.7f,w)):mixv(v(.55f,.40f,.24f),v(.92f,.74f,.48f),sst(.25f,.7f,w));f0=mul(f0,1-.16f*sc);n=nrm(add(n,mul(v(sc-.5f,vn(p.x*61,p.y*47)-.5f,0),.035f)));gl=90;spk=m==2?.15f:.10f;}
+    else{float w=fb(p.x*2.2f,p.y*2.2f+p.z);float sc=vn(p.x*55+p.y*9,p.y*70)*.5f+vn(p.x*9,p.y*150)*.5f;al=v(.020f,.012f,.005f);f0=m==2?mixv(v(.62f,.38f,.14f),v(.96f,.68f,.30f),sst(.25f,.7f,w)):mixv(v(.55f,.40f,.24f),v(.92f,.74f,.48f),sst(.25f,.7f,w));f0=mul(f0,1-.16f*sc);n=nrm(add(n,mul(v(sc-.5f,vn(p.x*61,p.y*47)-.5f,0),.035f)));if(m==2)n=nrm(add(n,v((fb(p.x*2.6f+7,p.y*2.6f+p.z*2)-.5f)*.22f,(fb(p.x*2.6f+31,p.y*2.6f)-.5f)*.22f,0)));gl=90;spk=m==2?.15f:.10f;}
     float gr=occ(p);V LP=add(v(-7.5f,8.0f,9.5f),v((rf(&s)-.5f)*4.2f,(rf(&s)-.5f)*5.f,(rf(&s)-.5f)*1.5f));V l=sub(LP,p);float D2=dot(l,l);l=mul(l,1/sqrtf(D2));float nl=mx(dot(n,l),0);float sh=nl>0?shade_(add(p,mul(n,.006f)),l,9):0;V LC=mul(v(1.f,.90f,.76f),430.f/D2*sh*gr);
     V hv=nrm(sub(l,dd));float sp=powf(mx(dot(n,hv),0),gl)*(gl+8)*.04f;c=had(LC,add(mul(al,nl),mul(f0,sp*nl*(m<2?1.f:.35f))));
     c=add(c,had(al,mul(v(.42f,.40f,.40f),ao*(.55f+.45f*gr))));
     {V gp=v(-1.8f,5.8f,-.2f);V gd=sub(gp,p);float g2=dot(gd,gd);gd=mul(gd,1/sqrtf(g2));c=add(c,had(GLOW,mul(add(al,mul(f0,.10f)),mx(dot(n,gd)+.25f,0)*7.f/(g2+2.f)*ao)));}   // daylight that comes in through the pane
     V rd=sub(dd,mul(n,2*dot(dd,n)));rd=nrm(add(rd,mul(v(rf(&s)-.5f,rf(&s)-.5f,rf(&s)-.5f),spk*2)));if(rd.z<.02f)rd.z=fabsf(rd.z)+.02f;float fr=1-mx(-dot(dd,n),0);fr=fr*fr*fr*fr*fr;V Fr=add(f0,mul(sub(v(1,1,1),f0),fr*(m<2?.35f:.8f)));
-    V E;float T2;int m2;if(m>=2&&march(add(p,mul(n,.012f)),rd,6,34,&T2,&m2)){V h=add(p,mul(rd,T2));E=m2<2?mul(v(.16f,.065f,.026f),.55f*gr+.2f):mul(v(.50f,.32f,.13f),.5f*gr+.15f);if(m2==2&&pane2(h.x,h.y)<0)E=GLOW;}else E=mul(env(rd),(.35f+.65f*ao)*(.45f+.55f*gr));
+    V E;float T2;int m2;if(m>=2&&(rd.z<.12f||p.z<.9f)&&march(add(p,add(mul(n,.05f),mul(rd,.10f))),rd,6,34,&T2,&m2)){V h=add(p,mul(rd,T2));E=m2<2?mul(v(.16f,.065f,.026f),.55f*gr+.2f):mul(v(.50f,.32f,.13f),.5f*gr+.15f);if(m2==2&&pane2(h.x,h.y)<0)E=GLOW;}else E=mul(env(rd),(.35f+.65f*ao)*(.45f+.55f*gr));if(m==2)E=mul(E,.18f+1.35f*sst(.22f,.78f,fb(p.x*.9f+3,p.y*2.1f+p.z*.7f)));
     c=add(c,had(E,Fr));}
    float mm=mx(c.x,mx(c.y,c.z));if(mm>7)c=mul(c,7/mm);A=add(A,c);}
   float*q=o+((long)j*W+i)*3;q[0]=A.x/spp;q[1]=A.y/spp;q[2]=A.z/spp;}}
