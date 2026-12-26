@@ -46,6 +46,6 @@ jobs:
       - name: Takes
         run: mkdir -p takes && for s in $TAKES; do python tools/coverr.py get "$s" takes || (sleep 20 && python tools/coverr.py get "$s" takes); sleep 3; done; ls -la takes
       - name: Frames
-        run: python "videos/$VIDEO/film.py" takes frames 1080 "$FPS" "$SPP" part "$PART" "$OF" && ls frames | wc -l || true
+        run: python "videos/$VIDEO/film.py" takes frames 1080 "$FPS" "$SPP" part "$PART" "$OF" && ls frames | wc -l
       - uses: actions/upload-artifact@v4
         with: { name: "film-${{ matrix.part }}", path: frames, retention-days: 3, compression-level: 0 }

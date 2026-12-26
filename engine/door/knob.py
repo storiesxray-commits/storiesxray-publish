@@ -1,10 +1,12 @@
 """The front panel of a gas stove with one knob that says OFF: what somebody looks at when they check a stove.
 Shaded from a height map (steel, black knob, painted white mark), linear light, so it can sit under real footage in the same photo.
 panel(w, h, ang) -> linear RGB float32; ang 0 = OFF (mark up), 1 = on (a quarter turn to the left)"""
-import numpy as np, cv2
+import os, numpy as np, cv2
 from functools import lru_cache
 FONT = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
 def _text(w, h, C, R):
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'knob_ink.png')      # drawn once, so the render machines need neither the font nor Pillow
+    if (w, h) == (830, 600) and os.path.exists(f): return cv2.imread(f, 0).astype(np.float32) / 255
     from PIL import Image, ImageDraw, ImageFont
     im = Image.new("L", (w * 2, h * 2), 0); d = ImageDraw.Draw(im); f = ImageFont.truetype(FONT, int(R * .82)); g = ImageFont.truetype(FONT, int(R * .36)); cx, cy = C[0] * 2, C[1] * 2
     d.text((cx, cy - R * 2.66 - R * .22), "OFF", font=f, fill=255, anchor="mm")
