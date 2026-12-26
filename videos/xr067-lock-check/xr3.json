@@ -7,7 +7,7 @@
  "duration_real_s": 49.69,
  "hook_lab": {
   "chosen": "You left home. Did you lock the door?",
-  "why": "Everybody has stood there. The picture asks the same thing and refuses to answer: the X-ray stops just before the bolt.",
+  "why": "Everybody has stood there. The picture asks the same thing and answers two ways at once: the bolt slams out, in, out, in.",
   "hooks": [
    {
     "text": "You left home. Did you lock the door?",
@@ -96,9 +96,9 @@
   ]
  },
  "first_frame": {
-  "visual": "a worried real woman stares in through the glass of a door, the X-ray of the lock coming down under her face",
+  "visual": "a worried real woman stares in through the glass of a door, and under her face the X-rayed lock with its bolt out",
   "verbal": "You left home. Did you lock the door?",
-  "audio": "hum of the X-ray that stops short, clockwork notes already running",
+  "audio": "the bolt slamming, then a hum that stops short, clockwork notes already running",
   "emotional": "the small shame of not remembering",
   "cognitive": "is it locked or not? they are not showing it",
   "motion": "the mint line comes down and stops just above the bolt"
@@ -131,8 +131,8 @@
  },
  "windows": {
   "0-0.3": "her stare and the mint line already moving",
-  "0.3-1": "the lock opens in X-ray and the line stops above the bolt",
-  "1-2": "it hovers there: not told",
+  "0.3-1": "the bolt slams in, and out again",
+  "1-2": "in, out: no steady answer; her eyes drop to it",
   "2-3": "it goes back up; the lens rises to her",
   "3-5": "she cannot remember",
   "first_reward_s": 0.8
@@ -235,13 +235,13 @@
   {
    "t0": 0,
    "t1": 2.55,
-   "sees": "a worried face behind the glass; the X-ray comes down on the lock and stops just before the bolt",
+   "sees": "a worried face behind the glass; inside the lock the bolt slams out and in and her eyes drop to it",
    "hears": "You left home. Did you lock the door?",
    "understands": "we are not told",
    "open_question": "is it locked?",
    "new_info": "we are not told",
    "emotion": "doubt",
-   "visual_aid": "a worried face behind the glass; the X-ray comes down on the lock and stops just before the bolt",
+   "visual_aid": "a worried face behind the glass; inside the lock the bolt slams out and in and her eyes drop to it",
    "device": "one door of our own, see-through photos, her behind the glass",
    "exit_risk": "low",
    "reward": "we are not told"
@@ -529,7 +529,7 @@
   {
    "role": "antiviral_editor",
    "objection": "In the draft the bolt was shown closed in the first second: the question was answered before it was asked.",
-   "change": "The X-ray now stops just before the bolt until 0:31."
+   "change": "The bolt now slams out and in and nothing is settled before the bolt until 0:31."
   },
   {
    "role": "scientific_researcher",

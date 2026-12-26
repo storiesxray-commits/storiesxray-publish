@@ -91,7 +91,7 @@ def door_shot(t):
         o = ly.stack(o, fl, cam, tgt)
     if p > 0: o = ly.xray(o, cam, tgt, p, throw, ka)
     # the stove of the experiment: one living photo, then many
-    if ST0 - .5 < t < FALL + 1:
+    if ST0 - .5 < t < FALL + 1.8:
         o = o * (1 - .62 * behind); g = [dict(k=0, q=ST0 + .1)] + [dict(k=i + 1, q=q) for i, q in enumerate(STN)]; fs = []; dn = lambda i: 15 * max(t - FALL - .05 * i, 0) ** 2
         sag = e(wd(4, 15), wd(4, 18), t); lit = 1 - e(FALL, FALL + .8, t)
         for z in g:
