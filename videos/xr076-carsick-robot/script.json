@@ -5,63 +5,71 @@
  "seed": 7601,
  "sentences": [
   [
-   "The car is driving itself. And you're about to throw up.",
-   0.45
+   "This car is driving itself. And you're about to throw up.",
+   0.4
   ],
   [
-   "You got in. You looked down at your phone. And a few minutes later, your stomach files a complaint.",
-   0.45
-  ],
-  [
-   "The car isn't broken. And neither are you.",
-   0.45
-  ],
-  [
-   "Your eyes are locked on a screen that isn't going anywhere. So they report: we're sitting still.",
-   0.45
-  ],
-  [
-   "But deep in each ear, you have three tiny loops filled with fluid. The car turns, and the fluid lags behind. So your ear reports: we're moving!",
+   "Nothing is wrong with the car. So what just happened?",
    0.5
   ],
   [
-   "Two reports. One brain. And they can't both be right.",
-   0.5
-  ],
-  [
-   "But wait. A driver feels the exact same turns. So why do drivers usually feel fine?",
-   0.5
-  ],
-  [
-   "This is Stories X-Ray, and here's what the driver has that you don't.",
+   "Look at the steering wheel. Now imagine it's hollow, and full of liquid.",
    0.45
   ],
   [
-   "The driver knows what's coming.",
+   "The wheel turns. But the liquid lags behind.",
+   0.6
+  ],
+  [
+   "You have that inside your head. Three tiny rings, in each ear. That's how you feel a turn, even with your eyes closed.",
+   0.5
+  ],
+  [
+   "But your eyes are on your phone. And your phone isn't turning. So your eyes say: we're parked.",
+   0.45
+  ],
+  [
+   "Your ears say: we're TURNING!",
+   0.45
+  ],
+  [
+   "One brain. Two opposite stories.",
    0.55
   ],
   [
-   "Researchers put seventeen people in a closed cabin that slid back and forth. Same push. Same distance. But when they couldn't predict it, they felt sicker.",
+   "But the driver feels the same turns. So why do drivers usually feel fine?",
    0.5
   ],
   [
-   "And a car that drives itself turns the driver into one more passenger.",
-   0.5
-  ],
-  [
-   "Okay. But why your stomach? One famous idea: for your ancestors, when eyes and balance disagreed, it could mean poison. So the brain hits the emergency button. Empty the tank.",
-   0.5
-  ],
-  [
-   "Scientists still argue about that one.",
+   "This is Stories X-Ray, and here's the one thing the driver has that you don't.",
    0.45
   ],
   [
-   "But the fix is wonderfully low tech. Look out the window. Now your eyes see the turn your ear can feel.",
+   "A warning. The driver knows the turn is coming.",
+   0.55
+  ],
+  [
+   "Scientists put seventeen people in a closed cabin, and slid them back and forth. Same push, every time. But when they couldn't tell when, or which way, they felt sicker.",
    0.5
   ],
   [
-   "The most advanced car on the road. And you still have to show your brain the horizon.",
+   "And when the car does the driving, nobody gets the warning.",
+   0.5
+  ],
+  [
+   "But why your stomach? One idea: long ago, if your eyes and ears disagreed, maybe you ate something poisonous. So your brain plays it safe. Out it goes. Scientists still debate that one.",
+   0.5
+  ],
+  [
+   "The good news? You can end the argument. Look out the window.",
+   0.55
+  ],
+  [
+   "Now your eyes see the turn. Your ears feel the turn. Same story.",
+   0.5
+  ],
+  [
+   "The newest computer on the road is driving. And your stomach still wants to see the horizon.",
    0.45
   ],
   [

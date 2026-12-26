@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/lib.js"></script>
+    <style>
+      @font-face { font-family: "SGr"; src: url("assets/fonts/SpaceGrotesk-700.ttf"); font-weight: 700; }
+      @font-face { font-family: "SGr"; src: url("assets/fonts/SpaceGrotesk-500.ttf"); font-weight: 500; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #06100f; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      video.shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #grain { position: absolute; inset: 0; z-index: 30; opacity: .045; mix-blend-mode: overlay; background: url(assets/grain.png); }
+      #foot { position: absolute; left: 0; bottom: 0; width: 1080px; height: 900px; z-index: 28; background: linear-gradient(rgba(3,8,9,0), rgba(3,8,9,.50) 45%, rgba(3,8,9,.55)); }
+      #headg { position: absolute; left: 0; top: 0; width: 1080px; height: 620px; z-index: 28; opacity: 0; background: linear-gradient(rgba(3,10,11,.66), rgba(3,10,11,.52) 62%, rgba(3,10,11,0)); }
+      .c2l { text-wrap: balance; left: 60px !important; width: 960px !important; }
+      html.clean #subs { opacity: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <!-- xr076 "The wheel in your ear": the owner's Tesla take (Pexels), and our own glass wheel, ears and stage sets (engine/ring). -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="115.7" data-width="1080" data-height="1920" data-motion-blur="off">
+      <div id="clips"></div>
+      <audio id="mix" class="clip" data-start="0" data-duration="115.7" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="headg"></div><div id="foot"></div><div id="grain"></div>
+      <div id="subs"></div>
+    </div>
+    <script>
+      const X = window.XR, sm = X.sm, D = 115.7, $ = (i) => document.getElementById(i);
+      const S = [["s01",0,4.62],["s02",4.62,8.85],["s03",8.85,14.15],["s04",14.15,18.2],["s05",18.2,27.55],["s06",27.55,34.85],["s07",34.85,38.15],["s08",38.15,42.35],["s09",42.35,48.45],["s10",48.45,54.6],["s11",54.6,59.75],["s12",59.75,71.95],["s13",71.95,76.55],["s14",76.55,92.3],["s15",92.3,97.5],["s16",97.5,104.25],["s17",104.25,111.1],["s18",111.1,115.7]];
+      $("clips").outerHTML = S.map(([id, a, b], i) => `<div class="cam" id="c${id}" style="z-index:${1 + i}"><video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${a}" data-duration="${(Math.min(D, b + .02) - a).toFixed(3)}" data-track-index="${3 + i % 2}"></video></div>`).join("");
+      if (window.TIMING_FULL) { const w = TIMING_FULL.sentences[0].words; w[0].s = -0.6; w[1].s = -.4; }
+      const IN = (t, ...L) => L.some((id) => { const q = S.find((x) => x[0] === id); return t >= q[1] - .001 && t < q[2]; });
+      const TOP = ["s01", "s02", "s03", "s04", "s09", "s17", "s18"];
+      X.captions2({ seed: "xr076-carsick-robot", size: 78, chars: 34, words: 6, lockPos: true, cuts: S.map((x) => x[1]).filter((x) => x > 0),
+        pos: (t) => { const q = Math.max(0, t + .1); return IN(q, "s08") ? 880 : IN(q, "s15") ? (q < 95.4 ? 260 : "bottom") : IN(q, ...TOP) ? 260 : "bottom"; },
+        show: { seventeen: "17" }, fx: { "17": { num: "roll" } },
+        keys: ["itself", "wrong", "hollow", "liquid", "behind", "inside", "three", "turn", "closed", "phone", "parked", "opposite", "fine", "driver", "warning", "coming", "push", "sicker", "nobody", "stomach", "disagreed", "poisonous", "safe", "debate", "argument", "window", "same", "computer", "horizon", "poisoned"], big: ["throw", "turning"],
+        prev: { line: "scale", key: "pop", big: "stack", num: "roll" },
+        look: { line: "focus", key: "grow", key2: "underline", big: "focus", num: "roll", exit: "fade" } });
+      X.life((t) => {
+        S.forEach(([id, a, b]) => { $("c" + id).style.opacity = t >= a - .001 && t < b ? 1 : 0; });
+        $("headg").style.opacity = IN(t, "s01", "s02", "s03", "s04", "s18") ? .85 : IN(t, "s09", "s17") || (IN(t, "s15") && t < 95.5) ? .7 : 0;
+        $("foot").style.opacity = IN(t, "s16", "s15") ? .75 : IN(t, "s05", "s06", "s07", "s11", "s12", "s13", "s14") ? .35 : 0;
+      });
+      const tl = gsap.timeline({ paused: true }), clock = { t: 0 }, gr = { k: 0 };
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
+      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); $("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
+      window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; X.tick(0); tl.seek(0);
+    </script>
+  </body>
+</html>

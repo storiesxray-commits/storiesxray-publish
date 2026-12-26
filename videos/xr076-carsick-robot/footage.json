@@ -1,0 +1,15 @@
+{
+ "mix_note": "see PLAN.md",
+ "clips": [
+  {
+   "name": "tesla-self-driving",
+   "page": "https://www.pexels.com/video/tesla-self-driving-car-interior-view-32024439/",
+   "author": "mygiguser",
+   "license": "Pexels licence (free, commercial use)",
+   "downloaded": "2026-12-26 by the owner (file 13650085_3840_2160_30fps.mp4)",
+   "shows": "inside a Tesla that steers itself through a town, driver's hands off the wheel",
+   "why_this_part": "13.4-18.7 s: the wheel turns 82 degrees by itself and comes back",
+   "xray": true
+  }
+ ]
+}
