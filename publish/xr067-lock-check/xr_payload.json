@@ -1,0 +1,56 @@
+{
+  "content_id": "xr-067",
+  "repo_id": "xr067-lock-check",
+  "sha256": "0d269171cfc03b3249928e7e31ba52657041b5b1a3392ec1ad9dcae2fdbda62e",
+  "file_size_bytes": 76604156,
+  "duration_seconds": 49.709,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 59.974,
+  "video_bit_rate": 12188906,
+  "faststart": true,
+  "title_youtube": "You checked the lock TWICE. That's why you're not sure",
+  "description_youtube": "\"Did I lock the door?\" Going back to look feels like making sure. In the lab it does the opposite.\n\nHealthy volunteers checked a stove over and over. They still remembered it mostly right, but the memory got blurrier and they trusted it less. A later review of 28 studies found the same pattern.\n\nWhat helps is locking it once, on purpose: point at it and say it out loud. Train drivers in Japan do this with their signals.\n\nWe built the door, the lock and the stove knob from scratch and X-rayed them. The woman and the burner are clips from Coverr.\n\nSources:\nhttps://scholarlypublications.universiteitleiden.nl/access/item%3A2949912/download\nhttps://research-portal.uu.nl/en/publications/repeated-checking-causes-memory-distrust/\nhttps://en.wikipedia.org/wiki/Pointing_and_calling\nhttps://research-portal.uu.nl/en/publications/automatization-and-familiarity-in-repeated-checking-2/\n\n#memory #psychology #habits",
+  "caption_instagram": "Confession time. How far from home were you the last time you turned around to check the door?\n\nThe annoying part: going back is what makes the memory fuzzy. Train drivers in Japan have a better trick, and you can steal it tonight.\n\nBe honest about the distance below 🔑\n\n#memory #psychology #habits #dailylife",
+  "tags": [
+    "did I lock the door",
+    "did I leave the stove on",
+    "checking the door again",
+    "why checking makes you doubt",
+    "memory distrust",
+    "repeated checking study",
+    "pointing and calling",
+    "shisa kanko",
+    "autopilot habits",
+    "how memory works",
+    "X-Ray Everyday"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "van den Hout, van Dis, van Woudenberg & van de Groep (2017), Journal of Obsessive-Compulsive and Related Disorders 20, 39-49: meta-analysis of 28 studies (N = 1,662); repeated checking strongly lowers memory confidence, vividness and detail (g about 0.9); accuracy drops only a little (g = 0.34)",
+      "url": "https://scholarlypublications.universiteitleiden.nl/access/item%3A2949912/download"
+    },
+    {
+      "title": "van den Hout & Kindt (2003), Behaviour Research and Therapy: healthy people repeatedly checking a virtual gas stove; accuracy unaffected, recollections less vivid and detailed, confidence down; checking light bulbs did nothing",
+      "url": "https://research-portal.uu.nl/en/publications/repeated-checking-causes-memory-distrust/"
+    },
+    {
+      "title": "Pointing and calling (shisa kanko): a 1994 Railway Technical Research Institute test found it cut mistakes on a simple task by almost 85 percent (via The Japan Times)",
+      "url": "https://en.wikipedia.org/wiki/Pointing_and_calling"
+    },
+    {
+      "title": "Dek, van den Hout, Engelhard, Giele & Cath: automatization and familiarity in repeated checking (checking becomes automatic, the stove becomes familiar)",
+      "url": "https://research-portal.uu.nl/en/publications/automatization-and-familiarity-in-repeated-checking-2/"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "21:27",
+  "checks_failed": []
+}

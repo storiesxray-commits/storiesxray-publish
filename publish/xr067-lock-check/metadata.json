@@ -1,0 +1,206 @@
+{
+  "render_style": "hyperframes",
+  "language": "en-US",
+  "category": "Education",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
+  ],
+  "series": "X-Ray Everyday",
+  "status": "ready",
+  "title": "You checked the lock TWICE. That's why you're not sure",
+  "experiment": {
+    "engine": "hyperframes",
+    "universe": "X-Ray Everyday",
+    "format": "lab",
+    "lab_id": "H14",
+    "topic_type": "memory-habit-home",
+    "duration_bucket": "long",
+    "x01": "none",
+    "loop": true,
+    "cta": "none",
+    "voice": "xr12",
+    "tone": "insider",
+    "voices": [
+      "xr12"
+    ],
+    "multi_voice": false,
+    "voice_tempo": 1.0,
+    "brand_line": "This is Stories X-Ray. Here's how to stop going back.",
+    "brand_line_family": "promesa",
+    "brand_position": "pre_payoff",
+    "footage": true,
+    "duration_s": 49.688,
+    "hook_type": "question_the_picture_refuses_to_answer",
+    "technique": "One continuous 50 s shot of one ray-traced door: a real woman behind its glass, see-through photos of the lock that pile up and blur, pulled aside to show the bolt shut; the shadow of a hand points",
+    "opening": "worried_face_over_an_xrayed_lock_whose_bolt_slides_in_and_out",
+    "ending": "she_walks_away_behind_the_glass",
+    "subject": "object",
+    "caption_look": {
+      "line": "slide",
+      "key": "flip",
+      "key2": "lift",
+      "big": "wipe",
+      "num": "growcount",
+      "exit": "fade"
+    },
+    "voice_choice": "one voice: the story is 'you'; a second voice added nothing in the cold reads"
+  },
+  "sources": [
+    {
+      "title": "van den Hout, van Dis, van Woudenberg & van de Groep (2017), Journal of Obsessive-Compulsive and Related Disorders 20, 39-49: meta-analysis of 28 studies (N = 1,662); repeated checking strongly lowers memory confidence, vividness and detail (g about 0.9); accuracy drops only a little (g = 0.34)",
+      "url": "https://scholarlypublications.universiteitleiden.nl/access/item%3A2949912/download"
+    },
+    {
+      "title": "van den Hout & Kindt (2003), Behaviour Research and Therapy: healthy people repeatedly checking a virtual gas stove; accuracy unaffected, recollections less vivid and detailed, confidence down; checking light bulbs did nothing",
+      "url": "https://research-portal.uu.nl/en/publications/repeated-checking-causes-memory-distrust/"
+    },
+    {
+      "title": "Pointing and calling (shisa kanko): a 1994 Railway Technical Research Institute test found it cut mistakes on a simple task by almost 85 percent (via The Japan Times)",
+      "url": "https://en.wikipedia.org/wiki/Pointing_and_calling"
+    },
+    {
+      "title": "Dek, van den Hout, Engelhard, Giele & Cath: automatization and familiarity in repeated checking (checking becomes automatic, the stove becomes familiar)",
+      "url": "https://research-portal.uu.nl/en/publications/automatization-and-familiarity-in-repeated-checking-2/"
+    }
+  ],
+  "sensitive_review": "Everyday doubt, not a disorder: the voice never says the woman or the viewer has OCD; studies were mostly on healthy people. The fix is a habit tip, not therapy.",
+  "thumb_time": 0.55,
+  "description": "\"Did I lock the door?\" Going back to look feels like making sure. In the lab it does the opposite.\n\nHealthy volunteers checked a stove over and over. They still remembered it mostly right, but the memory got blurrier and they trusted it less. A later review of 28 studies found the same pattern.\n\nWhat helps is locking it once, on purpose: point at it and say it out loud. Train drivers in Japan do this with their signals.\n\nWe built the door, the lock and the stove knob from scratch and X-rayed them. The woman and the burner are clips from Coverr.\n\nSources:\nhttps://scholarlypublications.universiteitleiden.nl/access/item%3A2949912/download\nhttps://research-portal.uu.nl/en/publications/repeated-checking-causes-memory-distrust/\nhttps://en.wikipedia.org/wiki/Pointing_and_calling\nhttps://research-portal.uu.nl/en/publications/automatization-and-familiarity-in-repeated-checking-2/\n\n#memory #psychology #habits",
+  "tags": [
+    "did I lock the door",
+    "did I leave the stove on",
+    "checking the door again",
+    "why checking makes you doubt",
+    "memory distrust",
+    "repeated checking study",
+    "pointing and calling",
+    "shisa kanko",
+    "autopilot habits",
+    "how memory works",
+    "X-Ray Everyday"
+  ],
+  "pinned_comment": "What do you always go back to check: the door, the stove, or the iron?",
+  "caption_instagram": "Confession time. How far from home were you the last time you turned around to check the door?\n\nThe annoying part: going back is what makes the memory fuzzy. Train drivers in Japan have a better trick, and you can steal it tonight.\n\nBe honest about the distance below 🔑\n\n#memory #psychology #habits #dailylife",
+  "human_angle": "A small daily shame nobody talks about, going back to the door, explained without calling anyone crazy: every look is one more photo on the pile. It ends with something you can do tonight.",
+  "promise_check": "0:00 the question; 0:07 'less sure'; 0:11-0:20 why; 0:21-0:28 the stove study; 0:31 it was locked; 0:38-0:46 the fix.",
+  "qa_words_ok": [
+    "coverr",
+    "rayed"
+  ],
+  "writing": {
+    "title_form": "MAYÚSCULA",
+    "desc_form": "contradicción primero, un dato, un consejo",
+    "desc_len": "corta",
+    "pinned_type": "pregunta"
+  },
+  "brand": {
+    "score": 93,
+    "x01": "none",
+    "narrator": "xr12",
+    "voices": {
+      "narrator": "xr12"
+    },
+    "palette": "honey-coloured wood and brass in side light, white-edged see-through photos, mint X-ray",
+    "score_detail": {
+      "novelty": 4
+    }
+  },
+  "everyday": {
+    "concept": "Repeated checking keeps memory mostly accurate but lowers vividness and confidence; one deliberate, spoken check keeps attention on it.",
+    "question": "Why does checking the door again make you less sure?",
+    "phenomenon": "Memory distrust from repeated checking",
+    "evidence": [
+      "https://scholarlypublications.universiteitleiden.nl/access/item%3A2949912/download",
+      "https://research-portal.uu.nl/en/publications/repeated-checking-causes-memory-distrust/",
+      "https://www.bps.org.uk/research-digest/how-anxious-checking-makes-us-doubt-our-memory"
+    ],
+    "closing_line": "Now walk away.",
+    "human_angle": "The door is fine. The pile of photos is not."
+  },
+  "seo": {
+    "keyword": "did I lock the door",
+    "playlist": "X-Ray Everyday: your brain vs everyday life",
+    "questions": [
+      {
+        "q": "Why can't I remember if I locked the door?",
+        "a": "Locking a door is a habit you do while thinking of something else, so the moment leaves a weak memory even though the door is locked."
+      },
+      {
+        "q": "Does checking the door again help?",
+        "a": "In lab studies, repeated checking left memory mostly accurate but less vivid and less trusted, so people ended up less sure, not more."
+      },
+      {
+        "q": "How do I stop checking the door?",
+        "a": "Do it once on purpose: look at the lock, point at it and say 'locked' out loud. Train drivers in Japan use the same idea, and in one railway test mistakes fell by almost 85 percent. If checking takes over your day, talk to a professional."
+      }
+    ],
+    "title_alts": [
+      "Did you lock the door? Don't check.",
+      "why checking the door makes you doubt it"
+    ]
+  },
+  "thumbnail": {
+    "time": 0.55,
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "protect": [
+      60,
+      60,
+      820,
+      640
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "glow": false,
+    "font": "space-grotesk",
+    "tilt": 0,
+    "text_y": 1100,
+    "band": 0,
+    "lines": [
+      {
+        "text": "IS IT LOCKED?"
+      }
+    ],
+    "variants": [
+      {},
+      {
+        "lines": [
+          {
+            "text": "DID I?",
+            "color": "#86E8DB"
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "text": "YOU SURE?"
+          }
+        ]
+      }
+    ],
+    "pick": 0,
+    "saturation": 1.05,
+    "contrast": 1.05,
+    "design_note": "Element: her real worried face behind the glass, over the X-rayed lock with the bolt drawn back"
+  },
+  "sources_background": [
+    {
+      "title": "Radomsky, Gilchrist & Dussault (2006), Behaviour Research and Therapy: 50 students checked a real stove 20 times; memory of the last check less vivid, less detailed and less trusted (BPS Research Digest)",
+      "url": "https://www.bps.org.uk/research-digest/how-anxious-checking-makes-us-doubt-our-memory"
+    },
+    {
+      "title": "Ira Hyman, Psychology Today: habitual actions done while thinking of the next thing leave weak memories",
+      "url": "https://www.psychologytoday.com/intl/blog/mental-mishaps/201411/why-we-have-small-memory-failures-every-day"
+    }
+  ],
+  "social_cover_shift": 15,
+  "publish_time_local": "21:27"
+}

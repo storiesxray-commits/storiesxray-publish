@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-26 08:37 Cordoba",
+ "quote": "Vamos así",
+ "asked": "¿Hago esa ronda más antes de programarlo, o lo ves bien así y lo programo con la apertura actual? (told before: opening 7.4 against 9 and behind the later shot at 7.9; art direction 7.5 against 8; one 4.4 s stretch with little movement, max 4)",
+ "sha256": "0d269171cfc03b3249928e7e31ba52657041b5b1a3392ec1ad9dcae2fdbda62e",
+ "codes": [
+  "xr3:opening_too_weak:7.4(need 9)",
+  "xr3:a_later_shot_grips_more_than_the_opening:7.9>=7.4",
+  "xr3:gate_04_first_frame:fail",
+  "xr3:gate_05_first_second:fail",
+  "dynamics:4.4s_without_a_visual_event"
+ ]
+}
