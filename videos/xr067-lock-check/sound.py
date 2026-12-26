@@ -25,7 +25,7 @@ def slide(d=.9): t = t_(d); return bp(rng.standard_normal(len(t)), 1200, 5200) *
 put(out(wd(3, 1)), 0, .012)
 # 1. the X-ray comes down and shows the bolt in and out at once: is it locked?
 scan(0, .9, .008); put(metal([1650, 3300], .14, 30), .75, .012); rise(1.7, .8, .006); put(click(700, .05), .72, .012)
-for i, q in enumerate([.14, .56, .98, wd(1, 5) + .02, wd(1, 7) + .02] + [wd(2, 7) + .30 + .27 * i for i in range(5)]): put(clunk(), q, (.046 if i < 5 else .028) * (1 if (i + 1) % 2 else .8), pan=.12)      # the bolt: out, in, out, in
+for q, g in [(.46, .040), (1.20, .046), (wd(1, 5) + .12, .050)] + [(wd(2, 7) + .30 + .32 * i, .028) for i in range(4)]: put(clunk(), q, g, pan=.12)      # the bolt: in, out, stuck half way
 # 2. she checks, and checks again: a shadow, the lock, the X-ray
 put(cloth(.6), wd(2, 5) - .3, .014); put(cloth(.5), wd(2, 8) - .1, .012); scan(wd(2, 7) + .05); put(click(1200, .05), wd(2, 9), .014); rise(wd(2, 11) - .4); put(sweep(330, 150, 1.4), wd(2, 14), .008)
 # 3. every look is a photo
@@ -42,7 +42,9 @@ put(slide(1.1), P0, .034); [put(metal([2300 + 90 * i, 3900], .10, 40), P0 + .10 
 # 6. the key goes in behind the name; a hand points
 LKT = wd(8, 3) + .02; put(scrape(.5), LKT - .75, .024); pins(LKT - .55, g=.010); put(clunk(), LKT + .02, .080); put(thud(), LKT + .02, .030); put(scrape(.4), LKT + .40, .018); P1 = wd(8, 5) + .10; put(cloth(.8), P1 - .75, .020); put(metal([1450, 2300], .25, 14), P1 + .22, .014); put(sweep(200, 260, .8), P1 - .6, .006)
 # 7. "Locked.": one bolt, one photo
-scan(SAY - .55, .5); put(bell(880), SAY + .05, .014); put(thud(), SAY + .03, .022); put(sweep(300, 90, 1.2), SAY, .012); photo(wd(9, 0) - .15, 0, 1.6); put(bell(1318.5), wd(9, 0) - .10, .012)
+scan(SAY - .55, .5); put(bell(880), SAY + .05, .014); put(thud(), SAY + .03, .022); put(sweep(300, 90, 1.2), SAY, .012); photo(wd(9, 6) + .10, 0, 1.6); put(bell(1318.5), wd(9, 6) + .15, .012)
 # 8. the photo is hers now: it goes with her
 put(slide(.7), wd(10, 3) - .25, .014); put(out(TOT - wd(10, 3) + .5), wd(10, 3) - .5, .016)
 for k in range(4): put(thump(95 - 4 * k, .12), wd(10, 3) + .15 + .52 * k, .020 * .78 ** k, pan=-.1)
+
+put(slide(.5), wd(6, 12), .020); put(slide(.4), wd(5, 16), .018)      # the pile comes back over the lock; the photo loses its grip

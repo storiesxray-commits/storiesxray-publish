@@ -24,8 +24,8 @@
     </div>
     <script>
       const X = window.XR, D = 49.688, S = window.SHOTS.map((s) => [s.id, s.start, s.end]);
-      X.captions2({ seed: "xr067-lock-check", size: 90, chars: 23, words: 6, split: [13.616, 24.212, 26.28, 32.426, 36.239, 44.565], lockPos: true, cuts: S.map((x) => x[1]), pos: () => "bottom",
-        keys: ["door", "door?", "check.", "again.", "less", "picture", "picture.", "same.", "blur", "stove", "stove.", "right.", "locked", "memory", "blurry.", "back.", "stop.", "point", "loud.", "locked.", "attention.", "clear", "away."], big: ["LESS"],
+      X.captions2({ seed: "xr067-lock-check", size: 90, chars: 25, words: 6, split: [8.345, 13.616, 15.32, 24.68, 26.28, 32.426, 36.59, 44.36], lockPos: true, cuts: S.map((x) => x[1]), pos: () => "bottom",
+        keys: ["door", "door?", "check.", "again.", "less", "picture", "picture.", "same.", "blur", "stove", "stove.", "right.", "locked", "memory", "blurry.", "back.", "stop.", "point", "loud.", "locked.", "attention.", "clear", "away."], big: [],
         look: { line: "slide", key: "flip", key2: "lift", big: "wipe", num: "growcount", exit: "fade" } });
       const f2 = document.getElementById("foot2"); X.life((t) => { f2.style.opacity = Math.max(0, Math.min(1, (t - 20.2) / .5, (28.6 - t) / .4)); });
       const tl = gsap.timeline({ paused: true }), clock = { t: 0 };
