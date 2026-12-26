@@ -24,7 +24,7 @@ def state(k,t):
         w=float(ss(23.1,25.6,t));v=float(ss(28.0,31.4,t));c1=mx(q+np.array([.01,.025,.13]),mx((.34,.44,1.42),(.20,.50,1.22),min(max((t-23.4)/4.6,0),1)),w);c2=mx((0,1.72,1.05),(0,2.02,.62),float(ss(30.0,34.4,t)));L=mx(q,(0,.03,.08),w);k_=.47+.15*v
         ey=mx(c1,c2,v);return P1,t1,B*k_/.47,ey,mx(L,(0,0,.04),v),mx(44,46,v),mx(.004,.004,v),float(np.linalg.norm(ey-L))*(1-v)+1.55*v,.9+.1*v
     if k=='gW': # everybody is lit; the survey draws its circle at one end, where the lamps were already failing
-        v=float(ss(38.5,41.6,t));fl=.5+.5*np.sin(t*(7+9*tw[:124])+tw[:124]*40)*np.sin(t*(3+4*t1)+t1*9);dy=1-ss(0,.45,t-(40.95+1.15*R1+.12*t1));B=np.r_[np.where(K1,.62,(.20+.17*fl)*dy),np.full(len(_o),.62)];ey=mx((0,2.15,2.75),(0,1.42,1.42),v);l=mx((0,0,-.55),(0,0,.02),v);return PW_,tw,B,ey,l,mx(50,45,v),.004,float(np.linalg.norm(ey-l)),1.0
+        v=float(ss(38.25,40.9,t));fl=.5+.5*np.sin(t*(7+9*tw[:124])+tw[:124]*40)*np.sin(t*(3+4*t1)+t1*9);B=np.r_[np.where(K1,.62-.34*fl*float(ss(41.0,41.8,t)),0.),np.full(len(_o),.62)];ey=mx((0,2.02,.62),(0,2.10,2.70),v)+np.array([0,.05*(t-40),.04*(t-40)]);l=mx((0,0,.04),(0,0,-.50),v);return PW_,tw,B,ey,l,mx(46,50,v),.004,float(np.linalg.norm(ey-l)),1.0
         v=float(ss(38.7,42.2,t));B=np.r_[np.where(K1,1.,0),np.full(len(_o),.62)*ss(0,1.0,t-(39.2+np.clip((.8-_o[:,1])/4.,0,1)*2.3+.35*tw[124:]))];ey=mx(mx((.10,.55,1.25),(.06,.62,1.30),u),(0,2.05,2.55),v);l=mx((0,.02,.15),(0,0,-.75),v);return PW_,tw,B,ey,l,mx(42,50,v),.004,float(np.linalg.norm(ey-l)),1.0
     if k=='g09':
         d=(P1[:,1]*-1+.86)/1.72;on=ss(0,.30,t-(23.46+1.45*d+.12*t1));cl=ss(0,.42,t-(27.10+.35*d));B=on*(.22+.78*cl);return P1,t1,B,mx((.34,.44,1.42),(.20,.50,1.22),u),mx((0,.03,.10),(0,.03,.02),u),44,.007,1.0,.9

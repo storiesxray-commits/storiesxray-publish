@@ -12,14 +12,26 @@ NF=np.zeros((1080,1920),'f4')
 for q,a in((14,.45),(6,.35),(3,.3)):NF+=a*cv2.resize(r.uniform(-1,1,(1080//q+2,1920//q+2)).astype('f4'),(1920,1080),interpolation=cv2.INTER_CUBIC)
 G=cv2.resize(r.uniform(0,1,(540,960)).astype('f4'),(1920,1080));yy,xx=np.mgrid[0:1080,0:1920].astype('f4');X0,X1=350,1570
 E0=np.array(np.load('pose.npy')[0,8]);_pc={}
+def _env():   # where his head can be, seen from his ear: the water of the fountain is not him
+    p='pr2/env.npy'
+    if os.path.exists(p):return np.load(p)
+    a=np.zeros((1080,1920),'f4');n=0
+    for i in range(222,268,3):
+        m=cv2.imread(f'pr2/m{i:03d}.png',0).astype('f4')/255;a+=cv2.warpAffine(m,np.float32([[1,0,960-HE[i,0]],[0,1,540-HE[i,1]]]),(1920,1080));n+=1
+    a=cv2.dilate((a/n>.45).astype('f4'),np.ones((9,9)));np.save(p,a);return a
+ENV=_env()
+def clean(dd):   # one hole only: crumbs of paper floating in the air are mistakes of the mask
+    b=(dd>.0).astype(np.uint8);n,l,st,_=cv2.connectedComponentsWithStats(b)
+    if n<3:return dd,None
+    k=1+int(np.argmax(st[1:,4]));bad=cv2.dilate(((b>0)&(l!=k)).astype(np.uint8),np.ones((9,9)));return np.where((bad>0)&(l!=k),np.minimum(dd,-.05),dd),bad
 def pic(i):
     """(torn print, whole print, her mask, hole mask) for source frame i"""
     i=min(max(i,0),269)
     if i in _pc:return _pc[i]
     if len(_pc)>5:_pc.pop(next(iter(_pc)))
     f=cv2.imread(f'pr2/f{i:03d}.jpg').astype('f4')/255;m=cv2.imread(f'pr2/m{i:03d}.png',0).astype('f4')/255;ex,ey=HE[i];m=cv2.GaussianBlur(m,(0,0),3);mb=cv2.GaussianBlur(cv2.erode(m,np.ones((13,13))),(0,0),3.5);dx,dy=ex-E0[0],ey-E0[1];mv=lambda a:cv2.warpAffine(a,np.float32([[1,0,dx],[0,1,dy]]),(1920,1080),borderMode=cv2.BORDER_REFLECT);Nn,Nf=mv(N),mv(NF)
-    z=m*(xx>ex-215)*(xx<ex+230);g=np.clip((f-.03)*2.0,0,None);g=g/(1+np.maximum(g-.75,0)*.8);l=g.mean(-1,keepdims=True);g=(l*.02+g*.98)*np.array([1.02,1.0,1.03],'f4')*(.80+.40*np.clip(mb*1.2,0,1))[...,None]
-    ln2=ey+236-(xx-ex+83)*.47+Nn*26+Nf*9;dd=np.minimum(cv2.GaussianBlur(cv2.dilate(z,np.ones((13,13))),(0,0),11)-.42+Nn*.10+Nf*.05,(ln2-yy)/70.);out_=np.clip(dd*26,0,1);wd_=.24+.20*Nn+.12*Nf;inn=np.clip((dd-np.maximum(wd_,.05))*30,0,1)
+    z=m*(xx>ex-215)*(xx<ex+230)*cv2.GaussianBlur(cv2.warpAffine(ENV,np.float32([[1,0,ex-960],[0,1,ey-540]]),(1920,1080),borderMode=cv2.BORDER_REPLICATE),(0,0),2);g=np.clip((f-.03)*2.0,0,None);g=g/(1+np.maximum(g-.75,0)*.8);l=g.mean(-1,keepdims=True);g=(l*.02+g*.98)*np.array([1.02,1.0,1.03],'f4')*(.80+.40*np.clip(mb*1.2,0,1))[...,None]
+    ln2=ey+236-(xx-ex+83)*.47+Nn*26+Nf*9;dd=np.minimum(cv2.GaussianBlur(cv2.dilate(z,np.ones((13,13))),(0,0),11)-.42+Nn*.10+Nf*.05,(ln2-yy)/70.);dd,fl_=clean(dd);out_=np.clip(dd*26,0,1);wd_=.24+.20*Nn+.12*Nf;inn=np.clip((dd-np.maximum(wd_,.05))*30,0,1)
     fib=(.93+.10*(G-.5)+.07*Nf)[...,None]*np.array([.93,.97,1.0],'f4');lift=np.clip(dd/np.maximum(wd_,.05),0,1)[...,None];fib=fib*(1-.16*lift**3);hole=np.array([.040,.034,.030],'f4')*(1+.5*cv2.GaussianBlur(np.roll(1-inn,(26,18),(0,1)),(0,0),16)[...,None]);sh=cv2.GaussianBlur(np.roll(out_,(10,-7),(0,1)),(0,0),8)[...,None];o=g*(1-.42*sh);o=o*(1-out_[...,None])+fib*out_[...,None];o=o*(1-inn[...,None])+hole*inn[...,None]
     sx=(HE[i,0]+SE[min(i,269),0])/2 if i>=114 else HE[i,0]-250;her=cv2.GaussianBlur(cv2.dilate(m,np.ones((9,9)))*np.clip((HE[i,0]-205-xx)/40,0,1),(0,0),3);_pc[i]=tuple(a[:,X0:X1].astype('f4') for a in(o,g,her,inn));return _pc[i]
 _fl={}
@@ -96,17 +108,40 @@ def scene(k,t):
         if 'old' not in _O:
             c=cv2.VideoCapture(glob.glob('/tmp/cv/an-old-man-looking-out*.mp4')[0]);c.set(1,int(21.35*24));_O['old']=list(smooth.resample((c.read()[1] for _ in range(76)),24,60,185))
         cs=np.where((inn>.5).sum(0)>25)[0];rs=np.where((inn>.5).sum(1)>25)[0];_O.setdefault('bx',(cs[0]-h0[0],cs[-1]-h0[0],rs[0]-h0[1],rs[-1]-h0[1]));bw=_O['bx'];sc=np.linalg.norm(mp_(M,h0+[10,0])-mp_(M,h0))/10;hs=mp_(M,h0);hf=mp_(M,h0+np.array([(bw[0]+bw[1])/2,(bw[2]+bw[3])/2]));zb=sc*(bw[1]-bw[0])*OZ/492
-        f=_O['old'][min(max(int((t-2.1)*60),0),184)];B=cv2.warpAffine(f,np.float32([[zb,0,hf[0]-zb*OX],[0,zb,hf[1]-zb*OY]]),(W,H_),flags=cv2.INTER_AREA if zb<1 else 1,borderMode=cv2.BORDER_REPLICATE).astype('f4')/255;B=np.clip(B*2.5,0,None);B=B/(1+np.maximum(B-.6,0)*.9);wm=ss(3.25,3.8,t);B=B*(1+wm*(np.array([.86,1.02,1.22],'f4')-1))
+        f=_O['old'][min(max(int((t-2.1)*60),0),184)];B=cv2.warpAffine(f,np.float32([[zb,0,hf[0]-zb*OX],[0,zb,hf[1]-zb*OY]]),(W,H_),flags=cv2.INTER_AREA if zb<1 else 1,borderMode=cv2.BORDER_REPLICATE).astype('f4')/255;B=np.clip(B*2.35,0,None);B=B/(1+np.maximum(B-.6,0)*.9);gy=B.mean(-1,keepdims=True);B=(gy+(B-gy)*.92)*np.array([1.03,1.0,1.03],'f4')   # his skin in the light of the photo
+        mt=_O.setdefault('mt',{});j_=min(max(int((t-2.1)*24),0),75);mt.setdefault(j_,cv2.imread(f'pr2/old{j_:02d}.png',0));al=cv2.warpAffine(mt[j_],np.float32([[zb,0,hf[0]-zb*OX],[0,zb,hf[1]-zb*OY]]),(W,H_),flags=1,borderMode=cv2.BORDER_REPLICATE).astype('f4')[...,None]/255;wm=ss(3.25,3.8,t);yy_=np.linspace(0,1,H_,dtype='f4')[:,None,None];bgp=(np.array([.79,.78,.78],'f4')*(1-.10*yy_))*wm+np.array([.05,.045,.04],'f4')*(1-wm);B=B*al+bgp*(1-al)
         m=cv2.warpPerspective(inn,M,(W,H_));sh=cv2.resize(cv2.GaussianBlur(cv2.resize(m,(270,480)),(0,0),6*max(1,zf*.7)),(W,H_));br=.42*ss(2.2,2.75,t)+.66*ss(3.30,3.75,t);o=o*(1-m[...,None])+B*(br*np.clip((sh-.45)*2.0,.12,1)*m)[...,None]
         li=mp_(M,np.array([SN[i,0]-X0-4,SN[i,1]+50]));ho=hs+np.array([-60*zf,-10]);u1,u0=ss(2.92,3.38,t),ss(3.12,3.62,t)
         if 0<u1 and u0<1:
             w2=wave(li,ho,u0,u1,t,20*zf,3.5)
             if w2 is not None:o=o+line(w2)[...,None]*GO*1.15
         return grain(o,t)
+_R={}
+def rip(t):
+    """0 -> .8: he is still in the photo and he is torn out of it in front of us"""
+    if not _R:c=cv2.VideoCapture('/tmp/w69/clips/s01.mp4');_R['f']=[c.read()[1] for _ in range(132)]
+    b=_R['f'][min(int(round(t*60)),131)].astype('f4')/255
+    x_,y_,_=proj(cam(t),quad(),1080,1920);e=ss(.35,2.75,t);zz=1.78-.78*e;cx,cy=652+(566-652)*e,800+(930-800)*e;Z=np.array([[zz,0,540-cx*zz],[0,zz,(840+90*e)-cy*zz],[0,0,1.]]);M=Z@cv2.getPerspectiveTransform(np.float32([[0,0],[ww,0],[ww,hh],[0,hh]]),np.float32(np.stack([x_,y_],1)))
+    o,g,her,inn=at(203+24*t);O_=cv2.warpPerspective(o,M,(W,H_),flags=cv2.INTER_CUBIC);G_=cv2.warpPerspective(((np.abs(o-g).max(-1)>.04)|(her>2)).astype('f4'),M,(W,H_));lum=lambda q:cv2.GaussianBlur(q,(0,0),1.)
+    ys_,xs_=np.where(cv2.warpPerspective(inn,M,(W,H_))[::4,::4]>.5);hx0,hx1,hy0,hy1=xs_.min()*4-150,xs_.max()*4+60,ys_.min()*4-150,ys_.max()*4+190;pa=cv2.warpPerspective(np.pad(np.ones((hh-60,ww-60),'f4'),30),M,(W,H_));box=np.zeros((H_,W),'f4');box[max(hy0,0):hy1,max(hx0,0):hx1]=1;fk=cv2.resize(cv2.GaussianBlur(cv2.resize(box*pa,(270,480)),(0,0),7),(W,H_));fk=np.clip(fk*1.6-.3,0,1)[...,None]*pa[...,None]
+    rg=(fk[...,0]>.05)&(fk[...,0]<.95)&(O_.min(-1)>.45)&(b.min(-1)>.45);gn=np.median(b[rg]/O_[rg],0).astype('f4') if rg.sum()>500 else _R.get('gn',np.float32([1.04]*3));_R['gn']=gn=_R.get('gn',gn)*.7+gn*.3
+    b=b*(1-fk)+np.clip(O_*gn,0,1)*fk
+    if t>.72:return b
+    a=np.clip(cv2.GaussianBlur(cv2.dilate(inn,np.ones((9,9))),(0,0),1.2)*1.6-.3,0,1);core=cv2.GaussianBlur(cv2.erode((inn>.5).astype('f4'),np.ones((9,9))),(0,0),1.5)[...,None];P=g*1.05*core+np.array([.86,.90,.92],'f4')*(1-core)
+    I=cv2.warpPerspective(P,M,(W,H_),flags=cv2.INTER_CUBIC);A=cv2.warpPerspective(a,M,(W,H_));ys,xs=np.where(A[::8,::8]>.5);px,py=xs.mean()*8,ys.max()*8
+    acc=np.zeros((H_,W,3),'f4');aa=np.zeros((H_,W),'f4');n=5
+    for q in range(n):
+        tt=max(t+(q/(n-1)-.5)/70,0);p=(tt/.62)**2.3;an=.045+.10*ss(0,.16,tt)+1.25*p;sc=1.02+1.1*p;c_,s_=math.cos(an)*sc,math.sin(an)*sc;tx,ty=px+14+26*ss(0,.14,tt)+820*p,py-10-620*p;D=np.float32([[c_,-s_,tx-c_*px+s_*py],[s_,c_,ty-s_*px-c_*py]]);v=cv2.warpAffine(A,D,(W,H_));acc+=cv2.warpAffine(I*A[...,None],D,(W,H_))/n;aa+=v/n
+    sh=cv2.GaussianBlur(cv2.resize(np.roll(aa,(int(26+60*t),int(-30-60*t)),(0,1)),(270,480)),(0,0),5+16*t);sh=cv2.resize(sh,(W,H_))[...,None];return b*(1-.5*sh)*(1-aa[...,None])+acc
 def writer(p):return subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','60','-i','-','-c:v','libx264','-crf','11','-preset','veryfast','-g','15','-bf','0','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',p],stdin=subprocess.PIPE)
 RG=dict(op=(2.15,5.0),v=(33.4,38.6),bx=(66.2,77.0));u8=lambda o:(np.clip(o,0,1)*255).astype(np.uint8)
 if __name__=='__main__':
-    if ARG[0]=='still':cv2.imwrite('Q.jpg',np.hstack([cv2.resize(u8(scene(ARG[1],float(t))),(400,711),interpolation=cv2.INTER_AREA) for t in ARG[2].split(',')]))
+    if ARG[0]=='rip':
+        w=writer('/tmp/w69/clips/s01r.mp4')
+        for i in range(132):w.stdin.write(u8(rip(i/60)).tobytes())
+        w.stdin.close();w.wait()
+    elif ARG[0]=='ripstill':cv2.imwrite('Q.jpg',np.hstack([cv2.resize(u8(rip(float(t))),(400,711),interpolation=cv2.INTER_AREA) for t in ARG[1].split(',')]))
+    elif ARG[0]=='still':cv2.imwrite('Q.jpg',np.hstack([cv2.resize(u8(scene(ARG[1],float(t))),(400,711),interpolation=cv2.INTER_AREA) for t in ARG[2].split(',')]))
     else:
         for k in ARG[1:]:
             a,b=RG[k];w=writer(f'/tmp/w69/clips/{k}.mp4')

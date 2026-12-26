@@ -35,7 +35,7 @@ def clocks(a, b, g=.012):
 # One film: the next place is always heard about .4 s before it is seen, and every crossing of the camera has its own soft air
 def pas(at, d=.62, g=.020, up=True): t = t_(d); x = bp(rng.standard_normal(len(t)), 180, 1500) * np.sin(np.pi * t / d) ** 2; put(x, at - d * .55, g); put(sweep(95, 150, d) if up else sweep(150, 95, d), at - d * .55, g * .45)
 # 1. the photo; her voice goes into the hole; he is alive in there
-put(room(4.7), 0, .010); put(paper(.34), .0, .050); put(paper(.2), .07, .030); put(air(2.2), .1, .008); put(radio_hiss(2.4), .05, .0045); put(sweep(110, 190, 1.5), 2.95, .010); put(tone1(587.33, 1.1), 2.95, .012, pan=-.4); put(tone1(880, 1.3), 3.32, .012, pan=.2); put(lampclick(), 3.36, .026); put(fil(1.3), 3.36, .008); put(breath(.8), 3.80, .012); pas(4.6, .55, .018)
+put(room(4.7), 0, .010); put(cloth(.5), .22, .030, pan=.4); put(sweep(120, 260, .5), .10, .016, pan=.3); put(paper(.34), .0, .050); put(paper(.2), .07, .030); put(air(2.2), .1, .008); put(radio_hiss(2.4), .05, .0045); put(sweep(110, 190, 1.5), 2.95, .010); put(tone1(587.33, 1.1), 2.95, .012, pan=-.4); put(tone1(880, 1.3), 3.32, .012, pan=.2); put(lampclick(), 3.36, .026); put(fil(1.3), 3.36, .008); put(breath(.8), 3.80, .012); pas(4.6, .55, .018)
 # 2. the call; the line crosses the wall
 put(room(2.7), 4.4, .009); put(cloth(.4), 4.8, .014); put(bell(1174.66)[:int(SR * .5)] * env(.5, .001, .3), 6.44, .006); pas(7.02, .64, .024); put(zap(.3), 7.16, .008, pan=-.2)
 # 3. her room, five minutes: he comes back into the photo
@@ -46,19 +46,20 @@ put(fil(2.2), 12.0, .007); put(sweep(200, 95, .7), 14.35, .009); put(lampclick()
 pas(17.32, .6, .012); put(sweep(80, 130, 2.0), 17.4, .008); put(room(3.4), 17.1, .009)
 for k in range(26): put(click(760 - 9 * k, .03), 18.85 + 1.15 * (k / 25.) ** .8, .0065, pan=.6 * np.sin(k * 1.9))
 put(breath(1.0), 19.7, .012)
-# 6. a voice lights her lamp, and the lamp is the first of the 124
-put(radio_hiss(3.2), 20.2, .004); put(zap(.35), 20.75, .006, pan=-.4); put(lampclick(), 21.0, .024); put(fil(3.0), 21.0, .009); pas(23.42, .8, .024)
+# 6. several voices light her lamp, and the lamp is the first of the 124
+put(radio_hiss(3.2), 20.2, .004); [put(zap(.22), q, .0042, pan=-.6 + .12 * i) for i, q in enumerate((19.95, 20.1, 20.3, 20.5, 20.7, 20.95, 21.2, 21.55, 21.9, 22.25, 22.55))]; put(lampclick(), 21.0, .024); put(fil(3.0), 21.0, .009); pas(23.42, .8, .024)
 for k in range(48): put(glasst(1 + .002 * k), 23.98 + 1.36 * (k / 47.), .0050 + .003 * rng.random(), pan=.6 * np.sin(k * 2.1))
 put(fil(10.0), 23.6, .005); put(tone1(587.33, 1.5), 27.19, .016); put(tone1(880, 1.4), 27.24, .009); put(glasst(1.2), 27.2, .014); put(sweep(90, 150, 2.4), 28.3, .007)
 for k in range(40): put(click(900 - 9 * k, .03), 30.80 + 1.12 * (k / 39.), .006, pan=.5 * np.sin(k * 1.7))
 put(sweep(260, 85, 1.5), 30.75, .013); pas(33.95, .8, .020)
 # 7. she turns away and goes pale; and she comes back
 put(room(4.6), 33.6, .008); put(paper(.9), 34.7, .010); put(sweep(220, 100, 1.2), 34.65, .009); put(air(2.6), 36.0, .012); put(birds(2.0), 36.15, .007, pan=-.3); put(tone1(587.33, 1.5), 36.95, .012); put(tone1(739.99, 1.5), 37.0, .007)
-# 8. the circle of the survey falls where the lamps were already failing
-pas(38.0, .8, .022); put(fil(4.8), 37.7, .006); put(zap(.9), 38.8, .005); put(tone1(440, 1.0), 39.72, .010)
-for k in range(16): put(zap(.10), 39.2 + .13 * k + .05 * rng.random(), .0032, pan=.3 * np.sin(k))
-for k in range(34): put(click(780 - 8 * k, .03), 41.0 + 1.25 * (k / 33.), .0055, pan=.35 * np.sin(k * 1.7))
-put(sweep(230, 80, 1.5), 41.0, .010)
+# 7b. seven days: a tick each
+for k in range(7): put(click(1250, .04), 30.75 + .22 * k, .011); put(tone1([587.33, 554.37, 493.88, 440.0, 392.0, 369.99, 329.63][k], .5), 30.76 + .22 * k, .005)
+# 8. the same 124, and then everybody else around them, lit
+pas(38.0, .8, .022); put(fil(4.8), 37.7, .006); put(sweep(90, 190, 2.4), 38.25, .010); put(zap(.9), 39.2, .006); put(tone1(440, 1.0), 40.12, .010)
+for k in range(40): put(glasst(1.02), 38.6 + 2.0 * (k / 39.) ** .8, .0030 + .002 * rng.random(), pan=.7 * np.sin(k * 1.9))
+put(zap(.7), 42.1, .006, pan=.3)
 # 9. one family after another
 put(room(4.4), 42.4, .008); pas(42.8, .6, .012)
 for k in range(10): put(lampclick(), 43.05 + 3.2 * k / 9., .011, pan=-.5 + k / 9.); put(tone1([293.66, 369.99, 440.0, 493.88, 587.33][k % 5], .9), 43.07 + 3.2 * k / 9., .008, pan=-.5 + k / 9.)
@@ -68,9 +69,13 @@ for k in range(80): put(glasst(1.05), 46.72 + 2.1 * (k / 79.) ** .92, .0038 + .0
 put(fil(8.0), 46.4, .005); put(tone1(440, 1.2), 48.85, .010)
 for k in range(46): put(click(820 - 5 * k, .03), 51.0 + 1.12 * (k / 45.), .005, pan=-.6 + 1.2 * k / 45.)
 put(sweep(240, 120, 1.3), 51.0, .010); put(tone1(369.99, 1.6), 53.57, .013); put(tone1(554.37, 1.5), 53.62, .008); pas(54.55, .7, .014)
+# 10b. six months, a tick each
+for k in range(6): put(click(1250, .04), 50.95 + .26 * k, .011); put(tone1([369.99, 392.0, 440.0, 493.88, 554.37, 587.33][k], .5), 50.96 + .26 * k, .005)
 # 11. six sheets
 put(room(3.0), 54.2, .008)
 for k, q in enumerate((54.72, 54.98, 55.24, 55.50, 55.74, 55.96)): put(paper(.24), q, .026, pan=-.1); put(cloth(.3), q + .16, .014, pan=-.5)
+# 12a. twenty months
+for k in range(20): put(click(1100 + 20 * k, .03), 64.2 + .105 * k, .006, pan=-.5 + k / 19.)
 # 12. the shelf: one note each, five minutes, and twenty months in one band of sun
 pas(57.2, .6, .016); put(room(9.6), 56.8, .008); put(clockt(1), 57.6, .008)
 for q, f in zip((60.37, 60.71, 60.94, 61.30, 61.52), (293.66, 369.99, 440.0, 493.88, 587.33)): put(tone1(f, 1.3), q, .014); put(lampclick(), q, .008)
@@ -103,6 +108,7 @@ put(click(820, .05), 105.45, .020); put(thump(85, .25), 105.5, .024); put(rain(3
 for q,g in ((12.42, .024), (12.70, .016), (13.02, .012), (106.32, .016), (101.64, .014)): put(lampclick(), q, g)
 # 17. he goes back
 pas(108.35, .7, .016); put(cloth(.5), 108.62, .014); put(birds(4.6), 108.7, .006)   # the photo becomes him; he opens the curtain
-put(click(820, .05), 109.80, .022); put(thump(80, .3), 109.88, .028); put(room(3.6), 109.75, .008)
-for q in (110.25, 110.8, 111.35): put(step(), q, .016)
+put(tone1(587.33, 1.2), 108.8, .010, pan=-.4); put(tone1(880, 1.2), 109.5, .009); put(click(820, .05), 110.05, .020); put(thump(80, .3), 110.12, .026); put(room(3.6), 109.75, .008)
+for q in (110.5, 111.0, 111.5): put(step(), q, .016)
+put(cloth(.6), 111.95, .016); put(thump(70, .35), 112.35, .012)   # he sits down
 put(glasst(.55), 111.5, .020); put(tone1(369.99, 1.8), 111.8, .013); put(tone1(587.33, 1.7), 111.85, .008)

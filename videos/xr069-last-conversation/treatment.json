@@ -98,7 +98,7 @@
    "t1": 2.6,
    "words": "His wife hadn't known his name in years.",
    "kind": "ours",
-   "see": "a living photo in a frame: she smiles with love at a man whose head is torn out of the paper; the camera starts to go into the hole",
+   "see": "a living photo in a frame: they smile at each other and he is torn out of the paper in front of us; she goes on smiling at the hole",
    "role": "opens_question",
    "because": "The film starts on the wound: a wife smiling at a man who is torn out of her memory.",
    "earns_place": "Her smile is real: you believe she loved him before anybody says it.",
@@ -213,13 +213,13 @@
    "t1": 23.42,
    "words": "In one survey, caregivers described",
    "kind": "ours",
-   "see": "a voice comes in as a line and lights the lamp of her room; the camera goes into its light",
+   "see": "many voices come out of the family photos and go into the lamp of her room; the camera goes into its light",
    "role": "shows_cause",
    "because": "All those families want to know what it means, so somebody asked the people who care for them.",
    "bank_area": 0,
    "join": {
-    "link": "light",
-    "carries": "the wall has gone dark; what is left of the light comes back as the lamp of her room"
+    "link": "thread",
+    "carries": "voices leave the family photos and arrive at the lamp of her room"
    },
    "sound": "cup set down, his breath",
    "music": "low string enters under 'scared'",
@@ -231,7 +231,7 @@
    "t1": 33.95,
    "words": "124 people with dementia who suddenly became clear. Of those 124, only 6 percent lived longer than a week.",
    "kind": "ours",
-   "see": "one take: 124 voices come in and light exactly 124 lamps; they shine on clear; the camera rises and they go out until 8 stay",
+   "see": "one take: 124 voices come in and light exactly 124 lamps; they shine on clear; seven days light up in a row while they go out until 8 stay",
    "role": "shows_proof",
    "because": "The survey needs a face: one lamp for each person who became clear, and what came after.",
    "bank_area": 0,
@@ -291,13 +291,13 @@
    "t1": 42.8,
    "words": "That survey went out partly through hospices, where people are already dying.",
    "kind": "ours",
-   "see": "a sea of lit lamps; the survey draws its mint circle at one end, round the ones that were already flickering, and those go out",
+   "see": "the same 124 dark lamps; the camera goes back and all round them there are thousands lit: the survey drew its circle on the one dark patch",
    "role": "shows_cause",
    "because": "Why not necessarily? Because of where they asked: the circle fell on the lamps that were failing.",
    "bank_area": 0,
    "join": {
     "link": "through",
-    "carries": "into the dark of her hair, out over the dark lamps"
+    "carries": "into the black hole he left, out over the same 124 lamps, dark, as we left them"
    },
    "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
    "music": "one held low piano note from 0.0",
@@ -315,7 +315,7 @@
    "bank_area": 0.2,
    "join": {
     "link": "thread",
-    "carries": "the mint circle of the survey opens and becomes the line that visits the families; grid of lamps, grid of frames"
+    "carries": "the circle of the survey opens, leaves to the right and enters the wall of families as the line that visits them"
    },
    "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
    "music": "one held low piano note from 0.0",
@@ -327,13 +327,13 @@
    "t1": 54.55,
    "words": "They gathered 279 of these moments. After almost half of them, the person lived more than six months.",
    "kind": "ours",
-   "see": "one take: 279 lamps wake in a wave; the camera rises; 145 go out and 134 stay lit",
+   "see": "one take: 279 lamps wake in a wave; six months light up in a row; 145 go out and 134 stay lit",
    "role": "shows_proof",
    "because": "The families answer: 279 moments, and nearly half of the lamps stay on.",
    "bank_area": 0,
    "join": {
-    "link": "through",
-    "carries": "into the last frame that lit up, out of its lamp"
+    "link": "thread",
+    "carries": "the same line leaves the last family, comes down and lights the first lamp"
    },
    "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
    "music": "one held low piano note from 0.0",
@@ -345,13 +345,13 @@
    "t1": 57.2,
    "words": "Six MONTHS?",
    "kind": "ours",
-   "see": "six sheets of a wall calendar tear off and fly, March to September",
+   "see": "six sheets of a calendar tear off and fly, and the lamp that stayed lit is still on in front of it",
    "role": "feeling",
    "because": "Six months sounds impossible after one week, so we count them.",
    "bank_area": 0,
    "join": {
     "link": "match_shape",
-    "carries": "rows of lamps go soft and come back as rows of days"
+    "carries": "one of the lamps that stayed lit becomes the lamp in front of the calendar, same place, same size"
    },
    "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
    "music": "one held low piano note from 0.0",
@@ -363,7 +363,7 @@
    "t1": 66.75,
    "words": "In another study, cameras recorded a woman naming her family in photos. It lasted five minutes. She lived 20 more months.",
    "kind": "ours",
-   "see": "one long look at a shelf: the photos light up one by one, go dark, and a slow band of sun crosses them all",
+   "see": "one long look at a shelf: the photos light up one by one, go dark, and twenty months light up in a row while a band of sun crosses them",
    "role": "shows_proof",
    "because": "Is there one case we can see? One woman, her photos, five minutes, twenty months.",
    "bank_area": 0.2,
@@ -479,8 +479,8 @@
    "because": "What carries the light that last step? One open joint, and nobody touches it.",
    "bank_area": 0,
    "join": {
-    "link": "through",
-    "carries": "into the dark at the back of the drawer, out in the dark inside the radio"
+    "link": "match_motion",
+    "carries": "the camera tilts back up from the drawer to the inside of the radio above it"
    },
    "sound": "current hum, a tick at 91.97, then air",
    "music": "suspended, no bass",
@@ -536,8 +536,8 @@
    "because": "If visits come before them, do they cause them? He comes again, and nothing happens.",
    "bank_area": 0.05,
    "join": {
-    "link": "contrast",
-    "carries": "same room, same door, seen from the other side: the experiment again"
+    "link": "light",
+    "carries": "the door closes and its light leaves the room from left to right; it opens again: the experiment once more"
    },
    "sound": "sleeve, one friendly far-off voice without words",
    "music": "small lift on 'visit'",
@@ -564,10 +564,10 @@
   {
    "id": "r36",
    "t0": 108.5,
-   "t1": 109.72,
+   "t1": 110.25,
    "words": "So tomorrow, he's going back.",
-   "kind": "real",
-   "see": "sixty years later, the same profile: he opens the curtain on a new day and smiles",
+   "kind": "augmented",
+   "see": "sixty years later, the same profile: her golden voice of the opening reaches him at the window and he smiles",
    "role": "answers",
    "because": "It cannot be earned or forced, and he goes anyway.",
    "earns_place": "A real smile at a real morning: he has already decided.",
@@ -584,11 +584,11 @@
   },
   {
    "id": "s37",
-   "t0": 109.72,
+   "t0": 110.25,
    "t1": 113.5,
    "words": "Just to be with her.",
    "kind": "ours",
-   "see": "morning in her room: the door opens, his shadow comes in and stays; two cups of tea in front of the photo, whole now",
+   "see": "morning in her room: the door opens, his shadow comes in and sits down; two cups of tea in front of the photo, whole now",
    "role": "answers",
    "because": "What for, if it may never happen again? To be there: two cups, and the photo is whole.",
    "bank_area": 0.08,
@@ -602,9 +602,9 @@
   }
  ],
  "mix": {
-  "real": 1.1,
-  "augmented": 18.7,
-  "ours": 80.2
+  "real": 0.0,
+  "augmented": 20.2,
+  "ours": 79.8
  },
  "continuity": {
   "one_person": "Only the grey-cardigan man. He never lies down, is never X-rayed at the head and never sits in her chair.",

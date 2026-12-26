@@ -1,9 +1,9 @@
 {
  "licence_check": "24/12/2026: every clip read with tools/coverr.py before download: real footage, not AI, not premium, not sponsored. Coverr licence: free for commercial use, no attribution needed (https://coverr.co/license).",
  "mix": {
-  "real": 1.1,
-  "augmented": 18.7,
-  "ours": 80.2
+  "real": 0.0,
+  "augmented": 20.2,
+  "ours": 79.8
  },
  "clips": [
   {

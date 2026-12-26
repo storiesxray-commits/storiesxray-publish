@@ -39,7 +39,7 @@
  {
   "id": "v12",
   "start": 33.95,
-  "transition": 0.36
+  "transition": 0.48
  },
  {
   "id": "v13",
@@ -48,12 +48,12 @@
  {
   "id": "gW",
   "start": 38.0,
-  "transition": 0.4
+  "transition": 0.36
  },
  {
   "id": "wm",
   "start": 42.8,
-  "transition": 0.38
+  "transition": 0.36
  },
  {
   "id": "gB",
@@ -63,7 +63,7 @@
  {
   "id": "cal",
   "start": 54.55,
-  "transition": 0.32
+  "transition": 0.36
  },
  {
   "id": "sh",
@@ -97,7 +97,7 @@
  {
   "id": "s30",
   "start": 90.5,
-  "transition": 0.38
+  "transition": 0.36
  },
  {
   "id": "r31",
@@ -111,7 +111,8 @@
  },
  {
   "id": "s33",
-  "start": 102.85
+  "start": 102.85,
+  "transition": 0.24
  },
  {
   "id": "s35",
@@ -124,7 +125,7 @@
  },
  {
   "id": "s37",
-  "start": 109.72,
+  "start": 110.25,
   "transition": 0.36
  }
 ]
