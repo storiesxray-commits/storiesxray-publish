@@ -99,8 +99,10 @@ put(lampclick(), 101.62, .028); put(fil(1.3), 101.6, .010); put(tune(NOTES[:2], 
 put(click(900, .05), 102.86, .022); put(thump(80, .3), 102.95, .026)
 for q in (103.5, 104.1, 104.7): put(step(), q, .015)
 put(click(820, .05), 105.45, .020); put(thump(85, .25), 105.5, .024); put(rain(3.0), 105.5, .007); put(lampclick(), 106.05, .026); put(fil(2.4), 106.05, .011); put(tune(NOTES[:2], .5), 106.95, .010)
+# the radio catches, drops, catches
+for q,g in ((12.42, .024), (12.70, .016), (13.02, .012), (106.32, .016), (101.64, .014)): put(lampclick(), q, g)
 # 17. he goes back
-pas(108.45, .7, .016); put(room(2.9), 108.1, .009)
-for k in range(3): put(step(), 108.75 + .62 * k, .016)
-put(click(820, .05), 110.72, .022); put(thump(95, .25), 110.76, .034); pas(111.05, .58, .018)
-put(birds(2.3), 111.1, .006); put(glasst(.55), 111.5, .020); put(tone1(369.99, 1.8), 111.8, .013); put(tone1(587.33, 1.7), 111.85, .008)
+pas(108.35, .7, .016); put(cloth(.5), 108.62, .014); put(birds(4.6), 108.7, .006)   # the photo becomes him; he opens the curtain
+put(click(820, .05), 109.80, .022); put(thump(80, .3), 109.88, .028); put(room(3.6), 109.75, .008)
+for q in (110.25, 110.8, 111.35): put(step(), q, .016)
+put(glasst(.55), 111.5, .020); put(tone1(369.99, 1.8), 111.8, .013); put(tone1(587.33, 1.7), 111.85, .008)

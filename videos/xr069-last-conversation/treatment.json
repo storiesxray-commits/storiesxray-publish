@@ -564,17 +564,17 @@
   {
    "id": "r36",
    "t0": 108.5,
-   "t1": 111.05,
+   "t1": 109.72,
    "words": "So tomorrow, he's going back.",
    "kind": "real",
-   "see": "he leaves his home and closes the door",
+   "see": "sixty years later, the same profile: he opens the curtain on a new day and smiles",
    "role": "answers",
    "because": "It cannot be earned or forced, and he goes anyway.",
-   "earns_place": "A man leaving home with his head down and a plan: the decision of the film.",
+   "earns_place": "A real smile at a real morning: he has already decided.",
    "bank_area": 0,
    "join": {
     "link": "match_shape",
-    "carries": "his head in the photo grows until it is his head at the door, sixty years later"
+    "carries": "his young face in the photo grows until it is his old face, same profile, same smile, at a window in the morning"
    },
    "sound": "his steps on wood, door handle",
    "music": "melody starts again, whole",
@@ -584,17 +584,17 @@
   },
   {
    "id": "s37",
-   "t0": 111.05,
+   "t0": 109.72,
    "t1": 113.5,
    "words": "Just to be with her.",
    "kind": "ours",
-   "see": "morning: two cups of tea in front of the photo, whole now, next to the radio",
+   "see": "morning in her room: the door opens, his shadow comes in and stays; two cups of tea in front of the photo, whole now",
    "role": "answers",
    "because": "What for, if it may never happen again? To be there: two cups, and the photo is whole.",
    "bank_area": 0.08,
    "join": {
-    "link": "match_motion",
-    "carries": "he pulls the door shut and the same move of the camera ends at her table, with him already there"
+    "link": "light",
+    "carries": "the light of his window sweeps into her room: the door opens there and he comes in"
    },
    "sound": "second cup set down at 111.5, birds, a page turning",
    "music": "last melody note lands on 'her' and rings into the first note of the loop",
@@ -602,9 +602,9 @@
   }
  ],
  "mix": {
-  "real": 2.2,
+  "real": 1.1,
   "augmented": 18.7,
-  "ours": 79.1
+  "ours": 80.2
  },
  "continuity": {
   "one_person": "Only the grey-cardigan man. He never lies down, is never X-rayed at the head and never sits in her chair.",

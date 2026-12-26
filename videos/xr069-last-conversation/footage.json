@@ -1,9 +1,9 @@
 {
  "licence_check": "24/12/2026: every clip read with tools/coverr.py before download: real footage, not AI, not premium, not sponsored. Coverr licence: free for commercial use, no attribution needed (https://coverr.co/license).",
  "mix": {
-  "real": 2.2,
+  "real": 1.1,
   "augmented": 18.7,
-  "ours": 79.1
+  "ours": 80.2
  },
  "clips": [
   {
@@ -37,20 +37,8 @@
    "license": "Coverr free licence (commercial use)",
    "downloaded": "2026-12-24",
    "shows": "he smiles in profile at a window",
-   "used_for": "r02, inside the torn hole of the photo",
+   "used_for": "r02 inside the torn hole of the photo; r36 the moment just before that smile",
    "why_this_part": "profile to the left, the same side as the young man, and the smile grows",
-   "xray": false,
-   "warnings": []
-  },
-  {
-   "name": "door",
-   "page": "https://coverr.co/videos/an-old-man-leaving-his-apartment-1sysg5mtjd",
-   "author": "Coverr",
-   "license": "Coverr free licence (commercial use)",
-   "downloaded": "2026-12-24",
-   "shows": "he leaves his home and closes the door",
-   "used_for": "r36",
-   "why_this_part": "he goes out on going back",
    "xray": false,
    "warnings": []
   },

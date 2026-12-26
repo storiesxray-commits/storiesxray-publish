@@ -26,8 +26,8 @@ JN={'r02':('same_scene','same photo, same move: the camera keeps going towards t
 's32':('thread','her line leaves the phone again and enters the room, like the first time'),
 's33':('contrast','same room, same door, seen from the other side: the experiment again'),
 's35':('same_scene','the same take: the door closes, he has gone, it is night'),
-'r36':('match_shape','his head in the photo grows until it is his head at the door, sixty years later'),
-'s37':('match_motion','he pulls the door shut and the same move of the camera ends at her table, with him already there')}
+'r36':('match_shape','his young face in the photo grows until it is his old face, same profile, same smile, at a window in the morning'),
+'s37':('light','the light of his window sweeps into her room: the door opens there and he comes in')}
 SPINE=dict(person='one old man (one actor) and his wife in one photo',place='her room: the table with the radio, the photo of the two, the lamp, the drawer, the shelf, the wall',series='Coverr: the couple in the park (one take) and one shoot of the same old man',thread='a voice is a line of light: hers goes into the hole of the photo, the daughter\'s reaches the radio, the survey draws a circle, a visit follows it in')
 A={
 's01':("His wife hadn't known his name in years.",'ours','a living photo in a frame: she smiles with love at a man whose head is torn out of the paper; the camera starts to go into the hole','shock','who is he?'),
@@ -55,8 +55,8 @@ A={
 's32':('In the Mayo study, the most common thing before these moments was a visit.','ours','her room: the door opens, his shadow comes in and stands on her wall, and the radio lights and his face comes back','warmth','so visits cause it?'),
 's33':('But visits may not cause them.','ours','he comes in again, the same shadow, and this time the radio stays dark and the photo stays torn','honesty','then what?'),
 's35':('Often, nothing special happened at all.','ours','the door closes, nobody is there, and the radio lights by itself and his face comes back into the photo','wonder','so what now?'),
-'r36':("So tomorrow, he's going back.",'real','he leaves his home and closes the door','resolve','to hear it again?'),
-'s37':('Just to be with her.','ours','morning: two cups of tea in front of the photo, whole now, next to the radio','peace','')}
+'r36':("So tomorrow, he's going back.",'real','sixty years later, the same profile: he opens the curtain on a new day and smiles','resolve','to hear it again?'),
+'s37':('Just to be with her.','ours','morning in her room: the door opens, his shadow comes in and stays; two cups of tea in front of the photo, whole now','peace','')}
 # story gate (25/12/2026): role, because (what the previous shot left open), what a bank take gives that we could not build, share of bank picture inside our own shots
 R={'s01':('opens_question','The film starts on the wound: a wife smiling at a man who is torn out of her memory.','Her smile is real: you believe she loved him before anybody says it.',.45),
 'r02':('feeling','The hole asked who is missing; her voice goes in and he answers with his face.','A living old face, smiling exactly where the young one was missing.',0),
@@ -83,7 +83,7 @@ R={'s01':('opens_question','The film starts on the wound: a wife smiling at a ma
 's32':('shows_proof','What to do has one hint: these moments often follow a visit. So he comes, and it lights.',None,.05),
 's33':('shows_consequence','If visits come before them, do they cause them? He comes again, and nothing happens.',None,.05),
 's35':('shows_proof','And on a night with nobody there, it happens.',None,.06),
-'r36':('answers','It cannot be earned or forced, and he goes anyway.','A man leaving home with his head down and a plan: the decision of the film.',0),
+'r36':('answers','It cannot be earned or forced, and he goes anyway.','A real smile at a real morning: he has already decided.',0),
 's37':('answers','What for, if it may never happen again? To be there: two cups, and the photo is whole.',None,.08)}
 OPENING=dict(picture='A living photo: she smiles in love at a man whose head is torn out of the paper, a black hole in his shape.',first_words="His wife hadn't known his name in years.",music='four slow piano notes in minor over the hiss of an old radio, already there on frame 0',effect='paper tearing on the first frame, then one warm note that travels from her side to his',together='The tear is heard while the hole is seen and the voice says what was torn out: his name.',next_2_seconds='Her voice leaves her lips as a line of light, goes into the hole, and he is there, old, alive, smiling.')
 VI=dict(image='a photo with him torn out, and a light that sometimes brings him back',why_it_explains='The memory is not erased, the light does not reach it: when a road opens his face is whole again, when it closes he is torn out again.',stages=[dict(shot='s01',state='his head is torn out of the photo'),dict(shot='s04',state='the radio lights and his face comes back for five minutes, then it is torn out again'),dict(shot='wf',state='a whole wall of families with somebody missing'),dict(shot='bx',state='inside her head one road still works, and he comes back'),dict(shot='dr1',state='the torn piece was in the drawer all the time'),dict(shot='s35',state='alone at night it heals by itself'),dict(shot='s37',state='morning, together, the photo is whole')])
@@ -95,8 +95,7 @@ T['spine']=SPINE;T['opening']=OPENING;T['visual_idea']=VI;T.update(shots=N,mix=m
 C='https://coverr.co/videos/'
 F=[('call-front', 'an-old-man-answering-his-smartphone-ug5uizjcgo', 'he listens on the phone, mouth closed', 'r03', 'the eyes answer before he does; front part only: a brand is readable on the phone case later'),
 ('call-side', 'old-man-making-a-call-plxza4ckex', 'he listens in profile against the curtains', 'r31', 'the hand holds the phone too hard'),
-('window', 'an-old-man-looking-out-of-the-window-czawtxw8ov', 'he smiles in profile at a window', 'r02, inside the torn hole of the photo', 'profile to the left, the same side as the young man, and the smile grows'),
-('door', 'an-old-man-leaving-his-apartment-1sysg5mtjd', 'he leaves his home and closes the door', 'r36', 'he goes out on going back'),
+('window', 'an-old-man-looking-out-of-the-window-czawtxw8ov', 'he smiles in profile at a window', 'r02 inside the torn hole of the photo; r36 the moment just before that smile', 'profile to the left, the same side as the young man, and the smile grows'),
 ('opening-photo', 'a-loving-couple-in-a-city-park-2uo6o0fo5o', 'a couple at a lake: she turns to him', 's01 r02 v12 v13 bx, and stills of it as the photo in her room (s04 s05 wf s32 s33 s35 s37) and as the torn piece (dr1 dr2)', 'the turn of her head; his head removed by us (paper torn out) and put back when she remembers'),
 ('back', 'old-man-standing-on-his-balcony-hoe84rad11', 'his back', 'only his outline, as the shadow on her wall (s32 s33)', 'a real outline, nothing else of the take is seen'),
 ('photo-1', 'couple-holding-hands-and-kissing-iz1fc27ry7', 'a couple', 'one still, print on the shelf (sh wf wm)', 'a still only'),

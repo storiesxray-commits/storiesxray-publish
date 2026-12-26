@@ -24,7 +24,7 @@
  {
   "id": "wf",
   "start": 17.32,
-  "transition": 0.1
+  "transition": 0.5
  },
  {
   "id": "h07",
@@ -124,7 +124,7 @@
  },
  {
   "id": "s37",
-  "start": 111.05,
-  "transition": 0.34
+  "start": 109.72,
+  "transition": 0.36
  }
 ]

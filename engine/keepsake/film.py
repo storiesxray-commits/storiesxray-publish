@@ -4,17 +4,17 @@ import sys,os,cv2,math,subprocess,json,numpy as np
 W,H,F=1080,1920,60;C='/tmp/w69/clips/';O='/tmp/w69/film/';os.makedirs(O,exist_ok=True);cv2.setNumThreads(2)
 sys.path.insert(0,'/tmp/w69');import takes69 as K
 ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(min(max((x-a)/(b-a),0),1));END=113.5
-S=[('s01',0),('r02',2.6),('r03',4.6),('s04',7.02),('s05',11.6),('wf',17.32),('h07',20.4),('gA',23.42),('v12',33.95),('v13',36.05),('gW',38.0),('wm',42.8),('gB',46.6),('cal',54.55),('sh',57.2),('bx',66.75),('d25',76.35),('s27',81.55),('dr1',84.3),('dr2',87.65),('s30',90.5),('r31',94.4),('s32',97.55),('s33',102.85),('s35',105.35),('r36',108.5),('s37',111.05)]
-T0=dict(s01=0,op=2.15,s04=7.02,wf=16.95,h07=20.1,gA=23.1,v=33.4,gW=37.6,wm=42.4,gB=46.6,cal=54.1,sh=56.9,bx=66.2,d25=76.35,s27=81.55,dr=83.9,x30=90.1,s30=90.1,s32=97.2,s33=102.45,s37=111.05);T0.update({k:v[0] for k,v in K.T.items() if k.startswith('r')})
+S=[('s01',0),('r02',2.6),('r03',4.6),('s04',7.02),('s05',11.6),('wf',17.32),('h07',20.4),('gA',23.42),('v12',33.95),('v13',36.05),('gW',38.0),('wm',42.8),('gB',46.6),('cal',54.55),('sh',57.2),('bx',66.75),('d25',76.35),('s27',81.55),('dr1',84.3),('dr2',87.65),('s30',90.5),('r31',94.4),('s32',97.55),('s33',102.85),('s35',105.35),('r36',108.5),('s37',109.72)]
+T0=dict(s01=0,op=2.15,s04=7.02,wf=16.95,h07=20.1,gA=23.1,v=33.4,gW=37.6,wm=42.4,gB=46.6,cal=54.1,sh=56.9,bx=66.2,d25=76.35,s27=81.55,dr=83.9,x30=90.1,s30=90.1,s32=97.2,s33=102.45,s37=109.35);T0.update({k:v[0] for k,v in K.T.items() if k.startswith('r')})
 OWN={'s04','h07','sh','d25','s37','s27','s30','s32','s33','wf','wm','dr'}
 def cl(k,t):
     if k in('s01','r02'):return 's01' if t<2.15 else 'op'
     return dict(s05='s04',v12='v',v13='v',dr1='dr',dr2='dr',s35='s33').get(k,k)
 # join into shot: (kind, seconds before the cut, seconds after, options)
-J=dict(r02=('cut',),r03=('thru',.24,.30,dict(a=(600,760),b=(560,640),z=1.55,zb=1.18,g=1.4,m=(.42,.62))),s04=('pan',.30,.34,dict(d=1)),s05=('cut',),wf=('match',.30,.10,{}),h07=('rack',.36,.40,dict(a=(330,900),b=(820,900))),gA=('thru',.36,.40,dict(a=(560,800),b=(560,900),z=2.6,zb=1.5)),
+J=dict(r02=('cut',),r03=('thru',.24,.30,dict(a=(600,760),b=(560,640),z=1.55,zb=1.18,g=1.4,m=(.42,.62))),s04=('pan',.30,.34,dict(d=1)),s05=('cut',),wf=('match',.36,.50,{}),h07=('rack',.36,.40,dict(a=(330,900),b=(820,900))),gA=('thru',.36,.40,dict(a=(560,800),b=(560,900),z=2.6,zb=1.5)),
  v12=('thru',.44,.36,dict(a=(608,1000),b=(560,800),z=6.5,zb=1.25,g=1.5,m=(.55,.82))),v13=('cut',),gW=('thru',.40,.40,dict(a=(150,760),b=(540,760),z=5.0,zb=1.3,g=1.5,m=(.55,.84))),wm=('rack',.34,.38,{}),gB=('thru',.42,.40,dict(a=(700,640),b=(540,1200),z=4.6,zb=1.4,g=1.5,m=(.52,.82))),
  cal=('rack',.34,.32,dict(a=(540,960),b=(540,960))),sh=('tilt',.26,.34,dict(d=-1)),bx=('pan',.30,.40,dict(d=1)),d25=('thru',.52,.38,dict(a=(560,760),b=(540,900),z=4.2,zb=1.3,g=1.6,m=(.52,.82))),s27=('thru',.40,.34,dict(a=(560,960),b=(540,900),z=2.3,zb=1.2)),
- dr1=('tilt',.28,.36,dict(d=1)),dr2=('cut',),s30=('thru',.46,.38,dict(a=(600,520),b=(540,900),z=4.4,zb=1.25,g=1.5,m=(.52,.82))),r31=('rack',.32,.38,{}),s32=('pan',.30,.36,dict(d=1)),s33=('cut',),s35=('cut',),r36=('match',.40,.06,{}),s37=('pan',.24,.34,dict(d=1)))
+ dr1=('tilt',.28,.36,dict(d=1)),dr2=('cut',),s30=('thru',.46,.38,dict(a=(600,520),b=(540,900),z=4.4,zb=1.25,g=1.5,m=(.52,.82))),r31=('rack',.32,.38,{}),s32=('pan',.30,.36,dict(d=1)),s33=('cut',),s35=('cut',),r36=('match',.40,.06,{}),s37=('light',.30,.36,dict(d=1)))
 class R:
     def __init__(s,k):s.k=k;s.c=cv2.VideoCapture(C+k+'.mp4');s.n=int(s.c.get(7));s.i=-1;s.f=None
     def at(s,t):
@@ -25,6 +25,19 @@ class R:
             if ok:s.f=f
         return s.f
 _r={};PUSH=dict(d25=(78.35,79.75,1.30,(560,960)))
+def _lift(w):x=np.arange(256)/255.;return np.clip(255*(x*(1-w)+w*(1-(1-x)**2.0)*(1-.0*x)),0,255).astype(np.uint8)
+# the camera leans in when something happens (word or light), then drifts back: (time, how much, where on screen)
+LEAN=[(12.45,.15,(640,950)),(14.75,.12,(560,950)),(26.75,.12,(540,900)),(36.15,.11,(330,700)),(48.85,.10,(540,1000)),(52.6,.09,(540,900)),(81.98,.09,(540,900)),(88.15,.15,(640,700)),(92.0,.10,(540,860)),(99.25,.15,(560,900)),(101.72,.14,(560,1000)),(104.35,.14,(520,900)),(106.12,.13,(560,1050)),(111.45,.10,(500,1000))]
+def lean(f,t):
+    for a,z,p in LEAN:
+        q=ss(a-.10,a+.22,t)*(1-ss(a+.75,a+2.3,t))
+        if q>0:f=zoom(f,p,1+z*q)
+    return f
+# an old radio does not switch on: it catches, drops, catches
+GX,GY=np.meshgrid(np.arange(135,dtype='f4')*8,np.arange(240,dtype='f4')*8)
+def catch(f,t,c,a,b,g):
+    if not a<=t<=b:return f
+    u=t-a;q=ss(0,.09,u)*(1-.75*ss(.13,.20,u)*(1-ss(.27,.35,u)))*(1-.45*ss(.55,.63,u)*(1-ss(.68,.76,u)))*(1-ss(b-.7,b,t));m=1+g*q*np.exp(-((GX-c[0])/560)**2-((GY-c[1])/620)**2);m=cv2.resize(np.stack([1+(m-1)*k for k in(.55,.85,1.)],-1).astype('f4'),(W,H));return np.clip(f*m,0,255).astype(np.uint8)
 def get(k,t):
     k=cl(k,t)
     if k not in _r:
@@ -33,6 +46,12 @@ def get(k,t):
         _r[k]=R(k)
     f=_r[k].at(t);over=max(0,(T0[k]-t),t-(T0[k]+(_r[k].n-1)/F))
     f=over_(k,f,t)
+    if k=='sh' and t<60.6:f=cv2.LUT(f,_lift(1-ss(59.7,60.6,t)))
+    if k=='r36' and t<109.3:f=cv2.convertScaleAbs(f,alpha=.66+.34*ss(108.4,109.3,t))   # the day comes up
+    if k=='s04' and 12.3<t<14.4:f=catch(f,t,(900,900),12.4,14.3,1.1)
+    if k=='s33' and 105.9<t<108.6:f=catch(f,t,(760,1050),106.05,108.6,.9)
+    if k=='s32' and 101.4<t<103:f=catch(f,t,(860,960),101.62,103.6,.35)
+    f=lean(f,t)
     if over>0:f=zoom(f,(540,900),1+.05*over)      # past the end of a clip the camera keeps going
     if k in PUSH:a_,b_,z_,p_=PUSH[k];u_=min(max((t-a_)/(b_-a_),0),1);f=zoom(f,p_,1+(z_-1)*u_*u_*(3-2*u_))
     if k in OWN:f=sway(f,t)
@@ -69,7 +88,7 @@ def holemask(f):
 def _mw(c):
     import shots69 as Z
     x,y,_=Z.proj((*Z.path(Z.K4,c),46),Z.np.array([[-.30,Z.RP[1]+.10,2.80],[-.40,Z.RP[1]+.10,2.80],[-.20,Z.RP[1]+.10,2.80]]),W,H);x2,y2,_=Z.proj((*Z.path(Z.KF,c),46),Z.np.array([[0,1.5407,3.02],[-.1,1.5407,3.02],[.1,1.5407,3.02]]),W,H);M=lambda x,y:(SW(c)@np.array([x,y,1.])).tolist();a,b=M(x[0],y[0]),M(x2[0],y2[0]);return (a[0],a[1],float(x[2]-x[1])),(b[0],b[1],float(x2[2]-x2[1]))
-MR=[(560,1010,300),(620,520,420)]   # his head in the photo, his head at the door: centre and height on screen (measured)
+MR=[(390,900,200),(690,650,680)]   # his head in the photo, his head at the door: centre and height on screen (measured)
 MT=dict(wf=_mw,r36=lambda c:MR)
 def join(k,pk,t,c):
     kd,p,q,o=J[k];u=min(max((t-c+p)/(p+q),0),1);A,B=get(pk,t),get(k,t)
@@ -85,7 +104,10 @@ def join(k,pk,t,c):
     if kd=='tilt':
         d=o['d'];e=lambda w:ss(0,1,w)*.55+.45*ss(.12,.88,w);x=e(u);sp=(e(min(u+.02,1))-e(max(u-.02,0)))/.04/((p+q)*F)*H;bl=int(abs(sp)*.7)|1;g=int(.05*H);X=x*(H+g);o_=np.zeros((H*2+g,W,3),np.uint8);L,Rr=(A,B) if d>0 else (B,A);o_[:H]=L;o_[H+g:]=Rr;s=np.linspace(0,1,g)[:,None,None];L1,R1=cv2.blur(L[-12:],(81,23))[-1:],cv2.blur(Rr[:12],(81,23))[:1];o_[H:H+g]=((L1.astype('f4')*(1-s)+R1.astype('f4')*s)*(.22+.78*np.abs(2*s-1)**1.6)).astype(np.uint8);a=X if d>0 else (H+g)-X;f=cv2.warpAffine(o_,np.float32([[1,0,0],[0,1,-a]]),(W,H),flags=cv2.INTER_LINEAR);return cv2.blur(f,(1,bl)) if bl>2 else f
     if kd=='match':   # the same thing sits in the same place on both sides: the camera goes to it, and the world round it has changed
-        a_,b_=MT[k](c);e=ss(0,p/(p+q),u);z=(b_[2]/a_[2])**e;tg=(a_[0]+(b_[0]-a_[0])*e,a_[1]+(b_[1]-a_[1])*e);Az=zoom(A,(a_[0],a_[1]),z,tg);v=1.35**((1-u)**3*(u>p/(p+q)))if False else 1;return Az if t<c-q else lmix(Az,B,ss(c-q,c+q,t))
+        a_,b_=MT[k](c)
+        if k=='wf':   # the photo touches the left edge of her room: the wall comes to where the photo is, then settles
+            z1=1.5;g=(a_[0]*z1,a_[1]+(b_[1]-a_[1])*.6);e=ss(0,p/(p+q),u);z=z1**e;A=zoom(A,a_[:2],z,(min(a_[0]+(g[0]-a_[0])*e,a_[0]*z),a_[1]+(g[1]-a_[1])*e));v=ss(p/(p+q)*.72,1,u);zb=(a_[2]*z1/b_[2])**(1-v);B=zoom(B,b_[:2],zb,(g[0]+(b_[0]-g[0])*v,g[1]+(b_[1]-g[1])*v));return lmix(A,B,ss(c-.09,c+.07,t))
+        e=ss(0,p/(p+q),u);z=(b_[2]/a_[2])**e;tg=(a_[0]+(b_[0]-a_[0])*e,a_[1]+(b_[1]-a_[1])*e);Az=zoom(A,(a_[0],a_[1]),z,tg);v=1.35**((1-u)**3*(u>p/(p+q)))if False else 1;return Az if t<c-q else lmix(Az,B,ss(c-q,c+q,t))
     if kd=='light':
         xx=np.linspace(0,1,270,dtype='f4')[None];yy=np.linspace(0,1,480,dtype='f4')[:,None];s=xx*.8+yy*.2 if o['d']>0 else 1-xx*.8-yy*.2;pos=-.25+1.5*ss(0,1,u);m=np.clip((pos-s)/.42+.5,0,1);m=m*m*(3-2*m);m=cv2.resize(m,(W,H))[...,None];r=16*math.sin(math.pi*u);return lmix(bokeh(A,r),bokeh(B,r*.6),m)
     if kd=='hole':
@@ -115,7 +137,7 @@ def over_(k,f,t):
         if 11.8<=t<=14.1:
             import shots69 as Z;x,y,_=Z.proj((*Z.path(Z.K4,t),46),np.array([[Z.RP[0]-.07,Z.RP[1]+.13,Z.RP[2]-.11]]),W,H);return glow(f,poly(voice((-30,float(y[0])-150),(float(x[0]),float(y[0])),t,11.86,13.95)),MINT)
     if k=='h07' and 20.4<=t<=23.5:
-        import shots69 as Z;a,b=Z.T['h07'];u=(t-a)/(b-a);cam=(Z.mix((-.10,1.12,1.42),(.47,1.075,2.33),u**1.5*(1.6-.6*u)),Z.mix((.10,.92,2.8),(.52,1.050,2.83),Z.ss(0,.62,u)),44);x,y,_=Z.proj(cam,np.array([[.52,Z.RP[1]+.30,2.83-.12]]),W,H);return glow(f,poly(voice((-30,700),(float(x[0]),float(y[0])),t,20.62,23.1,.9,-120)),MINT)
+        import shots69 as Z;a,b=Z.T['h07'];u=(t-a)/(b-a);cam=(Z.mix((-.10,1.12,1.42),(.47,1.075,2.33),u**1.5*(1.6-.6*u)),Z.mix((.10,.92,2.8),(.52,1.050,2.83),Z.ss(0,.62,u)),44);x,y,_=Z.proj(cam,np.array([[.52-.115,Z.RP[1]+.30,2.83]]),W,H);return glow(f,poly(voice((-30,700),(float(x[0]),float(y[0])),t,20.62,23.1,.9,-120)),MINT)
     if k=='gA' and 23.7<=t<=26.2:
         import globeshots as G;P1,t1=G.P1,G.t1;d=(P1[:,1]*-1+.86)/1.72;on=23.95+1.35*d+.12*t1;l=np.zeros((H,W),np.uint8);q=gproj('gA',t,np.c_[P1[:,0],np.full(len(P1),.064),P1[:,1]]);r=np.random.default_rng(2)
         for i in range(len(P1)):
