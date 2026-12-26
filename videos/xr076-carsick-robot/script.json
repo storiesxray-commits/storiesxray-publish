@@ -1,0 +1,75 @@
+{
+ "lang": "en-us",
+ "tone": "awe",
+ "voice": "xr10",
+ "seed": 7601,
+ "sentences": [
+  [
+   "The car is driving itself. And you're about to throw up.",
+   0.45
+  ],
+  [
+   "You got in. You looked down at your phone. And a few minutes later, your stomach files a complaint.",
+   0.45
+  ],
+  [
+   "The car isn't broken. And neither are you.",
+   0.45
+  ],
+  [
+   "Your eyes are locked on a screen that isn't going anywhere. So they report: we're sitting still.",
+   0.45
+  ],
+  [
+   "But deep in each ear, you have three tiny loops filled with fluid. The car turns, and the fluid lags behind. So your ear reports: we're moving!",
+   0.5
+  ],
+  [
+   "Two reports. One brain. And they can't both be right.",
+   0.5
+  ],
+  [
+   "But wait. A driver feels the exact same turns. So why do drivers usually feel fine?",
+   0.5
+  ],
+  [
+   "This is Stories X-Ray, and here's what the driver has that you don't.",
+   0.45
+  ],
+  [
+   "The driver knows what's coming.",
+   0.55
+  ],
+  [
+   "Researchers put seventeen people in a closed cabin that slid back and forth. Same push. Same distance. But when they couldn't predict it, they felt sicker.",
+   0.5
+  ],
+  [
+   "And a car that drives itself turns the driver into one more passenger.",
+   0.5
+  ],
+  [
+   "Okay. But why your stomach? One famous idea: for your ancestors, when eyes and balance disagreed, it could mean poison. So the brain hits the emergency button. Empty the tank.",
+   0.5
+  ],
+  [
+   "Scientists still argue about that one.",
+   0.45
+  ],
+  [
+   "But the fix is wonderfully low tech. Look out the window. Now your eyes see the turn your ear can feel.",
+   0.5
+  ],
+  [
+   "The most advanced car on the road. And you still have to show your brain the horizon.",
+   0.45
+  ],
+  [
+   "[whispers] Relax. Nobody poisoned us.",
+   0.9
+  ]
+ ],
+ "max_gap": 0.35,
+ "max_pause": 0.45,
+ "tempo": 1.0
+}
