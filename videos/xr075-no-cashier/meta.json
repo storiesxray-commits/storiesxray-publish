@@ -10,7 +10,7 @@
   "youtube"
  ],
  "series": "X-Ray Everyday",
- "status": "hold",
+ "status": "ready",
  "title": "Nobody orders triple bacon out loud",
  "thumb_time": 0.0,
  "experiment": {
@@ -52,20 +52,21 @@
   "subject": "object",
   "why_this_form": "The question is what changes when a person disappears, so one counter stays locked and only the watcher is swapped; the burger is the instrument that shows the answer. Real eyes cannot be built, everything else is ours."
  },
- "description": "There's an order in your head and there's the one that comes out of your mouth. They're not always the same size.\n\nAt a fast food chain studied by the University of Hamburg, people who used the kiosk spent around 14 to 16 percent more than people at the counter. The screen suggests extras, so that's part of it. But a pizza study found something odder: compared with phone orders, double and triple bacon rose more than ten times as much as double and triple vegetables once people could order online. The authors think the missing person matters. They can't prove it's embarrassment, and we don't say they did.\n\nThen there's the line. In a Temple University study, people who imagined ordering at a kiosk with others waiting behind them felt more pressure and ordered less.\n\nNot every place shows this: one thesis on a single restaurant found that its kiosk sold less.\n\nThe burger, the phone, the receipts and the X-ray are ours, built one ingredient at a time. The barista and the woman with the menu are real people filmed by Coverr; they have nothing to do with the studies.\n\nSources:\nhttps://www.uni-hamburg.de/en/newsroom/forschung/2023/0816-fv-24-bwl-marketing.html\nhttps://doi.org/10.1287/mnsc.2014.2030\nhttps://www.fuqua.duke.edu/duke-fuqua-insights/mcdevitt-self-service\nhttps://phys.org/news/2024-04-food-kiosk-youre.html\nhttps://digital.library.unt.edu/ark:/67531/metadc1505242/\n\n#fastfood #psychology #burger #kiosk",
+ "description": "A screen never raises an eyebrow. That may be part of why you order more at a kiosk.\n\nAt a fast food chain studied by the University of Hamburg, people who used the kiosk spent around 14 to 16 percent more than people at the counter. The screen suggests extras, so that's part of it. But a pizza study found something odder: compared with phone orders, double and triple bacon rose more than ten times as much as double and triple vegetables once people could order online. The authors think the missing person matters. They can't prove it's embarrassment, and we don't say they did.\n\nThen there's the line. In a Temple University study, people who imagined ordering at a kiosk with others waiting behind them felt more pressure and ordered less.\n\nNot every place shows this: one thesis on a single restaurant found that its kiosk sold less.\n\nThe burger, the phone, the receipts and the X-ray are ours, built one ingredient at a time. The man at the counter and the woman are real people filmed by Coverr; they have nothing to do with the studies.\n\nSources:\nhttps://www.uni-hamburg.de/en/newsroom/forschung/2023/0816-fv-24-bwl-marketing.html\nhttps://doi.org/10.1287/mnsc.2014.2030\nhttps://www.fuqua.duke.edu/duke-fuqua-insights/mcdevitt-self-service\nhttps://phys.org/news/2024-04-food-kiosk-youre.html\nhttps://digital.library.unt.edu/ark:/67531/metadc1505242/\n\n#fastfood #psychology #burger #kiosk",
  "tags": [
+  "why you order more at a kiosk",
+  "do people spend more at kiosks",
   "fast food psychology",
   "self order kiosk",
-  "why you order more at a kiosk",
   "ordering anxiety",
   "triple bacon burger",
   "consumer psychology",
-  "kiosk vs cashier",
+  "ordering by phone vs online",
   "pizza study",
   "social pressure",
   "X-Ray Everyday"
  ],
- "pinned_comment": "What's the thing you only order when it's a screen? We won't judge. Well, the barista might.",
+ "pinned_comment": "What's the thing you only order when it's a screen? We won't judge. Well, the cashier might.",
  "caption_instagram": "Two orders live in your head: the one you want and the one you say 🍔\n\nWhich one made it to the counter last time?\n\n(The eyebrow falls at second 18.)\n\n#fastfood #foodpsychology #burgerlover",
  "human_angle": "Turns three separate studies into one experiment you can watch: the same counter and the same burger, and only the person looking changes.",
  "promise_check": "0:00 the order nobody says; 0:21 how much more people spend on the screen; 0:36 the bacon; 0:51 somebody has to hear you; 1:01 the witness; 1:09 what a line behind you does; 1:21 said out loud.",
@@ -170,9 +171,9 @@
   ],
   "protect": [
    60,
-   0,
+   400,
    1040,
-   1270
+   1640
   ],
   "circle": false,
   "rays": false,
@@ -180,7 +181,7 @@
   "glow": false,
   "font": "space-grotesk",
   "tilt": 0,
-  "text_y": 1450,
+  "text_y": 165,
   "band": 0,
   "lines": [
    {

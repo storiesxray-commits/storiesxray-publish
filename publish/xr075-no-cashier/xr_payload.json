@@ -1,0 +1,60 @@
+{
+  "content_id": "xr-075",
+  "repo_id": "xr075-no-cashier",
+  "sha256": "36cab98cca8a37af27542be8697d96dd1f3fcafc45ca9fd5bd07975679fc1105",
+  "file_size_bytes": 88843997,
+  "duration_seconds": 84.415,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 60.0,
+  "video_bit_rate": 8283310,
+  "faststart": true,
+  "title_youtube": "Nobody orders triple bacon out loud",
+  "description_youtube": "A screen never raises an eyebrow. That may be part of why you order more at a kiosk.\n\nAt a fast food chain studied by the University of Hamburg, people who used the kiosk spent around 14 to 16 percent more than people at the counter. The screen suggests extras, so that's part of it. But a pizza study found something odder: compared with phone orders, double and triple bacon rose more than ten times as much as double and triple vegetables once people could order online. The authors think the missing person matters. They can't prove it's embarrassment, and we don't say they did.\n\nThen there's the line. In a Temple University study, people who imagined ordering at a kiosk with others waiting behind them felt more pressure and ordered less.\n\nNot every place shows this: one thesis on a single restaurant found that its kiosk sold less.\n\nThe burger, the phone, the receipts and the X-ray are ours, built one ingredient at a time. The man at the counter and the woman are real people filmed by Coverr; they have nothing to do with the studies.\n\nSources:\nhttps://www.uni-hamburg.de/en/newsroom/forschung/2023/0816-fv-24-bwl-marketing.html\nhttps://doi.org/10.1287/mnsc.2014.2030\nhttps://www.fuqua.duke.edu/duke-fuqua-insights/mcdevitt-self-service\nhttps://phys.org/news/2024-04-food-kiosk-youre.html\nhttps://digital.library.unt.edu/ark:/67531/metadc1505242/\n\n#fastfood #psychology #burger #kiosk",
+  "caption_instagram": "Two orders live in your head: the one you want and the one you say 🍔\n\nWhich one made it to the counter last time?\n\n(The eyebrow falls at second 18.)\n\n#fastfood #foodpsychology #burgerlover",
+  "tags": [
+    "why you order more at a kiosk",
+    "do people spend more at kiosks",
+    "fast food psychology",
+    "self order kiosk",
+    "ordering anxiety",
+    "triple bacon burger",
+    "consumer psychology",
+    "ordering by phone vs online",
+    "pizza study",
+    "social pressure",
+    "X-Ray Everyday"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "University of Hamburg (2023), Gedenk, Widdecke and Otten: fast food customers spent 14 and 16 percent more at self-service kiosks than at the counter",
+      "url": "https://www.uni-hamburg.de/en/newsroom/forschung/2023/0816-fv-24-bwl-marketing.html"
+    },
+    {
+      "title": "Goldfarb, McDevitt, Samila and Silverman (2015), Management Science: online pizza orders against phone orders",
+      "url": "https://doi.org/10.1287/mnsc.2014.2030"
+    },
+    {
+      "title": "Duke Fuqua: summary of the pizza study by its co-author",
+      "url": "https://www.fuqua.duke.edu/duke-fuqua-insights/mcdevitt-self-service"
+    },
+    {
+      "title": "Lu and Lee (2024), Temple University: a line behind the kiosk, pressure and smaller orders",
+      "url": "https://phys.org/news/2024-04-food-kiosk-youre.html"
+    },
+    {
+      "title": "Torres (2019), University of North Texas thesis: a single restaurant where kiosks sold less",
+      "url": "https://digital.library.unt.edu/ark:/67531/metadc1505242/"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "22:31",
+  "checks_failed": []
+}
