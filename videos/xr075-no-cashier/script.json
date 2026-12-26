@@ -1,0 +1,24 @@
+{
+ "lang": "en-us", "tone": "comedy", "voice": "xr7", "seed": 7501,
+ "sentences": [
+  ["[conspiratorial] You'd NEVER say this order out loud.", 0.3],
+  ["But you'd tap it on a screen.", 0.55],
+  ["[storytelling] At the counter, you want the triple. Then a real person looks at you, and out comes this.", 0.35],
+  ["[nervous] Uh... just a small, thanks.", 0.55, "guy"],
+  ["Now swap that person for a screen. No face. No eyebrow. And the order starts to grow.", 0.6],
+  ["At one fast food chain, people who ordered on the screen spent about 14 percent more.", 0.55],
+  ["Part of that is the machine. It never forgets to ask, fries with that?", 0.55],
+  ["[curious] But look what happens with pizza. At one pizza place, people ordering online went for double and triple bacon way more than people on the phone.", 0.4],
+  ["[laughs] Double vegetables? Nowhere near that jump.", 0.5],
+  ["Even when they compared the same customers. The researchers' best guess? On the phone, somebody has to HEAR you say it.", 0.45],
+  ["[whispers] Triple bacon.", 0.7, "guy"],
+  ["This is Stories X-Ray, where we look inside your order.", 0.5],
+  ["So the screen may not make you hungrier. [whispers] It may just remove the witness.", 0.7],
+  ["Now put someone back. In another study, people imagined ordering on a screen with a line behind them. They felt the pressure. And they ordered less.", 0.55],
+  ["Same screen. Same menu. One stranger behind you.", 0.55],
+  ["But that stranger? Probably busy picking their own.", 0.5],
+  ["[proudly, loud] Okay! TRIPLE bacon!", 1.2, "guy"]
+ ],
+ "cast": {"guy": "xr8"},
+ "max_gap": 0.35, "max_pause": 0.45, "tempo": 1.0
+}
