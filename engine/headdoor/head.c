@@ -131,9 +131,14 @@ static void state(St*s,float t){memset(s,0,sizeof*s);s->t=t;
  float z=mix(z0,zE,kk);float fv=mix(mix(24.5f,25.5f,ss(0,1,t)),27.f,ss(1.4f,3.0f,t));fv+=9.f*sinf(M_PI*cl(k,0,1))*sinf(M_PI*cl(k,0,1));
  float in=ss(.05f,.42f,k);V c=v(mix(.62f,0,in)+sw,mix(6.45f,BC,in)+s->bob,z);V ta=v(mix(.02f,0,in)+sw*.4f,mix(6.32f,BC,in)+s->bob*.5f,z-mix(5.2f,5.f,in));if(in<1)ta=mixv(v(.0f+sw*.4f,6.30f+s->bob*.5f,1.0f),v(0,BC,z-6),in);
  s->cam=c;s->f=nrm(sub(ta,c));V up=v(.05f*sinf(M_PI*k)+sw*.6f,1,0);s->r=nrm(cross(s->f,up));s->u=cross(s->r,s->f);s->foc=1/tanf(fv*M_PI/180);}
+static void state2(St*s,float t){memset(s,0,sizeof*s);s->t=t;   // the way back: out of the hallway, out of her head, and the face shuts
+ float a;{float u=cl((t-.72f)/.98f,0,1);a=2.06f*(1-u*u*(1.9f-.9f*u));if(t>1.70f)a=.050f*fabsf(sinf((t-1.70f)*15.f))*expf(-(t-1.70f)*9.f);}s->ang=a;s->c=cosf(-a);s->s=sinf(-a);
+ float zE=ZC-HL+CHH/tanf(27.f*M_PI/180);float q=cl(t/1.75f,0,1);float k=1-ez(q);float z=mix(5.02f,zE,k)+.10f*ss(1.5f,2.5f,t);float fv=mix(25.2f,27.f,k)+7.f*powf(sinf(M_PI*k),2);float in=ss(.05f,.42f,k);
+ float nod=.012f*expf(-fmaxf(t-1.70f,0)*7)*sinf(fmaxf(t-1.70f,0)*20);V c=v(mix(.50f,0,in),mix(6.45f,BC,in)+nod,z);V ta=mixv(v(0,6.33f+nod,1.f),v(0,BC,z-6),in);
+ s->cam=c;s->f=nrm(sub(ta,c));V up=v(.04f*sinf(M_PI*k),1,0);s->r=nrm(cross(s->f,up));s->u=cross(s->r,s->f);s->foc=1/tanf(fv*M_PI/180);}
 static float*rd(const char*n,long c){float*p=malloc(c*4);FILE*f=fopen(n,"rb");if(!f){fprintf(stderr,"no %s\n",n);exit(1);}long r=fread(p,4,c,f);if(r!=c){fprintf(stderr,"short %s\n",n);exit(1);}fclose(f);return p;}
 int main(int c,char**a){int W=atoi(a[1]),HH=W*16/9;int spp=atoi(a[2]);const char*od=a[3];PW_=atoi(a[4]);PH_=PW_*16/9;G=rd("head.sdf",(long)NX*NY*NZ);BG=rd("bg.f32",(long)BW*BH*3);float*o=malloc((long)W*HH*12);char n[200];
- for(int ai=5;ai<c;ai++){int fr=atoi(a[ai]);sprintf(n,"plf/%04d.f32",fr);PL=rd(n,(long)PW_*PH_*3);St st[64];for(int i=0;i<spp;i++)state(st+i,(fr+((i+.5f)/spp-.5f)*.5f)/60.f);
+ for(int ai=5;ai<c;ai++){int fr=atoi(a[ai]);sprintf(n,"plf/%04d.f32",fr);PL=rd(n,(long)PW_*PH_*3);St st[64];for(int i=0;i<spp;i++){if(fr>=1000)state2(st+i,(fr-1000+((i+.5f)/spp-.5f)*.5f)/60.f);else state(st+i,(fr+((i+.5f)/spp-.5f)*.5f)/60.f);};
  #pragma omp parallel for schedule(dynamic,4)
  for(int y=0;y<HH;y++)for(int x=0;x<W;x++){V C={0,0,0};unsigned sd=hs(x*7919u^y*104729u^fr*15485863u);int w0=hs(x*31u+y*17u)%spp;for(int i=0;i<spp;i++){const St*s=st+(i*5+w0)%spp;float jx=fmodf(.5f+i*.7548777f,1),jy=fmodf(.5f+i*.5698403f,1);
    float px=((x+jx)*2/W-1)*W/(float)HH,py=1-(y+jy)*2/HH;V d=nrm(add(add(mul(s->r,px),mul(s->u,py)),mul(s->f,s->foc)));V k=shade(s->cam,d,s,inside(s->cam),0,&sd);float q=1/(1+.35f*fmaxf(k.x,fmaxf(k.y,k.z)));C=add(C,mul(k,q));}

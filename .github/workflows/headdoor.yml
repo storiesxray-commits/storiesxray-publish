@@ -6,6 +6,7 @@ on:
       parts: { required: true, type: string }
       of: { required: true, type: string }
       spp: { required: true, type: string, default: "12" }
+      frames: { required: true, type: string, default: "0:182", description: "0:182 the opening, 1000:1144 the way back" }
 permissions:
   contents: read
 jobs:
@@ -19,6 +20,7 @@ jobs:
     env:
       OF: ${{ inputs.of }}
       SPP: ${{ inputs.spp }}
+      FRAMES: ${{ inputs.frames }}
       PART: ${{ matrix.part }}
     steps:
       - uses: actions/checkout@v4
@@ -36,8 +38,8 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q numpy opencv-python-headless requests && sudo apt-get install -y -qq ffmpeg >/dev/null
       - name: Head and take
-        run: mkdir -p w/takes && (for i in 1 2 3; do python tools/coverr.py get woman-leaving-the-house-5furkonqu1 w/takes && break; sleep 20; done) && cd w && bash ../engine/headdoor/get.sh
+        run: mkdir -p w/takes && (for i in 1 2 3; do python tools/coverr.py get woman-leaving-the-house-5furkonqu1 w/takes && break; sleep 20; done) && sleep 3 && (for i in 1 2 3; do python tools/coverr.py get woman-leaving-house-with-suitcase-t1lrgumuga w/takes && break; sleep 20; done) && cd w && bash ../engine/headdoor/get.sh
       - name: Frames
-        run: cd w && python part.py "$PART" "$OF" "$SPP" ../videos/xr067-lock-check/film.py && ls out | wc -l
+        run: cd w && python part.py "$PART" "$OF" "$SPP" ../videos/xr067-lock-check/film.py "$FRAMES" && ls out | wc -l
       - uses: actions/upload-artifact@v4
         with: { name: "headdoor-${{ matrix.part }}", path: w/out, retention-days: 3, compression-level: 0 }
