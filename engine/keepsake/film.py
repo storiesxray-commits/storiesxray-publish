@@ -30,7 +30,7 @@ class R:
 _r={};PUSH=dict(d25=(78.35,79.75,1.30,(560,960)))
 def _lift(w):x=np.arange(256)/255.;return np.clip(255*(x*(1-w)+w*(1-(1-x)**2.0)*(1-.0*x)),0,255).astype(np.uint8)
 # the camera leans in when something happens (word or light), then drifts back: (time, how much, where on screen)
-LEAN=[(12.45,.20,(600,950)),(14.75,.12,(560,950)),(27.35,.13,(540,900)),(30.25,.13,(540,900)),(36.15,.11,(330,700)),(48.85,.11,(540,1000)),(52.6,.09,(540,900)),(81.98,.09,(540,900)),(86.5,.11,(620,560)),(92.0,.11,(540,860)),(99.2,.20,(560,1000)),(103.2,.10,(560,1000)),(104.6,.08,(520,900)),(106.12,.13,(560,1050)),(111.45,.10,(500,1000))]
+LEAN=[(12.45,.17,(90,950)),(15.62,.15,(200,950)),(27.35,.13,(540,900)),(30.25,.13,(540,900)),(36.15,.11,(330,700)),(48.85,.11,(540,1000)),(52.6,.09,(540,900)),(81.98,.09,(540,900)),(86.5,.11,(620,560)),(92.0,.11,(540,860)),(99.18,.23,(520,1050)),(103.22,.27,(420,1080)),(106.12,.13,(560,1050)),(111.45,.10,(500,1000))]
 def lean(f,t):
     for a,z,p in LEAN:
         q=ss(a-.10,a+.22,t)*(1-ss(a+.75,a+2.3,t))
@@ -38,9 +38,9 @@ def lean(f,t):
     return f
 # an old radio does not switch on: it catches, drops, catches
 GX,GY=np.meshgrid(np.arange(135,dtype='f4')*8,np.arange(240,dtype='f4')*8)
-def catch(f,t,c,a,b,g):
+def catch(f,t,c,a,b,g,wd=1.):
     if not a<=t<=b:return f
-    u=t-a;q=ss(0,.09,u)*(1-.75*ss(.13,.20,u)*(1-ss(.27,.35,u)))*(1-.45*ss(.55,.63,u)*(1-ss(.68,.76,u)))*(1-ss(b-.7,b,t));m=1+g*q*np.exp(-((GX-c[0])/560)**2-((GY-c[1])/620)**2);m=cv2.resize(np.stack([1+(m-1)*k for k in(.55,.85,1.)],-1).astype('f4'),(W,H));return np.clip(f*m,0,255).astype(np.uint8)
+    u=t-a;q=ss(0,.09,u)*(1-.75*ss(.13,.20,u)*(1-ss(.27,.35,u)))*(1-.45*ss(.55,.63,u)*(1-ss(.68,.76,u)))*(1-ss(b-.7,b,t));m=1+g*q*np.exp(-((GX-c[0])/560/wd)**2-((GY-c[1])/620/wd)**2);m=cv2.resize(np.stack([1+(m-1)*k for k in(.55,.85,1.)],-1).astype('f4'),(W,H));return np.clip(f*m,0,255).astype(np.uint8)
 def get(k,t):
     k=cl(k,t)
     if k not in _r:
@@ -51,8 +51,9 @@ def get(k,t):
     f=over_(k,f,t)
     if k=='sh' and t<60.6:f=cv2.LUT(f,_lift(1-ss(59.7,60.6,t)))
     if k=='r36' and t<109.3:f=cv2.convertScaleAbs(f,alpha=.66+.34*ss(108.4,109.3,t))   # the day comes up
-    if k=='s04' and 12.3<t<14.4:f=catch(f,t,(900,900),12.4,14.3,1.1)
-    if k=='s33' and 105.9<t<108.6:f=catch(f,t,(760,1050),106.05,108.6,.9)
+    if k=='s04' and 12.3<t<14.4:f=catch(f,t,(1000,800),12.4,14.35,2.0,1.7)
+    if k=='s04' and 15.6<t<17.2:f=catch(f,t,(1000,800),15.68,17.15,1.6,1.7)
+    if k=='s33' and 105.9<t<108.6:f=catch(f,t,(760,1000),106.05,108.6,1.3,1.6)
     if k=='s32' and 101.4<t<103:f=catch(f,t,(860,960),101.62,103.6,.35)
     f=lean(f,t)
     if over>0:f=zoom(f,(540,900),1+.05*over)      # past the end of a clip the camera keeps going
@@ -223,8 +224,8 @@ def look(f):
     """one lens and one print for everything: soft halation round the lights, the same blacks, the same whites"""
     s=cv2.resize(f,(270,480),interpolation=cv2.INTER_AREA);h=cv2.subtract(s,np.full_like(s,150));h=cv2.addWeighted(cv2.GaussianBlur(h,(0,0),5),.6,cv2.GaussianBlur(h,(0,0),16),.5,0);h=cv2.multiply(h,np.array([.45,.65,1.,0.]),scale=.42);return cv2.LUT(cv2.add(f,cv2.resize(h,(W,H))),_L)
 def strips(f,k,t):
-    if k=='gA':return strip(f,t,'MTWTFSS',[30.75+.22*i for i in range(7)],440,30.2,33.35,122)
-    if k=='gB':return strip(f,t,'JFMAMJ',[50.95+.26*i for i in range(6)],440,50.4,53.9,134)
+    if k=='gA':return strip(f,t,'MTWTFSS',[30.75+.22*i for i in range(7)],1390,30.2,33.35,122)
+    if k=='gB':return strip(f,t,'JFMAMJ',[50.95+.26*i for i in range(6)],1390,50.4,53.9,134)
     if k=='sh':return strip(f,t,'.'*20,[64.2+.105*i for i in range(20)],600,63.9,66.35,44)
     return f
 def frame(t):
