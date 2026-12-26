@@ -16,3 +16,6 @@
 - Medido: banco plano 24,7 %, nuestro 56,4 %, `director.py check` PASS, `dynamics.py` PASS, `xr3.py` solo falla la apertura.
 - Revisor independiente: 7,5 (gancho 6, claridad 6,5, tipografía 7). Apertura 5,5 contra el X-ray (7,5). Uniones: 4,25 y 19,55 puntúan 4; una película 6,5. Prueba a ciegas: cuenta el tema 9/10, pero s03 3, s07 2, s06/s08/s12 4; se perdió en 19,5 / 27,2 / 28,5 / 56.
 - Causa de fondo: en esta serie nadie llora a la vista; la pregunta del gancho vive solo en el subtítulo. Sin una toma real de llanto feliz (o un gancho que diga lo que se ve) no va a llegar a 9 en la apertura. Ver `hold_reason`.
+
+## RECLAMADO 26/12 16:12 (dueño dijo "Ok" en el chat): apertura nueva + arreglos de la ronda 4
+- En curso: imagen imposible propia para 0-3 s. No duplicar.
