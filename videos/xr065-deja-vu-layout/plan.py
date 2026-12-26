@@ -7,7 +7,8 @@ K = {}
 for l in """s01|augmented|You've been here before.|Sam looks around a hall he does not know; his own X-ray is already standing beside him, a moment ahead|unease|how could he have been here?
 s02|augmented|Except you haven't.|his double breaks up on 'haven't' and he is alone in the hall|contradiction|then why does it feel like it?
 s03|augmented|Wait. I KNOW this moment.|from behind in a tiled room, he snaps his head to the side on KNOW and the lines of the place light up around him|recognition|what did he recognise?
-s04|augmented|That's déjà vu. A brand-new place that feels old.|over his shoulder: a brand-new empty room; on 'feels old' the mint line leaves X-ray furniture on the bare floor|recognition|where does the old feeling come from?
+s04|augmented|That's déjà vu.|he steps into a brand-new empty room; we look over his shoulder|recognition|what does he feel here?
+s04b|augmented|A brand-new place that feels old.|closer, from his other side: on 'feels old' the mint line leaves X-ray furniture on the bare floor|recognition|where does the old feeling come from?
 s05|augmented|And I can tell what happens next!|head down; his X-ray raises its head first, he does the same a moment later; at the end only the double is left|thrill|can he really tell?
 s06|augmented|So scientists found a way to cause that feeling.|Sam in the dark while a floor, walls and five couches are built around him; when the room is complete his double steps out again; the place closes into the headset|curiosity|how?
 s08|real|With virtual reality.|a volunteer settles a headset over his eyes|curiosity|what will he see?
@@ -58,7 +59,7 @@ json.dump(t, open(f"{V}/treatment.json", "w"), indent=1, ensure_ascii=False)
 LC = "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)"
 F = [("looking-around-an-abandoned-house-t9oa6liehz", "a young man looks around a big empty hall", "s01, s02, s05, s06, s16, s20, s22 (Sam) and his X-ray in s06, s29a, s30, s39", "s01 8.85 s: face lit from behind, head turning, lips closed; s05 6.6 s: head down, then up; s22 4.7 s: he lowers his head", True, ["the print on his shirt is painted out, followed frame by frame", "graffiti pillar left out (the take is cut before 16 s)"]),
  ("walking-down-a-hallway-nu9hwi6ehn", "the same young man from behind in a tiled corridor", "s03, s32, s38 and, out of focus from behind, s04, s29a, s29, s30, s33, s35, s36", "s03: the snap of the head lands on KNOW; his back is always the same take, so he is who sees each place", True, ["marks on the tiles kept out of the crop where possible"]),
- ("empty-room-with-a-window-peegts0hp9", "a brand-new empty room, slow slide", "s04, s35, s36", "bare floor and corner visible the whole time, so the old furniture can stand on it", False, []),
+ ("empty-room-with-a-window-peegts0hp9", "a brand-new empty room, slow slide", "s04, s04b, s35, s36", "bare floor and corner visible the whole time, so the old furniture can stand on it", False, []),
  ("a-man-putting-a-vr-headset-on-ve43reixko", "a man puts on a VR headset", "s08", "the headset arrives over the eyes on 'reality'", False, []),
  ("a-man-using-a-vr-headset-7atatyzbyj", "the same man, the headset face on", "s08b, s10, s17a, s19a, s25", "the front glass is clean and faces us: it shows what he sees", False, ["the take is smaller than the frame; its dark edges are carried up and down out of focus"]),
  ("going-up-the-stairs-of6sztsion", "the same man climbing the stairs of the same building", "s23, s24", "each foot lands on a step we already see; he leaves the frame under the channel name", False, []),

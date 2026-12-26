@@ -31,8 +31,16 @@
    "score": null
   },
   {
-   "at": 10.43,
+   "at": 7.87,
    "from": "s04",
+   "to": "s04b",
+   "link": "same_scene",
+   "carries": "same room, same back, a step closer from his other side",
+   "score": null
+  },
+  {
+   "at": 10.43,
+   "from": "s04b",
    "to": "s05",
    "link": "thread",
    "carries": "the mint furniture becomes the mint edge of his double",

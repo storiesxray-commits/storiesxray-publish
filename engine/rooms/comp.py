@@ -18,7 +18,7 @@ def w(i,k,n=0):
     c=[s for q,s in TM[i][2] if q==k];assert c,(i,k,TM[i][2]);return c[n]
 S=lambda i:TM[i][0]-.12 if i else 0.
 c_=lambda i,k,n=0:w(i,k,n)-.10
-CUTS=[('s01',0),('s02',S(1)),('s03',S(2)),('s04',S(3)),('s05',S(4)),('s06',S(5)),('s08',S(7)),('s08b',c_(7,'people')),('s09',c_(7,'one')),('s10',S(8)),('s11',c_(8,'they')),('s12',S(9)),('s13',S(10)),('s14',S(11)),('s15',c_(11,'different')),('s16',S(12)),('s17a',S(13)),('s17',c_(13,'the')),('s18',c_(13,'but')),('s19a',S(14)),('s19',c_(14,'came')),('s20',S(15)),('s21',S(16)),('s22',c_(16,'the',2)),('s23',S(17)),('s24',S(18)),('s25',S(19)-.26),('s26',c_(19,'people')),('s27',c_(19,'then')),('s28',S(20)),('s29a',S(21)),('s29',c_(21,'about')),('s30',S(22)),('s31',S(23)),('s32',S(24)),('s33',S(25)),('s34',w(25,'have')+.03),('s35',S(26)),('s36',S(27)),('s37',c_(27,'this')),('s38',S(28)),('s39',c_(28,'ask',1))]
+CUTS=[('s01',0),('s02',S(1)),('s03',S(2)),('s04',S(3)),('s04b',c_(3,'a')),('s05',S(4)),('s06',S(5)),('s08',S(7)),('s08b',c_(7,'people')),('s09',c_(7,'one')),('s10',S(8)),('s11',c_(8,'they')),('s12',S(9)),('s13',S(10)),('s14',S(11)),('s15',c_(11,'different')),('s16',S(12)),('s17a',S(13)),('s17',c_(13,'the')),('s18',c_(13,'but')),('s19a',S(14)),('s19',c_(14,'came')),('s20',S(15)),('s21',S(16)),('s22',c_(16,'the',2)),('s23',S(17)),('s24',S(18)),('s25',S(19)-.26),('s26',c_(19,'people')),('s27',c_(19,'then')),('s28',S(20)),('s29a',S(21)),('s29',c_(21,'about')),('s30',S(22)),('s31',S(23)),('s32',S(24)),('s33',S(25)),('s34',w(25,'have')+.03),('s35',S(26)),('s36',S(27)),('s37',c_(27,'this')),('s38',S(28)),('s39',c_(28,'ask',1))]
 CUTS=[(a,round(b*30)/30) for a,b in CUTS];END=dict((a,CUTS[i+1][1] if i+1<len(CUTS) else TOTAL) for i,(a,b) in enumerate(CUTS));BEG=dict(CUTS)
 ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(min(max((x-a)/(b-a+1e-9),0),1))
 sys.path.insert(0,ROOT+'/engine/flesh');import smooth
@@ -157,12 +157,12 @@ def s03(t,D,e):
 def clear(f):
     """no light on the scribbles of the walls"""
     g=cv2.cvtColor(f,cv2.COLOR_BGR2GRAY);return 1-np.clip(cv2.GaussianBlur(cv2.dilate((g<72).astype('f4'),np.ones((31,31))),(0,0),9)*1.6,0,1)
-def s04(t,D,e):
-    """the old furniture arrives with the mint line"""
-    f=rf('s04',t*30).astype('f4');q=e(w(3,'feels'));import old;L=-40+2000*ss(q-.35,q+.25,t)
-    S_=lambda x:shoulder(x,'s32',t*27,-300,900,1.12,.95,6)
+def s04(t,D,e):return shoulder(rf('s04',t*30).astype('f4'),'s32',t*27,-300-420*(1-ss(-.1,.5,t)),900,1.12,.95,6)
+def s04b(t,D,e):
+    """closer, from his other side: the old furniture arrives with the mint line"""
+    f=rf('s04',(BEG['s04b']-BEG['s04']+t)*30).astype('f4');q=e(w(3,'feels'));import old;L=-40+2000*ss(q-.32,q+.16,t);S_=lambda x:shoulder(push(x,1.20+.02*t/D,20,1050),'s32',52+t*27,330,1010,1.12,.95,6)
     if L<=0:return S_(f)
-    m=(YY<L).astype('f4')[...,None];return S_(scanline(f*(1-.40*m)+ramp(old.layer(max(t,q+.5)))*m,L,1-ss(1900,1940,L)))
+    m=(YY<L).astype('f4')[...,None];return S_(scanline(f*(1-.46*m)+ramp(old.layer(max(t,q+.5)))*m,L,1-ss(1900,1940,L)))
 def A5(t,D,e):n=e(w(4,'next'));return scaleat(.97,40+185*ss(.2,max(n,1.2),t))
 def s05(t,D,e):
     """his double raises its head first; at the end only the double is left"""
@@ -342,7 +342,7 @@ def s24(t,D,e):
     """under the name of the channel the line goes down and leaves the place in bones; his double turns the corner first"""
     i=t*30;f=clean(rf('s24',i));L=-40+2000*ss(e(w(18,'where'))-.10,e(w(18,'where'))+.42,t);m=(YY<L).astype('f4')[...,None];g=f.astype('f4')*.62
     if L>-30:g=g*(1-.55*m)+lines(f,1.3)*clear(f)[...,None]*m
-    o=twin2('s24',i,17.8,[[.70+.05*t/D,0,-100],[0,.70+.05*t/D,-12]],1,True,g,.10,False);return scanline(o,L,1-ss(1880,1935,L)) if L>-30 else o
+    o=twin2('s24',i,17.8,[[.70+.05*t/D,0,-100],[0,.70+.05*t/D,-12]],1-ss(1.98,2.24,t),True,g,.10,False);return scanline(o,L,1-ss(1880,1935,L)) if L>-30 else o
 def s25(t,D,e):
     """what they tested: left or right? on the glass; then we go into the tour"""
     i=t*30;f=lift(rf('s25',i).astype('f4'));q=box('s25',i);v=np.zeros((400,740),'f4');T0=.18
@@ -425,12 +425,12 @@ def s34(t,D,e):
     """the bedroom's lines wait below; above, places he has been in come one by one; the third falls exactly on it, and is gone before he can see which it was"""
     import many;b_,cw=e(w(25,'before')),e(w(25,"can't"));R_=many.rooms();cam=((-.25,1.9,-3.9),(-.22,1.05,5),67);x=lambda k:X().xray(R_[k],cam,W,H,2,layers=12,fade=.012,pw=1.2,base=.10)
     if 'rx' not in _v:_v['rx']={k:x(k) for k in('bed','a','b')}
-    r=_v['rx'];sh=lambda v,s,dy,dx=0:cv2.warpAffine(v,np.float32([[s,0,540*(1-s)+dx],[0,s,960*(1-s)+dy]]),(W,H));u=ss(0,.55,t);M=sh(r['bed'],1-.20*u,330*u);T1=max(b_-.62,.95);v=M*(.75+.25*(1-u));dyT=-370
+    r=_v['rx'];sh=lambda v,s,dy,dx=0:cv2.warpAffine(v,np.float32([[s,0,540*(1-s)+dx],[0,s,960*(1-s)+dy]]),(W,H));u=ss(0,.55,t);M=sh(r['bed'],1-.20*u,400*u);T1=max(b_-.62,.95);v=M*(.75+.25*(1-u));dyT=-285
     for k,(a,z) in zip(('a','b'),((.30,(.30+T1)/2),((.30+T1)/2,T1))):
         o=ss(a,a+.14,t)*(1-ss(z-.06,z+.08,t));v=v+sh(r[k],.80,dyT-60*(1-ss(a,a+.25,t))+50*ss(z-.1,z+.1,t))*o*.62 if o>0 else v
     o=ss(T1,T1+.14,t);d=ss(b_-.18,b_+.28,t)**1.3;gone=ss(cw+.05,cw+.75,t);hit=math.exp(-max(t-b_-.28,0)*3.0)*(t>b_+.2)
     if o>0:
-        top=sh(r['bed'],.80,dyT*(1-d)+330*d-420*gone);n=np.clip((np.sin(YY*.13+np.sin(XX*.02)*3+t*3)*.5+.5)+1.05-gone*2.1,0,1);v=v+top*o*(1.05+.9*hit)*n
+        top=sh(r['bed'],.80,dyT*(1-d)+400*d-420*gone);n=np.clip((np.sin(YY*.13+np.sin(XX*.02)*3+t*3)*.5+.5)+1.05-gone*2.1,0,1);v=v+top*o*(1.05+.9*hit)*n
     img=DARK*.7+ramp(v+cv2.GaussianBlur(np.minimum(v,1.3),(0,0),9)*.6);k=ss(D-.35,D,t);return img*(1-.55*k)
 def room4(t,fade=0.):
     """the new empty room again, over his shoulder"""

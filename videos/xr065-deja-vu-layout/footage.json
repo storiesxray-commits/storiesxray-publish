@@ -41,7 +41,7 @@
    "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py: isPremium false, isAiGenerated false)",
    "downloaded": "2026-12-24",
    "shows": "a brand-new empty room, slow slide",
-   "used_for": "s04, s35, s36",
+   "used_for": "s04, s04b, s35, s36",
    "why_this_part": "bare floor and corner visible the whole time, so the old furniture can stand on it",
    "xray": false,
    "warnings": []

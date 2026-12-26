@@ -34,7 +34,7 @@ def ring(f=3400): t = t_(.5); return (np.sin(2 * np.pi * f * t) + .6 * np.sin(2 
 # hall: Sam and his double
 put(hall(3.0), 0, .022); put(thump(47, 1.1), 0, .10); put(step(), .0, .06); put(breath(.8), .02, .034); put(ring(1180), .02, .010); put(shimmer(1.6), 0, .008); put(step(), .62, .025); put(step(), 1.20, .24); put(np.flip(thump(47, 1.0)), .68, .10); put(breath(.5), 1.12, .10); put(thump(41, .9), 1.19, .98); put(step(), 1.75, .026); put(step(), 2.35, .024)
 put(air(3.2), c("s03"), .008); put(cloth(.35), wd(3, 3) - .1, .030); put(thump(64, .4), wd(3, 3), .07); [put(step(), c("s03") + .25 + .62 * k, .018) for k in range(2)]
-put(air(L_("s04")), c("s04"), .010); put(birds(L_("s04")), c("s04"), .0022); put(scan(.62), wd(4, 8) - .37, .024); put(shimmer(1.2), wd(4, 9) - .1, .003); put(glass(), wd(4, 9) + .1, .006)
+put(air(L_("s04") + L_("s04b")), c("s04"), .010); put(birds(L_("s04") + L_("s04b")), c("s04"), .0022); put(scan(.62), wd(4, 8) - .37, .024); put(shimmer(1.2), wd(4, 9) - .1, .003); put(glass(), wd(4, 9) + .1, .006)
 put(air(L_("s05"), .3), c("s05"), .009); put(breath(.7), c("s05") + .05, .026); put(sweep(300, 90, .5), _E["s05"] - .45, .012); put(cloth(.45), wd(5, 7), .022); put(step(), wd(5, 7) + .35, .022)
 put(np.flip(breath(.6)), wd(2, 3) - .05, .030); put(ring(1750), wd(3, 3) + .02, .010); put(shimmer(1.4), wd(3, 3), .004)   # the double breaks up; the place answers
 # a place being built; the headset

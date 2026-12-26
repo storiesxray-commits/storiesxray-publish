@@ -122,18 +122,34 @@
   {
    "id": "s04",
    "t0": 6.2,
-   "t1": 10.43,
-   "words": "That's déjà vu. A brand-new place that feels old.",
+   "t1": 7.87,
+   "words": "That's déjà vu.",
    "kind": "augmented",
-   "see": "over his shoulder: a brand-new empty room; on 'feels old' the mint line leaves X-ray furniture on the bare floor",
+   "see": "he steps into a brand-new empty room; we look over his shoulder",
    "sound": "see sound.py at 6.20 s",
    "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
    "transition": "straight cut on the first word",
    "search": "done: see footage.json",
    "fallback": "another part of the same take",
+   "role": "feeling",
+   "because": "his head snapped towards something: this is the place he is looking at, and it is empty",
+   "earns_place": "a truly empty new room and his real back: he has never been here"
+  },
+  {
+   "id": "s04b",
+   "t0": 7.87,
+   "t1": 10.44,
+   "words": "A brand-new place that feels old.",
+   "kind": "augmented",
+   "see": "closer, from his other side: on 'feels old' the mint line leaves X-ray furniture on the bare floor",
+   "sound": "see sound.py at 7.87 s",
+   "music": "open question in minor, almost empty before 'guessed', major from 'Next time'",
+   "transition": "straight cut on the first word",
+   "search": "done: see footage.json",
+   "fallback": "another part of the same take",
    "role": "opens_question",
-   "because": "he recognised something: over his shoulder, a place with nothing in it gets an old one laid on it",
-   "earns_place": "a truly empty new room, so the old furniture we draw is clearly not there"
+   "because": "the room is new and it still feels old: the mint line lays an old one on it",
+   "earns_place": "the same bare floor, so the old furniture we draw is clearly not there"
   },
   {
    "id": "s05",
@@ -836,7 +852,7 @@
   "why_it_explains": "déjà vu here is exactly that: the arrangement is recognised and the place is not; seeing two rooms share one skeleton is the explanation",
   "stages": [
    {
-    "shot": "s04",
+    "shot": "s04b",
     "state": "old furniture lines appear in an empty room, unexplained"
    },
    {
