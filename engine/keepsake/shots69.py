@@ -38,7 +38,7 @@ def face(F,k):
         x=_TX['a']*(1-k)+_TX['b']*k;x=(x*255+.5).astype(np.uint8);P[q]=type(P[q])(x);P.update();l[0]=k
     return F
 def faceon(sid,t):
-    if sid=='s04':return ss(8.35,8.95,t)*(1-ss(10.25,10.75,t))+.9*ss(12.85,13.35,t)*(1-ss(14.4,14.95,t))+ss(16.1,16.6,t)*(1-ss(16.95,17.3,t))
+    if sid=='s04':return ss(8.35,8.95,t)*(1-ss(10.25,10.75,t))+ss(16.1,16.6,t)*(1-ss(16.95,17.3,t))
     if sid in('s32','s32l'):return ss(101.75,102.35,t)
     if sid in('s33','s33l'):return ss(106.75,107.5,t)
     if sid=='s35':return ss(106.9,107.8,t)

@@ -100,15 +100,15 @@ def geo(k):
         yield o
 def SIL():
     s=cv2.GaussianBlur(cv2.imread('/tmp/w69/sil.png',0),(0,0),9).astype('f4')/255;y=np.arange(1920,dtype='f4')[:,None];x=np.arange(1080,dtype='f4')[None];S=lambda a,b,q:(lambda u:u*u*(3-2*u))(np.clip((q-a)/(b-a),0,1))
-    hw=520-22*S(1180,1500,y)-30*S(1500,1900,y)+9*np.sin(y/95);s=s*np.where(y>1050,np.clip((hw-abs(x-540))/16+.5,0,1),1);g=(28*S(1330,1520,y)+10*np.sin(y/60))*(y>1330);c=372+16*S(1300,1900,y);s=s*(1-np.clip((g-abs(abs(x-540)-c))/12,0,1)*.85);return cv2.GaussianBlur(s,(0,0),5)
+    hw=520-22*S(1180,1500,y)-30*S(1500,1900,y)+9*np.sin(y/95);s=s*np.where(y>1050,np.clip((hw-abs(x-540))/16+.5,0,1),1);g=(28*S(1330,1520,y)+10*np.sin(y/60))*(y>1330);c=372+16*S(1300,1900,y);s=s*(1-np.clip((g-abs(abs(x-540)-c))/12,0,1)*.0);return cv2.GaussianBlur(s,(0,0),9)
 def roomv(k):
     """three small experiments in the same room: he comes and the radio lights; he comes and it does not; nobody comes and it does"""
     a,b=Z.T[k];cf=GEO[k][0];B=Z._S.setdefault('jr',None) or Z.A('moon',((-.13,2.64,.6),));Z._S['jr']=B;FL=Z.Film(B);x=np.linspace(0,8,40000)[:,None].repeat(3,1);y=Z.tone(x,1.12)[:,0];inv=np.interp(np.arange(256)/255.,y,x[:,0]).astype('f4');sil=SIL()
     for i,(m,l) in enumerate(zip(geo(k),geo(k+'l'))):
         t=a+i/60;ts=t+4.15 if k=='s32' else t;P,_=FL.center(cf(t),W,H);px,py,pz=(P[...,q].astype('f4') for q in(0,1,2));D=(.55,1.45,-1.6);kk=(3.05-D[2])/np.maximum(pz-D[2],.05);X=D[0]+(px-D[0])*kk;Y=D[1]+(py-D[1])*kk;S_=lambda a,b,q:(lambda u:u*u*(3-2*u))(np.clip((q-a)/(b-a),0,1))
-        op=ss(103.02,103.42,ts)*(1-(ss(105.02,105.38,t) if k=='s33' else 0));xr=.62;xl=xr-1.35*op;lit=S_(xl-.03,xl+.03,X)*(1-S_(xr-.04,xr+.04,X))*(1-S_(1.98,2.06,Y))*(op>.004);wk=ss(103.2,105.15,ts);xc=.95-.86*wk;by=.012*math.sin((ts-103)*7)*(1-ss(104.9,105.3,ts));sc=640/.36
+        op=ss(103.02,103.42,ts)*(1-(ss(105.02,105.38,t) if k=='s33' else ss(102.2,102.78,t)));xr=.62;xl=xr-1.35*op;lit=S_(xl-.03,xl+.03,X)*(1-S_(xr-.04,xr+.04,X))*(1-S_(1.98,2.06,Y))*(op>.004);wk=ss(103.2,105.15,ts);xc=.95-.86*wk;by=.012*math.sin((ts-103)*7)*(1-ss(104.9,105.3,ts));sc=640/.36
         u=(X-xc)*sc+540;v=(1.70+by-Y)*sc+330;M=cv2.remap(sil,u.astype('f4'),np.minimum(v,1900).astype('f4'),1,borderMode=cv2.BORDER_CONSTANT);g=lit*(1-.90*M);g=np.where(pz>5e3,0,g);R_=Z.RP;dl=(abs(px-R_[0]-.112)<.089)&(abs(py-R_[1]-.186)<.052)&(pz<R_[2]-Z.world.RD/2+.02);g=np.where(dl,g*.22,g);g=cv2.GaussianBlur(g.astype('f4'),(0,0),1.6)[...,None]
-        L=ss(101.55,102.1,t) if k=='s32' else .9*ss(106.0,107.0,t);c=inv[m];c=c+c*g*np.array([.70,1.5,2.6],'f4')*2.0+inv[l]*L*1.05;yield (Z.tone(c,1.12)*255).astype(np.uint8)
+        L=ss(101.55,102.1,t)*(1-ss(102.45,102.8,t)) if k=='s32' else .9*ss(106.0,107.0,t);c=inv[m];c=c+c*g*np.array([.70,1.5,2.6],'f4')*2.0+inv[l]*L*1.05;yield (Z.tone(c,1.12)*255).astype(np.uint8)
 def visit():
     """morning: the door opens once more, he comes in, sits down and stays. Same light, same shadow as in the two visits"""
     k='s37';a,b=Z.T[k];cf=GEO[k][0];FL=Z.Film(Z.A('moon',((-.255,2.61,.6),(-.075,2.60,2.5))));x=np.linspace(0,8,40000)[:,None].repeat(3,1);y=Z.tone(x,1.12)[:,0];inv=np.interp(np.arange(256)/255.,y,x[:,0]).astype('f4');sil=SIL()

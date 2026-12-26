@@ -213,13 +213,13 @@
    "t1": 23.42,
    "words": "In one survey, caregivers described",
    "kind": "ours",
-   "see": "many voices come out of the family photos and go into the lamp of her room; the camera goes into its light",
+   "see": "the same dark wall: one photo after another lights up and its voice comes out as a line and falls",
    "role": "shows_cause",
    "because": "All those families want to know what it means, so somebody asked the people who care for them.",
    "bank_area": 0,
    "join": {
-    "link": "thread",
-    "carries": "voices leave the family photos and arrive at the lamp of her room"
+    "link": "same_scene",
+    "carries": "the same dark wall: now its families speak"
    },
    "sound": "cup set down, his breath",
    "music": "low string enters under 'scared'",
@@ -236,8 +236,8 @@
    "because": "The survey needs a face: one lamp for each person who became clear, and what came after.",
    "bank_area": 0,
    "join": {
-    "link": "through",
-    "carries": "into the lampshade, out of the first of the 124 lamps"
+    "link": "thread",
+    "carries": "the voices fall out of the wall, the camera tilts down with them and each one lands on its own lamp"
    },
    "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
    "music": "one held low piano note from 0.0",
@@ -291,7 +291,7 @@
    "t1": 42.8,
    "words": "That survey went out partly through hospices, where people are already dying.",
    "kind": "ours",
-   "see": "the same 124 dark lamps; the camera goes back and all round them there are thousands lit: the survey drew its circle on the one dark patch",
+   "see": "the same 124 dark lamps; the camera goes back and all round them there are thousands lit: the survey drew its circle on the one dark patch, the hospices",
    "role": "shows_cause",
    "because": "Why not necessarily? Because of where they asked: the circle fell on the lamps that were failing.",
    "bank_area": 0,
@@ -363,13 +363,13 @@
    "t1": 66.75,
    "words": "In another study, cameras recorded a woman naming her family in photos. It lasted five minutes. She lived 20 more months.",
    "kind": "ours",
-   "see": "one long look at a shelf: the photos light up one by one, go dark, and twenty months light up in a row while a band of sun crosses them",
+   "see": "one long look at a shelf: the photos light up one by one with the name she says, five minutes run down, they go dark, and twenty months light up in a row while a band of sun crosses them",
    "role": "shows_proof",
    "because": "Is there one case we can see? One woman, her photos, five minutes, twenty months.",
    "bank_area": 0.2,
    "join": {
-    "link": "match_motion",
-    "carries": "the sheets fly up and the camera goes with them, to her shelf"
+    "link": "match_shape",
+    "carries": "the page of the calendar becomes a framed photo of the same size, and the camera goes back to her shelf"
    },
    "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
    "music": "one held low piano note from 0.0",
@@ -498,8 +498,8 @@
    "earns_place": "A real man holding the phone too hard: hope and fear in one posture.",
    "bank_area": 0,
    "join": {
-    "link": "light",
-    "carries": "the current that jumped goes soft and comes back as the daughter's voice at his ear"
+    "link": "thread",
+    "carries": "the gold current runs out at the height of his phone and there it is his daughter's voice"
    },
    "sound": "daughter, softer, close; his breath",
    "music": "first piano note returns",
@@ -536,8 +536,8 @@
    "because": "If visits come before them, do they cause them? He comes again, and nothing happens.",
    "bank_area": 0.05,
    "join": {
-    "link": "light",
-    "carries": "the door closes and its light leaves the room from left to right; it opens again: the experiment once more"
+    "link": "same_scene",
+    "carries": "the door closes, the room is dark again; it opens once more"
    },
    "sound": "sleeve, one friendly far-off voice without words",
    "music": "small lift on 'visit'",
@@ -564,10 +564,10 @@
   {
    "id": "r36",
    "t0": 108.5,
-   "t1": 110.25,
+   "t1": 109.78,
    "words": "So tomorrow, he's going back.",
    "kind": "augmented",
-   "see": "sixty years later, the same profile: her golden voice of the opening reaches him at the window and he smiles",
+   "see": "sixty years later, the same profile: it is night at his window, the sun of the next day comes up on his face and he smiles",
    "role": "answers",
    "because": "It cannot be earned or forced, and he goes anyway.",
    "earns_place": "A real smile at a real morning: he has already decided.",
@@ -584,7 +584,7 @@
   },
   {
    "id": "s37",
-   "t0": 110.25,
+   "t0": 109.78,
    "t1": 113.5,
    "words": "Just to be with her.",
    "kind": "ours",
@@ -603,8 +603,8 @@
  ],
  "mix": {
   "real": 0.0,
-  "augmented": 20.2,
-  "ours": 79.8
+  "augmented": 19.8,
+  "ours": 80.2
  },
  "continuity": {
   "one_person": "Only the grey-cardigan man. He never lies down, is never X-rayed at the head and never sits in her chair.",
