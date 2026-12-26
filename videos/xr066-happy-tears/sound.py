@@ -20,8 +20,9 @@ def stop_(d=.5): t = t_(d); return np.sin(2 * np.pi * np.cumsum(260 * (1 - t / d
 def rew_(d=.75): t = t_(d); return bp(rng.standard_normal(len(t)), 900, 4200) * (.5 + .5 * np.sign(np.sin(2 * np.pi * np.cumsum(14 + 30 * t / d) / SR))) * env(d, .05, .1) + .25 * np.sin(2 * np.pi * np.cumsum(500 + 1700 * t / d) / SR) * env(d, .05, .1)
 def paper(): return bp(rng.standard_normal(int(SR * .05)), 1500, 6500) * np.exp(-t_(.05) * 70)
 put(room(2.9), 0, .010); put(cloth(.7), .02, .030); put(cloth(.5), 1.5, .018); put(airin(.5), 2.2, .010)
-put(stop_(.5), 2.9, .045); put(click(500, .04), 2.92, .030); put(rew_(.75), 3.5, .022)
-put(room(2.8), 4.25, .008); put(cloth(.4), 4.6, .014); put(garden(2.7), 7.0, .010); put(clink(), 7.6, .016); put(clink(), 8.7, .014); put(thump(150, .12), 9.0, .04); put(clink(), 10.2, .012); put(cloth(.4), 10.6, .014)
+put(stop_(.5), 2.5, .045); put(click(500, .04), 2.52, .030); put(rew_(.75), 3.5, .022)   # round 4: the pause lands at 2.5
+put(dusk(2.9), 4.25, .010); [put(paper(), 5.65 + 2.6 * (k / 17) ** 1.3 + .08 * rng.random(), .010 + .006 * rng.random(), pan=.5 * np.sin(k * 2.3)) for k in range(18)]   # round 4: our bed at night, the hearts land one by one
+put(garden(2.8), 6.95, .010); put(gold(1.8), 7.0, .012); put(clink(), 10.2, .012)   # the morning comes in through the window; put(cloth(.4), 10.6, .014)
 put(stop_(.4), 12.9, .030); put(scan(.9), 12.98, .026); put(gold(1.0), 14.05, .014); put(bluen(1.0), 15.1, .006); put(whoosh(1.5), 14.9, .018); put(gold(2.0), 16.15, .024)   # the scan falls, the camera goes in, both lights meet
 for k in range(7): put(drip(960 - 70 * (k % 5)), 17.0 + .27 * k, .013 + .004 * (k % 2), pan=.4 * np.sin(k * 2.3))
 put(whoosh(1.2), 17.9, .018)
@@ -35,6 +36,6 @@ for k in range(15): put(paper(), 41.8 + .12 * k, .016, pan=.5 * np.sin(k * 1.7))
 put(whoosh(.9), 43.5, .020, pan=-.3); [put(paper(), 44.0 + .8 * rng.random(), .016, pan=-.4) for k in range(34)]; put(gold(1.0), 44.5, .012); put(whoosh(.6), 45.45, .014, pan=-.6)
 put(stop_(.5), 49.25, .045); put(click(500, .04), 49.3, .040); put(whoosh(.8), 50.0, .014); put(stop_(.9), 50.45, .040)          # and time stops in the air
 put(whoosh(.9), 52.1, .020, pan=.3); [put(paper(), 52.6 + .8 * rng.random(), .016, pan=.4) for k in range(34)]; put(gold(1.4), 53.2, .016)
-put(room(3.2), 55.4, .008); put(clink(), 56.0, .010); put(room(4.4), 58.8, .008); put(cloth(.7), 59.2, .018); put(gold(2.4), 59.9, .014); put(cloth(.5), 61.6, .014)
+put(room(3.2), 55.4, .008); put(clink(), 56.0, .010); put(room(4.4), 58.8, .008); put(gold(2.4), 59.9, .014); put(whoosh(1.1), 61.6, .014); [put(paper(), 61.6 + 1.3 * rng.random(), .010 + .006 * rng.random(), pan=.5 * np.sin(k * 1.3)) for k in range(26)]   # round 4: back on the bed, the hearts let go and hang
 put(stop_(.6), 63.38, .045); put(click(500, .04), 63.4, .030)
 put(click(640, .04), 65.55, .035); put(room(2.2), 65.6, .010); put(cloth(.8), 65.7, .026); put(gold(2.0), 65.6, .020); [put(paper(), 66.2 + 1.2 * rng.random(), .012, pan=.5 * np.sin(k)) for k in range(14)]

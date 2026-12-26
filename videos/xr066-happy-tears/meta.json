@@ -11,36 +11,36 @@
   "series": "X-Ray Everyday",
   "status": "hold",
   "hold_reason": "IN PRODUCTION 25/12 22:45 Cordoba by the 22:37 scheduled run: V3 (PLAN_V3.md) bring plain bank to <=26 % with our animation, then opening test, joins, treatment, footage, xr3, qa, review. Others: take another video.",
-  "title": "happy tears might mean one word: stay",
-  "thumb_time": 71.0,
+  "title": "Best morning of her life. So why is she crying?",
+  "thumb_time": 1.2,
   "experiment": {
     "engine": "hyperframes",
-    "engine_note": "Real licensed footage (Coverr, and one Mixkit clip at the start) with light and X-ray inside the people, plus two own ray-traced worlds: a light table with glass marbles (engine/lighttable) and a drop with a living hug inside (engine/drop)",
+    "engine_note": "One Coverr series (same mother, daughter and bedroom) with our X-ray in her face, plus our ray-traced bed (engine/bed) where the night, the experiment and the ending happen; X-ray of the head with engine/head",
     "universe": "X-Ray Everyday",
     "format": "lab",
     "lab_id": "H27",
     "topic_type": "emotion-family",
     "duration_bucket": "long",
-    "duration_s": 101.73,
+    "duration_s": 67.86,
     "duration_note": "Owner 24/12: up to 2 minutes when the explanation needs it",
     "x01": "none",
-    "hook_type": "emotional_inversion_over_a_hug",
-    "technique": "Gold light means joy and one blue thread means sadness, the same in every shot; 73 and 74 glass marbles act out the study with its exact counts; a drop that nearly falls stays",
+    "hook_type": "emotional_inversion_paused",
+    "technique": "Tears as a pause button: the film pauses, rewinds and plays; the paper hearts of the daughter's poster land on the bed at night, vote with the real counts (68 of 73, 67 of 74) and finally hang in the air",
     "loop": true,
     "cta": "none",
     "voice": "xr1",
     "tone": "story",
     "voices": [
       "xr1",
-      "xr7"
+      "xr9"
     ],
     "multi_voice": true,
     "voice_tempo": 1.0,
-    "opening": "sobbing_face_under_best_day",
-    "ending": "drift_into_the_drop_that_stays",
-    "brand_line": "This is Stories X-Ray, where we look inside the moment.",
+    "opening": "laughing_crying_face_under_balloons_paused_on_the_question",
+    "ending": "pause_over_the_hug_then_play",
+    "brand_line": "This is Stories X-Ray. Let's look inside.",
     "brand_line_family": "misterio",
-    "brand_position": "pre_payoff",
+    "brand_position": "mid",
     "caption_look": {
       "line": "rise",
       "key": "ink",
@@ -51,9 +51,9 @@
     },
     "footage": true,
     "subject": "social",
-    "why_this_form": "The feeling is in real hugs; what cannot be filmed (what a whole group chose, a moment that refuses to end) is made of glass and light"
+    "why_this_form": "One family, one bedroom; what cannot be filmed happens on her own bed with her daughter's paper hearts"
   },
-  "description": "Happy tears can look exactly like sad ones, which is why someone always asks if you're okay.\n\nWhen people think back to a happy cry, they say they felt really happy and barely sad. So two psychologists tried something with photos of tennis wins. Tell people the player wanted to keep going and they point at the one roaring. Tell them he wanted to stop for a second and they point at the one about to cry.\n\nNot everyone agrees, by the way. Some researchers think there's a bit of missing-you in there too.\n\nThe hugs, the phone call and the tennis player are real clips from Coverr, and the face at the start is from Mixkit. We built the marble table, the drops and the light inside people for this video.\n\nSources:\nhttps://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf\nhttps://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning\nhttps://www.psychologicalscience.org/journals/psychological-science/0956797614561044/\n\n#happytears #emotions #psychology #family",
+  "description": "Two photos of the same tennis player after big wins: one roaring, one that looks sad. Psychologists Oriana Aragón and John Bargh told one group he wanted to keep going, and 93% picked the roar. They told another group he wanted to pause and stay still, and 91% picked the sad-looking face.\n\nThat's a hint about happy tears, not proof. Happy and sad tears come from the same little gland above each eye, so they look alike. What they mean may be different.\n\nMom, daughter and the bedroom are real clips from Coverr. The bed, the paper hearts and the X-ray are ours.",
   "tags": [
     "happy tears",
     "why do we cry when we are happy",
@@ -66,10 +66,10 @@
     "X-Ray Everyday",
     "why do I cry at reunions"
   ],
-  "pinned_comment": "What's the last good thing that made you cry?",
-  "caption_instagram": "Finish this one: “I wasn’t sad, but I cried when…”\n\nAirports count. So do songs, other people’s weddings and dogs waiting by the door.\n\nPeople who look back at a happy cry say they barely felt sad at all. The face just looks that way. Maybe it means “hold on, let me stay in this for a second.”\n\nWhat was yours? 🥲\n\n#happytears #emotions #psychology",
-  "human_angle": "It drops the popular claim that happy tears calm you down (the data behind it was about squeezing cute babies, not crying) and tells the experiment that actually compared yelling with crying, then admits that scientists still disagree about the sadness inside.",
-  "promise_check": "0:00 best day, why are you crying; 0:42-1:07 the photo experiment, both groups, 93% and 91%; 1:09 the tears may say wait, let me stay here; 1:38 they might just want the moment to stay.",
+  "pinned_comment": "Honestly, I think crying at a wedding is the most normal thing a person can do. Disagree?",
+  "caption_instagram": "Before you watch: two photos of the same tennis player. One roaring. One looking sad.\n\nPeople were told he wanted to pause and stay in the moment. Which photo do you think 91% picked?\n\nGuess first, then check the video 👀\n\n#happytears #psychology #emotions",
+  "human_angle": "It skips the usual 'crying releases stress' line and shows the actual experiment: the same tears may say 'pause, let me stay here' instead of 'I'm sad', told on one mother's bed with her daughter's paper hearts as the voters.",
+  "promise_check": "0:00 best morning, why is she crying; 0:13 same gland for happy and sad tears; 0:27-0:55 the photo experiment, both groups, 93% and 91%; 0:59 maybe happy tears say pause, not I'm sad.",
   "sources": [
     {
       "title": "Aragón & Bargh (2017), Cognition and Emotion: happy people who yell are read as wanting to go, happy people who cry as wanting to pause (68 of 73 and 67 of 74 matched the photo)",
@@ -82,9 +82,13 @@
     {
       "title": "Aragón et al. (2015), Psychological Science: intense joy often shows up as expressions we keep for negative feelings",
       "url": "https://www.psychologicalscience.org/journals/psychological-science/0956797614561044/"
+    },
+    {
+      "title": "StatPearls (NCBI Bookshelf): Anatomy, Head and Neck, Eye Lacrimal Gland, above and outside each eye",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532914/"
     }
   ],
-  "sensitive_review": "Everyday emotion, no diagnosis and no advice: 'may' and 'might' are kept in the voice. The people filmed are never said to have a problem; the opening face is used as an example of what a cry looks like, light only retouched (a lens reflection removed). No tear was added to anyone's face. The real players of the study are not named or shown: the two photos are anonymous silhouettes.",
+  "sensitive_review": "Everyday emotion, no diagnosis and no advice; 'maybe' is kept in the voice. No tear was added to anyone's face: tears exist only inside our X-ray. The real players of the study are not named or shown: the two photos are anonymous silhouettes.",
   "qa_words_ok": [
     "acmelab",
     "aragon",
@@ -96,10 +100,10 @@
     "yale"
   ],
   "writing": {
-    "title_form": "minúscula",
-    "desc_form": "(d) explicación charlada",
-    "desc_len": "media",
-    "pinned_type": "pregunta"
+    "title_form": "pregunta",
+    "desc_form": "(b) el experimento primero",
+    "desc_len": "corta",
+    "pinned_type": "opinión"
   },
   "brand": {
     "score": 94,
@@ -107,9 +111,9 @@
     "narrator": "xr1",
     "voices": {
       "narrator": "xr1",
-      "mia": "xr7"
+      "mom": "xr9"
     },
-    "palette": "red sweater and warm lamps, dusk blue behind Mia, black glass with cold white light, gold inside, mint line",
+    "palette": "warm bedroom, red sweater and red paper hearts, striped white linen, blue moonlight, mint line",
     "score_detail": {
       "novelty": 4
     }
@@ -148,7 +152,7 @@
     ]
   },
   "thumbnail": {
-    "time": 0.75,
+    "time": 1.2,
     "zoom": 1.0,
     "focus": [
       0.5,
@@ -170,7 +174,7 @@
     "band": 0,
     "lines": [
       {
-        "text": "NOT SAD"
+        "text": "WHY CRY?"
       }
     ],
     "variants": [
@@ -195,10 +199,10 @@
     "pick": 0,
     "saturation": 1.08,
     "contrast": 1.06,
-    "design_note": "Element: the real sobbing face of the opening under two words that deny it"
+    "design_note": "Element: her real laughing-crying face under heart balloons, two words that ask the question"
   },
   "brand_sting": {
-    "at": 57.78,
-    "dur": 4.45
+    "at": 23.95,
+    "dur": 3.25
   }
 }
