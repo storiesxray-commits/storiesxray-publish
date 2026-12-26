@@ -1,0 +1,82 @@
+{
+ "licence_check": "26/12/2026: every clip read with tools/coverr.py before download: real footage, not AI, not premium. Coverr licence: free for commercial use (https://coverr.co/license).",
+ "mix": {
+  "real": 0.0,
+  "augmented": 39.1,
+  "ours": 60.9
+ },
+ "clips": [
+  {
+   "name": "barista-airpot",
+   "page": "https://coverr.co/videos/barista-uses-airpot-coffee-dispenser-4akbn4wsk5",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-26",
+   "shows": "a tattooed barista in a white T-shirt pours coffee looking down, serious",
+   "used_for": "s01 s01b s03a s03b s03c s04a s10 s11 s15",
+   "why_this_part": "his eyes point exactly where our burger stands",
+   "xray": true,
+   "warnings": []
+  },
+  {
+   "name": "woman-menu",
+   "page": "https://coverr.co/videos/woman-reading-a-menu-pouhljdjqq",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-26",
+   "shows": "a woman in profile reading a restaurant menu",
+   "used_for": "s13 s14",
+   "why_this_part": "eyes down on the page, lips moving: busy choosing",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "barista-gives-coffee",
+   "page": "https://coverr.co/videos/barista-gives-coffee-to-a-customer-o0v2li1o0w",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-26",
+   "shows": "the same cafe, shelves and grinder; only its last frame, blurred, as the empty room",
+   "used_for": "background of the kiosk shots",
+   "why_this_part": "no people in it",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "shadow-1",
+   "page": "https://coverr.co/videos/a-young-man-goes-to-a-cafe-to-work-y3q0zoek0j",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-26",
+   "shows": "a man standing with a cup",
+   "used_for": "s12, only his outline as a dark figure with drawn eyes",
+   "why_this_part": "a real way of standing",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "shadow-2",
+   "page": "https://coverr.co/videos/barista-sprays-cleaning-liquid-on-a-big-wooden-table-tloeqskayr",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-26",
+   "shows": "a man standing",
+   "used_for": "s12, only his outline as a dark figure with drawn eyes",
+   "why_this_part": "a real way of standing",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "shadow-3",
+   "page": "https://coverr.co/videos/woman-carrying-boots-to-the-cashier-2cbo9cmnjn",
+   "author": "Coverr",
+   "license": "Coverr free licence (commercial use)",
+   "downloaded": "2026-12-26",
+   "shows": "a woman standing",
+   "used_for": "s12, only her outline as a dark figure with drawn eyes",
+   "why_this_part": "a real way of standing",
+   "xray": false,
+   "warnings": []
+  }
+ ]
+}

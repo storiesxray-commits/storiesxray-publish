@@ -1,0 +1,176 @@
+{
+ "sha256": "36cab98cca8a37af27542be8697d96dd1f3fcafc45ca9fd5bd07975679fc1105",
+ "spine": {
+  "person": "the barista (skeleton and real)",
+  "place": "the same marble counter",
+  "series": "Coverr, one take of the barista",
+  "share": 0.8
+ },
+ "joins": [
+  {
+   "at": 1.98,
+   "from": "",
+   "to": "",
+   "link": "same_scene",
+   "carries": "skeleton, burger, sign and push-in all continue",
+   "score": 10
+  },
+  {
+   "at": 3.05,
+   "from": "",
+   "to": "",
+   "link": "match_shape",
+   "carries": "the burger and the counter hold place and size while the cashier becomes a kiosk",
+   "score": 9
+  },
+  {
+   "at": 4.98,
+   "from": "",
+   "to": "",
+   "link": "same_scene",
+   "carries": "counter line and return to the cashier; the solid burger is replaced by outlines",
+   "score": 5.5
+  },
+  {
+   "at": 7.32,
+   "from": "",
+   "to": "",
+   "link": "same_scene",
+   "carries": "skeleton, ghost burger and camera continue",
+   "score": 10
+  },
+  {
+   "at": 9.28,
+   "from": "",
+   "to": "",
+   "link": "same_scene",
+   "carries": "man, brow stroke and ghost burger continue",
+   "score": 10
+  },
+  {
+   "at": 14.62,
+   "from": "",
+   "to": "",
+   "link": "same_scene",
+   "carries": "small burger, ghost and man continue into the wipe",
+   "score": 10
+  },
+  {
+   "at": 17.05,
+   "from": "",
+   "to": "",
+   "link": "same_scene",
+   "carries": "kiosk and small burger continue",
+   "score": 10
+  },
+  {
+   "at": 19.08,
+   "from": "",
+   "to": "",
+   "link": "same_scene",
+   "carries": "kiosk, burger and camera hold; the screen switches on",
+   "score": 8.5
+  },
+  {
+   "at": 21.42,
+   "from": "",
+   "to": "",
+   "link": "through",
+   "carries": "one lateral move along the same counter",
+   "score": 9.5
+  },
+  {
+   "at": 27.36,
+   "from": "",
+   "to": "",
+   "link": "through",
+   "carries": "the camera travels back along the counter",
+   "score": 9.5
+  },
+  {
+   "at": 32.36,
+   "from": "",
+   "to": "",
+   "link": "through",
+   "carries": "the counter slides past the fries and the pizzas enter in the same move",
+   "score": 9.5
+  },
+  {
+   "at": 41.42,
+   "from": "",
+   "to": "",
+   "link": "thread",
+   "carries": "same counter, bacon continues as the subject",
+   "score": 7
+  },
+  {
+   "at": 44.9,
+   "from": "",
+   "to": "",
+   "link": "through",
+   "carries": "bacon and peppers slide off while the receipts drop in",
+   "score": 9
+  },
+  {
+   "at": 47.62,
+   "from": "",
+   "to": "",
+   "link": "match_shape",
+   "carries": "the yellow handset stays in position and size while the background changes",
+   "score": 9
+  },
+  {
+   "at": 52.76,
+   "from": "",
+   "to": "",
+   "link": "same_scene",
+   "carries": "skeleton and handset continue",
+   "score": 10
+  },
+  {
+   "at": 54.12,
+   "from": "",
+   "to": "",
+   "link": "match_shape",
+   "carries": "three bacon strips keep their place and land on the burger",
+   "score": 6
+  },
+  {
+   "at": 63.2,
+   "from": "",
+   "to": "",
+   "link": "through",
+   "carries": "the lateral move carries the burger into the mirror view",
+   "score": 8
+  },
+  {
+   "at": 72.74,
+   "from": "",
+   "to": "",
+   "link": "through",
+   "carries": "the slide out ends on the kiosk with the small burger",
+   "score": 9
+  },
+  {
+   "at": 76.92,
+   "from": "",
+   "to": "",
+   "link": "through",
+   "carries": "the push into the kiosk lands on the same profile in the same place",
+   "score": 9.5
+  },
+  {
+   "at": 80.7,
+   "from": "",
+   "to": "",
+   "link": "match_shape",
+   "carries": "a ghost burger survives and becomes real",
+   "score": 6.5
+  }
+ ],
+ "one_film": {
+  "score": 8.5,
+  "by": "independent agent, exported file, 26/12/2026",
+  "note": "One counter, one burger that grows and shrinks, one kiosk and one X-ray wipe from start to end; the brand card and the photoreal woman weaken it"
+ }
+}

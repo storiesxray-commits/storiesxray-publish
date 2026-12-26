@@ -1,0 +1,164 @@
+{
+ "sha256": "36cab98cca8a37af27542be8697d96dd1f3fcafc45ca9fd5bd07975679fc1105",
+ "viewer": "independent agent on the exported file, nothing read before (26/12/2026)",
+ "told_back": "When you order from a real person, you shrink your order because their look makes you feel judged: you want the triple burger and end up asking for a small. Swap the person for a touchscreen and the order grows; at one fast food chain, people who ordered on the screen spent 14% more. Part of that is the machine always asking about upsells. But at a pizza place, online customers also went for double and triple bacon far more than phone customers, much more than for vegetables, and it held for the same customers. The researchers' guess is that on the phone you have to say it out loud, so the screen may not make you hungrier, it just removes the witness. In another study, people who imagined a line behind them felt pressure and ordered less.",
+ "got_lost_at": [
+  5.2,
+  43.2
+ ],
+ "would_swipe_at": {
+  "second": 54.5,
+  "why": "the logo card arrives just after the answer and feels like the end"
+ },
+ "first_3s": {
+  "sees": "A glowing teal X-ray skeleton with real bulging eyeballs behind a counter, next to a huge triple bacon cheeseburger floating apart in layers; it slams shut, the eyes pop out and the jaw drops",
+  "never_seen_because": "A living X-ray person with wet, real-looking eyeballs reacting to a full-colour burger hanging in the air in separate layers",
+  "score": 8
+ },
+ "after_the_end": {
+  "learned": "People order more, and more shamefully, on a screen because nobody is watching; it shows in bacon far more than in vegetables, even for the same customers",
+  "knew_it_before": false,
+  "would_tell_a_friend": "You know why you order more on those McDonald's screens? It's not that you're hungrier, it's that nobody hears you say triple bacon.",
+  "image_that_stays": "The three black silhouettes with cartoon eyes and raised eyebrows staring at the burger while its layers fly off",
+  "score": 8
+ },
+ "looks_like_stock": [
+  8.5,
+  10.0,
+  12.0,
+  49.0,
+  60.9,
+  74.5,
+  77.5,
+  81.0
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "sees": "X-ray skeleton with real eyes, exploded triple burger slams together, eyes pop, jaw drops",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s01b",
+   "sees": "Same skeleton, burger closed, gaping mouth on 'order out loud'",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "s02",
+   "sees": "Kiosk listing patty, cheese, bacon, onion while ADD is tapped beside the burger",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "s03a",
+   "sees": "Ghost X-ray burger assembling layer by layer in front of the skeleton: the wished-for order",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "s03b",
+   "sees": "A scan line turns the skeleton into a tattooed man; mint eyebrow on 'looks at you', but he looks down and to the side",
+   "explains": 5,
+   "belongs": true
+  },
+  {
+   "id": "s03c",
+   "sees": "Ghost burger is crushed into a plain cheeseburger, which shrinks twice on 'just a small, thanks'",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "s04a",
+   "sees": "Scan line wipes the man away and leaves a blank kiosk",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "s04b",
+   "sees": "Dashed face appears on the screen and vanishes; the last eyebrow falls off",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "s04c",
+   "sees": "Tap by tap the list grows and the layers fly in until the burger is a tower",
+   "explains": 10,
+   "belongs": true
+  },
+  {
+   "id": "s05",
+   "sees": "Two receipts, $10.00 and $10.00; the screen one grows an Extras line to $11.40, +14%",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "s06",
+   "sees": "Kiosk pops up four offers and fries land on the counter",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "s07",
+   "sees": "Yellow phone and order screen over two pizzas; the online one is buried in bacon",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "s08",
+   "sees": "Tall bacon stack against two pepper rings, '10x+ the veggie jump'",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "s09a",
+   "sees": "Two tickets for customer No. 27, 1 strip by phone and 3 online, numbers circled",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "s09b",
+   "sees": "Giant yellow handset over the dimmed man, then bacon travels through the see-through handset in front of the skeleton",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "s10",
+   "sees": "Skeleton with popped eyes, solid yellow phone, three strips come out on 'Triple bacon'",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s11",
+   "sees": "Logo over a blurred burger, then the kiosk is X-rayed: skeleton, then the cashier, who fades on 'witness'",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s12",
+   "sees": "Dark screen with the burger; three black silhouettes with cartoon eyes, eyebrows go up, the burger loses its layers",
+   "explains": 10,
+   "belongs": true
+  },
+  {
+   "id": "s13",
+   "sees": "Kiosk with Burger + Cheese; a woman's profile appears inside the screen like a reflection",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "s14",
+   "sees": "Close profile of the woman while a ghost triple burger assembles in front of her face",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s15",
+   "sees": "The man with the small burger; layers fly in, X-ray wipe, skeleton and triple; the last frame matches the first",
+   "explains": 7,
+   "belongs": true
+  }
+ ],
+ "tells_the_topic": 9
+}

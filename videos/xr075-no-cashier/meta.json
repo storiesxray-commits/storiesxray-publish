@@ -1,1 +1,212 @@
-{"title":"Nobody orders triple bacon out loud","status":"hold","render_style":"hyperframes"}
+{
+ "social_cover_shift": 0,
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "status": "hold",
+ "title": "Nobody orders triple bacon out loud",
+ "thumb_time": 0.0,
+ "experiment": {
+  "engine": "hyperframes",
+  "engine_note": "Our own food and props, path-traced layer by layer (engine/diner), stacked and animated in the browser over real cafe takes (Coverr)",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
+  "topic_type": "everyday-choice",
+  "duration_bucket": "long",
+  "duration_s": 84.394,
+  "x01": "none",
+  "hook_type": "order_under_a_stare",
+  "technique": "stare-driven burger gauge, locked counter",
+  "loop": true,
+  "cta": "none",
+  "voice": "xr7",
+  "tone": "comedy",
+  "voices": [
+   "xr7",
+   "xr8"
+  ],
+  "multi_voice": true,
+  "voices_why": "The topic is what a person dares to say: the customer has to say it, first small, then whispered, then proudly.",
+  "voice_tempo": 1.0,
+  "opening": "burger_floats_apart_before_his_eyes",
+  "ending": "same_tower_said_out_loud",
+  "brand_line": "This is Stories X-Ray, where we look inside your order.",
+  "brand_line_family": "object",
+  "brand_position": "pre_payoff",
+  "caption_look": {
+   "line": "rise",
+   "key": "settle",
+   "key2": "sweep",
+   "big": "slam",
+   "num": "growcount",
+   "exit": "blur"
+  },
+  "footage": true,
+  "subject": "object",
+  "why_this_form": "The question is what changes when a person disappears, so one counter stays locked and only the watcher is swapped; the burger is the instrument that shows the answer. Real eyes cannot be built, everything else is ours."
+ },
+ "description": "There's an order in your head and there's the one that comes out of your mouth. They're not always the same size.\n\nAt a fast food chain studied by the University of Hamburg, people who used the kiosk spent around 14 to 16 percent more than people at the counter. The screen suggests extras, so that's part of it. But a pizza study found something odder: compared with phone orders, double and triple bacon rose more than ten times as much as double and triple vegetables once people could order online. The authors think the missing person matters. They can't prove it's embarrassment, and we don't say they did.\n\nThen there's the line. In a Temple University study, people who imagined ordering at a kiosk with others waiting behind them felt more pressure and ordered less.\n\nNot every place shows this: one thesis on a single restaurant found that its kiosk sold less.\n\nThe burger, the phone, the receipts and the X-ray are ours, built one ingredient at a time. The barista and the woman with the menu are real people filmed by Coverr; they have nothing to do with the studies.\n\nSources:\nhttps://www.uni-hamburg.de/en/newsroom/forschung/2023/0816-fv-24-bwl-marketing.html\nhttps://doi.org/10.1287/mnsc.2014.2030\nhttps://www.fuqua.duke.edu/duke-fuqua-insights/mcdevitt-self-service\nhttps://phys.org/news/2024-04-food-kiosk-youre.html\nhttps://digital.library.unt.edu/ark:/67531/metadc1505242/\n\n#fastfood #psychology #burger #kiosk",
+ "tags": [
+  "fast food psychology",
+  "self order kiosk",
+  "why you order more at a kiosk",
+  "ordering anxiety",
+  "triple bacon burger",
+  "consumer psychology",
+  "kiosk vs cashier",
+  "pizza study",
+  "social pressure",
+  "X-Ray Everyday"
+ ],
+ "pinned_comment": "What's the thing you only order when it's a screen? We won't judge. Well, the barista might.",
+ "caption_instagram": "Two orders live in your head: the one you want and the one you say 🍔\n\nWhich one made it to the counter last time?\n\n(The eyebrow falls at second 18.)\n\n#fastfood #foodpsychology #burgerlover",
+ "human_angle": "Turns three separate studies into one experiment you can watch: the same counter and the same burger, and only the person looking changes.",
+ "promise_check": "0:00 the order nobody says; 0:21 how much more people spend on the screen; 0:36 the bacon; 0:51 somebody has to hear you; 1:01 the witness; 1:09 what a line behind you does; 1:21 said out loud.",
+ "sources": [
+  {
+   "title": "University of Hamburg (2023), Gedenk, Widdecke and Otten: fast food customers spent 14 and 16 percent more at self-service kiosks than at the counter",
+   "url": "https://www.uni-hamburg.de/en/newsroom/forschung/2023/0816-fv-24-bwl-marketing.html"
+  },
+  {
+   "title": "Goldfarb, McDevitt, Samila and Silverman (2015), Management Science: online pizza orders against phone orders",
+   "url": "https://doi.org/10.1287/mnsc.2014.2030"
+  },
+  {
+   "title": "Duke Fuqua: summary of the pizza study by its co-author",
+   "url": "https://www.fuqua.duke.edu/duke-fuqua-insights/mcdevitt-self-service"
+  },
+  {
+   "title": "Lu and Lee (2024), Temple University: a line behind the kiosk, pressure and smaller orders",
+   "url": "https://phys.org/news/2024-04-food-kiosk-youre.html"
+  },
+  {
+   "title": "Torres (2019), University of North Texas thesis: a single restaurant where kiosks sold less",
+   "url": "https://digital.library.unt.edu/ark:/67531/metadc1505242/"
+  }
+ ],
+ "sensitive_review": "Food choices without any diet, weight or health advice; no shaming of the customer and no claim that a company manipulates people. No real brand is named or shown.",
+ "qa_words_ok": [
+  "coverr",
+  "gedenk",
+  "widdecke",
+  "otten",
+  "goldfarb",
+  "mcdevitt",
+  "samila",
+  "silverman",
+  "fuqua",
+  "fastfood",
+  "foodpsychology",
+  "burgerlover",
+  "torres",
+  "kiosks",
+  "lu"
+ ],
+ "writing": {
+  "title_form": "frase con gancho en minúscula",
+  "desc_form": "escena",
+  "desc_len": "larga",
+  "pinned_type": "pregunta"
+ },
+ "brand": {
+  "score": 94,
+  "x01": "none",
+  "narrator": "xr7",
+  "voices": {
+   "narrator": "xr7",
+   "guy": "xr8"
+  },
+  "palette": "pink marble, dark teal tile, warm food, mint X-ray",
+  "score_detail": {
+   "novelty": 4
+  }
+ },
+ "everyday": {
+  "concept": "People tend to order more on a screen; part of it may be that nobody hears the order.",
+  "question": "Why do you order more when there is no cashier?",
+  "phenomenon": "Social presence and consumer choice",
+  "evidence": [
+   "https://www.uni-hamburg.de/en/newsroom/forschung/2023/0816-fv-24-bwl-marketing.html",
+   "https://doi.org/10.1287/mnsc.2014.2030"
+  ],
+  "closing_line": "Okay! TRIPLE bacon!",
+  "human_angle": "Everybody has an order they don't say."
+ },
+ "seo": {
+  "keyword": "why you order more at a kiosk",
+  "playlist": "X-Ray Everyday: your brain vs everyday life",
+  "questions": [
+   {
+    "q": "Do people spend more at self-service kiosks?",
+    "a": "At one fast food chain studied by the University of Hamburg, yes: about 14 to 16 percent more than at the counter. One smaller thesis found the opposite in a single restaurant."
+   },
+   {
+    "q": "Why do people order differently on a screen?",
+    "a": "Screens always suggest extras, and researchers suspect that not having a person hear the order matters too."
+   },
+   {
+    "q": "Does a line behind you change what you order?",
+    "a": "In a Temple University study with imagined situations, people felt more pressure and ordered less when others waited behind them at a kiosk."
+   }
+  ],
+  "title_alts": [
+   "the kiosk doesn't have eyebrows",
+   "No cashier. Bigger order."
+  ]
+ },
+ "thumbnail": {
+  "time": 0.0,
+  "zoom": 1.0,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "protect": [
+   60,
+   0,
+   1040,
+   1270
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "space-grotesk",
+  "tilt": 0,
+  "text_y": 1450,
+  "band": 0,
+  "lines": [
+   {
+    "text": "SAY IT LOUD"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "TRIPLE BACON"
+     }
+    ]
+   },
+   {
+    "font": "anton"
+   }
+  ],
+  "pick": 0,
+  "saturation": 1.06,
+  "contrast": 1.05,
+  "design_note": "Element: a skeleton cashier looking at an absurd floating burger"
+ },
+ "brand_sting": {
+  "at": 54.17,
+  "dur": 3.75
+ }
+}

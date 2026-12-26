@@ -1,0 +1,933 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md.",
+ "idea_id": "owner 26/12/2026",
+ "topic": "No cashier, bigger order",
+ "central_question": "Why do you order more when there is no cashier?",
+ "duration_estimated_s": 75,
+ "duration_real_s": 84.394,
+ "hook_lab": {
+  "chosen": "You'd NEVER say this order out loud.",
+  "why": "It names something everybody has done and the picture shows who you would have to say it to.",
+  "hooks": [
+   {
+    "architecture": "social_dilemma",
+    "text": "You'd NEVER say this order out loud."
+   },
+   {
+    "architecture": "personal_question",
+    "text": "What do you order when nobody can hear you?"
+   },
+   {
+    "architecture": "extraordinary_number",
+    "text": "People spent about 14 percent more, and nobody asked them to their face."
+   },
+   {
+    "architecture": "visual_demo",
+    "text": "This burger grows every time the cashier disappears."
+   },
+   {
+    "architecture": "instant_experiment",
+    "text": "Say 'triple bacon' to a stranger. Right now."
+   },
+   {
+    "architecture": "tech_reveal",
+    "text": "A screen can't raise one eyebrow. Your burger knows."
+   },
+   {
+    "architecture": "false_intuition",
+    "text": "You think you're hungrier at the kiosk. Maybe you're just alone."
+   },
+   {
+    "architecture": "scientific_contradiction",
+    "text": "Double bacon jumped online. Double vegetables barely moved."
+   },
+   {
+    "architecture": "paradox",
+    "text": "Same menu, same person, two completely different dinners."
+   },
+   {
+    "architecture": "economic_contradiction",
+    "text": "The most expensive part of your lunch might be the missing cashier."
+   },
+   {
+    "architecture": "perspective_shift",
+    "text": "To the barista, you're one more order. To you, it's a trial."
+   },
+   {
+    "architecture": "inexplicable_everyday",
+    "text": "Why do you walk past an empty counter to use the screen?"
+   },
+   {
+    "architecture": "unexpected_consequence",
+    "text": "One stranger in line can shrink your burger."
+   },
+   {
+    "architecture": "hidden_discovery",
+    "text": "There's a second order hiding behind the one you said."
+   },
+   {
+    "architecture": "alien_perspective",
+    "text": "An alien would think cashiers are burger police."
+   },
+   {
+    "architecture": "impossible_scenario",
+    "text": "Imagine every restaurant read your order over a loudspeaker."
+   },
+   {
+    "architecture": "extreme_comparison",
+    "text": "Pizza by phone versus pizza online: watch the bacon."
+   },
+   {
+    "architecture": "contextual_warning",
+    "text": "The kiosk never judges you. It also never forgets the fries."
+   },
+   {
+    "architecture": "emotional_inversion",
+    "text": "You wanted the triple. Your mouth said small."
+   },
+   {
+    "architecture": "childhood_identification",
+    "text": "Remember whispering your order so your mom would say it?"
+   },
+   {
+    "architecture": "alternate_world",
+    "text": "What if the last cashier on Earth quit tomorrow?"
+   },
+   {
+    "architecture": "unsettling_reveal",
+    "text": "Somebody has been editing your lunch, and it's the guy at the register."
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "a glowing X-ray skeleton cashier behind a triple bacon burger floating in loose layers",
+  "verbal": "'You'd never' readable from frame 0",
+  "audio": "low boom and rushing air from the first instant",
+  "emotional": "the shame of being seen ordering this",
+  "cognitive": "the food says yes, the face says really",
+  "motion": "fifteen layers drift in the air"
+ },
+ "opening_test": {
+  "candidates": [
+   {
+    "frame0": "an X-ray skeleton with real eyes beside an absurdly tall, exploding burger",
+    "contradiction_seen": "a skeleton cashier gaping at your order",
+    "score": 8.5
+   },
+   {
+    "frame0": "the skeleton with popped eyes and open mouth, the burger already closed",
+    "contradiction_seen": "the expression is funnier, but the burger looks ordinary",
+    "score": 7.5
+   },
+   {
+    "frame0": "the real man behind the outline of a burger",
+    "contradiction_seen": "weak: a bored man and a pale outline",
+    "score": 4
+   }
+  ],
+  "chosen": 0,
+  "strongest_later_shot": {
+   "shot": "s12: three black figures with cartoon eyes stare at the burger",
+   "score": 7
+  },
+  "scored_by": "independent agent on the exported file, 26/12/2026 (stills, no sound)",
+  "why": "Beats every later shot, but NOT PASSED: the rule asks for 9."
+ },
+ "windows": {
+  "0-0.3": "the layers hang and drift",
+  "0.3-1": "NEVER: everything falls and slams shut",
+  "1-2": "the bun hops and one more bacon layer slides in under it",
+  "2-3": "out loud: the tower wobbles under the stare",
+  "3-5": "he is replaced by a kiosk in the same place; taps add more",
+  "first_reward_s": 3.1
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "Why does the order grow without a cashier?",
+   "open_s": 3.1,
+   "close_s": 62.9,
+   "promise": "But you'd tap it on a screen",
+   "reward": "it may just remove the witness"
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "What comes out when he looks?",
+   "open_s": 7.4,
+   "close_s": 14.3,
+   "promise": "then a real person looks at you",
+   "reward": "just a small, thanks"
+  },
+  {
+   "id": "L2",
+   "type": "micro",
+   "question": "Is it only the machine asking?",
+   "open_s": 27.6,
+   "close_s": 44.6,
+   "promise": "part of that is the machine",
+   "reward": "bacon jumps, vegetables do not"
+  },
+  {
+   "id": "L3",
+   "type": "consequence",
+   "question": "What if someone comes back?",
+   "open_s": 63.6,
+   "close_s": 80.4,
+   "promise": "Now put someone back",
+   "reward": "they ordered less, and the stranger was not looking"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": 5,
+   "claim": "At one fast food chain, people who ordered on the screen spent about 14 percent more.",
+   "source_url": "https://www.uni-hamburg.de/en/newsroom/forschung/2023/0816-fv-24-bwl-marketing.html",
+   "evidence": "On average they spent 14 and 16 percent more in the 2 studies; transaction data of 20 restaurants of one company",
+   "study_type": "field data",
+   "quality": "medium",
+   "limitations": "one company; published by the university, no journal named",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": 6,
+   "claim": "Part of that is the machine. It never forgets to ask, fries with that?",
+   "source_url": "https://www.uni-hamburg.de/en/newsroom/forschung/2023/0816-fv-24-bwl-marketing.html",
+   "evidence": "Cross-selling: kiosks automatically offer add-ons",
+   "study_type": "authors' explanation",
+   "quality": "medium",
+   "limitations": "one of two reasons",
+   "interpretation": "worded as reported",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": 7,
+   "claim": "But look what happens with pizza. At one pizza place, people ordering online went for double and triple bacon way more than people on the phone.",
+   "source_url": "https://doi.org/10.1287/mnsc.2014.2030",
+   "evidence": "Double and triple bacon orders increase more than ten times as much as double and triple vegetables, online vs phone; 160,168 orders",
+   "study_type": "panel data, one franchise",
+   "quality": "high",
+   "limitations": "one store",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "line": 8,
+   "claim": "Double vegetables? Nowhere near that jump.",
+   "source_url": "https://doi.org/10.1287/mnsc.2014.2030",
+   "evidence": "Same sentence of the paper: more than ten times as much as vegetable toppings",
+   "study_type": "panel data",
+   "quality": "high",
+   "limitations": "only the relative jump is published",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": 9,
+   "claim": "Even when they compared the same customers. The researchers' best guess? On the phone, somebody has to HEAR you say it.",
+   "source_url": "https://doi.org/10.1287/mnsc.2014.2030",
+   "evidence": "Household fixed effects: customers with orders in both periods; the authors point to the interpersonal interaction and cannot isolate embarrassment",
+   "study_type": "panel data with household fixed effects",
+   "quality": "high",
+   "limitations": "mechanism not isolated, so it is called a best guess",
+   "interpretation": "worded as reported",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "line": 12,
+   "claim": "So the screen may not make you hungrier. It may just remove the witness.",
+   "source_url": "https://doi.org/10.1287/mnsc.2014.2030",
+   "evidence": "Interpretation of the authors: change comes with less interpersonal interaction",
+   "study_type": "authors' interpretation",
+   "quality": "medium",
+   "limitations": "said with may, twice",
+   "interpretation": "worded as reported",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C7",
+   "line": 13,
+   "claim": "Now put someone back. In another study, people imagined ordering on a screen with a line behind them. They felt the pressure. And they ordered less.",
+   "source_url": "https://phys.org/news/2024-04-food-kiosk-youre.html",
+   "evidence": "Scenario-based online experiments: with a line forming, more pressure and less food ordered",
+   "study_type": "experiments",
+   "quality": "high",
+   "limitations": "imagined scenarios, said in the script",
+   "interpretation": "worded as reported",
+   "epistemic": "CAUSALIDAD",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C8",
+   "line": 14,
+   "claim": "Same screen. Same menu. One stranger behind you.",
+   "source_url": "https://phys.org/news/2024-04-food-kiosk-youre.html",
+   "evidence": "Restates the condition of the experiment",
+   "study_type": "experiments",
+   "quality": "high",
+   "limitations": "imagined",
+   "interpretation": "worded as reported",
+   "epistemic": "ESCENARIO HIPOTÉTICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C9",
+   "line": 2,
+   "claim": "At the counter, you want the triple. Then a real person looks at you, and out comes this.",
+   "source_url": "https://www.fuqua.duke.edu/duke-fuqua-insights/mcdevitt-self-service",
+   "evidence": "A scene, not a finding: the feeling the studies talk about",
+   "study_type": "story",
+   "quality": "high",
+   "limitations": "none",
+   "interpretation": "worded as reported",
+   "epistemic": "ESCENARIO HIPOTÉTICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C10",
+   "line": 10,
+   "claim": "Triple bacon.",
+   "source_url": "https://www.fuqua.duke.edu/duke-fuqua-insights/mcdevitt-self-service",
+   "evidence": "Line of the character",
+   "study_type": "story",
+   "quality": "high",
+   "limitations": "none",
+   "interpretation": "worded as reported",
+   "epistemic": "ESCENARIO HIPOTÉTICO",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "id": "C11",
+   "line": 16,
+   "claim": "Okay! TRIPLE bacon!",
+   "source_url": "https://www.fuqua.duke.edu/duke-fuqua-insights/mcdevitt-self-service",
+   "evidence": "Line of the character",
+   "study_type": "story",
+   "quality": "high",
+   "limitations": "none",
+   "interpretation": "worded as reported",
+   "epistemic": "ESCENARIO HIPOTÉTICO",
+   "confidence": "high",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0.0,
+   "t1": 1.98,
+   "sees": "The cashier is a glowing X-ray skeleton with real eyeballs, mouth open at a triple bacon burger that floats in loose layers in full colour; the burger slams together and his eyes pop out",
+   "hears": "a low boom and rushing air, fifteen tiny notes, then the crash and the scanner",
+   "understands": "You'd NEVER say this order out loud.",
+   "open_question": "The stare: his eyes and our burger meet",
+   "new_info": "You'd NEVER say this order out loud.",
+   "emotion": "being caught",
+   "visual_aid": "The cashier is a glowing X-ray skeleton with real eyeballs, mouth open at a triple bacon burger that floats in loose layers in full colour; the burger slams together and his eyes pop out",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "The cashier is a glowing X-ray skeleton with real eyeballs, mouth open at a triple bacon burger that floats in loose layers in full colour; the burger slams together and his eyes pop out"
+  },
+  {
+   "t0": 1.98,
+   "t1": 3.05,
+   "sees": "The camera goes in without a cut: the skull with its jaw hanging open over the closed burger",
+   "hears": "heavy landing on the cut",
+   "understands": "out loud.",
+   "open_question": "Who would you have to say it to",
+   "new_info": "out loud.",
+   "emotion": "being caught",
+   "visual_aid": "The camera goes in without a cut: the skull with its jaw hanging open over the closed burger",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "The camera goes in without a cut: the skull with its jaw hanging open over the closed burger"
+  },
+  {
+   "t0": 3.05,
+   "t1": 4.98,
+   "sees": "Same tower, same place, but he is a kiosk now; a tap adds more bacon",
+   "hears": "one clean beep on the cut, bass and snaps start",
+   "understands": "But you'd tap it on a screen.",
+   "open_question": "What if he was not there?",
+   "new_info": "But you'd tap it on a screen.",
+   "emotion": "guilty fun",
+   "visual_aid": "Same tower, same place, but he is a kiosk now; a tap adds more bacon",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "Same tower, same place, but he is a kiosk now; a tap adds more bacon"
+  },
+  {
+   "t0": 4.98,
+   "t1": 7.32,
+   "sees": "The skeleton is still there while an X-ray burger, the order in your head, stacks up layer by layer",
+   "hears": "hum returns, thirteen small notes climbing",
+   "understands": "At the counter, you want the triple.",
+   "open_question": "Back to the person: what is in your head",
+   "new_info": "At the counter, you want the triple.",
+   "emotion": "being caught",
+   "visual_aid": "The skeleton is still there while an X-ray burger, the order in your head, stacks up layer by layer",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "The skeleton is still there while an X-ray burger, the order in your head, stacks up layer by layer"
+  },
+  {
+   "t0": 7.32,
+   "t1": 9.28,
+   "sees": "On 'a real person' the mint line crosses and the skeleton gets its skin back; a raised mint eyebrow pops over his own",
+   "hears": "everything drops to the hum",
+   "understands": "Then a real person looks at you,",
+   "open_question": "The wish is complete, now somebody sees it",
+   "new_info": "Then a real person looks at you,",
+   "emotion": "being caught",
+   "visual_aid": "On 'a real person' the mint line crosses and the skeleton gets its skin back; a raised mint eyebrow pops over his own",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "On 'a real person' the mint line crosses and the skeleton gets its skin back; a raised mint eyebrow pops over his own"
+  },
+  {
+   "t0": 9.28,
+   "t1": 11.95,
+   "sees": "The X-ray order is squeezed flat and a tiny burger plops out; it shrinks on 'small' and on 'thanks' while the unsaid order stays as a faint outline",
+   "hears": "falling tone, a small plop, silence",
+   "understands": "and out comes this. / Uh... just a small, thanks.",
+   "open_question": "The look has a result",
+   "new_info": "and out comes this. / Uh... just a small, thanks.",
+   "emotion": "being caught",
+   "visual_aid": "The X-ray order is squeezed flat and a tiny burger plops out; it shrinks on 'small' and on 'thanks' while the unsaid order stays as a faint outline",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "The X-ray order is squeezed flat and a tiny burger plops out; it shrinks on 'small' and on 'thanks' while the unsaid order stays as a faint outline"
+  },
+  {
+   "t0": 11.95,
+   "t1": 14.62,
+   "sees": "The X-ray order is squeezed flat and a tiny burger plops out; it shrinks on 'small' and on 'thanks' while the unsaid order stays as a faint outline",
+   "hears": "falling tone, a small plop, silence",
+   "understands": "and out comes this. / Uh... just a small, thanks.",
+   "open_question": "The look has a result",
+   "new_info": "and out comes this. / Uh... just a small, thanks.",
+   "emotion": "being caught",
+   "visual_aid": "The X-ray order is squeezed flat and a tiny burger plops out; it shrinks on 'small' and on 'thanks' while the unsaid order stays as a faint outline",
+   "device": "",
+   "exit_risk": "a pause without a new event; layers keep landing",
+   "reward": "The X-ray order is squeezed flat and a tiny burger plops out; it shrinks on 'small' and on 'thanks' while the unsaid order stays as a faint outline"
+  },
+  {
+   "t0": 14.62,
+   "t1": 17.05,
+   "sees": "The mint line crosses and the barista becomes a kiosk; the burger grows back as soon as he is gone",
+   "hears": "scan sweep",
+   "understands": "Now swap that person for a screen.",
+   "open_question": "He caused it, so take him out",
+   "new_info": "Now swap that person for a screen.",
+   "emotion": "being caught",
+   "visual_aid": "The mint line crosses and the barista becomes a kiosk; the burger grows back as soon as he is gone",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "The mint line crosses and the barista becomes a kiosk; the burger grows back as soon as he is gone"
+  },
+  {
+   "t0": 17.05,
+   "t1": 19.08,
+   "sees": "On the black screen a dashed mint face fades, one raised eyebrow is left, and it falls off",
+   "hears": "boing, then a coin on stone",
+   "understands": "No face. No eyebrow.",
+   "open_question": "What exactly is missing",
+   "new_info": "No face. No eyebrow.",
+   "emotion": "guilty fun",
+   "visual_aid": "On the black screen a dashed mint face fades, one raised eyebrow is left, and it falls off",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "On the black screen a dashed mint face fades, one raised eyebrow is left, and it falls off"
+  },
+  {
+   "t0": 19.08,
+   "t1": 21.42,
+   "sees": "Every tap adds a line to the list and a layer to the burger",
+   "hears": "a rising note per tap, wet landings",
+   "understands": "And the order starts to grow.",
+   "open_question": "Nothing judges, so it grows",
+   "new_info": "And the order starts to grow.",
+   "emotion": "guilty fun",
+   "visual_aid": "Every tap adds a line to the list and a layer to the burger",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "Every tap adds a line to the list and a layer to the burger"
+  },
+  {
+   "t0": 21.42,
+   "t1": 24.39,
+   "sees": "Two receipts print on a ticket rail; the screen's one gets a mint strip, + Extras $1.40, and ends exactly 14 percent longer",
+   "hears": "printer, clunk, second printer alone, bell",
+   "understands": "At one fast food chain, people who ordered on the screen spent about 14 percent more.",
+   "open_question": "Is it only a story? Here is the money",
+   "new_info": "At one fast food chain, people who ordered on the screen spent about 14 percent more.",
+   "emotion": "guilty fun",
+   "visual_aid": "Two receipts print on a ticket rail; the screen's one gets a mint strip, + Extras $1.40, and ends exactly 14 percent longer",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "Two receipts print on a ticket rail; the screen's one gets a mint strip, + Extras $1.40, and ends exactly 14 percent longer"
+  },
+  {
+   "t0": 24.39,
+   "t1": 27.36,
+   "sees": "Two receipts print on a ticket rail; the screen's one gets a mint strip, + Extras $1.40, and ends exactly 14 percent longer",
+   "hears": "printer, clunk, second printer alone, bell",
+   "understands": "At one fast food chain, people who ordered on the screen spent about 14 percent more.",
+   "open_question": "Is it only a story? Here is the money",
+   "new_info": "At one fast food chain, people who ordered on the screen spent about 14 percent more.",
+   "emotion": "guilty fun",
+   "visual_aid": "Two receipts print on a ticket rail; the screen's one gets a mint strip, + Extras $1.40, and ends exactly 14 percent longer",
+   "device": "",
+   "exit_risk": "a pause without a new event; layers keep landing",
+   "reward": "Two receipts print on a ticket rail; the screen's one gets a mint strip, + Extras $1.40, and ends exactly 14 percent longer"
+  },
+  {
+   "t0": 27.36,
+   "t1": 29.86,
+   "sees": "The kiosk and the burger push the receipts out; pop-ups pile up on the screen and fries land on the counter",
+   "hears": "one tone per pop-up",
+   "understands": "Part of that is the machine. It never forgets to ask, fries with that?",
+   "open_question": "The boring explanation first",
+   "new_info": "Part of that is the machine. It never forgets to ask, fries with that?",
+   "emotion": "guilty fun",
+   "visual_aid": "The kiosk and the burger push the receipts out; pop-ups pile up on the screen and fries land on the counter",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "The kiosk and the burger push the receipts out; pop-ups pile up on the screen and fries land on the counter"
+  },
+  {
+   "t0": 29.86,
+   "t1": 32.36,
+   "sees": "The kiosk and the burger push the receipts out; pop-ups pile up on the screen and fries land on the counter",
+   "hears": "one tone per pop-up",
+   "understands": "Part of that is the machine. It never forgets to ask, fries with that?",
+   "open_question": "The boring explanation first",
+   "new_info": "Part of that is the machine. It never forgets to ask, fries with that?",
+   "emotion": "guilty fun",
+   "visual_aid": "The kiosk and the burger push the receipts out; pop-ups pile up on the screen and fries land on the counter",
+   "device": "",
+   "exit_risk": "a pause without a new event; layers keep landing",
+   "reward": "The kiosk and the burger push the receipts out; pop-ups pile up on the screen and fries land on the counter"
+  },
+  {
+   "t0": 32.36,
+   "t1": 35.38,
+   "sees": "Two pizzas on the same counter, one ordered by a yellow phone, one on a screen; bacon rains on the second",
+   "hears": "landings on double and triple",
+   "understands": "But look what happens with pizza. At one pizza place, people ordering online went for double and triple bacon way more than people on the phone.",
+   "open_question": "A case where nothing pushes extras",
+   "new_info": "But look what happens with pizza. At one pizza place, people ordering online went for double and triple bacon way more than people on the phone.",
+   "emotion": "guilty fun",
+   "visual_aid": "Two pizzas on the same counter, one ordered by a yellow phone, one on a screen; bacon rains on the second",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "Two pizzas on the same counter, one ordered by a yellow phone, one on a screen; bacon rains on the second"
+  },
+  {
+   "t0": 35.38,
+   "t1": 38.4,
+   "sees": "Two pizzas on the same counter, one ordered by a yellow phone, one on a screen; bacon rains on the second",
+   "hears": "landings on double and triple",
+   "understands": "But look what happens with pizza. At one pizza place, people ordering online went for double and triple bacon way more than people on the phone.",
+   "open_question": "A case where nothing pushes extras",
+   "new_info": "But look what happens with pizza. At one pizza place, people ordering online went for double and triple bacon way more than people on the phone.",
+   "emotion": "guilty fun",
+   "visual_aid": "Two pizzas on the same counter, one ordered by a yellow phone, one on a screen; bacon rains on the second",
+   "device": "",
+   "exit_risk": "a pause without a new event; layers keep landing",
+   "reward": "Two pizzas on the same counter, one ordered by a yellow phone, one on a screen; bacon rains on the second"
+  },
+  {
+   "t0": 38.4,
+   "t1": 41.42,
+   "sees": "Two pizzas on the same counter, one ordered by a yellow phone, one on a screen; bacon rains on the second",
+   "hears": "landings on double and triple",
+   "understands": "But look what happens with pizza. At one pizza place, people ordering online went for double and triple bacon way more than people on the phone.",
+   "open_question": "A case where nothing pushes extras",
+   "new_info": "But look what happens with pizza. At one pizza place, people ordering online went for double and triple bacon way more than people on the phone.",
+   "emotion": "guilty fun",
+   "visual_aid": "Two pizzas on the same counter, one ordered by a yellow phone, one on a screen; bacon rains on the second",
+   "device": "",
+   "exit_risk": "a pause without a new event; layers keep landing",
+   "reward": "Two pizzas on the same counter, one ordered by a yellow phone, one on a screen; bacon rains on the second"
+  },
+  {
+   "t0": 41.42,
+   "t1": 43.16,
+   "sees": "Bacon piles up into a tower next to two lonely pepper rings: 10x+ bigger jump for bacon",
+   "hears": "eleven rising notes, one small tick",
+   "understands": "Double vegetables? Nowhere near that jump.",
+   "open_question": "Was it just more of everything?",
+   "new_info": "Double vegetables? Nowhere near that jump.",
+   "emotion": "guilty fun",
+   "visual_aid": "Bacon piles up into a tower next to two lonely pepper rings: 10x+ bigger jump for bacon",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "Bacon piles up into a tower next to two lonely pepper rings: 10x+ bigger jump for bacon"
+  },
+  {
+   "t0": 43.16,
+   "t1": 44.9,
+   "sees": "Bacon piles up into a tower next to two lonely pepper rings: 10x+ bigger jump for bacon",
+   "hears": "eleven rising notes, one small tick",
+   "understands": "Double vegetables? Nowhere near that jump.",
+   "open_question": "Was it just more of everything?",
+   "new_info": "Double vegetables? Nowhere near that jump.",
+   "emotion": "guilty fun",
+   "visual_aid": "Bacon piles up into a tower next to two lonely pepper rings: 10x+ bigger jump for bacon",
+   "device": "",
+   "exit_risk": "a pause without a new event; layers keep landing",
+   "reward": "Bacon piles up into a tower next to two lonely pepper rings: 10x+ bigger jump for bacon"
+  },
+  {
+   "t0": 44.9,
+   "t1": 47.62,
+   "sees": "Two slips with the same customer number, circled",
+   "hears": "paper, pen",
+   "understands": "Even when they compared the same customers.",
+   "open_question": "Maybe they were different people?",
+   "new_info": "Even when they compared the same customers.",
+   "emotion": "guilty fun",
+   "visual_aid": "Two slips with the same customer number, circled",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "Two slips with the same customer number, circled"
+  },
+  {
+   "t0": 47.62,
+   "t1": 50.19,
+   "sees": "A big yellow phone in front of the barista; the X-ray line crosses: bacon travels through the handle to the ear end and the skeleton that hears it drops its jaw",
+   "hears": "muffled squeaks on hear, say, it",
+   "understands": "The researchers' best guess? On the phone, somebody has to HEAR you say it.",
+   "open_question": "So what is different by phone?",
+   "new_info": "The researchers' best guess? On the phone, somebody has to HEAR you say it.",
+   "emotion": "guilty fun",
+   "visual_aid": "A big yellow phone in front of the barista; the X-ray line crosses: bacon travels through the handle to the ear end and the skeleton that hears it drops its jaw",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "A big yellow phone in front of the barista; the X-ray line crosses: bacon travels through the handle to the ear end and the skeleton that hears it drops its jaw"
+  },
+  {
+   "t0": 50.19,
+   "t1": 52.76,
+   "sees": "A big yellow phone in front of the barista; the X-ray line crosses: bacon travels through the handle to the ear end and the skeleton that hears it drops its jaw",
+   "hears": "muffled squeaks on hear, say, it",
+   "understands": "The researchers' best guess? On the phone, somebody has to HEAR you say it.",
+   "open_question": "So what is different by phone?",
+   "new_info": "The researchers' best guess? On the phone, somebody has to HEAR you say it.",
+   "emotion": "guilty fun",
+   "visual_aid": "A big yellow phone in front of the barista; the X-ray line crosses: bacon travels through the handle to the ear end and the skeleton that hears it drops its jaw",
+   "device": "",
+   "exit_risk": "a pause without a new event; layers keep landing",
+   "reward": "A big yellow phone in front of the barista; the X-ray line crosses: bacon travels through the handle to the ear end and the skeleton that hears it drops its jaw"
+  },
+  {
+   "t0": 52.76,
+   "t1": 54.12,
+   "sees": "The skeleton still listens, eyes out; three strips of bacon come out of the ear end of the phone",
+   "hears": "dead silence",
+   "understands": "Triple bacon.",
+   "open_question": "This is what it feels like to say it",
+   "new_info": "Triple bacon.",
+   "emotion": "being caught",
+   "visual_aid": "The skeleton still listens, eyes out; three strips of bacon come out of the ear end of the phone",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "The skeleton still listens, eyes out; three strips of bacon come out of the ear end of the phone"
+  },
+  {
+   "t0": 54.12,
+   "t1": 57.147,
+   "sees": "The bacon lands on the burger; then the X-ray goes over the kiosk and there was the skeleton in there, chewing; he turns into the barista and fades on the word witness",
+   "hears": "logo, scan, hum that dies",
+   "understands": "This is Stories X-Ray... It may just remove the witness.",
+   "open_question": "The answer: what the screen took away",
+   "new_info": "This is Stories X-Ray... It may just remove the witness.",
+   "emotion": "being caught",
+   "visual_aid": "The bacon lands on the burger; then the X-ray goes over the kiosk and there was the skeleton in there, chewing; he turns into the barista and fades on the word witness",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "The bacon lands on the burger; then the X-ray goes over the kiosk and there was the skeleton in there, chewing; he turns into the barista and fades on the word witness"
+  },
+  {
+   "t0": 57.147,
+   "t1": 60.173,
+   "sees": "The bacon lands on the burger; then the X-ray goes over the kiosk and there was the skeleton in there, chewing; he turns into the barista and fades on the word witness",
+   "hears": "logo, scan, hum that dies",
+   "understands": "This is Stories X-Ray... It may just remove the witness.",
+   "open_question": "The answer: what the screen took away",
+   "new_info": "This is Stories X-Ray... It may just remove the witness.",
+   "emotion": "being caught",
+   "visual_aid": "The bacon lands on the burger; then the X-ray goes over the kiosk and there was the skeleton in there, chewing; he turns into the barista and fades on the word witness",
+   "device": "",
+   "exit_risk": "a pause without a new event; layers keep landing",
+   "reward": "The bacon lands on the burger; then the X-ray goes over the kiosk and there was the skeleton in there, chewing; he turns into the barista and fades on the word witness"
+  },
+  {
+   "t0": 60.173,
+   "t1": 63.2,
+   "sees": "The bacon lands on the burger; then the X-ray goes over the kiosk and there was the skeleton in there, chewing; he turns into the barista and fades on the word witness",
+   "hears": "logo, scan, hum that dies",
+   "understands": "This is Stories X-Ray... It may just remove the witness.",
+   "open_question": "The answer: what the screen took away",
+   "new_info": "This is Stories X-Ray... It may just remove the witness.",
+   "emotion": "being caught",
+   "visual_aid": "The bacon lands on the burger; then the X-ray goes over the kiosk and there was the skeleton in there, chewing; he turns into the barista and fades on the word witness",
+   "device": "",
+   "exit_risk": "a pause without a new event; layers keep landing",
+   "reward": "The bacon lands on the burger; then the X-ray goes over the kiosk and there was the skeleton in there, chewing; he turns into the barista and fades on the word witness"
+  },
+  {
+   "t0": 63.2,
+   "t1": 66.38,
+   "sees": "We see it from inside the ordering screen, through its frame: behind the burger dark figures rise with only eyes and mint eyebrows; they look at the order, lean in and raise a brow, and the burger loses its layers",
+   "hears": "low bumps as each one rises, ticks when the eyes open, a heartbeat, then things flying off",
+   "understands": "Now put someone back... And they ordered less.",
+   "open_question": "Test the answer backwards",
+   "new_info": "Now put someone back... And they ordered less.",
+   "emotion": "guilty fun",
+   "visual_aid": "We see it from inside the ordering screen, through its frame: behind the burger dark figures rise with only eyes and mint eyebrows; they look at the order, lean in and raise a brow, and the burger loses its layers",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "We see it from inside the ordering screen, through its frame: behind the burger dark figures rise with only eyes and mint eyebrows; they look at the order, lean in and raise a brow, and the burger loses its layers"
+  },
+  {
+   "t0": 66.38,
+   "t1": 69.56,
+   "sees": "We see it from inside the ordering screen, through its frame: behind the burger dark figures rise with only eyes and mint eyebrows; they look at the order, lean in and raise a brow, and the burger loses its layers",
+   "hears": "low bumps as each one rises, ticks when the eyes open, a heartbeat, then things flying off",
+   "understands": "Now put someone back... And they ordered less.",
+   "open_question": "Test the answer backwards",
+   "new_info": "Now put someone back... And they ordered less.",
+   "emotion": "guilty fun",
+   "visual_aid": "We see it from inside the ordering screen, through its frame: behind the burger dark figures rise with only eyes and mint eyebrows; they look at the order, lean in and raise a brow, and the burger loses its layers",
+   "device": "",
+   "exit_risk": "a pause without a new event; layers keep landing",
+   "reward": "We see it from inside the ordering screen, through its frame: behind the burger dark figures rise with only eyes and mint eyebrows; they look at the order, lean in and raise a brow, and the burger loses its layers"
+  },
+  {
+   "t0": 69.56,
+   "t1": 72.74,
+   "sees": "We see it from inside the ordering screen, through its frame: behind the burger dark figures rise with only eyes and mint eyebrows; they look at the order, lean in and raise a brow, and the burger loses its layers",
+   "hears": "low bumps as each one rises, ticks when the eyes open, a heartbeat, then things flying off",
+   "understands": "Now put someone back... And they ordered less.",
+   "open_question": "Test the answer backwards",
+   "new_info": "Now put someone back... And they ordered less.",
+   "emotion": "guilty fun",
+   "visual_aid": "We see it from inside the ordering screen, through its frame: behind the burger dark figures rise with only eyes and mint eyebrows; they look at the order, lean in and raise a brow, and the burger loses its layers",
+   "device": "",
+   "exit_risk": "a pause without a new event; layers keep landing",
+   "reward": "We see it from inside the ordering screen, through its frame: behind the burger dark figures rise with only eyes and mint eyebrows; they look at the order, lean in and raise a brow, and the burger loses its layers"
+  },
+  {
+   "t0": 72.74,
+   "t1": 74.83,
+   "sees": "Same counter, same screen, short order; in the glass appears the reflection of a real woman",
+   "hears": "the scanner, one tap, then the hum",
+   "understands": "Same screen. Same menu. One stranger behind you.",
+   "open_question": "What changed? Only one thing",
+   "new_info": "Same screen. Same menu. One stranger behind you.",
+   "emotion": "guilty fun",
+   "visual_aid": "Same counter, same screen, short order; in the glass appears the reflection of a real woman",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "Same counter, same screen, short order; in the glass appears the reflection of a real woman"
+  },
+  {
+   "t0": 74.83,
+   "t1": 76.92,
+   "sees": "Same counter, same screen, short order; in the glass appears the reflection of a real woman",
+   "hears": "the scanner, one tap, then the hum",
+   "understands": "Same screen. Same menu. One stranger behind you.",
+   "open_question": "What changed? Only one thing",
+   "new_info": "Same screen. Same menu. One stranger behind you.",
+   "emotion": "guilty fun",
+   "visual_aid": "Same counter, same screen, short order; in the glass appears the reflection of a real woman",
+   "device": "",
+   "exit_risk": "a pause without a new event; layers keep landing",
+   "reward": "Same counter, same screen, short order; in the glass appears the reflection of a real woman"
+  },
+  {
+   "t0": 76.92,
+   "t1": 78.81,
+   "sees": "The real woman in the same cafe, busy with her menu; her own X-ray order stacks up in the air",
+   "hears": "room, a page turning",
+   "understands": "But that stranger? Probably busy picking their own.",
+   "open_question": "Was she really watching?",
+   "new_info": "But that stranger? Probably busy picking their own.",
+   "emotion": "being caught",
+   "visual_aid": "The real woman in the same cafe, busy with her menu; her own X-ray order stacks up in the air",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "The real woman in the same cafe, busy with her menu; her own X-ray order stacks up in the air"
+  },
+  {
+   "t0": 78.81,
+   "t1": 80.7,
+   "sees": "The real woman in the same cafe, busy with her menu; her own X-ray order stacks up in the air",
+   "hears": "room, a page turning",
+   "understands": "But that stranger? Probably busy picking their own.",
+   "open_question": "Was she really watching?",
+   "new_info": "But that stranger? Probably busy picking their own.",
+   "emotion": "being caught",
+   "visual_aid": "The real woman in the same cafe, busy with her menu; her own X-ray order stacks up in the air",
+   "device": "",
+   "exit_risk": "a pause without a new event; layers keep landing",
+   "reward": "The real woman in the same cafe, busy with her menu; her own X-ray order stacks up in the air"
+  },
+  {
+   "t0": 80.7,
+   "t1": 82.547,
+   "sees": "Her X-ray order lands on the counter as a real burger that explodes into the triple; the mint line turns the barista into the skeleton of the first frame",
+   "hears": "eleven landings and a crash",
+   "understands": "Okay! TRIPLE bacon!",
+   "open_question": "So say it",
+   "new_info": "Okay! TRIPLE bacon!",
+   "emotion": "being caught",
+   "visual_aid": "Her X-ray order lands on the counter as a real burger that explodes into the triple; the mint line turns the barista into the skeleton of the first frame",
+   "device": "",
+   "exit_risk": "low",
+   "reward": "Her X-ray order lands on the counter as a real burger that explodes into the triple; the mint line turns the barista into the skeleton of the first frame"
+  },
+  {
+   "t0": 82.547,
+   "t1": 84.394,
+   "sees": "Her X-ray order lands on the counter as a real burger that explodes into the triple; the mint line turns the barista into the skeleton of the first frame",
+   "hears": "eleven landings and a crash",
+   "understands": "Okay! TRIPLE bacon!",
+   "open_question": "So say it",
+   "new_info": "Okay! TRIPLE bacon!",
+   "emotion": "being caught",
+   "visual_aid": "Her X-ray order lands on the counter as a real burger that explodes into the triple; the mint line turns the barista into the skeleton of the first frame",
+   "device": "",
+   "exit_risk": "a pause without a new event; layers keep landing",
+   "reward": "Her X-ray order lands on the counter as a real burger that explodes into the triple; the mint line turns the barista into the skeleton of the first frame"
+  }
+ ],
+ "payoff": {
+  "type": "reveal through the X-ray",
+  "answers_macroloop": "the screen took away the person who hears you",
+  "text": "So the screen may not make you hungrier. It may just remove the witness."
+ },
+ "rewatch": {
+  "used": true,
+  "how": "the layers lift off again at the end, exactly as in frame 0"
+ },
+ "share_reason": "to tease the friend with the embarrassing order",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 14,
+   "verbal_hook": 13,
+   "curiosity": 12,
+   "universal_identification": 9,
+   "originality": 9,
+   "microhook_capacity": 8,
+   "payoff": 8,
+   "educational_depth": 4,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 4
+  },
+  "penalties": [],
+  "total": 86
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "Big burger videos are everywhere and people skip ads",
+   "change": "the first frame is about his face, not about the food"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "Nobody proved it is embarrassment",
+   "change": "best guess, may, may just; the description says it is not proven"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "Three studies in a row is a lecture",
+   "change": "each one is a toy: receipts, raining bacon, a line of eyes"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "Never and out loud must be readable without sound",
+   "change": "the caption is on screen from frame 0"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "Phone and counter can be confused",
+   "change": "the pizza shots carry a phone and a smartphone with labels"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "The swap can look like a random cut",
+   "change": "tower locked in the same pixels, one beep on the cut"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "Where is the X-ray?",
+   "change": "it shows the unsaid order, the jammed phone and the witness behind the screen"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "A gauge has been done",
+   "change": "never with food path-traced layer by layer and a real stare"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "0.4 s: If the tower only sways it looks like a still food ad.",
+  "3.05 s: The barista-to-kiosk swap can read as a random new shot.",
+  "21.4 s: Two receipts at true 100:114 scale differ very little.",
+  "32.35 s: New food and the longest shot: it feels like the video starts over.",
+  "44.9 s: Two order slips is paperwork right after another chart.",
+  "54.5 s: The brand line can look like an outro."
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "19_sync": "pass",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "22_technical": "pass",
+  "23_identity": "pass",
+  "04_first_frame": "fail",
+  "05_first_second": "fail",
+  "17_audiovisual": "pending",
+  "18_sound": "pending",
+  "24_final_editorial": "fail"
+ }
+}

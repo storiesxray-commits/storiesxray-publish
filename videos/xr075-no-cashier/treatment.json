@@ -1,0 +1,754 @@
+{
+ "about": "Everybody has an order they would not say to a cashier; by the end you know people tend to spend more on a screen, that extras explain a part, and that researchers suspect the other part is that nobody hears you.",
+ "subject": "object",
+ "why_this_form": "The question is what changes when a person disappears, so one counter stays locked and only the watcher is swapped; the burger is the instrument that shows the answer. Real eyes cannot be built, everything else is ours.",
+ "visual_idea": {
+  "image": "One locked counter and one burger that works as a gauge: watched it shrinks, unwatched it grows; our X-ray shows the order that was not said.",
+  "why_it_explains": "Only one variable changes, the watcher, so the shot itself is the experiment.",
+  "stages": [
+   {
+    "shot": "s03c",
+    "state": "the look squashes the unsaid order into a small one"
+   },
+   {
+    "shot": "s04c",
+    "state": "without a face the burger grows"
+   },
+   {
+    "shot": "s11",
+    "state": "the X-ray finds the witness the screen removed"
+   },
+   {
+    "shot": "s12",
+    "state": "watched again, it shrinks"
+   },
+   {
+    "shot": "s15",
+    "state": "said out loud, full size"
+   }
+  ]
+ },
+ "opening": {
+  "picture": "The cashier is a glowing skeleton with a real skull, staring at a triple bacon burger that floats in the air taken apart in fifteen layers.",
+  "first_words": "You'd NEVER say this order out loud.",
+  "music": "one low hum from frame 0",
+  "effect": "air rushes, then fifteen layers crash together at 1.2 s",
+  "together": "The food says yes, his face says really?, and the words name the embarrassment.",
+  "next_2_seconds": "At 3.05 he is replaced by a kiosk in the same place and more bacon drops."
+ },
+ "spine": {
+  "person": "one real barista (the witness)",
+  "place": "one cafe counter",
+  "series": "one Coverr take of the barista",
+  "thread": "the burger, always on the same spot, and the mint line"
+ },
+ "creative": {
+  "by": "creative agent",
+  "wild_ideas": [
+   "The burger is a social gauge: a stare physically squashes the stack, and the moment the stare is gone it springs up layer by layer.",
+   "The mint X-ray goes through the kiosk and finds the barista still standing inside its silhouette, then he dissolves on the word 'remove'.",
+   "His raised eyebrow survives the swap to a machine as a dashed mint line, comes loose, falls and bounces on the marble like a dropped coin.",
+   "A phone handset cut open by X-ray shows a triple stack of bacon jammed behind the mouthpiece holes, unable to get out as a voice.",
+   "The line behind you is never seen, only its shadows, which climb the counter and cover the burger one by one while it sheds layers.",
+   "Shot from the burger's point of view: two eyes fill the sky above the bun, then slide away like a lid and leave the cool glow of a screen.",
+   "A receipt written in two inks: the small order you said in black, and the order you swallowed in mint between the lines, visible only under X-ray."
+  ],
+  "technique": "stare-driven burger gauge, locked counter",
+  "why_this_topic_needs_it": "The claim is that one variable changes the order: whether someone is watching. Keeping counter, framing and burger identical while only the watcher is swapped turns the shot itself into the experiment.",
+  "trials": [
+   {
+    "dimension": "structure",
+    "what": "The first and last frame are the same tower at the same counter: a secret at the start, shouted proudly at the end",
+    "expect": "The ending pays off the hook and runs cleanly into the replay, so more viewers reach the last second and loop."
+   },
+   {
+    "dimension": "camera",
+    "what": "All counter shots share one locked frame; only the watcher changes, moves are kept for the X-ray and the turn-around",
+    "expect": "The swap from barista to kiosk reads instantly without a label, and the two camera moves feel like reveals."
+   },
+   {
+    "dimension": "sound",
+    "what": "The stare has its own sound: room tone drops to one low hum when someone is watching, cheerful taps exist only when nobody is",
+    "expect": "Viewers feel the pressure before the narration names it."
+   }
+  ]
+ },
+ "treatments": [
+  {
+   "name": "One Counter, One Burger",
+   "idea": "One locked counter where only the watcher changes, barista, kiosk, then shadows in line, and one burger grows or shrinks as the gauge; the X-ray reveals the unsaid order and the removed witness, and the end loops into the first frame.",
+   "scores": {
+    "stops_scroll": 9,
+    "clarity": 9,
+    "curiosity_to_the_end": 8,
+    "explains_the_science": 8,
+    "feasible_perfectly": 8,
+    "originality_vs_last_5": 9
+   }
+  },
+  {
+   "name": "The Order's Confession",
+   "idea": "A single endless receipt scrolls through the whole video: black ink is what you said, mint ink under the X-ray is what you swallowed.",
+   "scores": {
+    "stops_scroll": 6,
+    "clarity": 8,
+    "curiosity_to_the_end": 7,
+    "explains_the_science": 8,
+    "feasible_perfectly": 9,
+    "originality_vs_last_5": 8
+   }
+  },
+  {
+   "name": "Burger's Eye View",
+   "idea": "Everything is seen from the plate looking up: eyes loom overhead and layers flee, a screen's glow replaces them and layers rain down.",
+   "scores": {
+    "stops_scroll": 8,
+    "clarity": 6,
+    "curiosity_to_the_end": 7,
+    "explains_the_science": 5,
+    "feasible_perfectly": 4,
+    "originality_vs_last_5": 9
+   }
+  }
+ ],
+ "chosen": "One Counter, One Burger",
+ "devices": [
+  {
+   "idea": "Being looked at shrinks what you say compared with what you want",
+   "kind": "emotion",
+   "device": "mint ghost burger squashed by stare",
+   "shot": "s03c",
+   "why_best": "Wanted and spoken order occupy the same spot at once, so the lost layers are seen, not explained.",
+   "rejected": [
+    "thought bubble with a big burger next to a speech bubble with a small one",
+    "an embarrassment meter dropping beside the customer"
+   ]
+  },
+  {
+   "idea": "A screen has none of the facial signals that judge you",
+   "kind": "mechanism",
+   "device": "loose eyebrow bouncing on marble",
+   "shot": "s04b",
+   "why_best": "It turns an absence into a physical object and is the funniest image in the video.",
+   "rejected": [
+    "crossed-out face icon on the kiosk",
+    "split screen of a frowning face and a blank screen"
+   ]
+  },
+  {
+   "idea": "Orders on the screen came to about 14 percent more",
+   "kind": "quantity",
+   "device": "twin receipts, 100 against 114",
+   "shot": "s05",
+   "why_best": "A receipt is already a measure of spending, and its length can carry the true ratio.",
+   "rejected": [
+    "two stacks of coins",
+    "a second burger 14 percent taller, too subtle to read"
+   ]
+  },
+  {
+   "idea": "The online jump was far larger for bacon than for vegetables",
+   "kind": "comparison",
+   "device": "bacon-strip bar versus one pepper ring",
+   "shot": "s08",
+   "why_best": "The bars are made of the thing they count, so the contrast needs almost no text.",
+   "rejected": [
+    "ordinary coloured bar chart",
+    "a seesaw with bacon and peppers, which suggests weight and not increase"
+   ]
+  },
+  {
+   "idea": "On the phone an indulgent order must be spoken and heard by someone",
+   "kind": "mechanism",
+   "device": "bacon jammed in transparent mouthpiece",
+   "shot": "s09b",
+   "why_best": "It makes the researchers' guess literal: the order exists but cannot get out through the voice.",
+   "rejected": [
+    "sound waves travelling down a phone wire to an ear",
+    "a speech bubble shrinking letter by letter"
+   ]
+  },
+  {
+   "idea": "Imagined people waiting behind you bring the pressure back",
+   "kind": "emotion",
+   "device": "queue shadows swallowing the burger",
+   "shot": "s12",
+   "why_best": "Shadows show a presence you feel without turning around and set up the real turn-around in s14.",
+   "rejected": [
+    "footage of a real queue, which gives away the reveal",
+    "a countdown timer on the kiosk, which is time pressure only"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "t0": 0,
+   "t1": 1.98,
+   "words": "You'd NEVER say this order out loud.",
+   "kind": "augmented",
+   "see": "The cashier is a glowing X-ray skeleton with real eyeballs, mouth open at a triple bacon burger that floats in loose layers in full colour; the burger slams together and his eyes pop out",
+   "sound": "a low boom and rushing air, fifteen tiny notes, then the crash and the scanner",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "opening",
+   "role": "feeling",
+   "because": "The stare: his eyes and our burger meet: this shot answers it.",
+   "search": "barista looking down deadpan",
+   "fallback": "another take of the same barista series",
+   "earns_place": "Being looked at only works with real human eyes; a drawing of a stare does not embarrass anybody."
+  },
+  {
+   "id": "s01b",
+   "t0": 1.98,
+   "t1": 3.05,
+   "words": "out loud.",
+   "kind": "augmented",
+   "see": "The camera goes in without a cut: the skull with its jaw hanging open over the closed burger",
+   "sound": "heavy landing on the cut",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "feeling",
+   "because": "Who would you have to say it to: this shot answers it.",
+   "join": {
+    "link": "same_scene",
+    "carries": "one continuous camera move"
+   },
+   "search": "barista looking down deadpan",
+   "fallback": "another take of the same barista series",
+   "earns_place": "Being looked at only works with real human eyes; a drawing of a stare does not embarrass anybody.",
+   "take_of": "s01"
+  },
+  {
+   "id": "s02",
+   "t0": 3.05,
+   "t1": 4.98,
+   "words": "But you'd tap it on a screen.",
+   "kind": "ours",
+   "see": "Same tower, same place, but he is a kiosk now; a tap adds more bacon",
+   "sound": "one clean beep on the cut, bass and snaps start",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "opens_question",
+   "because": "What if he was not there?: this shot answers it.",
+   "join": {
+    "link": "same_scene",
+    "carries": "the tower stays pixel-locked, only what is behind it changes"
+   },
+   "bank_area": 0
+  },
+  {
+   "id": "s03a",
+   "t0": 4.98,
+   "t1": 7.32,
+   "words": "At the counter, you want the triple.",
+   "kind": "augmented",
+   "see": "The skeleton is still there while an X-ray burger, the order in your head, stacks up layer by layer",
+   "sound": "hum returns, thirteen small notes climbing",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "shows_cause",
+   "because": "Back to the person: what is in your head: this shot answers it.",
+   "join": {
+    "link": "same_scene",
+    "carries": "the counter, and the burger's place taken by its own X-ray"
+   },
+   "search": "barista looking down deadpan",
+   "fallback": "another take of the same barista series",
+   "earns_place": "Being looked at only works with real human eyes; a drawing of a stare does not embarrass anybody.",
+   "take_of": "s01"
+  },
+  {
+   "id": "s03b",
+   "t0": 7.32,
+   "t1": 9.28,
+   "words": "Then a real person looks at you,",
+   "kind": "augmented",
+   "see": "On 'a real person' the mint line crosses and the skeleton gets its skin back; a raised mint eyebrow pops over his own",
+   "sound": "everything drops to the hum",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "feeling",
+   "because": "The wish is complete, now somebody sees it: this shot answers it.",
+   "join": {
+    "link": "same_scene",
+    "carries": "one continuous take and camera move"
+   },
+   "search": "barista looking down deadpan",
+   "fallback": "another take of the same barista series",
+   "earns_place": "Being looked at only works with real human eyes; a drawing of a stare does not embarrass anybody.",
+   "take_of": "s01"
+  },
+  {
+   "id": "s03c",
+   "t0": 9.28,
+   "t1": 14.62,
+   "words": "and out comes this. / Uh... just a small, thanks.",
+   "kind": "augmented",
+   "see": "The X-ray order is squeezed flat and a tiny burger plops out; it shrinks on 'small' and on 'thanks' while the unsaid order stays as a faint outline",
+   "sound": "falling tone, a small plop, silence",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "shows_consequence",
+   "because": "The look has a result: this shot answers it.",
+   "join": {
+    "link": "same_scene",
+    "carries": "one continuous take and camera move"
+   },
+   "search": "barista looking down deadpan",
+   "fallback": "another take of the same barista series",
+   "earns_place": "Being looked at only works with real human eyes; a drawing of a stare does not embarrass anybody.",
+   "take_of": "s01"
+  },
+  {
+   "id": "s04a",
+   "t0": 14.62,
+   "t1": 17.05,
+   "words": "Now swap that person for a screen.",
+   "kind": "augmented",
+   "see": "The mint line crosses and the barista becomes a kiosk; the burger grows back as soon as he is gone",
+   "sound": "scan sweep",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "opens_question",
+   "because": "He caused it, so take him out: this shot answers it.",
+   "join": {
+    "link": "same_scene",
+    "carries": "one continuous take, same camera"
+   },
+   "search": "barista looking down deadpan",
+   "fallback": "another take of the same barista series",
+   "earns_place": "Being looked at only works with real human eyes; a drawing of a stare does not embarrass anybody.",
+   "take_of": "s01"
+  },
+  {
+   "id": "s04b",
+   "t0": 17.05,
+   "t1": 19.08,
+   "words": "No face. No eyebrow.",
+   "kind": "ours",
+   "see": "On the black screen a dashed mint face fades, one raised eyebrow is left, and it falls off",
+   "sound": "boing, then a coin on stone",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "shows_cause",
+   "because": "What exactly is missing: this shot answers it.",
+   "join": {
+    "link": "same_scene",
+    "carries": "the camera goes in without a cut"
+   },
+   "bank_area": 0
+  },
+  {
+   "id": "s04c",
+   "t0": 19.08,
+   "t1": 21.42,
+   "words": "And the order starts to grow.",
+   "kind": "ours",
+   "see": "Every tap adds a line to the list and a layer to the burger",
+   "sound": "a rising note per tap, wet landings",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "shows_consequence",
+   "because": "Nothing judges, so it grows: this shot answers it.",
+   "join": {
+    "link": "same_scene",
+    "carries": "the camera goes out without a cut"
+   },
+   "bank_area": 0
+  },
+  {
+   "id": "s05",
+   "t0": 21.42,
+   "t1": 27.36,
+   "words": "At one fast food chain, people who ordered on the screen spent about 14 percent more.",
+   "kind": "ours",
+   "see": "Two receipts print on a ticket rail; the screen's one gets a mint strip, + Extras $1.40, and ends exactly 14 percent longer",
+   "sound": "printer, clunk, second printer alone, bell",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "shows_proof",
+   "because": "Is it only a story? Here is the money: this shot answers it.",
+   "join": {
+    "link": "same_scene",
+    "carries": "the counter stays, kiosk and burger slide out"
+   },
+   "bank_area": 0
+  },
+  {
+   "id": "s06",
+   "t0": 27.36,
+   "t1": 32.36,
+   "words": "Part of that is the machine. It never forgets to ask, fries with that?",
+   "kind": "ours",
+   "see": "The kiosk and the burger push the receipts out; pop-ups pile up on the screen and fries land on the counter",
+   "sound": "one tone per pop-up",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "shows_cause",
+   "because": "The boring explanation first: this shot answers it.",
+   "join": {
+    "link": "match_motion",
+    "carries": "the same push crosses the cut"
+   },
+   "bank_area": 0
+  },
+  {
+   "id": "s07",
+   "t0": 32.36,
+   "t1": 41.42,
+   "words": "But look what happens with pizza. At one pizza place, people ordering online went for double and triple bacon way more than people on the phone.",
+   "kind": "ours",
+   "see": "Two pizzas on the same counter, one ordered by a yellow phone, one on a screen; bacon rains on the second",
+   "sound": "landings on double and triple",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "shows_proof",
+   "because": "A case where nothing pushes extras: this shot answers it.",
+   "join": {
+    "link": "match_motion",
+    "carries": "kiosk, burger and fries slide out as the pizzas slide in"
+   },
+   "bank_area": 0
+  },
+  {
+   "id": "s08",
+   "t0": 41.42,
+   "t1": 44.9,
+   "words": "Double vegetables? Nowhere near that jump.",
+   "kind": "ours",
+   "see": "Bacon piles up into a tower next to two lonely pepper rings: 10x+ bigger jump for bacon",
+   "sound": "eleven rising notes, one small tick",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "shows_proof",
+   "because": "Was it just more of everything?: this shot answers it.",
+   "join": {
+    "link": "match_motion",
+    "carries": "the pizzas slide out, the counter stays and bacon falls on it"
+   },
+   "bank_area": 0
+  },
+  {
+   "id": "s09a",
+   "t0": 44.9,
+   "t1": 47.62,
+   "words": "Even when they compared the same customers.",
+   "kind": "ours",
+   "see": "Two slips with the same customer number, circled",
+   "sound": "paper, pen",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "shows_proof",
+   "because": "Maybe they were different people?: this shot answers it.",
+   "join": {
+    "link": "same_scene",
+    "carries": "same marble, same bacon"
+   },
+   "bank_area": 0
+  },
+  {
+   "id": "s09b",
+   "t0": 47.62,
+   "t1": 52.76,
+   "words": "The researchers' best guess? On the phone, somebody has to HEAR you say it.",
+   "kind": "ours",
+   "see": "A big yellow phone in front of the barista; the X-ray line crosses: bacon travels through the handle to the ear end and the skeleton that hears it drops its jaw",
+   "sound": "muffled squeaks on hear, say, it",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "shows_cause",
+   "because": "So what is different by phone?: this shot answers it.",
+   "join": {
+    "link": "match_shape",
+    "carries": "the yellow phone stays in the same place"
+   },
+   "bank_area": 0
+  },
+  {
+   "id": "s10",
+   "t0": 52.76,
+   "t1": 54.12,
+   "words": "Triple bacon.",
+   "kind": "augmented",
+   "see": "The skeleton still listens, eyes out; three strips of bacon come out of the ear end of the phone",
+   "sound": "dead silence",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "feeling",
+   "because": "This is what it feels like to say it: this shot answers it.",
+   "join": {
+    "link": "match_shape",
+    "carries": "the yellow phone goes on in the same place"
+   },
+   "search": "barista looking down deadpan",
+   "fallback": "another take of the same barista series",
+   "earns_place": "Being looked at only works with real human eyes; a drawing of a stare does not embarrass anybody.",
+   "take_of": "s01"
+  },
+  {
+   "id": "s11",
+   "t0": 54.12,
+   "t1": 63.2,
+   "words": "This is Stories X-Ray... It may just remove the witness.",
+   "kind": "augmented",
+   "see": "The bacon lands on the burger; then the X-ray goes over the kiosk and there was the skeleton in there, chewing; he turns into the barista and fades on the word witness",
+   "sound": "logo, scan, hum that dies",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "answers",
+   "because": "The answer: what the screen took away: this shot answers it.",
+   "join": {
+    "link": "match_shape",
+    "carries": "the three strips of bacon fly on into the burger"
+   },
+   "search": "barista looking down deadpan",
+   "fallback": "another take of the same barista series",
+   "earns_place": "Being looked at only works with real human eyes; a drawing of a stare does not embarrass anybody.",
+   "take_of": "s01"
+  },
+  {
+   "id": "s12",
+   "t0": 63.2,
+   "t1": 72.74,
+   "words": "Now put someone back... And they ordered less.",
+   "kind": "ours",
+   "see": "We see it from inside the ordering screen, through its frame: behind the burger dark figures rise with only eyes and mint eyebrows; they look at the order, lean in and raise a brow, and the burger loses its layers",
+   "sound": "low bumps as each one rises, ticks when the eyes open, a heartbeat, then things flying off",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "shows_proof",
+   "because": "Test the answer backwards: this shot answers it.",
+   "join": {
+    "link": "match_motion",
+    "carries": "the burger stays while the room slides behind it"
+   },
+   "bank_area": 0
+  },
+  {
+   "id": "s13",
+   "t0": 72.74,
+   "t1": 76.92,
+   "words": "Same screen. Same menu. One stranger behind you.",
+   "kind": "ours",
+   "see": "Same counter, same screen, short order; in the glass appears the reflection of a real woman",
+   "sound": "the scanner, one tap, then the hum",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "opens_question",
+   "because": "What changed? Only one thing: this shot answers it.",
+   "join": {
+    "link": "match_motion",
+    "carries": "the kiosk slides in and the shrunken burger stays"
+   },
+   "bank_area": 0.3,
+   "earns_place": "The reflection of a real stranger makes the back of your neck tickle; it cannot be built.",
+   "take_of": "s14"
+  },
+  {
+   "id": "s14",
+   "t0": 76.92,
+   "t1": 80.7,
+   "words": "But that stranger? Probably busy picking their own.",
+   "kind": "augmented",
+   "see": "The real woman in the same cafe, busy with her menu; her own X-ray order stacks up in the air",
+   "sound": "room, a page turning",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "answers",
+   "because": "Was she really watching?: this shot answers it.",
+   "join": {
+    "link": "through",
+    "carries": "from her reflection to her"
+   },
+   "search": "barista looking down deadpan",
+   "fallback": "another take of the same barista series",
+   "earns_place": "Being looked at only works with real human eyes; a drawing of a stare does not embarrass anybody."
+  },
+  {
+   "id": "s15",
+   "t0": 80.7,
+   "t1": 84.394,
+   "words": "Okay! TRIPLE bacon!",
+   "kind": "augmented",
+   "see": "Her X-ray order lands on the counter as a real burger that explodes into the triple; the mint line turns the barista into the skeleton of the first frame",
+   "sound": "eleven landings and a crash",
+   "music": "bass and snaps when nobody watches, one low hum when somebody does",
+   "transition": "cut",
+   "role": "shows_consequence",
+   "because": "So say it: this shot answers it.",
+   "join": {
+    "link": "match_shape",
+    "carries": "the burger arrives from the place of her X-ray order"
+   },
+   "search": "barista looking down deadpan",
+   "fallback": "another take of the same barista series",
+   "earns_place": "Being looked at only works with real human eyes; a drawing of a stare does not embarrass anybody.",
+   "take_of": "s01"
+  }
+ ],
+ "mix": {
+  "real": 0.0,
+  "augmented": 39.1,
+  "ours": 60.9
+ },
+ "takes_search": {
+  "s01": {
+   "sites": [
+    "Coverr",
+    "Mixkit",
+    "Videezy",
+    "Vecteezy",
+    "archive.org"
+   ],
+   "chosen": "https://coverr.co/videos/barista-uses-airpot-coffee-dispenser-4akbn4wsk5",
+   "connects": "His eyes point down and to the right, exactly at the spot where our burger stands, so real look and invented food meet in one line.",
+   "not_stock": "He does not smile or pose: tattoos, moustache, a tired serious look in the middle of a job, and an impossible burger in front of him.",
+   "candidates": [
+    {
+     "page": "https://coverr.co/videos/barista-uses-airpot-coffee-dispenser-4akbn4wsk5",
+     "why_not": "chosen"
+    },
+    {
+     "page": "https://coverr.co/videos/barista-gives-coffee-to-a-customer-o0v2li1o0w",
+     "why_not": "he looks at the cup and a customer walks in front; kept only as blurred background"
+    },
+    {
+     "page": "https://coverr.co/videos/a-customer-pays-with-apple-pay-at-the-cafe-4gpfpnew9q",
+     "why_not": "hands and a card reader, no face"
+    },
+    {
+     "page": "https://coverr.co/videos/close-up-of-barista-taking-money-from-a-customer-piv7apzwor",
+     "why_not": "hands only, no look"
+    },
+    {
+     "page": "https://coverr.co/videos/barista-adds-steamed-milk-and-foam-to-espresso-eczocyhka6",
+     "why_not": "his eyes are out of the frame"
+    },
+    {
+     "page": "https://coverr.co/videos/barista-making-coffees-7ggyyzhroc",
+     "why_not": "seen from behind the whole take"
+    },
+    {
+     "page": "https://coverr.co/videos/barista-sprays-cleaning-liquid-on-a-big-wooden-table-tloeqskayr",
+     "why_not": "he cleans a table, nothing to judge"
+    },
+    {
+     "page": "https://coverr.co/videos/coffee-shop-barista-emzsckro35",
+     "why_not": "black and white and out of focus"
+    },
+    {
+     "page": "https://coverr.co/videos/giving-cashier-a-credit-card-d19fuwqtlw",
+     "why_not": "shoe shop, face mask"
+    },
+    {
+     "page": "https://www.videezy.com/people/13162-bartender-using-ipad-to-type-in-credit-card-free-stock-footage",
+     "why_not": "typing on a tablet, no look at the customer"
+    }
+   ]
+  },
+  "s14": {
+   "sites": [
+    "Coverr",
+    "Mixkit",
+    "Videezy",
+    "Vecteezy"
+   ],
+   "chosen": "https://coverr.co/videos/woman-reading-a-menu-pouhljdjqq",
+   "connects": "She is first a reflection in our kiosk glass and then the real person when we turn round; her menu answers our menu.",
+   "not_stock": "Profile, mouth half open, eyes running down the page: she is really choosing and does not know the camera is there.",
+   "candidates": [
+    {
+     "page": "https://coverr.co/videos/woman-reading-a-menu-pouhljdjqq",
+     "why_not": "chosen"
+    },
+    {
+     "page": "https://coverr.co/videos/a-young-man-goes-to-a-cafe-to-work-y3q0zoek0j",
+     "why_not": "looks down but at nothing, walks with a cup"
+    },
+    {
+     "page": "https://coverr.co/videos/woman-waiting-to-meet-someone-anwbf9gy6g",
+     "why_not": "a pose in the street"
+    },
+    {
+     "page": "https://coverr.co/videos/girl-waiting-for-the-coffee-machine-to-finish-brewing-egnh3omocs",
+     "why_not": "alone at home, not in a line"
+    },
+    {
+     "page": "https://coverr.co/videos/two-friends-at-a-cafe-vppfwawbea",
+     "why_not": "two people talking at a table"
+    },
+    {
+     "page": "https://coverr.co/videos/queue-to-a-newspaper-store-3rfim0jao5",
+     "why_not": "a line, but far away in the street with shop signs"
+    },
+    {
+     "page": "https://coverr.co/videos/woman-in-a-restaurant-holding-a-cup-of-coffee-xu7u5ayrj5",
+     "why_not": "no face in the frame"
+    },
+    {
+     "page": "https://coverr.co/videos/woman-carrying-boots-to-the-cashier-2cbo9cmnjn",
+     "why_not": "shoe shop, face mask"
+    },
+    {
+     "page": "https://www.vecteezy.com/video/1787529-bartender-using-ipad-to-type-in-credit-card-free-stock-footage",
+     "why_not": "a worker, not a customer"
+    }
+   ]
+  }
+ },
+ "attacks": [
+  {
+   "problem": "14 percent looks like nothing at true scale",
+   "fix": "the first receipt stops, the second prints its extra strip alone, in mint"
+  },
+  {
+   "problem": "a line behind you is hurry, not shame",
+   "fix": "the script says pressure, and the figures are dark cartoon-eyed shapes, because the study was imagined"
+  },
+  {
+   "problem": "pizza feels like a new video",
+   "fix": "same marble, the phone from it returns as the X-ray shot"
+  }
+ ],
+ "directed_by": "main session",
+ "virality": {
+  "by": "virality agent",
+  "who_shares_it": "People aged 16-35 who always use the kiosk even when the counter is empty, sending it to the friend, partner or sibling whose order is always embarrassing; also fast food and coffee workers.",
+  "what_they_write_when_sharing": "\"this is you with the triple bacon\" / \"why I walk past an empty counter to use the kiosk\"",
+  "what_people_argue_about": "Whether it is shame or just the machine upselling you, and whether cashiers really judge.",
+  "moment_they_rewatch": "The eyebrow coming loose and bouncing on the counter, the loop from the last tower slam to frame 0, and the barista found behind the kiosk in X-ray.",
+  "opening_verdict": "Strong but not safe: tower plus deadpan stare reads with no sound; the danger is that a bored thumb sees a big burger video, so his eyes must stay visible and something must change before second 1.",
+  "swipe_risks": [
+   {
+    "at": 0.4,
+    "why": "If the tower only sways it looks like a still food ad.",
+    "fix": "The bun lands on frame 11, the tower squashes, hops at 1.4 s and one more bacon layer slides in."
+   },
+   {
+    "at": 3.05,
+    "why": "The barista-to-kiosk swap can read as a random new shot.",
+    "fix": "Tower pixel-locked across the cut, one hard beep on it, an extra layer lands within a second."
+   },
+   {
+    "at": 21.4,
+    "why": "Two receipts at true 100:114 scale differ very little.",
+    "fix": "The short one stops with a clunk, the other prints its extra strip alone in mint with +14% on it."
+   },
+   {
+    "at": 32.35,
+    "why": "New food and the longest shot: it feels like the video starts over.",
+    "fix": "Same marble, phone and online side by side from the first frame, push-in when the bacon escalates."
+   },
+   {
+    "at": 44.9,
+    "why": "Two order slips is paperwork right after another chart.",
+    "fix": "2.7 s only, the matching number circled in mint, then the jammed phone."
+   },
+   {
+    "at": 54.5,
+    "why": "The brand line can look like an outro.",
+    "fix": "It plays over the live kiosk shot and the scan line starts before the logo has left."
+   }
+  ]
+ }
+}

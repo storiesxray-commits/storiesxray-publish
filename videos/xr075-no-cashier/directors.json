@@ -1,0 +1,267 @@
+{
+ "creative": {
+  "wild_ideas": [
+   "The burger is a social gauge: a stare physically squashes the stack, and the moment the stare is gone it springs up layer by layer.",
+   "The mint X-ray goes through the kiosk and finds the barista still standing inside its silhouette, then he dissolves on the word 'remove'.",
+   "His raised eyebrow survives the swap to a machine as a dashed mint line, comes loose, falls and bounces on the marble like a dropped coin.",
+   "A phone handset cut open by X-ray shows a triple stack of bacon jammed behind the mouthpiece holes, unable to get out as a voice.",
+   "The line behind you is never seen, only its shadows, which climb the counter and cover the burger one by one while it sheds layers.",
+   "Shot from the burger's point of view: two eyes fill the sky above the bun, then slide away like a lid and leave the cool glow of a screen.",
+   "A receipt written in two inks: the small order you said in black, and the order you swallowed in mint between the lines, visible only under X-ray."
+  ],
+  "technique": "stare-driven burger gauge, locked counter",
+  "why_this_topic_needs_it": "The claim is that one variable changes the order: whether someone is watching. Keeping counter, framing and burger identical while only the watcher is swapped turns the shot itself into the experiment.",
+  "trials": [
+   {
+    "dimension": "structure",
+    "what": "The first and last frame are the same tower at the same counter: a secret at the start, shouted proudly at the end",
+    "expect": "The ending pays off the hook and runs cleanly into the replay, so more viewers reach the last second and loop."
+   },
+   {
+    "dimension": "camera",
+    "what": "All counter shots share one locked frame; only the watcher changes, moves are kept for the X-ray and the turn-around",
+    "expect": "The swap from barista to kiosk reads instantly without a label, and the two camera moves feel like reveals."
+   },
+   {
+    "dimension": "sound",
+    "what": "The stare has its own sound: room tone drops to one low hum when someone is watching, cheerful taps exist only when nobody is",
+    "expect": "Viewers feel the pressure before the narration names it."
+   }
+  ],
+  "devices": [
+   {
+    "idea": "Being looked at shrinks what you say compared with what you want",
+    "kind": "emotion",
+    "device": "mint ghost burger squashed by stare",
+    "shot": "s03c",
+    "why_best": "Wanted and spoken order occupy the same spot at once, so the lost layers are seen, not explained.",
+    "rejected": [
+     "thought bubble with a big burger next to a speech bubble with a small one",
+     "an embarrassment meter dropping beside the customer"
+    ]
+   },
+   {
+    "idea": "A screen has none of the facial signals that judge you",
+    "kind": "mechanism",
+    "device": "loose eyebrow bouncing on marble",
+    "shot": "s04b",
+    "why_best": "It turns an absence into a physical object and is the funniest image in the video.",
+    "rejected": [
+     "crossed-out face icon on the kiosk",
+     "split screen of a frowning face and a blank screen"
+    ]
+   },
+   {
+    "idea": "Orders on the screen came to about 14 percent more",
+    "kind": "quantity",
+    "device": "twin receipts, 100 against 114",
+    "shot": "s05",
+    "why_best": "A receipt is already a measure of spending, and its length can carry the true ratio.",
+    "rejected": [
+     "two stacks of coins",
+     "a second burger 14 percent taller, too subtle to read"
+    ]
+   },
+   {
+    "idea": "The online jump was far larger for bacon than for vegetables",
+    "kind": "comparison",
+    "device": "bacon-strip bar versus one pepper ring",
+    "shot": "s08",
+    "why_best": "The bars are made of the thing they count, so the contrast needs almost no text.",
+    "rejected": [
+     "ordinary coloured bar chart",
+     "a seesaw with bacon and peppers, which suggests weight and not increase"
+    ]
+   },
+   {
+    "idea": "On the phone an indulgent order must be spoken and heard by someone",
+    "kind": "mechanism",
+    "device": "bacon jammed in transparent mouthpiece",
+    "shot": "s09b",
+    "why_best": "It makes the researchers' guess literal: the order exists but cannot get out through the voice.",
+    "rejected": [
+     "sound waves travelling down a phone wire to an ear",
+     "a speech bubble shrinking letter by letter"
+    ]
+   },
+   {
+    "idea": "Imagined people waiting behind you bring the pressure back",
+    "kind": "emotion",
+    "device": "queue shadows swallowing the burger",
+    "shot": "s12",
+    "why_best": "Shadows show a presence you feel without turning around and set up the real turn-around in s14.",
+    "rejected": [
+     "footage of a real queue, which gives away the reveal",
+     "a countdown timer on the kiosk, which is time pressure only"
+    ]
+   }
+  ],
+  "treatments": [
+   {
+    "name": "One Counter, One Burger",
+    "idea": "One locked counter where only the watcher changes, barista, kiosk, then shadows in line, and one burger grows or shrinks as the gauge; the X-ray reveals the unsaid order and the removed witness, and the end loops into the first frame.",
+    "scores": {
+     "stops_scroll": 9,
+     "clarity": 9,
+     "curiosity_to_the_end": 8,
+     "explains_the_science": 8,
+     "feasible_perfectly": 8,
+     "originality_vs_last_5": 9
+    }
+   },
+   {
+    "name": "The Order's Confession",
+    "idea": "A single endless receipt scrolls through the whole video: black ink is what you said, mint ink under the X-ray is what you swallowed.",
+    "scores": {
+     "stops_scroll": 6,
+     "clarity": 8,
+     "curiosity_to_the_end": 7,
+     "explains_the_science": 8,
+     "feasible_perfectly": 9,
+     "originality_vs_last_5": 8
+    }
+   },
+   {
+    "name": "Burger's Eye View",
+    "idea": "Everything is seen from the plate looking up: eyes loom overhead and layers flee, a screen's glow replaces them and layers rain down.",
+    "scores": {
+     "stops_scroll": 8,
+     "clarity": 6,
+     "curiosity_to_the_end": 7,
+     "explains_the_science": 5,
+     "feasible_perfectly": 4,
+     "originality_vs_last_5": 9
+    }
+   }
+  ]
+ },
+ "virality": {
+  "who_shares_it": "People aged 16-35 who always use the kiosk even when the counter is empty, sending it to the friend, partner or sibling whose order is always embarrassing; also fast food and coffee workers.",
+  "what_they_write_when_sharing": "\"this is you with the triple bacon\" / \"why I walk past an empty counter to use the kiosk\"",
+  "what_people_argue_about": "Whether it is shame or just the machine upselling you, and whether cashiers really judge.",
+  "moment_they_rewatch": "The eyebrow coming loose and bouncing on the counter, the loop from the last tower slam to frame 0, and the barista found behind the kiosk in X-ray.",
+  "opening_verdict": "Strong but not safe: tower plus deadpan stare reads with no sound; the danger is that a bored thumb sees a big burger video, so his eyes must stay visible and something must change before second 1.",
+  "swipe_risks": [
+   {
+    "at": 0.4,
+    "why": "If the tower only sways it looks like a still food ad.",
+    "fix": "The bun lands on frame 11, the tower squashes, hops at 1.4 s and one more bacon layer slides in."
+   },
+   {
+    "at": 3.05,
+    "why": "The barista-to-kiosk swap can read as a random new shot.",
+    "fix": "Tower pixel-locked across the cut, one hard beep on it, an extra layer lands within a second."
+   },
+   {
+    "at": 21.4,
+    "why": "Two receipts at true 100:114 scale differ very little.",
+    "fix": "The short one stops with a clunk, the other prints its extra strip alone in mint with +14% on it."
+   },
+   {
+    "at": 32.35,
+    "why": "New food and the longest shot: it feels like the video starts over.",
+    "fix": "Same marble, phone and online side by side from the first frame, push-in when the bacon escalates."
+   },
+   {
+    "at": 44.9,
+    "why": "Two order slips is paperwork right after another chart.",
+    "fix": "2.7 s only, the matching number circled in mint, then the jammed phone."
+   },
+   {
+    "at": 54.5,
+    "why": "The brand line can look like an outro.",
+    "fix": "It plays over the live kiosk shot and the scan line starts before the logo has left."
+   }
+  ],
+  "hooks": [
+   {
+    "architecture": "social_dilemma",
+    "text": "You'd NEVER say this order out loud."
+   },
+   {
+    "architecture": "personal_question",
+    "text": "What do you order when nobody can hear you?"
+   },
+   {
+    "architecture": "extraordinary_number",
+    "text": "People spent about 14 percent more, and nobody asked them to their face."
+   },
+   {
+    "architecture": "visual_demo",
+    "text": "This burger grows every time the cashier disappears."
+   },
+   {
+    "architecture": "instant_experiment",
+    "text": "Say 'triple bacon' to a stranger. Right now."
+   },
+   {
+    "architecture": "tech_reveal",
+    "text": "A screen can't raise one eyebrow. Your burger knows."
+   },
+   {
+    "architecture": "false_intuition",
+    "text": "You think you're hungrier at the kiosk. Maybe you're just alone."
+   },
+   {
+    "architecture": "scientific_contradiction",
+    "text": "Double bacon jumped online. Double vegetables barely moved."
+   },
+   {
+    "architecture": "paradox",
+    "text": "Same menu, same person, two completely different dinners."
+   },
+   {
+    "architecture": "economic_contradiction",
+    "text": "The most expensive part of your lunch might be the missing cashier."
+   },
+   {
+    "architecture": "perspective_shift",
+    "text": "To the barista, you're one more order. To you, it's a trial."
+   },
+   {
+    "architecture": "inexplicable_everyday",
+    "text": "Why do you walk past an empty counter to use the screen?"
+   },
+   {
+    "architecture": "unexpected_consequence",
+    "text": "One stranger in line can shrink your burger."
+   },
+   {
+    "architecture": "hidden_discovery",
+    "text": "There's a second order hiding behind the one you said."
+   },
+   {
+    "architecture": "alien_perspective",
+    "text": "An alien would think cashiers are burger police."
+   },
+   {
+    "architecture": "impossible_scenario",
+    "text": "Imagine every restaurant read your order over a loudspeaker."
+   },
+   {
+    "architecture": "extreme_comparison",
+    "text": "Pizza by phone versus pizza online: watch the bacon."
+   },
+   {
+    "architecture": "contextual_warning",
+    "text": "The kiosk never judges you. It also never forgets the fries."
+   },
+   {
+    "architecture": "emotional_inversion",
+    "text": "You wanted the triple. Your mouth said small."
+   },
+   {
+    "architecture": "childhood_identification",
+    "text": "Remember whispering your order so your mom would say it?"
+   },
+   {
+    "architecture": "alternate_world",
+    "text": "What if the last cashier on Earth quit tomorrow?"
+   },
+   {
+    "architecture": "unsettling_reveal",
+    "text": "Somebody has been editing your lunch, and it's the guy at the register."
+   }
+  ]
+ }
+}
