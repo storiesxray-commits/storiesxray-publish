@@ -16,9 +16,12 @@ def A(t):
     if t>3.5: idx=mx(OFF+156,OFF,sm(3.42,4.32,t))
     z=sm(-.2,3.5,min(t,3.5)); lv=sm(-.8,3.4,c)
     cam=(mx(1.42,.98,z),mx(1335,1166,z),mx(-10,150,z),.004*np.sin(T*.9)); fall=1-1.0*sm(3.5,3.95,t)
-    return dict(idx=idx,t=T,cam=cam,amp=.50*(1-.55*k),h=mx(.43,.39,lv)+.46*k,ybase=mx(835,808,lv)+172*k,balloon=balloon(T),falls=(1 if fall>.02 else 0,T,max(fall,.02)),rings=rings(T,fall),ex=1.35*(1-.70*k),night=k)
+    return dict(idx=idx,t=T,cam=cam,amp=.50*(1-.55*k),h=mx(.43,.39,lv)+.10*k,ybase=mx(835,808,lv)+40*k,balloon=balloon(T),falls=(1 if fall>.02 else 0,T,max(fall,.02)),rings=rings(T,fall),ex=1.35,night=0)
 def B(t):                                                          # from the eye in the X-ray to the eye of the balloon; back; down its own water; brand over the sea; in
     u=t-19.55; T=5+u; idx=min(148+max(0,t-23.55)*60,215); a=sm(19.2,21.6,t); a0=sm(19.2,21.6,19.55); a=(a-a0)/(1-a0); d=sm(23.6,25.2,t); q=sm(26.7,28.75,t); up=440
+    s=mx(mx(3.3,2.02,a),1.32,d)*(1+1.5*q); cx=mx(mx(1552,1478,a),1330,d); yc=mx(mx(205,250,a)-up,1640,d); return dict(idx=idx,t=T,cam=(s,cx,900-yc*s,.004*np.sin(T)),amp=.46*(1-.15*d),h=.39,ybase=808,balloon=balloon(T,up),falls=(1,T,1),rings=rings(T),ex=1.35-.12*d,night=0)
+def E(t):                                                          # cut of 1/1/2027 (58.7 s, film time): 'why would JOY make me cry?' up to the eyes, down its own water, in; lands on the bed of the photos
+    u=t-13.94; T=5+u; idx=min(148+max(0,u-3.0)*60,215); a=sm(-.35,2.3,u); a0=sm(-.35,2.3,0); a=(a-a0)/(1-a0); d=sm(3.0,4.7,u); q=sm(3.9,5.9,u); up=440
     s=mx(mx(3.3,2.02,a),1.32,d)*(1+1.5*q); cx=mx(mx(1552,1478,a),1330,d); yc=mx(mx(205,250,a)-up,1640,d); return dict(idx=idx,t=T,cam=(s,cx,900-yc*s,.004*np.sin(T)),amp=.46*(1-.15*d),h=.39,ybase=808,balloon=balloon(T,up),falls=(1,T,1),rings=rings(T),ex=1.35-.12*d,night=0)
 DROPS=[(170,520,46,1.12,.9),(905,300,34,1.15,1.),(760,1010,58,1.08,.7),(330,1290,40,1.10,.8),(955,1240,74,1.05,.6),(95,930,28,1.18,1.),(560,240,24,1.15,1.),(640,1420,30,1.1,1.)]
 def D(t):                                                          # the word 'pause?' is at 57.60
@@ -27,11 +30,12 @@ def D(t):                                                          # the word 'p
     return dict(idx=170+(c-57.45)*60,t=T,cam=(s,cx,900-yc*s,.006*np.sin(w*.5)),amp=.46,h=.39,ybase=808,balloon=balloon(T),falls=(1,T,1),rings=rings(T),ex=1.35,night=0,tears=dr)
 def C(t):
     u=t-66.8; T=11+u*.55; z=sm(66.0,69.0,t); return dict(idx=min(118+u*60,215),t=T,cam=(mx(1.02,.95,z),mx(1185,1165,z),mx(110,170,z),0),amp=.13,h=.39,ybase=808,balloon=balloon(T),falls=(0,0,1),rings=[],ex=1.35,night=0)
-MM={'A':(0,4.25,A),'B':(19.55,28.55,B),'D':(57.45,63.35,D),'C':(66.8,68.4,C)}
+MM={'E':(13.94,19.40,E),'A':(0,4.25,A),'B':(19.55,28.55,B),'D':(57.45,63.35,D),'C':(66.8,68.4,C)}
 def params(t): return next(f for a,b,f in MM.values() if a-1e-6<=t<b+.02)(t)
 if __name__=='__main__':
     if MODE in MM: t0,t1,_=MM[MODE]
     else: t0,t1=map(float,MODE.split('-'))
+    if MODE=='E': MM.pop('B'); MM.pop('A')
     os.makedirs(OD,exist_ok=True); S=drive.Sea(WK+'/sea',WK+'/ph/wood_floor_deck/Diffuse.jpg',WK+'/face.png',W=W,H=W*16//9,AA=AA); L=[None,None]
     for i in range(round(t0*60),round(t1*60),ST):
         if (i//ST)%PN!=PI: continue
