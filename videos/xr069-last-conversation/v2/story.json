@@ -1,0 +1,178 @@
+{
+ "sha256": "088d7be49b57a6452cf8cf45e85aeaac608831edfcf80ee48757d0ac85193239",
+ "viewer": "blind agent, read nothing, watched only the 62 s cut (1/1/2027). After this review only 11.0-11.9 (camera move instead of a jump) and 21.7-30.1 (camera steps) were changed: the final file itself has not been judged again",
+ "told_back": "A man's wife has dementia and hasn't known his name for years. One day she says it, is herself for five minutes, then is gone again: a lucid episode. Families fear death is near because in one survey of 124 only 6% lived more than a week, but it went partly through hospices. Mayo Clinic collected 279 episodes; after almost half the person lived more than six months. Maybe the memories aren't erased, just out of reach. He goes back tomorrow just to be with her.",
+ "tells_the_topic": 8,
+ "got_lost_at": [
+  4.8,
+  36.5
+ ],
+ "would_swipe_at": {
+  "t": 21.5,
+  "why": "the human story stops and becomes a field of bulbs; almost nothing changes 21.7-23.5; second risk 44.5"
+ },
+ "slow_stretches": [
+  [
+   21.7,
+   23.5,
+   "bulbs hold still"
+  ],
+  [
+   36.7,
+   38.6,
+   "hospice circle"
+  ],
+  [
+   44.7,
+   46.6,
+   "second field of bulbs"
+  ],
+  [
+   53.7,
+   56.6,
+   "drawer"
+  ]
+ ],
+ "first_3s": {
+  "sees": "Couple photo; his head is torn out and flies off leaving a black hole while she keeps smiling",
+  "never_seen_because": "The torn face-shaped hole in a living photo shows forgetting in one image, and an older face fills the hole",
+  "score": 8
+ },
+ "first_5s": {
+  "at_1s": "A wife who has forgotten her husband; probably memory loss",
+  "at_3s": "The hole fills with an old man's face: he is the husband now",
+  "at_5s": "She said his name; an old man is on the phone and someone says Dad",
+  "understood_at": 1,
+  "question_in_my_head": "Why did she suddenly remember him, and does it last?",
+  "score_understood": 8,
+  "score_want_to_keep_watching": 8,
+  "change": "same man in the profile and the phone shot"
+ },
+ "after_the_end": {
+  "learned": "These clear moments have a name and don't always mean the person is about to die: after almost half of 279 episodes the person lived over six months",
+  "knew_it_before": false,
+  "would_tell_a_friend": "Yes, especially someone with a parent with dementia",
+  "image_that_stays": "The torn-out face in the photo, and finding that same cut-out in the drawer",
+  "score": 7
+ },
+ "looks_like_stock": [
+  "4.6-7.0",
+  "57.1-58.8 (mildly)"
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "sees": "see review 1/1/2027",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "r02",
+   "sees": "see review 1/1/2027",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "r03",
+   "sees": "see review 1/1/2027",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "s04",
+   "sees": "see review 1/1/2027",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s05",
+   "sees": "see review 1/1/2027",
+   "explains": 4,
+   "belongs": true
+  },
+  {
+   "id": "s05_b",
+   "sees": "see review 1/1/2027",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "wf",
+   "sees": "see review 1/1/2027",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "h07",
+   "sees": "see review 1/1/2027",
+   "explains": 5,
+   "belongs": true
+  },
+  {
+   "id": "gA",
+   "sees": "see review 1/1/2027",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "v12",
+   "sees": "see review 1/1/2027",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "v13",
+   "sees": "see review 1/1/2027",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "gW",
+   "sees": "see review 1/1/2027",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "wm",
+   "sees": "see review 1/1/2027",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "gB",
+   "sees": "see review 1/1/2027",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "cal",
+   "sees": "see review 1/1/2027",
+   "explains": 3,
+   "belongs": true
+  },
+  {
+   "id": "dr1",
+   "sees": "see review 1/1/2027",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "dr2",
+   "sees": "see review 1/1/2027",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "r36",
+   "sees": "see review 1/1/2027",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "s37",
+   "sees": "see review 1/1/2027",
+   "explains": 8,
+   "belongs": true
+  }
+ ]
+}

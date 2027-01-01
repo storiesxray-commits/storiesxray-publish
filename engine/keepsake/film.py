@@ -10,14 +10,14 @@ OWN={'s04','h07','sh','d25','s37','s27','s30','s32','s33','wf','wm','dr'}
 def cl(k,t):
     if k in('s01','r02'):return 's01r' if t<2.15 else 'op'
     return dict(s05='s04',v12='v',v13='v',dr1='dr',dr2='dr',s35='s33').get(k,k)
-def _lampA():   # one of the 134 that stay lit, near the middle: the camera goes to it and it is the lamp beside the calendar
+def _lampA(t=54.5):   # one of the 134 that stay lit, near the middle: the camera goes to it and it is the lamp beside the calendar
     import globeshots as G
-    P=G.P2[G.K2];q=gproj('gB',54.5,np.c_[P[:,0],np.full(len(P),.064),P[:,1]]);i=int(np.argmin(np.hypot(q[:,0]-600,q[:,1]-960)));return tuple(q[i])
+    P=G.P2[G.K2];X=np.c_[P[:,0],np.full(len(P),.064),P[:,1]];q=gproj('gB',54.5,X);i=int(np.argmin(np.hypot(q[:,0]-600,q[:,1]-960)));return tuple(gproj('gB',t,X)[i])
 # join into shot: (kind, seconds before the cut, seconds after, options)
 J=dict(r02=('cut',),r03=('thru',.24,.30,dict(a=(600,760),b=(560,640),z=1.55,zb=1.18,g=1.4,m=(.42,.62))),s04=('pan',.30,.34,dict(d=1)),s05=('cut',),wf=('match',.36,.50,{}),h07=('cut',),gA=('tilt',.30,.36,dict(d=1)),
  v12=('thru',.34,.48,dict(to=(330,700),a=(608,1000),b=(560,800),z=6.5,zb=1.25,g=1.5,m=(.55,.82))),v13=('cut',),gW=('thru',.52,.36,dict(a=(905,600),b=(540,900),z=7.0,zb=1.18,g=1.5,m=(.60,.86))),wm=('pan',.32,.36,dict(d=1)),gB=('thru',.42,.40,dict(r=24,a=(700,640),b=(540,1200),z=4.6,zb=1.4,g=1.5,m=(.52,.82))),
- cal=('thru',.46,.36,dict(a=_lampA,b=(872,1262),to=(872,1262),z=9.5,zb=1.22,g=1.5,m=(.55,.84))),sh=('pan',.36,.50,dict(d=1,open=.34,panel=1)),bx=('thru',.46,.40,dict(a=(600,1180),b=(540,900),z=4.2,zb=1.35,g=1.6,m=(.52,.80))),d25=('thru',.52,.38,dict(a=(560,760),b=(540,900),z=4.2,zb=1.3,g=1.6,m=(.52,.82))),s27=('thru',.40,.34,dict(a=(560,960),b=(540,900),z=2.3,zb=1.2)),
- dr1=('tilt',.28,.36,dict(d=1)),dr2=('cut',),s30=('tilt',.28,.36,dict(d=-1)),r31=('cut',),s32=('pan',.30,.36,dict(d=1)),s33=('cut',),s35=('cut',),r36=('match',.40,.06,{}),s37=('pan',.26,.40,dict(d=-1,open=.12)))
+ cal=('thru',.46,.36,dict(a=_lampA,b=(872,1262),to=(872,1262),z=9.5,zb=1.22,g=1.5,m=(.55,.84))),sh=('pan',.36,.50,dict(d=1,open=.34,panel=1)),bx=('same',.62,.14,{}),d25=('thru',.52,.38,dict(a=(560,760),b=(540,900),z=4.2,zb=1.3,g=1.6,m=(.52,.82))),s27=('thru',.40,.34,dict(a=(560,960),b=(540,900),z=2.3,zb=1.2)),
+ dr1=('tilt',.28,.36,dict(d=1)),dr2=('cut',),s30=('tilt',.28,.36,dict(d=-1)),r31=('cut',),s32=('pan',.30,.36,dict(d=1)),s33=('mix',.05,.05,{}),s35=('cut',),r36=('match',.40,.06,{}),s37=('pan',.26,.40,dict(d=-1,open=.12)))
 class R:
     def __init__(s,k):s.k=k;s.c=cv2.VideoCapture(C+k+'.mp4');s.n=int(s.c.get(7));s.i=-1;s.f=None
     def at(s,t):
@@ -27,7 +27,7 @@ class R:
             ok,f=s.c.read();s.i+=1
             if ok:s.f=f
         return s.f
-_r={};PUSH=dict(d25=(78.35,79.75,1.30,(560,960)))
+_r={};PUSH=dict(bx=(73.95,74.55,1.10,(540,900)),d25=(78.45,79.6,1.40,(560,960)))
 def _lift(w):x=np.arange(256)/255.;return np.clip(255*(x*(1-w)+w*(1-(1-x)**2.0)*(1-.0*x)),0,255).astype(np.uint8)
 # the camera leans in when something happens (word or light), then drifts back: (time, how much, where on screen)
 LEAN=[(21.55,.15,(540,640)),(12.45,.31,(90,950)),(27.35,.13,(540,900)),(30.25,.13,(540,900)),(36.15,.11,(330,700)),(48.85,.11,(540,1000)),(52.6,.09,(540,900)),(81.98,.09,(540,900)),(86.95,.24,(620,560)),(88.55,.14,(640,600)),(92.0,.11,(540,860)),(99.18,.23,(520,1050)),(103.22,.37,(420,1080)),(106.12,.18,(560,1050)),(111.45,.10,(500,1000))]
@@ -55,7 +55,7 @@ def wallv(t):
         if on>0:b=np.zeros_like(m);cv2.rectangle(b,(int((x-w*.60)/4),int((y-h*.62)/4)),(int((x+w*.60)/4),int((y+h*.62)/4)),1.,-1);m=np.maximum(m,b*on)
         u=t-q-.06
         if u>0:
-            z=np.linspace(0,1,140);hd=ss(0,.95,u);tl=ss(.45,1.35,u);k=(z<=hd)&(z>=tl);X=x+(620-x)*.35*z**2+20*np.sin(z*24-t*26+n_)*np.sin(np.pi*z)**.5;Y=y+(H+80-y)*z**1.35
+            arcs(l,x,y-h*.12,u,1 if n_%2 else -1,.8);z=np.linspace(0,1,140);hd=ss(0,.95,u);tl=ss(.45,1.35,u);k=(z<=hd)&(z>=tl);X=x+(620-x)*.35*z**2+20*np.sin(z*24-t*26+n_)*np.sin(np.pi*z)**.5;Y=y+(H+80-y)*z**1.35
             if k.sum()>1:l=cv2.max(l,poly(np.stack([X,Y],1)[k],4))
     m=cv2.resize(cv2.GaussianBlur(m,(0,0),3.2),(W,H))[...,None];o=o.astype('f4')*(1-m)+_wv['L']*m;o=glow(np.clip(o,0,255).astype(np.uint8),l,MINT);z=1.02+.035*(t-20.4);return lean(sway(zoom(o,(540,800),max(z,1.)),t),t)
 def get(k,t):
@@ -69,14 +69,24 @@ def get(k,t):
     f=over_(k,f,t)
     if k=='dr':g_=cv2.cvtColor(cv2.cvtColor(f,6),8);f=zoom(cv2.addWeighted(f,.80,g_,.18,0),(560,900),1.004+.016*(t-84))
     if k=='sh' and t<60.6:f=cv2.LUT(f,_lift(1-ss(59.7,60.6,t)))
+    if k=='r03':f=torn(f,t,1.0+.10*ss(4.6,7.0,t)+.9*ss(6.7,7.35,t)**2,.9*ss(6.05,6.35,t)*(1-ss(6.7,7.1,t)))
+    if k=='r31':z_=1.12+.05*ss(94.4,97.5,t);f=fore(table(f,FP[1]+z_*1322+2.5*math.sin(t*.9),(.50,.62,.76),3.),'fg_photo2.png',z_,FP[0],FP[1],2.2,(.50,.62,.76),t)
+    if k=='r36':f=fore(f,'fg_cups.png',1.0+.03*ss(108.5,110.3,t),FC[0],FC[1],3.,(.86,.95,1.02),t)
     if k=='r36':   # it is night at his window, and then it is tomorrow
         d_=ss(108.72,109.75,t);x_=GX2/W;m=np.clip((d_*1.9-x_*.9)/.5,0,1);m=m*m*(3-2*m);n=f.astype('f4');g=n.mean(-1,keepdims=True);nt=(n*.35+g*.65)*np.array([.62,.43,.33],'f4');dy=n*np.array([.93,1.05,1.14],'f4')*(1+.16*np.exp(-((GX2-200)/520)**2))[...,None];f=np.clip(nt*(1-m[...,None])+dy*m[...,None],0,255).astype(np.uint8)
     if k=='s04' and 12.3<t<14.4:f=catch(f,t,(1000,470),12.4,14.6,1.6,1.5)
     if k=='s04' and 15.6<t<17.2:f=catch(f,t,(1000,800),15.68,17.15,1.6,1.7)
+    if k=='s33' and t<103.45:q=1-ss(102.75,103.4,t);z_=1+.333*q;f=zoom(f,(263,1013),z_,(263+110*q,1013-129*q))
     if k=='s33' and 105.9<t<108.6:f=catch(f,t,(760,1000),106.05,108.6,1.3,1.6)
     if k=='s32' and 101.4<t<103:f=catch(f,t,(860,960),101.62,103.6,.35)
-    if k=='s04' and t>14.1:   # lucid: close on the photo, once
-        q=ss(14.15,14.75,t);f=zoom(f,(250,1060),1+.62*q,(250+150*q,1060-110*q)) if q>0 else f
+    if k=='s04' and 8.2<t<14.6:   # one step closer at every thing we learn
+        z_=1+(.12*ss(8.35,8.85,t)-.12*ss(10.25,10.75,t)+.17*ss(12.4,12.95,t))*(1-ss(13.9,14.55,t));f=zoom(f,(330,1030),z_) if z_>1.0005 else f
+    if k=='s04' and t>13.85:   # lucid: close on the photo, once
+        q=ss(13.9,14.55,t);f=zoom(f,(250,1060),1+.62*q,(250+150*q,1060-110*q)) if q>0 else f
+    if k=='gA' and 25.2<t<33.6:   # one step closer at every thing that is said of them
+        z_=1+(.11*ss(25.35,25.9,t)+.13*ss(27.15,27.7,t))*(1-ss(28.5,29.8,t))+.15*ss(30.05,30.6,t)*(1-ss(32.4,33.5,t));f=zoom(f,(540,1060),z_) if z_>1.0005 else f
+    if k=='gB' and 48.3<t<51.7:f=zoom(f,(540,1000),1+.13*ss(48.4,48.95,t)*(1-ss(50.4,51.6,t)))
+    if k in('s32','s33') and 102.55<t<103.45:f=cv2.convertScaleAbs(f,alpha=.68**(ss(102.62,102.88,t)*(1-ss(102.90,103.12,t))))   # the light goes out, and the next visit starts in the same dark
     f=lean(f,t)
     if over>0:f=zoom(f,(540,900),1+.05*over)      # past the end of a clip the camera keeps going
     if k in PUSH:a_,b_,z_,p_=PUSH[k];u_=min(max((t-a_)/(b_-a_),0),1);f=zoom(f,p_,1+(z_-1)*u_*u_*(3-2*u_))
@@ -117,9 +127,23 @@ def _mw(c):
 SHR=[(540,950,720),(312,372,250)]
 MR=[(390,900,200),(690,650,680)]   # his head in the photo, his head at the door: centre and height on screen (measured)
 MT=dict(wf=_mw,sh=lambda c:SHR,r36=lambda c:MR)
+_RW=[]
+def regw(a,e):
+    """the living photo has depth, the print does not: bend the print onto it"""
+    if e<.3:return a
+    if not _RW:
+        L=np.float32([(177,372,-26,17),(95,293,-25,28),(15,540,-4,8),(204,650,-18,-14),(392,216,-40,5),(305,212,-42,20),(220,385,-25,17),(300,480,-20,12),(395,455,0,0),(450,450,0,0),(450,560,0,0),(335,650,4,-16)])/.45
+        yy,xx=np.mgrid[0:H:8,0:W:8].astype('f4');u,v=xx/W,(yy/.45**0-422)/1058;base=(-8*(1-u)*0+0*u,((72*(1-u)+27*u)*(1-v)+(-2*(1-u)-32*u)*v)/.45);bx_=lambda p:((72*(1-p[0]/W)+27*p[0]/W)*(1-(p[1]-422)/1058)+(-2*(1-p[0]/W)-32*p[0]/W)*(p[1]-422)/1058)/.45
+        w=[np.exp(-((xx-p[0])**2+(yy-p[1])**2)/(2*200**2)) for p in L];s=sum(w)+.02;tp=np.clip((yy-425)/70,0,1)*np.clip((1475-yy)/70,0,1);tp=tp*tp*(3-2*tp)
+        rx=sum(w_*p[2] for w_,p in zip(w,L))/s*tp;ry=base[1]+sum(w_*(p[3]-bx_(p)) for w_,p in zip(w,L))/s*tp;_RW.extend(cv2.resize(q.astype('f4'),(W,H),interpolation=cv2.INTER_CUBIC) for q in(rx,ry))
+    yy,xx=np.mgrid[0:H,0:W].astype('f4');k=((e-.3)/.7)**1.5;return cv2.remap(a,xx-_RW[0]*k,yy-_RW[1]*k,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
 def join(k,pk,t,c):
     if callable(J[k][-1].get('a') if isinstance(J[k][-1],dict) else None):J[k][-1]['a']=J[k][-1]['a']()
     kd,p,q,o=J[k];u=min(max((t-c+p)/(p+q),0),1);A,B=get(pk,t),get(k,t)
+    if kd=='same':   # the photo on her shelf IS the photo of the two of them: corner on corner
+        PB=np.load('/tmp/w69/pb2.npy');pb=PB[min(max(int(round((t-66.2)*60)),0),len(PB)-1)];pa=(np.load('/tmp/w69/pa2.npy')[0]*(t-66.5)+np.load('/tmp/w69/pa2.npy')[1]).reshape(4,2);e=ss(0,.76,u);e=e*e*(3-2*e)*.5+e*.5
+        ca,cb=pa.mean(0),pb.mean(0);sa=np.linalg.norm(pa[1]-pa[0]);sb=np.linalg.norm(pb[1]-pb[0]);k_=(sb/sa)**e;P=(pa-ca)/sa*(1-e)*sa*k_+(pb-cb)*(e)*(sa*k_/sb)+ca+(cb-ca)*e
+        Az=cv2.warpPerspective(A,cv2.getPerspectiveTransform(np.float32(pa),np.float32(P)),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE);Az=cv2.convertScaleAbs(regw(Az,e),alpha=1+.9*e);return lmix(Az,B,ss(c-.09,c+.10,t))
     if kd=='mix':return lmix(A,B,ss(0,1,u))
     if kd=='rack':
         r=44*math.sin(math.pi*u)**1.3;m=ss(.30,.70,u);a,b=o.get('a',(540,900)),o.get('b',(540,900));x=ss(0,1,u);mv=(b[0]-a[0]),(b[1]-a[1])
@@ -195,6 +219,47 @@ def strip(f,t,lab,ts,y,a,b,gap):
     M,bk=_st[key];o=f.astype('f4')*(1-.90*bk*v);l=np.zeros((H,W),np.uint8);z=o[y-60:y+60]
     for m,q in zip(M,ts):on=ss(q-.04,q+.16,t);w_=(m/255.)[...,None]*v;z[:]=z*(1-w_*(.30+.70*on))+(np.array([255,255,255])*(1-on)+MINT*on)*w_*(.30+.70*on);l[y-60:y+60]=np.maximum(l[y-60:y+60],(m*(math.exp(-((t-q-.1)/.16)**2)*v)).astype(np.uint8))
     return glow(np.clip(o,0,255).astype(np.uint8),l,MINT)
+FP=(-260,250);FC=(-12,415)
+_fg={}
+def table(f,y0,gain,bl):
+    if '_tbl' not in _fg:a=cv2.imread('/tmp/w69/fg_photo.png')[1345:1640,480:1060];_fg['_tbl']=cv2.resize(np.hstack([a[:,::-1],a]),(W+80,H-1300),interpolation=cv2.INTER_CUBIC)
+    y0=int(y0);w=_fg['_tbl'];o=f.copy();n=H-y0;o[y0:]=np.clip(w[:n,40:40+W].astype('f4')*np.array(gain,'f4')*np.linspace(1.15,.55,n)[:,None,None],0,255).astype(np.uint8)
+    y1=max(y0-30,0);g=cv2.GaussianBlur(o[y1:],(0,0),bl);o[y1:]=g*0+g;m=np.clip((np.arange(y1,H)-(y0-7))/14,0,1)[:,None,None];o[y1:]=(f[y1:]*(1-m)+o[y1:]*m).astype(np.uint8);return o
+def fore(f,name,z,dx,dy,bl,gain,t):
+    if name not in _fg:a=cv2.imread('/tmp/w69/'+name,-1);_fg[name]=a
+    a=_fg[name];M=np.float32([[z,0,dx+3*math.sin(t*1.1)],[0,z,dy+2.5*math.sin(t*.9)]]);c=cv2.warpAffine(a[...,:3],M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE);m=cv2.warpAffine(a[...,3],M,(W,H)).astype('f4')/255
+    if bl:c=cv2.GaussianBlur(c,(0,0),bl);m=cv2.GaussianBlur(m,(0,0),bl)
+    m=m[...,None];return np.clip(f*(1-m)+c.astype('f4')*np.array(gain,'f4')*m,0,255).astype(np.uint8)
+_tp={}
+def torn(f,t,z,rim=0.):
+    """we are still looking through the hole of the photo: its torn edge stays in the picture"""
+    if not _tp:
+        r=np.random.default_rng(9);a=np.arctan2(GY2-900,(GX2-540)*1.35);n=lambda s,q:cv2.resize(r.normal(0,1,(H//s+2,W//s+2)).astype('f4'),(W,H),interpolation=cv2.INTER_CUBIC)*q
+        e=.045*np.sin(a*3+1)+.035*np.sin(a*5+2)+.02*np.sin(a*9)+n(60,.013)+n(18,.0035);d=np.sqrt(((GX2-540)/640)**2+((GY2-880)/1010)**2)-1-e;_tp['d']=d.astype('f4');_tp['g']=(n(11,.012)+n(34,.045))
+    d,g=[cv2.warpAffine(q,np.float32([[z,0,540*(1-z)],[0,z,880*(1-z)]]),(W,H),borderMode=cv2.BORDER_REPLICATE) for q in(_tp['d'],_tp['g'])];o=np.clip(d*W/3+.5,0,1)[...,None];w=np.clip((d-.052-.5*g*.5)*W/3+.5,0,1)[...,None];fib=np.array([214,226,232],'f4')*(.96+g[...,None]*.8)
+    sh=np.clip(1+d*4.5,0,1)[...,None]**2;b=f.astype('f4')*(1-.62*sh);yy=np.linspace(1,.72,H,dtype='f4')[:,None,None];ph=np.array([128,130,131],'f4')*yy*(1+g[...,None]*.25);out=b*(1-o)+(fib*(1-w)+ph*w)*o*.80
+    if rim>0:out=out+np.exp(-(d/.012)**2)[...,None]*np.array([90,190,255],'f4')*rim*.75
+    return np.clip(out,0,255).astype(np.uint8)
+def arcs(l,x,y,u,d=1,s=1.):   # somebody speaks: two small arcs at the mouth
+    for q in(0,.16):
+        v=(u-q)/.5
+        if 0<v<1:cv2.ellipse(l,(int(x*16),int(y*16)),(int((14+46*v)*s*16),int((14+46*v)*s*16)),0,-40 if d>0 else 140,40 if d>0 else 220,int(255*(1-v)),3,cv2.LINE_AA,4)
+def wire(t,spark=False):
+    y9=1500-1620*(lambda u:u*(.55+.45*u) if u>0 else 0)((t-78.42)/1.03);l=np.zeros((H,W),np.uint8);sw=6*math.sin(t*2.2);r=np.random.default_rng(6);E=[]
+    for sd in(-1,1):
+        z=np.linspace(0,1,80);ex=540+sd*(92+4*math.sin(t*1.7));X=(-60 if sd<0 else W+60)*(1-z)+ex*z;Y=(1130 if sd<0 else 1090)*(1-z)+(1000+sw*sd)*z+sd*70*np.sin(np.pi*z);E.append((ex,1000+sw*sd))
+        for o_ in(-13,13):cv2.polylines(l,[np.int32(np.stack([X,Y+o_],1)*16)],False,235,5,cv2.LINE_AA,4)
+        cv2.polylines(l,[np.int32(np.stack([X,Y],1)*16)],False,38,20,cv2.LINE_AA,4)
+        for q in range(9):   # the copper opens like a brush
+            an=r.uniform(-.75,.75);L_=r.uniform(38,82);s_=np.linspace(0,1,12);cv2.polylines(l,[np.int32(np.stack([ex-sd*s_*L_*np.cos(an*s_),1000+sw*sd+s_*L_*np.sin(an)*s_**.6+2*np.sin(t*5+q)],1)*16)],False,255,3,cv2.LINE_AA,4)
+    if not spark:return l,y9
+    s=np.zeros((H,W),np.uint8);rr=np.random.default_rng(int(t*30));x=np.linspace(E[0][0]+20,E[1][0]-20,14);y=1000+np.r_[0,rr.normal(0,17,12),0];cv2.polylines(s,[np.int32(np.stack([x,y],1)*16)],False,255,6,cv2.LINE_AA,4);return l,s
+def wirein(f,t):
+    """same wire, same place on the screen, while the camera goes from the drawing into the radio; then the spark jumps"""
+    if not 81.15<=t<82.75:return f
+    l,s=wire(t,True);z=1+.55*ss(81.25,82.0,t);tr=lambda q:zoom(sway(zoom(lean(cv2.merge([q]*3),t),(560,960),PUSH['d25'][2]),t),(540,1010),z)[...,0]
+    f=glow(f,(tr(l)*(1-ss(82.3,82.72,t))).astype(np.uint8),MINT*.9);k=ss(81.86,81.92,t)*(1-ss(82.12,82.34,t))
+    return glow(f,(tr(s)*k).astype(np.uint8),np.array([96,190,255],'f4')) if k>.01 else f
 def over_(k,f,t):
     if k=='s04':
         if 7.0<=t<=7.75:
@@ -230,11 +295,22 @@ def over_(k,f,t):
         x=np.linspace(0,1,120);w_=1-ss(94.5,94.72,t);X=770+(W+60-770)*x;Y=748+np.sin(x*22-t*34)*12*np.sin(np.pi*x);c_=ss(94.42,94.6,t);f=glow(f,poly(np.stack([X,Y],1),5,255*w_),np.array([96,190,255],'f4')*(1-c_)+MINT*c_)
     if k=='v12' and t<34.9:   # the lamp was her
         w_=1-ss(34.1,34.85,t);g_=np.exp(-((GX2-330)/250)**2-((GY2-700)/300)**2)[...,None]*w_;f=np.clip(255-(255-f.astype('f4'))*(1-g_*np.array([.30,.55,.72],'f4')),0,255).astype(np.uint8)
+    if k=='gB' and t>53.74:   # they all go down but one: that one is the lamp beside the calendar
+        x,y=_lampA(t);s_=1-.11**ss(53.76,54.42,t);d=np.hypot(GX2-x,GY2-y);m=1-s_*(1-np.clip((34-d)/12,0,1));f=cv2.multiply(f,cv2.merge([m.astype('f4')]*3),dtype=cv2.CV_8U)
+    if k=='d25' and 78.7<t<81.15:
+        l,y9=wire(t);l[:int(min(max(y9,0),H))]=0;f=glow(cv2.convertScaleAbs(f,alpha=1-.35*ss(78.95,79.7,t)),l,MINT*.9)
+    if k=='d25' and t>=81.15:f=cv2.convertScaleAbs(f,alpha=.65)
     if k=='cal':f=lampcal(f,t)
     if k=='wm' and t>=42.7:
         import shots69 as Z;c=[(Z.WP[i][0],Z.WP[i][1]+Z.WP[i][3]/2,3.0) for i in Z.WR];tt=[Z.WT[i] for i in Z.WR];c=np.array([(-1.1,.95,3.0)]+c);tt=np.array([42.55]+tt);from_=Z._PI(tt,c);q=np.linspace(max(42.55,t-1.5),min(t,tt[-1]),160)
         if q[-1]>q[0]:
             P=from_(q);P[:,1]+=.012*np.sin(q*34);x,y,_=Z.proj((*Z.path(Z.KM,t),46),P,W,H);p=np.stack([x,y],1);f=glow(f,poly(p,3,110),MINT);f=glow(f,poly(p[-60:],5,255),MINT)
+        l=np.zeros((H,W),np.uint8);xx_,yy_,_=Z.proj((*Z.path(Z.KM,t),46),c,W,H)
+        for n_ in range(1,len(c)):   # the family it touches answers: a small voice of its own
+            u=t-tt[n_]-.10
+            if 0<u<1.0 and -50<xx_[n_]<W+50:
+                X=np.linspace(-1,1,70);am=np.exp(-(X/.45)**2)*np.sin(np.pi*min(u/.9,1));l=cv2.max(l,poly(np.stack([xx_[n_]+X*105,yy_[n_]+34*am*np.sin(X*17-t*34+n_)],1),4,int(255*(1-ss(.65,1.,u)))));arcs(l,xx_[n_],yy_[n_]-20,u,1 if n_%2 else -1,1.3)
+        f=glow(f,l,np.array([200,240,255],'f4'))
         return f
     if k=='s32' and 97.5<=t<=98.35:
         import shots69 as Z;x,y,_=Z.proj((*Z.path(Z.K32,t),46),np.array([[Z.RP[0]-.07,Z.RP[1]+.13,Z.RP[2]-.11]]),W,H);u=ss(97.62,98.0,t);a=ss(97.8,98.3,t);z=np.linspace(0,1,120);X=-20+z*(float(x[0])+20);Y=760+30*np.sin(z*9)*(1-z)+(float(y[0])-760)*z**2*(3-2*z);m=(z<=u)&(z>=a);return glow(f,poly(np.stack([X,Y],1)[m]),MINT)
@@ -260,7 +336,7 @@ def mayo(f,t):   # who is asking
 def shname(f,t):
     import shots69 as Z
     v=1-ss(62.0,62.35,t)
-    for n,(q,nm) in enumerate(zip((60.37,60.71,60.94,61.30,61.52),('my daughters','my son','my brothers','my niece','us'))):
+    for n,(q,nm) in enumerate(zip((60.37,60.71,60.94,61.30,61.52),('my daughter','my grandson','my son','Christmas','us'))):
         x,y,w,h=Z.SH[n][:2]+Z.SH[n][3:5] if False else (Z.SH[n][0],Z.SH[n][1],Z.SH[n][3],Z.SH[n][4]);a,b,_=Z.proj((*Z.path(Z.KS,t),39),np.array([[x,y-.045,Z.SZ-.06]]),W,H);M=SW(t);px=M@np.array([float(a[0]),float(b[0]),1.]);z=ss(q,q+.22,t)*v
         f=label(f,nm,min(max(px[0],210),W-210),px[1]+4,z,62,(255,255,255) if nm=='us' else (219,232,134),.9)
     return f
@@ -271,18 +347,35 @@ def strips(f,k,t):
         f=shname(f,t)
         v=ss(62.15,62.4,t)*(1-ss(63.7,63.95,t));mm=max(0,300*(1-ss(62.3,63.55,t)));return label(f,f'{int(mm)//60}:{int(mm)%60:02d}',540,330,v,110,(255,255,255),.9)
     if k=='gA':return strip(f,t,'MTWTFSS',[30.75+.22*i for i in range(7)],1390,30.2,33.35,122)
-    if k=='gB':return strip(f,t,'AMJJAS',[50.95+.26*i for i in range(6)],1390,50.4,53.9,134)
+    if k=='gB':return strip(f,t,'AMJJAS',[50.95+.26*i for i in range(6)],1390,50.4,53.55,134)
     if k=='sh':return strip(f,t,'.'*20,[64.2+.105*i for i in range(20)],600,63.9,66.35,44)
     return f
+CUT2=dict(a=(54.06,54.8,84.57,84.99),b=(89.88,90.33,108.57,108.83))
+def _th(A,B,u,a,b,to,z,zb,r,m,g):
+    e=u**g;zz=z**e;v=z**(min(u+.03,1)**g)/zz-1;k=ss(0,.75,u);A=rad(zoom(A,a,zz,(a[0]+(to[0]-a[0])*k,a[1]+(to[1]-a[1])*k)),to,min(v*1.6,.12));y=(1-u)**2.6;B=zoom(B,b,zb**y,(b[0]+(to[0]-b[0])*y,b[1]+(to[1]-b[1])*y));r=r*math.sin(math.pi*min(max((u-.18)/.82,0),1))**1.4;return lmix(bokeh(A,r),bokeh(B,r),ss(*m,u))
+def cut2(t):
+    for k,(p,c,c2,q) in CUT2.items():
+        if p<=t<=c or c2<=t<q:
+            ta=t if t<=c else t-c2+c;tb=ta-c+c2;u=(ta-p)/(c-p+q-c2)
+            if k=='a':return look(_th(get('gB',ta),get('dr',tb),u,_lampA(ta),(693,440),(693,440),4.6,1.22,18,(.55,.86),1.5))   # the one lamp that is left lights the piece in the drawer
+            e=ss(0,.80,u);e=e*.5+e*e*.5;A=zoom(get('dr',ta),(301,741),1+.67*e,(301-81*e,741+134*e));y=(1-u)**2;B=zoom(get('r36',tb),(540,960),1+.06*y)
+            return look(lmix(A,B,ss(.50,.92,u)))   # his young face becomes his old one, nose on nose
+    return None
+BR,DI=(190,850),(560,760)
 def frame(t):
+    x=cut2(t)
+    if x is not None:return x
     i=max(q for q in range(len(S)) if S[q][1]<=t+1e-6);k,c=S[i]
     if i+1<len(S):
         n,cn=S[i+1];j=J[n]
-        if j[0]!='cut' and t>=cn-j[1]:return look(thread(join(n,k,t,cn),t))
+        if j[0]!='cut' and t>=cn-j[1]:return look(wirein(thread(join(n,k,t,cn),t),t))
     if i>0:
         j=J[k]
-        if j[0]!='cut' and t<c+j[2]:return look(thread(join(k,S[i-1][0],t,c),t))
-    return look(strips(get(k,t),k,t))
+        if j[0]!='cut' and t<c+j[2]:return look(wirein(thread(join(k,S[i-1][0],t,c),t),t))
+    if 10.95<t<11.9:   # short version: the camera goes to the photo by itself, and the next sentence starts there
+        e=ss(11.0,11.84,t);e=e*.35+e*e*.65;M=np.load('/tmp/w69/pre.npy');z=float(np.hypot(M[0,0],M[1,0]));zz=z**e;q=(zz-1)/(z-1)
+        return look(cv2.warpAffine(get(k,t),np.float32([[zz,0,M[0,2]*q],[0,zz,M[1,2]*q]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT))
+    return look(wirein(strips(get(k,t),k,t),t))
 def writer(p):return subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','60','-i','-','-c:v','libx264','-crf','12','-preset','veryfast','-g','15','-bf','0','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',p],stdin=subprocess.PIPE)
 if __name__=='__main__':
     m=sys.argv[1]

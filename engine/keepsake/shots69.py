@@ -16,7 +16,7 @@ def A(group,cups):
     bd=Scene.build;Scene.build=lambda s,e={}:s;_p=world.photo;world.photo=lambda S,c,w,h,img,ry=0,tilt=.16,fr=None:_p(S,(-.30,RP[1],2.80),.205,.1815,im('torn'),.10,.13,fr);S=room(group,im('torn'));world.photo=_p;Scene.build=bd
     for c in cups:cup(S,*c)
     return S.build()
-SH=[(-.135,1.62,'p2',.150,.185,.13),(.125,1.62,'p0',.160,.194,-.10),(-.120,1.27,'p3',.205,.167,.08),(.130,1.27,'p1',.210,.157,-.08),(-.02,.94,'p4',.235,.168,.04)]
+SH=[(-.135,1.62,'sd',.150,.168,.13),(.125,1.62,'sg',.158,.192,-.10),(-.120,1.27,'ss',.205,.164,.08),(.130,1.27,'sf',.208,.161,-.08),(-.02,.94,'whole',.200,.177,.04)]
 SY=1.27;SZ=2.90
 from scipy.interpolate import PchipInterpolator as _PI
 def path(K,t):
@@ -59,14 +59,14 @@ def C(group):
     if group=='amb':S.add(quad((-1.7,1.9,.5),(.5,0,.6),(0,.8,0),em=(6.5,9.0,13.5)))
     else:S.add(quad((.25,1.75,.55),(.45,0,0),(0,.45,0),em=(25,16.5,8.6)))
     return S.build()
-_w=np.random.default_rng(21);WP=[(0.,1.45,.205,.1815,'torn',0.)]
+import json as _js;_FW=_js.load(open('/tmp/w69/fw.json'));_w=np.random.default_rng(21);WP=[(0.,1.45,.205,.1815,'torn',0.)]
 for _c in range(-4,5): # a wall of families
     for _r in range(-5,6):
         _x=_c*.262+(.131 if _r%2 else 0);_y=1.5455+_r*.245
         if abs(_x)<.20 and abs(_y-1.5455)<.15:continue
-        _nb={int(q[4][1])//2 for q in WP if q[4]!='torn' and np.hypot(q[0]-_x,q[1]+q[3]/2-_y)<.30};_op=[q for q in range(8) if q//2 not in _nb] or [q for q in range(8) if q!=0];_q=int(_op[int(_w.integers(0,len(_op)))]);_im=cv2.imread(f'/tmp/w69/q{_q}.png').shape;_h=.190*_w.uniform(.88,1.08);_wd=_h*_im[1]/_im[0]
-        if _wd>.225:_h*=.225/_wd;_wd=.225
-        WP.append((_x+_w.uniform(-.012,.012),_y-_h/2+_w.uniform(-.012,.012),_wd,_h,f'q{_q}',float(_w.uniform(-.035,.035))))
+        _nb={_FW[int(q[4][2:])] for q in WP if q[4]!='torn' and np.hypot(q[0]-_x,q[1]+q[3]/2-_y)<.40};_us=[int(q[4][2:]) for q in WP if q[4]!='torn'];_op=[q for q in range(len(_FW)) if _FW[q] not in _nb] or list(range(len(_FW)));_nr={int(q[4][2:]) for q in WP if q[4]!='torn' and np.hypot(q[0]-_x,q[1]+q[3]/2-_y)<.80};_op=[q for q in _op if q not in _nr] or _op;_mn=min(_us.count(q) for q in _op);_op=[q for q in _op if _us.count(q)==_mn];_q=int(_op[int(_w.integers(0,len(_op)))]);_im=cv2.imread(f'/tmp/w69/fw{_q}.png').shape;_h=.190*_w.uniform(.88,1.08);_wd=_h*_im[1]/_im[0]
+        if _wd>.208:_h*=.208/_wd;_wd=.208
+        WP.append((_x+_w.uniform(-.012,.012),_y-_h/2+_w.uniform(-.012,.012),_wd,_h,f'fw{_q}',float(_w.uniform(-.035,.035))))
 WO=[0]+[float(np.clip(1-np.hypot(p[0]/1.0,(p[1]+.09-1.55)/1.25)+_w.uniform(-.15,.15),0,1)) for p in WP[1:]]
 KF=[(16.9,(-.03,1.56,2.27),(-.005,1.545,3.03)),(17.45,(-.02,1.56,2.20),(-.005,1.545,3.03)),(19.0,(.06,1.60,.95),(.0,1.56,3.03)),(20.9,(.10,1.62,.62),(.0,1.56,3.03))]
 KM=[(42.3,(-.55,1.18,1.72),(-.42,1.24,3.03)),(43.1,(-.50,1.22,1.70),(-.38,1.28,3.03)),(46.0,(.42,1.80,1.62),(.36,1.78,3.03)),(47.1,(.50,1.86,1.40),(.44,1.84,3.03))]

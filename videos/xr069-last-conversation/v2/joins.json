@@ -1,0 +1,155 @@
+{
+ "spine": {
+  "person": "the husband: torn out of the photo, old on the phone and at the window, a shadow at the end",
+  "place": "the table with the photo, the radio and the cup",
+  "share": 0.47
+ },
+ "joins": [
+  {
+   "at": 2.6,
+   "from": "s01",
+   "to": "r02",
+   "link": "same_scene",
+   "carries": "see review 1/1/2027",
+   "score": 9
+  },
+  {
+   "at": 4.6,
+   "from": "r02",
+   "to": "r03",
+   "link": "through",
+   "carries": "see review 1/1/2027",
+   "score": 7
+  },
+  {
+   "at": 7.02,
+   "from": "r03",
+   "to": "s04",
+   "link": "thread",
+   "carries": "see review 1/1/2027",
+   "score": 8
+  },
+  {
+   "at": 11.6,
+   "from": "s04",
+   "to": "s05",
+   "link": "same_scene",
+   "carries": "see review 1/1/2027",
+   "score": 9
+  },
+  {
+   "at": 11.833,
+   "from": "s05",
+   "to": "s05_b",
+   "link": "same_scene",
+   "carries": "see review 1/1/2027",
+   "score": 5
+  },
+  {
+   "at": 13.82,
+   "from": "s05_b",
+   "to": "wf",
+   "link": "match_shape",
+   "carries": "see review 1/1/2027",
+   "score": 8
+  },
+  {
+   "at": 16.9,
+   "from": "wf",
+   "to": "h07",
+   "link": "same_scene",
+   "carries": "see review 1/1/2027",
+   "score": 9
+  },
+  {
+   "at": 19.92,
+   "from": "h07",
+   "to": "gA",
+   "link": "match_motion",
+   "carries": "see review 1/1/2027",
+   "score": 8
+  },
+  {
+   "at": 30.45,
+   "from": "gA",
+   "to": "v12",
+   "link": "match_shape",
+   "carries": "see review 1/1/2027",
+   "score": 7
+  },
+  {
+   "at": 32.55,
+   "from": "v12",
+   "to": "v13",
+   "link": "same_scene",
+   "carries": "see review 1/1/2027",
+   "score": 9
+  },
+  {
+   "at": 34.5,
+   "from": "v13",
+   "to": "gW",
+   "link": "through",
+   "carries": "see review 1/1/2027",
+   "score": 8
+  },
+  {
+   "at": 39.3,
+   "from": "gW",
+   "to": "wm",
+   "link": "thread",
+   "carries": "see review 1/1/2027",
+   "score": 7
+  },
+  {
+   "at": 43.1,
+   "from": "wm",
+   "to": "gB",
+   "link": "thread",
+   "carries": "see review 1/1/2027",
+   "score": 6
+  },
+  {
+   "at": 51.05,
+   "from": "gB",
+   "to": "cal",
+   "link": "light",
+   "carries": "see review 1/1/2027",
+   "score": 9
+  },
+  {
+   "at": 51.3,
+   "from": "cal",
+   "to": "dr1",
+   "link": "light",
+   "carries": "see review 1/1/2027",
+   "score": 7
+  },
+  {
+   "at": 54.383,
+   "from": "dr1",
+   "to": "dr2",
+   "link": "same_scene",
+   "carries": "see review 1/1/2027",
+   "score": 9
+  },
+  {
+   "at": 57.067,
+   "from": "dr2",
+   "to": "r36",
+   "link": "match_shape",
+   "carries": "see review 1/1/2027",
+   "score": 8
+  },
+  {
+   "at": 58.82,
+   "from": "r36",
+   "to": "s37",
+   "link": "match_motion",
+   "carries": "see review 1/1/2027",
+   "score": 8
+  }
+ ],
+ "one_film": 8,
+ "note": "independent editor, 62 s cut, 1/1/2027. 11.833 scored 5 as a jump; it was then rebuilt as one camera move and not scored again"
+}
