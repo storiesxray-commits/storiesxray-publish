@@ -19,3 +19,5 @@
 
 ## RECLAMADO 26/12 16:12 (dueño dijo "Ok" en el chat): apertura nueva + arreglos de la ronda 4
 - En curso: imagen imposible propia para 0-3 s. No duplicar.
+
+## RECLAMADO 1/1/2027 11:05 (Kevin en el chat: "Vamos dale"): terminar la ronda 5 (engine/tearsea + xsea + xpatch5), controles y revisores. No duplicar.
