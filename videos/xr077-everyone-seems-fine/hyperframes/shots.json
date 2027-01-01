@@ -1,0 +1,50 @@
+[
+ {
+  "id": "street",
+  "start": 0
+ },
+ {
+  "id": "stare",
+  "start": 1.72
+ },
+ {
+  "id": "town",
+  "start": 4.88
+ },
+ {
+  "id": "fights",
+  "start": 13.87
+ },
+ {
+  "id": "friend",
+  "start": 17.45
+ },
+ {
+  "id": "pairs",
+  "start": 21.72
+ },
+ {
+  "id": "lean",
+  "start": 25.72
+ },
+ {
+  "id": "behind",
+  "start": 31.62
+ },
+ {
+  "id": "hide",
+  "start": 36.42
+ },
+ {
+  "id": "corridor",
+  "start": 42.95
+ },
+ {
+  "id": "ease",
+  "start": 46.37
+ },
+ {
+  "id": "you",
+  "start": 48.45
+ }
+]

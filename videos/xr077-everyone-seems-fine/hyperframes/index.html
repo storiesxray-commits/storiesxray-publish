@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/lib.js"></script>
+    <style>
+      @font-face { font-family: "SGr"; src: url("assets/fonts/SpaceGrotesk-700.ttf"); font-weight: 700; }
+      @font-face { font-family: "SGr"; src: url("assets/fonts/SpaceGrotesk-500.ttf"); font-weight: 500; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #33476b; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      video.shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #grain { position: absolute; inset: 0; z-index: 30; opacity: .04; mix-blend-mode: overlay; background: url(assets/grain.png); }
+            #headg { position: absolute; left: 0; top: 0; width: 1080px; height: 640px; z-index: 28; background: linear-gradient(rgba(8,18,40,.55), rgba(8,18,40,.34) 60%, rgba(8,18,40,0)); }
+      .c2l { text-wrap: balance; left: 60px !important; width: 960px !important; }
+      .c2l { font-weight: 700 !important; } .c2l .b { font-size: 1.6em !important; }
+      html.clean #subs, html.clean #headg { opacity: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <!-- xr077: our own street (engine/facades) and two real people from Coverr, cut out and standing in it. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="53.81" data-width="1080" data-height="1920" data-motion-blur="off">
+      <div id="clips"></div>
+      <audio id="mix" class="clip" data-start="0" data-duration="53.81" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <div id="headg"></div><div id="grain"></div>
+      <div id="subs"></div>
+    </div>
+    <script>
+      const X = window.XR, sm = X.sm, D = 53.81, $ = (i) => document.getElementById(i);
+      const S = [["street", 0, 1.7166667], ["stare", 1.7166667, 4.8833333], ["town", 4.8833333, 13.8666667], ["fights", 13.8666667, 17.45], ["friend", 17.45, 21.7166667], ["pairs", 21.7166667, 25.7166667], ["lean", 25.7166667, 31.6166667], ["behind", 31.6166667, 36.4166667], ["hide", 36.4166667, 42.95], ["corridor", 42.95, 46.3666667], ["ease", 46.3666667, 48.45], ["you", 48.45, 53.81]];
+      $("clips").outerHTML = S.map(([id, a, b], i) => `<div class="cam" id="c${id}" style="z-index:${1 + i}"><video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${a}" data-duration="${(Math.min(D, b + .02) - a).toFixed(3)}" data-track-index="${3 + i % 2}"></video></div>`).join("");
+      X.captions2({ seed: "xr077-everyone-seems-fine", size: 92, chars: 26, words: 5, lockPos: true, cuts: S.map((x) => x[1]).filter((x) => x > 0),
+        pos: () => 236,
+        show: { "22": "22%", "31.": "31%", "30.": "30%", "43.": "43%", "40": "40%", "13.": "13%", percent: "", "percent.": "" },
+        keys: ["except", "wrong", "rejected", "fights", "best", "couples", "still", "lonely", "anxious", "miss", "good", "hide", "bad", "whole", "part", "nothing", "looking", "fine", "roommates"], big: ["purpose", "31%", "43%"],
+        prev: { line: "focus", key: "grow", big: "focus", num: "roll" },
+        look: { line: "drop", key: "underline", key2: "pop", big: "slam", num: "tick", exit: "up" } });
+      X.life((t) => {
+        S.forEach(([id, a, b]) => { $("c" + id).style.opacity = t >= a - .001 && t < b ? 1 : 0; });
+      });
+      const tl = gsap.timeline({ paused: true }), clock = { t: 0 }, gr = { k: 0 };
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => X.tick(clock.t) }, 0);
+      tl.to(gr, { k: D, duration: D, ease: "none", onUpdate: () => { const f = Math.floor(gr.k * 12); $("grain").style.backgroundPosition = `${(f * 137) % 400}px ${(f * 251) % 400}px`; } }, 0);
+      window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; X.tick(0); tl.seek(0);
+    </script>
+  </body>
+</html>

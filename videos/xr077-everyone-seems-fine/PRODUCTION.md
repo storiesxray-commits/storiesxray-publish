@@ -6,3 +6,9 @@ Sources: https://pmc.ncbi.nlm.nih.gov/articles/PMC4138214 https://bps.org.uk/res
 
 ## RECLAMADO 1/1/2027 17:30 (Kevin en el chat "Continuar con otros videos"): idea, historieta, mundo propio (engine/facades) y pelicula completa. No duplicar.
 Idea: every house on the street has a face. All smile, yours does not. The smiles are plywood fronts with braces behind.
+
+## 1/1/2027 18:45: how to go on
+- World rendering in the cloud: run 53199641440 (facades.yml, 20 parts, 60 fps, about 3 h from 18:06 Cordoba). The chat that claimed it picks it up at 21:10. Do not duplicate.
+- After it: download the 20 artifacts into one folder W, `film.py comp W videos/<id>/hyperframes` (people plates: engine/facades/people.py, clips and seconds in footage.json; her t0 1.0 and 5.2, him 8.6), then hf_build.py, qa.py, blind viewer, review.json (opening_test + gates), plan.py again, handoff.
+- Done: treatment PASS, xr3 waiting only for the opening test, sound (nobody has listened), meta, composition.
+- Next free day: 8/1.

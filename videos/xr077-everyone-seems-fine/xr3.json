@@ -1,0 +1,656 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md.",
+ "idea_id": "H36",
+ "topic": "Everyone seems fine except you",
+ "central_question": "Why does everyone seem fine except me?",
+ "duration_estimated_s": 54,
+ "duration_real_s": 53.81,
+ "hook_lab": {
+  "chosen": "Everyone you know seems fine. Except you.",
+  "why": "It is the sentence people already say to themselves, and the picture shows it word for word.",
+  "hooks": [
+   {
+    "architecture": "new:odd_one_out",
+    "text": "Everyone you know seems fine. Except you."
+   },
+   {
+    "architecture": "personal_question",
+    "text": "When did a friend last tell you the truth about their week?"
+   },
+   {
+    "architecture": "extraordinary_number",
+    "text": "Students hid 4 out of 10 bad moments from the people around them."
+   },
+   {
+    "architecture": "visual_demo",
+    "text": "This smile is made of plywood. Watch the edge."
+   },
+   {
+    "architecture": "instant_experiment",
+    "text": "Text your happiest friend one question tonight."
+   },
+   {
+    "architecture": "false_intuition",
+    "text": "You'd notice if your best friend was lonely. Probably not."
+   },
+   {
+    "architecture": "scientific_contradiction",
+    "text": "The closer they were, they still got it wrong."
+   },
+   {
+    "architecture": "paradox",
+    "text": "The more people hide it, the more alone everybody feels."
+   },
+   {
+    "architecture": "perspective_shift",
+    "text": "Somebody thinks you're the one who has it together."
+   },
+   {
+    "architecture": "inexplicable_everyday",
+    "text": "Why do we all answer 'good, you?' on our worst day?"
+   },
+   {
+    "architecture": "unexpected_consequence",
+    "text": "Your fake smile is making someone else feel broken."
+   },
+   {
+    "architecture": "hidden_discovery",
+    "text": "Behind every house on this street there is another house."
+   },
+   {
+    "architecture": "alien_perspective",
+    "text": "An alien would think humans are never sad in public."
+   },
+   {
+    "architecture": "impossible_scenario",
+    "text": "Imagine every house wore the face of its owner."
+   },
+   {
+    "architecture": "extreme_comparison",
+    "text": "Two lives: the one you live, the one you show."
+   },
+   {
+    "architecture": "contextual_warning",
+    "text": "Careful who you envy. You only saw the front."
+   },
+   {
+    "architecture": "emotional_inversion",
+    "text": "You cried in the car, then walked in laughing."
+   },
+   {
+    "architecture": "childhood_identification",
+    "text": "Remember being told to smile for the picture?"
+   },
+   {
+    "architecture": "alternate_world",
+    "text": "What if nobody could hide a bad day for one week?"
+   },
+   {
+    "architecture": "unsettling_reveal",
+    "text": "One of those smiles on your street is being held up from behind."
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "a worn frowning house between two grinning ones, a woman in red in front",
+  "verbal": "'Everyone' readable from frame 0",
+  "audio": "music box and a creak of timber",
+  "emotional": "being the only one who is not fine",
+  "cognitive": "the sentence says fine, the middle face says no",
+  "motion": "the neighbours slide their eyes to the middle house"
+ },
+ "opening_test": {
+  "candidates": [],
+  "chosen": 0,
+  "strongest_later_shot": {
+   "shot": "",
+   "score": null
+  },
+  "scored_by": "",
+  "why": ""
+ },
+ "windows": {
+  "0-0.3": "three faces, two grins and a frown",
+  "0.3-1": "both neighbours turn their eyes to the middle",
+  "1-2": "cut on EXCEPT: the worn face drops",
+  "2-3": "it looks away, ashamed",
+  "3-5": "the neighbours lean in; the question is asked",
+  "first_reward_s": 1.8
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "Why does everyone seem fine except me?",
+   "open_s": 1.7,
+   "close_s": 45.9,
+   "promise": "what's wrong with you?",
+   "reward": "you compare your whole life to the part they let you see"
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "How many were really rejected?",
+   "open_s": 7.4,
+   "close_s": 13.2,
+   "promise": "guess how many",
+   "reward": "31, not 22"
+  },
+  {
+   "id": "L2",
+   "type": "emotional",
+   "question": "Would I know if it was my best friend?",
+   "open_s": 19.6,
+   "close_s": 26.5,
+   "promise": "You'd know. Right?",
+   "reward": "still wrong"
+  },
+  {
+   "id": "L3",
+   "type": "visual",
+   "question": "What is behind that smile?",
+   "open_s": 28.4,
+   "close_s": 35.2,
+   "promise": "it slips and a strip shows",
+   "reward": "plywood, and the same sad house"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": 2,
+   "claim": "College students estimated how many peers had been rejected by someone in the past two weeks",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4138214",
+   "evidence": "Study 1B: 80 first-year students rated fellow first-years for the past two weeks",
+   "study_type": "surveys of first-year college students",
+   "quality": "medium",
+   "limitations": "one university on the US west coast",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": 3,
+   "claim": "Rejected: guessed 22, real 31. Distressing fights: guessed 30, real 43",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4138214",
+   "evidence": "22.4 % against 31.3 %; 29.5 % against 42.5 %, both p < .001; rounded to 22, 31, 30 and 43",
+   "study_type": "surveys of first-year college students",
+   "quality": "medium",
+   "limitations": "self reports",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": 5,
+   "claim": "Close friends, roommates and couples were tested too",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4138214",
+   "evidence": "Study 2: close peers named by each student: friends 63 %, roommates 23 %, romantic partners 9 %",
+   "study_type": "surveys of first-year college students",
+   "quality": "medium",
+   "limitations": "peers chosen by the student",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "line": 6,
+   "claim": "Peers rated them less lonely and less anxious than they rated themselves",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4138214",
+   "evidence": "lonely -0.38 and anxious -0.48 on a 5-point scale, both p < .01",
+   "study_type": "surveys of first-year college students",
+   "quality": "medium",
+   "limitations": "average gap; some peers got it right",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": 8,
+   "claim": "You see good days; bad ones are hidden",
+   "source_url": "https://bps.org.uk/research-digest/other-people-may-experience-more-misery-you-realise",
+   "evidence": "negative experiences happen less in public and are hidden more; one of the reasons the authors tested",
+   "study_type": "surveys of first-year college students",
+   "quality": "medium",
+   "limitations": "one of several reasons",
+   "interpretation": "worded as reported",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "line": 9,
+   "claim": "Students hid 40 percent of bad moments on purpose and 13 percent of good ones",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4138214",
+   "evidence": "Study 1A, 63 students: effortfully hidden 40 % of negative and 13 % of positive experiences",
+   "study_type": "surveys of first-year college students",
+   "quality": "medium",
+   "limitations": "self reports",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C7",
+   "line": 12,
+   "claim": "Somebody may be thinking you are the one who is fine",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4138214",
+   "evidence": "follows from the same gap: peers rated each student as less lonely and anxious than they said they were",
+   "study_type": "surveys of first-year college students",
+   "quality": "medium",
+   "limitations": "nobody can know about one viewer",
+   "interpretation": "worded as reported",
+   "epistemic": "ESCENARIO HIPOTÉTICO",
+   "confidence": "medium",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0,
+   "t1": 1.72,
+   "sees": "two grins and a frown, eyes turning",
+   "hears": "Everyone you know seems fine",
+   "understands": "all fine but one",
+   "open_question": "",
+   "new_info": "all fine but one",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 1.72,
+   "t1": 3.1,
+   "sees": "the worn face drops",
+   "hears": "Except you",
+   "understands": "it is me",
+   "open_question": "",
+   "new_info": "it is me",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 3.1,
+   "t1": 4.88,
+   "sees": "neighbours lean in and stare",
+   "hears": "what's wrong with you",
+   "understands": "they judge me",
+   "open_question": "",
+   "new_info": "they judge me",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 4.88,
+   "t1": 7.9,
+   "sees": "pull back to a whole town",
+   "hears": "college students guess",
+   "understands": "somebody counted",
+   "open_question": "",
+   "new_info": "somebody counted",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 7.9,
+   "t1": 10.9,
+   "sees": "100 smiling houses",
+   "hears": "how many got rejected",
+   "understands": "I guess a number",
+   "open_question": "",
+   "new_info": "I guess a number",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 10.9,
+   "t1": 13.87,
+   "sees": "22 grey, 9 black",
+   "hears": "22, it was 31",
+   "understands": "people guess low",
+   "open_question": "",
+   "new_info": "people guess low",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 13.87,
+   "t1": 17.2,
+   "sees": "the same from a corner, 30 and 13",
+   "hears": "30, it was 43",
+   "understands": "it happens again",
+   "open_question": "",
+   "new_info": "it happens again",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 17.2,
+   "t1": 19.6,
+   "sees": "the house next door",
+   "hears": "those are classmates",
+   "understands": "strangers do not count",
+   "open_question": "",
+   "new_info": "strangers do not count",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 19.6,
+   "t1": 21.72,
+   "sees": "it winks",
+   "hears": "You'd know. Right?",
+   "understands": "I doubt",
+   "open_question": "",
+   "new_info": "I doubt",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 21.72,
+   "t1": 24.1,
+   "sees": "the friend, two pink twins",
+   "hears": "friends, roommates",
+   "understands": "closer",
+   "open_question": "",
+   "new_info": "closer",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 24.1,
+   "t1": 25.72,
+   "sees": "red and blue lean together",
+   "hears": "even couples",
+   "understands": "closest",
+   "open_question": "",
+   "new_info": "closest",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 25.72,
+   "t1": 28.2,
+   "sees": "the smile shakes",
+   "hears": "Still wrong",
+   "understands": "not even them",
+   "open_question": "",
+   "new_info": "not even them",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 28.2,
+   "t1": 31.0,
+   "sees": "it slips, something is behind it",
+   "hears": "less lonely, less anxious",
+   "understands": "that smile is not all",
+   "open_question": "",
+   "new_info": "that smile is not all",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 31.0,
+   "t1": 33.8,
+   "sees": "only the smile",
+   "hears": "How do you miss that?",
+   "understands": "how?",
+   "open_question": "",
+   "new_info": "how?",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "the logo over the smile could feel like an outro",
+   "reward": ""
+  },
+  {
+   "t0": 33.8,
+   "t1": 36.42,
+   "sees": "round the edge: plywood",
+   "hears": "They hide the bad ones",
+   "understands": "the smile is a front",
+   "open_question": "",
+   "new_info": "the smile is a front",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 36.42,
+   "t1": 39.6,
+   "sees": "6 of 15 shutters slam",
+   "hears": "40 percent of bad moments",
+   "understands": "on purpose",
+   "open_question": "",
+   "new_info": "on purpose",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 39.6,
+   "t1": 42.95,
+   "sees": "2 of 15 slam on the warm wall",
+   "hears": "Just 13",
+   "understands": "good days stay open",
+   "open_question": "",
+   "new_info": "good days stay open",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 42.95,
+   "t1": 46.37,
+   "sees": "the alley, then over the roofs",
+   "hears": "your whole life against the part",
+   "understands": "unfair comparison",
+   "open_question": "",
+   "new_info": "unfair comparison",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 46.37,
+   "t1": 48.45,
+   "sees": "the face lets go",
+   "hears": "Nothing is wrong with you",
+   "understands": "relief",
+   "open_question": "",
+   "new_info": "relief",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 48.45,
+   "t1": 51.0,
+   "sees": "your own front rises",
+   "hears": "somebody is looking at you",
+   "understands": "I do it too",
+   "open_question": "",
+   "new_info": "I do it too",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 51.0,
+   "t1": 53.81,
+   "sees": "a man looks at it",
+   "hears": "you're the one who's fine",
+   "understands": "he is wrong about me",
+   "open_question": "",
+   "new_info": "he is wrong about me",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  }
+ ],
+ "payoff": {
+  "type": "reframe",
+  "answers_macroloop": "You compare your whole life to the part they let you see",
+  "text": "Nothing is wrong with you; somebody thinks you are the one who is fine"
+ },
+ "rewatch": {
+  "used": true,
+  "how": "the last frame is the first street again, now with your own front"
+ },
+ "share_reason": "asks a friend if they are really fine without having to say it",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 12,
+   "verbal_hook": 13,
+   "curiosity": 13,
+   "universal_identification": 10,
+   "originality": 9,
+   "microhook_capacity": 8,
+   "payoff": 9,
+   "educational_depth": 4,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 5
+  },
+  "penalties": [],
+  "total": 88
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "A feelings video with houses can be scrolled as a kids clip",
+   "change": "real person and peeling wood in the first frame"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "First-year students of one US university",
+   "change": "said in the voice as college students and explained in the description"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "Two counts in a row",
+   "change": "second one from another angle, 3.5 s long"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "The line alone is common",
+   "change": "the face in the middle drops on EXCEPT"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "Is the house me?",
+   "change": "a real woman stands in front of it at the start and near the end"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "Flat fronts all the way to second 31",
+   "change": "tracking, a wink, a slip, and the camera goes round"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "Where is the X-ray?",
+   "change": "the way in is the side of the smile; the logo lands right before it"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "Masks are an old metaphor",
+   "change": "it is a street you can walk behind, and yours has a front too"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "0.6 s: Nothing visibly changed in the first two seconds and the sad face was small.",
+  "5.0 s: The jump to a toy village felt like a lecture starting; half-built houses looked like a glitch.",
+  "11.4 s: The numbers looked like the same crowd for ten seconds.",
+  "27.0 s: A run of calm smiles right before the twist.",
+  "44.8 s: The camera crossed a board and the picture went blank."
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "19_sync": "pass",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "23_identity": "pass",
+  "04_first_frame": "pending",
+  "05_first_second": "pending",
+  "17_audiovisual": "pending",
+  "18_sound": "pending",
+  "22_technical": "pending",
+  "24_final_editorial": "pending"
+ }
+}

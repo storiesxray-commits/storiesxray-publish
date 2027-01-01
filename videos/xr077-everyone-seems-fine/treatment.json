@@ -1,0 +1,597 @@
+{
+ "about": "You feel like the only one struggling because you compare your inside with everybody's front. What the viewer did not know: people get it wrong even about close friends, and it was counted.",
+ "subject": "social",
+ "why_this_form": "The mistake is a matter of where you stand, so it needs a place with a front and a back. Plain bank footage would only show people looking fine, which is the mistake itself: 0 % plain, two real people inside our street.",
+ "visual_idea": {
+  "image": "A street where every house has a face, and the smiles are plywood fronts held up from behind",
+  "why_it_explains": "You see fronts, you live behind your own: the error is where you are standing, not what is wrong with you",
+  "stages": [
+   {
+    "shot": "street",
+    "state": "all smile except yours: it looks like you are the broken one"
+   },
+   {
+    "shot": "town",
+    "state": "among 100 of them, more are grey than people guess"
+   },
+   {
+    "shot": "lean",
+    "state": "a smile slips and something stands behind it"
+   },
+   {
+    "shot": "behind",
+    "state": "the smile is plywood; the same sad house is behind it"
+   },
+   {
+    "shot": "you",
+    "state": "your house has a front too, and somebody believes it"
+   }
+  ]
+ },
+ "opening": {
+  "picture": "a worn, frowning house between two grinning ones, and a woman in red in front of it",
+  "first_words": "Everyone you know seems fine.",
+  "music": "a cheerful music box from frame 0 that does not fit the face in the middle",
+  "effect": "timber creaks as the neighbours turn their eyes, one slam on EXCEPT",
+  "together": "the voice says everyone is fine, the music agrees, and the picture and the wood say one is not",
+  "next_2_seconds": "cut to the worn face as it drops; the neighbours lean in and the question is asked by 4.4 s"
+ },
+ "spine": {
+  "person": "you: the worn blue house and the woman in red who lives there",
+  "place": "one street of houses with faces",
+  "series": "our own street, one engine; each person is one Coverr take",
+  "thread": "timber: it creaks before we ever see it, and it is what holds the smiles up"
+ },
+ "treatments": [
+  {
+   "name": "Every House Has a Face",
+   "idea": "Mind: a set designer. People are houses; the twist is the back of the set.",
+   "frame0": "a frowning house between two grinning ones",
+   "first_2_5s": "eyes slide to the middle one, its face drops on EXCEPT",
+   "way_in": "round the edge of a smile",
+   "memorable_image": "the alley behind the smiles",
+   "ending": "your own front rises and a stranger believes it",
+   "risk": "it could look like a cartoon for children",
+   "scores": {
+    "stops_scroll": 8,
+    "clarity": 9,
+    "curiosity_to_the_end": 9,
+    "explains_the_science": 9,
+    "feasible_perfectly": 8,
+    "originality_vs_last_5": 10
+   }
+  },
+  {
+   "name": "The Group Photo",
+   "idea": "Mind: a documentary maker. A family photo, and each person one minute before the click.",
+   "frame0": "a real group smiling",
+   "first_2_5s": "one face stops smiling",
+   "way_in": "the seconds before the shutter",
+   "memorable_image": "the same photo without the smiles",
+   "ending": "you in the photo",
+   "risk": "needs footage of one group that does not exist free",
+   "scores": {
+    "stops_scroll": 6,
+    "clarity": 8,
+    "curiosity_to_the_end": 7,
+    "explains_the_science": 7,
+    "feasible_perfectly": 5,
+    "originality_vs_last_5": 6
+   }
+  },
+  {
+   "name": "The Peephole Trial",
+   "idea": "Mind: a suspense director. Every door of a building through its peephole.",
+   "frame0": "an eye at a peephole",
+   "first_2_5s": "party noise behind every door but yours",
+   "way_in": "through the lens",
+   "memorable_image": "the same party seen from both sides",
+   "ending": "somebody looks through yours",
+   "risk": "doors were used in xr067 and xr073",
+   "scores": {
+    "stops_scroll": 7,
+    "clarity": 7,
+    "curiosity_to_the_end": 8,
+    "explains_the_science": 7,
+    "feasible_perfectly": 7,
+    "originality_vs_last_5": 5
+   }
+  }
+ ],
+ "chosen": "Every House Has a Face",
+ "stolen_from_others": [
+  "from The Peephole Trial: the last look is somebody looking at you",
+  "from The Group Photo: the same picture comes back at the end with a new meaning"
+ ],
+ "devices": [
+  {
+   "idea": "you feel like the only one",
+   "kind": "emotion",
+   "device": "frowning house among grins",
+   "shot": "street",
+   "rejected": [
+    "a sad person in a happy party",
+    "one grey face in a crowd"
+   ],
+   "why_best": "read without sound in the first frame, and no real person is called sad"
+  },
+  {
+   "idea": "more people than you guess",
+   "kind": "quantity",
+   "device": "rows of homes losing colour",
+   "shot": "town",
+   "rejected": [
+    "bar chart",
+    "100 figures"
+   ],
+   "why_best": "the missed ones are black rows next to the grey ones: the gap has a shape"
+  },
+  {
+   "idea": "closer does not help",
+   "kind": "comparison",
+   "device": "neighbours leaning together",
+   "shot": "pairs",
+   "rejected": [
+    "a target with rings",
+    "a ladder of closeness"
+   ],
+   "why_best": "same street, same faces, only the distance changes"
+  },
+  {
+   "idea": "why you miss it",
+   "kind": "mechanism",
+   "device": "plywood smile with braces",
+   "shot": "behind",
+   "rejected": [
+    "a mask taken off",
+    "a curtain"
+   ],
+   "why_best": "a front has a back, and going round it is the explanation"
+  },
+  {
+   "idea": "how much is hidden on purpose",
+   "kind": "quantity",
+   "device": "slamming window shutters",
+   "shot": "hide",
+   "rejected": [
+    "drawers",
+    "a blanket over objects"
+   ],
+   "why_best": "6 of 15 is exactly 40 % and 2 of 15 is 13 %, and each one is a person"
+  }
+ ],
+ "creative": {
+  "wild_ideas": [
+   "Impossible: every face is a front door with its peephole fitted backwards: you look into theirs and see only a party; they look into yours and see the same party.",
+   "Impossible: gravity depends on mood: everyone walks on the pavement while their shadows hang upside down from it.",
+   "A lost-luggage carousel: holiday stickers outside, and the X-ray belt shows the same wet raincloud packed in each suitcase.",
+   "School photo day from behind the backdrop: each pupil holds a smile on a stick and the count of smiles never matches the faces.",
+   "An aquarium where every fish glides above a frosted band; wipe the frost and all of them paddle frantically.",
+   "Shop windows at night: one perfect mannequin in each, and a stockroom full of broken ones behind."
+  ],
+  "technique": "propped-up smiling house fronts",
+  "why_this_topic_needs_it": "You only ever stand on the street side. Move the camera two metres sideways and the mistake is explained.",
+  "trials": [
+   {
+    "dimension": "point_of_view",
+    "what": "Street side for 34 seconds, then behind the fronts once, and a stranger looking at your house at the end",
+    "expect": "the reveal explains the mistake without narration"
+   },
+   {
+    "dimension": "picture_technique",
+    "what": "Houses are the whole cast: windows are eyes, blinds are eyelids, a railing is the mouth",
+    "expect": "the sad house reads as you in the first second with the sound off"
+   },
+   {
+    "dimension": "light_colour",
+    "what": "Saturated paint belongs to the fronts, peeling grey-blue to what is real, until your own front rises",
+    "expect": "viewers sort shown from hidden by colour"
+   }
+  ],
+  "by": "independent creative agent, 1/1/2027",
+  "changes_applied": [
+   "numbers as solid rows, second pair from another angle",
+   "the smile slips and the strip behind it shows before the reveal",
+   "your worn house no longer smiles; the front rises instead"
+  ]
+ },
+ "virality": {
+  "who_shares_it": "Somebody in their late teens to 30s who feels behind, to the friend who has it together or to a group chat where everyone says I'm good.",
+  "what_they_write_when_sharing": "ok but are you actually fine though",
+  "what_people_argue_about": "Whether hiding a bad day is lying or being polite, and whether you would really know if your best friend was struggling.",
+  "moment_they_rewatch": "The camera goes past the turquoise smile and it is a propped-up wooden front with a sad house behind it.",
+  "opening_verdict": "On the first draft: half a stop, 6 of 10. Opening rebuilt closer, with the neighbours turning their eyes and the face dropping on EXCEPT.",
+  "swipe_risks": [
+   {
+    "at": 0.6,
+    "why": "Nothing visibly changed in the first two seconds and the sad face was small.",
+    "fix": "Closer framing, both neighbours slide their eyes at 0.3 s, hard cut to the face on EXCEPT."
+   },
+   {
+    "at": 5.0,
+    "why": "The jump to a toy village felt like a lecture starting; half-built houses looked like a glitch.",
+    "fix": "One continuous pull-back from your own house; every house already stands."
+   },
+   {
+    "at": 11.4,
+    "why": "The numbers looked like the same crowd for ten seconds.",
+    "fix": "Solid rows from the front, missed ones in black with a slam, second pair from another angle."
+   },
+   {
+    "at": 27.0,
+    "why": "A run of calm smiles right before the twist.",
+    "fix": "The smile slips twice and a strip of the real house appears."
+   },
+   {
+    "at": 44.8,
+    "why": "The camera crossed a board and the picture went blank.",
+    "fix": "The camera climbs over the roofs instead."
+   }
+  ],
+  "by": "independent virality agent, 1/1/2027"
+ },
+ "takes_search": {
+  "street": {
+   "sites": [
+    "Coverr",
+    "Videezy",
+    "archive.org",
+    "Wikimedia Commons"
+   ],
+   "candidates": [
+    {
+     "page": "https://coverr.co/videos/a-young-woman-watching-the-waves-flluml7iu3",
+     "why_not": ""
+    },
+    {
+     "page": "https://coverr.co/videos/back-view-of-a-man-walking-in-the-park-pexlbxee46",
+     "why_not": "kept for the other part"
+    },
+    {
+     "page": "https://coverr.co/videos/a-guy-standing-near-a-pond-in-a-park-sehsrng0nf",
+     "why_not": "looks at the camera: he would be a model, not you"
+    },
+    {
+     "page": "https://coverr.co/videos/a-man-standing-in-the-field-irgt46clhq",
+     "why_not": "too small in the frame, it would be soft"
+    },
+    {
+     "page": "https://coverr.co/videos/a-man-standing-on-a-pier-ab7nlzar89",
+     "why_not": "only his legs"
+    },
+    {
+     "page": "https://coverr.co/videos/a-sad-girl-standing-by-the-riverside-8uhrvzwm18",
+     "why_not": "a face acting sad says it for the viewer and accuses a real person of it"
+    },
+    {
+     "page": "https://coverr.co/videos/a-young-man-watching-the-waves-ixhabwwbfe",
+     "why_not": "a silhouette far away, no detail"
+    },
+    {
+     "page": "https://coverr.co/videos/woman-looking-out-a-window-mmdgwjk90e",
+     "why_not": "already used in xr068"
+    },
+    {
+     "page": "https://coverr.co/videos/an-old-man-looking-out-of-the-window-czawtxw8ov",
+     "why_not": "already used in xr069"
+    },
+    {
+     "page": "https://www.videezy.com/abstract/15754-man-driving-seen-from-behind",
+     "why_not": "sitting in a car"
+    },
+    {
+     "page": "https://archive.org/details/Flickr-38324852676",
+     "why_not": "non-commercial licence"
+    }
+   ],
+   "chosen": "https://coverr.co/videos/a-young-woman-watching-the-waves-flluml7iu3",
+   "connects": "she looks where the houses are and her red sweater is the only red near the worn house",
+   "not_stock": "nothing of the original place is left: she is cut out and stands in our street, lit like it"
+  },
+  "you": {
+   "sites": [
+    "Coverr",
+    "Videezy",
+    "archive.org",
+    "Wikimedia Commons"
+   ],
+   "candidates": [
+    {
+     "page": "https://coverr.co/videos/a-young-woman-watching-the-waves-flluml7iu3",
+     "why_not": "kept for the other part"
+    },
+    {
+     "page": "https://coverr.co/videos/back-view-of-a-man-walking-in-the-park-pexlbxee46",
+     "why_not": ""
+    },
+    {
+     "page": "https://coverr.co/videos/a-guy-standing-near-a-pond-in-a-park-sehsrng0nf",
+     "why_not": "looks at the camera: he would be a model, not you"
+    },
+    {
+     "page": "https://coverr.co/videos/a-man-standing-in-the-field-irgt46clhq",
+     "why_not": "too small in the frame, it would be soft"
+    },
+    {
+     "page": "https://coverr.co/videos/a-man-standing-on-a-pier-ab7nlzar89",
+     "why_not": "only his legs"
+    },
+    {
+     "page": "https://coverr.co/videos/a-sad-girl-standing-by-the-riverside-8uhrvzwm18",
+     "why_not": "a face acting sad says it for the viewer and accuses a real person of it"
+    },
+    {
+     "page": "https://coverr.co/videos/a-young-man-watching-the-waves-ixhabwwbfe",
+     "why_not": "a silhouette far away, no detail"
+    },
+    {
+     "page": "https://coverr.co/videos/woman-looking-out-a-window-mmdgwjk90e",
+     "why_not": "already used in xr068"
+    },
+    {
+     "page": "https://coverr.co/videos/an-old-man-looking-out-of-the-window-czawtxw8ov",
+     "why_not": "already used in xr069"
+    },
+    {
+     "page": "https://www.videezy.com/abstract/15754-man-driving-seen-from-behind",
+     "why_not": "sitting in a car"
+    },
+    {
+     "page": "https://archive.org/details/Flickr-38324852676",
+     "why_not": "non-commercial licence"
+    }
+   ],
+   "chosen": "https://coverr.co/videos/back-view-of-a-man-walking-in-the-park-pexlbxee46",
+   "connects": "he walks in as the camera backs past him, facing the same house she faced",
+   "not_stock": "cut out, in our evening light, with our street in front of him"
+  }
+ },
+ "shots": [
+  {
+   "id": "street",
+   "t0": 0,
+   "t1": 1.72,
+   "words": "Everyone you know seems fine.",
+   "kind": "augmented",
+   "see": "Three houses with faces: two bright ones grin and slide their eyes to the worn blue one in the middle, which frowns. A real woman in a red sweater stands in front of it.",
+   "sound": "timber creaks as the eyes move",
+   "music": "music box from frame 0",
+   "transition": "start",
+   "role": "opens_question",
+   "because": "First image: the contradiction is there before a word is said, and it is about the one in the middle.",
+   "bank_area": 0.1,
+   "earns_place": "a real body seen from behind turns the middle house into a person: you",
+   "search": "person from behind, standing, looking away",
+   "fallback": "woman at a window from behind"
+  },
+  {
+   "id": "stare",
+   "t0": 1.72,
+   "t1": 4.88,
+   "words": "Except you. So what's wrong with you?",
+   "kind": "ours",
+   "see": "The worn house fills the frame, its face drops on EXCEPT; then both neighbours lean in and stare.",
+   "sound": "one slam, then two long creaks",
+   "music": "music box holds",
+   "transition": "cut on the word",
+   "role": "feeling",
+   "because": "She stood outside it; now we are close enough to see it is you, and the neighbours ask the question.",
+   "bank_area": 0,
+   "join": {
+    "link": "same_scene",
+    "carries": "the same worn house stays in the centre and grows"
+   }
+  },
+  {
+   "id": "town",
+   "t0": 4.88,
+   "t1": 13.87,
+   "words": "Researchers had college students guess: how many got rejected? They guessed 22. It was 31.",
+   "kind": "ours",
+   "see": "The camera pulls back from your house to 100 smiling houses. Row by row 22 turn grey; then 9 more, black, slam shut.",
+   "sound": "22 wooden ticks, 9 slams",
+   "music": "tension enters",
+   "transition": "pull-back",
+   "role": "shows_proof",
+   "because": "If something is wrong with you it should be rare: so somebody counted.",
+   "bank_area": 0,
+   "join": {
+    "link": "match_shape",
+    "carries": "your house sits in the same place while the street becomes a town"
+   }
+  },
+  {
+   "id": "fights",
+   "t0": 13.87,
+   "t1": 17.45,
+   "words": "Fights? They guessed 30. It was 43.",
+   "kind": "ours",
+   "see": "The same 100 houses from the side: 30 turn grey, 13 more slam down black.",
+   "sound": "30 ticks, 13 slams",
+   "music": "tension grows",
+   "transition": "cut on the question",
+   "role": "shows_proof",
+   "because": "One number could be luck; the same gap comes back with a second question.",
+   "bank_area": 0,
+   "join": {
+    "link": "same_scene",
+    "carries": "the same town, all smiling again, from a corner"
+   }
+  },
+  {
+   "id": "friend",
+   "t0": 17.45,
+   "t1": 21.72,
+   "words": "But those are classmates. You'd know if it was your best friend. Right?",
+   "kind": "ours",
+   "see": "The turquoise neighbour up close: it looks at your house, leans, and winks on RIGHT.",
+   "sound": "birds, a wooden wink",
+   "music": "music box alone",
+   "transition": "cut to a familiar face",
+   "role": "opens_question",
+   "because": "The crowd was strangers; the viewer defends himself: not my friends.",
+   "bank_area": 0,
+   "join": {
+    "link": "match_shape",
+    "carries": "a grinning house in the centre, from one of a hundred to the one next door"
+   }
+  },
+  {
+   "id": "pairs",
+   "t0": 21.72,
+   "t1": 25.72,
+   "words": "So they tested close friends. Roommates. Even couples.",
+   "kind": "ours",
+   "see": "Along the street: the friend, two pink houses sharing a wall, a red and a blue one leaning on each other.",
+   "sound": "each pair settles with a knock",
+   "music": "music box",
+   "transition": "track along the street",
+   "role": "shows_proof",
+   "because": "He said friends are different, so the test moves closer and closer.",
+   "bank_area": 0,
+   "join": {
+    "link": "same_scene",
+    "carries": "the turquoise house is still in the centre"
+   }
+  },
+  {
+   "id": "lean",
+   "t0": 25.72,
+   "t1": 31.62,
+   "words": "Still wrong. People thought their friends were less lonely, and less anxious, than they really were.",
+   "kind": "ours",
+   "see": "The turquoise smile shakes. On LONELY it slips to a frown with cold eyes and snaps back; the camera slides until a strip of another house shows behind it.",
+   "sound": "creaks, a hum when the smile slips",
+   "music": "music box falters",
+   "transition": "cut back to the friend",
+   "role": "shows_consequence",
+   "because": "Even up close they missed it, and now the smile itself looks suspicious.",
+   "bank_area": 0,
+   "join": {
+    "link": "same_scene",
+    "carries": "the same turquoise face"
+   }
+  },
+  {
+   "id": "behind",
+   "t0": 31.62,
+   "t1": 36.42,
+   "words": "How do you miss that? Because you see their good days. They hide the bad ones.",
+   "kind": "ours",
+   "see": "So close that only the smile fits; then the camera goes round the edge: it is a sheet of plywood held up by timber, and a sad house stands behind it.",
+   "sound": "silence, a whoosh round the edge, a deep hit, wind",
+   "music": "stops dead, then wind",
+   "transition": "push in",
+   "role": "shows_cause",
+   "because": "We saw a strip of something behind; this goes and looks.",
+   "bank_area": 0,
+   "join": {
+    "link": "match_shape",
+    "carries": "the same smile, bigger"
+   }
+  },
+  {
+   "id": "hide",
+   "t0": 36.42,
+   "t1": 42.95,
+   "words": "On purpose. Students hid 40 percent of their bad moments. The good ones? Just 13.",
+   "kind": "ours",
+   "see": "The side wall of that sad house: 15 windows, somebody in each. 6 shutters slam on the bad moments; the wall turns warm and only 2 slam on the good ones.",
+   "sound": "6 slams, then 2",
+   "music": "silence, then low",
+   "transition": "cut to the wall",
+   "role": "shows_proof",
+   "because": "A front does not build itself: how much is hidden on purpose?",
+   "bank_area": 0,
+   "join": {
+    "link": "match_shape",
+    "carries": "the same worn turquoise wall"
+   }
+  },
+  {
+   "id": "corridor",
+   "t0": 42.95,
+   "t1": 46.37,
+   "words": "So you're comparing your whole life to the part they let you see.",
+   "kind": "ours",
+   "see": "The alley between the sad houses and the backs of the smiles; the camera climbs over the roofs until both sides are in one picture.",
+   "sound": "wind, timber",
+   "music": "rises",
+   "transition": "climb",
+   "role": "answers",
+   "because": "Now every piece is known, so one picture can hold all of it.",
+   "bank_area": 0,
+   "join": {
+    "link": "same_scene",
+    "carries": "the alley behind the smiles"
+   }
+  },
+  {
+   "id": "ease",
+   "t0": 46.37,
+   "t1": 48.45,
+   "words": "Nothing is wrong with you.",
+   "kind": "augmented",
+   "see": "Evening. She stands in front of her house again; the neighbours swing open like doors and show the sad houses behind them, and her frown lets go.",
+   "sound": "two long creaks opening",
+   "music": "turns major",
+   "transition": "cut home",
+   "role": "feeling",
+   "because": "The comparison was unfair, so the face can rest.",
+   "bank_area": 0.1,
+   "join": {
+    "link": "match_shape",
+    "carries": "the same three houses and the same woman as frame 0, later that day"
+   },
+   "earns_place": "the same real woman lets go of her hair in front of the same house: the relief has a body",
+   "search": "person from behind, standing, looking away",
+   "fallback": "woman at a window from behind",
+   "take_of": "street"
+  },
+  {
+   "id": "you",
+   "t0": 48.45,
+   "t1": 53.81,
+   "words": "And right now, somebody is looking at you, and thinking you're the one who's fine.",
+   "kind": "augmented",
+   "see": "A bright smiling front rises out of the ground and covers the worn house. The camera backs away past a man who is standing there, looking at it.",
+   "sound": "the front slams into place, footsteps",
+   "music": "music box, whole",
+   "transition": "camera keeps moving back",
+   "role": "answers",
+   "because": "One thing was missing: you have a front too, and it works.",
+   "bank_area": 0.1,
+   "join": {
+    "link": "same_scene",
+    "carries": "her house in the centre"
+   },
+   "earns_place": "a real stranger with his own weight and steps is what makes \"somebody\" believable",
+   "search": "man from behind, standing or walking away, waist up",
+   "fallback": "man standing on a pier from behind"
+  }
+ ],
+ "mix": {
+  "real": 0.0,
+  "augmented": 17.0,
+  "ours": 83.0
+ },
+ "attacks": [
+  {
+   "problem": "Faces on houses could look like a children cartoon",
+   "fix": "path-traced paint, peeling wood, real sky, real people in front"
+  },
+  {
+   "problem": "22 against 31 is only numbers",
+   "fix": "grey rows for the guess, black rows that slam for what nobody guessed"
+  },
+  {
+   "problem": "Students of one university are not everybody",
+   "fix": "the voice says college students; the description says which and how many"
+  },
+  {
+   "problem": "The ending could sound like a greeting card",
+   "fix": "no advice: a stranger looks at your front and is wrong too"
+  }
+ ],
+ "directed_by": "director: Claude, this session, 1/1/2027"
+}

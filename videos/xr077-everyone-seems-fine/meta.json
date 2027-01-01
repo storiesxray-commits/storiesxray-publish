@@ -1,0 +1,160 @@
+{
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "status": "hold",
+ "hold_reason": "in production",
+ "title": "Why does everyone seem FINE except you?",
+ "thumb_time": 4.5,
+ "brand_sting": {
+  "at": 31.0,
+  "dur": 2.4
+ },
+ "experiment": {
+  "engine": "hyperframes",
+  "footage": true,
+  "x01": "none",
+  "tone": "story",
+  "voice": "xr12",
+  "voices": [
+   "xr12"
+  ],
+  "multi_voice": false,
+  "voice_tempo": 1.0,
+  "voices_why": "One voice: it talks to you, and a second person would break the feeling of being the only one.",
+  "subject": "social",
+  "hook_type": "loneliness_in_a_crowd",
+  "technique": "propped-up smiling house fronts",
+  "brand_position": "pre_payoff",
+  "engine_note": "Own street, path-traced (engine/facades): houses with faces, plywood fronts, 100-house town; two Coverr takes cut out and placed in it",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
+  "topic_type": "feelings-everyday",
+  "duration_bucket": "long",
+  "duration_s": 53.81,
+  "loop": true,
+  "cta": "none",
+  "opening": "frowning_house_between_grins",
+  "ending": "your_own_front_rises",
+  "caption_look": {
+   "line": "drop",
+   "key": "underline",
+   "key2": "pop",
+   "big": "slam",
+   "num": "tick",
+   "exit": "up"
+  },
+  "why_this_form": "A mistake about where you stand needs a place with a front and a back.",
+  "long_reason": "54 s for one question: a new turn every 4 to 6 s (the count, the second count, the friend, the couples, the slip, the back of the smile, your own front) and the answer only at 33 s, with a last turn at 49 s"
+ },
+ "human_angle": "Turns a 2011 finding about hidden bad days into one place you can walk around: a street where the smiles are plywood, including yours.",
+ "promise_check": "0:00 asks why everyone seems fine except you; 0:33 answers it: they hide the bad days; 0:49 shows you do it too",
+ "description": "Ever wonder \"what's wrong with me\" because everyone around you seems fine? Students got this one wrong too. And not just about strangers.\n\nIn a 2011 paper, first-year college students guessed how many of their peers had been turned down by someone they liked in the past two weeks. They said about 22 percent. The real figure was 31. Upsetting fights: about 30 guessed, about 43 real. Then the researchers checked people who know you well, mostly friends, plus roommates and partners. They still underestimated how lonely and how anxious the person felt.\n\nPart of the reason is simple. Students said they'd hidden about 40 percent of their bad moments from others, but only 13 percent of the good ones.\n\nIt's college students in the US, so don't stretch it to every age or country. And if the bad days keep piling up, tell somebody you trust or a professional.\n\nWe built the whole street, front and back. The woman and the man looking at it come from Coverr and have nothing to do with the study.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4138214\nhttps://bps.org.uk/research-digest/other-people-may-experience-more-misery-you-realise\n\n#loneliness #psychology #friendship",
+ "tags": [
+  "why does everyone seem fine except me",
+  "everyone seems happier than me",
+  "what is wrong with me",
+  "feeling lonely",
+  "comparing yourself to others",
+  "hiding emotions",
+  "friends hiding sadness",
+  "social comparison",
+  "psychology of loneliness",
+  "Jordan 2011 misery has more company",
+  "X-Ray Everyday"
+ ],
+ "pinned_comment": "Hot take: \"I'm good, you?\" is the most repeated lie in the English language.",
+ "sources": [
+  {
+   "title": "Jordan et al. (2011), Misery has more company than people think, Personality and Social Psychology Bulletin",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4138214"
+  },
+  {
+   "title": "British Psychological Society, Research Digest: other people may experience more misery than you realise",
+   "url": "https://bps.org.uk/research-digest/other-people-may-experience-more-misery-you-realise"
+  }
+ ],
+ "caption_instagram": "Send this to the friend who always says \"all good here\" 🏠\n\nNo message needed. They'll know.\n\n(Watch the turquoise house around second 28. It slips.)\n\n#friendship #mentalhealth #psychology",
+ "thumbnail": {
+  "time": 4.5,
+  "zoom": 1.0,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "protect": [
+   150,
+   760,
+   930,
+   1330
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "space-grotesk",
+  "tilt": 0,
+  "text_y": 300,
+  "band": 0,
+  "lines": [
+   {
+    "text": "JUST ME?"
+   }
+  ],
+  "saturation": 1.1,
+  "contrast": 1.06,
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "WHAT'S WRONG"
+     }
+    ]
+   },
+   {
+    "time": 35.6,
+    "lines": [
+     {
+      "text": "SO FINE."
+     }
+    ]
+   }
+  ],
+  "pick": 0
+ },
+ "qa_words_ok": [
+  "coverr",
+  "jordan",
+  "roommates"
+ ],
+ "seo": {
+  "keyword": "what's wrong with me",
+  "playlist": "X-Ray Everyday: your brain vs everyday life",
+  "title_alts": [
+   "\"I'm fine\" is the part they let you see",
+   "Everyone else seems happier. Somebody counted"
+  ],
+  "questions": [
+   {
+    "q": "Why does everyone seem fine except me?",
+    "a": "Partly because people hide their bad moments more than their good ones. In a 2011 study, students reported hiding about 40 percent of negative experiences and 13 percent of positive ones."
+   },
+   {
+    "q": "Do people underestimate how lonely their friends are?",
+    "a": "In the same paper, close peers (mostly friends, plus roommates and partners) rated students as less lonely and less anxious than the students rated themselves."
+   },
+   {
+    "q": "Is everyone else really happier than me?",
+    "a": "You cannot tell from the outside. First-year students guessed 22 percent of peers had been romantically rejected in two weeks; 31 percent had."
+   }
+  ]
+ }
+}
