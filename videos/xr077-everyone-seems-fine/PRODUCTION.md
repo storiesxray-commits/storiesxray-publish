@@ -7,8 +7,8 @@ Sources: https://pmc.ncbi.nlm.nih.gov/articles/PMC4138214 https://bps.org.uk/res
 ## RECLAMADO 1/1/2027 17:30 (Kevin en el chat "Continuar con otros videos"): idea, historieta, mundo propio (engine/facades) y pelicula completa. No duplicar.
 Idea: every house on the street has a face. All smile, yours does not. The smiles are plywood fronts with braces behind.
 
-## 1/1/2027 18:45: how to go on
-- World rendering in the cloud: run 53199641440 (facades.yml, 20 parts, 60 fps, about 3 h from 18:06 Cordoba). The chat that claimed it picks it up at 21:10. Do not duplicate.
-- After it: download the 20 artifacts into one folder W, `film.py comp W videos/<id>/hyperframes` (people plates: engine/facades/people.py, clips and seconds in footage.json; her t0 1.0 and 5.2, him 8.6), then hf_build.py, qa.py, blind viewer, review.json (opening_test + gates), plan.py again, handoff.
-- Done: treatment PASS, xr3 waiting only for the opening test, sound (nobody has listened), meta, composition.
-- Next free day: 8/1.
+## 1/1/2027, cut 3 (53.2 s): how to go on
+- Cut 1 (53.8 s) scored by independent viewers: first 3 s 7.5, understood 9, want to keep watching 7.5, after the end 7.5, one film 8.5, craft 8.06 (7.8 without the free point). Left at 9 s; slow at 7.5, 17.5 and 30 s.
+- Cut 3 answers them: a rejection acted out, no second statistic, no logo, one slip of the smile, the wall has eyes, evening from 41.9 s, wood seen from the first shot. NOT scored yet.
+- film.py keeps the clock of cut 1; timemap.json moves it to the new pauses. Same voice take (the line "Fights?" is dropped).
+- World rendering: run 53216667366 (facades.yml, 20 parts). Then: download into W, `film.py comp W videos/<id>/hyperframes`, hf_build.py --skip-voice, qa.py, blind viewer on the new file, review.json, plan.py, joins.json, story.json, handoff. The chat that claimed it does this. Do not duplicate. Free day 8/1.
