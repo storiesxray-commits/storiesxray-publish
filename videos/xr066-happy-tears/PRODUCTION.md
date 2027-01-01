@@ -26,3 +26,6 @@
 - El globo que ríe inunda el cuarto real (`engine/tearsea`, `xsea.py`), aguanta las lágrimas y explota en "happy!"; el experimento pasa en el fondo de esa agua (`xbed.py --deep`, `photos.png`); el final vuelve al cuadro 0. Salieron la decoración, el café, el abrazo oscuro y el logo. Montaje: `xcut.py`. Registros: `record.py`. Render repartido: `.github/workflows/sea.yml`.
 - Ronda 5 (antes de sumergir el experimento): espectador a ciegas 3 s 8, al terminar 6, entiende el tema 9; realización 7,25; una película 7; apertura 8.
 - Ronda 6: se arregló el cuadro suelto de 13,95 y el subtítulo de 46,25 que marcó el revisor. Notas en `story.json`, `joins.json`, `xr3.json` y `hold_reason`: no llega a los mínimos; espera el sí de Kevin. Falta handoff y programar.
+
+## PROGRAMADO (1/1/2027 17:04): YouTube `7OyAHInkOn4`, 7/1 22:27 Córdoba; Instagram 8/1 cerca de las 14
+- Después del sí de Kevin cambió solo: sonido de la última frase (margen 5,98 -> 11,16 dB, medido, no escuchado), título, primera línea de la descripción y portada de Instagram. Mismo máster de imagen. Movimiento medido: 6,4 s sin evento visual, 3,7 eventos cada 10 s.
