@@ -9,128 +9,137 @@
  "joins": [
   {
    "at": 2.37,
-   "from": "s01",
-   "to": "s05",
+   "from": "",
+   "to": "",
    "link": "same_scene",
-   "carries": "the YOU glass and card, same table and man",
+   "carries": "the YOU glass, its card, the man and table",
    "score": 8
   },
   {
    "at": 4.25,
-   "from": "s05",
-   "to": "s05_b",
+   "from": "",
+   "to": "",
    "link": "same_scene",
-   "carries": "same glass and card, but the angle change is small and feels like a jump",
-   "score": 6
+   "carries": "the same glass at the same level in the same place",
+   "score": 8
   },
   {
    "at": 5.4,
-   "from": "s05_b",
-   "to": "m1",
-   "link": "match_shape",
-   "carries": "only the round shape of glass to ring; abrupt jump from warm room to white tunnel",
-   "score": 4
+   "from": "",
+   "to": "",
+   "link": "contrast",
+   "carries": "only the centred position and the table glimpsed at the edges",
+   "score": 5
   },
   {
    "at": 7.62,
-   "from": "m1",
-   "to": "m2",
-   "link": "same_scene",
-   "carries": "the table and background; the skull vanishes and we land on an empty table",
-   "score": 4
+   "from": "",
+   "to": "",
+   "link": "match_shape",
+   "carries": "the round scanner window with the X-ray head, now two of them",
+   "score": 7
   },
   {
    "at": 9.86,
-   "from": "m2",
-   "to": "m3",
+   "from": "",
+   "to": "",
    "link": "same_scene",
-   "carries": "table and blurred room; the scanners just disappear",
+   "carries": "table and grey wall; scanners vanish and a board hangs there",
    "score": 5
   },
   {
    "at": 12.18,
-   "from": "m3",
-   "to": "m4",
+   "from": "",
+   "to": "",
    "link": "same_scene",
-   "carries": "same backdrop; coins in mid-air and the board vanish",
+   "carries": "table and dark wall; coins and board vanish, heads appear",
    "score": 5
   },
   {
    "at": 13.62,
-   "from": "m4",
-   "to": "m5",
-   "link": "same_scene",
-   "carries": "table only; lands on another empty frame",
-   "score": 4
+   "from": "",
+   "to": "",
+   "link": "contrast",
+   "carries": "the table line and coins paid after a right answer",
+   "score": 5
   },
   {
    "at": 16.23,
-   "from": "m5",
-   "to": "m6",
+   "from": "",
+   "to": "",
    "link": "same_scene",
-   "carries": "the tall coin stack stays at the left edge",
+   "carries": "the first stack at the left edge, falling coins",
    "score": 8
   },
   {
    "at": 17.94,
-   "from": "m6",
-   "to": "m7",
+   "from": "",
+   "to": "",
    "link": "same_scene",
-   "carries": "the 60 card and small stack",
-   "score": 7
+   "carries": "the man, the 60 stack and its card",
+   "score": 8
   },
   {
    "at": 19.73,
-   "from": "m7",
-   "to": "m8",
-   "link": "same_scene",
-   "carries": "the skull and its glowing spot, straight push in",
-   "score": 9
+   "from": "",
+   "to": "",
+   "link": "through",
+   "carries": "the X-ray look, going inside the head",
+   "score": 7
   },
   {
    "at": 22.93,
-   "from": "m8",
-   "to": "m9",
-   "link": "match_shape",
-   "carries": "round gold shape in the centre, weak link from dark brain to bright coin",
-   "score": 5
+   "from": "",
+   "to": "",
+   "link": "contrast",
+   "carries": "a round gold thing in the same place where the glow was",
+   "score": 6
   },
   {
    "at": 24.79,
-   "from": "m9",
-   "to": "m10",
-   "link": "match_shape",
-   "carries": "gold coin to coins in the glass, centred",
+   "from": "",
+   "to": "",
+   "link": "same_scene",
+   "carries": "man, table, gold coins now in the glass",
    "score": 7
   },
   {
    "at": 28.6,
-   "from": "m10",
-   "to": "s06",
-   "link": "contrast",
-   "carries": "blurred room colours; the glasses vanish and the man pops back after 23 s away",
-   "score": 5
+   "from": "",
+   "to": "",
+   "link": "same_scene",
+   "carries": "man and the YOU glass with the same low level",
+   "score": 7
   },
   {
    "at": 32.25,
-   "from": "s06",
-   "to": "s07",
+   "from": "",
+   "to": "",
    "link": "same_scene",
-   "carries": "the man in the same position; the X-ray switches off in one frame",
+   "carries": "the YOU glass and the man; the X-ray switches off",
    "score": 6
   },
   {
    "at": 33.78,
-   "from": "s07",
-   "to": "s20",
+   "from": "",
+   "to": "",
    "link": "same_scene",
-   "carries": "same setup, but a visible double-exposure dissolve between two nearly identical shots",
-   "score": 5
+   "carries": "everything, an invisible cut",
+   "score": 9
+  },
+  {
+   "at": 35.91,
+   "from": "",
+   "to": "",
+   "link": "same_scene",
+   "carries": "both glasses and levels, slight step back",
+   "score": 8
   }
  ],
  "one_film": {
   "score": 7.5,
-  "by": "blind agent 1/1/2027, exported file only",
-  "note": "craft 7, visual direction 7.5"
- }
+  "by": "independent blind agent, this exact file, 1/1/2027 evening",
+  "note": "One man, one table, one pair of glasses from first to last; the middle, 5.4 to 13.6, feels like a greyer film"
+ },
+ "sha256": "6ff965b25887f0a0bec1455e7fe63f9e6d90160415e52de4a3822d0d4a1e9ad8"
 }

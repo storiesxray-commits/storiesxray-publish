@@ -1,13 +1,13 @@
 """xr074 v3 (1/1/2027, owner: first 5 s understood + real retention targets): 96 s -> 39 s, one idea only.
 Cuts the finished 96 s film on its own shot changes, with the recorded voice moved by the same list (speed untouched), then a NEW mix.
-Needs the 96 s master: git show 4d5046b:publish/xr074-friend-got-rich/video.mp4 > /tmp/w/master96.mp4
+Needs the 96 s master: git show 4d5046b:publish/xr074-friend-got-rich/video.mp4 > /home/claude/w/m/master96.mp4
 Before: voice.py on script_full.json + tighten.py -> /tmp/w/voice_full.wav, timing_full.json
 SEG = (from, to) in master seconds, in the new order. "Because..." now comes AFTER the experiment: the answer is not given away at 0:13."""
 import json, os, subprocess, sys, numpy as np, soundfile as sf
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")); V = "xr074-friend-got-rich"; O = f"{ROOT}/out/{V}"; W = "/tmp/w"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")); V = "xr074-friend-got-rich"; O = f"{ROOT}/out/{V}"; W = "/home/claude/w/m"
 FPS = 60; q = lambda t: round(t * FPS) / FPS
 SEG = [(0, 2.36), (8.84, 10.72), (11.56, 12.72), (18.63, 26.85), (26.98, 29.6), (29.8, 42.17), (13.11, 18.3), (91.06, 95.95)]
-MELT = .3   # dissolve into the last shot: same framing, so the two levels flow back instead of jumping
+MELT = .0667   # dissolve into the last shot: same framing, so the two levels flow back instead of jumping
 SEG = [(q(a), q(b)) for a, b in SEG]
 def remap(t):
     o = 0
@@ -51,6 +51,6 @@ if __name__ == "__main__":
     k = len(SEG) - 1; off = sum(b - a for a, b in SEG[:k]); L = [(a, b + (MELT if i == k - 1 else 0)) for i, (a, b) in enumerate(SEG)]
     fc = "".join(f"[0:v]trim=start_frame={round(a*FPS)}:end_frame={round(b*FPS)},setpts=PTS-STARTPTS[v{i}];" for i, (a, b) in enumerate(L)) + "".join(f"[v{i}]" for i in range(k)) + f"concat=n={k}:v=1,fps=60,settb=1/60[h];[v{k}]fps=60,settb=1/60[z];[h][z]xfade=transition=fade:duration={MELT}:offset={off}[v]"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{W}/master96.mp4", "-i", f"{O}/mix.wav", "-filter_complex", fc, "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-crf", "15", "-maxrate", "13M", "-bufsize", "26M", "-bf", "0", "-g", "30", "-flags", "+cgop",
-        "-x264-params", "aq-mode=3:deblock=-1,-1", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-r", "60", "-af", "alimiter=limit=0.7:attack=1:release=60:level=false", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", "-use_editlist", "0", f"{O}/{V}.mp4"], check=True)
+        "-x264-params", "aq-mode=3:deblock=-1,-1", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-r", "60", "-af", "aresample=192000,alimiter=limit=0.66:attack=1:release=60:level=false,aresample=48000", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", "-use_editlist", "0", f"{O}/{V}.mp4"], check=True)
     print(full["total"], os.path.getsize(f"{O}/{V}.mp4") / 1e6, "MB"); print([(s["id"], s["start"]) for s in N])
     for s in S: print(s["i"], s["words"][0]["s"], s["words"][-1]["e"], s["text"])
