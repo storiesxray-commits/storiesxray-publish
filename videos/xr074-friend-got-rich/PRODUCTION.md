@@ -11,3 +11,8 @@ Owner, 26/12/2026 12:24, on the first cut: "está buenísimo pero en un momento 
 ## v3, 1/1/2027 (owner: first 5 s understood, viral retention targets)
 96 s -> 39 s with `recut.py` (read its header; the 96 s master is in git at 4d5046b). Order: rich / nobody took a drop, why does it sting / experiment / because it compares the two / you just wanted yours full. Out: smile, clues study, billionaire, pride, logo. `script_full.json` = the recorded takes, for voice.py + tighten.py.
 Known: 6.2 s without a counted visual event at the end (limit 4; the wine levels do move), frozen frames at 17.8 s (the still coin table), nobody heard the audio, no blind viewer on this exact file yet.
+
+## v4, 1/1/2027 17:17 (owner: "Dale dale"; replaces v3 on 3/1)
+Same voice and order as v3. The wine flies from YOUR glass to HIS from frame 0 (`glasses.c`: `strm`, `gl.py`: `tube(strm=1)`), returns in m10 and goes the other way at the end; "nobody took a drop" puts the level back; the man is behind the coins, the €60 and the big coin.
+Build: src/scenes.py r <shots> (needs the LONG timing.json) -> hf_patch.py -> recut.py.
+Blind scores on this file: first 3 s 8, keep watching 8, end 7.5, one film 7.5, weakest cut 5. Weak: 7-12 s without a person, skull slightly pasted, flat tube, still frames at 17.8 s. Nobody heard the audio.

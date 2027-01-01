@@ -1,28 +1,26 @@
 {
- "date": "2027-01-01 12:22 Cordoba",
- "quote": "Dale vamos",
- "asked": "¿Autorizás que publique los dos aunque no lleguen a esos mínimos, el del amigo el 3/1 y el de la última charla el 6/1? (this one: 3/1)",
- "told_before": "first 3 s 7 (min 9), first 5 s understood 8 and want to keep watching 7, internal planning forms missing (xr3, treatment), still ending, final file's audio not heard",
- "sha256": "a6ae085fae7d3f6d71f375ee1a19562a4592463ab8afcd7713b9c4ea4026cf53",
+ "date": "2027-01-01 17:17 Cordoba",
+ "quote": "Dale dale",
+ "asked": "¿Aceptás la versión nueva con esos números y la pongo el 3/1 a las 18:59 en lugar de la programada?",
+ "told_before": "first 3 s 8 (min 9), want to keep watching 8 (min 8), end 7.5 (min 8.5), one film 7.5 (min 8.5), weakest cut 5 (min 6), viewer lost at 3 and 33 s, would leave at 7 to 12 s, skull looks a bit pasted on, still frames at 17.8 s, two planning forms missing, audio not heard",
+ "sha256": "6ff965b25887f0a0bec1455e7fe63f9e6d90160415e52de4a3822d0d4a1e9ad8",
  "codes": [
   "xr3:xr3_missing (python tools/xr3.py template <id>)",
-  "joins:weak_join@5.4:4(min 6)",
-  "joins:weak_join@7.62:4(min 6)",
+  "joins:weak_join@5.4:5(min 6)",
   "joins:weak_join@9.86:5(min 6)",
   "joins:weak_join@12.18:5(min 6)",
-  "joins:weak_join@13.62:4(min 6)",
-  "joins:weak_join@22.93:5(min 6)",
-  "joins:weak_join@28.6:5(min 6)",
-  "joins:weak_join@33.78:5(min 6)",
+  "joins:weak_join@13.62:5(min 6)",
   "joins:feels_like_stock_clips:7.5(min 8.5)",
-  "story:viewer_got_lost_at:[14.0, 18.0, 33.0]",
-  "story:first_3s_do_not_stop_the_scroll:7(min 9)",
-  "story:does_not_leave_you_amazed:7(min 8.5)",
-  "story:looks_like_stock_footage_at:[28.8]",
-  "story:first_5s_score_want_to_keep_watching:7(min 8)",
+  "story:viewer_got_lost_at:[3.0, 33.0]",
+  "story:first_3s_do_not_stop_the_scroll:8(min 9)",
+  "story:does_not_leave_you_amazed:7.5(min 8.5)",
   "story:story_shots_missing",
-  "dynamics:6.19s_without_a_visual_event",
   "director:treatment_missing(run the director agent: python3 tools/director.py prompt <id>)",
-  "frames:frozen: identical frames from 17.82s  (+2 more)"
- ]
+  "frames:frozen: identical frames from 17.80s"
+ ],
+ "previous": {
+  "date": "2027-01-01 12:22 Cordoba",
+  "quote": "Dale vamos",
+  "sha256": "a6ae085fae7d3f6d71f375ee1a19562a4592463ab8afcd7713b9c4ea4026cf53"
+ }
 }
