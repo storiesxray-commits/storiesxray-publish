@@ -2,58 +2,62 @@
  "lang": "en-us",
  "tone": "story",
  "voice": "xr11",
- "seed": 7901,
- "max_gap": 0.75,
- "max_pause": 0.95,
+ "seed": 7912,
+ "max_gap": 0.3,
+ "max_pause": 0.46,
  "tempo": 1.0,
  "sentences": [
   [
    "Your best friend is moving away.",
+   0.2
+  ],
+  [
+   "You promise nothing will change.",
    0.3
   ],
   [
-   "You both promise nothing will change.",
+   "So what really keeps you close?",
    0.45
   ],
   [
-   "So what actually keeps you close?",
-   0.55
-  ],
-  [
-   "Scientists followed a group of teenagers for 18 months, as they left home and their friends behind.",
-   0.45
+   "Scientists followed teenagers for eighteen months, right as school ended and everyone split up.",
+   0.5
   ],
   [
    "With family, they got closer. With friends? Month after month, they drifted.",
-   0.55
+   0.7
   ],
   [
    "So you call more. That fixes it, right?",
    0.5
   ],
   [
-   "For the women, yes. Talking more kept the friendship alive.",
-   0.45
+   "For the young women, yes. More talking kept them closer.",
+   0.55
   ],
   [
-   "For the men? Talking did almost nothing.",
+   "For the young men? Talking made no clear difference.",
+   0.75
+  ],
+  [
+   "So what worked for them?",
    0.65
   ],
   [
-   "So what worked?",
-   0.45
+   "Doing something together. A game. A night out.",
+   0.7
   ],
   [
-   "Doing stuff together. A game. A night out. Anything.",
-   0.55
+   "It's one small study, just 25 people.",
+   0.5
   ],
   [
-   "Small group, just 25 people. But that's what they saw: closeness takes time you actually spend.",
-   0.55
+   "But next time, don't promise nothing will change.",
+   0.62
   ],
   [
-   "[softly] So don't tell them nothing will change. Tell them when you're coming.",
-   0.3
+   "Call her. And him? [softly] Tell him when you're coming.",
+   0.9
   ]
  ]
 }
