@@ -16,15 +16,15 @@ def chain(F,sgn=1,n=80):
     if w>.03: o.append((S/2+w/2-.0,0,0,0,k+1,w/S)) if sgn>0 else None
     return [(sgn*a,b,c,d,int(e),f) for a,b,c,d,e,f in o]
 def far(t):                                                           # metres to the friend in the long view
-    if t<1.83: return S*(3.0+9.5*(t/1.83)**1.35)
+    if t<1.83: return S*(5.0+8.5*(t/1.83)**1.25)
     if t<5.95: return S*(13+10*ss(3.75,5.95,t))
     if t<14.62: return S*(7+.25*ss(12.,14.6,t))
     if t<17.05: return S*(7+sum(4.2*se(a,a+.42,t) for a in(14.75,15.0,15.57,16.0,16.45)))
     if t<19.80: return S*24
     if t<23.58: return S*(18-sum(3.6*se(a,a+.50,t) for a in(20.9,21.85,22.25,22.62)))
     if t<38.80: return S*(5+13*ss(35.3,38.9,t)**1.2)
-    if t<42.05: return S*(18-17.0*se(39.2,41.25,t))
-    return S*(1.0+2.0*((t-42.05)/.75)**1.35)                          # and it starts again: loops into frame 0
+    if t<41.95: return S*(18-17.0*se(39.2,41.25,t))
+    return S*(1.0+4.0*((t-41.95)/.85)**1.5)                          # and it starts again: loops into frame 0
 def shot(t):
     i=max(k for k,c in enumerate(CUTS) if t>=c-1e-6); n=NAMES[i]; u=t-CUTS[i]; d=dict(name=n,seats=[],arms=[],fov=58,sun=102.,people=[],centre=(0,0),env='spruit_sunrise',light=1.,far=60.,nums=0,chairs=0,caps=0)
     if n in('away','family','drift','women','again','coming','crane'):
@@ -32,30 +32,30 @@ def shot(t):
         cam=((.10,-2.15,1.50),(-.44,3.,.80))
         if n=='away': cam=(mx((.06,-2.02,1.46),(.12,-2.30,1.56),ss(0,1.8,t)),mx((-.46,3.,.78),(-.40,3.,.84),ss(0,1.8,t)))
         if n=='crane': k=se(3.6,6.1,t); cam=(mx((.5,-3.0,1.9),(1.5,-6.4,5.4),k),mx((-.3,4.,.7),(-.1,9.,.0),k)); d['far']=45.; d['haze']=(1.35,1.10,.74,float(mx(60,14,k)),float(mx(90,22,k)))
-        if n=='family': cam=(mx((.05,-3.15,1.72),(.02,-2.95,1.68),ss(12,14.6,t)),(-.78,1.9,.66)); d['chairs']=1
+        if n=='family': cam=(mx((-.55,-3.55,2.45),(-.62,-3.25,2.38),ss(12,14.6,t)),(-.84,1.9,.62)); d['fam']=1
         if n=='drift': cam=(mx((.12,-2.3,1.56),(.10,-2.0,1.50),ss(14.6,17,t)),mx((-.44,3.,.84),(-.30,3.,.92),ss(14.6,17,t))); d['fov']=mx(56,44,ss(14.6,17,t))
         if n=='women': cam=(mx((.16,-2.45,1.58),(.10,-2.2,1.52),ss(19.8,23.5,t)),(-.44,3.,.84))
         if n=='again': cam=(mx((-1.15,-2.5,1.15),(-1.35,-2.9,1.3),ss(35.4,38.8,t)),(-.10,3.,.78))
         if n=='coming': cam=(mx((.14,-2.5,1.58),(.06,-2.02,1.46),ss(38.8,42.3,t)),mx((-.44,3.,.84),(-.46,3.,.78),ss(38.8,42.3,t)))
         d['cam']=cam; d['people']=[] if n=='crane' and 0 else ['far','near']
     elif n=='months':
-        v=S*(-.5+1.0*min(u,1.0)+16.1*se(.55,2.70,u))+.30; d.update(seats=[(-k*S,0,0,0,k,1.) for k in range(-3,26)],nums=18,cam=((-1.95,-v+.55,1.02),(.25,-v-.42,.66)),fov=54); d['centre']=(-1.,-6.5)
+        v=S*(-.4+.55*u+16.9*(.30*ss(.15,3.3,u)+.70*se(.25,3.35,u))); d.update(seats=[(-k*S,0,0,0,k,1.) for k in range(-4,26)],nums=18,sun=106.,bgsun=20.,cam=((-3.0,-v+.75,1.18),(.25,-v-.30,.92)),fov=46); d['centre']=(-2.,-6.5)
     elif n=='split':
         d.update(star=6,grow=se(-.3,2.75,u),cam=(mx((-2.6,-3.9,3.5),(-4.2,-6.6,6.6),se(0,2.9,u)),(0,.55,.2)),fov=52,caps=1,far=40.,haze=(.62,.55,.36,13.,20.))
     elif n=='call':
-        d.update(seats=chain(far(t)),arms=[far(t)+.47],cam=(mx((-.02,-1.35,1.30),(-.10,-1.18,1.27),ss(17,19.8,t)),(-.60,2.6,.98)),fov=50,F=far(t),people=['far','near2'],pulse=(17.9,19.6))
+        d.update(seats=chain(far(t)),arms=[far(t)+.47],cam=(mx((-1.30,-2.35,1.42),(-1.18,-2.05,1.36),ss(17,19.8,t)),(.12,3.,.80)),fov=54,F=far(t),people=['far','near2'],pulse=(17.9,19.6))
     elif n in('men','line','empty'):
-        d.update(seats=[(-q*S,0,0,0,q,1.) for q in range(0,9)],arms=[.47,-8*S-.47],fov=44,people=['him'],cam=(mx((-2.05,-.95,1.28),(-1.95,-.90,1.27),ss(23.5,25.3,t)),(.25,-.05,1.16)))
-        if n!='men': k=se(25.0,27.1,t); d.update(fov=48,people=['himfar','herfar'],centre=(-8.,-2.),cam=(mx((-9.0,-1.9,1.55),(-15.2,-2.96,1.75),k),mx((.2,-1.9,1.25),(.2,-2.96,1.55),k)))
-        if n=='empty': k=ss(26.9,29.3,t); d.update(fov=42,centre=(-1.9,4.),cam=(mx((-2.15,4.45,1.42),(-1.95,3.95,1.40),k),mx((.34,-3.,1.62),(.38,-3.,1.58),k)))
+        d.update(seats=[(-q*S,0,0,0,q,1.) for q in range(0,9)],arms=[.47,-8*S-.47],fov=44,sun=102.,bgsun=46.,people=['him'],cam=(mx((-2.05,-.95,1.28),(-1.95,-.90,1.27),ss(23.5,25.3,t)),(.25,-.05,1.16)))
+        if n!='men': k=se(25.0,27.1,t); d.update(fov=48,sun=84.,bgsun=16.,people=['himfar','herfar'],centre=(-8.,-2.),cam=(mx((-9.0,-1.9,1.55),(-15.2,-2.96,1.75),k),mx((.2,-1.9,1.25),(.2,-2.96,1.55),k)))
+        if n=='empty': k=ss(26.9,29.3,t); g=2.2*ss(27.2,28.9,t); d.update(fov=42,sun=-142.,light=.72,bgsun=-96.,seats=[(0,0,0,0,0,1.)]+[(-q*S-(g%1)*S*(q>0) if 0 else -q*S,0,0,0,q,1.) for q in range(1,11)],her=-(8+g)*S,arms=[.47,-(8+g)*S-.47],centre=(-1.9,4.),cam=(mx((-2.15,4.45,1.42),(-1.95,3.95,1.40),k),mx((.34,-3.,1.62),(.38,-3.,1.58),k)))
     elif n in('play','night'):
-        G=S*(12*(1-se(29.0,30.05,t))) if n=='play' else 0
+        G=S*4.5*(1-se(28.95,30.25,t)) if n=='play' else 0
         q=[(0,0,0,0,0,1.),(-.70-G,0,0,0,1,1.),(-.70-G-S,0,0,0,2,1.)]; y=-.70-G+S
         while y<-.30: q.append((y,0,0,0,int(abs(y)/S)%3,1.)) ; y+=S
-        d.update(seats=q,arms=[.47,-.70-G-S-.47],cam=(mx((-2.72,-1.12,1.36),(-2.55,-1.02,1.35),ss(29,30.6,t)),(.30,-.13,1.27)),fov=45,people=['himb','herb'],G=G)
-        if n=='night': d.update(env='vignaioli_night',sun=0.,light=1.,cam=(mx((-2.52,-1.20,1.34),(-2.42,-1.15,1.34),ss(30.6,32.2,t)),(.25,-.22,1.50)),people=['hime','here'])
+        d.update(seats=q,arms=[.47,-.70-G-S-.47],sun=102.,bgsun=44.,cam=(mx((-3.02,-1.16,1.42),(-2.88,-1.08,1.41),ss(29,30.6,t)),(.30,-.16,1.50)),fov=45,people=['himb','herb'],G=G)
+        if n=='night': d.update(sun=205.,bgsun=205.,light=.030,bgk=(.050,.066,.120),movie=1,cam=(mx((-2.60,-1.22,1.42),(-2.46,-1.15,1.40),ss(30.6,32.2,t)),(.25,-.24,1.42)),people=['hime','here'])
     elif n=='study':
-        d.update(grid=5,cam=(mx((-9.6,-8.,6.4),(-10.6,-8.8,7.4),ss(32.2,35.4,t)),(-.1,.2,-.2)),fov=46,far=40.,haze=(.62,.55,.36,17.,18.))
+        k=se(31.9,34.2,t); d.update(grid=5,sun=128.,bgsun=72.,cam=(mx((-4.2,-3.4,2.7),(-11.2,-9.2,7.6),k),mx((0,0,.45),(-.1,.2,-.2),k)),fov=46,far=40.,haze=(1.20,.98,.66,float(mx(20,16,k)),float(mx(40,20,k))))
     return d
 def world(t,W,H,spp):
     import sofa as Z; d=shot(t); n=d['name']
@@ -63,6 +63,8 @@ def world(t,W,H,spp):
     seats=[];ex={}; T=Z.T
     def put(k,y,dz,yaw,lean,v,w=1.,base=None): ex[f'q{k}']={'type':'instance','to_world':(base or T())@T().translate([0,y,dz]).rotate([0,0,1],yaw).scale([1,max(w,.03),1]),'g':{'type':'ref','id':f'mod{v%3}'}}
     for k,q in enumerate(d['seats']): put(k,*q)
+    if n=='empty':
+        L=-d['her']/S; ex.clear(); [put(q,-q*S,0,0,0,q) for q in range(int(L))]; w=L-int(L)+1; put(99,-(int(L)-.0)*S+(0 if w<1.02 else 0)-(w-1)*S*.5,0,0,0,int(L),w)
     if d['nums']:
         for k in range(18): ex[f'n{k}']=Z.decal(str(k+1),k%3,FONT,size=.44)(-k*S)
     if d.get('star'):
@@ -73,19 +75,28 @@ def world(t,W,H,spp):
     if d.get('grid'):
         for a in range(5):
             for b in range(5):
-                B=T().translate([(a-2)*1.75,(b-2)*1.95,0]).rotate([0,0,1],[-18,9,-4,14,-9][(a*2+b)%5]); k=a*5+b; put(k,0,0,0,0,k%3,1.,B); ex[f'aa{k}']={'type':'instance','to_world':B@T().translate([0,.47,0]),'g':{'type':'ref','id':'arm'}}; ex[f'ab{k}']={'type':'instance','to_world':B@T().translate([0,-.47,0]),'g':{'type':'ref','id':'arm'}}
-    if d['chairs']:
-        for (nm,x,y,yaw,t0) in (('ArmChair_01',-1.28,.35,-75,12.35),('Rockingchair_01',-1.42,1.45,-110,12.95),('painted_wooden_chair_01',-1.20,-.62,-40,13.55)):
-            k=se(t0-.35,t0+.55,t); hop=abs(np.sin(np.pi*3*min(1,max(0,(t-t0+.35)/.9))))*.07*(1-k**6); ex.update(Z.gltf(nm,(x-2.4*(1-k),y+.5*(1-k)),yaw+14*np.sin(9*(t-t0))*(1-k),dz=hop))
+                o=[12,7,11,17,13,6,8,16,18,2,10,14,22,1,3,9,19,23,21,15,5,0,4,20,24].index(a*5+b); t0=32.05+(o-1)*.072; f=(t-t0)/.34; 
+                if o and f<0: continue
+                dz=0 if not o else max(0,1.1*(1-f)**2*(f<1))+.10*abs(np.sin(np.pi*min(1,max(0,f-1))))*(f>1); B=T().translate([(a-2)*1.75,(b-2)*1.95,dz]).rotate([0,0,1],[-18,9,-4,14,-9][(a*2+b)%5]); k=a*5+b; put(k,0,0,0,0,k%3,1.,B); ex[f'aa{k}']={'type':'instance','to_world':B@T().translate([0,.47,0]),'g':{'type':'ref','id':'arm'}}; ex[f'ab{k}']={'type':'instance','to_world':B@T().translate([0,-.47,0]),'g':{'type':'ref','id':'arm'}}
+    if d.get('fam'):                                                  # family: seats with a name on them come and close the circle
+        for k,(w_,x,y,yaw,t0) in enumerate((('MOM',-1.50,.25,114,12.10),('DAD',-1.18,2.45,124,12.55),('SIS',-2.75,3.75,108,13.00))):
+            q=se(t0-.1,t0+1.05,t); B=T().translate([x-3.6*(1-q),y+.9*(1-q),0]).rotate([0,0,1],yaw-26*(1-q)); put(f'f{k}',0,0,0,0,k,1.,B); ex.update({f'fa{k}{int(g>0)}':{'type':'instance','to_world':B@T().translate([0,g,0]),'g':{'type':'ref','id':'arm'}} for g in(-.47,.47)}); n_=Z.decal(w_,k%3,FONT,size=.46)(0); n_['to_world']=B@n_['to_world'] if 'to_world' in n_ else B; ex[f'fn{k}']=n_
+    if d.get('movie'):                                                # a night out: open-air cinema, the same kind of sofa in the row in front
+        for k in range(-3,4): put(f'm{k}',0,.16,180,0,k%3,1.,T().translate([-.92,k*S-.35,0]))
+        last=None
+        for k in range(15):
+            u_=(k-7)/7; p=[3.2+.25*np.sin(k),-.35+u_*3.4,3.05-.55*(1-u_*u_)+.03*np.sin(5*k+t*2)]; ex[f'bl{k}']={'type':'sphere','center':[float(v) for v in p],'radius':.030,'e':{'type':'area','radiance':{'type':'rgb','value':[95.,54.,19.]}}}
+            if last is not None: ex[f'bw{k}']={'type':'cylinder','p0':last,'p1':[float(v) for v in p],'radius':.0035,'bsdf':{'type':'diffuse','reflectance':{'type':'rgb','value':[.02,.02,.02]}}}
+            last=[float(v) for v in p]
     P=d['people']
     if 'near' in P or 'near2' in P: ex.update({k:v for k,v in Z.proxy(0,x=.02,i=0,big=.80).items() if k[-1]!='b'})
-    if 'far' in P: ex.update(Z.proxy(d['F'],i=1,big=.82))
+    if 'far' in P: ex.update({k:v for k,v in Z.proxy(d['F'],i=1,big=.80).items() if k[-1]=='a'})
     tor=lambda y,i:{k:v for k,v in Z.proxy(y,x=.05,i=i,big=.80).items() if k[-1]=='a'}
     if set(P)&{'him','himb','himfar','hime'}: ex.update(tor(0,0))
-    if 'herfar' in P: ex.update(tor(-8*S,1))
+    if 'herfar' in P: ex.update(tor(d.get('her',-8*S),1))
     if 'herb' in P: ex.update(tor(-.70-d['G'],1))
     if 'here' in P: ex.update(tor(-.70,1))
-    env=d['env']; return Z.shot(d['cam'],[],d['arms'],fov=float(d['fov']),W=W,H=H,spp=spp,sun_to=d['sun'],env=env+'_4k.hdr',bg_env=(env+'_8k.hdr' if env[0]=='s' and W>700 else env+'_4k.hdr'),extra=ex,light=d['light'],centre=d['centre'],far=d['far'],haze=d.get('haze'))+(d,)
+    env=d['env']; return Z.shot(d['cam'],[],d['arms'],fov=float(d['fov']),W=W,H=H,spp=spp,sun_to=d['sun'],env=env+'_4k.hdr',bg_env=(env+'_8k.hdr' if env[0]=='s' and W>700 else env+'_4k.hdr'),extra=ex,light=d['light'],centre=d['centre'],far=d['far'],haze=d.get('haze'),bgk=d.get('bgk'),bgsun=d.get('bgsun'))+(d,)
 _cap=None
 def cap(Z,B):                                                         # a graduation cap: a board, a skull cap, a button and a tassel
     global _cap
@@ -97,13 +108,13 @@ def cap(Z,B):                                                         # a gradua
 PP=os.environ.get('XR_PP','/home/claude/w79/pp'); _pc={}
 def plate(tag,who,tt):                                                # nearest frame of the take (24 fps); final uses the 60 fps version of the same folders
     fps=60 if os.path.exists(f'{PP}/{tag}60') else 24; D=f'{PP}/{tag}'+('60' if fps==60 else ''); n=len(os.listdir(D+'/h')); i=int(np.clip(round(tt*fps),0,n-1)); a=f'{D}/f/{i:04d}.jpg'; b=f'{D}/{who}/{i:04d}.png'
-    if len(_pc)>24: _pc.clear()
-    for p in(a,b):
-        if p not in _pc:
-            _pc[p]=cv2.imread(p,-1 if p.endswith('png') else 1)
-            if p==a and tag=='b' and who=='h':                        # two white threads of her jeans lie over his leg in the take
-                x=_pc[p][670:745,850:940]; h=cv2.cvtColor(x,cv2.COLOR_BGR2HSV); k=cv2.dilate(np.uint8((h[...,1]<95)&(h[...,2]>105)),np.ones((5,5),np.uint8)); _pc[p][670:745,850:940]=cv2.inpaint(x,k,4,cv2.INPAINT_TELEA)
-    return _pc[a],_pc[b]
+    if len(_pc)>8: _pc.clear()
+    if (a,b) not in _pc:
+        import plates; f,al=cv2.imread(a),cv2.imread(b,-1); al=(al if al.ndim==2 else al[...,-1]).copy()
+        if tag=='b' and who=='h':                                      # two white threads of her jeans lie over his leg in the take
+            x=f[670:745,850:940]; h=cv2.cvtColor(x,cv2.COLOR_BGR2HSV); k=cv2.dilate(np.uint8((h[...,1]<95)&(h[...,2]>105)),np.ones((5,5),np.uint8)); f[670:745,850:940]=cv2.inpaint(x,k,4,cv2.INPAINT_TELEA)
+        _pc[a,b]=plates.tidy(tag,who,f,al)
+    return _pc[a,b]
 pulse=lambda t:-1+16*((t-18.0)/.85 if t<18.95 else (t-18.95)/.85)
 def put_people(Z,c,m,dd,d,t):
     P=d['people']; cam=d['cam']; fov=float(d['fov']); H,W=c.shape[:2]; F=[1.35,1.12,.80]
@@ -112,7 +123,7 @@ def put_people(Z,c,m,dd,d,t):
         if d['name']=='empty' and who=='h': a=a.copy(); a[930:]=0      # his feet are behind the arm of the sofa
         z=Z.project(cam,fov,W,H,at)[3]
         if z<.7: return                                                # still behind the lens
-        fr=cv2.GaussianBlur(np.float32((dd<z-.30)&(m>.5)) if m is not None else dd[0 if at[1]==0 else 1].astype(np.float32)/255,(0,0),1.0); c=Z.person(c,f,a,at,ppm,anchor,cam,fov,fog=F if d['env'][0]=='s' else None,cut=1-fr,**k)
+        fr=cv2.GaussianBlur(np.float32((dd<z-.30)&(m>.5)) if m is not None else dd[0 if at[1]==0 else 1].astype(np.float32)/255,(0,0),1.0); c=Z.person(c,f,a,at,ppm,anchor,cam,fov,fog=F if not d.get('bgk') else None,cut=1-fr,**k)
     u=t-CUTS[NAMES.index(d['name'])]
     for p in P:
         if p=='far': one('b','h',u%3.9,(-.06,d['F'],.50),640,(770,790),ex=1.9)
@@ -121,11 +132,11 @@ def put_people(Z,c,m,dd,d,t):
         if p=='near2': one('a2','w',u+.2,(-.03,0,.50),1120,(1265,930),ex=1.75)
         if p=='him': one('c','h',.15+u,(-.06,0,.50),760,(960,960),ex=1.9)
         if p=='himfar': one('b','h',(t-25.2)%3.9,(-.06,0,.50),640,(770,790),ex=1.9)
-        if p=='herfar': one('b','w',(t-25.2)%3.9,(-.06,-8*S,.50),660,(1180,840),ex=1.9)
+        if p=='herfar': one('b','w',(t-25.2)%3.9,(-.06,d.get('her',-8*S),.50),660,(1180,840),ex=1.9)
         if p=='himb': one('b','h',.4+u,(-.06,0,.50),640,(770,790),ex=1.9)
         if p=='herb': one('b','w',.4+u,(-.06,-.70-d['G'],.50),690,(1180,840),ex=1.9)
-        if p=='hime': one('e','h',.9+u,(-.06,0,.50),760,(980,960),ex=1.5)
-        if p=='here': one('e','w',.9+u,(-.06,-.70,.50),800,(1400,980),ex=1.5)
+        if p=='hime': one('e','h',.9+u,(-.06,0,.50),760,(980,960),ex=1.15)
+        if p=='here': one('e','w',.9+u,(-.06,-.70,.50),800,(1400,980),ex=1.15)
     return c
 LOGK=np.log2(16*64+1)
 enc=lambda c:np.uint16(np.clip(np.log2(np.clip(c,0,64)*16+1)/LOGK,0,1)*65535); dec=lambda q:(np.exp2(q.astype(np.float32)/65535*LOGK)-1)/16

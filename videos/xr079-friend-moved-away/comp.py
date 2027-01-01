@@ -26,6 +26,7 @@ def mist(c,m,cam,fov,t):
     if 30<h<H-30:
         A,B=c[h-14:h-10].mean(0),c[h+10:h+14].mean(0); k=np.linspace(0,1,21)[:,None,None]; c[h-10:h+11]=cv2.GaussianBlur((A*(1-k)+B*k).astype(np.float32),(0,0),5)*free[h-10:h+11]+c[h-10:h+11]*(1-free[h-10:h+11])
     q=free*np.minimum(c,2.2); b=lambda x:cv2.resize(cv2.GaussianBlur(cv2.resize(x,(W//8,H//8),interpolation=cv2.INTER_AREA),(0,0),9),(W,H)); B=b(q)/np.maximum(b(free[...,0]),.05)[...,None]
+    c=np.where((free>.5)&(YY>h)[...,None]&(YY<h+430)[...,None],np.minimum(c,B*1.25),c)
     S=lambda p,q:(lambda v:v*v*(3-2*v))(np.clip((YY-p)/(q-p),0,1)); w=(S(h-60,h+10)*(1-S(h+250,h+420)))[...,None]*free*sm(3.9,4.7,t)*.88; return c*(1-w)+B*w
 # ---- words
 KEY={'moving','away','nothing','close','18','family','friends','drifted','call','women','men','talking','together','25','promise','her','him','coming','closer','difference'}; CH=[]; NUM={'eighteen':'18'}
@@ -64,7 +65,7 @@ def pulse(c,cam,fov,y0,y1,k,side=-.43,z=.462):
         if a<=0 or P[j][3]<.2: continue
         p,q=P[j],P[j+1]; cv2.line(e,(int(p[0]*8),int(p[1]*8)),(int(q[0]*8),int(q[1]*8)),float(a),max(1,int(.010*p[2])),cv2.LINE_AA,3); cv2.line(g,(int(p[0]*2),int(p[1]*2)),(int(q[0]*2),int(q[1]*2)),float(a),max(1,int(.018*p[2]/4)),cv2.LINE_AA,3)
     g=cv2.resize(cv2.GaussianBlur(g,(0,0),5)+.6*cv2.GaussianBlur(g,(0,0),16),(W,H)); return c+(e*1.3+g*.9)[...,None]*MINT
-WOMEN=[(20.35,20.95),(21.30,21.90),(21.75,22.30),(22.15,22.67)]; MEN=[(23.75,24.35),(24.35,24.95)]; LINE=[(25.35,26.3),(26.2,27.1)]
+CALLS=[(17.55,18.45),(18.05,18.95),(18.55,19.45)]; WOMEN=[(20.35,20.95),(21.30,21.90),(21.75,22.30),(22.15,22.67)]; MEN=[(23.75,24.35),(24.35,24.95)]; LINE=[(25.35,26.3),(26.2,27.1)]
 rng=np.random.default_rng(4); GR=[cv2.resize(rng.normal(0,3.0,(H,W,1)).astype(np.float32),(W,H))[...,None]*.9 for _ in range(11)]; YY,XX=np.mgrid[0:H,0:W].astype(np.float32); VG=(1-.24*np.clip(np.hypot((XX-540)/800,(YY-930)/1300)-.55,0,1))[...,None]
 def bump(t):                                                          # the promise: a real fist bump on their real sofa
     L=sorted(glob.glob(F.PP+'/d60/f/*.jpg')); u=t-1.83; f=cv2.imread(L[min(len(L)-1,int(round((.62+u*.985)*60)))]); z=1.80+.13*sm(1.83,3.75,t); cx,cy=905,480+10*u; m=np.float32([[z,0,540-cx*z],[0,z,960-cy*z]]); cy=max(960/z,min(1080-960/z,cy)); m[1,2]=960-cy*z; g=cv2.warpAffine(f,m,(W,H),flags=cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REPLICATE); q=cv2.GaussianBlur(g,(0,0),2.0); g=cv2.addWeighted(g,1.30,q,-.30,0).astype(np.float32); return g*np.float32([1.02,1.08,1.14])+4
@@ -76,6 +77,9 @@ def frame(i):
         if n=='crane': c=mist(c,m,cam,fov,t).astype(np.float32)
         if n=='call':
             xs=glob.glob(PD+f'/**/x_{i:05d}.jpg',recursive=True); x=cv2.imread(xs[0],0).astype(np.float32)/255; Y=m[...,2].astype(np.float32)/255*20-1; on=m[...,2]>6; line=-1.2+21*F.se(17.25,18.9,t)**1.15; a=(1/(1+np.exp(np.clip((Y-line)*9,-30,30))))*on; a=cv2.GaussianBlur(a.astype(np.float32),(0,0),1.2)[...,None]; y=c.mean(2,keepdims=True); q=(y/(1+y))**1.05*np.float32([.13,.40,.39])*1.5; pv=F.pulse(t); gl=np.exp(-((Y-pv)/.55)**2)*on; X=q+x[...,None]*MINT*(1.15+2.2*gl[...,None]); c=c*(1-a)+X*a; e=np.exp(-((Y-line)/.10)**2)*on; c=c+(e+.35*cv2.GaussianBlur(e.astype(np.float32),(0,0),18))[...,None]*MINT*2.2*(1-sm(18.8,18.95,t))
+        if n=='call':                                                  # the calls: light that leaves her phone and runs through the springs to him
+            for a,b in CALLS:
+                if a<t<b: c=pulse(c,cam,fov,.15,d['F'],((t-a)/(b-a))**1.25*1.1)
         if n=='women':
             for a,b in WOMEN:
                 if a<t<b: c=pulse(c,cam,fov,.2,d['F'],(t-a)/(b-a)*1.1)
@@ -89,6 +93,8 @@ def frame(i):
         b=cv2.resize(np.minimum(np.maximum(c-1.1,0),6),(W//4,H//4),interpolation=cv2.INTER_AREA); b=cv2.GaussianBlur(b,(0,0),9)*.6+cv2.GaussianBlur(b,(0,0),30)*.4; c=c+cv2.resize(b,(W,H))*.10
         if n=='men': z_=1.16; c=cv2.warpAffine(c.astype(np.float32),np.float32([[z_,0,(1-z_)*380],[0,z_,0]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)   # the take ends under his knees
         if n=='study': z_=1.16-.16*sm(32.1,34.6,t); c=cv2.warpAffine(c.astype(np.float32),np.float32([[z_,0,(1-z_)*540],[0,z_,(1-z_)*1120]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)   # back until all 25 are in
+        if n=='night':                                                 # the projector over their heads, and its picture flickering on them
+            fl=1+.10*np.sin(t*23)+.07*np.sin(t*37+1); ax=(XX-1180)*-.985+(YY-420)*-.17; off=np.abs((YY-420)*.985-(XX-1180)*.17*-1*-1); bm=np.exp(-(off/np.maximum(.16*ax,8))**2*2.2)*(ax>0)*np.exp(-ax/1100.)*.16*fl; bm=cv2.GaussianBlur(bm.astype(np.float32),(0,0),6); c=c*(1+.10*(fl-1)*5*(YY>900)[...,None])+bm[...,None]*np.float32([.80,.90,1.05])
         g=Z.tone(c,1.06).astype(np.float32)
         if d['env'][0]=='s': g=g*(1-.20*sm(900,0,0) if 0 else 1)
     g=np.uint8(np.clip(g*VG+GR[(i//2)%11],0,255)); return words(g,t)
