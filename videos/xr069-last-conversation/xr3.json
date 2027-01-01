@@ -157,9 +157,9 @@
  "opening_test": {
   "candidates": [
    {
-    "frame0": "framed photo of a couple: his head is being torn out of the paper while she smiles at him",
-    "contradiction_seen": "a face rips itself out of a living photo",
-    "score": 8.0
+    "frame0": "framed photo of a couple, tight: she smiles at him, his head is torn out of the paper",
+    "contradiction_seen": "a loving smile aimed at nobody; works without the text",
+    "score": 7.6
    },
    {
     "frame0": "framed portrait of the old man, his face hidden by fog on the glass",
@@ -174,11 +174,11 @@
   ],
   "chosen": 0,
   "strongest_later_shot": {
-   "shot": "gA 31.8 s: 124 lamps go out as seven days tick by",
-   "score": 8.0
+   "shot": "r24x: the X-ray hand that writes",
+   "score": 5.8
   },
-  "scored_by": "blind viewer agent on the exported file",
-  "why": "Last four blind viewers of the new opening: 7.5, 8, 8, 8 (before it: 7.6). Nobody gave it 9; the last one put a later shot at the same 8."
+  "scored_by": "five different blind reviewers who had not made the video (270 px, no sound)",
+  "why": "Five rounds. The couple photo got 7.4, 7.8, 8.1 and 7.6 while it was improved; the last score is the one recorded. It beats every later shot by about two points, but no reviewer gave it 9."
  },
  "claims": [
   {
@@ -367,11 +367,11 @@
   {
    "t0": 4.6,
    "t1": 7.02,
-   "sees": "he listens on the phone; the daughter's voice comes out as a mint line",
+   "sees": "we still look at him through the torn hole of the photo; on NAME its edges glow gold; the daughter's voice comes out as a mint line",
    "hears": "Dad? Mom said your NAME?",
-   "understands": "he listens on the phone; the daughter's voice comes out as a mint line",
+   "understands": "we still look at him through the torn hole of the photo; on NAME its edges glow gold; the daughter's voice comes out as a mint line",
    "open_question": "what happened next?",
-   "new_info": "he listens on the phone; the daughter's voice comes out as a mint line",
+   "new_info": "we still look at him through the torn hole of the photo; on NAME its edges glow gold; the daughter's voice comes out as a mint line",
    "emotion": "surprise",
    "visual_aid": "augmented",
    "device": "augmented shot r03",
@@ -451,11 +451,11 @@
   {
    "t0": 20.4,
    "t1": 23.42,
-   "sees": "the same dark wall: one photo after another lights up and its voice comes out as a line and falls",
+   "sees": "the same dark wall: one photo after another lights up and whoever is still in it speaks: the voice falls as a line",
    "hears": "In one survey, caregivers described",
-   "understands": "the same dark wall: one photo after another lights up and its voice comes out as a line and falls",
+   "understands": "the same dark wall: one photo after another lights up and whoever is still in it speaks: the voice falls as a line",
    "open_question": "what did they find?",
-   "new_info": "the same dark wall: one photo after another lights up and its voice comes out as a line and falls",
+   "new_info": "the same dark wall: one photo after another lights up and whoever is still in it speaks: the voice falls as a line",
    "emotion": "focus",
    "visual_aid": "ours",
    "device": "ours shot h07",
@@ -577,11 +577,11 @@
   {
    "t0": 42.8,
    "t1": 44.7,
-   "sees": "the mint line goes from family photo to family photo on the wall, and each one it visits lights up",
+   "sees": "the Mayo line goes from family photo to family photo, and each one it touches lights up and answers with a voice of its own",
    "hears": "Mayo Clinic researchers asked families instead.",
-   "understands": "the mint line goes from family photo to family photo on the wall, and each one it visits lights up",
+   "understands": "the Mayo line goes from family photo to family photo, and each one it touches lights up and answers with a voice of its own",
    "open_question": "what did families say?",
-   "new_info": "the mint line goes from family photo to family photo on the wall, and each one it visits lights up",
+   "new_info": "the Mayo line goes from family photo to family photo, and each one it touches lights up and answers with a voice of its own",
    "emotion": "curiosity",
    "visual_aid": "ours",
    "device": "ours shot wm",
@@ -591,11 +591,11 @@
   {
    "t0": 44.7,
    "t1": 46.6,
-   "sees": "the mint line goes from family photo to family photo on the wall, and each one it visits lights up",
+   "sees": "the Mayo line goes from family photo to family photo, and each one it touches lights up and answers with a voice of its own",
    "hears": "Mayo Clinic researchers asked families instead.",
-   "understands": "the mint line goes from family photo to family photo on the wall, and each one it visits lights up",
+   "understands": "the Mayo line goes from family photo to family photo, and each one it touches lights up and answers with a voice of its own",
    "open_question": "what did families say?",
-   "new_info": "the mint line goes from family photo to family photo on the wall, and each one it visits lights up",
+   "new_info": "the Mayo line goes from family photo to family photo, and each one it touches lights up and answers with a voice of its own",
    "emotion": "curiosity",
    "visual_aid": "ours",
    "device": "ours shot wm",
@@ -745,11 +745,11 @@
   {
    "t0": 76.35,
    "t1": 78.95,
-   "sees": "the radio from her room; the mint line turns it into a true X-ray with broken wires",
+   "sees": "the radio from her room; the mint line turns it into a true X-ray and one thick wire is snapped, its copper open like a brush",
    "hears": "Think of an old radio. Worn-out wires. Quiet for years.",
-   "understands": "the radio from her room; the mint line turns it into a true X-ray with broken wires",
+   "understands": "the radio from her room; the mint line turns it into a true X-ray and one thick wire is snapped, its copper open like a brush",
    "open_question": "can it still play?",
-   "new_info": "the radio from her room; the mint line turns it into a true X-ray with broken wires",
+   "new_info": "the radio from her room; the mint line turns it into a true X-ray and one thick wire is snapped, its copper open like a brush",
    "emotion": "curiosity",
    "visual_aid": "ours",
    "device": "ours shot d25",
@@ -759,11 +759,11 @@
   {
    "t0": 78.95,
    "t1": 81.55,
-   "sees": "the radio from her room; the mint line turns it into a true X-ray with broken wires",
+   "sees": "the radio from her room; the mint line turns it into a true X-ray and one thick wire is snapped, its copper open like a brush",
    "hears": "Think of an old radio. Worn-out wires. Quiet for years.",
-   "understands": "the radio from her room; the mint line turns it into a true X-ray with broken wires",
+   "understands": "the radio from her room; the mint line turns it into a true X-ray and one thick wire is snapped, its copper open like a brush",
    "open_question": "can it still play?",
-   "new_info": "the radio from her room; the mint line turns it into a true X-ray with broken wires",
+   "new_info": "the radio from her room; the mint line turns it into a true X-ray and one thick wire is snapped, its copper open like a brush",
    "emotion": "curiosity",
    "visual_aid": "ours",
    "device": "ours shot d25",
@@ -843,11 +843,11 @@
   {
    "t0": 94.4,
    "t1": 97.55,
-   "sees": "on the phone again, her mint voice at his ear",
+   "sees": "on the phone again, with the torn photo in front of him, her mint voice at his ear",
    "hears": "So what do we do now?",
-   "understands": "on the phone again, her mint voice at his ear",
+   "understands": "on the phone again, with the torn photo in front of him, her mint voice at his ear",
    "open_question": "what?",
-   "new_info": "on the phone again, her mint voice at his ear",
+   "new_info": "on the phone again, with the torn photo in front of him, her mint voice at his ear",
    "emotion": "love",
    "visual_aid": "augmented",
    "device": "augmented shot r31",
@@ -913,11 +913,11 @@
   {
    "t0": 108.5,
    "t1": 110.32,
-   "sees": "sixty years later, the same profile: it is night at his window, the sun of the next day comes up on his face and he smiles",
+   "sees": "sixty years later, the same profile: it is night at his window, the sun of the next day comes up on his face, and on two cups of tea that are ready to go",
    "hears": "So tomorrow, he's going back.",
-   "understands": "sixty years later, the same profile: it is night at his window, the sun of the next day comes up on his face and he smiles",
+   "understands": "sixty years later, the same profile: it is night at his window, the sun of the next day comes up on his face, and on two cups of tea that are ready to go",
    "open_question": "to hear it again?",
-   "new_info": "sixty years later, the same profile: it is night at his window, the sun of the next day comes up on his face and he smiles",
+   "new_info": "sixty years later, the same profile: it is night at his window, the sun of the next day comes up on his face, and on two cups of tea that are ready to go",
    "emotion": "resolve",
    "visual_aid": "augmented",
    "device": "augmented shot r36",
