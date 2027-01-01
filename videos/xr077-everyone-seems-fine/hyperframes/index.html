@@ -23,17 +23,18 @@
   </head>
   <body>
     <!-- xr077: our own street (engine/facades) and two real people from Coverr, cut out and standing in it. -->
-    <div id="root" data-composition-id="main" data-start="0" data-duration="53.81" data-width="1080" data-height="1920" data-motion-blur="off">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="53.21" data-width="1080" data-height="1920" data-motion-blur="off">
       <div id="clips"></div>
-      <audio id="mix" class="clip" data-start="0" data-duration="53.81" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
+      <audio id="mix" class="clip" data-start="0" data-duration="53.21" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
       <div id="headg"></div><div id="grain"></div>
       <div id="subs"></div>
     </div>
     <script>
-      const X = window.XR, sm = X.sm, D = 53.81, $ = (i) => document.getElementById(i);
-      const S = [["street", 0, 1.7166667], ["stare", 1.7166667, 4.8833333], ["town", 4.8833333, 13.8666667], ["fights", 13.8666667, 17.45], ["friend", 17.45, 21.7166667], ["pairs", 21.7166667, 25.7166667], ["lean", 25.7166667, 31.6166667], ["behind", 31.6166667, 36.4166667], ["hide", 36.4166667, 42.95], ["corridor", 42.95, 46.3666667], ["ease", 46.3666667, 48.45], ["you", 48.45, 53.81]];
+      const X = window.XR, sm = X.sm, D = 53.21, $ = (i) => document.getElementById(i);
+      const S = [["street", 0.0, 1.7166667], ["stare", 1.7166667, 5.1666667], ["town", 5.1666667, 15.1833333], ["friend", 15.1833333, 19.6333333], ["pairs", 19.6333333, 23.85], ["lean", 23.85, 29.9166667], ["behind", 29.9166667, 34.9666667], ["hide", 34.9666667, 41.85], ["corridor", 41.85, 45.4333333], ["ease", 45.4333333, 47.7333333], ["you", 47.7333333, 53.21]];
       $("clips").outerHTML = S.map(([id, a, b], i) => `<div class="cam" id="c${id}" style="z-index:${1 + i}"><video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${a}" data-duration="${(Math.min(D, b + .02) - a).toFixed(3)}" data-track-index="${3 + i % 2}"></video></div>`).join("");
-      X.captions2({ seed: "xr077-everyone-seems-fine", size: 92, chars: 26, words: 5, lockPos: true, cuts: S.map((x) => x[1]).filter((x) => x > 0),
+      if (window.TIMING_FULL) { const w = TIMING_FULL.sentences[0].words; w.slice(0, 5).forEach((x, i) => { x.s = -0.9 + .1 * i; }); }
+      X.captions2({ seed: "xr077-everyone-seems-fine", size: 106, chars: 30, words: 6, lockPos: true, cuts: S.map((x) => x[1]).filter((x) => x > 0).concat([13.38]).sort((a, b) => a - b),
         pos: () => 236,
         show: { "22": "22%", "31.": "31%", "30.": "30%", "43.": "43%", "40": "40%", "13.": "13%", percent: "", "percent.": "" },
         keys: ["except", "wrong", "rejected", "fights", "best", "couples", "still", "lonely", "anxious", "miss", "good", "hide", "bad", "whole", "part", "nothing", "looking", "fine", "roommates"], big: ["purpose", "31%", "43%"],

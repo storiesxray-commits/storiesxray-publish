@@ -125,7 +125,7 @@ def hedge(name,L,h,d,seed=1):
     r=np.random.default_rng(seed); m=M(); n=int(L*h*260); P=np.stack([r.uniform(-L/2,L/2,n),r.uniform(-d/2,d/2,n),r.uniform(0,h,n)],1); q=np.abs(P/np.array([L/2,d/2,h/2])-np.array([0,0,1])); P=P[q.max(1)>.72]; n=len(P); a=r.normal(size=(n,3)); a/=np.linalg.norm(a,axis=1,keepdims=True); b=np.cross(a,r.normal(size=(n,3))); b/=np.linalg.norm(b,axis=1,keepdims=True); s=r.uniform(.035,.07,(n,1)); V=np.stack([P-a*s,P+b*s*.5,P+a*s,P-b*s*.5],1).reshape(-1,3); i=np.arange(n)[:,None]*4; return ply(name,V,np.concatenate([i+[0,1,2],i+[0,2,3]]),None)
 def ground(y_lawn=-3.2,wide=700.):
     o={}; q=lambda n,y0,y1,z,b:o.__setitem__(n,{'type':'ply','filename':ply(n,[(-wide,y0,z),(wide,y0,z),(wide,y1,z),(-wide,y1,z)],[[0,1,2],[0,2,3]],[(-wide,y0),(wide,y0),(wide,y1),(-wide,y1)]),'bsdf':b})
-    q('g_lawn',y_lawn,900,0.,tex('leafy_grass',.45,.95,.05,tint=(.72,.80,.52))); q('g_walk',y_lawn-1.7,y_lawn,.02,tex('concrete_pavement',.33,.9,.03,tint=(1.25,1.2,1.12))); q('g_road',y_lawn-9.5,y_lawn-1.85,-.12,tex('asphalt_02',.25,.9,.03)); q('g_far',y_lawn-500,y_lawn-9.5,0.,tex('leafy_grass',.45,.95,tint=(.72,.80,.52)))
+    q('g_lawn',y_lawn,900,0.,tex('leafy_grass',.45,.95,.05,tint=(.56,.86,.44))); q('g_walk',y_lawn-1.7,y_lawn,.02,tex('concrete_pavement',.33,.9,.03,tint=(1.25,1.2,1.12))); q('g_road',y_lawn-9.5,y_lawn-1.85,-.12,tex('asphalt_02',.25,.9,.03)); q('g_far',y_lawn-500,y_lawn-9.5,0.,tex('leafy_grass',.45,.95,tint=(.56,.86,.44)))
     o['g_curb']={'type':'ply','filename':M().box((0,y_lawn-1.77,-.04),(wide,.08,.075)).save('curb'),'bsdf':paint((.62,.60,.56),.9)}; return o
 def denoise(c,a,n): import pyoidn; return np.asarray(pyoidn.denoise(c,a,n,hdr=True))
 def rays(cam,fov,W,H):
@@ -157,17 +157,22 @@ def put(o,k,kind,col,A,face_=None,**q):
     def mk():
         key='v%d'%len(_mm); d=face({},key,y=y,trim=paint(np.float32(CREAM)*(1-.45*tr),.5+.25*tr),**f); g,p=load(d); return g,p[0]['filename']
     g,pane=memo(('face',repr(sorted(f.items())),y,tr),mk); o[k+'f']={'type':'instance','to_world':A,'g':g}; o[k+'l']={'type':'ply','filename':pane,'to_world':A,'bsdf':memo(('b','pane'),lambda:mi.load_dict(paint((.02,.02,.02)))),'emitter':glow(f.get('light',WARM),f.get('power',2.2))}
-def window_wall(o,k,A,shut,light,power,cols=5,rows=3,col=(.50,.60,.70),age=1.,up=0.):
+def window_wall(o,k,A,shut,light,power,cols=5,rows=3,col=(.50,.60,.70),age=1.,up=0.,t=0.):
     """the side of a house with cols x rows windows; shut[i] 0..1 = how far its two shutters have closed"""
     W,H=6.2,9.6; dx,dz=W/cols,2.75; o[k+'w']={'type':'ply','filename':M().box((0,.05,H/2),(W/2+4,.05,H/2+5)).save('ww'),'to_world':A,'bsdf':memo(('b','ww',tuple(col),age),lambda:mi.load_dict(wall(col,age)))}; gl,fr,sh,ob=M(),M(),M(),M(); r=np.random.default_rng(4)
     for i in range(cols*rows):
         cx=(i%cols-(cols-1)/2)*dx; cz=H-1.9-(i//cols)*dz; w,h=.36,.74; gl.box((cx,-.012,cz),(w,.006,h)); [fr.box(c,q) for c,q in(((cx-w-.05,-.06,cz),(.055,.06,h+.10)),((cx+w+.05,-.06,cz),(.055,.06,h+.10)),((cx,-.06,cz+h+.05),(w+.1,.06,.055)),((cx,-.09,cz-h-.06),(w+.16,.09,.05)),((cx,-.03,cz),(.018,.015,h)),((cx,-.03,cz+.1),(w,.015,.018)))]
-        m=[1,-1,1,-1,1,1,-1][i%7]; L=(.17+.05*(i%3))*(1-up)*m; hz=cz-.06-.16*(1-up)+.06*up; th=np.linspace(0,2*np.pi,24,endpoint=False); ob.poly(np.stack([cx+L+.125*np.cos(th),hz+.155*np.sin(th)],1),-.030,-.020); ob.poly([(cx-.27,cz-h),(cx+.27,cz-h),(cx+.25+.02*up,cz-.42+.06*up),(cx+.10+L*.6,hz-.13),(cx-.10+L*.6,hz-.13),(cx-.25-.02*up,cz-.42+.06*up)],-.030,-.020)   # somebody inside: head down on a bad day, head up on a good one
+        m=[1,-1,1,-1,1,1,-1][i%7]; L=(.17+.05*(i%3))*(1-up)*m; hz=cz-.06-.16*(1-up)+.06*up; th=np.linspace(0,2*np.pi,24,endpoint=False); ob.poly(np.stack([cx+L+.125*np.cos(th),hz+.155*np.sin(th)],1),-.030,-.020); ph=np.linspace(0,np.pi,16); ob.poly(np.concatenate([np.stack([cx+L*.35+.255*np.cos(ph),cz-h+.20+(.30+.05*up)*np.sin(ph)**.75],1),[(cx+L*.35-.255,cz-h),(cx+L*.35+.255,cz-h)]]),-.030,-.020)   # somebody inside: head down on a bad day, head up on a good one
         a=(1-shut[i])*np.radians(172)
         for s in(-1,1):
             R=np.array([[np.cos(a),s*np.sin(a),0],[-s*np.sin(a),np.cos(a),0],[0,0,1.]]); hinge=np.array([cx+s*(w+.03),-.135,cz]); c=np.array([-s*(w/2+.008),0,0]); 
             sh.box(hinge+R@c,(w/2,.018,h+.03),R); 
             for q in np.linspace(-h+.10,h-.10,9): sh.box(hinge+R@(c+np.array([0,-.026 if 1 else 0,q])),(w/2-.05,.012,.035),R)
+    lid=.46-.34*up+.5*float(np.exp(-(((t*.9)%3.1-1.5)/.08)**2)); bl,dk=M(),M()                    # the eyes of the house, above its windows
+    for s in(-1,1):
+        ex,ez,hw,hh=s*1.15,10.05,.62,.60; gl.box((ex,-.012,ez),(hw,.006,hh)); [fr.box(c,q) for c,q in(((ex-hw-.06,-.06,ez),(.07,.06,hh+.10)),((ex+hw+.06,-.06,ez),(.07,.06,hh+.10)),((ex,-.06,ez+hh+.06),(hw+.1,.06,.07)),((ex,-.09,ez-hh-.06),(hw+.18,.09,.06)))]
+        th=np.linspace(0,2*np.pi,28,endpoint=False); dk.poly(np.stack([ex+.12*np.sin(t*1.1)+.23*np.cos(th),ez-.20+.14*up+.26*np.sin(th)],1),-.045,-.03); q=lid*2*hh; bl.box((ex,-.062,ez+hh-q/2),(hw,.008,q/2)); fr.box((ex,-.066,ez+hh-q),(hw,.016,.025)); an=s*.36*(1-.7*up); c_,s_=np.cos(an),np.sin(an); fr.box((ex,-.19,ez+hh+.34),(hw+.22,.20,.06),np.array([[c_,0,s_],[0,1,0],[-s_,0,c_]]))
+    o[k+'e']={'type':'ply','filename':dk.save('wd'),'to_world':A,'bsdf':paint((.012,.014,.02),.25)}; o[k+'b']={'type':'ply','filename':bl.save('wb'),'to_world':A,'bsdf':paint((.36,.37,.39),.8)}
     o[k+'g']={'type':'ply','filename':gl.save('wg'),'to_world':A,'bsdf':paint((.02,.02,.02)),'emitter':glow(light,power)}; o[k+'o']={'type':'ply','filename':ob.save('wo'),'to_world':A,'bsdf':paint((.03,.035,.05),.9)}; o[k+'f']={'type':'ply','filename':fr.save('wf'),'to_world':A,'bsdf':paint(np.float32(CREAM)*.8,.7)}; o[k+'s']={'type':'ply','filename':sh.save('ws'),'to_world':A,'bsdf':paint((.13,.20,.24),.6)}
 def project(cam,fov,W,H,p):
     o,t=map(lambda v:np.array(v,float),cam); f=t-o; f/=np.linalg.norm(f); r=np.cross(f,[0,0,1]); r/=np.linalg.norm(r); u=np.cross(r,f); q=np.array(p,float)-o; z=q@f; k=(H/2)/np.tan(np.radians(fov/2)); return W/2+k*(q@r)/z,H/2-k*(q@u)/z,k/z,z

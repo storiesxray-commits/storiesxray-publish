@@ -3,8 +3,8 @@
  "idea_id": "H36",
  "topic": "Everyone seems fine except you",
  "central_question": "Why does everyone seem fine except me?",
- "duration_estimated_s": 54,
- "duration_real_s": 53.81,
+ "duration_estimated_s": 53,
+ "duration_real_s": 53.21,
  "hook_lab": {
   "chosen": "Everyone you know seems fine. Except you.",
   "why": "It is the sentence people already say to themselves, and the picture shows it word for word.",
@@ -122,8 +122,8 @@
    "id": "L0",
    "type": "macro",
    "question": "Why does everyone seem fine except me?",
-   "open_s": 1.7,
-   "close_s": 45.9,
+   "open_s": 1.8,
+   "close_s": 44.6,
    "promise": "what's wrong with you?",
    "reward": "you compare your whole life to the part they let you see"
   },
@@ -131,8 +131,8 @@
    "id": "L1",
    "type": "micro",
    "question": "How many were really rejected?",
-   "open_s": 7.4,
-   "close_s": 13.2,
+   "open_s": 7.7,
+   "close_s": 14.0,
    "promise": "guess how many",
    "reward": "31, not 22"
   },
@@ -140,8 +140,8 @@
    "id": "L2",
    "type": "emotional",
    "question": "Would I know if it was my best friend?",
-   "open_s": 19.6,
-   "close_s": 26.5,
+   "open_s": 17.2,
+   "close_s": 24.6,
    "promise": "You'd know. Right?",
    "reward": "still wrong"
   },
@@ -149,8 +149,8 @@
    "id": "L3",
    "type": "visual",
    "question": "What is behind that smile?",
-   "open_s": 28.4,
-   "close_s": 35.2,
+   "open_s": 26.6,
+   "close_s": 33.6,
    "promise": "it slips and a strip shows",
    "reward": "plywood, and the same sad house"
   }
@@ -173,9 +173,9 @@
   {
    "id": "C2",
    "line": 3,
-   "claim": "Rejected: guessed 22, real 31. Distressing fights: guessed 30, real 43",
+   "claim": "Rejected: guessed 22, real 31. (the film leaves out fights: 30 against 43)",
    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4138214",
-   "evidence": "22.4 % against 31.3 %; 29.5 % against 42.5 %, both p < .001; rounded to 22, 31, 30 and 43",
+   "evidence": "22.4 % against 31.3 %, p < .001; rounded to 22 and 31",
    "study_type": "surveys of first-year college students",
    "quality": "medium",
    "limitations": "self reports",
@@ -257,7 +257,7 @@
  ],
  "seconds": [
   {
-   "t0": 0,
+   "t0": 0.0,
    "t1": 1.72,
    "sees": "two grins and a frown, eyes turning",
    "hears": "Everyone you know seems fine",
@@ -272,7 +272,7 @@
   },
   {
    "t0": 1.72,
-   "t1": 3.1,
+   "t1": 3.18,
    "sees": "the worn face drops",
    "hears": "Except you",
    "understands": "it is me",
@@ -285,8 +285,8 @@
    "reward": ""
   },
   {
-   "t0": 3.1,
-   "t1": 4.88,
+   "t0": 3.18,
+   "t1": 5.16,
    "sees": "neighbours lean in and stare",
    "hears": "what's wrong with you",
    "understands": "they judge me",
@@ -299,9 +299,9 @@
    "reward": ""
   },
   {
-   "t0": 4.88,
-   "t1": 7.9,
-   "sees": "pull back to a whole town",
+   "t0": 5.16,
+   "t1": 8.2,
+   "sees": "over your roof into the next street",
    "hears": "college students guess",
    "understands": "somebody counted",
    "open_question": "",
@@ -313,13 +313,13 @@
    "reward": ""
   },
   {
-   "t0": 7.9,
-   "t1": 10.9,
-   "sees": "100 smiling houses",
+   "t0": 8.2,
+   "t1": 11.62,
+   "sees": "one house is turned down by another",
    "hears": "how many got rejected",
-   "understands": "I guess a number",
+   "understands": "that is what rejection looks like, and it hides it",
    "open_question": "",
-   "new_info": "I guess a number",
+   "new_info": "that is what rejection looks like, and it hides it",
    "emotion": "",
    "visual_aid": "",
    "device": "",
@@ -327,8 +327,8 @@
    "reward": ""
   },
   {
-   "t0": 10.9,
-   "t1": 13.87,
+   "t0": 11.62,
+   "t1": 15.19,
    "sees": "22 grey, 9 black",
    "hears": "22, it was 31",
    "understands": "people guess low",
@@ -341,22 +341,8 @@
    "reward": ""
   },
   {
-   "t0": 13.87,
-   "t1": 17.2,
-   "sees": "the same from a corner, 30 and 13",
-   "hears": "30, it was 43",
-   "understands": "it happens again",
-   "open_question": "",
-   "new_info": "it happens again",
-   "emotion": "",
-   "visual_aid": "",
-   "device": "",
-   "exit_risk": "low: something new happens in this stretch",
-   "reward": ""
-  },
-  {
-   "t0": 17.2,
-   "t1": 19.6,
+   "t0": 15.19,
+   "t1": 17.33,
    "sees": "the house next door",
    "hears": "those are classmates",
    "understands": "strangers do not count",
@@ -369,8 +355,8 @@
    "reward": ""
   },
   {
-   "t0": 19.6,
-   "t1": 21.72,
+   "t0": 17.33,
+   "t1": 19.64,
    "sees": "it winks",
    "hears": "You'd know. Right?",
    "understands": "I doubt",
@@ -383,8 +369,8 @@
    "reward": ""
   },
   {
-   "t0": 21.72,
-   "t1": 24.1,
+   "t0": 19.64,
+   "t1": 22.08,
    "sees": "the friend, two pink twins",
    "hears": "friends, roommates",
    "understands": "closer",
@@ -397,8 +383,8 @@
    "reward": ""
   },
   {
-   "t0": 24.1,
-   "t1": 25.72,
+   "t0": 22.08,
+   "t1": 23.85,
    "sees": "red and blue lean together",
    "hears": "even couples",
    "understands": "closest",
@@ -411,8 +397,8 @@
    "reward": ""
   },
   {
-   "t0": 25.72,
-   "t1": 28.2,
+   "t0": 23.85,
+   "t1": 26.43,
    "sees": "the smile shakes",
    "hears": "Still wrong",
    "understands": "not even them",
@@ -425,8 +411,8 @@
    "reward": ""
   },
   {
-   "t0": 28.2,
-   "t1": 31.0,
+   "t0": 26.43,
+   "t1": 29.23,
    "sees": "it slips, something is behind it",
    "hears": "less lonely, less anxious",
    "understands": "that smile is not all",
@@ -439,8 +425,8 @@
    "reward": ""
   },
   {
-   "t0": 31.0,
-   "t1": 33.8,
+   "t0": 29.23,
+   "t1": 32.22,
    "sees": "only the smile",
    "hears": "How do you miss that?",
    "understands": "how?",
@@ -449,12 +435,12 @@
    "emotion": "",
    "visual_aid": "",
    "device": "",
-   "exit_risk": "the logo over the smile could feel like an outro",
+   "exit_risk": "low: something new happens in this stretch",
    "reward": ""
   },
   {
-   "t0": 33.8,
-   "t1": 36.42,
+   "t0": 32.22,
+   "t1": 34.96,
    "sees": "round the edge: plywood",
    "hears": "They hide the bad ones",
    "understands": "the smile is a front",
@@ -467,8 +453,8 @@
    "reward": ""
   },
   {
-   "t0": 36.42,
-   "t1": 39.6,
+   "t0": 34.96,
+   "t1": 38.22,
    "sees": "6 of 15 shutters slam",
    "hears": "40 percent of bad moments",
    "understands": "on purpose",
@@ -481,8 +467,8 @@
    "reward": ""
   },
   {
-   "t0": 39.6,
-   "t1": 42.95,
+   "t0": 38.22,
+   "t1": 41.86,
    "sees": "2 of 15 slam on the warm wall",
    "hears": "Just 13",
    "understands": "good days stay open",
@@ -495,8 +481,8 @@
    "reward": ""
   },
   {
-   "t0": 42.95,
-   "t1": 46.37,
+   "t0": 41.86,
+   "t1": 45.44,
    "sees": "the alley, then over the roofs",
    "hears": "your whole life against the part",
    "understands": "unfair comparison",
@@ -509,8 +495,8 @@
    "reward": ""
   },
   {
-   "t0": 46.37,
-   "t1": 48.45,
+   "t0": 45.44,
+   "t1": 47.74,
    "sees": "the face lets go",
    "hears": "Nothing is wrong with you",
    "understands": "relief",
@@ -523,8 +509,8 @@
    "reward": ""
   },
   {
-   "t0": 48.45,
-   "t1": 51.0,
+   "t0": 47.74,
+   "t1": 50.4,
    "sees": "your own front rises",
    "hears": "somebody is looking at you",
    "understands": "I do it too",
@@ -537,8 +523,8 @@
    "reward": ""
   },
   {
-   "t0": 51.0,
-   "t1": 53.81,
+   "t0": 50.4,
+   "t1": 53.21,
    "sees": "a man looks at it",
    "hears": "you're the one who's fine",
    "understands": "he is wrong about me",
@@ -611,7 +597,7 @@
   {
    "role": "identity_editor",
    "objection": "Where is the X-ray?",
-   "change": "the way in is the side of the smile; the logo lands right before it"
+   "change": "the way in is the side of the smile; no logo: both reviewers said it stopped the story"
   },
   {
    "role": "originality_editor",
@@ -622,10 +608,10 @@
  "audience_simulation": "editorial simulation only, not real audience data",
  "abandon_risks": [
   "0.6 s: Nothing visibly changed in the first two seconds and the sad face was small.",
-  "5.0 s: The jump to a toy village felt like a lecture starting; half-built houses looked like a glitch.",
-  "11.4 s: The numbers looked like the same crowd for ten seconds.",
-  "27.0 s: A run of calm smiles right before the twist.",
-  "44.8 s: The camera crossed a board and the picture went blank."
+  "5.3 s: The jump to a toy village felt like a lecture starting; half-built houses looked like a glitch.",
+  "12.2 s: The numbers looked like the same crowd for ten seconds.",
+  "25.3 s: A run of calm smiles right before the twist.",
+  "43.8 s: The camera crossed a board and the picture went blank."
  ],
  "gates": {
   "01_originality": "pass",

@@ -2,8 +2,8 @@
  "licence_check": "1/1/2027: both clips read with tools/coverr.py before download: real footage, not AI, not premium. Coverr licence: free for commercial use (https://coverr.co/license).",
  "mix": {
   "real": 0.0,
-  "augmented": 17.0,
-  "ours": 83.0
+  "augmented": 17.9,
+  "ours": 82.1
  },
  "clips": [
   {
@@ -13,7 +13,7 @@
    "license": "Coverr free licence (commercial use)",
    "downloaded": "2027-01-01",
    "shows": "a woman in a red sweater from behind, in the wind",
-   "used_for": "street 1.0-2.8 s; ease 5.2-7.3 s",
+   "used_for": "street and ease",
    "why_this_part": "back turned, hair moving, no gesture that says anything about her; later her hand comes down from her hair",
    "xray": false,
    "warnings": []

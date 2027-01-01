@@ -208,22 +208,22 @@
     "fix": "Closer framing, both neighbours slide their eyes at 0.3 s, hard cut to the face on EXCEPT."
    },
    {
-    "at": 5.0,
+    "at": 5.3,
     "why": "The jump to a toy village felt like a lecture starting; half-built houses looked like a glitch.",
     "fix": "One continuous pull-back from your own house; every house already stands."
    },
    {
-    "at": 11.4,
+    "at": 12.2,
     "why": "The numbers looked like the same crowd for ten seconds.",
     "fix": "Solid rows from the front, missed ones in black with a slam, second pair from another angle."
    },
    {
-    "at": 27.0,
+    "at": 25.3,
     "why": "A run of calm smiles right before the twist.",
     "fix": "The smile slips twice and a strip of the real house appears."
    },
    {
-    "at": 44.8,
+    "at": 43.8,
     "why": "The camera crossed a board and the picture went blank.",
     "fix": "The camera climbs over the roofs instead."
    }
@@ -349,7 +349,7 @@
  "shots": [
   {
    "id": "street",
-   "t0": 0,
+   "t0": 0.0,
    "t1": 1.72,
    "words": "Everyone you know seems fine.",
    "kind": "augmented",
@@ -367,7 +367,7 @@
   {
    "id": "stare",
    "t0": 1.72,
-   "t1": 4.88,
+   "t1": 5.17,
    "words": "Except you. So what's wrong with you?",
    "kind": "ours",
    "see": "The worn house fills the frame, its face drops on EXCEPT; then both neighbours lean in and stare.",
@@ -384,11 +384,11 @@
   },
   {
    "id": "town",
-   "t0": 4.88,
-   "t1": 13.87,
-   "words": "Researchers had college students guess: how many got rejected? They guessed 22. It was 31.",
+   "t0": 5.17,
+   "t1": 15.18,
+   "words": "Researchers had college students guess: how many got rejected? They guessed 22 percent. It was 31.",
    "kind": "ours",
-   "see": "The camera pulls back from your house to 100 smiling houses. Row by row 22 turn grey; then 9 more, black, slam shut.",
+   "see": "The camera flies over your roof into a street of smiling houses. One leans in to its neighbour; the neighbour turns its back; its face falls, then it sees us and smiles again. Up to 100 houses: 22 turn grey, then 9 more, black.",
    "sound": "22 wooden ticks, 9 slams",
    "music": "tension enters",
    "transition": "pull-back",
@@ -397,34 +397,16 @@
    "bank_area": 0,
    "join": {
     "link": "match_shape",
-    "carries": "your house sits in the same place while the street becomes a town"
-   }
-  },
-  {
-   "id": "fights",
-   "t0": 13.87,
-   "t1": 17.45,
-   "words": "Fights? They guessed 30. It was 43.",
-   "kind": "ours",
-   "see": "The same 100 houses from the side: 30 turn grey, 13 more slam down black.",
-   "sound": "30 ticks, 13 slams",
-   "music": "tension grows",
-   "transition": "cut on the question",
-   "role": "shows_proof",
-   "because": "One number could be luck; the same gap comes back with a second question.",
-   "bank_area": 0,
-   "join": {
-    "link": "same_scene",
-    "carries": "the same town, all smiling again, from a corner"
+    "carries": "your house sits in the same place while the street opens behind it"
    }
   },
   {
    "id": "friend",
-   "t0": 17.45,
-   "t1": 21.72,
+   "t0": 15.18,
+   "t1": 19.63,
    "words": "But those are classmates. You'd know if it was your best friend. Right?",
    "kind": "ours",
-   "see": "The turquoise neighbour up close: it looks at your house, leans, and winks on RIGHT.",
+   "see": "The turquoise neighbour leans on your house like an old friend, and winks on RIGHT.",
    "sound": "birds, a wooden wink",
    "music": "music box alone",
    "transition": "cut to a familiar face",
@@ -438,8 +420,8 @@
   },
   {
    "id": "pairs",
-   "t0": 21.72,
-   "t1": 25.72,
+   "t0": 19.63,
+   "t1": 23.85,
    "words": "So they tested close friends. Roommates. Even couples.",
    "kind": "ours",
    "see": "Along the street: the friend, two pink houses sharing a wall, a red and a blue one leaning on each other.",
@@ -456,11 +438,11 @@
   },
   {
    "id": "lean",
-   "t0": 25.72,
-   "t1": 31.62,
+   "t0": 23.85,
+   "t1": 29.92,
    "words": "Still wrong. People thought their friends were less lonely, and less anxious, than they really were.",
    "kind": "ours",
-   "see": "The turquoise smile shakes. On LONELY it slips to a frown with cold eyes and snaps back; the camera slides until a strip of another house shows behind it.",
+   "see": "The turquoise smile shakes. On LONELY it gives way to a frown with cold eyes until ANXIOUS, then the smile returns; the camera slides until a strip of another house shows behind it.",
    "sound": "creaks, a hum when the smile slips",
    "music": "music box falters",
    "transition": "cut back to the friend",
@@ -474,8 +456,8 @@
   },
   {
    "id": "behind",
-   "t0": 31.62,
-   "t1": 36.42,
+   "t0": 29.92,
+   "t1": 34.97,
    "words": "How do you miss that? Because you see their good days. They hide the bad ones.",
    "kind": "ours",
    "see": "So close that only the smile fits; then the camera goes round the edge: it is a sheet of plywood held up by timber, and a sad house stands behind it.",
@@ -492,11 +474,11 @@
   },
   {
    "id": "hide",
-   "t0": 36.42,
-   "t1": 42.95,
+   "t0": 34.97,
+   "t1": 41.85,
    "words": "On purpose. Students hid 40 percent of their bad moments. The good ones? Just 13.",
    "kind": "ours",
-   "see": "The side wall of that sad house: 15 windows, somebody in each. 6 shutters slam on the bad moments; the wall turns warm and only 2 slam on the good ones.",
+   "see": "The side wall of that sad house, its tired eyes above 15 windows, somebody in each. 6 shutters slam on the bad moments; the wall turns warm and only 2 slam on the good ones.",
    "sound": "6 slams, then 2",
    "music": "silence, then low",
    "transition": "cut to the wall",
@@ -505,13 +487,13 @@
    "bank_area": 0,
    "join": {
     "link": "match_shape",
-    "carries": "the same worn turquoise wall"
+    "carries": "the same worn turquoise house and its eyes"
    }
   },
   {
    "id": "corridor",
-   "t0": 42.95,
-   "t1": 46.37,
+   "t0": 41.85,
+   "t1": 45.43,
    "words": "So you're comparing your whole life to the part they let you see.",
    "kind": "ours",
    "see": "The alley between the sad houses and the backs of the smiles; the camera climbs over the roofs until both sides are in one picture.",
@@ -528,8 +510,8 @@
   },
   {
    "id": "ease",
-   "t0": 46.37,
-   "t1": 48.45,
+   "t0": 45.43,
+   "t1": 47.73,
    "words": "Nothing is wrong with you.",
    "kind": "augmented",
    "see": "Evening. She stands in front of her house again; the neighbours swing open like doors and show the sad houses behind them, and her frown lets go.",
@@ -550,8 +532,8 @@
   },
   {
    "id": "you",
-   "t0": 48.45,
-   "t1": 53.81,
+   "t0": 47.73,
+   "t1": 53.21,
    "words": "And right now, somebody is looking at you, and thinking you're the one who's fine.",
    "kind": "augmented",
    "see": "A bright smiling front rises out of the ground and covers the worn house. The camera backs away past a man who is standing there, looking at it.",
@@ -572,8 +554,8 @@
  ],
  "mix": {
   "real": 0.0,
-  "augmented": 17.0,
-  "ours": 83.0
+  "augmented": 17.9,
+  "ours": 82.1
  },
  "attacks": [
   {
