@@ -76,7 +76,7 @@ def frame(i):
         c,m=world(i); c=c.copy(); cam,fov=d['cam'],float(d['fov'])
         if n=='crane': c=mist(c,m,cam,fov,t).astype(np.float32)
         if n=='call':
-            xs=glob.glob(PD+f'/**/x_{i:05d}.jpg',recursive=True); x=cv2.imread(xs[0],0).astype(np.float32)/255; Y=m[...,2].astype(np.float32)/255*20-1; on=m[...,2]>6; line=-1.2+21*F.se(17.25,18.9,t)**1.15; a=(1/(1+np.exp(np.clip((Y-line)*9,-30,30))))*on; a=cv2.GaussianBlur(a.astype(np.float32),(0,0),1.2)[...,None]; y=c.mean(2,keepdims=True); q=(y/(1+y))**1.05*np.float32([.13,.40,.39])*1.5; pv=F.pulse(t); gl=np.exp(-((Y-pv)/.55)**2)*on; X=q+x[...,None]*MINT*(1.15+2.2*gl[...,None]); c=c*(1-a)+X*a; e=np.exp(-((Y-line)/.10)**2)*on; c=c+(e+.35*cv2.GaussianBlur(e.astype(np.float32),(0,0),18))[...,None]*MINT*2.2*(1-sm(18.8,18.95,t))
+            xs=sorted(glob.glob(PD+f'/**/x_{i:05d}.jpg',recursive=True)); x=cv2.imread(xs[-1],0).astype(np.float32)/255; Y=m[...,2].astype(np.float32)/255*20-1; on=m[...,2]>6; line=-1.2+21*F.se(17.25,18.9,t)**1.15; a=(1/(1+np.exp(np.clip((Y-line)*9,-30,30))))*on; a=cv2.GaussianBlur(a.astype(np.float32),(0,0),1.2)[...,None]; y=c.mean(2,keepdims=True); q=(y/(1+y))**1.05*np.float32([.13,.40,.39])*1.5; pv=F.pulse(t); gl=np.exp(-((Y-pv)/.55)**2)*on; X=q+x[...,None]*MINT*(1.15+2.2*gl[...,None]); c=c*(1-a)+X*a; e=np.exp(-((Y-line)/.10)**2)*on; c=c+(e+.35*cv2.GaussianBlur(e.astype(np.float32),(0,0),18))[...,None]*MINT*2.2*(1-sm(18.8,18.95,t))
         if n=='call':                                                  # the calls: light that leaves her phone and runs through the springs to him
             for a,b in CALLS:
                 if a<t<b: c=pulse(c,cam,fov,.15,d['F'],((t-a)/(b-a))**1.25*1.1)
