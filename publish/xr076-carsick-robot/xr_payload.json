@@ -1,0 +1,52 @@
+{
+  "content_id": "xr-076",
+  "repo_id": "xr076-carsick-robot",
+  "sha256": "a23fd21d0f135c8f37116218078e6ac298e9aad3d80e5da40579596af470a27a",
+  "file_size_bytes": 89069919,
+  "duration_seconds": 104.228,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 60.0,
+  "video_bit_rate": 6698362,
+  "faststart": true,
+  "title_youtube": "you get carsick. the driver doesn't. there's a reason",
+  "description_youtube": "Same road, same turns: why do I get carsick, but not the driver?\n\nThree tiny loops in each ear are full of fluid. Turn, and the fluid trails behind: that is how you feel a curve with your eyes shut. Stare at a phone and your eyes report no curve at all. The driver gets those turns too, but knows they're coming.\n\nThe 17 people were real. They rode in a closed cabin on a 40 meter track, and moves they couldn't predict left them feeling worse. The poison idea dates from 1977 and is still argued about. Looking outside helps many people, not everyone. And privately owned Teslas still need an attentive driver, so the one on the phone here is a passenger.\n\nThe car is a Pexels clip. We made the glass wheel, the toy road, the cabin and the stomach.\n\nSources:\nhttps://researchonline.rca.ac.uk/4127/\nhttps://doi.org/10.1126/science.301659\nhttps://doi.org/10.1016/j.autneu.2006.07.019\n\n#carsick #motionsickness #innerear",
+  "caption_instagram": "Passenger seat: green. Driver: totally fine. Rude. 🤢\n\nWhere do you survive best: front seat, back seat, or only behind the wheel?\n\nTag the one who always asks to pull over.\n\n#carsick #motionsickness #roadtrip",
+  "tags": [
+    "why do i get carsick but not the driver",
+    "why do i get carsick",
+    "car sick looking at phone",
+    "motion sickness",
+    "motion sickness self driving car",
+    "inner ear balance",
+    "semicircular canals",
+    "how to stop car sickness",
+    "carsick in a tesla",
+    "vestibular system",
+    "X-Ray Everyday"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Kuiper et al. (2019/2020), Human Factors: unpredictable motion causes more motion sickness; 17 people in a closed cabin on a 40 m track",
+      "url": "https://researchonline.rca.ac.uk/4127/"
+    },
+    {
+      "title": "Treisman (1977), Science: motion sickness, an evolutionary hypothesis",
+      "url": "https://doi.org/10.1126/science.301659"
+    },
+    {
+      "title": "Golding (2006), Autonomic Neuroscience: motion sickness susceptibility (review)",
+      "url": "https://doi.org/10.1016/j.autneu.2006.07.019"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "18:36",
+  "checks_failed": []
+}

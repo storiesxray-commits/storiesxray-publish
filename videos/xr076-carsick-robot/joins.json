@@ -1,0 +1,135 @@
+{
+ "spine": {
+  "person": "you, the passenger (point of view)",
+  "place": "one Tesla cabin",
+  "series": "one Pexels take, mygiguser",
+  "share": 1.0
+ },
+ "joins": [
+  {
+   "at": 4.55,
+   "from": "s01",
+   "to": "s03",
+   "link": "same_scene",
+   "carries": "same liquid wheel in the same place; cut is almost invisible",
+   "score": 9
+  },
+  {
+   "at": 9.9,
+   "from": "s03",
+   "to": "s04",
+   "link": "same_scene",
+   "carries": "same full wheel and framing; only the view outside jumps",
+   "score": 8
+  },
+  {
+   "at": 13.95,
+   "from": "s04",
+   "to": "s05",
+   "link": "match_shape",
+   "carries": "the liquid ring leaves the car and lands on the skull; best cut in the video",
+   "score": 9
+  },
+  {
+   "at": 23.3,
+   "from": "s05",
+   "to": "s06",
+   "link": "contrast",
+   "carries": "rings on black, then a blurred car with a phone rising; only the word 'eyes' links them",
+   "score": 4
+  },
+  {
+   "at": 30.6,
+   "from": "s06",
+   "to": "s07",
+   "link": "match_shape",
+   "carries": "same roundabout, car and badge position; grey becomes green, eye becomes ear",
+   "score": 9
+  },
+  {
+   "at": 33.9,
+   "from": "s07",
+   "to": "s08",
+   "link": "same_scene",
+   "carries": "the green roundabout moves to the lower half and the grey one returns above",
+   "score": 8
+  },
+  {
+   "at": 38.1,
+   "from": "s08",
+   "to": "s09",
+   "link": "contrast",
+   "carries": "only the idea of a turn; toy split screen to real wheel",
+   "score": 4
+  },
+  {
+   "at": 44.2,
+   "from": "s09",
+   "to": "s10",
+   "link": "same_scene",
+   "carries": "same car and wheel, but the framing jumps sideways, then a logo covers it",
+   "score": 5
+  },
+  {
+   "at": 47.2,
+   "from": "s10",
+   "to": "s11",
+   "link": "thread",
+   "carries": "only the unfinished sentence; dark real car to bright toy",
+   "score": 3
+  },
+  {
+   "at": 55.5,
+   "from": "s11",
+   "to": "s12",
+   "link": "thread",
+   "carries": "only the theme of a warning; new place, new objects, half-empty frame",
+   "score": 3
+  },
+  {
+   "at": 67.7,
+   "from": "s12",
+   "to": "s13",
+   "link": "thread",
+   "carries": "the green tint and the idea of warning; the chevrons return, which helps",
+   "score": 5
+  },
+  {
+   "at": 72.3,
+   "from": "s13",
+   "to": "s14",
+   "link": "contrast",
+   "carries": "nothing visible but the dark mint look; a stomach appears from nowhere",
+   "score": 3
+  },
+  {
+   "at": 88.05,
+   "from": "s14",
+   "to": "s15",
+   "link": "contrast",
+   "carries": "nothing visible; glass stomach to an ordinary wheel",
+   "score": 3
+  },
+  {
+   "at": 93.25,
+   "from": "s15",
+   "to": "s16",
+   "link": "same_scene",
+   "carries": "same window, sticker and pillar; traffic jumps slightly",
+   "score": 8
+  },
+  {
+   "at": 99.85,
+   "from": "s16",
+   "to": "s18",
+   "link": "thread",
+   "carries": "the ring, but one merged ring becomes two separate ones again",
+   "score": 5
+  }
+ ],
+ "one_film": {
+  "score": 6,
+  "by": "blind agent, exported file only, 1/1/2027",
+  "note": "7 from the whole film, 6 after scoring every cut: the lower one is kept. From 38 s on most cuts are held only by the voice"
+ }
+}

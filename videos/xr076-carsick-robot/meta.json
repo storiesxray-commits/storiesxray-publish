@@ -9,10 +9,9 @@
   "youtube"
  ],
  "series": "X-Ray Everyday",
- "status": "hold",
- "hold_reason": "V2 1080p60 finished (104.2 s). Blind viewer 1/1: first 3 s 7, first 5 s 7, end 7, one film 7, clarity 8. Waiting for the owner: schedule as is or one more round",
- "title": "The car drives itself. Your stomach quits.",
- "thumb_time": 2.0,
+ "status": "ready",
+ "title": "you get carsick. the driver doesn't. there's a reason",
+ "thumb_time": 3.7,
  "brand_sting": {
   "at": 44.25,
   "dur": 2.9
@@ -28,19 +27,149 @@
   "hook_type": "impossible_object",
   "technique": "the steering wheel becomes a glass ring full of liquid that lags behind; the same ring is in the ear",
   "brand_line": "This is Stories X-Ray, and here's the one thing the driver has that you don't.",
-  "brand_position": "pre_key"
+  "brand_position": "pre_key",
+  "engine_note": "Own ray marcher (engine/ring): a real steering wheel turned into glass and liquid, the rings of the ear, a toy road, a cabin of 17 people and a glass stomach; head X-ray from engine/head; cabin take from Pexels",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
+  "topic_type": "body-everyday",
+  "duration_bucket": "long",
+  "duration_s": 104.2,
+  "loop": false,
+  "cta": "none",
+  "opening": "steering_wheel_full_of_liquid_then_the_picture_gets_sick",
+  "ending": "calm_stomach_mushroom_outside",
+  "brand_line_family": "reveal",
+  "voices": [
+   "xr10"
+  ],
+  "voice_tempo": 1.0,
+  "voice_note": "One voice: a dry documentary narrator makes the nausea funnier",
+  "caption_look": {
+   "line": "focus",
+   "key": "grow",
+   "key2": "underline",
+   "big": "focus",
+   "num": "roll",
+   "exit": "fade"
+  },
+  "why_this_form": "Nobody can see the liquid in the ear, but everybody knows a steering wheel: it is the same ring.",
+  "long_reason": "Owner accepted this length on 1/1/2027 (1:44): one question, a new turn about every 8 s (rings, phone, clash, warning, experiment, poison, window)"
  },
  "human_angle": "Explains motion sickness with one object the viewer already knows: a steering wheel full of liquid that also lives in your ear.",
  "promise_check": "0:00 shows the car steering itself and what it does to you; 0:23 to 0:37 explains why; 1:29 shows what helps",
- "description": "Your car can steer itself now. Your inner ear was not consulted.\n\nEach ear holds three tiny loops of fluid. Turn, and the fluid trails behind. That lag is how you feel a curve in the dark. Stare at a phone and your eyes report no curve at all.\n\nThe seventeen people were in a real experiment: a windowless cabin on a 40 meter track. Unpredictable moves left them feeling worse than predictable ones. The poison story is a well known hypothesis from 1977, and researchers still argue about it. Looking outside helps many people, not everyone.\n\nPrivately owned Teslas still need an attentive driver, so the person on the phone here is a passenger.\n\nReal cabin footage: Pexels. We built the glass wheel, the ear rings, the little road, the cabin and the stomach.\n\nSources:\nhttps://researchonline.rca.ac.uk/4127/\nhttps://doi.org/10.1126/science.301659\nhttps://doi.org/10.1016/j.autneu.2006.07.019\nhttps://deepblue.lib.umich.edu/items/e40cd64c-f4ef-4317-9905-64e096185f6c\n\n#motionsickness #carsick #selfdriving #innerear",
+ "description": "Same road, same turns: why do I get carsick, but not the driver?\n\nThree tiny loops in each ear are full of fluid. Turn, and the fluid trails behind: that is how you feel a curve with your eyes shut. Stare at a phone and your eyes report no curve at all. The driver gets those turns too, but knows they're coming.\n\nThe 17 people were real. They rode in a closed cabin on a 40 meter track, and moves they couldn't predict left them feeling worse. The poison idea dates from 1977 and is still argued about. Looking outside helps many people, not everyone. And privately owned Teslas still need an attentive driver, so the one on the phone here is a passenger.\n\nThe car is a Pexels clip. We made the glass wheel, the toy road, the cabin and the stomach.\n\nSources:\nhttps://researchonline.rca.ac.uk/4127/\nhttps://doi.org/10.1126/science.301659\nhttps://doi.org/10.1016/j.autneu.2006.07.019\n\n#carsick #motionsickness #innerear",
  "tags": [
-  "why do I get carsick",
-  "motion sickness self driving car",
+  "why do i get carsick but not the driver",
+  "why do i get carsick",
   "car sick looking at phone",
+  "motion sickness",
+  "motion sickness self driving car",
   "inner ear balance",
   "semicircular canals",
-  "why don't drivers get carsick",
-  "tesla motion sickness"
+  "how to stop car sickness",
+  "carsick in a tesla",
+  "vestibular system",
+  "X-Ray Everyday"
  ],
- "pinned_comment": "Front seat, back seat, or driver only? Where do you get sick?"
+ "pinned_comment": "Front seat, back seat, or driver only? Where do you get sick?",
+ "sources": [
+  {
+   "title": "Kuiper et al. (2019/2020), Human Factors: unpredictable motion causes more motion sickness; 17 people in a closed cabin on a 40 m track",
+   "url": "https://researchonline.rca.ac.uk/4127/"
+  },
+  {
+   "title": "Treisman (1977), Science: motion sickness, an evolutionary hypothesis",
+   "url": "https://doi.org/10.1126/science.301659"
+  },
+  {
+   "title": "Golding (2006), Autonomic Neuroscience: motion sickness susceptibility (review)",
+   "url": "https://doi.org/10.1016/j.autneu.2006.07.019"
+  }
+ ],
+ "caption_instagram": "Passenger seat: green. Driver: totally fine. Rude. 🤢\n\nWhere do you survive best: front seat, back seat, or only behind the wheel?\n\nTag the one who always asks to pull over.\n\n#carsick #motionsickness #roadtrip",
+ "thumbnail": {
+  "time": 3.7,
+  "zoom": 1.12,
+  "focus": [
+   0.5,
+   0.56
+  ],
+  "protect": [
+   40,
+   480,
+   1060,
+   985
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "space-grotesk",
+  "tilt": 0,
+  "text_y": 1020,
+  "band": 0,
+  "lines": [
+   {
+    "text": "CARSICK"
+   },
+   {
+    "text": "AGAIN?"
+   }
+  ],
+  "saturation": 1.1,
+  "contrast": 1.05,
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "ONLY YOU"
+     },
+     {
+      "text": "GET SICK?"
+     }
+    ]
+   },
+   {
+    "time": 2.9
+   }
+  ],
+  "pick": 0
+ },
+ "qa_words_ok": [
+  "carsick",
+  "pexels",
+  "teslas",
+  "treisman",
+  "golding",
+  "sivak",
+  "schoettle",
+  "kuiper"
+ ],
+ "seo": {
+  "keyword": "why do i get carsick but not the driver",
+  "playlist": "X-Ray Everyday: your brain vs everyday life",
+  "title_alts": [
+   "Your ears think the car is turning. Your eyes disagree",
+   "The one thing a driver has that saves them from car sickness"
+  ],
+  "questions": [
+   {
+    "q": "Why do I get carsick but not when I drive?",
+    "a": "Drivers know when the next turn or brake is coming. In a study with 17 people, motion they could not predict made them feel sicker than the same motion when it was predictable."
+   },
+   {
+    "q": "Why does looking at my phone make me carsick?",
+    "a": "Your eyes see a screen that is not turning while the fluid in your inner ear reports every curve. That mismatch is the leading explanation for motion sickness."
+   },
+   {
+    "q": "Does looking out the window help with car sickness?",
+    "a": "For many people, yes. A direct view outside lets your eyes see the same turns your inner ear feels. It does not work for everyone."
+   },
+   {
+    "q": "Do self-driving cars cause motion sickness?",
+    "a": "They can make it more common, because everybody becomes a passenger. A 2015 University of Michigan report estimated 6 to 12 percent of US adults would feel moderate or severe motion sickness at some time."
+   }
+  ]
+ }
 }

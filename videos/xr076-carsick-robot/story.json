@@ -1,0 +1,185 @@
+{
+ "sha256": "a23fd21d0f135c8f37116218078e6ac298e9aad3d80e5da40579596af470a27a",
+ "viewer": "blind agent, read nothing, exported file only (stills and narration text), 1/1/2027",
+ "tells_the_topic": 9,
+ "tells_the_topic_note": "set by the producing session comparing told_back with the script, not by the viewer",
+ "told_back": "Your inner ear has three tiny liquid-filled rings. When you turn, the liquid lags, and that is how you feel the turn. If you are looking at your phone, your eyes say parked while your ears say turning, and that clash makes you sick. Drivers feel fine because they know the turn is coming. In a test with 17 people, unpredictable pushes made them sicker, and in a self-driving car nobody gets the warning. One debated idea is that the brain reads the clash as poison and empties the stomach. The fix is to look out of the window.",
+ "got_lost_at": [
+  0.0,
+  10.0,
+  23.5,
+  47.0,
+  93.5
+ ],
+ "would_swipe_at": 44.5,
+ "would_swipe_why": "The logo lands just after the question and delays the answer until 50.8",
+ "slow_stretches": [
+  [
+   38.0,
+   44.0,
+   "plain wheel and hedge, the weakest stretch"
+  ],
+  [
+   72.5,
+   88.0,
+   "stomach section could lose about 5 seconds"
+  ]
+ ],
+ "first_3s": {
+  "sees": "A Tesla steering wheel turned into a clear tube of bubbling green liquid with an orange patch, turning with no hands while traffic passes.",
+  "never_seen_because": "A real wheel in a real moving car is see-through and full of liquid. The hands-free part alone is no longer new.",
+  "score": 7
+ },
+ "first_5s": {
+  "at_1s": "A car driving itself with a strange glowing liquid wheel; maybe an ad or a gadget.",
+  "at_3s": "Same wheel, the picture starts to bend and turn green; something about me.",
+  "at_5s": "It is about feeling sick in a car; the wheel is turning normal again and I am told to look at it.",
+  "understood_at": 4.0,
+  "question_in_my_head": "Why would a self-driving car make me throw up, and what is the liquid?",
+  "score_understood": 7,
+  "score_want_to_keep_watching": 7,
+  "change": "Show the passenger's phone in front of the wheel from the first second and start the bending and green at 1 s."
+ },
+ "after_the_end": {
+  "learned": "Drivers are spared because they can predict the turn.",
+  "knew_it_before": false,
+  "would_tell_a_friend": "You get carsick because you don't know the turn is coming. The driver does.",
+  "image_that_stays": "The liquid steering wheel shrinking into the skull",
+  "score": 7
+ },
+ "looks_like_stock": [
+  38.0,
+  88.0,
+  92.0
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "t0": 0,
+   "t1": 4.55,
+   "sees": "liquid wheel turning by itself, then the cabin melts and goes green",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "s03",
+   "t0": 4.55,
+   "t1": 9.9,
+   "sees": "a scan line makes the wheel normal, then hollow, then filled",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s04",
+   "t0": 9.9,
+   "t1": 13.95,
+   "sees": "wheel turns; orange patch trails behind a grey band, neither explained",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "s05",
+   "t0": 13.95,
+   "t1": 23.3,
+   "sees": "ring shrinks into an X-ray skull and becomes three linked rings",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s06",
+   "t0": 23.3,
+   "t1": 30.6,
+   "sees": "phone in a car showing a grey toy roundabout with an eye; zoom into it",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "s07",
+   "t0": 30.6,
+   "t1": 33.9,
+   "sees": "the same roundabout in green, turning, with an ear",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s08",
+   "t0": 33.9,
+   "t1": 38.1,
+   "sees": "split screen: still grey world above, turning green world below",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "s09",
+   "t0": 38.1,
+   "t1": 44.2,
+   "sees": "ordinary wheel and hedge, a bit of a hand, no visible driver",
+   "explains": 3,
+   "belongs": true
+  },
+  {
+   "id": "s10",
+   "t0": 44.2,
+   "t1": 47.2,
+   "sees": "channel logo over the blurred car",
+   "explains": 0,
+   "belongs": false
+  },
+  {
+   "id": "s11",
+   "t0": 47.2,
+   "t1": 55.5,
+   "sees": "toy car on a bend; glowing arrows appear on the road ahead",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "s12",
+   "t0": 55.5,
+   "t1": 67.7,
+   "sees": "peg people in a cabin on rails, a light before each push, then no light and they turn green",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "s13",
+   "t0": 67.7,
+   "t1": 72.3,
+   "sees": "toy car again; the arrows disappear",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "s14",
+   "t0": 72.3,
+   "t1": 88.05,
+   "sees": "glass stomach; a red mushroom falls in, liquid turns yellow, mushroom is thrown out",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s15",
+   "t0": 88.05,
+   "t1": 93.25,
+   "sees": "ordinary wheel, then the view moves to the window",
+   "explains": 5,
+   "belongs": true
+  },
+  {
+   "id": "s16",
+   "t0": 93.25,
+   "t1": 99.85,
+   "sees": "traffic and trees through the window; eye and ear rings merge into one; no bend is visible",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "s18",
+   "t0": 99.85,
+   "t1": 104.2,
+   "sees": "calm glass stomach, eye and ear above, mushroom on the floor",
+   "explains": 5,
+   "belongs": true
+  }
+ ]
+}

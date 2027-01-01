@@ -1,5 +1,4 @@
 {
- "mix_note": "see PLAN.md",
  "clips": [
   {
    "name": "tesla-self-driving",
@@ -9,7 +8,18 @@
    "downloaded": "2026-12-26 by the owner (file 13650085_3840_2160_30fps.mp4)",
    "shows": "inside a Tesla that steers itself through a town, driver's hands off the wheel",
    "why_this_part": "13.4-18.7 s: the wheel turns 82 degrees by itself and comes back",
-   "xray": true
+   "xray": true,
+   "used_for": "s01 s03 s04 s06 s09 s10 s15 s16",
+   "warnings": [
+    "car brand visible on the wheel (owner asked for this exact car); the film says nothing is wrong with the car",
+    "blurred road signs pass outside"
+   ]
   }
- ]
+ ],
+ "licence_check": "26/12/2026: page of the take read (Pexels licence, free for commercial use, no attribution needed); downloaded by the owner himself, never stored in this repo.",
+ "mix": {
+  "real": 14.8,
+  "augmented": 22.8,
+  "ours": 62.4
+ }
 }
