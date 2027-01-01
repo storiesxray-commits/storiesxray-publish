@@ -72,9 +72,19 @@ def paper(d=0.12): t=t_(d); return hp(rng.standard_normal(len(t)),3000)*np.exp(-
 
 # music defaults: dark drone, rising tension, optional warm resolve and a near-silent dip before a reveal
 MUSIC = dict(tension_start=10.0, tension_len=24.0, resolve=None, dip=None, dip_w=0.4)
+_cut = f"{ROOT}/videos/{VID}/cut.json"   # tools/recut.py (1/1/2027): a finished film was shortened; every cue keeps its master time and is moved here, or dropped with its scene
+if os.path.exists(_cut):
+    sys.path.insert(0, f"{ROOT}/tools"); import recut as _rc; _cj = json.load(open(_cut)); _SEG = _rc.segs(_cj); _put_all = put
+    def put(x, t0, g=1.0, pan=0.0):
+        m = _rc.remap(_SEG, t0)
+        if m is None: return
+        n = int(SR * (m[1] + .25 - m[0])); long_ = len(x) > n; x = np.array(x[:n])
+        if long_: k = min(len(x), int(.25 * SR)); x[-k:] *= np.linspace(1, 0, k)
+        _put_all(x, m[0], g, pan)
 ns = dict(globals()); code = open(f"{ROOT}/videos/{VID}/sound.py").read()
 code = "\n".join(l for l in code.split("\n") if not l.startswith("cuts=["))   # cut times now come from the shot list
-exec(compile(code, f"{ROOT}/videos/{VID}/sound.py", "exec"), ns); MUSIC = ns["MUSIC"]   # compiled with its file name so mix_report.json can label every cue with its source line
+exec(compile(code, f"{ROOT}/videos/{VID}/sound.py", "exec"), ns); MUSIC = ns["MUSIC"]
+if os.path.exists(_cut): MUSIC.update(_cj.get("music") or {})   #   # compiled with its file name so mix_report.json can label every cue with its source line
 # brand sting (owner 18/12/2026, written by hf_build.py): bars fly in, crash, scan zap, red-dot blip, exit whoosh
 if os.path.exists(f"{OUT}/sting.json"):
     _s = json.load(open(f"{OUT}/sting.json")); _a = _s["at"]; _k = min(1.45, max(1.0, _s["dur"] / 1.3))   # same pace as sting.js

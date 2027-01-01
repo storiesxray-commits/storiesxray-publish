@@ -1,0 +1,63 @@
+{
+ "lang": "en-us",
+ "tone": "story",
+ "voice": "xr12",
+ "seed": 7701,
+ "max_gap": 0.75,
+ "max_pause": 0.95,
+ "tempo": 1.0,
+ "sentences": [
+  [
+   "Everyone you know seems fine. Except you.",
+   0.35
+  ],
+  [
+   "So what's wrong with you?",
+   0.55
+  ],
+  [
+   "Researchers had college students guess: how many of your classmates got rejected in the last two weeks?",
+   0.35
+  ],
+  [
+   "They guessed 22 percent. It was 31. Fights? They guessed 30. It was 43.",
+   0.5
+  ],
+  [
+   "Okay. But those are classmates. You'd know if it was your best friend. Right?",
+   0.45
+  ],
+  [
+   "So they tested close friends. Roommates. Even couples.",
+   0.35
+  ],
+  [
+   "Still wrong. People thought their friends were less lonely, and less anxious, than they really were.",
+   0.6
+  ],
+  [
+   "How do you miss that?",
+   0.5
+  ],
+  [
+   "Because you see their good days. They hide the bad ones.",
+   0.4
+  ],
+  [
+   "On purpose. Students hid 40 percent of their bad moments. The good ones? Just 13.",
+   0.6
+  ],
+  [
+   "So you're comparing your whole life to the part they let you see.",
+   0.6
+  ],
+  [
+   "Nothing is wrong with you.",
+   0.5
+  ],
+  [
+   "[softly] And right now, somebody is looking at you, and thinking you're the one who's fine.",
+   0.3
+  ]
+ ]
+}

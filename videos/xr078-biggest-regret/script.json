@@ -1,0 +1,67 @@
+{
+ "lang": "en-us",
+ "tone": "mystery",
+ "voice": "xr10",
+ "seed": 7801,
+ "max_gap": 0.75,
+ "max_pause": 0.95,
+ "tempo": 1.0,
+ "sentences": [
+  [
+   "Think of your biggest regret.",
+   0.4
+  ],
+  [
+   "It's probably not a mistake you made.",
+   0.45
+  ],
+  [
+   "So why does it hurt more than one?",
+   0.55
+  ],
+  [
+   "Researchers asked hundreds of people about their regrets. They saw two kinds.",
+   0.4
+  ],
+  [
+   "In one, you let somebody down. You skipped the visit. You broke the promise.",
+   0.45
+  ],
+  [
+   "In the other, the only one you let down was you.",
+   0.55
+  ],
+  [
+   "Then they asked: what's the single biggest regret of your life?",
+   0.5
+  ],
+  [
+   "76 percent said the same thing. I let myself down.",
+   0.7
+  ],
+  [
+   "But nobody got hurt. So why won't it go away?",
+   0.55
+  ],
+  [
+   "Because when you hurt somebody, you usually do something about it. You say sorry. You fix it.",
+   0.5
+  ],
+  [
+   "But who do you apologize to, for the person you never became?",
+   0.7
+  ],
+  [
+   "So that one stays open. For years.",
+   0.55
+  ],
+  [
+   "For most people, it's the thing they keep putting off.",
+   0.5
+  ],
+  [
+   "[softly] You already thought of it. Didn't you?",
+   0.3
+  ]
+ ]
+}
