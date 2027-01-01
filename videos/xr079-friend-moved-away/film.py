@@ -45,15 +45,15 @@ def shot(t):
     elif n=='call':
         d.update(seats=chain(far(t)),arms=[far(t)+.47],cam=(mx((-.02,-1.35,1.30),(-.10,-1.18,1.27),ss(17,19.8,t)),(-.60,2.6,.98)),fov=50,F=far(t),people=['far','near2'],pulse=(17.9,19.6))
     elif n in('men','line','empty'):
-        d.update(seats=[(-q*S,0,0,0,q,1.) for q in range(0,15)],arms=[.47,-14*S-.47],fov=44,people=['him'],cam=(mx((-2.05,-.95,1.28),(-1.95,-.90,1.27),ss(23.5,25.3,t)),(.25,-.05,1.16)))
-        if n!='men': k=se(25.0,27.1,t); d.update(fov=48,people=['himfar','herfar'],centre=(-11.,-4.),cam=(mx((-12.5,-2.6,1.9),(-20.5,-5.2,2.1),k),mx((.2,-2.6,1.3),(.2,-5.2,1.6),k)))
-        if n=='empty': d['cam']=(mx((-20.5,-5.2,2.1),(-19.6,-5.2,2.05),ss(27.0,29.1,t)),(.2,-5.2,1.6))
+        d.update(seats=[(-q*S,0,0,0,q,1.) for q in range(0,9)],arms=[.47,-8*S-.47],fov=44,people=['him'],cam=(mx((-2.05,-.95,1.28),(-1.95,-.90,1.27),ss(23.5,25.3,t)),(.25,-.05,1.16)))
+        if n!='men': k=se(25.0,27.1,t); d.update(fov=48,people=['himfar','herfar'],centre=(-8.,-2.),cam=(mx((-9.0,-1.9,1.55),(-15.2,-2.96,1.75),k),mx((.2,-1.9,1.25),(.2,-2.96,1.55),k)))
+        if n=='empty': d['cam']=(mx((-15.2,-2.96,1.75),(-14.5,-2.96,1.70),ss(27.0,29.1,t)),(.2,-2.96,1.55))
     elif n in('play','night'):
         G=S*(12*(1-se(29.0,30.05,t))) if n=='play' else 0
         q=[(0,0,0,0,0,1.),(-.70-G,0,0,0,1,1.),(-.70-G-S,0,0,0,2,1.)]; y=-.70-G+S
         while y<-.30: q.append((y,0,0,0,int(abs(y)/S)%3,1.)) ; y+=S
-        d.update(seats=q,arms=[.47,-.70-G-S-.47],cam=(mx((-2.58,-1.15,1.34),(-2.40,-1.05,1.33),ss(29,30.6,t)),(.30,-.27,1.21)),fov=45,people=['himb','herb'],G=G)
-        if n=='night': d.update(env='vignaioli_night',sun=0.,light=1.,cam=(mx((-2.05,-1.10,1.26),(-1.95,-1.05,1.26),ss(30.6,32.2,t)),(.25,-.36,1.13)),people=['hime','here'])
+        d.update(seats=q,arms=[.47,-.70-G-S-.47],cam=(mx((-2.72,-1.12,1.36),(-2.55,-1.02,1.35),ss(29,30.6,t)),(.30,-.13,1.27)),fov=45,people=['himb','herb'],G=G)
+        if n=='night': d.update(env='vignaioli_night',sun=0.,light=1.,cam=(mx((-2.52,-1.20,1.34),(-2.42,-1.15,1.34),ss(30.6,32.2,t)),(.25,-.22,1.50)),people=['hime','here'])
     elif n=='study':
         d.update(grid=5,cam=(mx((-9.6,-8.,6.4),(-10.6,-8.8,7.4),ss(32.2,35.4,t)),(-.1,.2,-.2)),fov=46,far=40.,haze=(.62,.55,.36,17.,18.))
     return d
@@ -82,7 +82,7 @@ def world(t,W,H,spp):
     if 'far' in P: ex.update(Z.proxy(d['F'],i=1,big=.82))
     tor=lambda y,i:{k:v for k,v in Z.proxy(y,x=.05,i=i,big=.80).items() if k[-1]=='a'}
     if set(P)&{'him','himb','himfar','hime'}: ex.update(tor(0,0))
-    if 'herfar' in P: ex.update(tor(-14*S,1))
+    if 'herfar' in P: ex.update(tor(-8*S,1))
     if 'herb' in P: ex.update(tor(-.70-d['G'],1))
     if 'here' in P: ex.update(tor(-.70,1))
     env=d['env']; return Z.shot(d['cam'],[],d['arms'],fov=float(d['fov']),W=W,H=H,spp=spp,sun_to=d['sun'],env=env+'_4k.hdr',bg_env=(env+'_8k.hdr' if env[0]=='s' and W>700 else env+'_4k.hdr'),extra=ex,light=d['light'],centre=d['centre'],far=d['far'],haze=d.get('haze'))+(d,)
@@ -111,11 +111,11 @@ def put_people(Z,c,m,dd,d,t):
     for p in P:
         if p=='far': one('b','h',u%3.9,(-.06,d['F'],.50),640,(770,790),ex=1.9)
         if p=='near':
-            tag,o={'away':('a',2.35),'crane':('a3',.2),'family':('a3',1.2),'drift':('a2',.3),'women':('a3',.2),'again':('a2',.6),'coming':('a2',.35)}[d['name']]; one(tag,'w',o+u,(-.03,0,.50),1120,(1300,915),ex=1.75)
-        if p=='near2': one('a2','w',u+.2,(-.03,0,.50),1120,(1300,930),ex=1.75)
+            tag,o={'away':('a',2.35),'crane':('a3',.2),'family':('a3',1.2),'drift':('a2',.3),'women':('a3',.2),'again':('a2',.6),'coming':('a2',.35)}[d['name']]; one(tag,'w',o+u,(-.03,0,.50),1120,(1255,915),ex=1.75)
+        if p=='near2': one('a2','w',u+.2,(-.03,0,.50),1120,(1265,930),ex=1.75)
         if p=='him': one('c','h',.15+u,(-.06,0,.50),760,(960,960),ex=1.9)
         if p=='himfar': one('b','h',(t-25.2)%3.9,(-.06,0,.50),640,(770,790),ex=1.9)
-        if p=='herfar': one('b','w',(t-25.2)%3.9,(-.06,-14*S,.50),660,(1180,840),ex=1.9)
+        if p=='herfar': one('b','w',(t-25.2)%3.9,(-.06,-8*S,.50),660,(1180,840),ex=1.9)
         if p=='himb': one('b','h',.4+u,(-.06,0,.50),640,(770,790),ex=1.9)
         if p=='herb': one('b','w',.4+u,(-.06,-.70-d['G'],.50),690,(1180,840),ex=1.9)
         if p=='hime': one('e','h',.9+u,(-.06,0,.50),760,(980,960),ex=1.5)

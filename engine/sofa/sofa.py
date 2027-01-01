@@ -95,7 +95,7 @@ def shot(cam,seats,arms=(),fov=58,W=1080,H=1920,spp=12,sun_to=102.,env='spruit_s
     hz=(1-np.exp(-np.maximum(dd-9,0)/95.))[...,None]; fog=bg[np.clip(int(H*.5),0,H-1)].mean(0) if 0 else np.float32([1.35,1.12,.80]); c=c*(1-hz*.92)+fog*hz*.92
     mm=m[...,None]; return c*mm+g*(1-mm),m,np.where(dd>0,dd,1e6)
 def tone(c,ex=1.):                                                     # the sun keeps its colour: brightness is rolled off, hue is not
-    c=np.maximum(c*ex,0); L=c.max(2,keepdims=True); K=np.where(L>.55,.55+.47*(1-np.exp(-np.log2(np.maximum(L,.55)/.55)*.62)),L); c=c*K/np.maximum(L,1e-5); w=ss(3.,40.,L).astype(np.float32); c=c*(1-w*.45)+K*w*.45*np.float32([1.,.97,.90]); return np.ascontiguousarray(np.uint8(np.clip(c,0,1)**(1/2.2)*255+.5)[...,::-1])   # bgr
+    c=np.maximum(c*ex,0); L=c.max(2,keepdims=True); K=np.where(L>.55,.55+.47*(1-np.exp(-np.log2(np.maximum(L,.55)/.55)*.62)),L); c=c*K/np.maximum(L,1e-5); w=ss(1.9,7.,L).astype(np.float32); c=c*(1-w*.72)+K*w*.72*np.float32([1.,.97,.90]); return np.ascontiguousarray(np.uint8(np.clip(c,0,1)**(1/2.2)*255+.5)[...,::-1])   # bgr
 def project(cam,fov,W,H,p):
     o,t=map(lambda v:np.array(v,float),cam); f=t-o; f/=np.linalg.norm(f); r=np.cross(f,[0,0,1]); r/=np.linalg.norm(r); u=np.cross(r,f); q=np.array(p,float)-o; z=q@f; k=(H/2)/np.tan(np.radians(fov/2)); return W/2+k*(q@r)/z,H/2-k*(q@u)/z,k/z,z
 def person(c,plate,alpha,at,ppm,anchor,cam,fov,ex=1.6,wb=(1.0,.97,.90),fog=None,wrap=.55,dark=0.,cut=None):

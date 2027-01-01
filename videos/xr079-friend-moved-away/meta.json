@@ -1,0 +1,166 @@
+{
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "status": "hold",
+ "hold_reason": "in production 1/1/2027",
+ "title": "“Nothing will change.” Then your best friend moves away",
+ "thumb_time": 0.6,
+ "experiment": {
+  "engine": "hyperframes",
+  "engine_note": "Own path-traced world (engine/sofa, Mitsuba 3 + OIDN): an endless modular sofa in a real CC0 field; the two friends are one Coverr series, cut out and seated in it",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
+  "lab_id": "H32",
+  "topic_type": "friendship-distance",
+  "duration_bucket": "medium",
+  "duration_s": 42.8,
+  "x01": "none",
+  "hook_type": "impossible_image_that_illustrates_the_line",
+  "technique": "the sofa the two share grows one seat per month: distance you can sit on",
+  "loop": true,
+  "cta": "none",
+  "voice": "xr11",
+  "tone": "story",
+  "voices": [
+   "xr11"
+  ],
+  "multi_voice": false,
+  "voice_note": "One voice: it talks to you about your own friend; a second one would only repeat the question.",
+  "voice_tempo": 1.0,
+  "opening": "friend_slides_away_as_the_sofa_grows_across_a_field",
+  "ending": "he_slides_back_and_the_sofa_starts_to_grow_again",
+  "brand_line": "none",
+  "brand_line_family": "none",
+  "brand_position": "none",
+  "brand_note": "No logo: 43 s and the last line must not be cut; in xr074 and xr067 blind viewers left at the logo.",
+  "caption_look": {
+   "line": "rise",
+   "key": "ink",
+   "key2": "none",
+   "big": "grow",
+   "num": "rise",
+   "exit": "fade"
+  },
+  "footage": true,
+  "subject": "social",
+  "why_this_form": "Distance between friends cannot be filmed; one sofa with them at both ends shows it without a word."
+ },
+ "description": "One promise everybody makes at the airport: nothing will change.\n\nResearchers checked on 25 teenagers for 18 months as school ended. Family got closer, friends drifted. For the young women, more contact helped. For the young men it made no clear difference; doing things together did. Small group, one English city, so take it as a clue and not a rule.\n\nThe two friends are from Coverr. The endless sofa and its springs are ours.\n\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4626528\n\n#friendship #longdistance #psychology",
+ "tags": [
+  "best friend moving away",
+  "long distance friendship",
+  "how to stay friends after moving",
+  "friends drifting apart",
+  "friendship decay",
+  "Robin Dunbar friendship study",
+  "male friendship",
+  "staying close with friends",
+  "why friendships fade",
+  "friendship psychology",
+  "X-Ray Everyday"
+ ],
+ "pinned_comment": "Try this today: send the friend who moved away a date. Not a heart, not a meme. A date.",
+ "caption_instagram": "Everyone has one friend who lives too far away now. 🛋️\n\nSend them this with two words: the month you're going.\n\nNo month yet? Then that's the next thing to fix.\n\n#friendship #longdistancefriendship #bestfriend",
+ "human_angle": "Skips 'just call more' and keeps the part nobody expects: in this study talking worked for the young women and not for the young men, who needed to do something together.",
+ "promise_check": "0:00 your best friend is moving away; 0:04 what really keeps you close?; 0:17 call more, right?; 0:20 women yes, men no clear difference; 0:29 doing something together; 0:39 call her, tell him when you're coming.",
+ "sources": [
+  {
+   "title": "Roberts & Dunbar (2015), Human Nature, Managing Relationship Decay: 30 recruited, 25 completed months 1, 9 and 18; kin closer, friends less close; contact helped women, shared activities helped men",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4626528"
+  },
+  {
+   "title": "University of Oxford record of the same study",
+   "url": "https://www.neuroscience.ox.ac.uk/publications/303578/"
+  }
+ ],
+ "sensitive_review": "Friendship and distance: no diagnosis, no advice beyond planning a visit. The gender difference is told as what one small study saw in 18-year-olds, with its size said aloud; the two people are actors from a bank and nothing is claimed about them.",
+ "thumbnail": {
+  "time": 0.6,
+  "zoom": 1.0,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "protect": [
+   40,
+   780,
+   980,
+   1560
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "space-grotesk",
+  "tilt": 0,
+  "text_y": 150,
+  "band": 0,
+  "lines": [
+   {
+    "text": "STILL CLOSE?"
+   }
+  ],
+  "saturation": 1.06,
+  "contrast": 1.05,
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "18 MONTHS"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "text": "DRIFTING"
+     }
+    ]
+   }
+  ],
+  "pick": 0
+ },
+ "brand": {
+  "x01": "none",
+  "narrator": "xr11",
+  "voices": {
+   "narrator": "xr11"
+  },
+  "palette": "sunrise gold, wet grass, brown wool, mint springs"
+ },
+ "brand_sting": false,
+ "seo": {
+  "keyword": "best friend moving away",
+  "playlist": "X-Ray Everyday: your brain vs everyday life",
+  "title_alts": [
+   "How to stay close when your best friend moves",
+   "Calling more may not save a friendship"
+  ],
+  "questions": [
+   {
+    "q": "Do friendships fade when someone moves away?",
+    "a": "In a study of 25 school leavers followed for 18 months, closeness to friends went down on average while closeness to family went up."
+   },
+   {
+    "q": "Does calling more keep a long distance friendship alive?",
+    "a": "In that small study, more contact kept friendships closer for the young women. For the young men there was no clear effect; doing things together helped."
+   },
+   {
+    "q": "How big was the study?",
+    "a": "Thirty people started and 25 finished, all about 18 years old, in one English city."
+   }
+  ]
+ },
+ "qa_words_ok": [
+  "coverr"
+ ]
+}

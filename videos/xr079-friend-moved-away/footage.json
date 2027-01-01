@@ -1,0 +1,33 @@
+{
+ "license": "Coverr licence (free, commercial use, no attribution required); Poly Haven CC0 for the field, the square, cloth and chairs; takes are not in the repo",
+ "takes": [
+  {
+   "id": "a/a2/a3",
+   "page": "https://coverr.co/videos/couple-sitting-on-the-couch-together-kla3g1uxax",
+   "used": "she, with the phone, near end of the sofa",
+   "why_this_part": "3.3 s on: she sits up with the phone, whole profile free of his arm"
+  },
+  {
+   "id": "b",
+   "page": "https://coverr.co/videos/couple-plays-a-video-game-oihaluxlmw",
+   "used": "both with controllers; he at the far end"
+  },
+  {
+   "id": "c",
+   "page": "https://coverr.co/videos/couple-lose-at-a-video-game-8ttbiima4z",
+   "used": "he talks with his hands",
+   "why_this_part": "13.4 s: the only moment he argues with both hands, it reads as talking without sound"
+  },
+  {
+   "id": "d",
+   "page": "https://coverr.co/videos/playing-video-games-wxqujithlk",
+   "used": "the fist bump = the promise",
+   "why_this_part": "14.6 s: fists touch on the word nothing"
+  },
+  {
+   "id": "e",
+   "page": "https://coverr.co/videos/happy-couple-win-at-a-video-game-jmfhvoqfkg",
+   "used": "they laugh together = the night out"
+  }
+ ]
+}
