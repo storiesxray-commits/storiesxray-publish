@@ -43,7 +43,7 @@ def D(t):                                                          # the word 'p
     return dict(idx=170+(c-57.45)*60,t=T,cam=(s,cx,900-yc*s,.006*np.sin(w*.5)),amp=.46,h=.39,ybase=808,balloon=balloon(T),falls=(1,T,1),rings=rings(T),ex=1.35,night=0,tears=dr)
 def C(t):
     u=t-66.8; T=11+u*.55; z=sm(66.0,69.0,t); return dict(idx=min(118+u*60,215),t=T,cam=(mx(1.02,.95,z),mx(1185,1165,z),mx(110,170,z),0),amp=.13,h=.39,ybase=808,balloon=balloon(T),falls=(0,0,1),rings=[],ex=1.35,night=0)
-MM={'G':(4.205,7.10,G),'D2':(48.30,51.75,D2),'D3':(51.75,54.20,D3),'F':(54.20,58.83,F),'E':(13.93,19.40,E),'A':(0,4.25,A),'B':(19.55,28.55,B),'D':(57.45,63.35,D),'C':(66.8,68.4,C)}
+MM={'G':(4.19,7.10,G),'D2':(48.30,51.75,D2),'D3':(51.75,54.20,D3),'F':(54.20,58.83,F),'E':(13.93,19.40,E),'A':(0,4.25,A),'B':(19.55,28.55,B),'D':(57.45,63.35,D),'C':(66.8,68.4,C)}
 def params(t): return next(f for a,b,f in MM.values() if a-1e-6<=t<b+.02)(t)
 if __name__=='__main__':
     AR=MODE

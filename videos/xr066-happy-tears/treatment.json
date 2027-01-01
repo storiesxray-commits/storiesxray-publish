@@ -20,7 +20,7 @@
    },
    {
     "shot": "s11",
-    "state": "the paper hearts form a pause sign and time stops"
+    "state": "at the bottom of that water the paper hearts form a pause sign and even the light stops"
    },
    {
     "shot": "s13",
@@ -28,7 +28,7 @@
    },
    {
     "shot": "s15",
-    "state": "still water, no tears, and they are still there"
+    "state": "it pours again, and they are still there"
    }
   ]
  },
@@ -129,6 +129,14 @@
   {
    "problem": "Round 4: nobody is seen crying, opening 5.5; stock night and logo were where the viewer left (27.2 s).",
    "fix": "Round 5: our crying balloon floods the room (engine/tearsea); the decorating line and the logo line are out: 68 s to 58.8 s."
+  },
+  {
+   "problem": "Round 4: nobody is seen crying, opening 5.5; stock night and logo were where the viewer left (27.2 s).",
+   "fix": "Round 5: our crying balloon floods the room (engine/tearsea); the decorating line and the logo line are out: 68 s to 58.8 s."
+  },
+  {
+   "problem": "Round 4: nobody is seen crying, opening 5.5; stock night and logo were where the viewer left (27.2 s).",
+   "fix": "Round 5: our crying balloon floods the room (engine/tearsea); the decorating line and the logo line are out: 68 s to 58.8 s."
   }
  ],
  "spine": {
@@ -181,28 +189,28 @@
   {
    "id": "s04",
    "t0": 4.205,
-   "t1": 7.335,
-   "kind": "real",
+   "t1": 7.06,
+   "kind": "augmented",
    "role": "feeling",
-   "take": "mom-getting-breakfast-in-bed-from-her-daughter-hco8grntrt",
-   "see": "Mom in the morning light, laughing, reaching for the tray: I am fine, I am just happy.",
+   "take": "daughter-surprising-mom-on-mothers-day-mwvuvsfvy5",
+   "see": "The balloon holds its tears, laughs, trembles, swells... and on happy! it bursts into two waterfalls again. Mom laughs in the hug.",
    "says": "I'm fine! I'm just... happy!",
-   "sound": "tray, cups, her laugh is in the voice",
+   "sound": "rubber about to give, then the burst and the water",
    "music": "motif",
-   "transition": "the mint scan line crosses her face",
-   "search": "coverr: mom breakfast in bed daughter",
-   "fallback": "mother-drinking-coffee-in-bed (same pair)",
-   "earns_place": "We have to believe she is happy; only her real face can say it.",
-   "because": "The tears just went back in, so she can say it: I am fine.",
-   "page": "https://coverr.co/videos/mom-getting-breakfast-in-bed-from-her-daughter-hco8grntrt",
+   "transition": "from her laugh to the same laugh, close",
+   "search": "coverr: mother daughter surprise bed balloons",
+   "fallback": "the same room, earlier second",
+   "earns_place": "She really laughs in that hug while she says she is fine.",
+   "because": "The tears went back in, so she says she is fine; the balloon gives her away.",
+   "page": "https://coverr.co/videos/daughter-surprising-mom-on-mothers-day-mwvuvsfvy5",
    "join": {
     "link": "same_scene",
-    "carries": "same woman, same red sweater, same laugh: the tears are gone and she answers"
+    "carries": "no cut: the camera keeps moving in the same room"
    }
   },
   {
    "id": "s05",
-   "t0": 7.335,
+   "t0": 7.06,
    "t1": 13.935,
    "kind": "augmented",
    "role": "shows_cause",
@@ -218,8 +226,8 @@
    "because": "She says she is happy; we look inside to prove the tears come from the same place either way.",
    "page": "https://coverr.co/videos/mom-getting-breakfast-in-bed-from-her-daughter-hco8grntrt",
    "join": {
-    "link": "same_scene",
-    "carries": "same face, same smile, the scan line enters"
+    "link": "match_shape",
+    "carries": "her laugh in the hug, her laugh close up"
    }
   },
   {
@@ -228,11 +236,11 @@
    "t1": 19.4,
    "kind": "ours",
    "role": "opens_question",
-   "see": "Close on the laughing balloon and its waterfalls; the camera pulls back, falls with the water and dives in, to a red paper heart.",
+   "see": "Close on the laughing balloon and its waterfalls; the camera pulls back, falls with the water and dives in, past a red paper heart.",
    "says": "Okay. But why would JOY make me cry? Here is a clue.",
-   "sound": "falls, whoosh, under water",
+   "sound": "falls, whoosh, splash",
    "music": "motif, a beat of tension",
-   "transition": "through the water to the bed, heart to hearts",
+   "transition": "the dive goes on under the water",
    "earns_place": "The joy she is talking about: the real gift, and the paper hearts that will vote later.",
    "because": "We saw where tears come from, not why joy turns them on: the laughing face that cries asks it.",
    "join": {
@@ -248,15 +256,15 @@
    "kind": "ours",
    "bank_area": 0,
    "role": "shows_proof",
-   "see": "Our bed from above in morning light: two instant photos drop onto the sheets, both the same tennis player as a silhouette.",
+   "see": "The bottom of the sea of tears is her bed: light ripples on the striped sheet, bubbles rise, and two instant photos of the same tennis player sink onto it.",
    "says": "Here's a clue. Two photos of the same tennis player, right after big wins.",
    "sound": "photos land on cloth",
    "music": "tension",
    "transition": "the camera lowers onto the first photo",
-   "because": "The clue lies on her own bed, under the water we dived into.",
+   "because": "We dived into the tears to look for the answer: the clue lies at the bottom.",
    "join": {
     "link": "through",
-    "carries": "the dive ends on the sheets; the caption stays in place"
+    "carries": "the same dive, the same teal water, the caption in place"
    }
   },
   {
@@ -266,7 +274,7 @@
    "kind": "ours",
    "bank_area": 0,
    "role": "shows_proof",
-   "see": "Close on each photo as it lifts: in one he roars, mouth wide; in the other his head hangs, he looks sad.",
+   "see": "Close on each photo: in one he roars with his racket up and bubbles pour out of his mouth; in the other his head and his racket hang.",
    "says": "In one, he's roaring. In the other, he looks sad.",
    "sound": "paper lift",
    "music": "tension",
@@ -302,7 +310,7 @@
    "kind": "ours",
    "bank_area": 0,
    "role": "answers",
-   "see": "New hearts form a pause sign, rise and stop in mid-air as colour drains (time stops), then land around the sad photo: 67 of 74, \"91%\" stitched next to it.",
+   "see": "The hearts form a pause sign, rise and stop in the water as colour drains and even the light stops moving; then they land around the sad photo: 67 of 74, 91% stitched next to it.",
    "says": "They told others: in this moment, he wanted to pause. To stop, and be still. 91 percent picked the sad face.",
    "sound": "tape stop, silence in the air, hearts land",
    "music": "dip on \"be still\", resolves",
@@ -317,40 +325,36 @@
    "id": "s12",
    "t0": 46.25,
    "t1": 48.3,
-   "kind": "real",
-   "role": "feeling",
-   "take": "mother-drinking-coffee-in-bed-on-mothers-day-ben4nkgamr",
-   "see": "Mom in bed sipping coffee, thinking it over.",
-   "says": "So the sad face means... pause?",
-   "sound": "cup, room",
+   "kind": "ours",
+   "role": "answers",
+   "see": "The camera goes down to the sad photo inside its wreath of hearts.",
+   "says": "So the sad face means...",
+   "sound": "under water, calm",
    "music": "resolve begins",
-   "transition": "on her word 'pause?' the flooded room stops",
-   "search": "coverr: mother coffee bed mothers day",
-   "fallback": "mom-getting-breakfast-in-bed",
-   "earns_place": "She is the one connecting the experiment to herself; her real face asks it.",
-   "because": "The answer has to come back to her.",
-   "page": "https://coverr.co/videos/mother-drinking-coffee-in-bed-on-mothers-day-ben4nkgamr",
+   "transition": "up to the room on her word 'pause?'",
+   "because": "She looks at what they chose and puts it into words.",
    "join": {
-    "link": "contrast",
-    "carries": "turn of the story: back to her face for the question"
-   }
+    "link": "same_scene",
+    "carries": "same move, closer on the chosen photo"
+   },
+   "bank_area": 0
   },
   {
    "id": "s13",
    "t0": 48.3,
-   "t1": 54.2,
+   "t1": 51.75,
    "kind": "augmented",
    "bank_area": 0,
    "role": "answers",
-   "see": "The flooded room again: on 'pause?' the falls stop in mid-air and big drops hang still around the hug.",
-   "says": "pause? Maybe that's what happy tears are saying. Not: I'm sad.",
+   "see": "Back in the flooded room: on 'pause?' the falls stop in mid-air and drops hang still around the hug.",
+   "says": "pause? Maybe that's what happy tears are saying.",
    "sound": "the falls stop, glass tones, warm swell",
    "music": "resolves",
    "transition": "the hanging hearts carry over the hug",
    "because": "The sad face meant pause; so the tears of the first second stop too.",
    "join": {
     "link": "match_shape",
-    "carries": "her word 'pause?' is the pause of the room"
+    "carries": "her word 'pause?' is the pause of the room; same water"
    },
    "take": "daughter-surprising-mom-on-mothers-day-mwvuvsfvy5",
    "page": "https://coverr.co/videos/daughter-surprising-mom-on-mothers-day-mwvuvsfvy5",
@@ -360,29 +364,29 @@
   },
   {
    "id": "s14",
-   "t0": 54.2,
-   "t1": 57.65,
+   "t0": 51.75,
+   "t1": 56.5,
    "kind": "augmented",
    "role": "feeling",
-   "take": "mother-and-daughter-hugging-each-other-ge49dshhap",
-   "see": "Mother and daughter hug; our paper hearts hang around them, pause sign, colour drains; then play: the hearts fall again as she says the last line.",
-   "says": "Pause. Let me stay here. Then don't let go.",
-   "sound": "tape stop, click, hearts fall",
-   "music": "final chord",
-   "transition": "end",
-   "search": "coverr: mother daughter hug close",
-   "fallback": "mom-and-daughter-hugging-while-standing-on-a-balcony",
-   "earns_place": "The answer is a feeling between two real people; only their hug can carry it.",
-   "because": "The pause idea comes home: she literally asks the moment to stay.",
-   "page": "https://coverr.co/videos/mother-and-daughter-hugging-each-other-ge49dshhap",
+   "take": "daughter-surprising-mom-on-mothers-day-mwvuvsfvy5",
+   "see": "Close on the hug among hanging drops; the colour drains, pause sign.",
+   "says": "Not: I'm sad. Pause. Let me stay here.",
+   "sound": "silence, one glass tone",
+   "music": "resolves",
+   "transition": "everything runs again",
+   "search": "coverr: mother daughter surprise bed balloons",
+   "fallback": "the same room, earlier second",
+   "earns_place": "The moment she wants to keep is this real hug.",
+   "because": "If tears say pause, this is what they would stop.",
+   "page": "https://coverr.co/videos/daughter-surprising-mom-on-mothers-day-mwvuvsfvy5",
    "join": {
-    "link": "thread",
-    "carries": "the hanging paper hearts keep their place over the hug"
+    "link": "same_scene",
+    "carries": "same frozen second, closer"
    }
   },
   {
    "id": "s15",
-   "t0": 57.65,
+   "t0": 56.5,
    "t1": 58.83,
    "kind": "augmented",
    "role": "answers",
@@ -390,18 +394,18 @@
    "page": "https://coverr.co/videos/daughter-surprising-mom-on-mothers-day-mwvuvsfvy5",
    "search": "coverr: mother daughter surprise bed balloons",
    "fallback": "the same room, earlier second",
-   "see": "The room is calm, the water like a mirror; the balloon laughs without tears and they are still hugging.",
+   "see": "The drops fall, the water pours again and we pull back to the first frame, still hugging.",
    "says": "Then don't let go.",
-   "sound": "one last drop, room",
+   "sound": "the water comes back",
    "music": "final chord",
-   "transition": "loops into the first frame",
+   "transition": "loops into frame 0 with no visible jump",
    "earns_place": "They did not let go: only the real hug shows it.",
    "because": "She asked to stay, and they stayed.",
    "join": {
     "link": "same_scene",
-    "carries": "the same hug, from close to wide"
+    "carries": "no cut: the same picture starts moving"
    }
   }
  ],
- "directed_by": "V3 plan by the director agent (PLAN_V3.md, storyboard approved by the owner 25/12 10:38); round 4 changes by the 22:37 scheduled run; round 5 (1/1/2027): flooded room and the shorter cut"
+ "directed_by": "V3 plan by the director agent (PLAN_V3.md, storyboard approved by the owner 25/12 10:38); round 4 changes by the 22:37 scheduled run; round 5 and 6 (1/1/2027): flooded room, shorter cut, the experiment under the water"
 }

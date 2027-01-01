@@ -21,3 +21,8 @@
 - En curso: imagen imposible propia para 0-3 s. No duplicar.
 
 ## RECLAMADO 1/1/2027 11:05 (Kevin en el chat: "Vamos dale"): terminar la ronda 5 (engine/tearsea + xsea + xpatch5), controles y revisores. No duplicar.
+
+## Rondas 5 y 6 (1/1/2027, Kevin en el chat): corte de 58,8 s
+- El globo que ríe inunda el cuarto real (`engine/tearsea`, `xsea.py`), aguanta las lágrimas y explota en "happy!"; el experimento pasa en el fondo de esa agua (`xbed.py --deep`, `photos.png`); el final vuelve al cuadro 0. Salieron la decoración, el café, el abrazo oscuro y el logo. Montaje: `xcut.py`. Registros: `record.py`. Render repartido: `.github/workflows/sea.yml`.
+- Ronda 5 (antes de sumergir el experimento): espectador a ciegas 3 s 8, al terminar 6, entiende el tema 9; realización 7,25; una película 7; apertura 8.
+- Ronda 6: archivo final sha256 3d06e8b4... FALTA: los dos revisores independientes (se cortaron por límite de uso), story.json, joins.json, opening_test, miniatura, qa.py, handoff, programar. dynamics.py: 6,4 s sin evento y 3,7 eventos cada 10 s (pide 4 s y 4).

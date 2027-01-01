@@ -15,7 +15,7 @@
  "thumb_time": 0.35,
  "experiment": {
   "engine": "hyperframes",
-  "engine_note": "Real take of one Coverr series inside our flooded room (engine/tearsea: water, reflections, falls, drops), our X-ray of her face (engine/head) and our ray-traced bed (engine/bed)",
+  "engine_note": "Real take of one Coverr series inside our flooded room (engine/tearsea: water, reflections, falls, drops), our X-ray of her face (engine/head) and our ray-traced bed at the bottom of that water (engine/bed, xbed --deep)",
   "universe": "X-Ray Everyday",
   "format": "lab",
   "lab_id": "H27",
@@ -37,7 +37,7 @@
   "multi_voice": true,
   "voice_tempo": 1.0,
   "opening": "laughing_balloon_floods_the_bedroom",
-  "ending": "still_water_same_hug",
+  "ending": "it_runs_again_into_frame_0",
   "brand_line": null,
   "brand_line_family": null,
   "brand_position": "none",
@@ -90,7 +90,7 @@
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532914/"
   }
  ],
- "sensitive_review": "Everyday emotion, no diagnosis and no advice; 'maybe' is kept in the voice. No tear was added to anyone's face: tears exist only inside our X-ray and on a drawn balloon and on a drawn balloon and on a drawn balloon. The real players of the study are not named or shown: the two photos are anonymous silhouettes.",
+ "sensitive_review": "Everyday emotion, no diagnosis and no advice; 'maybe' is kept in the voice. No tear was added to anyone's face: tears exist only inside our X-ray and on a drawn balloon and on a drawn balloon and on a drawn balloon and on a drawn balloon and on a drawn balloon. The real players of the study are not named or shown: the two photos are anonymous silhouettes.",
  "qa_words_ok": [
   "acmelab",
   "aragon",

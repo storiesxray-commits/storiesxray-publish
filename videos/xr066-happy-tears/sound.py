@@ -52,3 +52,14 @@ put(gold(2.6), 59.9, .016)
 put(gold(1.6), 66.8, .016); put(drip(700), 67.35, .016); put(room(1.6), 66.8, .006)                                                                            # one last drop on still water
 F = dict(film_time=True)                                                                                                                                        # the question: up at the laughing balloon, down its water, in
 put(splash(.7), 13.94, .030, **F); put(fall(3.6, 1., .02, .4), 13.94, .032, **F); put(whoosh(.9), 16.8, .024, **F); put(fall(1.8, .7, .3, .5), 17.0, .020, pan=.3, **F); put(lap(1.8), 17.2, .010, **F); put(whoosh(1.2), 17.75, .022, **F); put(under(1.5), 18.0, .020, **F)
+
+def squeak(d): t = t_(d); f = 620 + 90 * np.sin(2 * np.pi * 9 * t) + 380 * (t / d) ** 2; return np.sin(2 * np.pi * np.cumsum(f) / SR) * (.5 + .5 * np.sin(2 * np.pi * 27 * t)) ** 2 * env(d, .2, .03) * (.3 + .7 * t / d)   # a balloon about to give
+def bub(f=420): t = t_(.13); return np.sin(2 * np.pi * (f * t + 1500 * t * t)) * np.exp(-t * 26) * np.minimum(1, t / .004)
+put(squeak(1.1), 5.05, .016, pan=.3, **F); put(thump(70, .4), 6.17, .070, **F); put(splash(.9), 6.17, .075, pan=.25, **F); put(fall(.86, 1., .05, .06), 6.22, .046, pan=.2, **F); put(splash(.7), 6.60, .035, pan=.3, **F)        # 'I'm just...' it trembles; 'happy!' it bursts
+put(whoosh(.5), 6.85, .012, **F)
+put(under(28.6), 19.3, .010, **F); put(splash(.8), 19.32, .030, **F)                                                                                             # the experiment happens under the water
+for k in range(26): put(bub(330 + 420 * rng.random()), 19.4 + .9 * rng.random() ** 2, .012, pan=.7 * np.sin(k * 2.3), **F)
+for k in range(34): put(bub(260 + 520 * rng.random()), 24.57 + 1.25 * rng.random() ** 1.3, .020, pan=-.25, **F)                                                # he shouts: only bubbles come out
+for k in range(30): put(bub(300 + 400 * rng.random()), 26.5 + .7 * k, .004, pan=.7 * np.sin(k * 1.7), **F)
+put(splash(.8), 48.25, .030, **F)
+put(splash(.6), 56.42, .016, pan=.2, **F); put(fall(1.3, 1., .05, .3), 56.50, .010, pan=.18, **F); put(fall(1.45, 1., .7, .01), 57.38, .046, pan=.18, **F); put(lap(2.3), 56.6, .010, pan=-.2, **F)                     # 'Then don't let go': it runs again, into frame 0
