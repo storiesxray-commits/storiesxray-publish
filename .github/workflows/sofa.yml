@@ -1,0 +1,33 @@
+# Renders the field and the long sofa of xr079 (engine/sofa) in parts at the same time; no people and no bank takes here.
+# gh api -X POST repos/<repo>/actions/workflows/sofa.yml/dispatches -f ref=main -f 'inputs[parts]=[0,1]' -f 'inputs[of]=40'
+name: sofa
+on:
+  workflow_dispatch:
+    inputs:
+      parts: { required: true, type: string }
+      of: { required: true, type: string }
+      t0: { required: false, type: string, default: "0" }
+      t1: { required: false, type: string, default: "42.8" }
+      spp: { required: false, type: string, default: "9" }
+      w: { required: false, type: string, default: "1080" }
+permissions:
+  contents: read
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.parts) }}
+    env: { PART: "${{ matrix.part }}", OF: "${{ inputs.of }}", T0: "${{ inputs.t0 }}", T1: "${{ inputs.t1 }}", SPP: "${{ inputs.spp }}", W: "${{ inputs.w }}", XR_PH: /tmp/ph }
+    steps:
+      - uses: actions/checkout@v4
+        with: { filter: "blob:none", sparse-checkout: "/engine/sofa/\n/assets/fonts/\n/videos/xr079-friend-moved-away/", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy opencv-python-headless pillow mitsuba pyoidn cffi && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: bash engine/sofa/get.sh /tmp/ph
+      - run: python videos/xr079-friend-moved-away/film.py world "$T0" "$T1" out --w "$W" --spp "$SPP" --part "$PART/$OF" && ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: "sofa-${{ matrix.part }}", path: out, retention-days: 3, compression-level: 0 }

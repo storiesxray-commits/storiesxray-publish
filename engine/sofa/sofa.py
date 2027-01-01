@@ -38,7 +38,7 @@ def cloth(tint,key='poly_wool_herringbone',rep=1.,dark=1.):
     d=cv2.imread(f'{PH}/{key}_diff_2k.jpg').astype(np.float32)/255; g=d.mean(2,keepdims=True); g=g/g.mean(); d=np.clip((.35+.65*g)**1.25*np.float32(tint)[None,None,::-1]*dark,0,1); p=f'{TMP}/cl_{abs(hash((tuple(tint),key,dark)))%99991}.png'; cv2.imwrite(p,np.uint8(d**(1/2.2)*255))
     bm={'type':'bumpmap','arbitrary':{'type':'bitmap','raw':True,'filename':f'{PH}/{key}_disp_2k.jpg','to_uv':T().scale([rep,rep,1])},'scale':.0035*1.0,'bsdf':{'type':'principled','base_color':{'type':'bitmap','filename':p,'to_uv':T().scale([rep,rep,1])},'roughness':.92,'specular':.18,'sheen':.9,'sheen_tint':.6}}
     return {'type':'twosided','bsdf':bm}
-BROWN=(.175,.118,.085)
+BROWN=(.235,.135,.080)
 _kit=None
 def kit():
     global _kit
@@ -73,7 +73,57 @@ _E={}
 def envmap(name,sc=1.):
     if name not in _E: _E[name]=cv2.imread(f'{PH}/{name}',-1)
     return _E[name]
-def background(cam,fov,W,H,sun_az,env,hc=1.65,far=70.,centre=(0,0)):
-    """the real field: sky at infinity, ground on a plane seen from the height of the real camera, blended to infinity at the horizon"""
-    e=envmap(env); o,D=rays(cam,fov,W,H); t=np.where(D[...,2]<-1e-4,-o[2]/np.minimum(D[...,2],-1e-4),1e6); k=ss(far*2.2,far*.5,t)[...,None]; P=o+D*np.minimum(t,far*2.2)[...,None]; G=np.stack([P[...,0]-centre[0],P[...,1]-centre[1],np.full(P.shape[:2],-hc)],-1); G/=np.linalg.norm(G,axis=2,keepdims=True); V=D*(1-k)+G*k; V/=np.linalg.norm(V,axis=2,keepdims=True)
-    az=np.degrees(np.arctan2(V[...,1],V[...,0]))-sun_az; u=(-(az-90)/360+.25+1)%1; return u,V
+def sample(V,sun_az,e):                                                # world directions -> radiance of the field (calibrated against Mitsuba: 0.007 log error)
+    eh,ew=e.shape[:2]; az=(np.degrees(np.arctan2(V[...,1],V[...,0]))-sun_az)/360; u=((.25-az)%1)*ew-.5; v=np.arccos(np.clip(V[...,2],-1,1))/np.pi*eh-.5; return cv2.remap(e,u.astype(np.float32),v.astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_WRAP)[...,::-1]
+def background(cam,fov,W,H,sun_az,env,hc=1.65,far=60.,centre=(0,0)):
+    """the real field: sky at infinity, ground on a plane seen from the height of the real camera, blended to infinity near the horizon"""
+    e=envmap(env); o,D=rays(cam,fov,W,H); t=np.where(D[...,2]<-1e-4,-o[2]/np.minimum(D[...,2],-1e-4),1e6); k=ss(far*2.5,far*.6,t)[...,None]; P=o+D*np.minimum(t,far*2.5)[...,None]; G=np.stack([P[...,0]-centre[0],P[...,1]-centre[1],np.full(P.shape[:2],-hc)],-1); G/=np.linalg.norm(G,axis=2,keepdims=True); V=D*(1-k)+G*k; V/=np.linalg.norm(V,axis=2,keepdims=True); return sample(V,sun_az,e),t
+SUN=125.7                                                             # azimuth of the real sun in spruit_sunrise when sun_az=0 is -125.7
+def proxy(y,x=-.02,big=1.,i=0):                                       # an invisible helper the size of a seated body: it only throws the shadow
+    b={'type':'diffuse','reflectance':{'type':'rgb','value':[.12,.07,.05]}}; q,F=sphere_box(24); q=q/np.linalg.norm(q,axis=1,keepdims=True); fn=ply('ball',q,F,q[:,:2]); E=lambda p,r:{'type':'ply','filename':fn,'to_world':T().translate(p).scale([r[0]*big,r[1]*big,r[2]*big]),'bsdf':b}
+    return {f'px{i}a':E([x,y,.80],[.11,.15,.30]),f'px{i}b':E([x-.02,y,1.20],[.085,.075,.11]),f'px{i}c':E([x-.26,y-.08,.54],[.26,.065,.065]),f'px{i}d':E([x-.26,y+.09,.54],[.26,.065,.065])}
+def denoise(c,a,n): import pyoidn; return np.asarray(pyoidn.denoise(c,a,n,hdr=True))
+def shot(cam,seats,arms=(),fov=58,W=1080,H=1920,spp=12,sun_to=102.,env='spruit_sunrise_4k.hdr',bg_env=None,extra=None,tint=BROWN,light=1.,centre=(0,0),far=60.):
+    """linear picture with the real field behind, plus the mask and depth of what we built"""
+    saz=sun_to+SUN; d=scene(seats,arms,extra,tint,saz,W,H,spp,cam,fov,env,light); a=np.array(mi.render(mi.load_dict(d),spp=spp)).astype(np.float32); c=a[...,:3]; dd=a[...,3]; al=a[...,5:8]; nn=a[...,8:11]; c=np.nan_to_num(denoise(np.ascontiguousarray(c),np.ascontiguousarray(al),np.ascontiguousarray(nn)))
+    bg,t=background(cam,fov,W,H,saz,bg_env or env,centre=centre,far=far); o,D=rays(cam,fov,W,H); plane=(D[...,2]<0); m=np.where(dd<=0,0,np.where(plane,np.clip((1-dd/np.maximum(t,1e-3))*60,0,1),1.)).astype(np.float32); m=np.where(t>400,np.where(dd>0,(dd<390)*1.,0),m).astype(np.float32); al1=al.mean(2); m=np.clip(np.where(np.abs(al1-.5)<.004,0,m),0,1); hb=np.abs(D[...,2])<max(.0045,1.6*np.radians(fov)/H); rw=np.flatnonzero(hb.any(1));
+    if len(rw) and rw[0]>3 and rw[-1]<H-4: m[rw[0]:rw[-1]+1]=np.minimum(m[rw[0]-2],m[rw[-1]+2])[None]
+    m=m+0; hard=cv2.erode(np.float32(m>.97),np.ones((3,3))); k3=(0,0); num=cv2.GaussianBlur(c*hard[...,None],k3,1.6); den=cv2.GaussianBlur(hard,k3,1.6)[...,None]; c=np.where((hard>0)[...,None],c,np.where(den>.02,num/np.maximum(den,1e-3),c)); m=np.clip(cv2.GaussianBlur(np.float32(m>.55),k3,.55),0,1)
+    free=plane&(m<.01); ref=np.percentile(c[free].mean(1),80) if free.sum()>200 else 1.; rat=np.clip(c.mean(2)/max(ref,1e-4),0,1.05); rat=np.where(free,rat,1.); rat=np.where(np.abs(D[...,2])<.014,1.,rat); rat=cv2.erode(rat.astype(np.float32),np.ones((3,3))); sh=(.22+.78*np.clip(rat,0,1))[...,None]*np.float32([1,1,1])
+    g=bg*np.where(plane[...,None],sh,1.); hz=(1-np.exp(-np.maximum(dd-9,0)/95.))[...,None]; fog=bg[np.clip(int(H*.5),0,H-1)].mean(0) if 0 else np.float32([1.35,1.12,.80]); c=c*(1-hz*.92)+fog*hz*.92
+    mm=m[...,None]; return c*mm+g*(1-mm),m,np.where(dd>0,dd,1e6)
+def tone(c,ex=1.): c=np.maximum(c*ex,0); c=c*(1+c/16.)/(1+c*.62)*1.06; return np.uint8(np.clip(c,0,1)**(1/2.2)*255+.5)[...,::-1]   # bgr
+def project(cam,fov,W,H,p):
+    o,t=map(lambda v:np.array(v,float),cam); f=t-o; f/=np.linalg.norm(f); r=np.cross(f,[0,0,1]); r/=np.linalg.norm(r); u=np.cross(r,f); q=np.array(p,float)-o; z=q@f; k=(H/2)/np.tan(np.radians(fov/2)); return W/2+k*(q@r)/z,H/2-k*(q@u)/z,k/z,z
+def person(c,plate,alpha,at,ppm,anchor,cam,fov,ex=1.6,wb=(1.0,.97,.90),fog=None,wrap=.55,dark=0.,cut=None):
+    """a real person (plate + their own alpha) sitting at a point of our world: size from the lens, light that wraps round the edges from the real sun behind.
+    at: world point of the hip on the seat; ppm: pixels per metre of the plate at the body; anchor: that same hip in the plate"""
+    H,W=c.shape[:2]; x,y,k,z=project(cam,fov,W,H,at); s=k/ppm; M=np.float32([[s,0,x-anchor[0]*s],[0,s,y-anchor[1]*s]]); f=(plate.astype(np.float32)/255)**2.2; a=alpha.astype(np.float32)/255
+    if s<.6: q=.5/s*.8; f=cv2.GaussianBlur(f,(0,0),q); a=cv2.GaussianBlur(a,(0,0),q)
+    f=cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_CUBIC if s>.8 else cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)[...,::-1]; a=cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_LINEAR); a=ss(.12,.92,a).astype(np.float32)
+    if cut is not None: a=a*cut
+    f=np.maximum(f,0)*ex*np.float32(wb); f=f*(1-dark)
+    r=max(2.,.016*k); b=cv2.GaussianBlur(c,(0,0),r*1.6); inner=np.clip(1-cv2.GaussianBlur(a,(0,0),r),0,1)*a; f=f+np.minimum(b,3.2)*inner[...,None]*wrap*np.float32([1,.93,.80])
+    if fog is not None: h=(1-np.exp(-max(z-9,0)/95.))*.92; f=f*(1-h)+np.float32(fog)*h
+    a=a[...,None]; return c*(1-a)+f*a
+# ---- things that stand in the field
+def gltf(name,at,yaw=0.,sc=1.,dz=0.):
+    """a Poly Haven chair (CC0) as mitsuba shapes"""
+    import json; d=json.load(open(f'{PH}/{name}/{name}.gltf')); B=open(f'{PH}/{name}/'+d['buffers'][0]['uri'],'rb').read(); o={}
+    def acc(i):
+        a=d['accessors'][i]; v=d['bufferViews'][a['bufferView']]; n={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}[a['type']]; t={5126:'<f4',5125:'<u4',5123:'<u2'}[a['componentType']]; x=np.frombuffer(B,t,a['count']*n,v.get('byteOffset',0)+a.get('byteOffset',0)); return x.reshape(-1,n) if n>1 else x
+    k=0
+    for m in d['meshes']:
+        for p in m['primitives']:
+            V=acc(p['attributes']['POSITION'])[:,[0,2,1]]*np.float32([1,-1,1]); uv=acc(p['attributes']['TEXCOORD_0'])*np.float32([1,-1])+np.float32([0,1]); F=acc(p['indices']).reshape(-1,3).astype(np.int64); mt=d['materials'][p['material']]; tx=d['images'][d['textures'][mt['pbrMetallicRoughness']['baseColorTexture']['index']]['source']]['uri']
+            o[f'{name}{k}']={'type':'ply','filename':ply(f'{name}{k}',V,F,uv),'to_world':T().translate([at[0],at[1],dz]).rotate([0,0,1],yaw).scale([sc]*3),'bsdf':{'type':'twosided','bsdf':{'type':'principled','base_color':{'type':'bitmap','filename':f'{PH}/{name}/{tx}'},'roughness':.6,'specular':.35}}}; k+=1
+    return o
+_dec={}
+def decal(text,v,font,size=.30,col=(.86,.74,.52)):
+    """a number embroidered on a back cushion: its own piece of cushion surface, 2 mm above, with thread relief"""
+    from PIL import Image,ImageDraw,ImageFont; key=f'{text}_{v}'
+    if key not in _dec:
+        N=512; im=Image.new('L',(N,N),0); d=ImageDraw.Draw(im); f=ImageFont.truetype(font,330 if len(text)<2 else 300); w=d.textlength(text,font=f); d.text(((N-w)/2,60),text,font=f,fill=255); a=np.asarray(im).astype(np.float32)/255; y,x=np.mgrid[0:N,0:N]; th=.5+.5*np.sin((x*.9+y*.42)*.55+np.sin(y*.05)); cv2.imwrite(f'{TMP}/da_{key}.png',np.uint8(np.clip(a*1.3-.1,0,1)*255)); cv2.imwrite(f'{TMP}/db_{key}.png',np.uint8(255*a*(.45+.55*th))); c=np.float32(col)[None,None,::-1]*(.72+.28*th[...,None]); cv2.imwrite(f'{TMP}/dc_{key}.png',np.uint8(c**(1/2.2)*255))
+        _,V=cushion(f'back{v}',.235,S/2-.006,.085,seed=31+v,crown=.060,wr=.010); n=150; q=V[4*n*n:5*n*n].reshape(n,n,3); i=(np.abs(q[...,0]).min(1)<size/2); j=(np.abs(q[...,1]).min(0)<size/2); G=q[np.ix_(i,j)]; G=G+np.array([0,0,.0022]); h,w=G.shape[:2]; uv=np.stack([.5-G[...,1]/size,.5-G[...,0]/size],-1).reshape(-1,2); I=np.arange(h*w).reshape(h,w); a_,b_,c_,d_=I[:-1,:-1].ravel(),I[1:,:-1].ravel(),I[1:,1:].ravel(),I[:-1,1:].ravel(); _dec[key]=ply('dec'+key,G.reshape(-1,3),np.concatenate([np.stack([a_,b_,c_],1),np.stack([a_,c_,d_],1)]),uv)
+    bm={'type':'bumpmap','t':{'type':'bitmap','raw':True,'filename':f'{TMP}/db_{key}.png'},'scale':.02,'b':{'type':'principled','base_color':{'type':'bitmap','filename':f'{TMP}/dc_{key}.png'},'roughness':.45,'specular':.5,'sheen':.5}}
+    return lambda y,dz=0.:{'type':'ply','filename':_dec[key],'to_world':T().translate([0,y,dz]).translate([.262,0,.685]).rotate([0,1,0],-76).rotate([0,0,1],[.4,-.5,.2][v]),'bsdf':{'type':'mask','opacity':{'type':'bitmap','raw':True,'filename':f'{TMP}/da_{key}.png'},'b':{'type':'twosided','b':bm}}}
