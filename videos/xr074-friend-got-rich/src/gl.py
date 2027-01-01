@@ -29,7 +29,7 @@ class R:
     def __init__(s,w,h,spp,tex): s.w,s.h=w,h; s.p=subprocess.Popen([W0+'/glasses',str(w),str(h),str(spp),W0+'/wood.rgb',tex],stdin=subprocess.PIPE,stdout=subprocess.PIPE); s.last=None
     def frame(s,t,cam,tgt,fov,plate,glasses=(),cards=(),coins=(),rings=(),tube=None,bb=1.,bz=-4.2,bw=5.2,by=-.32,bx=0.,roll=0.):
         H=np.zeros(40,np.float32); H[0]=t; H[1:4]=cam; H[4:7]=tgt; H[7]=fov; H[8]=bb; H[9:13]=len(glasses),len(cards),len(coins),len(rings)
-        if tube: H[13]=1; H[14]=tube.get('flow',0); H[15]=tube.get('rev',1.1); H[16:21]=tube['x1'],tube.get('y1',.93),tube['x2'],tube.get('y2',.93),tube.get('sag',-.02)
+        if tube: H[13]=1; H[14]=tube.get('flow',0); H[15]=tube.get('rev',1.1); H[16:21]=tube['x1'],tube.get('y1',.93),tube['x2'],tube.get('y2',.93),tube.get('sag',-.02);H[27]=tube.get('strm',0);H[28]=tube.get('r',.058)
         H[21:26]=bz,bw,by,bx,roll; same=plate is s.last; H[26]=same; s.last=plate
         b=H.tobytes()
         for x in glasses: b+=np.array([x['x'],x.get('y',0),x.get('z',0),x.get('s',1),x['lev'],x.get('tx',0),x.get('tz',0),x.get('glow',0),x.get('rose',0),x.get('edge',.15),x.get('bub',.6),x.get('a',1)],np.float32).tobytes()
