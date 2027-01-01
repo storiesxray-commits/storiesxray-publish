@@ -1,8 +1,9 @@
 {
  "spine": {
-  "person": "the husband: torn out of the photo, old on the phone and at the window, a shadow at the end",
-  "place": "the table with the photo, the radio and the cup",
-  "share": 0.47
+  "person": "the husband: missing head, old man, shadow; the wife is the other half of the photo",
+  "place": "their table with the photo, the radio, the cup and the drawer",
+  "series": "one actor pair of takes and one couple take (Coverr)",
+  "share": 0.5
  },
  "joins": [
   {
@@ -10,7 +11,7 @@
    "from": "s01",
    "to": "r02",
    "link": "same_scene",
-   "carries": "see review 1/1/2027",
+   "carries": "same framed photo, the old face is already surfacing in the hole",
    "score": 9
   },
   {
@@ -18,7 +19,7 @@
    "from": "r02",
    "to": "r03",
    "link": "through",
-   "carries": "see review 1/1/2027",
+   "carries": "push through the torn hole; its edge becomes the border of the phone shot",
    "score": 7
   },
   {
@@ -26,31 +27,23 @@
    "from": "r03",
    "to": "s04",
    "link": "thread",
-   "carries": "see review 1/1/2027",
-   "score": 8
+   "carries": "the voice line leaves the phone, crosses the wall and enters the radio",
+   "score": 7.5
   },
   {
    "at": 11.6,
    "from": "s04",
    "to": "s05",
    "link": "same_scene",
-   "carries": "see review 1/1/2027",
+   "carries": "one continuous push toward the photo on the same table",
    "score": 9
   },
   {
-   "at": 11.833,
-   "from": "s05",
-   "to": "s05_b",
-   "link": "same_scene",
-   "carries": "see review 1/1/2027",
-   "score": 5
-  },
-  {
    "at": 13.82,
-   "from": "s05_b",
+   "from": "s05",
    "to": "wf",
    "link": "match_shape",
-   "carries": "see review 1/1/2027",
+   "carries": "the couple photo holds its place while the shelf becomes a wall",
    "score": 8
   },
   {
@@ -58,31 +51,31 @@
    "from": "wf",
    "to": "h07",
    "link": "same_scene",
-   "carries": "see review 1/1/2027",
+   "carries": "same darkened wall, the voices start from it",
    "score": 9
   },
   {
    "at": 19.92,
    "from": "h07",
    "to": "gA",
-   "link": "match_motion",
-   "carries": "see review 1/1/2027",
+   "link": "thread",
+   "carries": "the falling voice lines lead down to the bulbs",
    "score": 8
   },
   {
    "at": 30.45,
    "from": "gA",
    "to": "v12",
-   "link": "match_shape",
-   "carries": "see review 1/1/2027",
-   "score": 7
+   "link": "light",
+   "carries": "one surviving bulb becomes the wife",
+   "score": 8.5
   },
   {
    "at": 32.55,
    "from": "v12",
    "to": "v13",
    "link": "same_scene",
-   "carries": "see review 1/1/2027",
+   "carries": "same photo, she fades back in",
    "score": 9
   },
   {
@@ -90,47 +83,39 @@
    "from": "v13",
    "to": "gW",
    "link": "through",
-   "carries": "see review 1/1/2027",
-   "score": 8
+   "carries": "into the black hole, the bulbs are inside",
+   "score": 7.5
   },
   {
    "at": 39.3,
    "from": "gW",
    "to": "wm",
    "link": "thread",
-   "carries": "see review 1/1/2027",
-   "score": 7
+   "carries": "the ring unwinds and becomes the Mayo line on the wall",
+   "score": 7.5
   },
   {
    "at": 43.1,
    "from": "wm",
    "to": "gB",
    "link": "thread",
-   "carries": "see review 1/1/2027",
+   "carries": "the line that visited the families drops onto the bulbs",
    "score": 6
   },
   {
-   "at": 51.05,
-   "from": "gB",
-   "to": "cal",
-   "link": "light",
-   "carries": "see review 1/1/2027",
-   "score": 9
-  },
-  {
    "at": 51.3,
-   "from": "cal",
+   "from": "gB",
    "to": "dr1",
    "link": "light",
-   "carries": "see review 1/1/2027",
-   "score": 7
+   "carries": "the one lit bulb becomes the missing head in the drawer",
+   "score": 9
   },
   {
    "at": 54.383,
    "from": "dr1",
    "to": "dr2",
    "link": "same_scene",
-   "carries": "see review 1/1/2027",
+   "carries": "same cut-out, same wood, held frame",
    "score": 9
   },
   {
@@ -138,18 +123,34 @@
    "from": "dr2",
    "to": "r36",
    "link": "match_shape",
-   "carries": "see review 1/1/2027",
-   "score": 8
+   "carries": "young profile dissolves into old profile, nose on nose",
+   "score": 8.5
   },
   {
    "at": 58.82,
    "from": "r36",
    "to": "s37",
    "link": "match_motion",
-   "carries": "see review 1/1/2027",
-   "score": 8
+   "carries": "pan past the curtain; cups and morning light carry over",
+   "score": 7.5
   }
  ],
- "one_film": 8,
- "note": "independent editor, 62 s cut, 1/1/2027. 11.833 scored 5 as a jump; it was then rebuilt as one camera move and not scored again"
+ "one_film": {
+  "score": 8,
+  "by": "independent editor agent, saw only this exact file (1/1/2027)",
+  "note": "every change has a carrier; held back by 24 s of bulb field and two different old men"
+ },
+ "craft": {
+  "hook": 8,
+  "clarity": 7.5,
+  "visual_direction": 8.5,
+  "image_quality": 7.5,
+  "animation_and_motion": 7.5,
+  "editing_rhythm": 7.5,
+  "text_legibility": 7.5,
+  "originality": 8,
+  "coherence": 8,
+  "ending": 8.5,
+  "average": 7.85
+ }
 }

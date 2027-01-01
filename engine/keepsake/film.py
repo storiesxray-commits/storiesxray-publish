@@ -55,9 +55,9 @@ def wallv(t):
         if on>0:b=np.zeros_like(m);cv2.rectangle(b,(int((x-w*.60)/4),int((y-h*.62)/4)),(int((x+w*.60)/4),int((y+h*.62)/4)),1.,-1);m=np.maximum(m,b*on)
         u=t-q-.06
         if u>0:
-            arcs(l,x,y-h*.12,u,1 if n_%2 else -1,.8);z=np.linspace(0,1,140);hd=ss(0,.95,u);tl=ss(.45,1.35,u);k=(z<=hd)&(z>=tl);X=x+(620-x)*.35*z**2+20*np.sin(z*24-t*26+n_)*np.sin(np.pi*z)**.5;Y=y+(H+80-y)*z**1.35
+            arcs(l,x,y-h*.12,u,1 if n_%2 else -1,1.25);z=np.linspace(0,1,140);hd=ss(0,.95,u);tl=ss(.45,1.35,u);k=(z<=hd)&(z>=tl);X=x+(620-x)*.35*z**2+20*np.sin(z*24-t*26+n_)*np.sin(np.pi*z)**.5;Y=y+(H+80-y)*z**1.35
             if k.sum()>1:l=cv2.max(l,poly(np.stack([X,Y],1)[k],4))
-    m=cv2.resize(cv2.GaussianBlur(m,(0,0),3.2),(W,H))[...,None];o=o.astype('f4')*(1-m)+_wv['L']*m;o=glow(np.clip(o,0,255).astype(np.uint8),l,MINT);z=1.02+.035*(t-20.4);return lean(sway(zoom(o,(540,800),max(z,1.)),t),t)
+    m=cv2.resize(cv2.GaussianBlur(m,(0,0),3.2),(W,H))[...,None];o=o.astype('f4')*(1-m)+_wv['L']*m;o=glow(np.clip(o,0,255).astype(np.uint8),l,MINT);z=1.02+.035*(t-20.4)+.42*ss(20.95,21.6,t)*(1-ss(22.55,23.3,t));return lean(sway(zoom(o,(540,820),max(z,1.)),t),t)   # we lean in to hear them, and go back before their voices fall
 def get(k,t):
     if k=='h07' or (k=='wf' and t>=20.4):return wallv(t)
     k=cl(k,t)

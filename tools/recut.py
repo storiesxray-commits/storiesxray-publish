@@ -52,7 +52,7 @@ def main(v, master):
         elif i in melt: fc += f"[{last}][v{i}]xfade=transition=fade:duration={melt[i]}:offset={off:.5f},fps=60,settb=1/60[h{i}];"; last = f"h{i}"
         else: fc += f"[{last}][v{i}]concat=n=2:v=1,fps=60,settb=1/60[h{i}];"; last = f"h{i}"
         off += b - a
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", master, "-i", f"{O}/mix.wav", "-filter_complex", fc.rstrip(";"), "-map", f"[{last}]", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-crf", "15", "-maxrate", "12M", "-bufsize", "24M", "-bf", "0", "-g", "30", "-flags", "+cgop",
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", master, "-i", f"{O}/mix.wav", "-filter_complex", fc.rstrip(";"), "-map", f"[{last}]", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-crf", "15", "-maxrate", f"{min(12000, int(91.5e6 * 8 / 1000 / (len(y) / sr) - 130))}k", "-bufsize", "24M", "-bf", "0", "-g", "30", "-flags", "+cgop",
         "-x264-params", "aq-mode=3:deblock=-1,-1", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-r", "60", "-af", "alimiter=limit=0.7:attack=1:release=60:level=false", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-shortest", "-movflags", "+faststart", "-use_editlist", "0", f"{O}/{v}.mp4"], check=True)
     print(f"{T['total']} s, {os.path.getsize(f'{O}/{v}.mp4') / 1e6:.1f} MB")
     for s in N: print(s["i"], s["words"][0]["s"], s["words"][-1]["e"], s["text"])
