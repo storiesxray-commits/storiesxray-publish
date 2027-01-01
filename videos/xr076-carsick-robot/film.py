@@ -2,7 +2,7 @@
 import sys,os,subprocess,json,numpy as np,cv2,time
 R0=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0,R0+'/engine/ring')
 from ring import *
-W4=os.environ.get('XR076','/home/claude/w'); W4D=os.path.dirname(os.path.abspath(__file__)); CLIP='/mnt/user-data/uploads/13650085_3840_2160_30fps.mp4'; FPS=int(os.environ.get('FPS','30')); W,H=1080,1920; RW,RH=(1080,1920) if os.environ.get('FULL') else (720,1280); SPP=int(os.environ.get('SPP','2'))
+W4=os.environ.get('XR076','/home/claude/w'); W4D=os.path.dirname(os.path.abspath(__file__)); CLIP=os.environ.get('XR076_CLIP','/mnt/user-data/uploads/13650085_3840_2160_30fps.mp4'); FPS=int(os.environ.get('FPS','30')); W,H=1080,1920; RW,RH=(1080,1920) if os.environ.get('FULL') else (720,1280); SPP=int(os.environ.get('SPP','2'))
 REM=[(4.55,8.80),(104.10,111.35)]; old=lambda x:x if x<4.55 else x+4.25 if x<99.85 else x+11.5     # film time -> time of the full take (all the shots are written in take time)
 import cairocffi as cairo
 pose=np.load(W4D+'/pose.npy'); FOC=pose[0]; RM=cv2.Rodrigues(pose[1:4])[0]; TV=pose[4:7]; TR=np.load(W4D+'/track.npz'); AF=TR['AF']; ANG=np.radians(TR['a'])
@@ -187,7 +187,7 @@ def pic(t):
 RL=lag(lambda t:1.5*np.sin((t-97.5)*1.15),97.0,105,tau=.5)
 if __name__=='__main__':
     if sys.argv[1]=='part':     # part <n> <of> <dir>: our own sets, for .github/workflows/ring.yml
-        L_=[(n,f,min(max(f/FPS,S[i][1]),S[i+1][1]-1e-3)) for i,(n,_) in enumerate(S[:-1]) if n in ('s05','s07','s08','s11','s12','s13','s14','s18') for f in range(round(S[i][1]*FPS),round(S[i+1][1]*FPS)+1)]
+        L_=[(n,f,min(max(f/FPS,S[i][1]),S[i+1][1]-1e-3)) for i,(n,_) in enumerate(S[:-1]) if n in (os.environ.get('SHOTS') or 's05,s07,s08,s11,s12,s13,s14,s18').split(',') for f in range(round(S[i][1]*FPS),round(S[i+1][1]*FPS)+1)]
         k,of,d=int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]; os.makedirs(d,exist_ok=True); n=len(L_)
         for sh,f,t in L_[n*k//of:n*(k+1)//of]: cv2.imwrite(f'{d}/{sh}_{f:05d}.jpg',pic(t),[1,97])
     elif sys.argv[1]=='still':
