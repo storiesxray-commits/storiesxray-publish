@@ -43,3 +43,5 @@ Cambios: dos frases fuera (`cutvoice.py`), tinta coral que se atrasa, mareo en e
 Espectador a ciegas (1/1): primeros 3 s 7 · primeros 5 s 7 · final 7 · una sola película 7 · claridad 8. El primero (26/12) dio 6 / - / 6,5 / 7.
 Lo que pide: celular y mareo desde el segundo 1; logo más corto y respuesta antes (se iría en 44,5); rótulos "wheel" y "liquid" en 10-13,5 y sin bloque crema; cambiar 38-44 (volante solo); parches beige del estómago; recortar 72-88.
 No programar sin un sí del dueño a esos números.
+
+# PROGRAMADO: 5/1/2027 20:05 Córdoba, `-P7vqQ4yJaA`. Instagram: 6/1 entre 14:47 y 15:47 Córdoba. Aceptado por el dueño el 1/1/2027 15:33 con sus notas reales.
