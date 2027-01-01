@@ -1,0 +1,193 @@
+{
+ "sha256": "8faf2381bf3d2fa99ce67d0d7783e55c00cd6cf1ce66554df6f78b2987eaa7cb",
+ "viewer": "blind agent, read nothing, watched only the exported file (26/12/2026)",
+ "told_back": "A woman with dementia hadn't known her husband's name for years, then suddenly said it, was herself for about five minutes, and was gone again: a lucid episode, probably not recovery. Families fear death is close because in one survey of 124 only 6% lived longer than a week, but it came partly through hospices. Mayo Clinic asked families instead: 279 episodes, and after almost half the person lived more than six months. Some memories may be out of reach, not erased, like an old radio that suddenly plays; nobody knows what lets them through. A visit was the most common thing before but may not be the cause, so he goes back just to be with her.",
+ "tells_the_topic": 9,
+ "got_lost_at": [],
+ "would_swipe_at": {
+  "t": 38,
+  "why": "second round of bulbs and survey method; second risk is the logo at 70-74"
+ },
+ "first_3s": {
+  "sees": "A couple's framed photo; the man's head tears off and floats away, leaving a black hole she keeps smiling at",
+  "never_seen_because": "A face rips itself out of a photograph while the woman in the photo moves and loses her smile, and it means exactly what the caption says",
+  "score": 8
+ },
+ "after_the_end": {
+  "learned": "People with severe dementia can come back for a few minutes and it does not always mean they are about to die: after almost half of the episodes the person lived more than six months",
+  "knew_it_before": false,
+  "would_tell_a_friend": "You know how someone with dementia can suddenly know you again for five minutes? Everyone thinks it means they're about to die, but in one study almost half the time they lived more than six months.",
+  "image_that_stays": "The couple photo with a black hole where his head was, and that same head lying in a drawer",
+  "score": 8
+ },
+ "looks_like_stock": [
+  "4.6-7.0",
+  "94.4-97.5",
+  "108.5-110.3",
+  "17.3-23.4 and 57.5-66.7 (family pictures repeat)"
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "sees": "his head rips out of the couple photo and leaves a black hole; her smile fades",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "r02",
+   "sees": "a gold thread leaves her mouth, enters the hole and an old face appears",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "r03",
+   "sees": "old man on the phone, mint voice line",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "s04",
+   "sees": "radio, coffee and photo; his head comes back and goes again",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s05",
+   "sees": "voice line over photo and radio; the head flickers in and out",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "wf",
+   "sees": "wall of framed couples, each with one head missing; lights go out",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "h07",
+   "sees": "mint voice lines from frames that light one by one",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "gA",
+   "sees": "124 bulbs light, then nearly all go dark as seven days tick by",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "v12",
+   "sees": "the wife dissolves into blank paper",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "v13",
+   "sees": "the wife fades back in",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "gW",
+   "sees": "dark bulbs circled as partly hospices inside a huge lit field",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "wm",
+   "sees": "a mint line tagged Mayo Clinic travels between family frames",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "gB",
+   "sees": "279 bulbs light; six months tick by, about half stay lit",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "cal",
+   "sees": "calendar pages flip March to September beside a lit bulb",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "sh",
+   "sees": "shelf photos light with names, a 5:00 timer, 20 dots",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "bx",
+   "sees": "X-ray of the wife, the brain shrinks, a gold spark brings his face back; logo",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "d25",
+   "sees": "dark radio scanned into an X-ray",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "s27",
+   "sees": "gold current, tubes glow, rings from the speaker",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "dr1",
+   "sees": "drawer with old photos and his missing cut-out head",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "dr2",
+   "sees": "the head falls into shadow",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "s30",
+   "sees": "spark jumps the gap of a broken wire, then fails",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "r31",
+   "sees": "old man in dark profile on the phone",
+   "explains": 5,
+   "belongs": true
+  },
+  {
+   "id": "s32",
+   "sees": "door light, a visitor shadow, the radio lights and his face returns",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "s33",
+   "sees": "the shadow comes again, the radio stays dark",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "s35",
+   "sees": "nobody there; the radio lights by itself and his face returns",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "r36",
+   "sees": "old man at a window, night turns to morning",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "s37",
+   "sees": "his shadow at the table, two cups, the photo whole",
+   "explains": 8,
+   "belongs": true
+  }
+ ]
+}

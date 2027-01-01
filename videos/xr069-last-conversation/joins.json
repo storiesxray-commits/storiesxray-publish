@@ -1,9 +1,9 @@
 {
  "spine": {
-  "person": "one old man and his wife in one photo",
-  "place": "her room: table, radio, photo, drawer",
-  "series": "one actor (Coverr) and one couple take",
-  "share": 1.0
+  "person": "the husband: missing head, old man, shadow; the wife is the other half of the photo",
+  "place": "their table with the photo, the radio, the cup and the drawer",
+  "series": "one actor pair of takes and one couple take (Coverr)",
+  "share": 0.5
  },
  "joins": [
   {
@@ -11,226 +11,146 @@
    "from": "s01",
    "to": "r02",
    "link": "same_scene",
-   "carries": "same framed photo and same hole",
+   "carries": "same framed photo, the old face is already surfacing in the hole",
    "score": 9
   },
   {
    "at": 4.6,
    "from": "r02",
    "to": "r03",
-   "link": "match_shape",
-   "carries": "old man's head in the hole becomes his head on the phone",
-   "score": 8
+   "link": "through",
+   "carries": "push through the torn hole; its edge becomes the border of the phone shot",
+   "score": 7
   },
   {
    "at": 7.02,
    "from": "r03",
    "to": "s04",
    "link": "thread",
-   "carries": "the voice line leaves the phone and enters the radio room",
-   "score": 7
+   "carries": "the voice line leaves the phone, crosses the wall and enters the radio",
+   "score": 7.5
   },
   {
    "at": 11.6,
    "from": "s04",
    "to": "s05",
    "link": "same_scene",
-   "carries": "identical set and framing",
+   "carries": "one continuous push toward the photo on the same table",
    "score": 9
   },
   {
-   "at": 17.32,
+   "at": 13.82,
    "from": "s05",
    "to": "wf",
    "link": "match_shape",
-   "carries": "the couple photo holds its place and becomes one of many",
-   "score": 9
+   "carries": "the couple photo holds its place while the shelf becomes a wall",
+   "score": 8
   },
   {
-   "at": 20.4,
+   "at": 16.9,
    "from": "wf",
    "to": "h07",
    "link": "same_scene",
-   "carries": "same wall in the dark",
+   "carries": "same darkened wall, the voices start from it",
    "score": 9
   },
   {
-   "at": 23.42,
+   "at": 19.92,
    "from": "h07",
    "to": "gA",
-   "link": "match_motion",
-   "carries": "the lines and the camera fall to the first lit bulb",
+   "link": "thread",
+   "carries": "the falling voice lines lead down to the bulbs",
    "score": 8
   },
   {
-   "at": 33.95,
+   "at": 30.45,
    "from": "gA",
    "to": "v12",
-   "link": "match_shape",
-   "carries": "one lit bulb lands on the wife",
-   "score": 7
+   "link": "light",
+   "carries": "one surviving bulb becomes the wife",
+   "score": 8.5
   },
   {
-   "at": 36.05,
+   "at": 32.55,
    "from": "v12",
    "to": "v13",
    "link": "same_scene",
-   "carries": "same photo, the wife comes back",
+   "carries": "same photo, she fades back in",
    "score": 9
   },
   {
-   "at": 38.0,
+   "at": 34.5,
    "from": "v13",
    "to": "gW",
    "link": "through",
-   "carries": "through the black hole into the bulbs",
-   "score": 9.5
+   "carries": "into the black hole, the bulbs are inside",
+   "score": 7.5
   },
   {
-   "at": 42.8,
+   "at": 39.3,
    "from": "gW",
    "to": "wm",
    "link": "thread",
-   "carries": "the circle unravels into a line to the photo wall",
-   "score": 8
+   "carries": "the ring unwinds and becomes the Mayo line on the wall",
+   "score": 7.5
   },
   {
-   "at": 46.6,
+   "at": 43.1,
    "from": "wm",
    "to": "gB",
    "link": "thread",
-   "carries": "the line drops onto the first bulbs",
-   "score": 7.5
-  },
-  {
-   "at": 54.55,
-   "from": "gB",
-   "to": "cal",
-   "link": "match_shape",
-   "carries": "one lit bulb stays beside the calendar",
-   "score": 6.5
-  },
-  {
-   "at": 57.2,
-   "from": "cal",
-   "to": "sh",
-   "link": "match_motion",
-   "carries": "sideways track past an upright onto the shelf",
+   "carries": "the line that visited the families drops onto the bulbs",
    "score": 6
   },
   {
-   "at": 66.75,
-   "from": "sh",
-   "to": "bx",
-   "link": "match_shape",
-   "carries": "frame to frame through blur, no specific match",
-   "score": 5.5
-  },
-  {
-   "at": 76.35,
-   "from": "bx",
-   "to": "d25",
-   "link": "match_shape",
-   "carries": "the gold curve fades where the dial sits",
-   "score": 6.5
-  },
-  {
-   "at": 81.55,
-   "from": "d25",
-   "to": "s27",
-   "link": "same_scene",
-   "carries": "same X-ray radio, closer",
-   "score": 7.5
-  },
-  {
-   "at": 84.3,
-   "from": "s27",
+   "at": 51.3,
+   "from": "gB",
    "to": "dr1",
-   "link": "match_motion",
-   "carries": "the camera drops from the radio to its drawer",
-   "score": 7
+   "link": "light",
+   "carries": "the one lit bulb becomes the missing head in the drawer",
+   "score": 9
   },
   {
-   "at": 87.65,
+   "at": 54.383,
    "from": "dr1",
    "to": "dr2",
    "link": "same_scene",
-   "carries": "same head in the same drawer",
+   "carries": "same cut-out, same wood, held frame",
    "score": 9
   },
   {
-   "at": 90.5,
+   "at": 57.067,
    "from": "dr2",
-   "to": "s30",
-   "link": "match_motion",
-   "carries": "the same move reversed",
-   "score": 7
-  },
-  {
-   "at": 94.4,
-   "from": "s30",
-   "to": "r31",
-   "link": "thread",
-   "carries": "the gold spark comes out at the phone and turns green",
-   "score": 8.5
-  },
-  {
-   "at": 97.55,
-   "from": "r31",
-   "to": "s32",
-   "link": "thread",
-   "carries": "the voice line enters the radio again",
-   "score": 7.5
-  },
-  {
-   "at": 102.85,
-   "from": "s32",
-   "to": "s33",
-   "link": "light",
-   "carries": "door closes, dark, door opens",
-   "score": 8.5
-  },
-  {
-   "at": 105.35,
-   "from": "s33",
-   "to": "s35",
-   "link": "same_scene",
-   "carries": "light goes out on the same set",
-   "score": 9
-  },
-  {
-   "at": 108.5,
-   "from": "s35",
    "to": "r36",
    "link": "match_shape",
-   "carries": "young profile to old profile",
-   "score": 9
+   "carries": "young profile dissolves into old profile, nose on nose",
+   "score": 8.5
   },
   {
-   "at": 110.32,
+   "at": 58.82,
    "from": "r36",
    "to": "s37",
    "link": "match_motion",
-   "carries": "track past the curtain into her room",
-   "score": 8.5
+   "carries": "pan past the curtain; cups and morning light carry over",
+   "score": 7.5
   }
  ],
  "one_film": {
   "score": 8,
-  "by": "independent editor agent, saw only the exported file (26/12/2026)",
-  "note": "feels like one film; loosens at 54-67 s; the same stock photos repeat on the wall and the shelf. Five reviews in a row gave 8.0"
+  "by": "independent editor agent, saw only this exact file (1/1/2027)",
+  "note": "every change has a carrier; held back by 24 s of bulb field and two different old men"
  },
  "craft": {
-  "overall": 7.6,
-  "realism": 6.5,
-  "captions": 6.5,
-  "composition": 7.5,
-  "light": 8,
-  "camera": 7.5,
-  "rhythm": 7.5,
-  "continuity": 7.5,
-  "emotion": 8,
+  "hook": 8,
   "clarity": 7.5,
-  "finish": 7
+  "visual_direction": 8.5,
+  "image_quality": 7.5,
+  "animation_and_motion": 7.5,
+  "editing_rhythm": 7.5,
+  "text_legibility": 7.5,
+  "originality": 8,
+  "coherence": 8,
+  "ending": 8.5,
+  "average": 7.85
  }
 }

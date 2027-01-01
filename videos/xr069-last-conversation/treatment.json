@@ -340,42 +340,6 @@
    "transition": "hard cut in the silence before 'Then' (2.6)"
   },
   {
-   "id": "cal",
-   "t0": 54.55,
-   "t1": 57.2,
-   "words": "Six MONTHS?",
-   "kind": "ours",
-   "see": "six sheets of a calendar tear off and fly, and the lamp that stayed lit is still on in front of it",
-   "role": "feeling",
-   "because": "Six months sounds impossible after one week, so we count them.",
-   "bank_area": 0,
-   "join": {
-    "link": "match_shape",
-    "carries": "one of the lamps that stayed lit becomes the lamp in front of the calendar, same place, same size"
-   },
-   "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
-   "music": "one held low piano note from 0.0",
-   "transition": "hard cut in the silence before 'Then' (2.6)"
-  },
-  {
-   "id": "sh",
-   "t0": 57.2,
-   "t1": 66.75,
-   "words": "In another study, cameras recorded a woman naming her family in photos. It lasted five minutes. She lived 20 more months.",
-   "kind": "ours",
-   "see": "one long look at a shelf: the photos light up one by one with the name she says, five minutes run down, they go dark, and twenty months light up in a row while a band of sun crosses them",
-   "role": "shows_proof",
-   "because": "Is there one case we can see? One woman, her photos, five minutes, twenty months.",
-   "bank_area": 0.2,
-   "join": {
-    "link": "match_motion",
-    "carries": "one wall: the camera goes on along it from the calendar to her shelf"
-   },
-   "sound": "room tone of a quiet flat, one breath at 0.0, a radio hiss so low it is almost air",
-   "music": "one held low piano note from 0.0",
-   "transition": "hard cut in the silence before 'Then' (2.6)"
-  },
-  {
    "id": "bx",
    "t0": 66.75,
    "t1": 76.35,

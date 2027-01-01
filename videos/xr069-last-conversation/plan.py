@@ -104,7 +104,7 @@ F=[('call-front', 'an-old-man-answering-his-smartphone-ug5uizjcgo', 'he listens 
 ('photo-4', 'a-loving-couple-walking-on-the-beach-holding-hands-xfd2qcyppf', 'two people at the sea from behind', 'one still, print on the shelf', 'a still only'),
 ('photo-5', 'a-loving-couple-holding-hands-dlwq5e1ysf', 'two hands at a cafe table', 'one still, print on the shelf', 'a still only'),
 ('fam-b', 'grandfather-and-granddaughter-talking-iqgh8ykjka', 'a grandfather and his granddaughter', 'one still, print on the wall of families (wf h07 wm), one head torn out by us', 'a still only'),
-('fam-c', 'mother-and-daughter-hugging-each-other-ge49dshhap', 'a mother and a daughter', 'one still, print on the wall of families (wf h07 wm), one head torn out by us', 'a still only'),
+('fam-c', 'boy-taking-pictures-of-his-family-gjjfceikvy', 'a father and a boy; the mother torn out', 'one still, print on the wall of families (wf h07 wm), one head torn out by us', 'a still only'),
 ('fam-d', 'mom-and-daughter-hugging-while-standing-on-a-balcony-xf9fzdpg2u', 'the two on a balcony', 'one still, print on the wall of families (wf h07 wm), one head torn out by us', 'a still only'),
 ('fam-e', 'mom-and-daughter-taking-a-selfie-bjnfzahpty', 'a selfie', 'one still, print on the wall of families (wf h07 wm), one head torn out by us', 'a still only'),
 ('fam-f', 'mother-and-daughter-at-thanksgiving-5kedoonflr', 'the two at a dinner', 'one still, print on the wall of families (wf h07 wm), one head torn out by us', 'a still only'),

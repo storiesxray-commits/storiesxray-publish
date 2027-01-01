@@ -12,7 +12,9 @@ P = f"{ROOT}/publish/{sys.argv[1]}"
 src, cover, dst = f"{P}/video.mp4", f"{P}/cover_social.jpg", f"{P}/video_social.mp4"
 s = int(json.load(open(f"{P}/metadata.json")).get("social_cover_shift", 100))
 im = cv2.resize(cv2.imread(f"{P}/thumb.jpg"), (1080, 1920), interpolation=cv2.INTER_AREA)
-if s > 0: im = cv2.copyMakeBorder(im, s, 0, 0, 0, cv2.BORDER_REFLECT_101)[:1920]
+if s > 0:   # "social_cover_fill": "edge" stretches the first row instead of mirroring what hangs at the top
+    fill = json.load(open(f"{P}/metadata.json")).get("social_cover_fill")
+    im = cv2.copyMakeBorder(im, s, 0, 0, 0, cv2.BORDER_REPLICATE if fill == "edge" else cv2.BORDER_REFLECT_101)[:1920]
 cv2.imwrite(cover, im, [cv2.IMWRITE_JPEG_QUALITY, 93])
 def probe(f, what, sel="v"):
     return subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", sel, "-show_entries", what, "-of", "csv=p=0", f]).decode().strip().strip(",")

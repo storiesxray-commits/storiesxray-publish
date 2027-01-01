@@ -4,7 +4,7 @@
  "topic": "Lucid episodes in dementia",
  "central_question": "If she suddenly knows you again, is it a goodbye?",
  "duration_estimated_s": 100,
- "duration_real_s": 113.5,
+ "duration_real_s": 62.0,
  "hook_lab": {
   "chosen": "His wife hadn't known his name in years. Then she said it.",
   "why": "Everybody understands it at once and it contains the impossible turn in five words, answered by a real smile.",
@@ -200,8 +200,8 @@
   },
   {
    "id": "C2",
-   "line": 4,
-   "claim": "Probably not. It's called a lucid episode. And many families are scared of what it means.",
+   "line": 3,
+   "claim": "It's called a lucid episode. And many families are scared of what it means.",
    "source_url": "https://newsnetwork.mayoclinic.org/discussion/understanding-lucid-episodes-in-dementia/",
    "evidence": "Episodes are temporary; Mayo explains that families often read them as a sign that death is near",
    "study_type": "survey and expert explanation",
@@ -215,8 +215,8 @@
   {
    "id": "C3",
    "line": [
-    5,
-    6
+    4,
+    5
    ],
    "claim": "In one survey, caregivers described 124 people with dementia who suddenly became clear. Of those 124, only 6 percent lived longer than a week.",
    "source_url": "https://med.virginia.edu/perceptual-studies/wp-content/uploads/sites/360/2021/04/terminal-lucidity-PC.pdf",
@@ -231,7 +231,7 @@
   },
   {
    "id": "C4",
-   "line": 8,
+   "line": 7,
    "claim": "That survey went out partly through hospices, where people are already dying.",
    "source_url": "https://med.virginia.edu/perceptual-studies/wp-content/uploads/sites/360/2021/04/terminal-lucidity-PC.pdf",
    "evidence": "Recruited through palliative, neurology, hospice and dementia care directories",
@@ -246,9 +246,8 @@
   {
    "id": "C5",
    "line": [
-    9,
-    10,
-    11
+    8,
+    9
    ],
    "claim": "Mayo Clinic researchers asked families instead. They gathered 279 of these moments. After almost half of them, the person lived more than six months.",
    "source_url": "https://www.usagainstalzheimers.org/sites/default/files/Typology%20of%20Lucid%20Episodes_A-LIST%202024%20(1).pdf",
@@ -262,36 +261,8 @@
    "status": "verified"
   },
   {
-   "id": "C6",
-   "line": 12,
-   "claim": "In another study, cameras recorded a woman naming her family in photos. It lasted five minutes. She lived 20 more months.",
-   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12871080/",
-   "evidence": "Audiovisual observation study: participant identified relatives in photographs, about 5 minutes, 20 months before death",
-   "study_type": "video observation",
-   "quality": "medium",
-   "limitations": "few participants",
-   "interpretation": "direct result",
-   "epistemic": "HECHO DEMOSTRADO",
-   "confidence": "high",
-   "status": "verified"
-  },
-  {
-   "id": "C7",
-   "line": 15,
-   "claim": "Think of an old radio. Worn-out wires. Quiet for years. Then one night, it plays.",
-   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12871080/",
-   "evidence": "comparison, not a claim about a mechanism",
-   "study_type": "metaphor",
-   "quality": "n/a",
-   "limitations": "a brain is not a radio",
-   "interpretation": "'think of'",
-   "epistemic": "HIPÓTESIS",
-   "confidence": "medium",
-   "status": "verified"
-  },
-  {
    "id": "C8",
-   "line": 16,
+   "line": 10,
    "claim": "So maybe the memories weren't all erased. Maybe some were just out of reach.",
    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12871080/",
    "evidence": "Researchers discuss whether these episodes point to function that is still there but not reachable",
@@ -301,37 +272,6 @@
    "interpretation": "'maybe' twice",
    "epistemic": "HIPÓTESIS",
    "confidence": "medium",
-   "status": "verified"
-  },
-  {
-   "id": "C9",
-   "line": 17,
-   "claim": "What lets them through? Nobody knows yet.",
-   "source_url": "https://newsnetwork.mayoclinic.org/discussion/understanding-lucid-episodes-in-dementia/",
-   "evidence": "The mechanism is unknown",
-   "study_type": "expert statement",
-   "quality": "high",
-   "limitations": "open question",
-   "interpretation": "direct",
-   "epistemic": "INCÓGNITA ABIERTA",
-   "confidence": "high",
-   "status": "verified"
-  },
-  {
-   "id": "C10",
-   "line": [
-    19,
-    20
-   ],
-   "claim": "In the Mayo study, the most common thing before these moments was a visit. But visits may not cause them. Often, nothing special happened at all.",
-   "source_url": "https://www.usagainstalzheimers.org/sites/default/files/Typology%20of%20Lucid%20Episodes_A-LIST%202024%20(1).pdf",
-   "evidence": "Family visits were the most reported circumstance (37.6%); no special circumstance in 30.8%",
-   "study_type": "caregiver survey",
-   "quality": "medium",
-   "limitations": "families can only report what they see when they are there",
-   "interpretation": "association, said as such",
-   "epistemic": "CORRELACIÓN",
-   "confidence": "high",
    "status": "verified"
   }
  ],

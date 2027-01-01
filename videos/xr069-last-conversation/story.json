@@ -1,191 +1,153 @@
 {
- "sha256": "8faf2381bf3d2fa99ce67d0d7783e55c00cd6cf1ce66554df6f78b2987eaa7cb",
- "viewer": "blind agent, read nothing, watched only the exported file (26/12/2026)",
- "told_back": "A woman with dementia hadn't known her husband's name for years, then suddenly said it, was herself for about five minutes, and was gone again: a lucid episode, probably not recovery. Families fear death is close because in one survey of 124 only 6% lived longer than a week, but it came partly through hospices. Mayo Clinic asked families instead: 279 episodes, and after almost half the person lived more than six months. Some memories may be out of reach, not erased, like an old radio that suddenly plays; nobody knows what lets them through. A visit was the most common thing before but may not be the cause, so he goes back just to be with her.",
- "tells_the_topic": 9,
- "got_lost_at": [],
+ "sha256": "075e2290f604631fc5dd485f4a868c66fbf4100e7b5cd2b51b1ff314a615b37f",
+ "viewer": "blind agent, read nothing, watched exactly this file (1/1/2027 afternoon)",
+ "told_back": "An old man's wife has dementia and hasn't known his name for years. One day she says it, is herself for five minutes, then is gone again. This is called a lucid episode, and families fear it means death is near. Of 124 people in one survey only 6% lived longer than a week, but it went partly through hospices. Mayo Clinic researchers asked families and collected 279 episodes; after almost half the person lived more than six months. So maybe the memories are not erased, just out of reach. He goes back tomorrow just to be with her.",
+ "tells_the_topic": 8,
+ "got_lost_at": [
+  36.5
+ ],
  "would_swipe_at": {
-  "t": 38,
-  "why": "second round of bulbs and survey method; second risk is the logo at 70-74"
+  "t": 22,
+  "why": "a field of brown bulbs that barely changes while a survey is described; weaker at 44.5"
  },
+ "slow_stretches": [
+  [
+   21.5,
+   24.0,
+   "brown bulbs"
+  ],
+  [
+   43.5,
+   46.3,
+   "same bulb field again"
+  ]
+ ],
  "first_3s": {
-  "sees": "A couple's framed photo; the man's head tears off and floats away, leaving a black hole she keeps smiling at",
-  "never_seen_because": "A face rips itself out of a photograph while the woman in the photo moves and loses her smile, and it means exactly what the caption says",
+  "sees": "A framed photo of a smiling young couple; his face is torn out and flies off leaving a black hole; her smile fades",
+  "never_seen_because": "The forgetting is done physically to the photo and the woman in the still photo changes expression",
   "score": 8
+ },
+ "first_5s": {
+  "at_1s": "A couple's photo with the man's head ripped out. The wife doesn't know his name",
+  "at_3s": "An old man's face starts to appear in the hole: they are old now, probably dementia",
+  "at_5s": "She said his name; now an old man is on the phone",
+  "understood_at": 3.5,
+  "question_in_my_head": "How could she suddenly remember his name after years?",
+  "score_understood": 8,
+  "score_want_to_keep_watching": 8,
+  "change": "bring the old face in half a second earlier; an earlier cue of dementia"
  },
  "after_the_end": {
-  "learned": "People with severe dementia can come back for a few minutes and it does not always mean they are about to die: after almost half of the episodes the person lived more than six months",
+  "learned": "People with dementia can suddenly become clear for a few minutes and it does not necessarily mean they are about to die; after almost half of the episodes the person lived more than six months",
   "knew_it_before": false,
-  "would_tell_a_friend": "You know how someone with dementia can suddenly know you again for five minutes? Everyone thinks it means they're about to die, but in one study almost half the time they lived more than six months.",
-  "image_that_stays": "The couple photo with a black hole where his head was, and that same head lying in a drawer",
-  "score": 8
+  "would_tell_a_friend": "Yes, especially one with a parent or grandparent with dementia",
+  "image_that_stays": "The photo with the torn hole, and the same face found in the drawer",
+  "score": 7
  },
  "looks_like_stock": [
   "4.6-7.0",
-  "94.4-97.5",
-  "108.5-110.3",
-  "17.3-23.4 and 57.5-66.7 (family pictures repeat)"
+  "57.1-58.8 (mild)"
  ],
  "shots": [
   {
    "id": "s01",
-   "sees": "his head rips out of the couple photo and leaves a black hole; her smile fades",
+   "sees": "his face tears off the photo and leaves a black hole",
    "explains": 9,
    "belongs": true
   },
   {
    "id": "r02",
-   "sees": "a gold thread leaves her mouth, enters the hole and an old face appears",
+   "sees": "a spark goes from her mouth to the hole and an old face lights up",
    "explains": 8,
    "belongs": true
   },
   {
    "id": "r03",
-   "sees": "old man on the phone, mint voice line",
+   "sees": "old man on the phone inside a torn paper border, sound wave",
    "explains": 6,
    "belongs": true
   },
   {
    "id": "s04",
-   "sees": "radio, coffee and photo; his head comes back and goes again",
+   "sees": "the radio lights, his face returns, then the hole is back",
    "explains": 8,
    "belongs": true
   },
   {
    "id": "s05",
-   "sees": "voice line over photo and radio; the head flickers in and out",
+   "sees": "close on the photo; his face fills the hole again",
    "explains": 7,
    "belongs": true
   },
   {
    "id": "wf",
-   "sees": "wall of framed couples, each with one head missing; lights go out",
+   "sees": "a wall of family photos, each with one face torn out, lights going off",
    "explains": 8,
    "belongs": true
   },
   {
    "id": "h07",
-   "sees": "mint voice lines from frames that light one by one",
+   "sees": "frames light up one by one and threads run down out of them",
    "explains": 6,
    "belongs": true
   },
   {
    "id": "gA",
-   "sees": "124 bulbs light, then nearly all go dark as seven days tick by",
+   "sees": "bulbs all light, a week runs, about eight stay lit",
    "explains": 9,
    "belongs": true
   },
   {
    "id": "v12",
-   "sees": "the wife dissolves into blank paper",
-   "explains": 8,
+   "sees": "the woman dissolves into a blank silhouette",
+   "explains": 9,
    "belongs": true
   },
   {
    "id": "v13",
-   "sees": "the wife fades back in",
+   "sees": "she fills back in, then push into the hole",
    "explains": 8,
    "belongs": true
   },
   {
    "id": "gW",
-   "sees": "dark bulbs circled as partly hospices inside a huge lit field",
-   "explains": 7,
-   "belongs": true
-  },
-  {
-   "id": "wm",
-   "sees": "a mint line tagged Mayo Clinic travels between family frames",
-   "explains": 6,
-   "belongs": true
-  },
-  {
-   "id": "gB",
-   "sees": "279 bulbs light; six months tick by, about half stay lit",
+   "sees": "dark bulbs ringed as hospices inside a huge lit field",
    "explains": 8,
    "belongs": true
   },
   {
-   "id": "cal",
-   "sees": "calendar pages flip March to September beside a lit bulb",
+   "id": "wm",
+   "sees": "a Mayo Clinic line travels from family to family",
    "explains": 7,
    "belongs": true
   },
   {
-   "id": "sh",
-   "sees": "shelf photos light with names, a 5:00 timer, 20 dots",
-   "explains": 7,
-   "belongs": true
-  },
-  {
-   "id": "bx",
-   "sees": "X-ray of the wife, the brain shrinks, a gold spark brings his face back; logo",
-   "explains": 7,
-   "belongs": true
-  },
-  {
-   "id": "d25",
-   "sees": "dark radio scanned into an X-ray",
-   "explains": 6,
-   "belongs": true
-  },
-  {
-   "id": "s27",
-   "sees": "gold current, tubes glow, rings from the speaker",
+   "id": "gB",
+   "sees": "six months run and almost half stay lit",
    "explains": 9,
    "belongs": true
   },
   {
    "id": "dr1",
-   "sees": "drawer with old photos and his missing cut-out head",
+   "sees": "the torn-out face lying in a drawer",
    "explains": 9,
    "belongs": true
   },
   {
    "id": "dr2",
-   "sees": "the head falls into shadow",
+   "sees": "shadow slides over the cut-out face",
    "explains": 7,
-   "belongs": true
-  },
-  {
-   "id": "s30",
-   "sees": "spark jumps the gap of a broken wire, then fails",
-   "explains": 7,
-   "belongs": true
-  },
-  {
-   "id": "r31",
-   "sees": "old man in dark profile on the phone",
-   "explains": 5,
-   "belongs": true
-  },
-  {
-   "id": "s32",
-   "sees": "door light, a visitor shadow, the radio lights and his face returns",
-   "explains": 9,
-   "belongs": true
-  },
-  {
-   "id": "s33",
-   "sees": "the shadow comes again, the radio stays dark",
-   "explains": 8,
-   "belongs": true
-  },
-  {
-   "id": "s35",
-   "sees": "nobody there; the radio lights by itself and his face returns",
-   "explains": 9,
    "belongs": true
   },
   {
    "id": "r36",
-   "sees": "old man at a window, night turns to morning",
-   "explains": 6,
+   "sees": "the old man at a window, night turns to morning, two cups",
+   "explains": 7,
    "belongs": true
   },
   {
    "id": "s37",
-   "sees": "his shadow at the table, two cups, the photo whole",
+   "sees": "photo whole, two cups, a shadow arriving",
    "explains": 8,
    "belongs": true
   }
