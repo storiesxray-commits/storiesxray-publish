@@ -43,7 +43,7 @@ CH=M; CH[0]=[(a,-1 if k<6 else b,e) for k,(a,b,e) in enumerate(CH[0])]; F5,F7=[I
 def words(g,t):
     i=max([k for k,c in enumerate(CH) if c[0][1]-.06<=t],default=None)
     if i is None: return g
-    c=CH[i]; cut=next((k for k in F.CUTS+[F.END] if k>c[0][1]+.01 and k>=c[-1][1]-.05),99); end=min(c[-1][2]+.75,cut)
+    c=CH[i]; cut=next((k for k in F.CUTS+[F.END] if k>max(c[0][1],0)+.01 and k>=c[-1][1]-.05),99); end=min(c[-1][2]+.75,cut)
     if t>=end or any(k>0 and c[0][1]<k<=t and k>c[-1][1] for k in F.CUTS): return g
     f=lambda w:(BIG if w[0].isdigit() else F7 if w.lower().strip('.,?!:') in KEY else F5); sp=20; L=[[]]
     for w in c:
@@ -88,6 +88,7 @@ def frame(i):
         c=F.put_people(Z,c,None,[m[...,0],m[...,1]],d,t)
         b=cv2.resize(np.minimum(np.maximum(c-1.1,0),6),(W//4,H//4),interpolation=cv2.INTER_AREA); b=cv2.GaussianBlur(b,(0,0),9)*.6+cv2.GaussianBlur(b,(0,0),30)*.4; c=c+cv2.resize(b,(W,H))*.10
         if n=='men': z_=1.16; c=cv2.warpAffine(c.astype(np.float32),np.float32([[z_,0,(1-z_)*380],[0,z_,0]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)   # the take ends under his knees
+        if n=='study': z_=1.16-.16*sm(32.1,34.6,t); c=cv2.warpAffine(c.astype(np.float32),np.float32([[z_,0,(1-z_)*540],[0,z_,(1-z_)*1120]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)   # back until all 25 are in
         g=Z.tone(c,1.06).astype(np.float32)
         if d['env'][0]=='s': g=g*(1-.20*sm(900,0,0) if 0 else 1)
     g=np.uint8(np.clip(g*VG+GR[(i//2)%11],0,255)); return words(g,t)
