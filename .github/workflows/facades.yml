@@ -1,0 +1,32 @@
+# Renders the street of houses with faces (xr077, engine/facades) at 1080x1920, 60 fps, in parts at the same time. Only our own world: no people, no bank takes here.
+# gh api -X POST repos/<repo>/actions/workflows/facades.yml/dispatches -f ref=main -f 'inputs[parts]=[0,1]' -f 'inputs[of]=40'
+name: facades
+on:
+  workflow_dispatch:
+    inputs:
+      parts: { required: true, type: string }
+      of: { required: true, type: string }
+      spp: { required: false, type: string, default: "8" }
+      w: { required: false, type: string, default: "1080" }
+      only: { required: false, type: string, default: "" }
+permissions:
+  contents: read
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.parts) }}
+    env: { PART: "${{ matrix.part }}", OF: "${{ inputs.of }}", SPP: "${{ inputs.spp }}", W: "${{ inputs.w }}", ONLY: "${{ inputs.only }}", XR_PH: /tmp/ph }
+    steps:
+      - uses: actions/checkout@v4
+        with: { filter: "blob:none", sparse-checkout: "/engine/facades/\n/videos/xr077-everyone-seems-fine/", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy opencv-python-headless mitsuba==3.10.0 pyoidn cffi
+      - run: bash engine/facades/get.sh /tmp/ph
+      - run: python videos/xr077-everyone-seems-fine/film.py world out --w "$W" --spp "$SPP" --part "$PART/$OF" --only "$ONLY" && ls out | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "facades-${{ matrix.part }}", path: out, retention-days: 3, compression-level: 0 }
