@@ -1,0 +1,317 @@
+{
+ "judged": "the 64 s cut; the scheduled file is 61 s: three slow spots shortened after this review",
+ "first_5s": {
+  "at_1s": "A man's head has just been ripped out of a couple's photo. 'His wife hadn't known his name in years.' So dementia or Alzheimer's. Clear at once.",
+  "at_3s": "The hole is filling with something and a spark leaves her mouth. Only 'Then' is on screen, so nothing new yet.",
+  "at_5s": "She finally said 'it', presumably his name, and the young man is now an old man. Somebody on the phone says 'Dad?'.",
+  "understood_at": 3.7,
+  "question_in_my_head": "How could she suddenly say his name after years of not knowing it?",
+  "score_understood": 8,
+  "score_want_to_keep_watching": 8,
+  "change": "'Then she said it' makes me work out what 'it' is, and it is only confirmed at 6.5 s. Say 'Then she said his name' or 'Then one night, she said it', and get the line on screen by 2.6 s instead of leaving 'Then' alone until 3.2 s. The question itself is never asked in words in the first 5 s."
+ },
+ "first_3s": {
+  "sees": "Smiling couple in a frame; his head slides off like torn paper and leaves a black head-shaped hole, then a ghostly old face starts to show in it.",
+  "never_seen_because": "Losing a name is shown as a head physically torn out of a wedding-type photo. Torn-photo effects exist, but tied to this sentence it is fresh and reads without sound.",
+  "score": 8
+ },
+ "told_back": "A woman with dementia hadn't known her husband's name for years, then suddenly said it, was herself for five minutes, and was gone again. That is called a lucid episode, and families get scared because they think it means death is near. One survey seemed to confirm it: of 124 people only 6% lived longer than a week, but it was partly done through hospices, where people were dying anyway. When Mayo Clinic researchers asked families instead, they gathered 279 episodes, and after almost half of them the person lived more than six months. So it isn't necessarily a goodbye, and maybe some memories are out of reach rather than erased, which is why he goes back tomorrow to be with her.",
+ "got_lost_at": [
+  17.5,
+  35.5,
+  37.0
+ ],
+ "would_swipe_at": 25.5,
+ "would_swipe_why": "The couple disappears at 13.6 and I get a survey and a field of light bulbs; 'Of those 124' sits there for about two seconds with nothing new. If I survive the 6% I stay until the hospice explanation at 35, which is the second exit.",
+ "slow_stretches": [
+  [
+   16.0,
+   18.5,
+   "Almost black screen, then 'In one survey', the least exciting words in the video"
+  ],
+  [
+   24.3,
+   26.9,
+   "Bulbs are already lit, caption frozen on 'Of those 124'"
+  ],
+  [
+   34.3,
+   39.0,
+   "Methodology caveat with bulbs again and two labels plus a caption to read"
+  ],
+  [
+   39.1,
+   42.9,
+   "Mayo Clinic line wandering over the photo wall; pretty but says little"
+  ],
+  [
+   51.0,
+   53.2,
+   "Repeats 'six months' that I just read"
+  ]
+ ],
+ "after_the_end": {
+  "learned": "People with dementia can suddenly become clear for minutes, it has a name (lucid episode), and it does not always mean they are about to die: after almost half of 279 episodes the person lived over six months.",
+  "knew_it_before": false,
+  "would_tell_a_friend": "If someone with dementia suddenly recognises you, it doesn't have to mean they're dying. In one study, after almost half of those moments they lived more than six months.",
+  "image_that_stays": "The husband's head torn out of the photo, and later finding it in the drawer",
+  "score": 8
+ },
+ "looks_like_stock": [
+  5.5,
+  59.8
+ ],
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 2.6,
+   "sees": "Framed photo of a young couple; the man's head is ripped out like paper, leaving a black hole",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "t0": 2.6,
+   "t1": 4.6,
+   "sees": "A gold spark leaves her mouth, enters the hole, and an old man's face appears inside it",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "t0": 4.6,
+   "t1": 7.0,
+   "sees": "Old man on the phone, a mint sound wave coming out of the handset",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "t0": 7.0,
+   "t1": 11.6,
+   "sees": "Dark sideboard with radio, cup and the photo; lamp light comes up, his head returns, then it goes dark and the head is gone",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "t0": 11.6,
+   "t1": 13.6,
+   "sees": "Closer on the same photo; light rises and the head fills in, then vanishes",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "t0": 13.6,
+   "t1": 16.7,
+   "sees": "Pull back to a whole wall of family photos with missing heads; the lights die",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "t0": 16.7,
+   "t1": 19.7,
+   "sees": "Dark photo wall, single frames light up and mint threads drop from them",
+   "explains": 5,
+   "belongs": true
+  },
+  {
+   "t0": 19.7,
+   "t1": 30.2,
+   "sees": "Field of bulbs: 124 light up, a M-T-W-T-F-S-S row ticks across and all but a handful go out",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "t0": 30.2,
+   "t1": 32.3,
+   "sees": "The photo again; now the woman dissolves into blank paper",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "t0": 32.3,
+   "t1": 34.3,
+   "sees": "The woman comes back, camera dives into the black head-hole",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "t0": 34.3,
+   "t1": 39.1,
+   "sees": "The dead bulbs turn out to be a small ringed patch inside a huge lit field, labelled 'partly hospices' / 'everyone else'",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "t0": 39.1,
+   "t1": 42.9,
+   "sees": "Mint line with a 'Mayo Clinic' tag travels across the photo wall lighting frames",
+   "explains": 5,
+   "belongs": true
+  },
+  {
+   "t0": 42.9,
+   "t1": 50.8,
+   "sees": "Second bulb field lights up (279), months A-M-J-J-A-S tick by, about half stay lit",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "t0": 50.8,
+   "t1": 53.3,
+   "sees": "Wall calendar pages flip March to September beside one lit bulb",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "t0": 53.3,
+   "t1": 56.4,
+   "sees": "A drawer opens: loose photos and the torn-out head of the young man lying inside",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "t0": 56.4,
+   "t1": 59.0,
+   "sees": "The torn head slides away and falls into shadow",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "t0": 59.0,
+   "t1": 60.8,
+   "sees": "Old man in profile at a window, dawn light comes up on his face",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "t0": 60.8,
+   "t1": 63.9,
+   "sees": "Sideboard in morning light, photo whole again, two cups, a person's shadow on the wall",
+   "explains": 8,
+   "belongs": true
+  }
+ ],
+ "joins": [
+  {
+   "at": 2.6,
+   "score": 9,
+   "carries": "Same shot; the face starts to appear in the hole while she 'speaks'"
+  },
+  {
+   "at": 4.6,
+   "score": 7,
+   "carries": "Old face in the photo blurs into the old face on the phone; quick soft double exposure, profile to frontal"
+  },
+  {
+   "at": 7.0,
+   "score": 8,
+   "carries": "The mint sound wave runs out of the phone, past a wall edge, into the photo and radio"
+  },
+  {
+   "at": 11.6,
+   "score": 5,
+   "carries": "Plain jump closer on the same table; only the photo carries it, feels like a skip"
+  },
+  {
+   "at": 13.6,
+   "score": 9,
+   "carries": "The photo stays in the same spot while the room becomes the wall"
+  },
+  {
+   "at": 16.7,
+   "score": 7,
+   "carries": "Same wall, darkness to single lights; a dead beat around 16.1-16.8"
+  },
+  {
+   "at": 19.7,
+   "score": 8,
+   "carries": "Threads fall out of the wall and the camera drops down to the bulbs"
+  },
+  {
+   "at": 30.2,
+   "score": 8,
+   "carries": "One lit bulb lands on the woman's head"
+  },
+  {
+   "at": 32.3,
+   "score": 8,
+   "carries": "Same shot; the erased woman is reversed"
+  },
+  {
+   "at": 34.3,
+   "score": 9,
+   "carries": "Through the black head-hole into the dark bulbs"
+  },
+  {
+   "at": 39.1,
+   "score": 7,
+   "carries": "The mint ring unrolls into a line that crosses a wall edge; same wall-slide trick as 7.0"
+  },
+  {
+   "at": 42.9,
+   "score": 7,
+   "carries": "Mint line turns vertical and touches the first bulb; muddy overlap for a moment"
+  },
+  {
+   "at": 50.8,
+   "score": 7,
+   "carries": "Blurred bulbs, one becomes the lamp by the calendar"
+  },
+  {
+   "at": 53.3,
+   "score": 3,
+   "carries": "Hard cut from a bright calendar to a nearly black drawer; nothing carries over"
+  },
+  {
+   "at": 56.4,
+   "score": 8,
+   "carries": "Same shot continues, only the caption changes"
+  },
+  {
+   "at": 59.0,
+   "score": 5,
+   "carries": "Dark head profile to dark old profile: nice idea, but both are so dark it reads as a cut to murk; they also face left at different size"
+  },
+  {
+   "at": 60.8,
+   "score": 7,
+   "carries": "Curtain edge slides across to the table; third use of the same slide"
+  }
+ ],
+ "one_film_score": 8,
+ "craft_score": 7.5,
+ "visual_direction_score": 8,
+ "visible_defects": [
+  {
+   "t": 4.2,
+   "what": "Old man's face inside the hole is a bad cut-out: smeared forehead, chin and nose edges, a pale blurred patch above the hair and a hard dark vertical bar at left. He looks mutilated right when it should be moving"
+  },
+  {
+   "t": 4.7,
+   "what": "The two old men do not look like the same person: profile with fair skin and white sideburns vs darker frontal man with a grey beard"
+  },
+  {
+   "t": 16.5,
+   "what": "Screen is almost black for about half a second; on a phone in daylight it looks like nothing"
+  },
+  {
+   "t": 37.5,
+   "what": "'everyone else' and 'partly hospices' have a thick smudgy black glow, unlike every other text, and compete with the caption; three texts at once"
+  },
+  {
+   "t": 38.8,
+   "what": "Caption 'already dying' sits on top of pale bulbs and is hard to read"
+  },
+  {
+   "t": 53.3,
+   "what": "Abrupt jump from bright calendar to a very dark drawer"
+  },
+  {
+   "t": 56.0,
+   "what": "Caption overlaps the white torn edge of the neck, so part of 'the memories' gets lost"
+  },
+  {
+   "t": 59.1,
+   "what": "Old man is so dark and blue for about 0.4 s that he is hard to make out, then jumps to bright gold"
+  }
+ ],
+ "best_cut": "About 8.4 s in three pieces. 1) 34.3-39.1 (hospice caveat, 4.8 s): 'Not necessarily' then goes straight to Mayo Clinic; it is the densest part, but without it the 6% looks contradicted rather than explained, so keep at least a 2 s version such as 'Partly through hospices'. 2) 50.8-53.3 (calendar, 'Six months?', 2.5 s): repeats what was just said, and it also removes the worst cut. 3) 25.5-26.6 (frozen 'Of those 124', 1.1 s), only if the voice has a pause there; I could not hear it. Do not touch 0-16 or 53.3-63.9."
+}

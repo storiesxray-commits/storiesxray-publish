@@ -1,0 +1,238 @@
+{
+ "sha256": "a6ae085fae7d3f6d71f375ee1a19562a4592463ab8afcd7713b9c4ea4026cf53",
+ "viewer": "blind agent, read nothing, exported file only, 1/1/2027",
+ "tells_the_topic": 9,
+ "tells_the_topic_note": "set by the producing session comparing told_back with the script, not by the viewer",
+ "told_back": "Your best friend gets rich and it stings even though he took nothing from you. Scientists put two men in two brain scanners and had them play the same dot-guessing game for money. Both got it right, but one won 120 euros and the other 60. In the man who got 60, the brain's reward area went down even though he had just won money. That is because the brain compares your result with the other person's instead of looking only at yours, so you don't want him to lose, you just want yours to be full too.",
+ "got_lost_at": [
+  14.0,
+  18.0,
+  33.0
+ ],
+ "would_swipe_at": 8.0,
+ "would_swipe_why": "After the emotional hook the man disappears for over 20 seconds and it becomes a lab explainer: two small white rings on an empty table, then a dots board. It feels like homework until the 120 vs 60 payoff.",
+ "slow_stretches": [
+  [
+   5.5,
+   7.6,
+   "Two seconds of ring tunnel for four words; pretty but no new information"
+  ],
+  [
+   7.65,
+   9.85,
+   "Starts on an empty table, then two small rings slide in and sit there"
+  ],
+  [
+   15.0,
+   16.2,
+   "Finished coin stack and price card just sit"
+  ],
+  [
+   17.9,
+   19.7,
+   "Scanner with the 60 card almost static, waiting for the finding"
+  ],
+  [
+   22.95,
+   24.8,
+   "One big coin spinning to say 'he just won money', which I already know"
+  ]
+ ],
+ "first_5s": {
+  "at_1s": "A serious young man behind two wine glasses tagged HIM and YOU. Gold coins drop into HIM's glass. The caption only says 'Your best friend', so I don't know the story yet.",
+  "at_3s": "My best friend got rich: his glass fills with gold while mine drains. Caption is starting 'But nobody took...'. I get the comparison.",
+  "at_5s": "My friend got rich, nobody took anything from me, and it still hurts. The question is why. Clear, though I literally watched my glass drain while being told nobody took a drop, and I'm unsure whether the man on screen is me or the friend.",
+  "understood_at": 2.0,
+  "question_in_my_head": "Why does it sting when my friend gets rich if I lost nothing?",
+  "score_understood": 8,
+  "score_want_to_keep_watching": 7,
+  "change": "Make it obvious who the man is (me) and have him react. Keep my glass at the same level until the 'sting' line, or show it dropping only after 'nobody took a drop', so the picture is the mystery instead of contradicting the words. Get 'rich' on screen before 1 s; the line arrives word by word and the key word lands at about 1.75 s."
+ },
+ "first_3s": {
+  "sees": "Man staring down at two wine glasses labelled HIM and YOU; gold coins fall in one and its wine rises while the other drains by itself.",
+  "never_seen_because": "Coins filling one glass while the other empties untouched is a neat trick, but it reads as a tidy CG metaphor with place cards, not something impossible that stops my thumb.",
+  "score": 7
+ },
+ "after_the_end": {
+  "learned": "The brain's reward area can go down when you win money, if the person next to you won more.",
+  "knew_it_before": false,
+  "would_tell_a_friend": "They scanned two guys who both won money, and the one who won less had his reward area drop, just because the other got double.",
+  "image_that_stays": "The two glasses, his full of gold and mine draining, then both full and touching at the end.",
+  "score": 7
+ },
+ "looks_like_stock": [
+  28.8
+ ],
+ "visible_defects": [
+  {
+   "t": 1.5,
+   "what": "YOU glass drains by itself right before the caption says nobody took a drop; picture and words fight"
+  },
+  {
+   "t": 7.65,
+   "what": "Bare empty table for a moment after the cut"
+  },
+  {
+   "t": 13.65,
+   "what": "Bare empty table again after the cut"
+  },
+  {
+   "t": 14.1,
+   "what": "Gold coin passes behind the caption 'One won' and hurts reading"
+  },
+  {
+   "t": 16.9,
+   "what": "Coins fall behind 'The other won'; the mint 'won' nearly disappears on gold"
+  },
+  {
+   "t": 23.5,
+   "what": "Falling coins sink through the wooden table and are sliced by it"
+  },
+  {
+   "t": 23.0,
+   "what": "Euro symbol on the hero coin is turned on its side, looks like an odd 'm' or a rune"
+  },
+  {
+   "t": 31.0,
+   "what": "X-ray skull does not sit well on his face: nose and cheekbone are off to the right, and the brain looks like two overlapping balls"
+  },
+  {
+   "t": 33.4,
+   "what": "Levels seesaw so YOU ends up fuller than HIM for a moment, then snaps back to nearly empty in the next shot"
+  },
+  {
+   "t": 33.95,
+   "what": "Ghosted double image of the man, glasses and HIM/YOU cards during the dissolve; the outgoing and incoming captions also overlap"
+  }
+ ],
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 2.37,
+   "sees": "Man behind two glasses, coins fill HIM, YOU drains",
+   "explains": 8,
+   "belongs": true,
+   "id": "s01"
+  },
+  {
+   "t0": 2.37,
+   "t1": 4.25,
+   "sees": "Close on the nearly empty YOU glass, tilted card, man blurred; caption 'nobody took a drop from you'",
+   "explains": 6,
+   "belongs": true,
+   "id": "s05"
+  },
+  {
+   "t0": 4.25,
+   "t1": 5.4,
+   "sees": "Same glass from another angle, last of the wine; 'So why does it sting?'",
+   "explains": 5,
+   "belongs": true,
+   "id": "s05_b"
+  },
+  {
+   "t0": 5.4,
+   "t1": 7.62,
+   "sees": "Flight through white rings toward an X-ray skull with a glowing spot; 'Scientists saw it happen'",
+   "explains": 6,
+   "belongs": true,
+   "id": "m1"
+  },
+  {
+   "t0": 7.62,
+   "t1": 9.86,
+   "sees": "Empty table, then two scanner rings with a skull in each slide in",
+   "explains": 7,
+   "belongs": true,
+   "id": "m2"
+  },
+  {
+   "t0": 9.86,
+   "t1": 12.18,
+   "sees": "Hanging board 'HOW MANY DOTS?' fills with dots, coins rain",
+   "explains": 9,
+   "belongs": true,
+   "id": "m3"
+  },
+  {
+   "t0": 12.18,
+   "t1": 13.62,
+   "sees": "Two X-ray heads face to face, cropped at the edges, both light up under a check mark",
+   "explains": 8,
+   "belongs": true,
+   "id": "m4"
+  },
+  {
+   "t0": 13.62,
+   "t1": 16.23,
+   "sees": "Coins fall and stack up, 120 euro card",
+   "explains": 9,
+   "belongs": true,
+   "id": "m5"
+  },
+  {
+   "t0": 16.23,
+   "t1": 17.94,
+   "sees": "Shorter stack lands beside the tall one, 60 euro card",
+   "explains": 9,
+   "belongs": true,
+   "id": "m6"
+  },
+  {
+   "t0": 17.94,
+   "t1": 19.73,
+   "sees": "Scanner with skull, small stack and the 60 card",
+   "explains": 8,
+   "belongs": true,
+   "id": "m7"
+  },
+  {
+   "t0": 19.73,
+   "t1": 22.93,
+   "sees": "Push into the brain; the glow swells first, then bursts into sparks and goes dark",
+   "explains": 8,
+   "belongs": true,
+   "id": "m8"
+  },
+  {
+   "t0": 22.93,
+   "t1": 24.79,
+   "sees": "Giant spinning euro coin",
+   "explains": 6,
+   "belongs": true,
+   "id": "m9"
+  },
+  {
+   "t0": 24.79,
+   "t1": 28.6,
+   "sees": "YOU glass with coins, pull back to fuller HIM glass, YOU drains",
+   "explains": 9,
+   "belongs": true,
+   "id": "m10"
+  },
+  {
+   "t0": 28.6,
+   "t1": 32.25,
+   "sees": "Man alone, scan line turns his head into an X-ray; 'your brain doesn't only look at your glass' but no glass is visible",
+   "explains": 5,
+   "belongs": true,
+   "id": "s06"
+  },
+  {
+   "t0": 32.25,
+   "t1": 33.78,
+   "sees": "Gold tube links the two glasses and the levels seesaw",
+   "explains": 6,
+   "belongs": true,
+   "id": "s07"
+  },
+  {
+   "t0": 33.78,
+   "t1": 38.7,
+   "sees": "YOU glass fills up and the two glasses slide together",
+   "explains": 9,
+   "belongs": true,
+   "id": "s20"
+  }
+ ]
+}

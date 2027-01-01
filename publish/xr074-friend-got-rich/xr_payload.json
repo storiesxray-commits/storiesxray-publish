@@ -1,0 +1,49 @@
+{
+  "content_id": "xr-074",
+  "repo_id": "xr074-friend-got-rich",
+  "sha256": "a6ae085fae7d3f6d71f375ee1a19562a4592463ab8afcd7713b9c4ea4026cf53",
+  "file_size_bytes": 56244223,
+  "duration_seconds": 38.688,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 59.967,
+  "video_bit_rate": 11428150,
+  "faststart": true,
+  "title_youtube": "Why does it sting when your best friend gets rich?",
+  "description_youtube": "If you've ever been jealous of a friend's success and hated yourself for it, your brain may just be comparing.\n\nIn the scanner, two men won money together. One got 60 euros, the other 120. In the one with 60, a reward area went down. It was a game about money, not friendship, and only men took part.\n\nWe made the glasses, scanners and X-ray; the man is from a Coverr clip.\n\nSources:\nhttps://pubmed.ncbi.nlm.nih.gov/18033886/\nhttps://www.sciencedaily.com/releases/2007/11/071122151205.htm\n\n#friendship #envy #psychology",
+  "caption_instagram": "The hardest \"congratulations!\" is never for a stranger. 🥂\n\nFinish this one honestly: \"I was happy for them, but...\"\n\nWho was it, a friend, a cousin or the guy at the next desk?\n\n#friendship #psychology #brainfacts",
+  "tags": [
+    "why am i jealous of my friend's success",
+    "jealous of my friend's success",
+    "envy",
+    "social comparison",
+    "friend got rich",
+    "self-evaluation maintenance",
+    "ventral striatum",
+    "psychology of envy",
+    "friendship",
+    "X-Ray Everyday",
+    "why does my friend's success bother me",
+    "brain compares rewards"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Fliessbach et al. (2007), Science: pay compared with a partner changes activity in the ventral striatum; 38 men tested in pairs",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18033886/"
+    },
+    {
+      "title": "University of Bonn via ScienceDaily (2007): right answer, €60 against €120",
+      "url": "https://www.sciencedaily.com/releases/2007/11/071122151205.htm"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "19:43",
+  "checks_failed": []
+}

@@ -10,8 +10,8 @@
   ],
   "series": "X-Ray Everyday",
   "status": "hold",
-  "hold_reason": "v3 (39 s) done 1/1/2027, waiting for the owner's yes. Missing: treatment/xr3/joins/story records, blind viewer on this exact file.",
-  "title": "You're happy for your friend. Just not THAT happy.",
+  "hold_reason": "",
+  "title": "Why does it sting when your best friend gets rich?",
   "thumb_time": 1.6,
   "experiment": {
     "engine": "hyperframes",
@@ -53,8 +53,9 @@
     "cut": "v3 1/1/2027: 96 s -> 39 s; question asked by 5 s",
     "brand_note": "1/1/2027: two blind viewers in a row would leave at the logo; it cut the last line in two"
   },
-  "description": "Your friend gets the job, the house, the money. You mean it when you say congratulations. So what is that small drop in your stomach?\n\nIn one experiment, two men in side-by-side scanners guessed how many dots were on a screen. When both were right but one was paid €60 and the other €120, activity in a reward area of the lower-paid man's brain went down, even though he had just won money. Only men took part.\n\nIt was a lab game about money, not about friendship. The best friend part is our way of picturing it, not what they measured. We ray-traced the glasses, the scanners and the X-ray for this film; the man at the table is from Coverr.\n\nSources:\nhttps://pubmed.ncbi.nlm.nih.gov/18033886/\nhttps://www.sciencedaily.com/releases/2007/11/071122151205.htm\n\n#friendship #envy #psychology #brain",
+  "description": "If you've ever been jealous of a friend's success and hated yourself for it, your brain may just be comparing.\n\nIn the scanner, two men won money together. One got 60 euros, the other 120. In the one with 60, a reward area went down. It was a game about money, not friendship, and only men took part.\n\nWe made the glasses, scanners and X-ray; the man is from a Coverr clip.\n\nSources:\nhttps://pubmed.ncbi.nlm.nih.gov/18033886/\nhttps://www.sciencedaily.com/releases/2007/11/071122151205.htm\n\n#friendship #envy #psychology",
   "tags": [
+    "why am i jealous of my friend's success",
     "jealous of my friend's success",
     "envy",
     "social comparison",
@@ -63,10 +64,12 @@
     "ventral striatum",
     "psychology of envy",
     "friendship",
-    "X-Ray Everyday"
+    "X-Ray Everyday",
+    "why does my friend's success bother me",
+    "brain compares rewards"
   ],
   "pinned_comment": "Whose good news was the hardest to be happy about: a friend, a sibling or a coworker?",
-  "caption_instagram": "The hardest \"congratulations!\" is never for a stranger. 🥂\n\nFinish the sentence: \"I was happy for them, but...\"\n\n#friendship #psychology #brainfacts",
+  "caption_instagram": "The hardest \"congratulations!\" is never for a stranger. 🥂\n\nFinish this one honestly: \"I was happy for them, but...\"\n\nWho was it, a friend, a cousin or the guy at the next desk?\n\n#friendship #psychology #brainfacts",
   "human_angle": "Turns a feeling people hide into one object: two glasses with a tube nobody sees. And it flips the usual lesson: the sting points at what you want, not at what is wrong with you.",
   "promise_check": "0:00 the friend got rich and your glass sinks; 0:05 the question; 0:20 the reward area goes down; 0:30 the answer: the brain compares the two.",
   "sources": [
@@ -81,7 +84,7 @@
   ],
   "sensitive_review": "Envy as an ordinary feeling: no diagnosis, no money advice. The actor is never said to be envious; the voice talks to the viewer.",
   "thumbnail": {
-    "time": 1.6,
+    "time": 1.0,
     "zoom": 1.0,
     "focus": [
       0.5,
@@ -89,24 +92,21 @@
     ],
     "protect": [
       150,
-      100,
-      930,
-      1040
+      330,
+      940,
+      1290
     ],
     "circle": false,
     "rays": false,
     "badge": false,
     "glow": false,
-    "font": "anton",
+    "font": "space-grotesk",
     "tilt": 0,
-    "text_y": 1075,
+    "text_y": 110,
     "band": 0,
     "lines": [
       {
-        "text": "HAPPY"
-      },
-      {
-        "text": "FOR HIM?"
+        "text": "HE GOT RICH"
       }
     ],
     "saturation": 1.08,
@@ -116,23 +116,19 @@
       {
         "lines": [
           {
-            "text": "SMILE."
-          },
-          {
-            "text": "HE WON."
+            "text": "HAPPY?"
           }
         ]
       },
       {
         "lines": [
           {
-            "text": "HAPPY FOR HIM?"
+            "text": "FOR HIM?"
           }
-        ],
-        "text_y": 1330
+        ]
       }
     ],
-    "pick": 2
+    "pick": 0
   },
   "brand": {
     "x01": "none",
@@ -142,5 +138,30 @@
     },
     "palette": "oak, white wine gold, paper cards, cool window light"
   },
-  "brand_sting": false
+  "brand_sting": false,
+  "seo": {
+    "keyword": "why am i jealous of my friend's success",
+    "playlist": "X-Ray Everyday: your brain vs everyday life",
+    "title_alts": [
+      "happy for him. mostly",
+      "He won more, so my win felt smaller"
+    ],
+    "questions": [
+      {
+        "q": "Why does it hurt when a friend does better than me?",
+        "a": "The brain compares results. In a 2007 study, activity in a reward area went down in the man who was paid less than his partner, even though he had just won money."
+      },
+      {
+        "q": "Is it normal to feel envy when a friend gets rich?",
+        "a": "Comparing yourself with people close to you is common. The study behind this video measured pay in a lab game, not friendship."
+      },
+      {
+        "q": "How much did each man win in the experiment?",
+        "a": "In the example shown, both guessed right, but one was paid 120 euros and the other 60."
+      }
+    ]
+  },
+  "qa_words_ok": [
+    "coverr"
+  ]
 }

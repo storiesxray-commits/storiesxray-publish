@@ -1,0 +1,136 @@
+{
+ "spine": {
+  "person": "the same young man",
+  "place": "one wooden table",
+  "series": "Coverr, one series",
+  "share": 1.0,
+  "note": "share: every real take in this cut is that man at that table"
+ },
+ "joins": [
+  {
+   "at": 2.37,
+   "from": "s01",
+   "to": "s05",
+   "link": "same_scene",
+   "carries": "the YOU glass and card, same table and man",
+   "score": 8
+  },
+  {
+   "at": 4.25,
+   "from": "s05",
+   "to": "s05_b",
+   "link": "same_scene",
+   "carries": "same glass and card, but the angle change is small and feels like a jump",
+   "score": 6
+  },
+  {
+   "at": 5.4,
+   "from": "s05_b",
+   "to": "m1",
+   "link": "match_shape",
+   "carries": "only the round shape of glass to ring; abrupt jump from warm room to white tunnel",
+   "score": 4
+  },
+  {
+   "at": 7.62,
+   "from": "m1",
+   "to": "m2",
+   "link": "same_scene",
+   "carries": "the table and background; the skull vanishes and we land on an empty table",
+   "score": 4
+  },
+  {
+   "at": 9.86,
+   "from": "m2",
+   "to": "m3",
+   "link": "same_scene",
+   "carries": "table and blurred room; the scanners just disappear",
+   "score": 5
+  },
+  {
+   "at": 12.18,
+   "from": "m3",
+   "to": "m4",
+   "link": "same_scene",
+   "carries": "same backdrop; coins in mid-air and the board vanish",
+   "score": 5
+  },
+  {
+   "at": 13.62,
+   "from": "m4",
+   "to": "m5",
+   "link": "same_scene",
+   "carries": "table only; lands on another empty frame",
+   "score": 4
+  },
+  {
+   "at": 16.23,
+   "from": "m5",
+   "to": "m6",
+   "link": "same_scene",
+   "carries": "the tall coin stack stays at the left edge",
+   "score": 8
+  },
+  {
+   "at": 17.94,
+   "from": "m6",
+   "to": "m7",
+   "link": "same_scene",
+   "carries": "the 60 card and small stack",
+   "score": 7
+  },
+  {
+   "at": 19.73,
+   "from": "m7",
+   "to": "m8",
+   "link": "same_scene",
+   "carries": "the skull and its glowing spot, straight push in",
+   "score": 9
+  },
+  {
+   "at": 22.93,
+   "from": "m8",
+   "to": "m9",
+   "link": "match_shape",
+   "carries": "round gold shape in the centre, weak link from dark brain to bright coin",
+   "score": 5
+  },
+  {
+   "at": 24.79,
+   "from": "m9",
+   "to": "m10",
+   "link": "match_shape",
+   "carries": "gold coin to coins in the glass, centred",
+   "score": 7
+  },
+  {
+   "at": 28.6,
+   "from": "m10",
+   "to": "s06",
+   "link": "contrast",
+   "carries": "blurred room colours; the glasses vanish and the man pops back after 23 s away",
+   "score": 5
+  },
+  {
+   "at": 32.25,
+   "from": "s06",
+   "to": "s07",
+   "link": "same_scene",
+   "carries": "the man in the same position; the X-ray switches off in one frame",
+   "score": 6
+  },
+  {
+   "at": 33.78,
+   "from": "s07",
+   "to": "s20",
+   "link": "same_scene",
+   "carries": "same setup, but a visible double-exposure dissolve between two nearly identical shots",
+   "score": 5
+  }
+ ],
+ "one_film": {
+  "score": 7.5,
+  "by": "blind agent 1/1/2027, exported file only",
+  "note": "craft 7, visual direction 7.5"
+ }
+}
