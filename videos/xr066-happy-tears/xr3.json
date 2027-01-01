@@ -597,28 +597,28 @@
  "opening_test": {
   "candidates": [
    {
-    "frame0": "actual: mother and daughter hugging under heart balloons, faces mostly hidden, 'Best morning of her life.'",
-    "contradiction_seen": "no tear is visible: the contradiction is only in the words",
-    "score": 5.5
+    "frame0": "laughing balloon floods the bedroom with tears, real hug",
+    "contradiction_seen": "it laughs and cries waterfalls while two people hug in a flooded room",
+    "score": 7.5
    },
    {
-    "frame0": "the mother laughing alone at breakfast",
+    "frame0": "plain hug under heart balloons",
     "contradiction_seen": "none",
-    "score": 5
+    "score": 3.5
    },
    {
-    "frame0": "close warm hug, daughter's face in her shoulder, hearts floating",
-    "contradiction_seen": "none, closest to teary",
-    "score": 6
+    "frame0": "X-ray of the smiling face",
+    "contradiction_seen": "a smiling skull with glowing threads",
+    "score": 7
    }
   ],
   "chosen": 0,
   "strongest_later_shot": {
-   "shot": "s05: the scan line turns her smile into an X-ray with the tear glands lighting",
+   "shot": "the scan turns her laugh into an X-ray (9.0 s)",
    "score": 7.5
   },
-  "scored_by": "independent reviewer agent 25/12/2026 23:45",
-  "why": "FAILS: nobody is seen crying in this footage series; an opening needs a real tear on a happy face"
+  "scored_by": "independent reviewer agent 1/1/2027 15:30",
+  "why": "best of the three by far, still under 9: the balloon looks drawn next to real people"
  },
  "lines_moved": true
 }

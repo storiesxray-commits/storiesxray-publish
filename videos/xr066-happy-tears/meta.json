@@ -10,8 +10,8 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "NOT PASSED 25/12/2026 23:50 (round 4). Mix fixed: plain bank 24.7 %, ours 56.4 %, first shot 2.5 s, dynamics PASS, director PASS. Independent review 7.5 (FAIL), opening 5.5 < later X-ray 7.5, one film 6.5, blind viewer tells the topic 9 but s03 3, s07 2, s06/s08/s12 4. ROOT CAUSE: no one is ever seen crying; this Coverr series has no visible tears, so 'why is she crying?' lives only in the caption. Next: (1) find a real happy-crying face (ideally the same mother, else rewrite the first line to what is seen, e.g. 'Best morning of her life. So why are her eyes wet?' only if wet eyes are visible); (2) s03 must show the daughter decorating (her real take with hearts falling from her hands into our bed) not an empty night bed; (3) caption 'eye.' crosses the 19.55 cut; mint keywords on the white bed are low contrast (41.5 GO); (4) match light between real room and our bed. See PRODUCTION.md.",
- "title": "Best morning of her life. So why is she crying?",
+ "hold_reason": "WAITING FOR THE OWNER 1/1/2027. Two independent reviewers: first 3 s 7 (min 9), want to keep watching 6 (min 8), after the end 7 (min 8.5), one film 7.5 (min 8.5), craft 7.25 (min 8), opening 7.5 (min 9); topic understood 9. Weak: tennis figures, 29 s without the woman, still stretch 51.8-56.4. Their two real defects (stray frame 13.95, caption jump 46.25) are fixed in this file. Audio not heard.",
+ "title": "best morning of her life. so why is she crying?",
  "thumb_time": 0.35,
  "experiment": {
   "engine": "hyperframes",
@@ -102,7 +102,7 @@
   "yale"
  ],
  "writing": {
-  "title_form": "pregunta",
+  "title_form": "minúscula",
   "desc_form": "(b) el experimento primero",
   "desc_len": "corta",
   "pinned_type": "opinión"
@@ -119,7 +119,7 @@
   "score_detail": {
    "novelty": 4
   },
-  "craft_score": 7.5
+  "craft_score": 7.25
  },
  "everyday": {
   "concept": "Happy tears may carry a different message from a happy shout: pause instead of go (Aragón & Bargh 2017); whether a little sadness hides inside is still debated.",

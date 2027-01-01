@@ -15,7 +15,7 @@ def capim(t,_c=capim):
     if i is None or t-CH[i][-1][1]>1.5: return None
     L=CH[i][-1][1]
     if 4.0<t<4.205 and c_first(i)>4.1 or 13.8<t<13.935 and c_first(i)>13.9: return None   # and never starts before it
-    for cut in (4.205,7.06,13.935,19.40,48.30):
+    for cut in (4.205,7.06,13.93,19.40,46.25,48.30):
         if t>=cut>L: return None                                    # a caption ends with its shot
     return CAPT(i,t)
 def c_first(i): return CH[i][0][1]
@@ -49,8 +49,8 @@ def frame(i):
     t=i/FPS
     if t<4.205-E_: return sea('fA',i,i,t)
     if t<7.06-E_: return sea('fG',i,i,t)
-    if t<13.935-E_: return src(round((t+S1)*FPS))
-    if t<19.40-E_: return sea('fE',max(i,round(13.94*60)),i,t)
+    if t<13.93-E_: return src(round((t+S1)*FPS))
+    if t<19.40-E_: return sea('fE',i,i,t)
     if t<48.30-E_: return bed(round((t+S2)*FPS),i,t)
     if t<51.75-E_: return sea('fD2',i,i,t)
     if t<54.20-E_: return sea('fD3',i,i,t)
