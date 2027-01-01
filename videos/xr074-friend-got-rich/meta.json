@@ -1,155 +1,146 @@
 {
- "render_style": "hyperframes",
- "language": "en-US",
- "category": "Education",
- "made_for_kids": false,
- "altered_or_synthetic_realistic": false,
- "publish_timezone": "America/New_York",
- "platforms": [
-  "youtube"
- ],
- "series": "X-Ray Everyday",
- "status": "hold",
- "hold_reason": "Film complete (26/12/2026, second cut after the owner's note: the money and clue sections became 16 different shots). Missing: small caption fix at 76.1 s (it touches the HIM card), longest stretch without a new visual event 5.3 s (limit 4), opening test, treatment/xr3/joins/story files, independent review, full qa.py.",
- "title": "You're happy for your friend. Just not THAT happy.",
- "thumb_time": 1.6,
- "experiment": {
-  "engine": "hyperframes",
-  "engine_note": "Own ray tracer (engine/glasses): two wine glasses joined by a tube, scanners, coins and clue cards on the table of one real man (Coverr); head X-ray from engine/head",
-  "universe": "X-Ray Everyday",
-  "format": "lab",
-  "topic_type": "social-comparison",
-  "duration_bucket": "long",
-  "duration_s": 96.35,
-  "x01": "none",
-  "hook_type": "good_news_that_drains_you",
-  "technique": "communicating glasses: his level and yours share one hidden tube",
-  "loop": true,
-  "cta": "none",
-  "voice": "xr11",
-  "tone": "mystery",
-  "voices": [
-   "xr11"
+  "render_style": "hyperframes",
+  "language": "en-US",
+  "category": "Education",
+  "made_for_kids": false,
+  "altered_or_synthetic_realistic": false,
+  "publish_timezone": "America/New_York",
+  "platforms": [
+    "youtube"
   ],
-  "multi_voice": false,
-  "voice_note": "One voice: the story is told to you, a second person would only repeat it. Long pauses of the take shortened, speed untouched.",
-  "voice_tempo": 1.0,
-  "opening": "coins_fall_in_his_glass_while_yours_sinks",
-  "ending": "two_full_glasses_ring",
-  "brand_line": "This is Stories X-Ray, where we look under the smile.",
-  "brand_line_family": "mystery",
-  "brand_position": "mid",
-  "caption_look": {
-   "line": "rise",
-   "key": "sweep",
-   "key2": "pop",
-   "big": "grow",
-   "num": "drop",
-   "exit": "fade"
-  },
-  "footage": true,
-  "subject": "social",
-  "why_this_form": "A feeling of losing something nobody took is hard to film, but two glasses with one hidden tube show it in a second."
- },
- "description": "Your friend gets the job, the house, the money. You mean it when you say congratulations. So what is that small drop in your stomach?\n\nIn one experiment, two men in side-by-side scanners guessed how many dots were on a screen. When both were right but one was paid €60 and the other €120, activity in a reward area of the lower-paid man's brain went down, even though he had just won money. Only men took part.\n\nIn a word game from 1980, players helped their friends more than strangers, until they were told the game measured a real skill. Then friends got the harder clues.\n\nIt isn't a law about everybody: another study found people more competitive with a stranger than with friends. The words on our cards are an example, not the ones used in the lab. We ray-traced the glasses, the scanners and the X-ray for this film; the man at the table is from Coverr.\n\nSources:\nhttps://pubmed.ncbi.nlm.nih.gov/18033886/\nhttps://www.sciencedaily.com/releases/2007/11/071122151205.htm\nhttps://doi.org/10.1016/0022-1031(80)90060-8\nhttps://www.smgarcia.org/uploads/1/4/6/1/146160486/rankings__standards__and_competition.pdf\nhttps://septentrio.uit.no/index.php/WPEcon/article/download/5776/5563\n\n#friendship #envy #psychology #brain",
- "tags": [
-  "jealous of my friend's success",
-  "envy",
-  "social comparison",
-  "friend got rich",
-  "self-evaluation maintenance",
-  "ventral striatum",
-  "psychology of envy",
-  "friendship",
-  "X-Ray Everyday"
- ],
- "pinned_comment": "Whose good news was the hardest to be happy about: a friend, a sibling or a coworker?",
- "caption_instagram": "The hardest \"congratulations!\" is never for a stranger. 🥂\n\nFinish the sentence: \"I was happy for them, but...\"\n\n#friendship #psychology #brainfacts",
- "human_angle": "Turns a feeling people hide into one object: two glasses with a tube nobody sees. And it flips the usual lesson: the sting points at what you want, not at what is wrong with you.",
- "promise_check": "0:00 the friend got rich and your glass sinks; 0:17 the two glasses are compared; 0:31 the reward area goes down; 0:58 harder clues for the friend; 1:16 when it turns into pride.",
- "sources": [
-  {
-   "title": "Fliessbach et al. (2007), Science: pay compared with a partner changes activity in the ventral striatum; 38 men tested in pairs",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/18033886/"
-  },
-  {
-   "title": "University of Bonn via ScienceDaily (2007): right answer, €60 against €120",
-   "url": "https://www.sciencedaily.com/releases/2007/11/071122151205.htm"
-  },
-  {
-   "title": "Tesser & Smith (1980), J. Experimental Social Psychology: you don't always help the one you like",
-   "url": "https://doi.org/10.1016/0022-1031(80)90060-8"
-  },
-  {
-   "title": "Garcia et al. (2006): describes the harder clues given to acquainted partners",
-   "url": "https://www.smgarcia.org/uploads/1/4/6/1/146160486/rankings__standards__and_competition.pdf"
-  },
-  {
-   "title": "University of Tromsø working paper: more positional with an anonymous person than with friends",
-   "url": "https://septentrio.uit.no/index.php/WPEcon/article/download/5776/5563"
-  }
- ],
- "sensitive_review": "Envy as an ordinary feeling: no diagnosis, no money advice. The actor is never said to be envious; the voice talks to the viewer.",
- "thumbnail": {
-  "time": 1.6,
-  "zoom": 1.0,
-  "focus": [
-   0.5,
-   0.5
-  ],
-  "protect": [
-   150,
-   100,
-   930,
-   1040
-  ],
-  "circle": false,
-  "rays": false,
-  "badge": false,
-  "glow": false,
-  "font": "anton",
-  "tilt": 0,
-  "text_y": 1075,
-  "band": 0,
-  "lines": [
-   {
-    "text": "HAPPY"
-   },
-   {
-    "text": "FOR HIM?"
-   }
-  ],
-  "saturation": 1.08,
-  "contrast": 1.05,
-  "variants": [
-   {},
-   {
-    "lines": [
-     {
-      "text": "SMILE."
-     },
-     {
-      "text": "HE WON."
-     }
-    ]
-   },
-   {
-    "lines": [
-     {
-      "text": "HAPPY FOR HIM?"
-     }
+  "series": "X-Ray Everyday",
+  "status": "hold",
+  "hold_reason": "v3 (39 s) done 1/1/2027, waiting for the owner's yes. Missing: treatment/xr3/joins/story records, blind viewer on this exact file.",
+  "title": "You're happy for your friend. Just not THAT happy.",
+  "thumb_time": 1.6,
+  "experiment": {
+    "engine": "hyperframes",
+    "engine_note": "Own ray tracer (engine/glasses): two wine glasses joined by a tube, scanners, coins and clue cards on the table of one real man (Coverr); head X-ray from engine/head",
+    "universe": "X-Ray Everyday",
+    "format": "lab",
+    "topic_type": "social-comparison",
+    "duration_bucket": "long",
+    "duration_s": 38.7,
+    "x01": "none",
+    "hook_type": "good_news_that_drains_you",
+    "technique": "communicating glasses: his level and yours share one hidden tube",
+    "loop": true,
+    "cta": "none",
+    "voice": "xr11",
+    "tone": "mystery",
+    "voices": [
+      "xr11"
     ],
-    "text_y": 1330
-   }
-  ],
-  "pick": 2
- },
- "brand": {
-  "x01": "none",
-  "narrator": "xr11",
-  "voices": {
-   "narrator": "xr11"
+    "multi_voice": false,
+    "voice_note": "One voice: the story is told to you, a second person would only repeat it. Long pauses of the take shortened, speed untouched.",
+    "voice_tempo": 1.0,
+    "opening": "coins_fall_in_his_glass_yours_sinks_then_nobody_took_a_drop",
+    "ending": "two_full_glasses_ring",
+    "brand_line": "none",
+    "brand_line_family": "mystery",
+    "brand_position": "none",
+    "caption_look": {
+      "line": "rise",
+      "key": "sweep",
+      "key2": "pop",
+      "big": "grow",
+      "num": "drop",
+      "exit": "fade"
+    },
+    "footage": true,
+    "subject": "social",
+    "why_this_form": "A feeling of losing something nobody took is hard to film, but two glasses with one hidden tube show it in a second.",
+    "cut": "v3 1/1/2027: 96 s -> 39 s; question asked by 5 s",
+    "brand_note": "1/1/2027: two blind viewers in a row would leave at the logo; it cut the last line in two"
   },
-  "palette": "oak, white wine gold, paper cards, cool window light"
- }
+  "description": "Your friend gets the job, the house, the money. You mean it when you say congratulations. So what is that small drop in your stomach?\n\nIn one experiment, two men in side-by-side scanners guessed how many dots were on a screen. When both were right but one was paid €60 and the other €120, activity in a reward area of the lower-paid man's brain went down, even though he had just won money. Only men took part.\n\nIt was a lab game about money, not about friendship. The best friend part is our way of picturing it, not what they measured. We ray-traced the glasses, the scanners and the X-ray for this film; the man at the table is from Coverr.\n\nSources:\nhttps://pubmed.ncbi.nlm.nih.gov/18033886/\nhttps://www.sciencedaily.com/releases/2007/11/071122151205.htm\n\n#friendship #envy #psychology #brain",
+  "tags": [
+    "jealous of my friend's success",
+    "envy",
+    "social comparison",
+    "friend got rich",
+    "self-evaluation maintenance",
+    "ventral striatum",
+    "psychology of envy",
+    "friendship",
+    "X-Ray Everyday"
+  ],
+  "pinned_comment": "Whose good news was the hardest to be happy about: a friend, a sibling or a coworker?",
+  "caption_instagram": "The hardest \"congratulations!\" is never for a stranger. 🥂\n\nFinish the sentence: \"I was happy for them, but...\"\n\n#friendship #psychology #brainfacts",
+  "human_angle": "Turns a feeling people hide into one object: two glasses with a tube nobody sees. And it flips the usual lesson: the sting points at what you want, not at what is wrong with you.",
+  "promise_check": "0:00 the friend got rich and your glass sinks; 0:05 the question; 0:20 the reward area goes down; 0:30 the answer: the brain compares the two.",
+  "sources": [
+    {
+      "title": "Fliessbach et al. (2007), Science: pay compared with a partner changes activity in the ventral striatum; 38 men tested in pairs",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18033886/"
+    },
+    {
+      "title": "University of Bonn via ScienceDaily (2007): right answer, €60 against €120",
+      "url": "https://www.sciencedaily.com/releases/2007/11/071122151205.htm"
+    }
+  ],
+  "sensitive_review": "Envy as an ordinary feeling: no diagnosis, no money advice. The actor is never said to be envious; the voice talks to the viewer.",
+  "thumbnail": {
+    "time": 1.6,
+    "zoom": 1.0,
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "protect": [
+      150,
+      100,
+      930,
+      1040
+    ],
+    "circle": false,
+    "rays": false,
+    "badge": false,
+    "glow": false,
+    "font": "anton",
+    "tilt": 0,
+    "text_y": 1075,
+    "band": 0,
+    "lines": [
+      {
+        "text": "HAPPY"
+      },
+      {
+        "text": "FOR HIM?"
+      }
+    ],
+    "saturation": 1.08,
+    "contrast": 1.05,
+    "variants": [
+      {},
+      {
+        "lines": [
+          {
+            "text": "SMILE."
+          },
+          {
+            "text": "HE WON."
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "text": "HAPPY FOR HIM?"
+          }
+        ],
+        "text_y": 1330
+      }
+    ],
+    "pick": 2
+  },
+  "brand": {
+    "x01": "none",
+    "narrator": "xr11",
+    "voices": {
+      "narrator": "xr11"
+    },
+    "palette": "oak, white wine gold, paper cards, cool window light"
+  },
+  "brand_sting": false
 }

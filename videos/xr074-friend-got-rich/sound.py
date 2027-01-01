@@ -1,5 +1,14 @@
+# v3 (1/1/2027): every cue below keeps its time in the 96 s film; recut.py says where that moment went (or that it is gone)
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location("recut", f"{ROOT}/videos/{VID}/recut.py"); _rc = _iu.module_from_spec(_sp); _sp.loader.exec_module(_rc); _put = put
+def put(x, t0, g=1.0, pan=0.0):
+    m = _rc.remap(t0)
+    if m is None: return
+    n = int(SR*(m[1]+.25-m[0])); x = np.array(x[:n]); k = min(len(x), int(.25*SR))
+    if len(x) == n: x[-k:] *= np.linspace(1, 0, k)
+    _put(x, m[0], g, pan)
 # xr074 "One Toast": glass, wine and coins are the only percussion; his glass sings high, yours sings low, and at the end they ring together.
-MUSIC.update(tension_start=8.0, tension_len=40.0, resolve=76.13, dip=34.249, dip_w=.8, gain=1.05, sfx_duck=1.0, sting_gain=.6,
+MUSIC.update(tension_start=3.0, tension_len=30.0, resolve=_rc.remap(91.08)[0], dip=_rc.remap(35.3)[0], dip_w=.8, gain=2.0, sfx_duck=1.0, sting_gain=.6,
     motif=dict(start=0.0, bpm=72, minor=[440.0, 523.25, 659.25, 523.25, 392.0, 493.88, 587.33, 493.88], major=[440.0, 554.37, 659.25, 830.61, 493.88, 587.33, 739.99, 880.0], gain=.19))
 def ring(f, d=2.2, k=2.0): t = t_(d); return (np.sin(2*np.pi*f*t) + .42*np.sin(2*np.pi*f*2.32*t)*np.exp(-t*3) + .22*np.sin(2*np.pi*f*4.25*t)*np.exp(-t*7))*np.exp(-t*k)*np.minimum(1, t/.002)
 def coin(f=4200.): t = t_(.5); return (np.sin(2*np.pi*f*t) + .7*np.sin(2*np.pi*f*1.47*t) + .4*np.sin(2*np.pi*f*2.09*t))*np.exp(-t*13)

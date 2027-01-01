@@ -2,6 +2,15 @@
 
 Fuente automática (desde 16/11/2026): escenario de Make XR-06-YT-ANALYTICS-REPORT (7068368) → data store 202381, `global.bridge_last` (YouTube Analytics API, solo lectura, conexión 12381578). Retención inicial ≈ `engagedViews / views` (equivalente a "Stayed to watch"); también `averageViewPercentage`. La tarea semanal de los lunes la carga acá. YouTube Analytics tarda 1–3 días en tener datos.
 
+## Formato nuevo, primeros datos — 1/1/2027 (XR-06)
+Retención inicial = engagedViews / views (no es igual al "vistos contra deslizados" de Studio).
+| Video | Duración | Vistas | Retención inicial | % visto | Segundos vistos | Compartidos |
+|---|---|---|---|---|---|---|
+| xr064 padres | 58 s | 499 | 52,3 % | 44,4 % | 25 | 0 |
+| xr063 visto | 85 s | 90 | 64,4 % | 45,2 % | 38 | 0 |
+| xr073 años | 82 s | sin datos todavía | | | | |
+Lectura (muestra chica): el % visto es el más bajo del canal (los Shorts de 15 a 27 s daban 85 a 97 %) y las vistas quedaron por debajo del techo anterior de ~1.000 a 1.500. Dos hipótesis a probar: largo de más y apertura que pide descifrar. Prueba: xr074 en 39 s con la pregunta antes de 5,5 s (regla del 1/1/2027). Dos espectadores a ciegas sobre cortes anteriores de xr074 (50 y 46 s): se entiende 8 y 8, ganas de seguir 6,5 y 6, primeros 3 s 7 y 6; el corte de 39 s aplica lo que pidieron y todavía no fue juzgado.
+
 ## Línea base (antes del cambio, datos del 16/11/2026)
 | Video | Apertura | Voz | Stayed to watch | Vistas a 48 h |
 |---|---|---|---|---|

@@ -16,6 +16,24 @@ ROLES = {"opens_question", "shows_cause", "shows_proof", "shows_consequence", "a
 OPENING = ("picture", "first_words", "music", "effect", "together", "next_2_seconds")
 # owner 26/12/2026 09:06, 09:11 and 09:12: understood to the extreme and "no pueda creer lo espectacular... lo que aprendió, lo que vio"; "los primeros 3 segundos... de no creer"; bank takes searched on every site we can use and that do not look like bank takes
 WOW_DONE, TAKES_FROM, MIN_FIRST3, MIN_AFTER, MIN_SITES, MIN_CANDIDATES = {65, 67, 73}, 74, 9, 8.5, 4, 8   # 65, 67, 73: judged or scheduled before the rule
+# owner 1/1/2027: "que se entienda más los primeros 5 segundos pero que dé muchas ganas de seguir viendo", with retention targets for 30-50 s Shorts
+MAX_UNDERSTOOD_AT, MIN_CLEAR, MIN_WANT, MAX_LEN, FIVE_DONE = 3.0, 8, 8, 50, {65, 67, 73, 75}
+def five(v, d, mp4):
+    """the first 5 seconds are understood AND leave a question; 30-50 s unless meta.json -> experiment.long_reason says why"""
+    if num(v) < FROM or num(v) in FIVE_DONE: return []
+    e = []; f = d.get("first_5s") or {}
+    for k in ("at_1s", "at_3s", "at_5s"):
+        if len(str(f.get(k) or "")) < 10: e.append(f"first_5s_{k}_missing")
+    u = f.get("understood_at")
+    if not isinstance(u, (int, float)) or u > MAX_UNDERSTOOD_AT: e.append(f"first_5s_topic_clear_at:{u}(max {MAX_UNDERSTOOD_AT:.0f} s)")
+    if len(str(f.get("question_in_my_head") or "")) < 12: e.append("first_5s_leaves_no_question")
+    for k, n in (("score_understood", MIN_CLEAR), ("score_want_to_keep_watching", MIN_WANT)):
+        if not isinstance(f.get(k), (int, float)) or f[k] < n: e.append(f"first_5s_{k}:{f.get(k)}(min {n})")
+    if os.path.exists(mp4):
+        import subprocess
+        t = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4], capture_output=True, text=True).stdout or 0)
+        if t > MAX_LEN + .5 and len(str(((load(v, "meta.json") or {}).get("experiment") or {}).get("long_reason") or "")) < 20: e.append(f"too_long:{t:.0f}s(max {MAX_LEN}; or experiment.long_reason)")
+    return e
 def wow_applies(v): return num(v) >= FROM and num(v) not in WOW_DONE
 def takes(v, d):
     """how every bank take was found: treatment.json -> takes_search {shot id: {sites, candidates: [{page, why_not}], chosen, connects, not_stock}}"""
@@ -108,6 +126,7 @@ def film(v, mp4=None):
     if not isinstance(t, (int, float)) or t < MIN_TELL: e.append(f"topic_not_understood:{t}(min {MIN_TELL}; scored by comparing told_back with the script)")
     if d.get("got_lost_at"): e.append(f"viewer_got_lost_at:{d['got_lost_at']}")
     if wow_applies(v): e += wow(d)
+    e += five(v, d, mp4)
     J = {j.get("id"): j for j in d.get("shots") or []}
     want = [s["id"] for s in (load(v, "treatment.json") or {}).get("shots") or []]
     if not want: e.append("story_shots_missing")
@@ -127,6 +146,8 @@ Return only JSON:
  shots          for each time range in {RANGES}: id, sees (what is on screen), explains 0-10 (does the picture SHOW what its caption says, or just decorate it?),
                 belongs true/false (does it follow from the shot before, in the same story and world?)
  first_3s       sees, never_seen_because (what in it is impossible, surreal or never seen; empty if it is an ordinary shot), score 0-10 (10 = your thumb stops for sure; an ordinary person, phone, door or street, however pretty, gets at most 6)
+ first_5s       at_1s, at_3s, at_5s (what you understand seeing ONLY up to that second), understood_at (the second when the topic became clear, or null), question_in_my_head (the exact question you want answered at 5 s; empty if none),
+                score_understood 0-10, score_want_to_keep_watching 0-10, change (the one change that would help most)
  after_the_end  learned (the one new thing you know now, one sentence), knew_it_before true/false, would_tell_a_friend (the exact words you would say), image_that_stays (the one picture you will remember),
                 score 0-10 (10 = you cannot believe how good it was and you send it to somebody now)
  looks_like_stock  list of seconds where a shot looks like it comes from a footage bank: posed actor, generic smile, empty beauty shot, light or lens unlike its neighbours ([] if none)
@@ -140,6 +161,6 @@ if __name__ == "__main__":
     elif c == "template":
         p = f"{ROOT}/videos/{v}/story.json"
         if os.path.exists(p): sys.exit("exists")
-        json.dump({"sha256": sha(f"{ROOT}/out/{v}/{v}.mp4"), "viewer": "", "told_back": "", "tells_the_topic": None, "got_lost_at": [], "would_swipe_at": None, "first_3s": {"sees": "", "never_seen_because": "", "score": None}, "after_the_end": {"learned": "", "knew_it_before": None, "would_tell_a_friend": "", "image_that_stays": "", "score": None}, "looks_like_stock": None, "shots": [{"id": s["id"], "sees": "", "explains": None, "belongs": None} for s in S]}, open(p, "w"), indent=1); print(p)
+        json.dump({"sha256": sha(f"{ROOT}/out/{v}/{v}.mp4"), "viewer": "", "told_back": "", "tells_the_topic": None, "got_lost_at": [], "would_swipe_at": None, "first_3s": {"sees": "", "never_seen_because": "", "score": None}, "first_5s": {"at_1s": "", "at_3s": "", "at_5s": "", "understood_at": None, "question_in_my_head": "", "score_understood": None, "score_want_to_keep_watching": None, "change": ""}, "after_the_end": {"learned": "", "knew_it_before": None, "would_tell_a_friend": "", "image_that_stays": "", "score": None}, "looks_like_stock": None, "shots": [{"id": s["id"], "sees": "", "explains": None, "belongs": None} for s in S]}, open(p, "w"), indent=1); print(p)
     elif c in ("plan", "film"): e = (plan if c == "plan" else film)(v); print("\n".join(e) if e else "PASS"); sys.exit(2 if e else 0)
     else: sys.exit(__doc__)
