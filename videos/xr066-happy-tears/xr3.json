@@ -3,11 +3,11 @@
  "idea_id": "H27",
  "topic": "Happy tears",
  "central_question": "If she is so happy, why is she crying?",
- "duration_estimated_s": 68,
- "duration_real_s": 67.86,
+ "duration_estimated_s": 59,
+ "duration_real_s": 58.83,
  "hook_lab": {
   "chosen": "Best morning of her life. So why is she crying?",
-  "why": "Said over her real face laughing and crying under heart balloons: the words and the face disagree in frame 0, and the pause lands exactly on 'crying'.",
+  "why": "Said over a laughing face that floods the room with tears: words and picture state the contradiction in frame 0, and the flood stops on the question.",
   "hooks": [
    {
     "text": "You're crying. You're not sad. Explain.",
@@ -92,28 +92,28 @@
   ]
  },
  "first_frame": {
-  "visual": "her real face under red heart balloons, eyes covered by her daughter's hands, laughing with wet eyes, hand to her face",
+  "visual": "mother and daughter hug and laugh on a bed while a balloon with a laughing face pours two waterfalls of tears and floods the room",
   "verbal": "'Best morning of her life.' readable from frame 0",
-  "audio": "sheets, her breath and two soft piano notes",
-  "emotional": "warmth with a catch: she is overwhelmed",
-  "cognitive": "best morning, so why does it look like crying?",
-  "motion": "slow push in while her hand goes to her face"
+  "audio": "heavy water landing in the room, two soft piano notes",
+  "emotional": "warm and absurd at once",
+  "cognitive": "it is laughing, so why is it crying that much?",
+  "motion": "water pouring, the hug moving, slow pull back"
  },
  "windows": {
-  "0-0.3": "her laughing-crying face under heart balloons fills the screen",
-  "0.3-1": "'Best morning of her life' over a face that looks like crying",
-  "1-2": "hand to her face, the push in gets closer",
-  "2-3": "'So why is she crying?': the picture pauses on her, colour drains, tape-stop",
-  "3-5": "the morning rewinds into the dark: the night before, hearts start to fall on her bed",
-  "first_reward_s": 4.6
+  "0-0.3": "a laughing balloon pours waterfalls in a real bedroom",
+  "0.3-1": "'Best morning of her life' over a flooded room",
+  "1-2": "they hug and laugh, the water keeps falling",
+  "2-3": "'So why is she crying?': the whole flood freezes",
+  "3-5": "the water runs back into the eyes; 'I'm fine! I'm just happy!'",
+  "first_reward_s": 4.25
  },
  "loops": [
   {
    "id": "L0",
    "type": "macro",
    "question": "If she is happy, why is she crying?",
-   "open_s": 1.8,
-   "close_s": 62.84,
+   "open_s": 1.83,
+   "close_s": 53.69,
    "promise": "So why is she crying?",
    "reward": "maybe happy tears say pause, let me stay here; not I'm sad"
   },
@@ -121,8 +121,8 @@
    "id": "L1",
    "type": "micro",
    "question": "Which photo will people pick when he wanted to GO?",
-   "open_s": 37.55,
-   "close_s": 45.5,
+   "open_s": 28.4,
+   "close_s": 36.35,
    "promise": "Which photo is it?",
    "reward": "93% the roar"
   },
@@ -130,25 +130,25 @@
    "id": "L2",
    "type": "micro",
    "question": "And when he wanted to pause?",
-   "open_s": 45.95,
-   "close_s": 54.73,
+   "open_s": 36.8,
+   "close_s": 45.6,
    "promise": "he wanted to pause. To stop, and be still.",
    "reward": "91% the sad face"
   },
   {
    "id": "L3",
    "type": "visual",
-   "question": "What are the paper hearts falling on her bed for?",
-   "open_s": 4.6,
-   "close_s": 45.5,
-   "promise": "hearts land on the bed in the night",
-   "reward": "they are the voters of the experiment"
+   "question": "How can a laughing face cry like that?",
+   "open_s": 0,
+   "close_s": 53.69,
+   "promise": "the laughing balloon floods the room",
+   "reward": "on 'pause?' its tears stop in the air"
   }
  ],
  "claims": [
   {
    "id": "C1",
-   "line": 3,
+   "line": 2,
    "claim": "Happy tears and sad tears come from the same place: the lacrimal gland, above and outside each eye.",
    "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK532914/",
    "evidence": "StatPearls: the lacrimal gland sits in the upper outer orbit and produces the aqueous tears, including emotional (reflex and psychic) tears",
@@ -163,8 +163,8 @@
   {
    "id": "C2",
    "line": [
-    6,
-    7
+    4,
+    5
    ],
    "claim": "Researchers showed two photos of the same tennis player taken right after big wins: one with an aggressive, roaring face, one with a sad-looking face.",
    "source_url": "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf",
@@ -180,8 +180,8 @@
   {
    "id": "C3",
    "line": [
-    8,
-    9
+    6,
+    7
    ],
    "claim": "People told the player just wanted to GO: 93 percent picked the roar.",
    "source_url": "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf",
@@ -197,8 +197,8 @@
   {
    "id": "C4",
    "line": [
-    10,
-    11
+    8,
+    9
    ],
    "claim": "People told he wanted to pause, to stop and be still: 91 percent picked the sad face.",
    "source_url": "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf",
@@ -214,8 +214,8 @@
   {
    "id": "C5",
    "line": [
-    13,
-    14
+    11,
+    12
    ],
    "claim": "Maybe happy tears are saying pause, let me stay here, not I'm sad.",
    "source_url": "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf",
@@ -232,74 +232,41 @@
  "seconds": [
   {
    "t0": 0.0,
-   "t1": 2.5,
-   "sees": "Mom in bed under heart balloons, eyes covered by her daughter, laughing and crying at once, hand to her face; slow push in.",
+   "t1": 2.6,
+   "sees": "Mother and daughter hug and laugh on the bed while a balloon with a drawn laughing face pours two waterfalls of tears and floods their bedroom.",
    "hears": "Best morning of her life. So why is",
-   "understands": "Frame 0: the contradiction itself, before any word.",
+   "understands": "Frame 0: a laughing face that floods the room is the contradiction itself.",
    "new_info": "Best morning of her life. So why is she crying?",
    "emotion": "opens_question",
    "open_question": "",
-   "exit_risk": "medium: real take, kept short"
+   "exit_risk": "low"
   },
   {
-   "t0": 2.5,
-   "t1": 4.25,
-   "sees": "Our pause sign stops her mid-laugh, the colour drains except the red; then the whole morning rewinds in a blur.",
-   "hears": "she crying? Her",
-   "understands": "The question needs an answer from before this morning, so we pause and go back.",
+   "t0": 2.6,
+   "t1": 4.205,
+   "sees": "The flood freezes, colour drains; then the water runs backwards, up into the eyes of the balloon.",
+   "hears": "she crying?",
+   "understands": "The question needs a stop; then the tears are taken back, as people do.",
    "new_info": "...crying?",
    "emotion": "opens_question",
    "open_question": "",
    "exit_risk": "low"
   },
   {
-   "t0": 4.25,
-   "t1": 6.99,
-   "sees": "Our ray-traced bed at night in blue moonlight; paper hearts flutter down one by one and settle on the sheets; then sunlight sweeps in through the window and the",
-   "hears": "daughter decorated the room while she slept.",
-   "understands": "The rewind took us to the night; this is what happened while she slept, told with the hearts we will need later.",
-   "new_info": "Her daughter decorated the room while she slept. Then, breakfast in bed.",
-   "emotion": "shows_cause",
-   "open_question": "",
-   "exit_risk": "low"
-  },
-  {
-   "t0": 6.99,
-   "t1": 9.72,
-   "sees": "Our ray-traced bed at night in blue moonlight; paper hearts flutter down one by one and settle on the sheets; then sunlight sweeps in through the window and the",
-   "hears": "Then, breakfast in bed.",
-   "understands": "The rewind took us to the night; this is what happened while she slept, told with the hearts we will need later.",
-   "new_info": "Her daughter decorated the room while she slept. Then, breakfast in bed.",
-   "emotion": "shows_cause",
-   "open_question": "",
-   "exit_risk": "low"
-  },
-  {
-   "t0": 9.72,
-   "t1": 11.34,
+   "t0": 4.21,
+   "t1": 7.335,
    "sees": "Mom in the morning light, laughing, reaching for the tray: I am fine, I am just happy.",
-   "hears": "I'm fine! I'm just...",
-   "understands": "After the morning comes in, the person herself answers the question.",
+   "hears": "I'm fine! I'm just... happy! She",
+   "understands": "The tears just went back in, so she can say it: I am fine.",
    "new_info": "I'm fine! I'm just... happy!",
    "emotion": "feeling",
    "open_question": "",
    "exit_risk": "medium: real take, kept short"
   },
   {
-   "t0": 11.34,
-   "t1": 12.95,
-   "sees": "Mom in the morning light, laughing, reaching for the tray: I am fine, I am just happy.",
-   "hears": "happy! She",
-   "understands": "After the morning comes in, the person herself answers the question.",
-   "new_info": "I'm fine! I'm just... happy!",
-   "emotion": "feeling",
-   "open_question": "",
-   "exit_risk": "medium: real take, kept short"
-  },
-  {
-   "t0": 12.95,
-   "t1": 15.15,
-   "sees": "The mint line X-rays her real smiling face: skull, eye, and the tiny tear gland above and outside each eye; two wires (gold for joy, blue for sadness) reach the",
+   "t0": 7.33,
+   "t1": 9.54,
+   "sees": "The mint line X-rays her real smiling face: skull, eye, and the tiny tear gland above and outside each eye; two wires (gold for joy, blue for sadness) reach the same gland and drops slide over the eye",
    "hears": "is. Happy tears and sad",
    "understands": "She says she is happy; we look inside to prove the tears come from the same place either way.",
    "new_info": "She is. Happy tears and sad tears come from the same place. A tiny gland, above each eye.",
@@ -308,9 +275,9 @@
    "exit_risk": "low"
   },
   {
-   "t0": 15.15,
-   "t1": 17.35,
-   "sees": "The mint line X-rays her real smiling face: skull, eye, and the tiny tear gland above and outside each eye; two wires (gold for joy, blue for sadness) reach the",
+   "t0": 9.54,
+   "t1": 11.73,
+   "sees": "The mint line X-rays her real smiling face: skull, eye, and the tiny tear gland above and outside each eye; two wires (gold for joy, blue for sadness) reach the same gland and drops slide over the eye",
    "hears": "tears come from the same place. A",
    "understands": "She says she is happy; we look inside to prove the tears come from the same place either way.",
    "new_info": "She is. Happy tears and sad tears come from the same place. A tiny gland, above each eye.",
@@ -319,9 +286,9 @@
    "exit_risk": "low"
   },
   {
-   "t0": 17.35,
-   "t1": 19.55,
-   "sees": "The mint line X-rays her real smiling face: skull, eye, and the tiny tear gland above and outside each eye; two wires (gold for joy, blue for sadness) reach the",
+   "t0": 11.73,
+   "t1": 13.935,
+   "sees": "The mint line X-rays her real smiling face: skull, eye, and the tiny tear gland above and outside each eye; two wires (gold for joy, blue for sadness) reach the same gland and drops slide over the eye",
    "hears": "tiny gland, above each eye.",
    "understands": "She says she is happy; we look inside to prove the tears come from the same place either way.",
    "new_info": "She is. Happy tears and sad tears come from the same place. A tiny gland, above each eye.",
@@ -330,74 +297,52 @@
    "exit_risk": "low"
   },
   {
-   "t0": 19.55,
-   "t1": 21.75,
-   "sees": "Her daughter holds up the Happy Mother's Day poster covered in red paper hearts.",
-   "hears": "Okay. But why would",
-   "understands": "Same place, new question: if it is joy, why the tears.",
-   "new_info": "Okay. But why would JOY make me cry?",
+   "t0": 13.94,
+   "t1": 16.67,
+   "sees": "Close on the laughing balloon and its waterfalls; the camera pulls back, falls with the water and dives in, to a red paper heart.",
+   "hears": "Okay. But why would JOY",
+   "understands": "We saw where tears come from, not why joy turns them on: the laughing face that cries asks it.",
+   "new_info": "Okay. But why would JOY make me cry? Here is a clue.",
    "emotion": "opens_question",
    "open_question": "",
-   "exit_risk": "medium: real take, kept short"
+   "exit_risk": "low"
   },
   {
-   "t0": 21.75,
-   "t1": 23.95,
-   "sees": "Her daughter holds up the Happy Mother's Day poster covered in red paper hearts.",
-   "hears": "JOY make me cry?",
-   "understands": "Same place, new question: if it is joy, why the tears.",
-   "new_info": "Okay. But why would JOY make me cry?",
+   "t0": 16.67,
+   "t1": 19.4,
+   "sees": "Close on the laughing balloon and its waterfalls; the camera pulls back, falls with the water and dives in, to a red paper heart.",
+   "hears": "make me cry? Here's a clue.",
+   "understands": "We saw where tears come from, not why joy turns them on: the laughing face that cries asks it.",
+   "new_info": "Okay. But why would JOY make me cry? Here is a clue.",
    "emotion": "opens_question",
    "open_question": "",
-   "exit_risk": "medium: real take, kept short"
+   "exit_risk": "low"
   },
   {
-   "t0": 23.95,
-   "t1": 25.57,
-   "sees": "The bed, softly blurred, under the channel plate (X-RAY with the mint line).",
-   "hears": "This is Stories X-Ray.",
-   "understands": "Promise before the clue: we are going to look inside the question.",
-   "new_info": "This is Stories X-Ray. Let's look inside.",
-   "emotion": "brand",
-   "open_question": "",
-   "exit_risk": "medium: real take, kept short"
-  },
-  {
-   "t0": 25.57,
-   "t1": 27.2,
-   "sees": "The bed, softly blurred, under the channel plate (X-RAY with the mint line).",
-   "hears": "Let's look inside.",
-   "understands": "Promise before the clue: we are going to look inside the question.",
-   "new_info": "This is Stories X-Ray. Let's look inside.",
-   "emotion": "brand",
-   "open_question": "",
-   "exit_risk": "medium: real take, kept short"
-  },
-  {
-   "t0": 27.2,
-   "t1": 30.4,
+   "t0": 19.4,
+   "t1": 21.92,
    "sees": "Our bed from above in morning light: two instant photos drop onto the sheets, both the same tennis player as a silhouette.",
-   "hears": "Here's a clue. Two photos of the same tennis player,",
-   "understands": "The clue is laid on her own bed, where the question started.",
+   "hears": "Two photos of the same tennis player, right",
+   "understands": "The clue lies on her own bed, under the water we dived into.",
    "new_info": "Here's a clue. Two photos of the same tennis player, right after big wins.",
    "emotion": "shows_proof",
    "open_question": "",
    "exit_risk": "low"
   },
   {
-   "t0": 30.4,
-   "t1": 33.6,
+   "t0": 21.92,
+   "t1": 24.45,
    "sees": "Our bed from above in morning light: two instant photos drop onto the sheets, both the same tennis player as a silhouette.",
-   "hears": "right after big wins. In one, he's",
-   "understands": "The clue is laid on her own bed, where the question started.",
+   "hears": "after big wins. In one, he's",
+   "understands": "The clue lies on her own bed, under the water we dived into.",
    "new_info": "Here's a clue. Two photos of the same tennis player, right after big wins.",
    "emotion": "shows_proof",
    "open_question": "",
    "exit_risk": "low"
   },
   {
-   "t0": 33.6,
-   "t1": 35.58,
+   "t0": 24.45,
+   "t1": 26.42,
    "sees": "Close on each photo as it lifts: in one he roars, mouth wide; in the other his head hangs, he looks sad.",
    "hears": "roaring. In the other, he",
    "understands": "We need to know the two faces before people vote on them.",
@@ -407,8 +352,8 @@
    "exit_risk": "low"
   },
   {
-   "t0": 35.58,
-   "t1": 37.55,
+   "t0": 26.42,
+   "t1": 28.4,
    "sees": "Close on each photo as it lifts: in one he roars, mouth wide; in the other his head hangs, he looks sad.",
    "hears": "looks sad.",
    "understands": "We need to know the two faces before people vote on them.",
@@ -418,9 +363,9 @@
    "exit_risk": "low"
   },
   {
-   "t0": 37.55,
-   "t1": 40.35,
-   "sees": "The paper hearts of her poster fall like voters, gather into a play sign on GO, then run to the roaring photo: 68 of 73 around it, \"93%\" stitched into the sheet",
+   "t0": 28.4,
+   "t1": 31.2,
+   "sees": "The paper hearts of her poster fall like voters, gather into a play sign on GO, then run to the roaring photo: 68 of 73 around it, \"93%\" stitched into the sheet.",
    "hears": "Researchers told some people: in this moment,",
    "understands": "First half of the experiment: the \"go\" moment matches the roar, which nobody finds surprising.",
    "new_info": "Researchers told some people: in this moment, he wanted to GO. Which photo is it? 93 percent picked the roar.",
@@ -429,9 +374,9 @@
    "exit_risk": "low"
   },
   {
-   "t0": 40.35,
-   "t1": 43.15,
-   "sees": "The paper hearts of her poster fall like voters, gather into a play sign on GO, then run to the roaring photo: 68 of 73 around it, \"93%\" stitched into the sheet",
+   "t0": 31.2,
+   "t1": 34.0,
+   "sees": "The paper hearts of her poster fall like voters, gather into a play sign on GO, then run to the roaring photo: 68 of 73 around it, \"93%\" stitched into the sheet.",
    "hears": "he wanted to GO. Which photo is it?",
    "understands": "First half of the experiment: the \"go\" moment matches the roar, which nobody finds surprising.",
    "new_info": "Researchers told some people: in this moment, he wanted to GO. Which photo is it? 93 percent picked the roar.",
@@ -440,9 +385,9 @@
    "exit_risk": "low"
   },
   {
-   "t0": 43.15,
-   "t1": 45.95,
-   "sees": "The paper hearts of her poster fall like voters, gather into a play sign on GO, then run to the roaring photo: 68 of 73 around it, \"93%\" stitched into the sheet",
+   "t0": 34.0,
+   "t1": 36.8,
+   "sees": "The paper hearts of her poster fall like voters, gather into a play sign on GO, then run to the roaring photo: 68 of 73 around it, \"93%\" stitched into the sheet.",
    "hears": "93 percent picked the roar.",
    "understands": "First half of the experiment: the \"go\" moment matches the roar, which nobody finds surprising.",
    "new_info": "Researchers told some people: in this moment, he wanted to GO. Which photo is it? 93 percent picked the roar.",
@@ -451,8 +396,8 @@
    "exit_risk": "low"
   },
   {
-   "t0": 45.95,
-   "t1": 49.1,
+   "t0": 36.8,
+   "t1": 39.95,
    "sees": "New hearts form a pause sign, rise and stop in mid-air as colour drains (time stops), then land around the sad photo: 67 of 74, \"91%\" stitched next to it.",
    "hears": "They told others: in this moment, he wanted to",
    "understands": "Second half: the \"pause\" moment matches the sad face. This is the surprising answer.",
@@ -462,8 +407,8 @@
    "exit_risk": "low"
   },
   {
-   "t0": 49.1,
-   "t1": 52.25,
+   "t0": 39.95,
+   "t1": 43.1,
    "sees": "New hearts form a pause sign, rise and stop in mid-air as colour drains (time stops), then land around the sad photo: 67 of 74, \"91%\" stitched next to it.",
    "hears": "pause. To stop, and be still. 91",
    "understands": "Second half: the \"pause\" moment matches the sad face. This is the surprising answer.",
@@ -473,8 +418,8 @@
    "exit_risk": "low"
   },
   {
-   "t0": 52.25,
-   "t1": 55.4,
+   "t0": 43.1,
+   "t1": 46.25,
    "sees": "New hearts form a pause sign, rise and stop in mid-air as colour drains (time stops), then land around the sad photo: 67 of 74, \"91%\" stitched next to it.",
    "hears": "percent picked the sad face.",
    "understands": "Second half: the \"pause\" moment matches the sad face. This is the surprising answer.",
@@ -484,8 +429,8 @@
    "exit_risk": "low"
   },
   {
-   "t0": 55.4,
-   "t1": 57.08,
+   "t0": 46.25,
+   "t1": 48.3,
    "sees": "Mom in bed sipping coffee, thinking it over.",
    "hears": "So the sad face means...",
    "understands": "The answer has to come back to her.",
@@ -495,41 +440,30 @@
    "exit_risk": "medium: real take, kept short"
   },
   {
-   "t0": 57.08,
-   "t1": 58.75,
-   "sees": "Mom in bed sipping coffee, thinking it over.",
-   "hears": "pause?",
-   "understands": "The answer has to come back to her.",
-   "new_info": "So the sad face means... pause?",
-   "emotion": "feeling",
-   "open_question": "",
-   "exit_risk": "medium: real take, kept short"
-  },
-  {
-   "t0": 58.75,
-   "t1": 61.05,
-   "sees": "Our bed again, close on the sad photo inside its 91% wreath of hearts; on \"Not: I'm sad\" the hearts lift off and hang in the air.",
-   "hears": "Maybe that's what happy tears are saying.",
-   "understands": "The sad face did not mean sad: it meant pause. The hearts that voted for it stop in the air.",
-   "new_info": "Maybe that's what happy tears are saying. Not: I'm sad.",
+   "t0": 48.3,
+   "t1": 51.25,
+   "sees": "The flooded room again: on 'pause?' the falls stop in mid-air and big drops hang still around the hug.",
+   "hears": "pause? Maybe that's what happy",
+   "understands": "The sad face meant pause; so the tears of the first second stop too.",
+   "new_info": "pause? Maybe that's what happy tears are saying. Not: I'm sad.",
    "emotion": "answers",
    "open_question": "",
    "exit_risk": "low"
   },
   {
-   "t0": 61.05,
-   "t1": 63.35,
-   "sees": "Our bed again, close on the sad photo inside its 91% wreath of hearts; on \"Not: I'm sad\" the hearts lift off and hang in the air.",
-   "hears": "Not: I'm sad.",
-   "understands": "The sad face did not mean sad: it meant pause. The hearts that voted for it stop in the air.",
-   "new_info": "Maybe that's what happy tears are saying. Not: I'm sad.",
+   "t0": 51.25,
+   "t1": 54.2,
+   "sees": "The flooded room again: on 'pause?' the falls stop in mid-air and big drops hang still around the hug.",
+   "hears": "tears are saying. Not: I'm sad.",
+   "understands": "The sad face meant pause; so the tears of the first second stop too.",
+   "new_info": "pause? Maybe that's what happy tears are saying. Not: I'm sad.",
    "emotion": "answers",
    "open_question": "",
    "exit_risk": "low"
   },
   {
-   "t0": 63.35,
-   "t1": 65.61,
+   "t0": 54.2,
+   "t1": 55.92,
    "sees": "Mother and daughter hug; our paper hearts hang around them, pause sign, colour drains; then play: the hearts fall again as she says the last line.",
    "hears": "Pause. Let me stay here.",
    "understands": "The pause idea comes home: she literally asks the moment to stay.",
@@ -539,13 +473,24 @@
    "exit_risk": "low"
   },
   {
-   "t0": 65.61,
-   "t1": 67.86,
+   "t0": 55.92,
+   "t1": 57.65,
    "sees": "Mother and daughter hug; our paper hearts hang around them, pause sign, colour drains; then play: the hearts fall again as she says the last line.",
    "hears": "Then don't let go.",
    "understands": "The pause idea comes home: she literally asks the moment to stay.",
    "new_info": "Pause. Let me stay here. Then don't let go.",
    "emotion": "feeling",
+   "open_question": "",
+   "exit_risk": "low"
+  },
+  {
+   "t0": 57.65,
+   "t1": 58.83,
+   "sees": "The room is calm, the water like a mirror; the balloon laughs without tears and they are still hugging.",
+   "hears": "(no words: one last drop, room)",
+   "understands": "She asked to stay, and they stayed.",
+   "new_info": "Then don't let go.",
+   "emotion": "answers",
    "open_question": "",
    "exit_risk": "low"
   }
@@ -674,5 +619,6 @@
   },
   "scored_by": "independent reviewer agent 25/12/2026 23:45",
   "why": "FAILS: nobody is seen crying in this footage series; an opening needs a real tear on a happy face"
- }
+ },
+ "lines_moved": true
 }

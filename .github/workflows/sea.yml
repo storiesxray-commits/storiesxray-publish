@@ -5,6 +5,7 @@ on:
     inputs:
       parts: { required: true, type: string }
       of: { required: true, type: string }
+      bed: { required: false, type: string, default: "", description: "t0 t1 of xbed.py --deep (time of the full take), empty = no bed" }
       modes: { required: true, type: string, default: "A B D C", description: "scenes of xsea.py, or t0-t1 ranges" }
 permissions:
   contents: read
@@ -36,14 +37,16 @@ jobs:
       matrix: { part: "${{ fromJSON(inputs.parts) }}" }
     steps:
       - uses: actions/checkout@v4
-        with: { filter: "blob:none", sparse-checkout: "/engine/tearsea/\n/videos/xr066-happy-tears/", sparse-checkout-cone-mode: false }
+        with: { filter: "blob:none", sparse-checkout: "/engine/tearsea/\n/engine/bed/\n/assets/fonts/\n/videos/xr066-happy-tears/", sparse-checkout-cone-mode: false }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q numpy opencv-python-headless
+      - run: pip install -q numpy scipy pillow opencv-python-headless
       - uses: actions/download-artifact@v4
         with: { name: plates, path: w }
       - run: |
           gcc -O3 -march=native -ffast-math -fopenmp engine/tearsea/sea.c -o w/sea -lm
-          for m in ${{ inputs.modes }}; do python videos/xr066-happy-tears/xsea.py w $m frames/f$m --part ${{ matrix.part }}/${{ inputs.of }}; done; find frames -name '*.jpg' | wc -l
+          for m in ${{ inputs.modes }}; do python videos/xr066-happy-tears/xsea.py w $m frames/f$m --part ${{ matrix.part }}/${{ inputs.of }}; done
+          set -- ${{ inputs.bed }}; if [ -n "$1" ]; then mkdir -p wb; gcc -O3 -march=native -ffast-math -fopenmp engine/bed/bed.c -o wb/bed -lm; python videos/xr066-happy-tears/xbed.py wb frames/bed --deep --h 1920 --spp 10 --fps 60 --t0 $1 --t1 $2 --part ${{ matrix.part }}/${{ inputs.of }}; fi
+          find frames -name '*.jpg' | wc -l
       - uses: actions/upload-artifact@v4
         with: { name: "sea-${{ matrix.part }}", path: frames, retention-days: 3, compression-level: 0 }

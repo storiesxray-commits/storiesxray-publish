@@ -1,7 +1,10 @@
 # xr066 V3 round 5: the balloon's tears fill the bedroom. Water is heard from the first frame, freezes with the picture, runs backwards, and is silent at the end.
-MUSIC.update(tension_start=27.0, tension_len=25.0, resolve=58.8, dip=50.9, dip_w=1.8, gain=1.35, sfx_duck=1.0, sting_gain=.62, motif=dict(start=0.0, bpm=60, minor=[220.0, 329.63, 440.0, 392.0, 329.63, 261.63], major=[220.0, 329.63, 440.0, 554.37, 440.0, 329.63], gain=.13))
+MUSIC.update(tension_start=18.0, tension_len=25.0, resolve=49.65, dip=41.75, dip_w=1.8, gain=1.35, sfx_duck=1.0, sting_gain=.62, motif=dict(start=0.0, bpm=60, minor=[220.0, 329.63, 440.0, 392.0, 329.63, 261.63], major=[220.0, 329.63, 440.0, 554.37, 440.0, 329.63], gain=.13))
 _put = put
-def put(x, at, g=.01, *a, **k): return _put(x, at, g * 1.35, *a, **k)
+def film(at): return at if at < 4.205 else None if at < 9.72 or 19.55 <= at < 28.55 else at - (5.615 if at < 19.55 else 9.151)   # cues are written in the time of the full take; the cut of 1/1/2027 moves them
+def put(x, at, g=.01, *a, film_time=False, **k):
+    at = at if film_time else film(at)
+    return None if at is None else _put(x, at, g * 1.35, *a, **k)
 def cloth(d=.4): t = t_(d); return bp(rng.standard_normal(len(t)), 450, 3200) * np.sin(np.pi * t / d) ** 2 * (.65 + .35 * np.sin(2 * np.pi * 7 * t))
 def room(d, g=.35): return under(d) * g
 def dusk(d): t = t_(d); return (lp(rng.standard_normal(len(t)), 260, 3) * 2.2 + bp(rng.standard_normal(len(t)), 500, 1500) * .10) * env(d, .18, .2)
@@ -47,3 +50,5 @@ put(splash(.5), 57.45, .024); put(fall(.18, 1., .004, .012), 57.45, .046); put(s
 for k in range(9): put(glass() * .5, 58.2 + .52 * k, .004 + .003 * (k % 3), pan=.6 * np.sin(k * 2.1))                                                          # hanging drops
 put(gold(2.6), 59.9, .016)
 put(gold(1.6), 66.8, .016); put(drip(700), 67.35, .016); put(room(1.6), 66.8, .006)                                                                            # one last drop on still water
+F = dict(film_time=True)                                                                                                                                        # the question: up at the laughing balloon, down its water, in
+put(splash(.7), 13.94, .030, **F); put(fall(3.6, 1., .02, .4), 13.94, .032, **F); put(whoosh(.9), 16.8, .024, **F); put(fall(1.8, .7, .3, .5), 17.0, .020, pan=.3, **F); put(lap(1.8), 17.2, .010, **F); put(whoosh(1.2), 17.75, .022, **F); put(under(1.5), 18.0, .020, **F)

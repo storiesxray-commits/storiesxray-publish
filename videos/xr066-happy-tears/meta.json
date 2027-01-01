@@ -1,209 +1,208 @@
 {
-  "render_style": "hyperframes",
-  "language": "en-US",
-  "category": "Education",
-  "made_for_kids": false,
-  "altered_or_synthetic_realistic": false,
-  "publish_timezone": "America/New_York",
-  "platforms": [
-    "youtube"
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "status": "hold",
+ "hold_reason": "NOT PASSED 25/12/2026 23:50 (round 4). Mix fixed: plain bank 24.7 %, ours 56.4 %, first shot 2.5 s, dynamics PASS, director PASS. Independent review 7.5 (FAIL), opening 5.5 < later X-ray 7.5, one film 6.5, blind viewer tells the topic 9 but s03 3, s07 2, s06/s08/s12 4. ROOT CAUSE: no one is ever seen crying; this Coverr series has no visible tears, so 'why is she crying?' lives only in the caption. Next: (1) find a real happy-crying face (ideally the same mother, else rewrite the first line to what is seen, e.g. 'Best morning of her life. So why are her eyes wet?' only if wet eyes are visible); (2) s03 must show the daughter decorating (her real take with hearts falling from her hands into our bed) not an empty night bed; (3) caption 'eye.' crosses the 19.55 cut; mint keywords on the white bed are low contrast (41.5 GO); (4) match light between real room and our bed. See PRODUCTION.md.",
+ "title": "Best morning of her life. So why is she crying?",
+ "thumb_time": 0.35,
+ "experiment": {
+  "engine": "hyperframes",
+  "engine_note": "Real take of one Coverr series inside our flooded room (engine/tearsea: water, reflections, falls, drops), our X-ray of her face (engine/head) and our ray-traced bed (engine/bed)",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
+  "lab_id": "H27",
+  "topic_type": "emotion-family",
+  "duration_bucket": "long",
+  "duration_s": 58.83,
+  "duration_note": "Owner 24/12: up to 2 minutes when the explanation needs it",
+  "x01": "none",
+  "hook_type": "emotional_inversion_paused",
+  "technique": "Tears as a pause button: a laughing balloon floods the real bedroom; the flood freezes, runs back into the eyes and finally hangs in the air; paper hearts vote with the real counts (68 of 73, 67 of 74)",
+  "loop": true,
+  "cta": "none",
+  "voice": "xr1",
+  "tone": "story",
+  "voices": [
+   "xr1",
+   "xr9"
   ],
-  "series": "X-Ray Everyday",
-  "status": "hold",
-  "hold_reason": "NOT PASSED 25/12/2026 23:50 (round 4). Mix fixed: plain bank 24.7 %, ours 56.4 %, first shot 2.5 s, dynamics PASS, director PASS. Independent review 7.5 (FAIL), opening 5.5 < later X-ray 7.5, one film 6.5, blind viewer tells the topic 9 but s03 3, s07 2, s06/s08/s12 4. ROOT CAUSE: no one is ever seen crying; this Coverr series has no visible tears, so 'why is she crying?' lives only in the caption. Next: (1) find a real happy-crying face (ideally the same mother, else rewrite the first line to what is seen, e.g. 'Best morning of her life. So why are her eyes wet?' only if wet eyes are visible); (2) s03 must show the daughter decorating (her real take with hearts falling from her hands into our bed) not an empty night bed; (3) caption 'eye.' crosses the 19.55 cut; mint keywords on the white bed are low contrast (41.5 GO); (4) match light between real room and our bed. See PRODUCTION.md.",
-  "title": "Best morning of her life. So why is she crying?",
-  "thumb_time": 1.2,
-  "experiment": {
-    "engine": "hyperframes",
-    "engine_note": "One Coverr series (same mother, daughter and bedroom) with our X-ray in her face, plus our ray-traced bed (engine/bed) where the night, the experiment and the ending happen; X-ray of the head with engine/head",
-    "universe": "X-Ray Everyday",
-    "format": "lab",
-    "lab_id": "H27",
-    "topic_type": "emotion-family",
-    "duration_bucket": "long",
-    "duration_s": 67.86,
-    "duration_note": "Owner 24/12: up to 2 minutes when the explanation needs it",
-    "x01": "none",
-    "hook_type": "emotional_inversion_paused",
-    "technique": "Tears as a pause button: the film pauses, rewinds and plays; the paper hearts of the daughter's poster land on the bed at night, vote with the real counts (68 of 73, 67 of 74) and finally hang in the air",
-    "loop": true,
-    "cta": "none",
-    "voice": "xr1",
-    "tone": "story",
-    "voices": [
-      "xr1",
-      "xr9"
-    ],
-    "multi_voice": true,
-    "voice_tempo": 1.0,
-    "opening": "laughing_crying_face_under_balloons_paused_on_the_question",
-    "ending": "pause_over_the_hug_then_play",
-    "brand_line": "This is Stories X-Ray. Let's look inside.",
-    "brand_line_family": "misterio",
-    "brand_position": "mid",
-    "caption_look": {
-      "line": "rise",
-      "key": "ink",
-      "key2": "lift",
-      "big": "grow",
-      "num": "count",
-      "exit": "fade"
-    },
-    "footage": true,
-    "subject": "social",
-    "why_this_form": "One family, one bedroom; what cannot be filmed happens on her own bed with her daughter's paper hearts"
+  "multi_voice": true,
+  "voice_tempo": 1.0,
+  "opening": "laughing_balloon_floods_the_bedroom",
+  "ending": "still_water_same_hug",
+  "brand_line": null,
+  "brand_line_family": null,
+  "brand_position": "none",
+  "caption_look": {
+   "line": "rise",
+   "key": "ink",
+   "key2": "lift",
+   "big": "grow",
+   "num": "count",
+   "exit": "fade"
   },
-  "description": "Two photos of the same tennis player after big wins: one roaring, one that looks sad. Psychologists Oriana Aragón and John Bargh told one group he wanted to keep going, and 93% picked the roar. They told another group he wanted to pause and stay still, and 91% picked the sad-looking face.\n\nThat's a hint about happy tears, not proof. Happy and sad tears come from the same little gland above each eye, so they look alike. What they mean may be different.\n\nMom, daughter and the bedroom are real clips from Coverr. The bed, the paper hearts and the X-ray are ours.",
-  "tags": [
-    "happy tears",
-    "why do we cry when we are happy",
-    "tears of joy",
-    "crying at weddings",
-    "crying when happy",
-    "psychology of crying",
-    "dimorphous expressions",
-    "Oriana Aragon study",
-    "X-Ray Everyday",
-    "why do I cry at reunions"
-  ],
-  "pinned_comment": "Honestly, I think crying at a wedding is the most normal thing a person can do. Disagree?",
-  "caption_instagram": "Before you watch: two photos of the same tennis player. One roaring. One looking sad.\n\nPeople were told he wanted to pause and stay in the moment. Which photo do you think 91% picked?\n\nGuess first, then check the video 👀\n\n#happytears #psychology #emotions",
-  "human_angle": "It skips the usual 'crying releases stress' line and shows the actual experiment: the same tears may say 'pause, let me stay here' instead of 'I'm sad', told on one mother's bed with her daughter's paper hearts as the voters.",
-  "promise_check": "0:00 best morning, why is she crying; 0:13 same gland for happy and sad tears; 0:27-0:55 the photo experiment, both groups, 93% and 91%; 0:59 maybe happy tears say pause, not I'm sad.",
-  "sources": [
-    {
-      "title": "Aragón & Bargh (2017), Cognition and Emotion: happy people who yell are read as wanting to go, happy people who cry as wanting to pause (68 of 73 and 67 of 74 matched the photo)",
-      "url": "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf"
-    },
-    {
-      "title": "Ad Vingerhoets in The Psychologist (BPS, 2016): happy events also bring up harder feelings, like how much you missed someone",
-      "url": "https://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning"
-    },
-    {
-      "title": "Aragón et al. (2015), Psychological Science: intense joy often shows up as expressions we keep for negative feelings",
-      "url": "https://www.psychologicalscience.org/journals/psychological-science/0956797614561044/"
-    },
-    {
-      "title": "StatPearls (NCBI Bookshelf): Anatomy, Head and Neck, Eye Lacrimal Gland, above and outside each eye",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532914/"
-    }
-  ],
-  "sensitive_review": "Everyday emotion, no diagnosis and no advice; 'maybe' is kept in the voice. No tear was added to anyone's face: tears exist only inside our X-ray. The real players of the study are not named or shown: the two photos are anonymous silhouettes.",
-  "qa_words_ok": [
-    "acmelab",
-    "aragon",
-    "bargh",
-    "coverr",
-    "happytears",
-    "mixkit",
-    "vingerhoets",
-    "yale"
-  ],
-  "writing": {
-    "title_form": "pregunta",
-    "desc_form": "(b) el experimento primero",
-    "desc_len": "corta",
-    "pinned_type": "opinión"
+  "footage": true,
+  "subject": "social",
+  "why_this_form": "One family, one bedroom; what cannot be filmed happens on her own bed with her daughter's paper hearts",
+  "long_reason": "One question with a real experiment in two halves: a new clue every 5 to 8 s and the answer only at 0:49. The two lines that could go (decorating the room, the logo) are already out.",
+  "brand_note": "No logo: the blind viewer of 25/12 would have left right after it (27.2 s); owner rule of 1/1/2027, first 5 seconds, point 5"
+ },
+ "description": "Two photos of the same tennis player after big wins: one roaring, one that looks sad. Psychologists Oriana Aragón and John Bargh told one group he wanted to keep going, and 93% picked the roar. They told another group he wanted to pause and stay still, and 91% picked the sad-looking face.\n\nThat's a hint about happy tears, not proof. Happy and sad tears come from the same little gland above each eye, so they look alike. What they mean may be different.\n\nMom, daughter and the bedroom are real clips from Coverr. The crying balloon, the flood, the paper hearts and the X-ray are ours.\n\nSources:\nhttps://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf\nhttps://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning\nhttps://www.psychologicalscience.org/journals/psychological-science/0956797614561044/\nhttps://www.ncbi.nlm.nih.gov/books/NBK532914/\n\n#happytears #emotions #psychology",
+ "tags": [
+  "happy tears",
+  "why do we cry when we are happy",
+  "tears of joy",
+  "crying at weddings",
+  "crying when happy",
+  "psychology of crying",
+  "dimorphous expressions",
+  "Oriana Aragon study",
+  "X-Ray Everyday",
+  "why do I cry at reunions"
+ ],
+ "pinned_comment": "Honestly, I think crying at a wedding is the most normal thing a person can do. Disagree?",
+ "caption_instagram": "Before you watch: two photos of the same tennis player. One roaring. One looking sad.\n\nPeople were told he wanted to pause and stay in the moment. Which photo do you think 91% picked?\n\nGuess first, then check the video 👀\n\n#happytears #psychology #emotions",
+ "human_angle": "It skips the usual 'crying releases stress' line and shows the actual experiment: the same tears may say 'pause, let me stay here' instead of 'I'm sad', with a laughing balloon that floods a real bedroom.",
+ "promise_check": "0:00 best morning, why is she crying; 0:07 same gland for happy and sad tears; 0:18-0:46 the photo experiment, both groups, 93% and 91%; 0:49 maybe happy tears say pause, not I'm sad.",
+ "sources": [
+  {
+   "title": "Aragón & Bargh (2017), Cognition and Emotion: happy people who yell are read as wanting to go, happy people who cry as wanting to pause (68 of 73 and 67 of 74 matched the photo)",
+   "url": "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf"
   },
-  "brand": {
-    "score": 94,
-    "x01": "none",
-    "narrator": "xr1",
-    "voices": {
-      "narrator": "xr1",
-      "mom": "xr9"
-    },
-    "palette": "warm bedroom, red sweater and red paper hearts, striped white linen, blue moonlight, mint line",
-    "score_detail": {
-      "novelty": 4
-    },
-    "craft_score": 7.5
+  {
+   "title": "Ad Vingerhoets in The Psychologist (BPS, 2016): happy events also bring up harder feelings, like how much you missed someone",
+   "url": "https://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning"
   },
-  "everyday": {
-    "concept": "Happy tears may carry a different message from a happy shout: pause instead of go (Aragón & Bargh 2017); whether a little sadness hides inside is still debated.",
-    "question": "If you're happy, why does your face look heartbroken?",
-    "phenomenon": "Dimorphous expressions of joy",
-    "evidence": [
-      "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf",
-      "https://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning"
-    ],
-    "closing_line": "They might just want the moment to stay.",
-    "human_angle": "You may not need to ask what's wrong."
+  {
+   "title": "Aragón et al. (2015), Psychological Science: intense joy often shows up as expressions we keep for negative feelings",
+   "url": "https://www.psychologicalscience.org/journals/psychological-science/0956797614561044/"
   },
-  "seo": {
-    "keyword": "happy tears",
-    "playlist": "X-Ray Everyday: your brain vs everyday life",
-    "questions": [
-      {
-        "q": "Why do we cry when we are happy?",
-        "a": "Nobody has the full answer. In a 2017 study, people linked happy crying with wanting to pause and stay in the moment, and happy shouting with wanting to keep going."
-      },
-      {
-        "q": "Are happy tears a little bit sad?",
-        "a": "People who recalled a happy cry reported strong happiness and hardly any sadness. Some researchers still think good moments also bring up harder feelings, like how much you missed someone."
-      },
-      {
-        "q": "Do happy tears calm you down?",
-        "a": "That is often repeated, but the well-known 2015 result was measured with the urge to squeeze cute babies, not with crying."
-      }
-    ],
-    "title_alts": [
-      "Best day of your life. So why are you crying?",
-      "she WON. so why does she look heartbroken"
-    ]
-  },
-  "thumbnail": {
-    "time": 1.2,
-    "zoom": 1.0,
-    "focus": [
-      0.5,
-      0.5
-    ],
-    "protect": [
-      150,
-      120,
-      980,
-      1290
-    ],
-    "circle": false,
-    "rays": false,
-    "badge": false,
-    "glow": false,
-    "font": "space-grotesk",
-    "tilt": 0,
-    "text_y": 1400,
-    "band": 0,
-    "lines": [
-      {
-        "text": "WHY CRY?"
-      }
-    ],
-    "variants": [
-      {},
-      {
-        "lines": [
-          {
-            "text": "HAPPY TEARS?",
-            "color": "#86E8DB"
-          }
-        ]
-      },
-      {
-        "lines": [
-          {
-            "text": "NOT SAD"
-          }
-        ],
-        "font": "anton"
-      }
-    ],
-    "pick": 0,
-    "saturation": 1.08,
-    "contrast": 1.06,
-    "design_note": "Element: her real laughing-crying face under heart balloons, two words that ask the question"
-  },
-  "brand_sting": {
-    "at": 23.95,
-    "dur": 3.25
+  {
+   "title": "StatPearls (NCBI Bookshelf): Anatomy, Head and Neck, Eye Lacrimal Gland, above and outside each eye",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK532914/"
   }
+ ],
+ "sensitive_review": "Everyday emotion, no diagnosis and no advice; 'maybe' is kept in the voice. No tear was added to anyone's face: tears exist only inside our X-ray and on a drawn balloon and on a drawn balloon and on a drawn balloon. The real players of the study are not named or shown: the two photos are anonymous silhouettes.",
+ "qa_words_ok": [
+  "acmelab",
+  "aragon",
+  "bargh",
+  "coverr",
+  "happytears",
+  "mixkit",
+  "vingerhoets",
+  "yale"
+ ],
+ "writing": {
+  "title_form": "pregunta",
+  "desc_form": "(b) el experimento primero",
+  "desc_len": "corta",
+  "pinned_type": "opinión"
+ },
+ "brand": {
+  "score": 94,
+  "x01": "none",
+  "narrator": "xr1",
+  "voices": {
+   "narrator": "xr1",
+   "mom": "xr9"
+  },
+  "palette": "pink balloon, teal water, red sweater and red paper hearts, striped white linen, mint line",
+  "score_detail": {
+   "novelty": 4
+  },
+  "craft_score": 7.5
+ },
+ "everyday": {
+  "concept": "Happy tears may carry a different message from a happy shout: pause instead of go (Aragón & Bargh 2017); whether a little sadness hides inside is still debated.",
+  "question": "If you're happy, why does your face look heartbroken?",
+  "phenomenon": "Dimorphous expressions of joy",
+  "evidence": [
+   "https://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf",
+   "https://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning"
+  ],
+  "closing_line": "They might just want the moment to stay.",
+  "human_angle": "You may not need to ask what's wrong."
+ },
+ "seo": {
+  "keyword": "happy tears",
+  "playlist": "X-Ray Everyday: your brain vs everyday life",
+  "questions": [
+   {
+    "q": "Why do we cry when we are happy?",
+    "a": "Nobody has the full answer. In a 2017 study, people linked happy crying with wanting to pause and stay in the moment, and happy shouting with wanting to keep going."
+   },
+   {
+    "q": "Are happy tears a little bit sad?",
+    "a": "People who recalled a happy cry reported strong happiness and hardly any sadness. Some researchers still think good moments also bring up harder feelings, like how much you missed someone."
+   },
+   {
+    "q": "Do happy tears calm you down?",
+    "a": "That is often repeated, but the well-known 2015 result was measured with the urge to squeeze cute babies, not with crying."
+   }
+  ],
+  "title_alts": [
+   "Best day of your life. So why are you crying?",
+   "she WON. so why does she look heartbroken"
+  ]
+ },
+ "thumbnail": {
+  "time": 0.35,
+  "zoom": 1.0,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "protect": [
+   0,
+   0,
+   1080,
+   1250
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "space-grotesk",
+  "tilt": 0,
+  "text_y": 1400,
+  "band": 0,
+  "lines": [
+   {
+    "text": "WHY CRY?"
+   }
+  ],
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "HAPPY TEARS?",
+      "color": "#86E8DB"
+     }
+    ]
+   },
+   {
+    "lines": [
+     {
+      "text": "NOT SAD"
+     }
+    ],
+    "font": "anton"
+   }
+  ],
+  "pick": 0,
+  "saturation": 1.08,
+  "contrast": 1.06,
+  "design_note": "Element: the laughing balloon that floods the bedroom, two words"
+ },
+ "brand_sting": false
 }

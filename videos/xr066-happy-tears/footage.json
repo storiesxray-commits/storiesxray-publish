@@ -1,0 +1,57 @@
+{
+ "mix": {
+  "real": 8.8,
+  "augmented": 36.3,
+  "ours": 54.9
+ },
+ "clips": [
+  {
+   "name": "daughter-surprising-mom-on-mothers-day-mwvuvsfvy5",
+   "page": "https://coverr.co/videos/daughter-surprising-mom-on-mothers-day-mwvuvsfvy5",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py)",
+   "downloaded": "2027-01-01",
+   "shows": "a daughter surprises her mother in bed and they hug under heart balloons",
+   "used_for": "s01, s02, s13, s15 (and the wall behind s06)",
+   "why_this_part": "15.0 to 18.6 s: the hug, her laughing face, the hand that holds the head",
+   "xray": true,
+   "warnings": []
+  },
+  {
+   "name": "mom-getting-breakfast-in-bed-from-her-daughter-hco8grntrt",
+   "page": "https://coverr.co/videos/mom-getting-breakfast-in-bed-from-her-daughter-hco8grntrt",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py)",
+   "downloaded": "2026-12-25",
+   "shows": "the mother laughs in the morning light as the tray arrives",
+   "used_for": "s04, s05",
+   "why_this_part": "the laugh while her hand explains: it says I am fine; the face stays still enough for the X-ray",
+   "xray": true,
+   "warnings": []
+  },
+  {
+   "name": "mother-drinking-coffee-in-bed-on-mothers-day-ben4nkgamr",
+   "page": "https://coverr.co/videos/mother-drinking-coffee-in-bed-on-mothers-day-ben4nkgamr",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py)",
+   "downloaded": "2026-12-25",
+   "shows": "the mother drinks coffee in bed",
+   "used_for": "s12",
+   "why_this_part": "the laugh fades into the cup: she is thinking",
+   "xray": false,
+   "warnings": []
+  },
+  {
+   "name": "mother-and-daughter-hugging-each-other-ge49dshhap",
+   "page": "https://coverr.co/videos/mother-and-daughter-hugging-each-other-ge49dshhap",
+   "author": "Coverr",
+   "license": "Coverr License (coverr.co/license: free for commercial use, no attribution; record read with tools/coverr.py)",
+   "downloaded": "2026-12-25",
+   "shows": "close hug, hand on the back",
+   "used_for": "s14",
+   "why_this_part": "eyes closed, the hand tightens",
+   "xray": true,
+   "warnings": []
+  }
+ ]
+}
