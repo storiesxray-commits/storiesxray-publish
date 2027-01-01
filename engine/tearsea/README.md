@@ -1,0 +1,3 @@
+# tearsea: una toma real convertida en un cuarto inundado por lágrimas
+1. `tools/coverr.py get <slug> cv` · 2. en una carpeta de trabajo con `pA mA fA fB fC fD` y `human.onnx` (u2net_human_seg, rembg v0.0.0): `ext.py <cv>` (60 cps reales), `mat2.py` (recorte de las personas y la colcha), `stab.py` (fija la cámara a un cuadro y completa la pared), `bg.py` (fondo limpio) · 3. `face.py face.png`, textura `ph/wood_floor_deck/Diffuse.jpg` (Poly Haven, CC0), `gcc -O3 -march=native -ffast-math -fopenmp sea.c -o sea -lm` · 4. `videos/xr066-happy-tears/xsea.py`.
+~8 s por cuadro con 2 núcleos: usar `.github/workflows/sea.yml` (reparte en partes). No repetir la imagen (globo que llora) en otro tema.

@@ -1,0 +1,49 @@
+# Renders the flooded room of xr066 (engine/tearsea) in parts at the same time. gh workflow run sea.yml -f parts='[0,..]' -f of=N -f modes="A B D C"
+name: sea
+on:
+  workflow_dispatch:
+    inputs:
+      parts: { required: true, type: string }
+      of: { required: true, type: string }
+      modes: { required: true, type: string, default: "A B D C", description: "scenes of xsea.py, or t0-t1 ranges" }
+permissions:
+  contents: read
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { filter: "blob:none", sparse-checkout: "/tools/\n/engine/tearsea/\n/engine/flesh/smooth.py\n/videos/xr066-happy-tears/", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy scipy opencv-python-headless onnxruntime
+      - name: Plates
+        run: |
+          mkdir -p cv w/pA w/mA w/ph/wood_floor_deck; E=$PWD/engine/tearsea
+          python tools/coverr.py get daughter-surprising-mom-on-mothers-day-mwvuvsfvy5 cv || (sleep 20 && python tools/coverr.py get daughter-surprising-mom-on-mothers-day-mwvuvsfvy5 cv)
+          cd w; curl -sSfL -o human.onnx https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net_human_seg.onnx
+          U=$(curl -s https://api.polyhaven.com/files/wood_floor_deck | python -c "import json,sys;print(json.load(sys.stdin)['Diffuse']['1k']['jpg']['url'])"); curl -sSf -A Mozilla/5.0 -o ph/wood_floor_deck/Diffuse.jpg "$U"
+          python $E/ext.py ../cv && python $E/mat2.py && python $E/stab.py && python $E/bg.py && python $E/face.py face.png && cp $E/prep.py . && rm -rf pA mA human.onnx; ls
+      - uses: actions/upload-artifact@v4
+        with: { name: plates, path: w, retention-days: 3, compression-level: 0 }
+  part:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { part: "${{ fromJSON(inputs.parts) }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { filter: "blob:none", sparse-checkout: "/engine/tearsea/\n/videos/xr066-happy-tears/", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy opencv-python-headless
+      - uses: actions/download-artifact@v4
+        with: { name: plates, path: w }
+      - run: |
+          gcc -O3 -march=native -ffast-math -fopenmp engine/tearsea/sea.c -o w/sea -lm
+          for m in ${{ inputs.modes }}; do python videos/xr066-happy-tears/xsea.py w $m frames/f$m --part ${{ matrix.part }}/${{ inputs.of }}; done; find frames -name '*.jpg' | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "sea-${{ matrix.part }}", path: frames, retention-days: 3, compression-level: 0 }

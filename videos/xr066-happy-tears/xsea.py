@@ -38,7 +38,7 @@ if __name__=='__main__':
         fn=f'{OD}/{i:05d}.jpg'
         if os.path.exists(fn): continue
         p=params(i/60); j=int(round(np.clip(p.pop('idx'),0,215))); n=p.pop('night')
-        if L[0]!=j: m=cv2.imread(f'{WK}/mA/{j:04d}.png',0); L=[j,(grade(clean(cv2.imread(f'{WK}/pA/{j:04d}.jpg'),m)),m)]
+        if L[0]!=j: m=cv2.imread(f'{WK}/sM/{j:04d}.png',0); L=[j,(grade(clean(cv2.imread(f'{WK}/sA/{j:04d}.jpg'),m)),m)]
         g=S.frame(*L[1],caus=1.,yh=520,latex=LAT,**p)
         if n>0: f=g.astype(np.float32); y=f.mean(2,keepdims=True); g=np.uint8(np.clip(f*(1-.75*n)+y*np.float32([.50,.82,1.30])*.75*n,0,255))
         cv2.imwrite(fn+'.tmp.jpg',g,[1,96]); os.replace(fn+'.tmp.jpg',fn)

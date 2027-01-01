@@ -8,12 +8,13 @@
 #include <omp.h>
 #define PW 1920
 #define PH 1080
+#define EX 900   // rows of wall above the take
 #define NP 40
 typedef struct{float x,y,z;}v3;
 static inline v3 V(float x,float y,float z){v3 r={x,y,z};return r;} static inline v3 add(v3 a,v3 b){return V(a.x+b.x,a.y+b.y,a.z+b.z);} static inline v3 mul(v3 a,float s){return V(a.x*s,a.y*s,a.z*s);} static inline float dot(v3 a,v3 b){return a.x*b.x+a.y*b.y+a.z*b.z;} static inline v3 nrm(v3 a){return mul(a,1.f/sqrtf(dot(a,a)));} static inline v3 mix(v3 a,v3 b,float t){return add(mul(a,1-t),mul(b,t));} static inline v3 had(v3 a,v3 b){return V(a.x*b.x,a.y*b.y,a.z*b.z);}
 static inline float cl(float x,float a,float b){return x<a?a:x>b?b:x;} static inline float ss(float a,float b,float x){float t=cl((x-a)/(b-a),0,1);return t*t*(3-2*t);}
 static float *plate; static float LUTs[256]; static unsigned char *raw,*wood,*mat; static float hsh(float x); static float woodl[256];
-static v3 px(float x,float y){ x=cl(x,0,PW-1.01f);y=cl(y,0,PH-1.01f);int i=x,j=y;float a=x-i,b=y-j;float*p=plate+3*(j*PW+i),*q=p+3*PW;v3 r;r.x=(p[0]*(1-a)+p[3]*a)*(1-b)+(q[0]*(1-a)+q[3]*a)*b;r.y=(p[1]*(1-a)+p[4]*a)*(1-b)+(q[1]*(1-a)+q[4]*a)*b;r.z=(p[2]*(1-a)+p[5]*a)*(1-b)+(q[2]*(1-a)+q[5]*a)*b;return r; }
+static v3 px(float x,float y){ x=cl(x,0,PW-1.01f);y=cl(y,-EX,PH-1.01f);int i=x,j=(int)floorf(y);float a=x-i,b=y-j;float*p=plate+3*((long)j*PW+i),*q=p+3*PW;v3 r;r.x=(p[0]*(1-a)+p[3]*a)*(1-b)+(q[0]*(1-a)+q[3]*a)*b;r.y=(p[1]*(1-a)+p[4]*a)*(1-b)+(q[1]*(1-a)+q[4]*a)*b;r.z=(p[2]*(1-a)+p[5]*a)*(1-b)+(q[2]*(1-a)+q[5]*a)*b;return r; }
 static float al(float x,float y){ if(y<0)y=0; if(x<0||x>PW-1.01f||y>PH-1.01f)return 0; int i=x,j=y;float a=x-i,b=y-j;unsigned char*p=mat+j*PW+i;return ((p[0]*(1-a)+p[1]*a)*(1-b)+(p[PW]*(1-a)+p[PW+1]*a)*b)/255.f; }
 static v3 wd(float u,float v){ int i=((int)floorf(u*1024))&1023,j=((int)floorf(v*1024))&1023;unsigned char*p=wood+3*(j*1024+i);return V(woodl[p[0]],woodl[p[1]],woodl[p[2]]); }
 #define NW 44
@@ -79,14 +80,14 @@ static int balloon(float X,float Y,v3*c,float*al){ // latex with the drawn face;
   { float g=expf(-(powf((uu+.40f)*3.2f,2)+powf((vv+.60f)*2.8f,2))); o=add(o,mul(V(1,.92f,.86f),g*.10f*lightv)); float fr=.03f+.60f*powf(1-nz,4.5f); o=add(o,mul(V(.34f,.28f,.25f),fr*.55f)); }
   *c=o; return 1; }
 static float sedge(float y,float sd){ return (n2(y*.021f-St*3.1f+sd*9,St*1.4f)-.5f); }
-static v3 room(float X,float Y){ v3 b=px(X,Y<0?2:Y); if(Y<0)b=mul(b,(1-.16f*ss(0,-420,Y))*(1+.022f*(hsh(floorf(X)*1.37f+floorf(Y)*3.11f)-.5f))); if(Br<=0)return b; // wall shadow of the balloon, then its string and body
+static v3 room(float X,float Y){ v3 b=px(X,Y); if(Br<=0)return b; // wall shadow of the balloon, then its string and body
   float sx=(X-Bx-Br*.20f)/(Br*1.12f),sy=(Y-By-Br*.24f)/(Br*1.26f),sr=sx*sx+sy*sy; b=mul(b,1-.34f*ss(1.30f,.62f,sr));
   float sty=Y-By-Br*1.30f; if(sty>0){ float xx=Bx+Br*.05f*sinf(sty*.016f+1)+sinf(Brot)*-Br*1.25f; b=mix(b,V(.62f,.60f,.56f),ss(2.0f,.9f,fabsf(X-xx))*.85f); }
   v3 c;float a; if(balloon(X,Y,&c,&a))b=mix(b,c,a); return b; }
 // two falls of water out of the drawn eyes
 static v3 falls3(v3 b,float X,float Y,float yl0_,int which){ if(Br<=0||Son<=0)return b;
   for(int k=0;k<2;k++){ if(!(which>>k&1))continue; int fr=which==2; float yl=fr?YLAND:yl0_; float sd=k?1:-1,co=cosf(Brot),si=sinf(Brot); float ex=sd*.345f*Br,ey=-.135f*Br; float x0=Bx+ex*co-ey*si,y0=By+ex*si+ey*co,yend=yl+(fr?0:26+k*12); float y=Y-y0; if(y<-Br*.09f||Y>yend+30)continue; float yy=fmaxf(y,0),v=sqrtf(yy/Br+.05f); if(yy>Sfall*(yend-y0))continue;
-    float cx=x0+sd*Br*.12f*(1-expf(-yy/(Br*.42f)))+4*sinf(Y*.010f-St*2.2f+k*2); if(fr)cx+=Br*.10f*powf(yy/(yend-y0),2); float hw=Br*(fr?1+.62f*powf(yy/(yend-y0),1.6f):1.f)*(.155f-.040f*cl(yy/(Br*2),0,1)+.05f*ss(yend-90,yend,Y)); hw+=hw*(.42f+.5f*cl(yy/(Br*3),0,1))*sedge(Y/v,sd)+ (y<0?y*1.2f:0); if(hw<2)continue; float u=(X-cx)/hw; if(fabsf(u)>1.25f)continue; float aa=1.4f/hw,in=ss(1+aa*2,1-aa*2,fabsf(u)); if(in<=0)continue; u=cl(u,-1,1);
+    float cx=x0+sd*Br*.12f*(1-expf(-yy/(Br*.42f)))+4*sinf(Y*.010f-St*2.2f+k*2); if(fr)cx+=Br*.10f*powf(yy/(yend-y0),2); float hw=Br*(fr?1+.62f*powf(yy/(yend-y0),1.6f):1.f)*(.155f-.040f*cl(yy/(Br*2),0,1)+.05f*ss(yend-90,yend,Y)); hw+=hw*(.42f+.5f*cl(yy/(Br*3),0,1))*sedge(yy/(v+.55f)*1.35f,sd)+ (y<0?y*1.2f:0); if(hw<2)continue; float u=(X-cx)/hw; if(fabsf(u)>1.25f)continue; float aa=1.4f/hw,in=ss(1+aa*2,1-aa*2,fabsf(u)); if(in<=0)continue; u=cl(u,-1,1);
     float fl=yy*.020f/(.35f+v)-St*5.2f; float a1=n2(u*3.1f+k*7,fl),a2=n2(u*7.3f+k*3,fl*2.1f+4),a3=n2(u*15.f,fl*3.1f); float hgt=(a1*.6f+a2*.3f+a3*.12f); float gx=(n2((u+.08f)*3.1f+k*7,fl)-a1)*.6f*5+(n2((u+.05f)*7.3f+k*3,fl*2.1f+4)-a2)*.3f*8; float nx=u*.92f+gx*.75f; nx=cl(nx,-.98f,.98f); float nz=sqrtf(1-nx*nx);
     v3 q=(Y<By+Br*1.3f)?room(X-nx*hw*1.5f,Y+gx*14):room(X-nx*hw*1.7f,Y+gx*16); q=mix(had(q,V(.50f,.84f,1.0f)),V(.34f,.56f,.64f),.30f+.25f*cl(yy/(Br*2.2f),0,1)); float F=.04f+.96f*powf(1-nz,3.0f); v3 e=mix(mul(q,1.02f),V(.36f,.66f,.82f),cl(F*.95f,0,1)); float gl=powf(cl(-nx*.62f+nz*.70f,0,1),26.f)*(.6f+.9f*a2); e=add(e,mul(V(1,.98f,.93f),gl*1.15f*lightv)); float st2=ss(.60f,.80f,a2*.6f+a3*.5f); e=add(e,mul(V(.8f,.92f,.95f),st2*(.42f+.45f*cl(yy/(Br*2.5f),0,1))*lightv)); e=mul(e,1-.30f*ss(.55f,.95f,fabsf(u))*(1-F));
     float foam=ss(yend-70,yend-4,Y+26*(a2-.5f)); e=mix(e,V(.86f,.94f,.95f),foam*.62f*(.5f+.6f*a3)); in*=ss(yend+26,yend-8,Y+30*(a1-.5f)); float gap=ss(.30f,.18f,n2(u*5.f+k*5,fl*.55f+9))*cl(yy/(Br*1.4f)-.5f,0,1); b=mix(b,e,in*(.97f-.85f*gap)); }
@@ -112,14 +113,14 @@ static v3 pix(float X,float Y,float oX,float oY,float sc){ v3 c=shade(X,Y);
      float k=1.f-.62f*(1-nz); float LX=X-(u*d[2]*(5.2f+5.f*r2))/sc,LY=Y-(v*d[2]*(5.2f+5.f*r2))/sc; v3 q=shade(cl(LX,2,PW-3),cl(LY,2,1900)); q=mul(q,1.12f*k); float F=.03f+.97f*powf(1-nz,4.2f); v3 e=add(mul(q,1-F),mul(V(.26f,.32f,.34f),F)); 
      float gx=u+.38f,gy=v+.46f,g=expf(-(gx*gx*30+gy*gy*13)); float g2=expf(-((u-.42f)*(u-.42f)*20+(v-.52f)*(v-.52f)*28)); e=add(e,mul(V(1,.97f,.9f),(1.9f*g+.45f*g2)*lightv)); c=mix(c,e,in); }
   return c; }
-int main(int ac,char**av){ int W=atoi(av[1]),H=atoi(av[2]),AA=atoi(av[3]); raw=malloc(PW*PH*3);mat=malloc(PW*PH+PW);plate=malloc(PW*PH*3*4);wood=malloc(1024*1024*3); unsigned char*O=malloc(W*H*3); for(int i=0;i<256;i++){LUTs[i]=powf(i/255.f,2.2f);woodl[i]=LUTs[i];}
+int main(int ac,char**av){ int W=atoi(av[1]),H=atoi(av[2]),AA=atoi(av[3]); raw=malloc(PW*(PH+EX)*3);mat=malloc(PW*PH+PW);plate=(float*)malloc((long)PW*(PH+EX)*3*4)+(long)PW*EX*3;wood=malloc(1024*1024*3); unsigned char*O=malloc(W*H*3); for(int i=0;i<256;i++){LUTs[i]=powf(i/255.f,2.2f);woodl[i]=LUTs[i];}
   if(fread(wood,1,1024*1024*3,stdin)<1)return 1; face=malloc(1024*1024*4+8192); if(fread(face,1,1024*1024*4,stdin)<1)return 1; srand(7); 
   for(int i=0;i<NW;i++){ float u=(i+.5f)/NW; wl[i]=.05f*powf(24.f,u); float th=-1.57f+2.6f*((rand()%1000)/1000.f-.5f)*1.25f+(i%5==0?2.4f:0),k=6.2832f/wl[i]; kx[i]=k*cosf(th);kz[i]=k*sinf(th); om[i]=sqrtf(9.81f*k+7.4e-5f*k*k*k)*.62f; am[i]=.0062f*wl[i]*(.55f+.9f*(rand()%1000)/1000.f)*(wl[i]<.12f?.42f:1); ph[i]=6.2832f*(rand()%1000)/1000.f; }
   for(int i=0;i<4096;i++)HT[i]=(rand()%100000)/100000.f; HT[4096]=HT[0];
   float P[NP]; He=malloc(4096*4);Dr=malloc(4096*4);Ri=malloc(4096*4);
   while(fread(P,4,NP,stdin)==NP){ // 0 t 1 amp 2 yh 3 h 4 ybase 5 light 6 scale 7 cx 8 oy 9 roll 10 nh 11 nd 12 nr 13 wallcaustics 14 exposure
     T=P[0];AMP=P[1];yh=P[2];hcam=P[3];ybase=P[4];lightv=P[5];f=1720;cxp=960;nh=P[10];nd=P[11];nr=P[12];cool=P[13]; Bx=P[15];By=P[16];Br=P[17];Brot=P[18];Son=P[19];St=P[20];Sfall=P[21]; YLAND=P[25]>0?P[25]:ybase+190; if(P[22]>0){latex[0]=P[22];latex[1]=P[23];latex[2]=P[24];}
-    if(nh)fread(He,4,8*nh,stdin); if(nd)fread(Dr,4,5*nd,stdin); if(nr)fread(Ri,4,4*nr,stdin); if(fread(raw,1,PW*PH*3,stdin)<1)break; if(fread(mat,1,PW*PH,stdin)<1)break; for(long i=0;i<PW*PH*3;i++)plate[i]=LUTs[raw[i]];
+    if(nh)fread(He,4,8*nh,stdin); if(nd)fread(Dr,4,5*nd,stdin); if(nr)fread(Ri,4,4*nr,stdin); if(fread(raw,1,PW*(PH+EX)*3,stdin)<1)break; if(fread(mat,1,PW*PH,stdin)<1)break; for(long i=0;i<(long)PW*(PH+EX)*3;i++)plate[i-(long)PW*EX*3]=LUTs[raw[i]];
     for(int i=0;i<NW;i++){ float A=am[i]*AMP; phT[i]=fmodf(ph[i]-om[i]*T,6.2831853f);a1_[i]=A;akx[i]=A*kx[i];akz[i]=A*kz[i];axx[i]=A*kx[i]*kx[i];azz[i]=A*kz[i]*kz[i];axz[i]=A*kx[i]*kz[i]; } drops(yh+f*hcam/3.25f+58);
     float s=P[6],cr=cosf(P[9]),sr=sinf(P[9]),ex=P[14]; 
     #pragma omp parallel for schedule(dynamic,8)
