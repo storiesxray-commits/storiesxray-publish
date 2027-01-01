@@ -123,9 +123,9 @@ def house(key,col,age=1.,k=-.85,lid=.42,brow=-.8,gaze=(0,-.5),dcol=(.16,.17,.19)
 _hg=None
 def hedge(name,L,h,d,seed=1):
     r=np.random.default_rng(seed); m=M(); n=int(L*h*260); P=np.stack([r.uniform(-L/2,L/2,n),r.uniform(-d/2,d/2,n),r.uniform(0,h,n)],1); q=np.abs(P/np.array([L/2,d/2,h/2])-np.array([0,0,1])); P=P[q.max(1)>.72]; n=len(P); a=r.normal(size=(n,3)); a/=np.linalg.norm(a,axis=1,keepdims=True); b=np.cross(a,r.normal(size=(n,3))); b/=np.linalg.norm(b,axis=1,keepdims=True); s=r.uniform(.035,.07,(n,1)); V=np.stack([P-a*s,P+b*s*.5,P+a*s,P-b*s*.5],1).reshape(-1,3); i=np.arange(n)[:,None]*4; return ply(name,V,np.concatenate([i+[0,1,2],i+[0,2,3]]),None)
-def ground(y_lawn=-3.2,wide=90.):
+def ground(y_lawn=-3.2,wide=700.):
     o={}; q=lambda n,y0,y1,z,b:o.__setitem__(n,{'type':'ply','filename':ply(n,[(-wide,y0,z),(wide,y0,z),(wide,y1,z),(-wide,y1,z)],[[0,1,2],[0,2,3]],[(-wide,y0),(wide,y0),(wide,y1),(-wide,y1)]),'bsdf':b})
-    q('g_lawn',y_lawn,60,0.,tex('leafy_grass',.45,.95,.05,tint=(.72,.80,.52))); q('g_walk',y_lawn-1.7,y_lawn,.02,tex('concrete_pavement',.33,.9,.03,tint=(1.25,1.2,1.12))); q('g_road',y_lawn-9.5,y_lawn-1.85,-.12,tex('asphalt_02',.25,.9,.03)); q('g_far',y_lawn-60,y_lawn-9.5,0.,tex('leafy_grass',.45,.95,tint=(.72,.80,.52)))
+    q('g_lawn',y_lawn,900,0.,tex('leafy_grass',.45,.95,.05,tint=(.72,.80,.52))); q('g_walk',y_lawn-1.7,y_lawn,.02,tex('concrete_pavement',.33,.9,.03,tint=(1.25,1.2,1.12))); q('g_road',y_lawn-9.5,y_lawn-1.85,-.12,tex('asphalt_02',.25,.9,.03)); q('g_far',y_lawn-500,y_lawn-9.5,0.,tex('leafy_grass',.45,.95,tint=(.72,.80,.52)))
     o['g_curb']={'type':'ply','filename':M().box((0,y_lawn-1.77,-.04),(wide,.08,.075)).save('curb'),'bsdf':paint((.62,.60,.56),.9)}; return o
 def denoise(c,a,n): import pyoidn; return np.asarray(pyoidn.denoise(c,a,n,hdr=True))
 def rays(cam,fov,W,H):
