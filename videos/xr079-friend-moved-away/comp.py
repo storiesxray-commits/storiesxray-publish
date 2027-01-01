@@ -20,13 +20,20 @@ def world(i):
         if cur: cur.close()
         cur=Part(p,k)
     return cur.next()
+def mist(c,m,cam,fov,t):
+    """the crane: the field's horizon seam is healed and the stretched far ground melts into the mist"""
+    e,a=np.asarray(cam[0],float),np.asarray(cam[1],float); d=a-e; d[2]=0; y=Z.project(cam,fov,W,H,e+d/np.linalg.norm(d)*4000)[1]; h=int(round(y)); free=(cv2.dilate(m[...,1],np.ones((5,5),np.uint8))<8)[...,None].astype(np.float32); q=np.flatnonzero((m[max(h-20,0):h+40,:,1]>90).mean(1)>.3); h=h if not len(q) else int(q.mean())+max(h-20,0); free[:h+14]=1.   # nothing of ours reaches the horizon
+    if 30<h<H-30:
+        A,B=c[h-14:h-10].mean(0),c[h+10:h+14].mean(0); k=np.linspace(0,1,21)[:,None,None]; c[h-10:h+11]=cv2.GaussianBlur((A*(1-k)+B*k).astype(np.float32),(0,0),5)*free[h-10:h+11]+c[h-10:h+11]*(1-free[h-10:h+11])
+    q=free*np.minimum(c,2.2); b=lambda x:cv2.resize(cv2.GaussianBlur(cv2.resize(x,(W//8,H//8),interpolation=cv2.INTER_AREA),(0,0),9),(W,H)); B=b(q)/np.maximum(b(free[...,0]),.05)[...,None]
+    S=lambda p,q:(lambda v:v*v*(3-2*v))(np.clip((YY-p)/(q-p),0,1)); w=(S(h-60,h+10)*(1-S(h+250,h+420)))[...,None]*free*sm(3.9,4.7,t)*.88; return c*(1-w)+B*w
 # ---- words
 KEY={'moving','away','nothing','close','18','family','friends','drifted','call','women','men','talking','together','25','promise','her','him','coming','closer','difference'}; CH=[]; NUM={'eighteen':'18'}
 for s in T['sentences']:
     c=[]
     for w in s['words']:
         c.append((NUM.get(w['w'],w['w']),w['s'],w.get('e',w['s']+.3))); 
-        if w['w'][-1] in '.?!:,' or len(' '.join(x[0] for x in c))>34: CH.append(c); c=[]
+        if w['w'][-1] in '.?!:,' or len(' '.join(x[0] for x in c))>34 or w['w'] in('followed','ended'): CH.append(c); c=[]
     if c: CH.append(c)
 M=[]                                                                  # a word never stands alone
 for c in CH:
@@ -66,6 +73,7 @@ def frame(i):
     if n=='bump': g=bump(t)
     else:
         c,m=world(i); c=c.copy(); cam,fov=d['cam'],float(d['fov'])
+        if n=='crane': c=mist(c,m,cam,fov,t).astype(np.float32)
         if n=='call':
             xs=glob.glob(PD+f'/**/x_{i:05d}.jpg',recursive=True); x=cv2.imread(xs[0],0).astype(np.float32)/255; Y=m[...,2].astype(np.float32)/255*20-1; on=m[...,2]>6; line=-1.2+21*F.se(17.25,18.9,t)**1.15; a=(1/(1+np.exp(np.clip((Y-line)*9,-30,30))))*on; a=cv2.GaussianBlur(a.astype(np.float32),(0,0),1.2)[...,None]; y=c.mean(2,keepdims=True); q=(y/(1+y))**1.05*np.float32([.13,.40,.39])*1.5; pv=F.pulse(t); gl=np.exp(-((Y-pv)/.55)**2)*on; X=q+x[...,None]*MINT*(1.15+2.2*gl[...,None]); c=c*(1-a)+X*a; e=np.exp(-((Y-line)/.10)**2)*on; c=c+(e+.35*cv2.GaussianBlur(e.astype(np.float32),(0,0),18))[...,None]*MINT*2.2*(1-sm(18.8,18.95,t))
         if n=='women':
@@ -79,6 +87,7 @@ def frame(i):
                 if a<t<b: c=pulse(c,cam,fov,-.3,-8*F.S,(t-a)/(b-a)*1.1)
         c=F.put_people(Z,c,None,[m[...,0],m[...,1]],d,t)
         b=cv2.resize(np.minimum(np.maximum(c-1.1,0),6),(W//4,H//4),interpolation=cv2.INTER_AREA); b=cv2.GaussianBlur(b,(0,0),9)*.6+cv2.GaussianBlur(b,(0,0),30)*.4; c=c+cv2.resize(b,(W,H))*.10
+        if n=='men': z_=1.16; c=cv2.warpAffine(c.astype(np.float32),np.float32([[z_,0,(1-z_)*380],[0,z_,0]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)   # the take ends under his knees
         g=Z.tone(c,1.06).astype(np.float32)
         if d['env'][0]=='s': g=g*(1-.20*sm(900,0,0) if 0 else 1)
     g=np.uint8(np.clip(g*VG+GR[(i//2)%11],0,255)); return words(g,t)

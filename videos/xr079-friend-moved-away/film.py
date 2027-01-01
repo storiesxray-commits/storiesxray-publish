@@ -47,7 +47,7 @@ def shot(t):
     elif n in('men','line','empty'):
         d.update(seats=[(-q*S,0,0,0,q,1.) for q in range(0,9)],arms=[.47,-8*S-.47],fov=44,people=['him'],cam=(mx((-2.05,-.95,1.28),(-1.95,-.90,1.27),ss(23.5,25.3,t)),(.25,-.05,1.16)))
         if n!='men': k=se(25.0,27.1,t); d.update(fov=48,people=['himfar','herfar'],centre=(-8.,-2.),cam=(mx((-9.0,-1.9,1.55),(-15.2,-2.96,1.75),k),mx((.2,-1.9,1.25),(.2,-2.96,1.55),k)))
-        if n=='empty': d['cam']=(mx((-15.2,-2.96,1.75),(-14.5,-2.96,1.70),ss(27.0,29.1,t)),(.2,-2.96,1.55))
+        if n=='empty': k=ss(26.9,29.3,t); d.update(fov=42,centre=(-1.9,4.),cam=(mx((-2.15,4.45,1.42),(-1.95,3.95,1.40),k),mx((.34,-3.,1.62),(.38,-3.,1.58),k)))
     elif n in('play','night'):
         G=S*(12*(1-se(29.0,30.05,t))) if n=='play' else 0
         q=[(0,0,0,0,0,1.),(-.70-G,0,0,0,1,1.),(-.70-G-S,0,0,0,2,1.)]; y=-.70-G+S
@@ -97,16 +97,22 @@ def cap(Z,B):                                                         # a gradua
 PP=os.environ.get('XR_PP','/home/claude/w79/pp'); _pc={}
 def plate(tag,who,tt):                                                # nearest frame of the take (24 fps); final uses the 60 fps version of the same folders
     fps=60 if os.path.exists(f'{PP}/{tag}60') else 24; D=f'{PP}/{tag}'+('60' if fps==60 else ''); n=len(os.listdir(D+'/h')); i=int(np.clip(round(tt*fps),0,n-1)); a=f'{D}/f/{i:04d}.jpg'; b=f'{D}/{who}/{i:04d}.png'
+    if len(_pc)>24: _pc.clear()
     for p in(a,b):
         if p not in _pc:
-            if len(_pc)>24: _pc.clear()
             _pc[p]=cv2.imread(p,-1 if p.endswith('png') else 1)
+            if p==a and tag=='b' and who=='h':                        # two white threads of her jeans lie over his leg in the take
+                x=_pc[p][670:745,850:940]; h=cv2.cvtColor(x,cv2.COLOR_BGR2HSV); k=cv2.dilate(np.uint8((h[...,1]<95)&(h[...,2]>105)),np.ones((5,5),np.uint8)); _pc[p][670:745,850:940]=cv2.inpaint(x,k,4,cv2.INPAINT_TELEA)
     return _pc[a],_pc[b]
 pulse=lambda t:-1+16*((t-18.0)/.85 if t<18.95 else (t-18.95)/.85)
 def put_people(Z,c,m,dd,d,t):
     P=d['people']; cam=d['cam']; fov=float(d['fov']); H,W=c.shape[:2]; F=[1.35,1.12,.80]
     def one(tag,who,tt,at,ppm,anchor,**k): 
-        nonlocal c; f,a=plate(tag,who,tt); z=Z.project(cam,fov,W,H,at)[3]; fr=cv2.GaussianBlur(np.float32((dd<z-.30)&(m>.5)) if m is not None else dd[0 if at[1]==0 else 1].astype(np.float32)/255,(0,0),1.0); c=Z.person(c,f,a,at,ppm,anchor,cam,fov,fog=F if d['env'][0]=='s' else None,cut=1-fr,**k)
+        nonlocal c; f,a=plate(tag,who,tt)
+        if d['name']=='empty' and who=='h': a=a.copy(); a[930:]=0      # his feet are behind the arm of the sofa
+        z=Z.project(cam,fov,W,H,at)[3]
+        if z<.7: return                                                # still behind the lens
+        fr=cv2.GaussianBlur(np.float32((dd<z-.30)&(m>.5)) if m is not None else dd[0 if at[1]==0 else 1].astype(np.float32)/255,(0,0),1.0); c=Z.person(c,f,a,at,ppm,anchor,cam,fov,fog=F if d['env'][0]=='s' else None,cut=1-fr,**k)
     u=t-CUTS[NAMES.index(d['name'])]
     for p in P:
         if p=='far': one('b','h',u%3.9,(-.06,d['F'],.50),640,(770,790),ex=1.9)
