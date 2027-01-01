@@ -1,5 +1,5 @@
 # xr066 V3 round 5: the balloon's tears fill the bedroom. Water is heard from the first frame, freezes with the picture, runs backwards, and is silent at the end.
-MUSIC.update(tension_start=18.0, tension_len=25.0, resolve=49.65, dip=41.75, dip_w=1.8, gain=1.35, sfx_duck=1.0, sting_gain=.62, motif=dict(start=0.0, bpm=60, minor=[220.0, 329.63, 440.0, 392.0, 329.63, 261.63], major=[220.0, 329.63, 440.0, 554.37, 440.0, 329.63], gain=.13))
+MUSIC.update(voice_lift=[(56.35, 57.85, 3.0)], mute=[(55.9, 57.95)], tension_start=18.0, tension_len=25.0, resolve=49.65, dip=41.75, dip_w=1.8, gain=1.35, sfx_duck=1.0, sting_gain=.62, motif=dict(start=0.0, bpm=60, minor=[220.0, 329.63, 440.0, 392.0, 329.63, 261.63], major=[220.0, 329.63, 440.0, 554.37, 440.0, 329.63], gain=.13))
 _put = put
 def film(at): return at if at < 4.205 else None if at < 9.72 or 19.55 <= at < 28.55 else at - (5.615 if at < 19.55 else 9.151)   # cues are written in the time of the full take; the cut of 1/1/2027 moves them
 def put(x, at, g=.01, *a, film_time=False, **k):
@@ -34,7 +34,7 @@ put(whoosh(.9), 43.5, .020, pan=-.3); [put(paper(), 44.0 + .8 * rng.random(), .0
 put(stop_(.5), 49.25, .045); put(click(500, .04), 49.3, .040); put(whoosh(.8), 50.0, .014); put(stop_(.9), 50.45, .040)          # and time stops in the air
 put(whoosh(.9), 52.1, .020, pan=.3); [put(paper(), 52.6 + .8 * rng.random(), .016, pan=.4) for k in range(34)]; put(gold(1.4), 53.2, .016)
 put(stop_(.6), 63.38, .045); put(click(500, .04), 63.4, .030)
-put(click(640, .04), 65.55, .035); put(room(2.2), 65.6, .010); put(cloth(.8), 65.7, .026); put(gold(2.0), 65.6, .020); [put(paper(), 66.2 + 1.2 * rng.random(), .012, pan=.5 * np.sin(k)) for k in range(14)]
+put(click(640, .04), 65.50, .020)   # almost nothing under her last line
 
 def fall(d, g=1., a=.03, r=.15): t = t_(d); n = rng.standard_normal(len(t)); return (bp(n, 420, 2600) * .8 + lp(rng.standard_normal(len(t)), 240, 3) * 1.6 + bp(rng.standard_normal(len(t)), 2600, 7800) * .28 * (.6 + .4 * lp(rng.standard_normal(len(t)), 9) * 14)) * env(d, a, r) * g   # heavy water landing in water
 def lap(d): t = t_(d); y = np.zeros(len(t)); [y.__setitem__(slice(i, i + len(q)), y[i:i + len(q)] + q[:len(y[i:i + len(q)])]) for i, q in ((int(k * SR), drip(420 + 500 * rng.random()) * (.3 + .7 * rng.random())) for k in np.arange(.05, max(.1, d - .4), .19) + .08 * rng.random())]; return y * env(d, .1, .3)
@@ -49,7 +49,7 @@ put(room(2.05), 55.4, .008); put(clink(), 56.0, .010)
 put(splash(.5), 57.45, .024); put(fall(.18, 1., .004, .012), 57.45, .046); put(stop_(.6), 57.62, .042); put(click(500, .04), 57.62, .032)                       # 'pause?': the falls stop in the air
 for k in range(9): put(glass() * .5, 58.2 + .52 * k, .004 + .003 * (k % 3), pan=.6 * np.sin(k * 2.1))                                                          # hanging drops
 put(gold(2.6), 59.9, .016)
-put(gold(1.6), 66.8, .016); put(drip(700), 67.35, .016); put(room(1.6), 66.8, .006)                                                                            # one last drop on still water
+put(drip(700), 67.35, .004)                                                                            # one last drop on still water
 F = dict(film_time=True)                                                                                                                                        # the question: up at the laughing balloon, down its water, in
 put(splash(.7), 13.94, .030, **F); put(fall(3.6, 1., .02, .4), 13.94, .032, **F); put(whoosh(.9), 16.8, .024, **F); put(fall(1.8, .7, .3, .5), 17.0, .020, pan=.3, **F); put(lap(1.8), 17.2, .010, **F); put(whoosh(1.2), 17.75, .022, **F); put(under(1.5), 18.0, .020, **F)
 
@@ -62,4 +62,4 @@ for k in range(26): put(bub(330 + 420 * rng.random()), 19.4 + .9 * rng.random() 
 for k in range(34): put(bub(260 + 520 * rng.random()), 24.57 + 1.25 * rng.random() ** 1.3, .020, pan=-.25, **F)                                                # he shouts: only bubbles come out
 for k in range(30): put(bub(300 + 400 * rng.random()), 26.5 + .7 * k, .004, pan=.7 * np.sin(k * 1.7), **F)
 put(splash(.8), 48.25, .030, **F)
-put(splash(.6), 56.42, .016, pan=.2, **F); put(fall(1.3, 1., .05, .3), 56.50, .010, pan=.18, **F); put(fall(1.45, 1., .7, .01), 57.38, .046, pan=.18, **F); put(lap(2.3), 56.6, .010, pan=-.2, **F)                     # 'Then don't let go': it runs again, into frame 0
+put(fall(1.0, 1., .35, .01), 57.82, .046, pan=.18, **F); put(lap(1.0), 57.8, .010, pan=-.2, **F)                     # 'Then don't let go': it runs again, into frame 0

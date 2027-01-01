@@ -9,9 +9,8 @@
   "youtube"
  ],
  "series": "X-Ray Everyday",
- "status": "hold",
- "hold_reason": "WAITING FOR THE OWNER 1/1/2027. Two independent reviewers: first 3 s 7 (min 9), want to keep watching 6 (min 8), after the end 7 (min 8.5), one film 7.5 (min 8.5), craft 7.25 (min 8), opening 7.5 (min 9); topic understood 9. Weak: tennis figures, 29 s without the woman, still stretch 51.8-56.4. Their two real defects (stray frame 13.95, caption jump 46.25) are fixed in this file. Audio not heard.",
- "title": "best morning of her life. so why is she crying?",
+ "status": "ready",
+ "title": "Best morning of her LIFE. So why is she crying?",
  "thumb_time": 0.35,
  "experiment": {
   "engine": "hyperframes",
@@ -55,7 +54,7 @@
   "long_reason": "One question with a real experiment in two halves: a new clue every 5 to 8 s and the answer only at 0:49. The two lines that could go (decorating the room, the logo) are already out.",
   "brand_note": "No logo: the blind viewer of 25/12 would have left right after it (27.2 s); owner rule of 1/1/2027, first 5 seconds, point 5"
  },
- "description": "Two photos of the same tennis player after big wins: one roaring, one that looks sad. Psychologists Oriana Aragón and John Bargh told one group he wanted to keep going, and 93% picked the roar. They told another group he wanted to pause and stay still, and 91% picked the sad-looking face.\n\nThat's a hint about happy tears, not proof. Happy and sad tears come from the same little gland above each eye, so they look alike. What they mean may be different.\n\nMom, daughter and the bedroom are real clips from Coverr. The crying balloon, the flood, the paper hearts and the X-ray are ours.\n\nSources:\nhttps://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf\nhttps://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning\nhttps://www.psychologicalscience.org/journals/psychological-science/0956797614561044/\nhttps://www.ncbi.nlm.nih.gov/books/NBK532914/\n\n#happytears #emotions #psychology",
+ "description": "What are happy tears saying? One clue is in two photos of the same tennis player after big wins: one roaring, one that looks sad. Psychologists Oriana Aragón and John Bargh told one group he wanted to keep going, and 93% picked the roar. They told another group he wanted to pause and stay still, and 91% picked the sad-looking face.\n\nThat's a hint about happy tears, not proof. Happy and sad tears come from the same little gland above each eye, so they look alike. What they mean may be different.\n\nMom, daughter and the bedroom are real clips from Coverr. We built the crying balloon, the flood, the paper hearts and the X-ray.\n\nSources:\nhttps://acmelab.yale.edu/sites/default/files/aragon_bargh_so_happy_i_could_shout_in_press_2017.pdf\nhttps://www.bps.org.uk/psychologist/tears-were-and-still-are-crucial-our-functioning\nhttps://www.psychologicalscience.org/journals/psychological-science/0956797614561044/\nhttps://www.ncbi.nlm.nih.gov/books/NBK532914/\n\n#happytears #emotions #psychology",
  "tags": [
   "happy tears",
   "why do we cry when we are happy",
@@ -93,16 +92,19 @@
  "sensitive_review": "Everyday emotion, no diagnosis and no advice; 'maybe' is kept in the voice. No tear was added to anyone's face: tears exist only inside our X-ray and on a drawn balloon and on a drawn balloon and on a drawn balloon and on a drawn balloon and on a drawn balloon. The real players of the study are not named or shown: the two photos are anonymous silhouettes.",
  "qa_words_ok": [
   "acmelab",
+  "arag",
   "aragon",
+  "aragón",
   "bargh",
   "coverr",
   "happytears",
   "mixkit",
+  "oriana",
   "vingerhoets",
   "yale"
  ],
  "writing": {
-  "title_form": "minúscula",
+  "title_form": "MAYÚSCULA",
   "desc_form": "(b) el experimento primero",
   "desc_len": "corta",
   "pinned_type": "opinión"

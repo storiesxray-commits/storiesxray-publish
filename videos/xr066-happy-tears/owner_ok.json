@@ -1,0 +1,28 @@
+{
+ "date": "2027-01-01 16:36 Cordoba",
+ "quote": "Dale prográmalo para el 7",
+ "asked": "whether to schedule it on YouTube and then Instagram although it does not reach the channel minimums (he changed the date to 7/1)",
+ "told_before": "first 3 s 7, want to keep watching 6, end 7, one film 7.5, craft 7.25, topic understood 9; weak faceless tennis figure; 29 s without the mother; the viewer would leave at second 21; two defects fixed and not re-scored; audio not heard",
+ "found_after_and_told_when_scheduling": "measured movement: one stretch of 6.4 s without a visual event, 3.7 events per 10 s, 12 soft frames. After his yes only the sound changed (last line clearer, water and music under it lower) and the file was encoded again from the same master",
+ "sha256": "88a8f6153b65e6e441672f40a316e5f98905d91e1b95c3a27aa900646f0cd6d4",
+ "codes": [
+  "xr3:opening_too_weak:7.5(need 9)",
+  "xr3:a_later_shot_grips_more_than_the_opening:7.5>=7.5",
+  "joins:feels_like_stock_clips:7.5(min 8.5)",
+  "story:story_was_judged_on_another_file",
+  "story:viewer_got_lost_at:[18.5, 20, 31.5]",
+  "story:first_3s_do_not_stop_the_scroll:7(min 9)",
+  "story:does_not_leave_you_amazed:7(min 8.5)",
+  "story:looks_like_stock_footage_at:[7.5]",
+  "story:first_5s_score_want_to_keep_watching:6(min 8)",
+  "story:long_and_the_viewer_leaves_at:{'second': 21, 'why': 'the woman is gone and two small faceless tennis photos appear; for a few seconds it is not clear what tennis has to do with her'}",
+  "story:long_with_slow_stretches:[[14.0, 17.5, 'the balloon crying again while the question repeats'], [21.0, 23.5, 'photos almost still'], [32.5, 34.5, 'triangle and photos hold'], [37.0, 41.5, 'same set-up as 28-34'], [49.5, 53.5, 'frozen room, a few words at a time']]",
+  "story:s02:does_not_explain_its_phrase:5(min 7)",
+  "story:s06:does_not_explain_its_phrase:5(min 7)",
+  "story:s08:does_not_explain_its_phrase:6(min 7)",
+  "story:s08:has_nothing_to_do_with_the_rest",
+  "dynamics:6.4s_without_a_visual_event",
+  "dynamics:only_3.7_visual_events_per_10s",
+  "frames:soft_frame at 9.97s (sharpness 29 vs 348)  (+11 more)"
+ ]
+}
