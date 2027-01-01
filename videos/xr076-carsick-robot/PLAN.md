@@ -37,3 +37,9 @@ Rehacer: `track.py` (giro y vibración), `film.py s01 ... s18` (planos, 30 cps, 
 Mezcla medida: nuestro 48,6 % (FALTA llegar a 50), real con animación 26,8 %, real plano 24,6 %.
 Falta: OK o cambios del dueño, subir lo nuestro a >= 50 %, treatment.json / xr3.json / director, revisión independiente, maquetas a 1080 nativo y 60 cps, qa.py, miniatura, programar.
 Trampa: en las maquetas, el disco gira con ángulo CRECIENTE; al revés el auto va marcha atrás.
+
+# V3 (1/1/2027): CORTE FINAL A 1080p60, 1:44 (el dueño ve "xr076-version-2.mp4")
+Cambios: dos frases fuera (`cutvoice.py`), tinta coral que se atrasa, mareo en el gancho, ojo y oreja dentro de los aros, rótulos en la cabina, subtítulos arriba. Mezcla: 62 % nuestro, 15 % real plano, resto real con animación.
+Espectador a ciegas (1/1): primeros 3 s 7 · primeros 5 s 7 · final 7 · una sola película 7 · claridad 8. El primero (26/12) dio 6 / - / 6,5 / 7.
+Lo que pide: celular y mareo desde el segundo 1; logo más corto y respuesta antes (se iría en 44,5); rótulos "wheel" y "liquid" en 10-13,5 y sin bloque crema; cambiar 38-44 (volante solo); parches beige del estómago; recortar 72-88.
+No programar sin un sí del dueño a esos números.
