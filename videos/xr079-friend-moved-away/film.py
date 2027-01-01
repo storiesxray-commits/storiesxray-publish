@@ -3,8 +3,8 @@ python film.py comp <world dir> <out.mp4|dir> [...]   people (real takes, never 
 import sys,os,json,numpy as np,cv2
 V=os.path.dirname(os.path.abspath(__file__)); R=os.path.abspath(V+'/../..'); sys.path.insert(0,R+'/engine/sofa'); S=.74; FONT=R+'/assets/fonts/SpaceGrotesk-700.ttf'
 ss=lambda a,b,t:(lambda u:float(u*u*(3-2*u)))(np.clip((t-a)/(b-a),0,1)); se=lambda a,b,t:(lambda u:float(u**3*(u*(6*u-15)+10)))(np.clip((t-a)/(b-a),0,1)); mx=lambda a,b,k:np.array(a,float)*(1-k)+np.array(b,float)*k
-END=42.80; CUTS=[0,1.83,3.75,5.95,9.15,12.02,14.62,17.05,19.80,23.58,27.20,29.05,30.60,32.20,35.45,38.80]
-NAMES=['away','bump','crane','months','split','family','drift','call','women','men','empty','play','night','study','again','coming']
+END=42.80; CUTS=[0,1.83,3.75,5.95,9.15,12.02,14.62,17.05,19.80,23.58,25.28,27.20,29.05,30.60,32.20,35.45,38.80]
+NAMES=['away','bump','crane','months','split','family','drift','call','women','men','line','empty','play','night','study','again','coming']
 def chain(F,sgn=1,n=80):
     """her seat at 0; everybody else's end at F metres; the sofa grows between them: whole seats travel with the friend, the new one swells next to her"""
     o=[(0,0,0,0,0,1.)]; k=0
@@ -31,7 +31,7 @@ def shot(t):
         F=far(t); d.update(seats=chain(F),arms=[-.47,F+.47],F=F)
         cam=((.10,-2.15,1.50),(-.44,3.,.80))
         if n=='away': cam=(mx((.06,-2.02,1.46),(.12,-2.30,1.56),ss(0,1.8,t)),mx((-.46,3.,.78),(-.40,3.,.84),ss(0,1.8,t)))
-        if n=='crane': k=se(3.6,6.1,t); cam=(mx((.5,-3.0,1.9),(1.5,-6.4,5.4),k),mx((-.3,4.,.7),(-.1,9.,.0),k))
+        if n=='crane': k=se(3.6,6.1,t); cam=(mx((.5,-3.0,1.9),(1.5,-6.4,5.4),k),mx((-.3,4.,.7),(-.1,9.,.0),k)); d['far']=45.; d['haze']=(1.35,1.10,.74,float(mx(60,14,k)),float(mx(90,22,k)))
         if n=='family': cam=(mx((.05,-3.15,1.72),(.02,-2.95,1.68),ss(12,14.6,t)),(-.78,1.9,.66)); d['chairs']=1
         if n=='drift': cam=(mx((.12,-2.3,1.56),(.10,-2.0,1.50),ss(14.6,17,t)),mx((-.44,3.,.84),(-.30,3.,.92),ss(14.6,17,t))); d['fov']=mx(56,44,ss(14.6,17,t))
         if n=='women': cam=(mx((.16,-2.45,1.58),(.10,-2.2,1.52),ss(19.8,23.5,t)),(-.44,3.,.84))
@@ -41,20 +41,21 @@ def shot(t):
     elif n=='months':
         v=S*(-.5+1.0*min(u,1.0)+16.1*se(.55,2.70,u))+.30; d.update(seats=[(-k*S,0,0,0,k,1.) for k in range(-3,26)],nums=18,cam=((-1.95,-v+.55,1.02),(.25,-v-.42,.66)),fov=54); d['centre']=(-1.,-6.5)
     elif n=='split':
-        d.update(star=6,grow=se(-.3,2.75,u),cam=(mx((-2.6,-3.9,3.5),(-4.2,-6.6,6.6),se(0,2.9,u)),(0,.55,.2)),fov=52,caps=1)
+        d.update(star=6,grow=se(-.3,2.75,u),cam=(mx((-2.6,-3.9,3.5),(-4.2,-6.6,6.6),se(0,2.9,u)),(0,.55,.2)),fov=52,caps=1,far=40.,haze=(.62,.55,.36,13.,20.))
     elif n=='call':
         d.update(seats=chain(far(t)),arms=[far(t)+.47],cam=(mx((-.02,-1.35,1.30),(-.10,-1.18,1.27),ss(17,19.8,t)),(-.60,2.6,.98)),fov=50,F=far(t),people=['far','near2'],pulse=(17.9,19.6))
-    elif n in('men','empty'):
-        k=se(24.9,27.0,t); d.update(seats=[(-q*S,0,0,0,q,1.) for q in range(0,15)],arms=[.47,-14*S-.47],cam=(mx((-3.05,-1.05,1.22),(-20.5,-5.2,2.1),k),mx((.25,-.12,.84),(.2,-5.2,1.6),k)),fov=48,people=['him'],centre=(-11.,-4.))
-        if n=='empty': d['cam']=(mx((-20.5,-5.2,2.1),(-19.5,-5.2,2.0),ss(27.0,29.1,t)),(.2,-5.2,1.6)); d['people']=['him','herfar']
+    elif n in('men','line','empty'):
+        d.update(seats=[(-q*S,0,0,0,q,1.) for q in range(0,15)],arms=[.47,-14*S-.47],fov=44,people=['him'],cam=(mx((-2.05,-.95,1.28),(-1.95,-.90,1.27),ss(23.5,25.3,t)),(.25,-.05,1.16)))
+        if n!='men': k=se(25.0,27.1,t); d.update(fov=48,people=['himfar','herfar'],centre=(-11.,-4.),cam=(mx((-12.5,-2.6,1.9),(-20.5,-5.2,2.1),k),mx((.2,-2.6,1.3),(.2,-5.2,1.6),k)))
+        if n=='empty': d['cam']=(mx((-20.5,-5.2,2.1),(-19.6,-5.2,2.05),ss(27.0,29.1,t)),(.2,-5.2,1.6))
     elif n in('play','night'):
         G=S*(12*(1-se(29.0,30.05,t))) if n=='play' else 0
         q=[(0,0,0,0,0,1.),(-.70-G,0,0,0,1,1.),(-.70-G-S,0,0,0,2,1.)]; y=-.70-G+S
         while y<-.30: q.append((y,0,0,0,int(abs(y)/S)%3,1.)) ; y+=S
-        d.update(seats=q,arms=[.47,-.70-G-S-.47],cam=(mx((-2.95,-1.35,1.20),(-2.75,-1.25,1.18),ss(29,30.6,t)),(.30,-.36,.84)),fov=46,people=['himb','herb'],G=G)
-        if n=='night': d.update(env='vignaioli_night',sun=0.,light=1.,cam=(mx((-2.95,-1.35,1.20),(-2.80,-1.28,1.18),ss(30.6,32.2,t)),(.30,-.36,.84)),people=['hime','here'])
+        d.update(seats=q,arms=[.47,-.70-G-S-.47],cam=(mx((-2.58,-1.15,1.34),(-2.40,-1.05,1.33),ss(29,30.6,t)),(.30,-.27,1.21)),fov=45,people=['himb','herb'],G=G)
+        if n=='night': d.update(env='vignaioli_night',sun=0.,light=1.,cam=(mx((-2.05,-1.10,1.26),(-1.95,-1.05,1.26),ss(30.6,32.2,t)),(.25,-.36,1.13)),people=['hime','here'])
     elif n=='study':
-        d.update(grid=5,cam=(mx((-7.5,-6.,4.6),(-8.6,-7.0,5.6),ss(32.2,35.4,t)),(0.2,.5,.1)),fov=44)
+        d.update(grid=5,cam=(mx((-9.6,-8.,6.4),(-10.6,-8.8,7.4),ss(32.2,35.4,t)),(-.1,.2,-.2)),fov=46,far=40.,haze=(.62,.55,.36,17.,18.))
     return d
 def world(t,W,H,spp):
     import sofa as Z; d=shot(t); n=d['name']
@@ -77,11 +78,14 @@ def world(t,W,H,spp):
         for (nm,x,y,yaw,t0) in (('ArmChair_01',-1.28,.35,-75,12.35),('Rockingchair_01',-1.42,1.45,-110,12.95),('painted_wooden_chair_01',-1.20,-.62,-40,13.55)):
             k=se(t0-.35,t0+.55,t); hop=abs(np.sin(np.pi*3*min(1,max(0,(t-t0+.35)/.9))))*.07*(1-k**6); ex.update(Z.gltf(nm,(x-2.4*(1-k),y+.5*(1-k)),yaw+14*np.sin(9*(t-t0))*(1-k),dz=hop))
     P=d['people']
-    if 'near' in P or 'near2' in P: ex.update(Z.proxy(0,i=0,big=.9))
+    if 'near' in P or 'near2' in P: ex.update({k:v for k,v in Z.proxy(0,x=.02,i=0,big=.80).items() if k[-1]!='b'})
     if 'far' in P: ex.update(Z.proxy(d['F'],i=1,big=.82))
-    if set(P)&{'him','himb'}: ex.update(Z.proxy(0,i=0,big=.82))
-    if 'herb' in P: ex.update(Z.proxy(-.70-d['G'],i=1,big=.82))
-    env=d['env']; return Z.shot(d['cam'],[],d['arms'],fov=float(d['fov']),W=W,H=H,spp=spp,sun_to=d['sun'],env=env+'_4k.hdr',bg_env=(env+'_8k.hdr' if env[0]=='s' and W>700 else env+'_4k.hdr'),extra=ex,light=d['light'],centre=d['centre'],far=d['far'])+(d,)
+    tor=lambda y,i:{k:v for k,v in Z.proxy(y,x=.05,i=i,big=.80).items() if k[-1]=='a'}
+    if set(P)&{'him','himb','himfar','hime'}: ex.update(tor(0,0))
+    if 'herfar' in P: ex.update(tor(-14*S,1))
+    if 'herb' in P: ex.update(tor(-.70-d['G'],1))
+    if 'here' in P: ex.update(tor(-.70,1))
+    env=d['env']; return Z.shot(d['cam'],[],d['arms'],fov=float(d['fov']),W=W,H=H,spp=spp,sun_to=d['sun'],env=env+'_4k.hdr',bg_env=(env+'_8k.hdr' if env[0]=='s' and W>700 else env+'_4k.hdr'),extra=ex,light=d['light'],centre=d['centre'],far=d['far'],haze=d.get('haze'))+(d,)
 _cap=None
 def cap(Z,B):                                                         # a graduation cap: a board, a skull cap, a button and a tassel
     global _cap
@@ -98,17 +102,20 @@ def plate(tag,who,tt):                                                # nearest 
             if len(_pc)>24: _pc.clear()
             _pc[p]=cv2.imread(p,-1 if p.endswith('png') else 1)
     return _pc[a],_pc[b]
+pulse=lambda t:-1+16*((t-18.0)/.85 if t<18.95 else (t-18.95)/.85)
 def put_people(Z,c,m,dd,d,t):
     P=d['people']; cam=d['cam']; fov=float(d['fov']); H,W=c.shape[:2]; F=[1.35,1.12,.80]
     def one(tag,who,tt,at,ppm,anchor,**k): 
-        nonlocal c; f,a=plate(tag,who,tt); z=Z.project(cam,fov,W,H,at)[3]; fr=cv2.GaussianBlur(np.float32((dd<z-.30)&(m>.5)),(0,0),1.0); c=Z.person(c,f,a,at,ppm,anchor,cam,fov,fog=F if d['env'][0]=='s' else None,cut=1-fr,**k)
+        nonlocal c; f,a=plate(tag,who,tt); z=Z.project(cam,fov,W,H,at)[3]; fr=cv2.GaussianBlur(np.float32((dd<z-.30)&(m>.5)) if m is not None else dd[0 if at[1]==0 else 1].astype(np.float32)/255,(0,0),1.0); c=Z.person(c,f,a,at,ppm,anchor,cam,fov,fog=F if d['env'][0]=='s' else None,cut=1-fr,**k)
     u=t-CUTS[NAMES.index(d['name'])]
     for p in P:
         if p=='far': one('b','h',u%3.9,(-.06,d['F'],.50),640,(770,790),ex=1.9)
-        if p=='near': one('a','w',(u+{'away':0,'family':1.2,'drift':1.9,'women':.5,'again':.8,'coming':0,'crane':1.5}[d['name']])%4.4,(-.03,0,.50),1150,(1330,985),ex=1.75)
-        if p=='near2': one('a2','w',u,(-.03,0,.50),1150,(1330,985),ex=1.75)
-        if p=='him': one('c','h',min(u+(3.62 if d['name']=='empty' else 0),3.9),(-.06,0,.50),760,(960,960),ex=1.9)
-        if p=='herfar': one('b','w',u,(-.06,-14*S,.50),660,(1180,840),ex=1.9)
+        if p=='near':
+            tag,o={'away':('a',2.35),'crane':('a3',.2),'family':('a3',1.2),'drift':('a2',.3),'women':('a3',.2),'again':('a2',.6),'coming':('a2',.35)}[d['name']]; one(tag,'w',o+u,(-.03,0,.50),1120,(1300,915),ex=1.75)
+        if p=='near2': one('a2','w',u+.2,(-.03,0,.50),1120,(1300,930),ex=1.75)
+        if p=='him': one('c','h',.15+u,(-.06,0,.50),760,(960,960),ex=1.9)
+        if p=='himfar': one('b','h',(t-25.2)%3.9,(-.06,0,.50),640,(770,790),ex=1.9)
+        if p=='herfar': one('b','w',(t-25.2)%3.9,(-.06,-14*S,.50),660,(1180,840),ex=1.9)
         if p=='himb': one('b','h',.4+u,(-.06,0,.50),640,(770,790),ex=1.9)
         if p=='herb': one('b','w',.4+u,(-.06,-.70-d['G'],.50),690,(1180,840),ex=1.9)
         if p=='hime': one('e','h',.9+u,(-.06,0,.50),760,(980,960),ex=1.5)
@@ -138,5 +145,8 @@ if __name__=='__main__':
                 elif 'herb' in P: N.append((-.06,-.70-d['G'],.5))
                 elif 'here' in P: N.append((-.06,-.70,.5))
                 for j,at in enumerate(N): z=Z.project(cam,fov,WW,H,at)[3]; k[...,j]=np.uint8(255*((dd<z-.30)&(m>.5)))
-                k[...,2]=np.uint8(m*255); a.stdin.write(enc(c).tobytes()); b.stdin.write(k.tobytes()); print(i,flush=True)
+                if d['name']=='call':                                 # the line of the X-ray runs along the sofa: how far each point is, and the springs
+                    o,D=Z.rays(cam,fov,WW,H); k[...,2]=np.uint8(np.clip((o[1]+D[...,1]*np.where(dd<500,dd,0)+1)/20*(m>.5)*255,0,255)); x,_=Z.inside(d['F'],cam,fov,WW,H,8,wave=pulse(i/60)); k[...,1]=np.maximum(0,np.uint8(x*255)) if 0 else k[...,1]; cv2.imwrite(f'{OD}/x_{i:05d}.jpg',np.uint8(x*255),[1,92])
+                else: k[...,2]=np.uint8(m*255)
+                a.stdin.write(enc(c).tobytes()); b.stdin.write(k.tobytes()); print(i,flush=True)
             for p in(a,b): p.stdin.close(); p.wait()

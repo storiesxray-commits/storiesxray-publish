@@ -36,7 +36,7 @@ def piping(name,a,b,z,r=.0068,n=420,cr=.055):                         # the cord
     t=np.linspace(0,2*np.pi,n,endpoint=False); e=.16; c,s=np.cos(t),np.sin(t); P=np.stack([a*np.sign(c)*np.abs(c)**e,b*np.sign(s)*np.abs(s)**e,np.full(n,z)],1); D=np.roll(P,-1,0)-np.roll(P,1,0); D/=np.linalg.norm(D,axis=1,keepdims=True); A=np.cross(D,[0,0,1.]); m=10; th=np.linspace(0,2*np.pi,m,endpoint=False); V=(P[:,None]+r*(A[:,None]*np.cos(th)[None,:,None]+np.array([0,0,1.])*np.sin(th)[None,:,None])).reshape(-1,3); i=np.arange(n*m).reshape(n,m); j=np.roll(i,-1,0); k=np.roll(i,-1,1); l=np.roll(j,-1,1); F=np.concatenate([np.stack([i.ravel(),j.ravel(),l.ravel()],1),np.stack([i.ravel(),l.ravel(),k.ravel()],1)]); L=np.cumsum(np.linalg.norm(np.roll(P,-1,0)-P,axis=1)); uv=np.stack([np.repeat(L,m)/.42,np.tile(th,n)*.02],1); return ply(name,V,F,uv)
 def cloth(tint,key='poly_wool_herringbone',rep=1.,dark=1.):
     d=cv2.imread(f'{PH}/{key}_diff_2k.jpg').astype(np.float32)/255; g=d.mean(2,keepdims=True); g=g/g.mean(); d=np.clip((.35+.65*g)**1.25*np.float32(tint)[None,None,::-1]*dark,0,1); p=f'{TMP}/cl_{abs(hash((tuple(tint),key,dark)))%99991}.png'; cv2.imwrite(p,np.uint8(d**(1/2.2)*255))
-    bm={'type':'bumpmap','arbitrary':{'type':'bitmap','raw':True,'filename':f'{PH}/{key}_disp_2k.jpg','to_uv':T().scale([rep,rep,1])},'scale':.0035*1.0,'bsdf':{'type':'principled','base_color':{'type':'bitmap','filename':p,'to_uv':T().scale([rep,rep,1])},'roughness':.92,'specular':.18,'sheen':.9,'sheen_tint':.6}}
+    bm={'type':'bumpmap','arbitrary':{'type':'bitmap','raw':True,'filename':f'{PH}/{key}_disp_2k.jpg','to_uv':T().scale([rep,rep,1])},'scale':.0016,'bsdf':{'type':'principled','base_color':{'type':'bitmap','filename':p,'to_uv':T().scale([rep,rep,1])},'roughness':.92,'specular':.18,'sheen':.9,'sheen_tint':.6}}
     return {'type':'twosided','bsdf':bm}
 BROWN=(.235,.135,.080)
 _kit=None
@@ -83,16 +83,19 @@ def proxy(y,x=-.02,big=1.,i=0):                                       # an invis
     b={'type':'diffuse','reflectance':{'type':'rgb','value':[.12,.07,.05]}}; q,F=sphere_box(24); q=q/np.linalg.norm(q,axis=1,keepdims=True); fn=ply('ball',q,F,q[:,:2]); E=lambda p,r:{'type':'ply','filename':fn,'to_world':T().translate(p).scale([r[0]*big,r[1]*big,r[2]*big]),'bsdf':b}
     return {f'px{i}a':E([x,y,.80],[.11,.15,.30]),f'px{i}b':E([x-.02,y,1.20],[.085,.075,.11]),f'px{i}c':E([x-.26,y-.08,.54],[.26,.065,.065]),f'px{i}d':E([x-.26,y+.09,.54],[.26,.065,.065])}
 def denoise(c,a,n): import pyoidn; return np.asarray(pyoidn.denoise(c,a,n,hdr=True))
-def shot(cam,seats,arms=(),fov=58,W=1080,H=1920,spp=12,sun_to=102.,env='spruit_sunrise_4k.hdr',bg_env=None,extra=None,tint=BROWN,light=1.,centre=(0,0),far=60.):
+def shot(cam,seats,arms=(),fov=58,W=1080,H=1920,spp=12,sun_to=102.,env='spruit_sunrise_4k.hdr',bg_env=None,extra=None,tint=BROWN,light=1.,centre=(0,0),far=60.,haze=None):
     """linear picture with the real field behind, plus the mask and depth of what we built"""
     saz=sun_to+SUN; d=scene(seats,arms,extra,tint,saz,W,H,spp,cam,fov,env,light); a=np.array(mi.render(mi.load_dict(d),spp=spp)).astype(np.float32); c=a[...,:3]; dd=a[...,3]; al=a[...,5:8]; nn=a[...,8:11]; c=np.nan_to_num(denoise(np.ascontiguousarray(c),np.ascontiguousarray(al),np.ascontiguousarray(nn)))
     bg,t=background(cam,fov,W,H,saz,bg_env or env,centre=centre,far=far); o,D=rays(cam,fov,W,H); plane=(D[...,2]<0); m=np.where(dd<=0,0,np.where(plane,np.clip((1-dd/np.maximum(t,1e-3))*60,0,1),1.)).astype(np.float32); m=np.where(t>400,np.where(dd>0,(dd<390)*1.,0),m).astype(np.float32); al1=al.mean(2); m=np.clip(np.where(np.abs(al1-.5)<.004,0,m),0,1); hb=np.abs(D[...,2])<max(.0045,1.6*np.radians(fov)/H); rw=np.flatnonzero(hb.any(1));
     if len(rw) and rw[0]>3 and rw[-1]<H-4: m[rw[0]:rw[-1]+1]=np.minimum(m[rw[0]-2],m[rw[-1]+2])[None]
     m=m+0; hard=cv2.erode(np.float32(m>.97),np.ones((3,3))); k3=(0,0); num=cv2.GaussianBlur(c*hard[...,None],k3,1.6); den=cv2.GaussianBlur(hard,k3,1.6)[...,None]; c=np.where((hard>0)[...,None],c,np.where(den>.02,num/np.maximum(den,1e-3),c)); m=np.clip(cv2.GaussianBlur(np.float32(m>.55),k3,.55),0,1)
     free=plane&(m<.01); ref=np.percentile(c[free].mean(1),80) if free.sum()>200 else 1.; rat=np.clip(c.mean(2)/max(ref,1e-4),0,1.05); rat=np.where(free,rat,1.); rat=np.where(np.abs(D[...,2])<.014,1.,rat); rat=cv2.erode(rat.astype(np.float32),np.ones((3,3))); sh=(.22+.78*np.clip(rat,0,1))[...,None]*np.float32([1,1,1])
-    g=bg*np.where(plane[...,None],sh,1.); hz=(1-np.exp(-np.maximum(dd-9,0)/95.))[...,None]; fog=bg[np.clip(int(H*.5),0,H-1)].mean(0) if 0 else np.float32([1.35,1.12,.80]); c=c*(1-hz*.92)+fog*hz*.92
+    g=bg*np.where(plane[...,None],sh,1.)
+    if haze is not None: hh=np.where(plane,(1-np.exp(-np.maximum(t-haze[3],0)/haze[4]))*.93,.0)[...,None]; up=ss(.10,.0,D[...,2])[...,None]*(~plane)[...,None]*.93; hh=np.maximum(hh,up); g=g*(1-hh)+np.float32(haze[:3])*hh
+    hz=(1-np.exp(-np.maximum(dd-9,0)/95.))[...,None]; fog=bg[np.clip(int(H*.5),0,H-1)].mean(0) if 0 else np.float32([1.35,1.12,.80]); c=c*(1-hz*.92)+fog*hz*.92
     mm=m[...,None]; return c*mm+g*(1-mm),m,np.where(dd>0,dd,1e6)
-def tone(c,ex=1.): c=np.maximum(c*ex,0); c=c*(1+c/16.)/(1+c*.62)*1.06; return np.uint8(np.clip(c,0,1)**(1/2.2)*255+.5)[...,::-1]   # bgr
+def tone(c,ex=1.):                                                     # the sun keeps its colour: brightness is rolled off, hue is not
+    c=np.maximum(c*ex,0); L=c.max(2,keepdims=True); K=np.where(L>.55,.55+.47*(1-np.exp(-np.log2(np.maximum(L,.55)/.55)*.62)),L); c=c*K/np.maximum(L,1e-5); w=ss(3.,40.,L).astype(np.float32); c=c*(1-w*.45)+K*w*.45*np.float32([1.,.97,.90]); return np.ascontiguousarray(np.uint8(np.clip(c,0,1)**(1/2.2)*255+.5)[...,::-1])   # bgr
 def project(cam,fov,W,H,p):
     o,t=map(lambda v:np.array(v,float),cam); f=t-o; f/=np.linalg.norm(f); r=np.cross(f,[0,0,1]); r/=np.linalg.norm(r); u=np.cross(r,f); q=np.array(p,float)-o; z=q@f; k=(H/2)/np.tan(np.radians(fov/2)); return W/2+k*(q@r)/z,H/2-k*(q@u)/z,k/z,z
 def person(c,plate,alpha,at,ppm,anchor,cam,fov,ex=1.6,wb=(1.0,.97,.90),fog=None,wrap=.55,dark=0.,cut=None):
@@ -127,3 +130,22 @@ def decal(text,v,font,size=.30,col=(.86,.74,.52)):
         _,V=cushion(f'back{v}',.235,S/2-.006,.085,seed=31+v,crown=.060,wr=.010); n=150; q=V[4*n*n:5*n*n].reshape(n,n,3); i=(np.abs(q[...,0]).min(1)<size/2); j=(np.abs(q[...,1]).min(0)<size/2); G=q[np.ix_(i,j)]; G=G+np.array([0,0,.0022]); h,w=G.shape[:2]; uv=np.stack([.5-G[...,1]/size,.5-G[...,0]/size],-1).reshape(-1,2); I=np.arange(h*w).reshape(h,w); a_,b_,c_,d_=I[:-1,:-1].ravel(),I[1:,:-1].ravel(),I[1:,1:].ravel(),I[:-1,1:].ravel(); _dec[key]=ply('dec'+key,G.reshape(-1,3),np.concatenate([np.stack([a_,b_,c_],1),np.stack([a_,c_,d_],1)]),uv)
     bm={'type':'bumpmap','t':{'type':'bitmap','raw':True,'filename':f'{TMP}/db_{key}.png'},'scale':.02,'b':{'type':'principled','base_color':{'type':'bitmap','filename':f'{TMP}/dc_{key}.png'},'roughness':.45,'specular':.5,'sheen':.5}}
     return lambda y,dz=0.:{'type':'ply','filename':_dec[key],'to_world':T().translate([0,y,dz]).translate([.262,0,.685]).rotate([0,1,0],-76).rotate([0,0,1],[.4,-.5,.2][v]),'bsdf':{'type':'mask','opacity':{'type':'bitmap','raw':True,'filename':f'{TMP}/da_{key}.png'},'b':{'type':'twosided','b':bm}}}
+# ---- what is inside (X-ray): coil springs in every seat and one long spring that holds the two ends together
+def tube(name,P,r,m=8):
+    n=len(P); D=np.gradient(P,axis=0); D/=np.linalg.norm(D,axis=1,keepdims=True); A=np.cross(D,[.13,.27,.95]); A/=np.linalg.norm(A,axis=1,keepdims=True); B=np.cross(D,A); th=np.linspace(0,2*np.pi,m,endpoint=False); V=(P[:,None]+r*(A[:,None]*np.cos(th)[None,:,None]+B[:,None]*np.sin(th)[None,:,None])).reshape(-1,3); i=np.arange(n*m).reshape(n,m); a=i[:-1].ravel(); b=i[1:].ravel(); c=np.roll(i,-1,1)[1:].ravel(); d=np.roll(i,-1,1)[:-1].ravel(); return ply(name,V,np.concatenate([np.stack([a,b,c],1),np.stack([a,c,d],1)]),np.zeros((len(V),2)))
+def inside(F,cam,fov,W,H,spp,wave=None):
+    """grey picture of the springs only: 0 = nothing. wave: metre where the pulse is"""
+    st={'type':'twosided','b':{'type':'diffuse','reflectance':{'type':'rgb','value':[.8,.8,.8]}}}; t=np.linspace(0,1,150); th=t*2*np.pi*5.5; R=.052+.012*np.cos(2*np.pi*t); coil=tube('coil',np.stack([R*np.cos(th),R*np.sin(th),t*.20],1),.0042,6)
+    d={'type':'scene','integrator':{'type':'aov','aovs':'dd:depth,nn:sh_normal','img':{'type':'direct','hide_emitters':True}},'e':{'type':'constant','radiance':{'type':'rgb','value':[1,1,1]}},'g':{'type':'shapegroup'}}
+    k=0; sd={'type':'twosided','b':{'type':'diffuse','reflectance':{'type':'rgb','value':[.26,.26,.26]}}}
+    for a in(-.30,-.10,.10):
+        for b in(-.20,.0,.20): d['g'][f's{k}']={'type':'ply','filename':coil,'to_world':T().translate([a-.02,b,.285]),'bsdf':sd}; k+=1
+    fr=lambda P,r:tube(f'fr{abs(hash(str(P)+str(r)))%99999}',np.linspace(P[0],P[1],6),r,6)
+    for q in (((-.40,-.36,.20),(-.40,.36,.20)),((.36,-.36,.20),(.36,.36,.20)),((-.40,.35,.20),(.36,.35,.20)),((.33,-.36,.52),(.40,-.36,.92)),((.39,-.36,.90),(.39,.36,.90))): d['g'][f's{k}']={'type':'ply','filename':fr(q,.013),'bsdf':st}; k+=1
+    n=int(F/S)+2
+    for i in range(n): d[f'i{i}']={'type':'instance','to_world':T().translate([0,F-(n-1-i)*S,0]),'g':{'type':'ref','id':'g'}}
+    N=int(F/.155*26); y=np.linspace(-.1,F+.1,N); th=2*np.pi*y/.155; r=.085*np.ones(N)
+    if wave is not None: w=np.exp(-((y-wave)/.55)**2); r=r*(1+.9*w); th=th+w*3.5
+    d['long']={'type':'ply','filename':tube('long',np.stack([-.05+r*np.cos(th),y,.40+r*np.sin(th)],1),.0125,8),'bsdf':st}
+    o,t_=cam; d['sensor']={'type':'perspective','fov':fov,'fov_axis':'y','near_clip':.02,'far_clip':400,'to_world':T().look_at(origin=list(o),target=list(t_),up=[0,0,1]),'film':{'type':'hdrfilm','width':W,'height':H,'pixel_format':'rgba','rfilter':{'type':'gaussian'}},'sampler':{'type':'independent','sample_count':spp}}
+    a=np.array(mi.render(mi.load_dict(d),spp=spp)).astype(np.float32); al=a[...,3]; dd=a[...,4]; cov=cv2.GaussianBlur(np.float32(dd>.01),(0,0),.5); return np.clip(a[...,0]*np.float32(dd>.01),0,1)*cov*np.exp(-np.maximum(dd-2.5,0)/26.),dd
