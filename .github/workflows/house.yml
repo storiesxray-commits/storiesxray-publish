@@ -23,7 +23,7 @@ jobs:
         with: { filter: "blob:none", sparse-checkout: "/engine/house/\n/engine/rooms/", sparse-checkout-cone-mode: false }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q numpy scipy pillow trimesh opencv-python-headless mitsuba pyoidn
+      - run: pip install -q numpy scipy pillow trimesh opencv-python-headless mitsuba pyoidn && sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg > /dev/null
       - run: mkdir -p /tmp/w65/ply /tmp/w65/out && cp engine/rooms/*.py engine/house/house.py /tmp/w65/
       - run: cd /tmp/w65 && python get.py m ClassicConsole_01 potted_plant_02 potted_plant_04 && python get.py t laminate_floor_02 poly_wool_herringbone
       - run: cd /tmp/w65 && python house.py "$SHOT" && ls png | wc -l
