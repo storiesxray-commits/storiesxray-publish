@@ -40,20 +40,20 @@ for k in range(44): put(clink(), 16.12 + 1.1 * rng.random(), .0050, pan=.6 * np.
 put(ghost(1.3, 880), 16.1, .010)
 # 3. alone; the headphones
 put(room(2.5), 18.0, .008); put(lamp(2.5), 18.0, .0040); put(room(1.6), 20.4, .007); put(click(900, .03), 20.62, .020); put(cloth(.5), 21.3, .010)
-put(cloth(.8), 22.0, .024); put(thump(150, .10), 22.7, .050); put(thump(140, .10), 22.78, .045)
+put(click(700, .03), 22.20, .030); put(lamp(1.6), 22.1, .0035); put(swell(1.3, 250.), 22.45, .014)   # the lamp goes down, the squares come up
 # 4. THE TEST. two real beeps. then the squares alone: nothing
 put(tile(3.0), 23.86, .009); put(swell(1.3, 250.), 24.15, .012); put(drip(620), 24.05, .016, pan=.4)
-for a in (27.20, 28.60): put(real(), a, .30); put(hall(), a + .02, .045); put(swell(1.2, 250.), a + .02, .010)
+for a in (27.20, 28.60): put(real(), a, .15); put(hall(), a + .02, .030); put(swell(1.2, 250.), a + .02, .010)
 # 5. the last one was silent
 put(page(.4), 31.2, .012); put(room(2.2), 31.1, .007); put(thump(52, .6), 33.62, .080)
 # 6. Yale: beeps leak out of the headphones, the missing one is a hole
 put(room(3.2), 36.4, .008)
 for a in (36.75, 37.75, 38.75): put(bp(real(1000, .28), 700, 1500), a, .024); put(click(420, .03), a, .012)
 for a in (.10, .95, 1.80): put(real(1000, .16), 39.5 + a, .045); put(hall(.8), 39.52 + a, .016); put(click(420, .03), 39.5 + a, .012)
-put(click(420, .03), 42.12, .014); put(room(2.0), 42.9, .008); put(cloth(.7), 43.6, .020)
+put(click(420, .03), 42.12, .014); put(room(2.0), 42.9, .008); put(cloth(.5), 43.9, .010)
 put(room(1.9), 44.9, .007); put(page(.5), 45.3, .018)
 # 7. where it gets strange
-put(tile(3.0), 51.8, .006); put(click(420, .03), 51.90, .012); put(scanl(1.1), 52.35, .018); put(ghost(1.0), 53.35, .024); put(hall(1.2), 54.30, .012)
+put(tile(3.0), 51.8, .006); put(click(420, .03), 51.90, .012); put(scanl(1.1), 52.35, .018); put(ghost(1.0), 52.88, .024); put(hall(1.0), 53.85, .012)
 put(lamp(1.5), 54.72, .0035); put(room(1.5), 54.72, .007); put(swell(1.4, 293.7), 54.75, .012)
 put(tile(2.8), 55.95, .007); put(click(420, .03), 56.25, .014); put(ghost(1.0), 56.0, .032); put(hall(1.6), 56.98, .022); put(whoosh(.9), 57.3, .006)
 # 8. the brain
@@ -67,7 +67,7 @@ put(night(9.6), 71.3, .010); put(breath(1.7), 73.0, .010); put(breath(1.8), 76.9
 put(whoosh(1.3), 77.7, .008); put(swell(1.4, 293.7), 78.75, .022); put(bell(587.3), 78.88, .014); put(bell(880), 79.02, .010); put(blip(520, .12), 80.40, .010, pan=-.4); put(blip(470, .12), 80.48, .010, pan=.4)
 # 10. the quiet house
 put(lamp(1.5), 81.2, .0040); put(clock(), 81.5, .010, pan=-.5); put(clock(), 82.5, .006, pan=-.5)
-put(room(3.7), 83.85, .006); put(ghost(1.6, 440), 84.2, .008, pan=-.5); put(ghost(1.6, 520), 84.6, .008, pan=.5); put(swell(2.6, 220.), 85.9, .013)
+put(room(3.7), 83.85, .006); put(ghost(1.6, 440), 84.2, .008, pan=-.5); put(ghost(1.6, 520), 84.6, .008, pan=.5); put(swell(2.6, 220.), 86.4, .010)
 put(room(1.6), 87.6, .008); put(breath(1.0), 88.2, .012)
 # 11. common; and when to ask for help
 put(tile(7.6), 89.2, .006)

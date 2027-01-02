@@ -454,7 +454,7 @@
       host.appendChild(d); c.el = d; });
     // "stack": the phrase right before a hero word (same sentence) stays on screen, smaller, above it
     chunks.forEach((c, i) => { const b = chunks[i + 1]; if (b && b.ws.length === 1 && b.ws[0].b && b.ws[0].bfx === "stack" && b.sent === c.sent && b.s - c.ws[c.ws.length - 1].e < 0.9) { c.stackOn = b; b.stackUnder = c; } });
-    chunks.forEach((c) => { c.z = (c.stackOn ? c.stackOn.next : c.next) - 0.08; });
+    chunks.forEach((c) => { c.z = (c.stackOn ? c.stackOn.next : c.next) - 0.08; if (opt.maxHold) c.z = Math.min(c.z, Math.max(...c.ws.map((w) => w.e)) + opt.maxHold); });   // opt.maxHold: a finished phrase leaves after that many seconds of silence
     // over the brand sting the logo already says the name: those words are not repeated, and the rest of the brand line sits under the logo
     const BS = window.XR_STING; if (BS) for (const c of chunks) { if (c.s < BS.at - 0.3 || c.s > BS.at + BS.dur) continue; const S = tm.sentences.find((x) => x.i === c.sent); if (!S || !/stories\W*x\W*ray/i.test(S.text || S.words.map((w) => w.w).join(" "))) continue;
       const nm = S.words.find((w) => /x\W*ray/i.test(w.w)); c.brand = nm && c.s <= nm.s + 0.01 ? "hide" : "under"; }

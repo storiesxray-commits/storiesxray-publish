@@ -48,11 +48,11 @@ def s28(t):   # 74.60 a sleeping brain over its reflection; 78.90 its own name; 
     k=io(-.6,6.2,t);br=.5+.5*math.sin(2*math.pi*(t-1.1)/3.4);w=.95*ss(4.22,4.5,t)*(1-.72*ss(4.9,5.6,t))+.20*ss(5.70,5.9,t)*(1-ss(6.1,6.7,t))
     D=[];mv=lambda a,b:io(a,b,t)
     a=mv(-4.1,4.35) if SLOW else mv(2.75,4.35);D.append((0,0,3.0+2.9*a,.95,1.5*(ss(-3.3,-2.5,t) if SLOW else ss(2.75,3.15,t))*(1-ss(4.25,4.75,t)),WHITE))
-    a=mv(4.55,5.80);g=0. if SOLO else 1.15*(ss(5.22,5.45,t) if SLOW else ss(4.55,4.9,t))*(1-ss(5.9,6.4,t));D+=[(1,-.52,3.7+2.0*a,.50,g,WHITE),(2,.52,3.5+2.0*a,.50,g,WHITE)]
+    a=mv(4.55,5.80);g=0. if SOLO else 1.15*(ss(5.22,5.45,t) if SLOW else ss(4.55,4.9,t))*(1-ss(5.9,6.4,t));D+=[(1,-.46 if SLOW else -.52,3.7+2.0*a,.50,g,WHITE),(2,.44 if SLOW else .52,3.5+2.0*a,.50,g,WHITE)]
     R=[(0,5.9,(t-4.25)*1.0,.9*(1-ss(.8,1.5,t-4.25)),WHITE,.5),(-.52,5.7,(t-5.75)*.7,.35*(1-ss(.4,.8,t-5.75)),WHITE,.3),(.52,5.5,(t-5.80)*.7,.35*(1-ss(.4,.8,t-5.80)),WHITE,.3)]
     R+=[(x,z,(t-b)*.55,.30*(1-ss(.7,1.5,t-b)),WHITE,.4) for x,z,b in((-1.5,8.6,.1),(1.3,8.0,1.0),(-.9,7.6,1.9))]
     if SLOW:   # three setups: beside it, from above, and in front for the answer
-        if t<0:c,a=mx((1.9,.70,3.0),(1.35,.62,3.3),io(-3.6,.1,t)),(.05,.95,7)
+        if t<0:c,a=mx((1.75,.72,2.1),(1.25,.66,2.5),io(-3.6,.1,t)),(.05,1.08,7)
         elif t<2.95:c,a=mx((-.20,2.75,.10),(-.05,2.45,.60),io(-.2,3.1,t)),(0,1.06,6.4)
         else:c,a=mx((.06,1.12,.9),(0,1.02,1.7),io(2.8,6.7,t)),(0,.92,7)
         return F(t,c,a,.80,-1.,R,board=(0,1.12+.02*br,7.0,1.12,.50+.26*br+.5*w,w),dec=[d for d in D if d[4]>.01])

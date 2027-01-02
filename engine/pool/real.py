@@ -256,7 +256,40 @@ def s10b():yield from vol(LI(),.7,1.55,fol(KL,.7,1.55),(1.10,1.16),lambda t:0.) 
 def s28b():   # asleep, and something under the blanket stirs; night light
     b=lut(.92,.98,.30,(1.20,1.0,.80))
     for i,f in enumerate(read(SL(),1.75,1.66,lambda u:640+15*u,(1.12,1.20),y=.08)):yield fin(f,b)
-SH=dict(s07n=1.60,s01e=2.14,s02b=1.88,s33b=1.60,s05b=1.40,s10b=1.55,s28b=1.66,s01=1.6,s01b=1.25,s01c=1.25,s01d=1.25,s02=2.78,s04=1.95,s07=2.5,s08=1.5,s09=1.85,s12=2.32,s14=3.1,s15=3.4,s16=2.0,s17=1.85,s18=4.2,s19=3.0,s20=2.35,s22=1.35,s23=3.3,s25=2.4,s26=2.35,s27=3.5,s30=2.65,s31=3.75,s32=1.6,s36=1.65,s37=4.95)
+# 2/1/2027: he takes the test himself, in his own room: the squares are thrown by light on his curtain and wall (no stranger with headphones any more)
+_ck={}
+def squares(f,m,e,t=0.,box=(300,1284,130,1278),sq=164,dim=.50,slope=.0):
+    """a projector throws a board of light behind him: folds bend it, he stands in front of it and its light falls on him"""
+    g=cv2.cvtColor(f,cv2.COLOR_BGR2GRAY).astype(np.float32)/255;lo=cv2.resize(cv2.GaussianBlur(cv2.resize(g,(135,240),interpolation=cv2.INTER_AREA),(0,0),7),(W,H));cl=cv2.GaussianBlur(g,(0,0),2.2)/(lo+.03);bend=np.clip(cl-1,-.6,.6)*16
+    u=(xx-box[0]+bend)/sq;v=(yy-box[2]+slope*(xx-540)+bend*.3)/sq;a=np.sin(u*np.pi)*np.sin(v*np.pi);k=np.clip(.5+a*9,0,1);x0,x1,y0,y1=box
+    edge=np.clip((u*sq-7)/9,0,1)*np.clip((x1-x0-u*sq-7)/9,0,1)*np.clip((v*sq-7)/9,0,1)*np.clip((y1-y0-v*sq-7)/9,0,1)
+    k=k*edge*np.clip(cl,.45,1.5);bg=1-m;wl=np.exp(-(((xx-700)/620)**2+((yy-700)/800)**2));x=f.astype(np.float32)/255
+    base=x*(dim*bg+(dim*.92+.55*e*wl)*(1-bg))[...,None];return np.clip((base+((k*(.05+.80*e)+.07*e*wl)*bg)[...,None]*np.float32([.80,.95,1.]))*255,0,255).astype(np.uint8)
+EAR=lambda a,d,px:(lambda u:363+8.2*(a+d*u)-px/1.78)
+def danny(a,d,px,z=(1.,1.04),y=.10,ex=1.10):
+    A=takes(CA(),a,d,EAR(a,d,px),z,y=y,ex=ex);return A,track(A,(px,395*1.78+2),130),Mat()
+def s09n():   # "Try something": the lamp goes down and a board of light appears behind him
+    A,Q,M=danny(8.0,1.85,330)
+    for i,f in enumerate(A):t=i/60;k=float(io(.15,.95,t));g=squares(f,M(f),.42*float(io(.35,1.25,t)),dim=1-.50*k);yield cv2.addWeighted(f,1-k,g,k,0)
+def s14n():   # square and beep together: a white ring closes on his ear
+    A,Q,M=danny(9.7,3.1,330,(1.02,1.07))
+    for i,f in enumerate(A):
+        t=i/60;m=M(f);e=max(float(pulse(t,a)) for a in(.35,1.35,2.35));f=squares(f,m,.10+.90*e)
+        for a in(.35,1.35,2.35):
+            u=t-a
+            if 0<u<.8:f=ring(f,tuple(Q[i]),760*(1-float(io(0,.62,u)))+34,1.45*float(ss(0,.08,u)*(1-ss(.5,.74,u))),None,WHITE,w=54,base=.50)
+        yield f
+def s16n():   # the question: the squares are dark again, his headphones on the table
+    A=takes(LO(),9.6,2.0,lambda u:928+12*u,(1.,1.05),y=.0,ex=1.18);M=Mat()
+    for i,f in enumerate(A):yield squares(f,M(f),.16,box=(190,1010,-60,1088),sq=164,dim=.62)
+def s19n():   # the squares, no beep; the mint line finds it: a ring opens from inside his head. Then the lamp comes back: a healthy man at home
+    A,Q,M=danny(12.9,4.45,400,(1.02,1.10))
+    for i,f in enumerate(A):
+        t=i/60;m=M(f);b=float(io(2.95,3.65,t));e=float(pulse(t,.10,.7))+.45*float(ss(2.0,2.4,t));g=squares(f,m,min(.10+.9*e,1.));f=cv2.addWeighted(f,b,g,1-b,0)
+        y=-60+1500*float(io(.50,1.60,t));u=t-2.05;c=(Q[i][0]+70,Q[i][1]-90)
+        if u>0:f=ring(f,c,26+1150*float(io(-.15,2.1,u)),1.7*float(ss(0,.15,u)*(1-ss(1.5,2.2,u))),None,MINT,w=95,base=.60)
+        yield scan(f,y,float(ss(-40,60,y)*(1-ss(1250,1430,y))))
+SH=dict(s09n=1.85,s14n=3.1,s16n=2.0,s19n=4.45,s07n=1.60,s01e=2.14,s02b=1.88,s33b=1.60,s05b=1.40,s10b=1.55,s28b=1.66,s01=1.6,s01b=1.25,s01c=1.25,s01d=1.25,s02=2.78,s04=1.95,s07=2.5,s08=1.5,s09=1.85,s12=2.32,s14=3.1,s15=3.4,s16=2.0,s17=1.85,s18=4.2,s19=3.0,s20=2.35,s22=1.35,s23=3.3,s25=2.4,s26=2.35,s27=3.5,s30=2.65,s31=3.75,s32=1.6,s36=1.65,s37=4.95)
 def run(n,st):
     if st:
         a=[f for i,f in enumerate(globals()[n]())];k=[a[int(j)] for j in np.linspace(2,len(a)-3,5)];cv2.imwrite(f'{O}st_{n}.jpg',np.hstack([cv2.resize(x,(270,480),interpolation=cv2.INTER_AREA) for x in k]));print(n,len(a),flush=True);return

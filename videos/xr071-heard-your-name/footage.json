@@ -1,8 +1,8 @@
 {
  "licence_check": "24/12/2026: every clip read with tools/coverr.py before download: real footage, not AI, not premium, not sponsored. Coverr licence: free for commercial use, no attribution needed (https://coverr.co/license).",
  "mix": {
-  "real": 8.9,
-  "augmented": 30.2,
+  "real": 6.7,
+  "augmented": 32.4,
   "ours": 60.9
  },
  "clips": [
@@ -13,7 +13,7 @@
    "license": "Coverr free licence (commercial use)",
    "downloaded": "2026-12-24",
    "shows": "a man reads alone at night, profile",
-   "used_for": "s01e s08 s23 s25 s02b",
+   "used_for": "s01e s08 s09n s14n s19n s23 s25 s02b",
    "why_this_part": "his eyes stay open and level; the curtain behind him takes the light of the rings",
    "xray": true,
    "warnings": []
@@ -43,27 +43,15 @@
    "warnings": []
   },
   {
-   "name": "volunteer",
-   "page": "https://coverr.co/videos/woman-putting-on-headphones-o2znlscmsr",
+   "name": "danny-phone",
+   "page": "https://coverr.co/videos/a-man-looking-at-his-phone-in-his-home-late-at-night-d7asxhulmu",
    "author": "Coverr",
    "license": "Coverr free licence (commercial use)",
    "downloaded": "2026-12-24",
-   "shows": "a woman puts on headphones against a window, from behind",
-   "used_for": "s09 s14",
-   "why_this_part": "clean silhouette: her window becomes our board of squares",
-   "xray": false,
-   "warnings": []
-  },
-  {
-   "name": "volunteer-2",
-   "page": "https://coverr.co/videos/listening-to-music-by-a-window-dnhsq34mgn",
-   "author": "Coverr",
-   "license": "Coverr free licence (commercial use)",
-   "downloaded": "2026-12-24",
-   "shows": "the same woman turns her head",
-   "used_for": "s16 s19",
-   "why_this_part": "the turn on the question",
-   "xray": false,
+   "shows": "the same man looks down, thinking; his headphones out of focus on the table",
+   "used_for": "s16n",
+   "why_this_part": "he hesitates with a half smile, as somebody who is not sure of what he heard; the phone is out of frame",
+   "xray": true,
    "warnings": []
   }
  ]

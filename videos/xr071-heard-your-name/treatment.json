@@ -1,7 +1,7 @@
 {
  "about": "Almost everyone has turned round in an empty house sure that someone said their name; by the end you know that a brain can hear what it expects, because healthy people heard beeps that were never played, and that your name may be one of its favourite guesses.",
  "subject": "body",
- "why_this_form": "The thing to explain is a sound nobody made, which cannot be filmed. A ring on water makes a sound visible and makes its absence provable: a real sound moves the water, a guess does not. One real man alone at night gives the feeling, the viewer's own ears give the proof, and his glowing brain gives the answer. Plain bank footage is 9 %: only his doubt needs to be real.",
+ "why_this_form": "The thing to explain is a sound nobody made, which cannot be filmed. A ring on water makes a sound visible and makes its absence provable: a real sound moves the water, a guess does not. One real man alone at night gives the feeling, the viewer's own ears give the proof, and his glowing brain gives the answer. Plain bank footage is 7 %: only his doubt needs to be real.",
  "retold_in_own_words": "Someone hears his name at home, alone. It is common: over a third of 375 students said so. You take a test: two flashes beep, the third does not. In a lab, after many pairings, people heard the missing beep, healthy people included. So hearing is partly guessing. Your name matters to your brain, even asleep in some studies, so it may be a guess it makes often. Now and then is common; often or frightening means see a doctor.",
  "lines_a_newcomer_might_miss": [
   "'When these squares light up': no squares have been seen; solved by the board already in the window in s09",
@@ -138,25 +138,25 @@
    "earns_place": "his real face asks it for us"
   },
   {
-   "id": "s09",
+   "id": "s09n",
    "t0": 5.4167,
    "t1": 7.2167,
    "words": "Try something.",
    "kind": "augmented",
-   "see": "a volunteer with headphones before a dark board of squares",
-   "sound": "cloth, headphones land",
+   "see": "his lamp goes down and a board of light squares appears on the curtain behind him",
+   "sound": "a switch, a low note",
    "music": "composed score under the voice",
-   "transition": "match_shape",
+   "transition": "same_scene",
    "role": "opens_question",
-   "because": "a question about hearing needs ears: here are some",
+   "because": "he asked who is calling: the answer starts with a test, and it happens in his own room",
    "bank_area": 1,
    "join": {
-    "link": "match_shape",
-    "carries": "a head in the middle of the picture, from his profile to hers"
+    "link": "same_scene",
+    "carries": "same man, same chair"
    },
    "search": "in hand, see footage.json",
    "fallback": "another stretch of the same series",
-   "earns_place": "the headphones tell you to listen"
+   "earns_place": "his room becomes the laboratory"
   },
   {
    "id": "s10n",
@@ -216,25 +216,25 @@
    }
   },
   {
-   "id": "s14",
+   "id": "s14n",
    "t0": 19.3167,
    "t1": 22.4167,
    "words": "Scientists at Yale tried this for real.",
    "kind": "augmented",
-   "see": "the volunteer before the lit squares; with each flash a white ring closes on her ears",
-   "sound": "beeps leaking out of headphones",
+   "see": "the squares flash on his curtain; with each flash a white ring closes on his ear",
+   "sound": "beeps, small",
    "music": "composed score under the voice",
-   "transition": "through",
+   "transition": "same_scene",
    "role": "shows_cause",
-   "because": "your test was a toy; this is the real one",
+   "because": "your test was a toy; this is the real one, and now it is done to him",
    "bank_area": 1,
    "join": {
-    "link": "through",
-    "carries": "the same board with her in front again"
+    "link": "same_scene",
+    "carries": "the same squares, now around him"
    },
    "search": "in hand, see footage.json",
    "fallback": "another stretch of the same series",
-   "earns_place": "a person inside the experiment"
+   "earns_place": "a real ear for the real beep"
   },
   {
    "id": "s15p",
@@ -255,34 +255,34 @@
    }
   },
   {
-   "id": "s16",
+   "id": "s16n",
    "t0": 25.8167,
    "t1": 27.7667,
    "words": "and asked: did you hear it?",
    "kind": "augmented",
-   "see": "she turns her head, a silhouette with no face",
+   "see": "the squares are dark again; he thinks, his headphones on the table",
    "sound": "cloth",
    "music": "composed score under the voice",
-   "transition": "match_motion",
+   "transition": "same_scene",
    "role": "opens_question",
-   "because": "the beep was missing: what will she say?",
+   "because": "the beep was missing: what will he say?",
    "bank_area": 1,
    "join": {
-    "link": "match_motion",
-    "carries": "the board goes dark again"
+    "link": "same_scene",
+    "carries": "same room, same squares"
    },
    "search": "in hand, see footage.json",
    "fallback": "another stretch of the same series",
-   "earns_place": "the turn of a real head is the question"
+   "earns_place": "a real doubt on a real face"
   },
   {
-   "id": "s19",
+   "id": "s19n",
    "t0": 27.7667,
-   "t1": 30.6833,
-   "words": "Many people said yes. Including",
+   "t1": 32.2167,
+   "words": "Many people said yes. Including perfectly healthy people.",
    "kind": "augmented",
-   "see": "the squares light in silence; the mint line crosses her and a ring opens from inside her head",
-   "sound": "a light switch, the scan, the beep played backwards",
+   "see": "the squares light in silence; the mint line crosses him and a ring opens from inside his head; the lamp comes back and he is just a man at home",
+   "sound": "a switch, the scan, the beep played backwards",
    "music": "composed score under the voice",
    "transition": "same_scene",
    "role": "answers",
@@ -290,32 +290,11 @@
    "bank_area": 1,
    "join": {
     "link": "same_scene",
-    "carries": "same woman, same board"
+    "carries": "same man, same squares"
    },
    "search": "in hand, see footage.json",
    "fallback": "another stretch of the same series",
-   "earns_place": "the ring is born inside a real head"
-  },
-  {
-   "id": "s07n",
-   "t0": 30.6833,
-   "t1": 32.2167,
-   "words": "perfectly healthy people.",
-   "kind": "real",
-   "see": "him, alone in his chair, an ordinary evening",
-   "sound": "lamp hum",
-   "music": "composed score under the voice",
-   "transition": "light",
-   "role": "feeling",
-   "because": "you suspect something was wrong with them: look at him, he is fine",
-   "bank_area": 1,
-   "join": {
-    "link": "light",
-    "carries": "the same lamp and the same night as the first shot"
-   },
-   "search": "in hand, see footage.json",
-   "fallback": "another stretch of the same series",
-   "earns_place": "he is the healthy person, and so are you"
+   "earns_place": "the ring is born inside a real head, and he is fine"
   },
   {
    "id": "s21",
@@ -511,8 +490,8 @@
   }
  ],
  "mix": {
-  "real": 8.9,
-  "augmented": 30.2,
+  "real": 6.7,
+  "augmented": 32.4,
   "ours": 60.9
  },
  "attacks": [
@@ -594,7 +573,7 @@
     "state": "white rings on water: real beeps"
    },
    {
-    "shot": "s19",
+    "shot": "s19n",
     "state": "a mint ring is born inside a head"
    },
    {
