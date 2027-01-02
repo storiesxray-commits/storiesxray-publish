@@ -1,7 +1,7 @@
 # xr078 "the person inside the stone": stone is the only instrument. Low strings of stone under the block, one clear chisel strike at the end. Nobody has listened to it.
-MUSIC.update(tension_start=5.4, tension_len=29.0, resolve=55.0, dip=29.3, dip_w=.45, gain=2.6, sfx_duck=.9, mute=[(18.55,19.5),(50.55,51.3)],
+MUSIC.update(tension_start=5.4, tension_len=29.0, resolve=55.0, dip=29.3, dip_w=.45, gain=2.0, sfx_duck=.75, mute=[(18.55,19.5),(50.55,51.3)],
     motif=dict(start=0.0, bpm=58, minor=[220.0,261.63,329.63,311.13,261.63,246.94,207.65,220.0], major=[220.0,277.18,329.63,440.0,415.3,329.63,277.18,329.63], gain=.20))
-G=2.0
+G=1.25
 _put=put
 def put(x,at,g=.01,*a,**k): return _put(x,at,g*G,*a,**k)
 def grind(d=1.0,f0=90.,f1=150.):                                       # marble moving against itself

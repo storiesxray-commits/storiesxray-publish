@@ -4,10 +4,6 @@
   "start": 0
  },
  {
-  "id": "mistake",
-  "start": 2.4
- },
- {
   "id": "why",
   "start": 5.3
  },
@@ -38,14 +34,6 @@
  {
   "id": "fix",
   "start": 39.48
- },
- {
-  "id": "hands",
-  "start": 41.68
- },
- {
-  "id": "mend",
-  "start": 43.28
  },
  {
   "id": "sorry",

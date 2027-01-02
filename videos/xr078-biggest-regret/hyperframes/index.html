@@ -15,15 +15,15 @@
       .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
       video.shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
       #grain { position: absolute; inset: 0; z-index: 30; opacity: .04; mix-blend-mode: overlay; background: url(assets/grain.png); }
-            #headg { display: none; }
+            #headg { position:absolute; left:0; top:1080px; width:1080px; height:840px; z-index:28; background:linear-gradient(rgba(6,5,4,0), rgba(6,5,4,.62) 45%, rgba(6,5,4,.66) 75%, rgba(6,5,4,.45)); }
       .c2l { text-wrap: balance; left: 60px !important; width: 960px !important; }
       .c2l { font-weight: 700 !important; } .c2l .b { font-size: 1.6em !important; }
       .c2l { text-shadow: 0 2px 3px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.9) !important; }
-      html.clean #subs, html.clean #headg { display: none; }
+      html.clean #subs, html.clean #headg { position:absolute; left:0; top:1080px; width:1080px; height:840px; z-index:28; background:linear-gradient(rgba(6,5,4,0), rgba(6,5,4,.62) 45%, rgba(6,5,4,.66) 75%, rgba(6,5,4,.45)); }
     </style>
   </head>
   <body>
-    <!-- xr078: our own sculptor's studio (engine/marble) and one real take of hands at work (Mixkit). -->
+    <!-- xr078: our own sculptor's studio (engine/marble) with dust from Free Stock Footage Archive floating in its light. -->
     <div id="root" data-composition-id="main" data-start="0" data-duration="58.70" data-width="1080" data-height="1920" data-motion-blur="off">
       <div id="clips"></div>
       <audio id="mix" class="clip" data-start="0" data-duration="58.70" data-track-index="2" data-volume="1" src="assets/mix.wav"></audio>
@@ -32,16 +32,18 @@
     </div>
     <script>
       const X = window.XR, sm = X.sm, D = 58.70, $ = (i) => document.getElementById(i);
-      const S = [["open",0,2.4],["mistake",2.4,5.3],["why",5.3,8.6166667],["hall",8.6166667,14.1166667],["down",14.1166667,19.95],["you",19.95,24.15],["ask",24.15,29.6166667],["count",29.6166667,35],["nohurt",35,39.4833333],["fix",39.4833333,41.6833333],["hands",41.6833333,43.2833333],["mend",43.2833333,46.05],["sorry",46.05,50.9],["years",50.9,54.8],["end",54.8,58.7]];
+      const S = [["open",0,2.4],["mistake",2.4,5.3],["why",5.3,8.6166667],["hall",8.6166667,14.1166667],["down",14.1166667,19.95],["you",19.95,24.15],["ask",24.15,29.6166667],["count",29.6166667,35],["nohurt",35,39.4833333],["fix",39.4833333,46.05],["sorry",46.05,50.9],["years",50.9,54.8],["end",54.8,58.7]];
       $("clips").outerHTML = S.map(([id, a, b], i) => `<div class="cam" id="c${id}" style="z-index:${1 + i}"><video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${a}" data-duration="${(Math.min(D, b + .02) - a).toFixed(3)}" data-track-index="${3 + i % 2}"></video></div>`).join("");
       if (window.TIMING_FULL) { TIMING_FULL.sentences[0].words.slice(0, 3).forEach((x, i) => { x.s = -0.9 + .1 * i; }); }
-      X.captions2({ seed: "xr078-biggest-regret", size: 112, chars: 26, words: 6, lockPos: true, cuts: S.map((x) => x[1]).filter((x) => x > 0 && Math.abs(x - 41.6833) > .01),
-        pos: (t) => (t >= 50.9 && t < 54.8 ? 300 : t >= 29.6 && t < 35 ? 340 : (t >= 19.9 && t < 24.1) || (t >= 46 && t < 50.9) ? 1440 : 1310),
+      X.captions2({ seed: "xr078-biggest-regret", size: 112, chars: 36, words: 9, lockPos: true, cuts: S.map((x) => x[1]).filter((x) => x > 0&& Math.abs(x - 2.4) > .01),
+        pos: (t) => (t >= 50.9 && t < 54.8 ? 300 : t >= 29.6 && t < 35 ? 340 : (t >= 19.9 && t < 24.1) || (t >= 41.6 && t < 50.9) ? 1440 : 1310),
         show: { "76": "76%", percent: "" },
         keys: ["regret", "mistake", "hurt", "two", "kinds", "promise", "biggest", "same", "nobody", "sorry", "fix", "apologize", "never", "open", "already", "somebody"], big: ["76%", "myself"],
         prev: { line: "drop", key: "underline", big: "slam", num: "tick" },
         look: { line: "rise", key: "pop", key2: "settle", big: "grow", num: "count", exit: "fade" } });
       X.life((t) => {
+        const sh = (a, b) => X.sm ? Math.min(1, Math.max(0, (t - a) / .35)) * Math.min(1, Math.max(0, (b - t) / .35)) : 0;
+        $("headg").style.opacity = Math.max(t < 8.6 ? Math.min(1, Math.max(0, (8.6 - t) / .2)) : 0, t >= 14.12 && t < 19.9 ? .7 : 0, t >= 35 && t < 39.48 ? 1 : 0, t >= 39.48 && t < 46.05 ? .7 : 0, t >= 54.8 ? 1 : 0);
         S.forEach(([id, a, b]) => { $("c" + id).style.opacity = t >= a - .001 && t < b ? 1 : 0; });
       });
       const tl = gsap.timeline({ paused: true }), clock = { t: 0 }, gr = { k: 0 };

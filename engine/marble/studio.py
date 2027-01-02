@@ -43,7 +43,7 @@ def marble(kind):
             c=.1+.2*k+.16*(cv2.resize(r.random((7,7)).astype(np.float32),(N,N),interpolation=cv2.INTER_CUBIC)-.5)+.035*(lo-.5); w=.0016+.006*cv2.resize(r.random((9,9)).astype(np.float32),(N,N),interpolation=cv2.INTER_CUBIC)**2; ve=ve+np.exp(-np.abs((x*.8+y*.45)%1-c)/np.maximum(w,.0008))*(.35+.65*lo)
         ve=np.clip(ve,0,1); g=cv2.resize(_im('marble_cliff_04_diff'),(N,N)).mean(2); g=g/g.mean(); base=dict(raw=(.70,.685,.655),skin=(.80,.785,.755),old=(.74,.69,.615))[kind]
         k=1+.16*(v-1)+.18*(lo-.5)+(.22 if kind=='raw' else .05)*(g-1); c=np.float32(base)[::-1]*k[...,None]; c=c*(1-ve[...,None]*np.float32([.30,.36,.42])*(1. if kind!='old' else .7))
-        return pr(bm(_save('mb'+kind,c),(1/1.3,1/1.3)),dict(raw=.72,skin=.42,old=.5)[kind],.5,bm(f'{PH}/marble_cliff_04_disp.jpg',(1/.8,1/.8),True),dict(raw=.020,skin=.004,old=.006)[kind])
+        return pr(bm(_save('mb'+kind,c),(1/2.,1/2.)),dict(raw=.72,skin=.42,old=.5)[kind],.5,bm(f'{PH}/marble_cliff_04_disp.jpg',(1/.8,1/.8),True),dict(raw=.020,skin=.004,old=.006)[kind])
     return memo(('b','marble',kind),f)
 def tx(k,rep,rough=.85,bs=.02,tint=None): return memo(('b',k,rep,rough,tint),lambda:pr(bm(f'{PH}/{k}_diff.jpg' if tint is None else _save('t_'+k,_im(k+'_diff')*np.float32(tint)[::-1]),(rep,rep)),rough,.3,bm(f'{PH}/{k}_disp.jpg',(rep,rep),True),bs))
 def col(c,rough=.6,spec=.4,**k): return memo(('b','c',tuple(np.round(c,3)),rough,spec,repr(k)),lambda:pr(c,rough,spec,**k))
@@ -96,15 +96,15 @@ def block(o,key,t_,out=-.5,tight=0.,who=(1.,0.),step=.004,A_=None,bsdf=None,dent
         nx,nz=int(round(BW/step))+1,int(round(BH/step))+1; X,Z=np.meshgrid(np.linspace(-BW/2,BW/2,nx),np.linspace(0,BH,nz)); x,z=X.ravel(),Z.ravel(); P0=np.stack([x,np.full_like(x,-BD/2),z],1); R=memo(('rock',step),lambda:(rbox(P0),rock(P0))); Q=R[0].copy(); base=Q[:,1]-R[1]; y,h=front_y(x,z,out,tight,who,P=base)
         e=ss(0,.07,np.minimum.reduce([x+BW/2,BW/2-x,z,BH-z])); y=base*(1-e)+y*e
         for (dx,dz,dr,dh) in dent or (): y=y-dh*np.exp(-((x-dx)**2+(z-dz)**2)/(2*dr*dr))
-        if text: y=y+.030*map_coordinates(carved(text),[(BH-z)*500,(x+BW/2)*500],order=1,mode='nearest')
+        if text: y=y+.045*map_coordinates(carved(text),[(BH-z)*500,(x+BW/2)*500],order=1,mode='nearest')
         Q[:,1]=y; F=grid(nx,nz); return shape('bf'+key,Q,F,np.stack([x+.7,z],1),b)
     if cached: o[key+'f']={'type':'instance','to_world':W,'g':memo(('bfront',text,round(out,3),round(tight,2),tuple(np.round(who,2)),step,id(b)),lambda:mi.load_dict({'type':'shapegroup','m':mk()}))}
     else: o[key+'f']={'type':'instance','to_world':W,'g':mi.load_dict({'type':'shapegroup','m':mk()})}
 def carved(text):                                                      # letters cut into the front of a block, 2 mm per pixel
     def f():
         m=np.zeros((int(BH*500),int(BW*500)),np.uint8); L=text.split('\n')
-        for i,w in enumerate(L): k=min(4.6,570/cv2.getTextSize(w,cv2.FONT_HERSHEY_TRIPLEX,1,3)[0][0]); (a,h),_=cv2.getTextSize(w,cv2.FONT_HERSHEY_TRIPLEX,k,16); cv2.putText(m,w,((m.shape[1]-a)//2,360+i*190),cv2.FONT_HERSHEY_TRIPLEX,k,255,16,cv2.LINE_AA)
-        return gaussian_filter(m.astype(np.float32)/255,2.2)
+        for i,w in enumerate(L): k=min(4.6,570/cv2.getTextSize(w,cv2.FONT_HERSHEY_TRIPLEX,1,3)[0][0]); (a,h),_=cv2.getTextSize(w,cv2.FONT_HERSHEY_TRIPLEX,k,26); cv2.putText(m,w,((m.shape[1]-a)//2,360+i*190),cv2.FONT_HERSHEY_TRIPLEX,k,255,26,cv2.LINE_AA)
+        return gaussian_filter(m.astype(np.float32)/255,1.6)
     return memo(('carved',text),f)
 def stand(o,key,A_=None,h=ST):
     def f():
@@ -182,9 +182,9 @@ def dust(o,key,d,x0=-.25,x1=.72,y0=-.765,y1=-.60,CH=None):
     """what the years leave on the stand and on the chisel; d metres thick"""
     if d<=1e-5: return
     nx,ny=800,420; X,Y=np.meshgrid(np.linspace(x0,x1,nx),np.linspace(y0,y1,ny)); z=np.zeros_like(X); 
-    if CH: cx,cy,a=CH; c,s=np.cos(a),np.sin(a); u=((X-cx)*c+(Y-cy)*s)/1.35; v=(-(X-cx)*s+(Y-cy)*c)/1.35; r=.0095+.003*ss(.04,.0,u); z=np.where((u>0)&(u<.235)&(np.abs(v)<r),.0095+np.sqrt(np.maximum(r*r-v*v,0)),0.); z=gaussian_filter(z*1.35,(.5,1.5))
+    if CH: cx,cy,a=CH; c,s=np.cos(a),np.sin(a); u=((X-cx)*c+(Y-cy)*s)/1.35; v=(-(X-cx)*s+(Y-cy)*c)/1.35; r=.0080+.0025*ss(.04,.0,u); z=np.where((u>0)&(u<.235)&(np.abs(v)<r),.0095+np.sqrt(np.maximum(r*r-v*v,0)),0.); z=gaussian_filter(z*1.35,(.5,1.5))
     P=np.stack([X.ravel(),Y.ravel(),np.zeros(X.size)],1); n=.60+.22*noise(P,31.,2)+.16*noise(P,140.,3)+.34*noise(P,6.,0)+.10*noise(P,300.,4); h=z.ravel()+ST+d*n-.0042*(1-ss(.0,.013,d)*.8); e=np.minimum.reduce([P[:,0]-x0,x1-P[:,0],P[:,1]-y0,y1-P[:,1]]); P[:,2]=np.where(e<.004,ST-.01,h); o[key]=shape('dust',P,grid(nx,ny),P[:,:2],col((.50,.475,.43),.95,.1))
-def pools(o,key,lit,pos=(-16.,-26.,58.),to=(0,10.8,0),span=34.,k=1.,N=900):
+def pools(o,key,lit,pos=(-16.,-22.,58.),to=(0,14.,0),span=46.,k=1.,N=900):
     """light from high above, one pool per plinth: lit = [(x,y,r,(r,g,b))]. One emitter, so a hundred pools cost the same as one"""
     im=np.zeros((N,N,3),np.float32); cam=(pos,to); D=np.linalg.norm(np.array(pos)-np.array(to)); fov=np.degrees(2*np.arctan(span/2/D))
     for x,y,r,c in lit:
