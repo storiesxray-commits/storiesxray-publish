@@ -21,20 +21,23 @@
 
 Corto: menos de 45 s. Medio: 45 a 75 s. Largo: 75 a 120 s (el archivo no puede pasar de 94 MB ni de 125 s).
 
+## El inicio, siempre simple (dueño, 2/1/2027)
+Primera frase de 10 palabras o menos, las dos primeras 18 o menos, una sola idea y palabras de todos los días. Se entiende de una lectura; lo difícil viene después. Mal: "Would you rather hurt for sixty seconds, or for ninety?" (hay que descifrar de qué habla). Bien: "Can one bad day ruin a whole trip?".
+
 ## Por video
-`videos/<id>/form.json`: `{"form", "why_this_topic", "what_keeps_them", "ending"}`. Después `python3 tools/variety.py check <id>`, antes de gastar voces.
+`videos/<id>/form.json`: `{"form", "why_this_topic", "what_keeps_them", "ending", "cold_read": {"understood", "had_to_think_twice": false, "by"}}`. Después `python3 tools/variety.py check <id>`, antes de gastar voces.
 No escribir el guion de siempre y cambiarle la primera frase: el control mide también dónde cae la pregunta, dónde entra el estudio, el largo, el final y las voces.
 
 ## Próximos (temas ya aprobados, en este orden; gana sobre el orden de LAB_QUEUE)
 Los arranques son propuestas: los mejora el laboratorio de ganchos. Todo dato se verifica en la fuente antes del guion.
 | Video | Tema | Forma | Arranque propuesto | Largo | Cuidado |
 |---|---|---|---|---|---|
-| xr083 | H39, el último día te arruinó el viaje | `pregunta_para_pensar` | "Would you rather hurt for sixty seconds, or for ninety?" | medio | Kahneman 1993: mano en agua a 14 °C 60 s, contra 60 s más 30 s que suben a 15 °C; la mayoría repitió la larga. Cifra exacta: leer el paper |
-| xr084 | H21, te estás olvidando de su voz | `historia_real` | "She let the train go. She was waiting for a voice." | largo | Margaret McCollum y Oswald Laurence, "Mind the gap", estación Embankment, 2012 y 2013. Fuente principal: London Transport Museum. No mostrarla ni imitarla, no usar la grabación ni clonar la voz; no decir "todos los días" (las fuentes dicen "a menudo"). Fuentes distintas dan otro año de muerte: usar 2007 (museo) |
-| xr085 | H23, sentiste vibrar el celular | `probalo_vos` | "Don't touch your phone. Wait for it to buzz." | corto | verificar el estudio |
-| xr086 | H17, alguien se rió cuando pasaste | `sospechosos` | "Three people are laughing. One of them just looked over." | medio | efecto foco: verificar en Gilovich 2000 |
-| xr087 | H20, un día lo alzaste por última vez | `carta` | "One day she put him down, and never picked him up again." | corto | sin cifras ni golpe bajo |
-| xr088 | H38, tus mejores recuerdos, entre los 15 y los 25 | `viaje_en_el_tiempo` | "He's eighty. He still knows every word of one summer." | largo | presentarlo como personaje, no como caso real |
-| xr089 | H40, no te contesta | `discusion` | "He hasn't answered. That's a GOOD sign." | medio | dos voces porque discuten |
-| xr090 | P04, 23 personas | `demostracion` | "Twenty-three strangers walk into a room." | corto | matemática: 50,7 % |
+| xr083 | H39, el último día te arruinó el viaje | `pregunta_para_pensar` | "Can one bad day ruin a whole trip?" | medio | Kahneman 1993: mano en agua a 14 °C 60 s, contra 60 s más 30 s que suben a 15 °C; la mayoría repitió la larga. Cifra exacta: leer el paper |
+| xr084 | H21, te estás olvidando de su voz | `historia_real` | "Her husband died. But his voice still played at the train station." | largo | Margaret McCollum y Oswald Laurence, "Mind the gap", estación Embankment, 2012 y 2013. Fuente principal: London Transport Museum. No mostrarla ni imitarla, no usar la grabación ni clonar la voz; no decir "todos los días" (las fuentes dicen "a menudo"). Fuentes distintas dan otro año de muerte: usar 2007 (museo) |
+| xr085 | H23, sentiste vibrar el celular | `probalo_vos` | "Check your phone. Did it really buzz?" | corto | verificar el estudio |
+| xr086 | H17, alguien se rió cuando pasaste | `sospechosos` | "You walk by. They laugh. Was it about you?" | medio | efecto foco: verificar en Gilovich 2000 |
+| xr087 | H20, un día lo alzaste por última vez | `carta` | "One day, you carried your kid for the last time." | corto | sin cifras ni golpe bajo |
+| xr088 | H38, tus mejores recuerdos, entre los 15 y los 25 | `viaje_en_el_tiempo` | "He's eighty. He still knows every song from high school." | largo | presentarlo como personaje, no como caso real |
+| xr089 | H40, no te contesta | `discusion` | "He didn't text back. That's a GOOD sign." | medio | dos voces porque discuten |
+| xr090 | P04, 23 personas | `demostracion` | "Twenty-three strangers walk in. Do two share a birthday?" | corto | matemática: 50,7 % |
 H37 (corazón roto y un analgésico) queda al final: salud más voz sintética es la tercera categoría que YouTube no monetiza, y puede leerse como consejo médico.

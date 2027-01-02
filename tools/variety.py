@@ -8,6 +8,7 @@ Run it on the script BEFORE recording voices. It compares shapes only: whether t
 import json, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 FROM, START = 83, 63
+MAX_FIRST, MAX_TWO = 10, 18   # words: the opening is understood in one reading
 # form: (openings allowed, lengths allowed, where the evidence may enter)
 FORMS = {
  "pregunta_para_pensar": ({"question"}, {"short", "medium"}, {"early", "mid", "late", "none"}),
@@ -55,6 +56,13 @@ def check(v):
         if len(str(f.get(k) or "").strip()) < m: e.append(f"variety:{k}_missing")
     for k, ok in zip(("open", "length", "evidence"), FORMS[F]):
         if h[k] not in ok: e.append(f"variety:{F}_cannot_have_{k}={h[k]}(allowed: {'|'.join(sorted(ok))})")
+    # owner 2/1/2027 10:45: "que se entienda, no sea tan complicado el inicio... si es ultra complicado la gente se va"
+    T = [t for t, _, _ in lines(s)[:2]]; W = [re.findall(r"[A-Za-z0-9'-]+", t) for t in T]
+    if len(W[0]) > MAX_FIRST: e.append(f"opening:first_sentence_{len(W[0])}_words(max {MAX_FIRST})")
+    if sum(map(len, W)) > MAX_TWO: e.append(f"opening:first_two_sentences_{sum(map(len, W))}_words(max {MAX_TWO})")
+    e += [f"opening:hard_word:{w}" for t in W for w in t if len(w) >= 11 and "-" not in w]
+    c = f.get("cold_read") or {}   # somebody who knows nothing reads ONLY the first two sentences
+    if len(str(c.get("understood") or "")) < 15 or not c.get("by") or c.get("had_to_think_twice") is not False: e.append("opening:cold_read_missing_or_not_clear(form.json cold_read: understood, had_to_think_twice=false, by)")
     P = [x for x in all_ids() if num(x) < num(v)][-4:]; H = [(x, shape(load(x, "script.json"))) for x in P]
     e += [f"variety:form_already_used_in_{x}" for x in P[-3:] if (load(x, "form.json") or {}).get("form", "pregunta_y_estudio") == F]
     if classic(h) and any(classic(y) for _, y in H[-3:]): e.append("variety:question_first_then_a_study_again(max 1 in 4)")
