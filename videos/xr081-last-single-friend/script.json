@@ -1,0 +1,24 @@
+{
+ "lang": "en-us",
+ "tone": "story",
+ "voice": "xr1",
+ "seed": 8101,
+ "max_gap": 0.45,
+ "max_pause": 0.9,
+ "tempo": 1.0,
+ "sentences": [
+  ["Your last single friend just got married.", 0.45],
+  ["You're happy. [quietly] So why does it feel like goodbye?", 0.85],
+  ["Maybe you're just jealous. [pause] Maybe.", 0.6],
+  ["But researchers followed more than two thousand single people, for years.", 0.5],
+  ["The ones who found someone saw their friends less.", 0.7],
+  ["Sure. It's the honeymoon. It passes.", 0.6],
+  ["Except years later, they still saw their friends less.", 0.9],
+  ["So did they outgrow you?", 0.5],
+  ["They were in touch less with their own parents, too.", 0.9],
+  ["Another study looked at your inner circle. The few people you'd turn to for help.", 0.6],
+  ["Fall in love, and one person comes in. [pause] On average, about two drop out.", 1.0],
+  ["So it's probably not about you. Love just takes up a lot of room.", 0.9],
+  ["[softly] It's only goodbye... if nobody calls.", 0.3]
+ ]
+}
