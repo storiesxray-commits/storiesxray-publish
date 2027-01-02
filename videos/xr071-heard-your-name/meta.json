@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "70 s cut finished 2/1/2027 02:20 Cordoba, NOT scheduled. Blind viewer 2: understood 9, want to keep watching 7 (min 8), first 3 s 7 (min 9), end 7 (min 8.5), one film 7 (min 8.5); would leave at 9.5 s. To fix: one-frame brightness pop before the cuts at 16.32, 44.17 and 60.47; headphone silhouettes too dark with ragged edges (5.4-7.2, 19.3-30.6); 9.5-13.9 test with one frozen caption; last 'Danny.' over the mint wave (69.0); caption touching the brain at 47; voice margin 5.8 dB (min 10). Pending: joins and CRAFT reviews. Nobody is working on it now: see PRODUCTION.md.",
+ "hold_reason": "finished 2/1/2027, waiting for the owner: first 3 s 7, want to keep watching 7, end 7, one film 7.5 / 6.5, craft 7.67, weakest cut 4; see review_2027-01-02.md",
  "title": "You heard your name. NOBODY called you.",
  "thumb_time": 0.35,
  "experiment": {

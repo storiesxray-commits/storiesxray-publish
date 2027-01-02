@@ -1,0 +1,175 @@
+{
+ "spine": {
+  "person": "Danny, one man alone at night",
+  "place": "his room",
+  "series": "Coverr, one shoot of the same man at night",
+  "share": 1.0
+ },
+ "joins": [
+  {
+   "at": 2.12,
+   "from": "s01e",
+   "to": "s02h",
+   "link": "eyeline",
+   "carries": "see review_2027-01-02.md",
+   "score": 6.5
+  },
+  {
+   "at": 3.95,
+   "from": "s02h",
+   "to": "s08",
+   "link": "contrast",
+   "carries": "see review_2027-01-02.md",
+   "score": 6
+  },
+  {
+   "at": 5.42,
+   "from": "s08",
+   "to": "s09n",
+   "link": "same_scene",
+   "carries": "see review_2027-01-02.md",
+   "score": 5.5
+  },
+  {
+   "at": 7.22,
+   "from": "s09n",
+   "to": "s10n",
+   "link": "light",
+   "carries": "see review_2027-01-02.md",
+   "score": 8.5
+  },
+  {
+   "at": 14.0,
+   "from": "s10n",
+   "to": "s12",
+   "link": "contrast",
+   "carries": "see review_2027-01-02.md",
+   "score": 5
+  },
+  {
+   "at": 16.32,
+   "from": "s12",
+   "to": "s13",
+   "link": "contrast",
+   "carries": "see review_2027-01-02.md",
+   "score": 6
+  },
+  {
+   "at": 19.32,
+   "from": "s13",
+   "to": "s14n",
+   "link": "light",
+   "carries": "see review_2027-01-02.md",
+   "score": 8.5
+  },
+  {
+   "at": 22.42,
+   "from": "s14n",
+   "to": "s15p",
+   "link": "light",
+   "carries": "see review_2027-01-02.md",
+   "score": 8
+  },
+  {
+   "at": 25.82,
+   "from": "s15p",
+   "to": "s16n",
+   "link": "light",
+   "carries": "see review_2027-01-02.md",
+   "score": 6.5
+  },
+  {
+   "at": 27.77,
+   "from": "s16n",
+   "to": "s19n",
+   "link": "same_scene",
+   "carries": "see review_2027-01-02.md",
+   "score": 5.5
+  },
+  {
+   "at": 32.22,
+   "from": "s19n",
+   "to": "s21",
+   "link": "contrast",
+   "carries": "see review_2027-01-02.md",
+   "score": 5.5
+  },
+  {
+   "at": 34.77,
+   "from": "s21",
+   "to": "s23",
+   "link": "thread",
+   "carries": "see review_2027-01-02.md",
+   "score": 8
+  },
+  {
+   "at": 38.07,
+   "from": "s23",
+   "to": "s24",
+   "link": "match_shape",
+   "carries": "see review_2027-01-02.md",
+   "score": 5
+  },
+  {
+   "at": 41.02,
+   "from": "s24",
+   "to": "s25",
+   "link": "contrast",
+   "carries": "see review_2027-01-02.md",
+   "score": 6
+  },
+  {
+   "at": 43.28,
+   "from": "s25",
+   "to": "s02b",
+   "link": "same_scene",
+   "carries": "see review_2027-01-02.md",
+   "score": 5
+  },
+  {
+   "at": 44.17,
+   "from": "s02b",
+   "to": "s28l",
+   "link": "none",
+   "carries": "see review_2027-01-02.md",
+   "score": 4.5
+  },
+  {
+   "at": 54.22,
+   "from": "s28l",
+   "to": "s30h",
+   "link": "contrast",
+   "carries": "see review_2027-01-02.md",
+   "score": 5
+  },
+  {
+   "at": 56.87,
+   "from": "s30h",
+   "to": "s31",
+   "link": "same_scene",
+   "carries": "see review_2027-01-02.md",
+   "score": 6
+  },
+  {
+   "at": 60.47,
+   "from": "s31",
+   "to": "s33",
+   "link": "none",
+   "carries": "see review_2027-01-02.md",
+   "score": 4
+  },
+  {
+   "at": 67.78,
+   "from": "s33",
+   "to": "s38",
+   "link": "contrast",
+   "carries": "see review_2027-01-02.md",
+   "score": 6.5
+  }
+ ],
+ "one_film": {
+  "score": 6.5,
+  "by": "independent reviewer, 2/1/2027",
+  "note": "blind viewer of the same file gave 7.5"
+ }
+}
