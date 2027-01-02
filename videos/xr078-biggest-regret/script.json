@@ -4,7 +4,7 @@
  "voice": "xr10",
  "seed": 7801,
  "max_gap": 0.75,
- "max_pause": 0.95,
+ "max_pause": 0.85,
  "tempo": 1.0,
  "sentences": [
   [
@@ -53,15 +53,20 @@
   ],
   [
    "So that one stays open. For years.",
-   0.55
+   0.75
   ],
   [
    "For most people, it's the thing they keep putting off.",
-   0.5
+   0.5,
+   "narrator",
+   "drop"
   ],
   [
    "[softly] You already thought of it. Didn't you?",
    0.3
   ]
- ]
+ ],
+ "cast": {
+  "narrator": "xr10"
+ }
 }
