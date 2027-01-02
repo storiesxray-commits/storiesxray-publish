@@ -39,7 +39,7 @@ def shot(t):
         if n=='coming': cam=(mx((.14,-2.5,1.58),(.06,-2.02,1.46),ss(38.8,42.3,t)),mx((-.44,3.,.84),(-.46,3.,.78),ss(38.8,42.3,t)))
         d['cam']=cam; d['people']=[] if n=='crane' and 0 else ['far','near']
     elif n=='months':
-        v=S*(-.4+.55*u+16.9*(.30*ss(.15,3.3,u)+.70*se(.25,3.35,u))); d.update(seats=[(-k*S,0,0,0,k,1.) for k in range(-4,26)],nums=18,sun=106.,bgsun=20.,cam=((-3.0,-v+.75,1.18),(.25,-v-.30,.92)),fov=46); d['centre']=(-2.,-6.5)
+        v=S*(-.4+.55*u+15.55*(.30*ss(.15,3.3,u)+.70*se(.25,3.35,u))); d.update(seats=[(-k*S,0,0,0,k,1.) for k in range(-4,26)],nums=18,sun=106.,bgsun=20.,cam=((-3.0,-v+.75,1.18),(.25,-v-.30,.92)),fov=46); d['centre']=(-2.,-6.5)
     elif n=='split':
         d.update(star=6,grow=se(-.3,2.75,u),cam=(mx((-2.6,-3.9,3.5),(-4.2,-6.6,6.6),se(0,2.9,u)),(0,.55,.2)),fov=52,caps=1,far=40.,haze=(.62,.55,.36,13.,20.))
     elif n=='call':

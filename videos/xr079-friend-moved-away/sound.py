@@ -16,7 +16,7 @@ for k in range(8): put(stitch(), .12 + 1.65 * (k / 8) ** .8, .020, pan=.3)
 put(under(2.0), 1.80, .010); put(cloth(.45), 1.95, .016); put(wood(150), 2.92, .050); put(cloth(.3), 2.9, .020)                 # the fist bump
 put(whoosh(.8), 3.55, .030); put(field(2.3), 3.7, .030); put(stretch(1.9), 3.8, .014); put(bird(), 4.3, .006, pan=-.5); put(bird(3400), 4.55, .005, pan=-.4)
 put(field(3.3), 5.9, .016)
-_u = np.linspace(0, 3.2, 3201); _s = lambda a, b: (lambda x: x * x * x * (x * (6 * x - 15) + 10))(np.clip((_u - a) / (b - a), 0, 1)); _h = lambda a, b: (lambda x: x * x * (3 - 2 * x))(np.clip((_u - a) / (b - a), 0, 1)); _v = .55 * _u + 16.9 * (.30 * _h(.15, 3.3) + .70 * _s(.25, 3.35))
+_u = np.linspace(0, 3.2, 3201); _s = lambda a, b: (lambda x: x * x * x * (x * (6 * x - 15) + 10))(np.clip((_u - a) / (b - a), 0, 1)); _h = lambda a, b: (lambda x: x * x * (3 - 2 * x))(np.clip((_u - a) / (b - a), 0, 1)); _v = .55 * _u - .4 + .41 + 15.55 * (.30 * _h(.15, 3.3) + .70 * _s(.25, 3.35))
 for k in range(18): put(stitch(), 5.95 + float(np.interp(k, _v, _u)), .030, pan=.5 * np.sin(k * 1.7))   # eighteen numbers go by
 put(whoosh(1.7), 6.75, .012); put(soft(), 8.62, .05)
 put(stretch(2.5), 9.25, .026); [put(spring(110 + 14 * k, .8), 9.3 + .32 * k, .012, pan=.6 * np.sin(k * 2)) for k in range(6)]; put(field(2.8), 9.15, .018)
