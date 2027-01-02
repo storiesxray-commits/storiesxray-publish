@@ -16,3 +16,5 @@ Cold readings: v1 lost at "it dropped below normal", "spark" unannounced, swipe 
 - Voz: "her" (xr11) generada (tts/xr080-...-her-xr11-eb42a9280d). Narrador xr1 NO: XR-07 paró en su chequeo de plan (ElevenLabs starter 43.815/46.645 caracteres; hacen falta 710). No se reintentó ni se tocó el tope. Se renueva el 16/1 21:56 Córdoba, o antes si el dueño suma créditos. Después: correr XR-07 con el item "narrator" de `tts.py request`, `voice.py xr080-got-it-dont-want`.
 - Director creativo (agente independiente): `creative.json` (técnica "light that lives in the gap": oro solo en el hueco entre querer y tener, gris-azul lo que ya se tiene; pruebas: clics de electrodo, la misma toma de ella estirando la mano 3 veces, color) y la historieta en texto `STORY10.md`. Falta: storyboard.jpg, director (`director.py prompt`, necesita out/<id>/timing.json), director de viralización, mundo propio, tomas, película.
 - Sin logo propuesto (como xr077/xr078): decidirlo en el plan.
+
+## 2/1/2027 10:11: narrator voice recorded (tts/xr080-got-it-dont-want-narrator-xr1-3812259440). Nothing is blocked now; free to continue.
