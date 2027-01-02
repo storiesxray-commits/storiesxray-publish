@@ -12,7 +12,7 @@ def soft(): t = t_(.6); return np.sin(2 * np.pi * (62 * t - 34 * t * t)) * np.ex
 def btn(): t = t_(.035); return bp(rng.standard_normal(len(t)), 1200, 5200) * np.exp(-t * 130)
 def crowd(d): t = t_(d); return bp(rng.standard_normal(len(t)), 260, 1100) * (.6 + .4 * np.sin(2 * np.pi * 3.1 * t)) * env(d, .05, .3)
 put(soft(), 0, .13); put(stretch(1.83), 0, .050, pan=.1); put(field(1.83), 0, .030); put(spring(120, 1.2), .02, .022)
-for k in range(8): put(stitch(), .12 + 1.65 * (k / 8) ** .8, .020, pan=.3)
+for k in range(1, 10): put(stitch(), 1.83 * (1 - (1 - k / 10) ** (1 / 1.9)), .022, pan=.3)
 put(under(2.0), 1.80, .010); put(cloth(.45), 1.95, .016); put(wood(150), 2.92, .050); put(cloth(.3), 2.9, .020)                 # the fist bump
 put(whoosh(.8), 3.55, .030); put(field(2.3), 3.7, .030); put(stretch(1.9), 3.8, .014); put(bird(), 4.3, .006, pan=-.5); put(bird(3400), 4.55, .005, pan=-.4)
 put(field(3.3), 5.9, .016)

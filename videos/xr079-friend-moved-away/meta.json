@@ -12,7 +12,7 @@
  "status": "hold",
  "hold_reason": "in production 1/1/2027",
  "title": "“Nothing will change.” Then your best friend moves away",
- "thumb_time": 0.6,
+ "thumb_time": 1.2,
  "experiment": {
   "engine": "hyperframes",
   "engine_note": "Own path-traced world (engine/sofa, Mitsuba 3 + OIDN): an endless modular sofa in a real CC0 field; the two friends are one Coverr series, cut out and seated in it",
@@ -83,17 +83,17 @@
  ],
  "sensitive_review": "Friendship and distance: no diagnosis, no advice beyond planning a visit. The gender difference is told as what one small study saw in 18-year-olds, with its size said aloud; the two people are actors from a bank and nothing is claimed about them.",
  "thumbnail": {
-  "time": 0.6,
+  "time": 1.2,
   "zoom": 1.0,
   "focus": [
    0.5,
    0.5
   ],
   "protect": [
-   40,
-   780,
-   980,
-   1560
+   130,
+   740,
+   800,
+   1480
   ],
   "circle": false,
   "rays": false,
@@ -101,7 +101,7 @@
   "glow": false,
   "font": "space-grotesk",
   "tilt": 0,
-  "text_y": 150,
+  "text_y": 200,
   "band": 0,
   "lines": [
    {
@@ -122,7 +122,7 @@
    {
     "lines": [
      {
-      "text": "DRIFTING"
+      "text": "DRIFTING APART"
      }
     ]
    }
