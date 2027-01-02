@@ -106,7 +106,13 @@ def carved(text):                                                      # letters
         for i,w in enumerate(L): k=min(4.6,570/cv2.getTextSize(w,cv2.FONT_HERSHEY_TRIPLEX,1,3)[0][0]); (a,h),_=cv2.getTextSize(w,cv2.FONT_HERSHEY_TRIPLEX,k,26); cv2.putText(m,w,((m.shape[1]-a)//2,360+i*190),cv2.FONT_HERSHEY_TRIPLEX,k,255,26,cv2.LINE_AA)
         return gaussian_filter(m.astype(np.float32)/255,1.6)
     return memo(('carved',text),f)
-def stand(o,key,A_=None,h=ST):
+def dusty(w):                                                          # planks under w (0..1) of fine dust: nothing but the colour changes, so it settles without an edge
+    w=round(float(w),2)
+    def f():
+        q=cv2.resize(_im('brown_planks_09_diff'),(1024,1024))*.55+np.float32([.40,.45,.48])*.45; g=cv2.resize(_im('marble_cliff_04_diff'),(1024,1024)).mean(2,keepdims=True); d=q*.28+np.float32([.43,.475,.50])*(.72*(.8+.2*g/g.mean())); a=_im('brown_planks_09_diff'); a=cv2.resize(a,(1024,1024)); m=a.mean(2,keepdims=True); gap=np.clip(m/m.mean()*1.5,0,1); d=a*(1-gap*.97)+d*gap*.97
+        return pr(bm(_save('du%d'%int(w*100),a*(1-w)+d*w),(.8,.8)),.8+.15*w,.3*(1-w),bm(f'{PH}/brown_planks_09_disp.jpg',(.8,.8),True),.02*(1-.6*w))
+    return memo(('tmp','dusty',w),f)
+def stand(o,key,A_=None,h=ST,b=None):
     def f():
         V,F,U=[],[],[]; n=0
         def box(c,s):
@@ -119,8 +125,8 @@ def stand(o,key,A_=None,h=ST):
         for x in(-.68,.68):
             for y in(-.60,.60): box(np.array([x,y,(h-.16)/2]),np.array([.06,.06,(h-.16)/2]))
         for y in(-.60,.60): box(np.array([0,y,.10]),np.array([.66,.03,.045]))
-        return mi.load_dict({'type':'shapegroup','m':shape('stand',np.concatenate(V),np.concatenate(F),np.concatenate(U),tx('brown_planks_09',.8,.8,.02),smooth=False)})
-    o[key]={'type':'instance','to_world':A_ if A_ is not None else T(),'g':memo(('stand',h),f)}
+        return mi.load_dict({'type':'shapegroup','m':shape('stand',np.concatenate(V),np.concatenate(F),np.concatenate(U),b or tx('brown_planks_09',.8,.8,.02),smooth=False)})
+    o[key]={'type':'instance','to_world':A_ if A_ is not None else T(),'g':memo(('stand',h),f) if b is None else f()}
 # ---------------------------------------------------------------- people of stone
 def npz(n): return memo(('npz',n),lambda:(lambda d:(d['v'],d['f']))(np.load(f'{A}/{n}.npz')))
 def figure(o,key,name,A_,b=None,inv=False):
@@ -143,14 +149,14 @@ def gltf(name):
         return mi.load_dict({'type':'shapegroup',**{'p'+k:v for k,v in out.items()}})
     return memo(('gltf',name),f)
 def prop(o,key,name,pos,rz=0,s=1.,rx=0,ry=0): o[key]={'type':'instance','to_world':T().translate([float(x) for x in pos]).rotate([0,0,1],rz).rotate([0,1,0],ry).rotate([1,0,0],rx).scale(s),'g':gltf(name)}
-def chisel(o,key,A_):
+def chisel(o,key,A_,w=0.):
     """a point chisel, 24 cm, lying along x"""
     def f():
         n=20; t=np.linspace(0,2*np.pi,n,endpoint=False); X=np.array([0,.004,.03,.05,.07,.19,.232,.24]); R=np.array([.0125,.0135,.0115,.0095,.0095,.0095,.003,.0006]); V=np.concatenate([np.stack([np.full(n,x),r*np.cos(t),r*np.sin(t)],1) for x,r in zip(X,R)]); F=[]
         for a in range(len(X)-1):
             for i in range(n): j=(i+1)%n; F+=[[a*n+i,a*n+j,a*n+n+j],[a*n+i,a*n+n+j,a*n+n+i]]
-        c=len(V); V=np.vstack([V,[[0,0,0]]]); F+=[[c,(i+1)%n,i] for i in range(n)]; return mi.load_dict({'type':'shapegroup','m':shape('chisel',V,np.array(F),None,pr((.20,.19,.185),.42,.6,metallic=.85))})
-    o[key]={'type':'instance','to_world':A_,'g':memo(('chisel',),f)}
+        c=len(V); V=np.vstack([V,[[0,0,0]]]); F+=[[c,(i+1)%n,i] for i in range(n)]; return mi.load_dict({'type':'shapegroup','m':shape('chisel',V,np.array(F),None,pr(tuple(np.array([.20,.19,.185])*(1-w)+np.array([.50,.475,.43])*w),.42+.5*w,.6*(1-w),metallic=.85*(1-w)))})
+    o[key]={'type':'instance','to_world':A_,'g':memo(('chisel',round(w,2)),f)}
 # ---------------------------------------------------------------- the room
 def quad(P,uv): return np.float32(P),np.array([[0,1,2],[0,2,3]]),np.float32(uv)
 def room(o,wall=3.4,left=-4.2,right=4.6,top=5.2,front=-9.,win=True):

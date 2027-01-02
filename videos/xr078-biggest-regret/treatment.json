@@ -33,10 +33,10 @@
   ]
  },
  "opening": {
-  "picture": "a thinking woman stretching out of a raw marble block",
+  "picture": "a woman sitting, thinking, inside a solid block of marble, glowing mint in the grey stone",
   "first_words": "Think of your biggest regret.",
   "music": "two low notes already sounding on frame 0",
-  "effect": "marble grinding, then a dull knock as it closes on the word regret",
+  "effect": "marble grinding with the line, then a dull knock as the stone closes on the word regret",
   "together": "the voice asks for what you keep inside, and the stone shows something kept inside that is pulled back on the word",
   "next_2_seconds": "same take: the camera backs away, a broken statue stands beside the block, and she comes out of the one that is not broken"
  },
@@ -49,9 +49,9 @@
  "treatments": [
   {
    "name": "The One Inside the Stone",
-   "idea": "Mind: a magician. Solid marble behaves like a sheet over somebody.",
-   "frame0": "a face in a marble block",
-   "first_2_5s": "she pushes out, the stone takes her back",
+   "idea": "Mind: a magician. Somebody is shut inside solid marble, and the marble gives way like a sheet.",
+   "frame0": "a woman glowing inside a marble block",
+   "first_2_5s": "a line goes up and the stone closes over her",
    "way_in": "the mint line makes the stone clear",
    "memorable_image": "a light circling a block with no crack",
    "ending": "she comes out again",
@@ -291,12 +291,12 @@
    "t1": 2.4,
    "words": "Think of your biggest regret.",
    "kind": "ours",
-   "see": "A thinking woman sinks into a raw marble block: dress first, face and hand last.",
+   "see": "A woman sits, thinking, inside a solid block of marble, seen in mint; a line of light goes up and the stone closes over her.",
    "sound": "stone grinding, a breath, one dull knock",
    "music": "two low notes from frame 0",
    "transition": "start",
    "role": "opens_question",
-   "because": "First image: somebody goes back into the stone on the word regret.",
+   "because": "First image: somebody is locked in the stone on the word regret.",
    "bank_area": 0.05
   },
   {
@@ -506,7 +506,7 @@
    "t1": 58.7,
    "words": "You already thought of it. Didn't you?",
    "kind": "ours",
-   "see": "She comes out of the stone one more time, the same frame as the beginning. One strike of a chisel.",
+   "see": "The line comes back down and opens the stone: she is still in there, the same frame as the beginning. Then one blow of a chisel and the first chips fall.",
    "sound": "stone, a breath, one clear strike",
    "music": "resolves",
    "transition": "cut back to frame 0",

@@ -43,7 +43,12 @@ def other(o,t,state,rot=0.,mark=False):
         Z.figure(o,f'p{i}',f'piece{i:02d}',A.translate([float(-x) for x in PC[i]]),b=MK(.35+.05*i) if mark else Z.marble('old'))
 # ---------------------------------------------------------------- a hundred of them
 SP=2.35; NARROW=[0]; HB=[(i%10,i//10) for i in range(76)]; HS=[(i%10,i//10) for i in range(76,100)]; XY=lambda a,b:((a-4.5)*1.85,b*3.3) if NARROW[0] else ((a-4.5)*SP,b*SP)
-WORDS={(5,0):'NEVER\nLEFT',(6,0):'NEVER\nTRIED',(5,1):'NEVER\nASKED',(6,1):'NEVER\nSANG',(5,2):'NEVER\nWENT',(6,2):'NEVER\nTRIED',(4,0):'NEVER\nSAID IT',(7,0):'NEVER\nBEGAN'}
+WORDS={(5,0):'NEVER\nASKED',(6,0):'NEVER\nTRIED',(5,1):'NEVER\nLEFT',(6,1):'NEVER\nSANG',(5,2):'NEVER\nWENT',(6,2):'NEVER\nTRIED',(4,0):'NEVER\nSAID IT',(7,0):'NEVER\nBEGAN'}
+def chips(o,t,t0=58.02):                                               # the first blow: a few chips leave the stone in front of her
+    if t<t0: return
+    r_=np.random.default_rng(9); u=t-t0
+    for i in range(16):
+        v=np.array([r_.normal()*.55,-.9-.8*r_.random(),.5+1.1*r_.random()]); p=np.array([.10+.05*r_.normal(),-.70,1.62+.05*r_.normal()])+v*u+np.array([0,0,-4.905*u*u]); sc=.16+.20*r_.random()**2; Z.figure(o,f'c{i}',f'piece{8+i%5:02d}',T().translate([float(x) for x in p]).rotate([float(r_.normal()),1.,.3],float(u*500*r_.normal()+i*40)).scale(sc*1.5).translate([float(-x) for x in PC[8+i%5]]),b=Z.marble('skin'))
 def many(o,out,tight,who,step=.016,skip=(),fine=0,words=0):
     o['fl']=Z.memo(('hallfloor',),lambda:Z.shape('hf',*Z.quad([(-70,-40,0),(70,-40,0),(70,110,0),(-70,110,0)],[(-70,-40),(70,-40),(70,110),(-70,110)]),Z.tx('concrete_floor_worn_001',.42,.75,.02),smooth=False))
     for a,b in HB:
@@ -54,47 +59,45 @@ def many(o,out,tight,who,step=.016,skip=(),fine=0,words=0):
         x,y=XY(a,b); Z.figure(o,f'o{a}_{b}','other_body',T().translate([x,y,Z.ST])); Z.stand(o,f'os{a}_{b}',T().translate([x,y,0]).scale([.5,.55,1]))
 def shot(t):
     n=NAMES[max(k for k,c in enumerate(CUTS) if t>=c-1e-6)]; d=dict(name=n,fov=32.,lens=0.,focus=3.,ex=1.,env=.05)
-    if n in('open','end','mistake'):                                   # 0 to 5.3 is one take; the last shot is the first one backwards
-        o=room()
-        if n!='end': u=t/2.3; e=.168-.022*min(u,1.1)-.175*max(0,min(1.35,(t-1.2)/1.1))**1.7; g=1.-.45*ss(1.5,2.5,t); bd=.80-.60*cl(t/1.7)**1.1; z=.35*ss(0,2.4,t)
-        else: e=mx(.146,.168,ss(54.8,57.,t)); g=1.; bd=mx(.26,.80,ss(54.9,57.6,t)); z=mx(1.1,0,se(54.8,58.5,t))
-        a=(mx((-.20,-2.62,1.78),(-.10,-2.28,1.80),z),mx((.02,0,1.715),(.03,0,1.74),z)); fov=30.
-        if n!='end':
-            other(o,t,'broken',-50.); k=se(1.95,3.75,t); bk=se(4.25,5.05,t); a=(mx(a[0],(.92,-6.15,1.70),k),mx(a[1],(.60,0,1.26),k)); fov=mx(30.,43.,k); q=ss(4.9,5.3,t)
-            if t>3.3: e=mx(-.10,.140,bk) if bk>1e-4 else -.5; g=mx(.6,1,ss(4.3,4.7,t)); bd=mx(.5,1.,ss(4.35,5.1,t))
-        Z.block(o,'B',0,float(e),float(g),(1.,float(bd)),step=.0022 if t<3 or n=='end' else .004); d.update(o=o,cam=a,fov=float(fov))
+    if n in('open','end','mistake'):                                   # 0 to 5.3 is one take. She is inside; the line goes up and the stone closes over her on REGRET. The end opens it again
+        o=room(.92); a0=((-.22,-4.05,1.58),(-.02,0,1.37)); a1=((-.10,-3.55,1.60),(0,0,1.40))
+        if n=='end': z=se(54.8,58.6,t); a=(mx((-.02,-3.25,1.64),a0[0],z),mx((.02,0,1.45),a0[1],z)); d.update(scan=mx(2.36,.55,se(55.0,57.35,t)),xray=1.); Z.block(o,'B',0,-.5,0.,step=.004); chips(o,t); d.update(o=o,cam=a,fov=36.)
+        else:
+            k=se(2.0,3.75,t); z=ss(0,2.3,t); a=(mx(mx(a0[0],a1[0],z),(.92,-6.15,1.70),k),mx(mx(a0[1],a1[1],z),(.60,0,1.26),k)); bk=se(4.25,5.05,t); other(o,t,'broken',-50.)
+            e=mx(-.10,.140,bk) if bk>1e-4 else -.5; Z.block(o,'B',0,float(e),float(mx(.6,1,ss(4.3,4.7,t))),(1.,float(mx(.5,1.,ss(4.35,5.1,t)))),step=.004); d.update(o=o,cam=a,fov=float(mx(36.,43.,k)))
+            if t<2.2: d.update(xray=1.,scan=mx(.50,2.36,cl(t/2.08)**1.25),below=0)
     elif n=='why':
         sh=.004*np.sin(t*75)*(bump(6.6,.15,t)+bump(7.05,.15,t)+bump(7.6,.18,t)); o=room(); o['ch']=dict(o['ch'],to_world=T().translate([CH[0]+abs(sh),CH[1],Z.ST+.012+2*abs(sh)]).rotate([0,0,1],float(np.degrees(CH[2])+sh*900)).scale(1.35)); e=.128-.022*ss(5.3,6.4,t)+.018*bump(6.62,.16,t)+.024*bump(7.05,.16,t)+.085*ss(7.2,8.1,t); Z.block(o,'B',0,float(e),1.,(1.,1.),step=.004,A_=T().translate([sh*.6,0,Z.ST+abs(sh)*.5]))
-        k=ss(5.3,8.7,t); d.update(o=o,cam=(mx((.95,-3.9,.95),(.50,-2.75,1.05),k),mx((.05,0,1.30),(.05,0,1.52),k)),fov=44.)
+        k=ss(5.3,8.7,t); d.update(o=o,cam=(mx((.62,-4.0,1.40),(.20,-2.75,1.66),k),mx((.05,0,1.34),(.05,0,1.62),k)),fov=42.)
     elif n in('hall','ask','count'):
         NARROW[0]=int(n!='hall'); o={}; L=[]; W=np.array([1.,.86,.66]); C=np.array([.72,.86,1.]); q=(-.5,0.,(1.,0.))
         if n=='hall':
             for a,b in HB+HS: x,y=XY(a,b); on=max(.10,ss(0,.28,t-(8.42+.20*b+.05*abs(a-5.5)))); two=ss(12.55,12.95,t); w=0; S=(a,b)in HS; near=0; c=W*on*(0 if a in(4,5,6,7) and b>4 else 1)*(1-two)*.9+two*W*.02; L.append((x,y,1.12,c))
-            k=se(10.05,12.75,t)*.97+.02*ss(8.6,10.1,t)+.01*ss(12.6,14.1,t); cam=(mx((2.35,-5.9,1.72),(2.10,11.0,1.72),k),mx((2.35,4.5,1.42),(2.10,16.1,1.34),k)); fov=mx(60,58,k); L+=[(1.42,16.1,1.0,C*1.25*max(two,.5*ss(0,.3,t-10.))),(3.10,16.1,.95,W*1.35*max(two,.5*ss(0,.3,t-10.)))]
+            k=se(10.05,12.75,t)*.97+.02*ss(8.6,10.1,t)+.01*ss(12.6,14.1,t); cam=(mx((2.35,-7.0,1.72),(2.10,11.0,1.72),k),mx((2.35,4.5,1.42),(2.10,16.1,1.34),k)); fov=mx(56,58,k); L+=[(1.42,16.1,1.0,C*1.25*max(two,.5*ss(0,.3,t-10.))),(3.10,16.1,.95,W*1.35*max(two,.5*ss(0,.3,t-10.)))]
             A=T().translate([1.42,16.1,Z.ST]); Z.block(o,'K',0,float(mx(-.35,.128,se(12.45,13.25,t))),float(ss(12.6,13.,t)),(1.,1.),step=.005,A_=A); Z.stand(o,'Ks',T().translate([1.42,16.1,0])); M=T().translate([3.10,16.1,Z.ST]).rotate([0,0,1],-35); Z.figure(o,'Ko','other_body',M); Z.stand(o,'Kt',T().translate([3.10,16.1,0]).scale([.5,.55,1]))
         elif n=='ask':
             L=[(x,y,1.15,C*.10) for x,y in(XY(a,b) for a,b in HB+HS)]; f=ss(26.0,26.15,t); L.append((XY(4,0)[0],0,1.15,W*1.3*(1-f)))
             TR=[(26.05,(2,1)),(26.80,(7,3)),(27.40,(1,5)),(27.90,(8,6)),(28.32,(4,2)),(28.66,(3,8)),(28.94,(6,4)),(29.16,(0,3)),(29.33,(9,1)),(29.47,(5,5))]
             for m_,(a_,(a,b)) in enumerate(TR): e_=TR[m_+1][0] if m_<9 else 29.56; x,y=XY(a,b); L.append((x,y,.92,W*1.5*ss(a_,a_+.07,t)*(1-ss(e_-.02,e_+.10,t))))
-            k=se(24.3,27.6,t); cam=(mx((XY(4,0)[0]-.9,-5.2,1.6),(0,-7.,37.5),k),mx((XY(4,0)[0],0,1.3),(0,14.2,0),k)); fov=mx(42,50,k)
+            k=se(24.3,27.6,t); cam=(mx((XY(4,0)[0]-.9,-5.2,1.6),(0,-7.,37.5),k),mx((XY(4,0)[0],0,1.3),(0,16.9,0),k)); fov=mx(42,50,k)
         else:
             for a,b in HB: x,y=XY(a,b); on=ss(0,.16,t-(29.80+.0095*(b*10+a))); L.append((x,y,.95,C*.10*(1-on)+(W*.95+C*.15)*on))
-            for a,b in HS: x,y=XY(a,b); L.append((x,y,1.15,C*.10+W*.16*ss(29.9,30.6,t)))
-            e=mx(-.45,.13,se(32.15,33.35,t)); q=(float(np.round(e,2)),1.,(1.,1.)); k=se(31.5,34.3,t); cam=(mx((0,-7.,37.5),(-.72,-5.3,2.15),k),mx((0,14.2,0),(-.90,0,1.32),k)); fov=mx(50,47,k)
+            for a,b in HS: x,y=XY(a,b); L.append((x,y,1.15,C*.10+W*.34*ss(29.9,30.6,t)))
+            e=mx(-.45,.13,se(32.15,33.35,t)); q=(float(np.round(e,2)),1.,(1.,1.)); k=se(31.5,34.3,t); cam=(mx((0,-7.,37.5),(-.72,-5.3,2.15),k),mx((0,16.9,0),(-.90,0,1.32),k)); fov=mx(50,47,k)
         many(o,*q,step=.010 if n=='count' and t>32.8 else .016,words=n=='hall',fine=n=='count' and t>33.3,skip=[(a,b) for a in(4,5,6,7) for b in(5,6,7)] if n=='hall' else ()); Z.pools(o,'pool',L,k=1.9); d.update(o=o,cam=cam,fov=float(fov),env=-1.)
     elif n=='down':
-        o=room(.9); other(o,t,'fall'); k=ss(14.1,18.5,t); h=se(18.5,19.5,t); d.update(o=o,cam=(mx(mx((1.45,-3.7,1.60),(1.60,-2.95,1.68),k),(1.60,-4.7,1.25),h),mx(mx((1.56,-.7,1.48),(1.62,-.7,1.56),k),(1.78,-.75,1.10),h)),fov=42.,shake=.006*bump(19.02,.12,t))
+        o=room(.9); Z.spot(o,'rim',(4.4,-3.2,2.9),(1.75,-.8,1.5),(1.,.86,.70),26.,24,14); other(o,t,'fall'); k=ss(14.1,18.5,t); h=se(18.5,19.5,t); d.update(o=o,cam=(mx(mx((1.45,-3.7,1.60),(1.60,-2.95,1.68),k),(1.60,-4.7,1.25),h),mx(mx((1.56,-.7,1.48),(1.62,-.7,1.56),k),(1.78,-.75,1.10),h)),fov=42.,shake=.006*bump(19.02,.12,t))
     elif n=='you':
         o=room(.85); Z.block(o,'B',0,-.5,0.,step=.005); k=ss(19.9,24.2,t); d.update(o=o,cam=(mx((-.55,-5.2,1.55),(-.25,-4.5,1.58),k),(0.,0,1.33)),fov=36.,scan=(2.42-2.05*ss(20.75,22.7,t)),xray=1.)
     elif n=='nohurt':
-        sh=.0035*np.sin(t*80)*(bump(36.15,.1,t)+bump(36.60,.1,t)+.6*bump(37.9,.15,t)); o=room(1.); w=se(36.95,38.0,t); Z.block(o,'B',0,float(mx(-.09,.145,w)) if t>36.9 else -.5,float(mx(.7,1.,ss(37.1,37.6,t))),(1.,.97),step=.003); k=se(34.7,36.9,t); d.update(o=o,cam=(mx((-1.05,-5.1,1.75),(.30,-2.35,1.68),k)+np.array([0,0,sh]),mx((.02,-.3,1.30),(.07,-.5,1.72),k)),fov=36.)
+        sh=.0035*np.sin(t*80)*(bump(36.15,.1,t)+bump(36.60,.1,t)+.6*bump(37.9,.15,t)); o=room(1.); w=se(36.75,37.9,t); Z.block(o,'B',0,float(mx(-.09,.145,w)) if t>36.76 else -.5,float(mx(.7,1.,ss(37.1,37.6,t))),(1.,.97),step=.003); k=se(34.9,38.3,t); d.update(o=o,cam=(mx((-1.05,-5.1,1.75),(.30,-2.35,1.68),k)+np.array([0,0,sh]),mx((.02,-.3,1.30),(.07,-.5,1.72),k)),fov=36.)
     elif n=='fix':
-        o=room(.55,2.2); other(o,t,'heal',-28.); g=ss(41.9,42.6,t); q=PC.mean(0)+np.array([-.03,.02,.05]); ca,sa=np.cos(np.radians(-28)),np.sin(np.radians(-28)); c=O+np.array([q[0]*ca-q[1]*sa,q[0]*sa+q[1]*ca,q[2]]); g>.01 and Z.orb(o,'mint',c,.035,Z.MINT,(110+170*ss(44.6,45.4,t))*g); k=se(41.9,45.4,t); a=se(39.5,41.4,t); d.update(o=o,cam=(mx(mx((1.9,-3.3,.62),(1.45,-4.1,1.30),a),(1.60,-3.05,1.62),k),mx(mx((1.95,-.95,.22),(1.66,-.75,1.05),a),(1.66,-.75,1.47),k)),fov=42.)
+        o=room(.60,2.2); Z.spot(o,'rim',(4.2,-3.6,2.7),(1.7,-.8,1.35),(1.,.86,.70),20.,24,14); other(o,t,'heal',-28.); g=ss(41.9,42.6,t); q=PC.mean(0)+np.array([-.03,.02,.05]); ca,sa=np.cos(np.radians(-28)),np.sin(np.radians(-28)); c=O+np.array([q[0]*ca-q[1]*sa,q[0]*sa+q[1]*ca,q[2]]); g>.01 and Z.orb(o,'mint',c,.035,Z.MINT,(110+170*ss(44.6,45.4,t))*g); k=se(41.9,45.4,t); a=se(39.5,41.4,t); d.update(o=o,cam=(mx(mx((1.9,-3.3,.62),(1.45,-4.1,1.30),a),(1.60,-3.05,1.62),k),mx(mx((1.95,-.95,.22),(1.66,-.75,1.05),a),(1.66,-.75,1.47),k)),fov=42.)
     elif n=='sorry':
-        o=room(.0,.50); P=[(46.05,.80,-1.08,1.62),(47.0,.45,-1.02,2.05),(47.8,-.42,-.98,1.80),(48.5,-.30,-1.0,1.12),(49.2,.30,-1.0,1.25),(50.0,.09,-1.02,1.70),(51.,.09,-.98,1.72)]; q=np.array(P); from scipy.interpolate import CubicSpline; p=CubicSpline(q[:,0],q[:,1:])(t); off=ss(50.42,50.72,t); off<.97 and Z.orb(o,'mint',p,.032*(1-off)**.5,Z.MINT,150); Z.spot(o,'l2',(-3.6,-3.4,3.6),(0,-.5,1.4),(.75,.85,1.),9,26,17); Z.block(o,'B',0,-.5,0.,step=.005)
-        k=ss(46.05,50.9,t); d.update(o=o,cam=(mx((.55,-4.6,1.50),(.05,-3.3,1.66),k),mx((.18,0,1.45),(.05,0,1.62),k)),fov=40.,radial=(p,.52*ss(46.9,47.6,t)*(1-off)),xray=1.,ex=1.35)
+        o=room(.0,.50); P=[(46.05,.80,-1.08,1.62),(47.0,.45,-1.02,2.05),(47.8,-.42,-.98,1.80),(48.5,-.34,-1.0,1.10),(49.2,.30,-1.0,1.02),(50.0,.56,-1.0,1.38),(51.,.58,-.98,1.42)]; q=np.array(P); from scipy.interpolate import CubicSpline; p=CubicSpline(q[:,0],q[:,1:])(t); off=ss(50.42,50.72,t); off<.97 and Z.orb(o,'mint',p,.017*(1-off)**.5,Z.MINT*.8+.2,520); Z.spot(o,'l2',(-3.6,-3.4,3.6),(0,-.5,1.4),(.75,.85,1.),9,26,17); Z.block(o,'B',0,-.5,0.,step=.005)
+        k=ss(46.05,50.9,t); d.update(o=o,cam=(mx((.55,-4.6,1.50),(.05,-3.3,1.66),k),mx((.18,0,1.45),(.05,0,1.62),k)),fov=40.,radial=(p,(.52*ss(46.9,47.6,t)+.75*ss(48.8,49.7,t))*(1-off)),xray=1.,ex=1.35)
     elif n=='years':
-        u=(t-50.9)/3.9; days=2.3*(u**1.15)+.22; f=days%1; el=np.sin(np.pi*f); w=np.array([1.,mx(.62,.95,el),mx(.34,.86,el)]); pos=(-9.2,mx(-6.2,-1.3,f),2.6+3.2*el); o=room(1.25*el**.7+.0,2.9+1.0*el,c=w,sun=dict(pos=pos,to=(0,-.72,.8))); Z.block(o,'B',0,-.5,0.,step=.004); Z.dust(o,'du',.0068*ss(.05,1.,u),x0=-.69,x1=.69,y0=-.955,y1=-.60,CH=CH); d.update(o=o,cam=(mx((.50,-1.95,1.16),(.36,-1.72,1.06),u),mx((.20,-.66,.62),(.20,-.68,.56),u)),fov=38.,lens=.004,focus=1.25)
+        u=(t-50.9)/3.9; days=1.55*u+.20; f=days%1; el=np.sin(np.pi*f); w=np.array([1.,mx(.62,.95,el),mx(.34,.86,el)]); pos=(-9.2,mx(-6.2,-1.3,f),2.6+3.2*el); o=room(1.0*el**.7+.0,3.6+.6*el,c=w,sun=dict(pos=pos,to=(0,-.72,.8))); Z.block(o,'B',0,-.5,0.,step=.004); w_=.95*ss(.10,1.,u); Z.stand(o,'st',T().scale([1,1.27,1]),b=Z.dusty(w_)); Z.chisel(o,'ch',T().translate([CH[0],CH[1],Z.ST+.0175]).scale(1.35),w=round(float(.9*ss(.15,1.,u)),2)); d.update(o=o,cam=(mx((.50,-1.95,1.16),(.36,-1.72,1.06),u),mx((.20,-.66,.62),(.20,-.68,.56),u)),fov=38.,lens=.004,focus=1.25)
     if n=='fix': d['seam']=ss(43.2,45.3,t)*(1-.25*ss(45.7,46.05,t))
     return d
 def xlook(c,o,cam,fov,W,H,spp,seed):                                   # what the mint line shows: her, inside the block
@@ -102,7 +105,7 @@ def xlook(c,o,cam,fov,W,H,spp,seed):                                   # what th
     f=np.array(cam[1],float)-np.array(cam[0],float); f/=np.linalg.norm(f); fr=1-np.abs((N@f)/L); rim=(fr**1.7)[...,None]; lit=np.clip((N@np.array([-.72,-.42,.55]))/L,0,1)[...,None]**1.5
     return np.float32(c*.16*(1-m*.6)+m*(rim*np.float32([.50,1.0,.90])*.80+lit*np.float32([.80,.88,.86])*.42+np.float32([.02,.05,.05])))
 def seam(t,cam,fov,W,H):                                               # where the pieces meet: the repair shines
-    q={}; other(q,t,'heal',-28.,mark=True); q.pop('s2'); _,a=Z.render(q,cam,fov,W,H,8,env=('artist_workshop',.3,0.),guides=True,depth=2); g=a[...,4:7].mean(2); z=a[...,3]; k=max(1,round(W/720)); K=np.ones((2*k+1,2*k+1),np.uint8); dz=cv2.dilate(z,K)-cv2.erode(z,K); e=((cv2.dilate(g,K)-cv2.erode(g,K))>.035)&(dz<.05)&(z>0); e=cv2.medianBlur(e.astype(np.uint8),3); e=cv2.GaussianBlur(e.astype(np.float32),(0,0),W/1080*1.1); return e*1.0+cv2.GaussianBlur(e,(0,0),W/1080*7)*.9
+    q={}; other(q,t,'heal',-28.,mark=True); q.pop('s2'); _,a=Z.render(q,cam,fov,W,H,8,env=('artist_workshop',.3,0.),guides=True,depth=2); g=a[...,4:7].mean(2); z=a[...,3]; k=max(1,round(W/1080)); K=np.ones((2*k+1,2*k+1),np.uint8); dz=cv2.dilate(z,K)-cv2.erode(z,K); e=((cv2.dilate(g,K)-cv2.erode(g,K))>.035)&(dz<.05)&(z>0); e=cv2.medianBlur(e.astype(np.uint8),3); e=cv2.GaussianBlur(e.astype(np.float32),(0,0),W/1080*1.1); return e*1.0+cv2.GaussianBlur(e,(0,0),W/1080*7)*.9
 def frame(t,W,H,spp,seed=0):
     d=shot(t); cam=d['cam']; 
     if d.get('shake'): cam=(cam[0]+np.array([0,0,d['shake']*np.sin(t*90)]),cam[1]+np.array([0,0,d['shake']*np.sin(t*90)]))
@@ -131,5 +134,5 @@ if __name__=='__main__':
         import subprocess; WD,OD=sys.argv[2:4]; TK=opt('--take','/home/claude/w78/take/dust.mp4'); os.makedirs(OD,exist_ok=True); DUST=dict(open=.55,mistake=.55,why=.5,down=.55,you=.3,nohurt=.5,fix=.45,sorry=.25,years=.95,end=.55)
         for n,a,b in zip(NAMES,CUTS,CUTS[1:]+[END]):
             i0,i1=round(a*60),round(b*60); q=f'{WD}/list_{n}.txt'; open(q,'w').write(''.join(f"file '{os.path.abspath(WD)}/{min(i,round(END*60)-1):05d}.jpg'\nduration {1/60:.8f}\n" for i in range(i0,i1+2))); k=DUST.get(n,0)
-            A='[0:v]scale=1080:1920:flags=lanczos,fps=60,format=gbrp[w]'; f=A+';[w]null[o]' if not k else A+f";[1:v]crop=ih*9/16:ih:(iw-ih*9/16)*{.2+.6*((len(n)*7)%5)/4:.2f}:0,scale=1080:1920:flags=lanczos,minterpolate=fps=60:mi_mode=blend,gblur=sigma=1.1,format=gbrp,lutrgb=r='clip((val-10)*{k*2.2},0,255)':g='clip((val-10)*{k*2.07:.3f},0,255)':b='clip((val-10)*{k*1.85:.3f},0,255)'[d];[w][d]blend=all_mode=screen:shortest=1[o]"
+            A='[0:v]scale=1080:1920:flags=lanczos,fps=60,format=gbrp[w]'; f=A+';[w]null[o]' if not k else A+f";[1:v]crop=ih*9/16:ih:(iw-ih*9/16)*{.2+.6*((len(n)*7)%5)/4:.2f}:0,scale=1080:1920:flags=lanczos,minterpolate=fps=60:mi_mode=blend,format=gray,gblur=sigma=1.1,format=gbrp,lutrgb=r='clip((val-10)*{k*2.2},0,255)':g='clip((val-10)*{k*2.07:.3f},0,255)':b='clip((val-10)*{k*1.85:.3f},0,255)'[d];[w][d]blend=all_mode=screen:shortest=1[o]"
             subprocess.run(['ffmpeg','-y','-v','error','-r','60','-f','concat','-safe','0','-i',q,'-stream_loop','-1','-ss','0' if n in('open','end') else f'{a%7:.2f}','-i',TK,'-filter_complex',f,'-map','[o]','-pix_fmt','yuv420p','-frames:v',str(i1-i0+1),'-c:v','libx264','-preset','medium','-crf','13','-g','30',f'{OD}/{n}.mp4'],check=True); print(n,flush=True)

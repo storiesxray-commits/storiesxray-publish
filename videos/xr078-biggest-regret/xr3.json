@@ -92,12 +92,12 @@
   ]
  },
  "first_frame": {
-  "visual": "a thinking woman half out of a raw marble block",
+  "visual": "a thinking woman in mint inside a solid marble block",
   "verbal": "'Think of' readable from frame 0",
   "audio": "marble grinding over two low notes",
   "emotional": "longing, not fear",
   "cognitive": "stone does not do that",
-  "motion": "she is already pushing out"
+  "motion": "the line of light is already climbing and turning her to stone"
  },
  "opening_test": {
   "candidates": [],
@@ -110,9 +110,9 @@
   "why": ""
  },
  "windows": {
-  "0-0.3": "a woman in the stone, moving",
-  "0.3-1": "she comes further out",
-  "1-2": "only her face and hand are left, then the stone closes on REGRET",
+  "0-0.3": "a woman inside the stone, line moving",
+  "0.3-1": "her legs turn to blank stone",
+  "1-2": "only her face is left, then the stone closes on REGRET",
   "2-3": "the camera backs away in the same take",
   "3-5": "a broken statue beside the block, and she comes out of the block",
   "first_reward_s": 4.8
@@ -151,7 +151,7 @@
    "question": "Who is inside the stone?",
    "open_s": 0.2,
    "close_s": 23.5,
-   "promise": "she pushes out",
+   "promise": "she is locked in",
    "reward": "you"
   }
  ],
@@ -287,7 +287,7 @@
   {
    "t0": 0,
    "t1": 1.45,
-   "sees": "a woman pushes out of marble",
+   "sees": "a woman inside marble, a line climbing",
    "hears": "Think of your biggest",
    "understands": "somebody is in there",
    "open_question": "",
@@ -651,7 +651,7 @@
   {
    "t0": 54.8,
    "t1": 57.0,
-   "sees": "she comes out",
+   "sees": "the line opens the stone again",
    "hears": "You already thought of it",
    "understands": "mine",
    "open_question": "",
@@ -665,7 +665,7 @@
   {
    "t0": 57.0,
    "t1": 58.7,
-   "sees": "the first frame again",
+   "sees": "she is there; the first chips fall",
    "hears": "Didn't you?",
    "understands": "yes",
    "open_question": "",

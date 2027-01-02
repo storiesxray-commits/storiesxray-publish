@@ -1,7 +1,7 @@
 # xr078 "the person inside the stone": stone is the only instrument. Low strings of stone under the block, one clear chisel strike at the end. Nobody has listened to it.
-MUSIC.update(tension_start=5.4, tension_len=29.0, resolve=55.0, dip=29.3, dip_w=.45, gain=2.0, sfx_duck=.75, mute=[(18.55,19.5),(50.55,51.3)],
+MUSIC.update(tension_start=5.4, tension_len=29.0, resolve=55.0, dip=29.3, dip_w=.45, gain=1.85, sfx_duck=.7, mute=[(18.55,19.5),(50.55,51.3)],
     motif=dict(start=0.0, bpm=58, minor=[220.0,261.63,329.63,311.13,261.63,246.94,207.65,220.0], major=[220.0,277.18,329.63,440.0,415.3,329.63,277.18,329.63], gain=.20))
-G=1.25
+G=1.12
 _put=put
 def put(x,at,g=.01,*a,**k): return _put(x,at,g*G,*a,**k)
 def grind(d=1.0,f0=90.,f1=150.):                                       # marble moving against itself
@@ -15,8 +15,8 @@ def crack_pad(t): return hp(rng.standard_normal(len(t)),1200)*np.exp(-t*70)
 def lampon(): t=t_(.16); return lp(rng.standard_normal(len(t)),900)*np.exp(-t*50)+np.sin(2*np.pi*130*t)*np.exp(-t*34)
 def grains(at,n,span,g):
     for k in range(n): put(click(float(rng.uniform(900,2600)),.03),at+span*float(rng.random())**1.4,g*float(rng.uniform(.4,1.)),pan=float(rng.uniform(-.6,.6)))
-# 1 she pushes, and the stone takes her back
-put(boom(1.2),0,.13); put(grind(1.5),0,.060); put(breath(1.2),.15,.030); put(grind(.9,150,80),1.45,.060); put(knock(),2.28,.10)
+# 1 the line goes up and the stone closes over her
+put(boom(1.2),0,.13); put(grind(2.1,70,150),0,.060); put(sweep(170,420,2.0),0,.016); put(breath(1.4),.15,.030); put(knock(),2.08,.12)
 # 2 the camera backs away, and she comes out of the other one
 put(whoosh(1.8),2.1,.040); put(hum(1.6),2.6,.008); put(grind(.95,80,160),4.25,.070); put(knock(),5.05,.07)
 # 3 it pushes harder
@@ -47,5 +47,5 @@ put(hum(4.4),46.1,.013); put(sweep(620,520,1.6),46.3,.006); put(sweep(540,700,1.
 # 12 days go by and the chisel waits
 for k in range(3): put(whoosh(1.2),51.0+1.5*k,.020)
 grains(51.0,40,3.6,.007)
-# 13 you already thought of it
-put(grind(2.4,70,150),54.9,.060); put(breath(1.6),55.5,.030); grains(56.0,10,.9,.012); put(boom(1.2),56.65,.10); put(strike(),58.02,.040); put(chunk(300),58.34,.040,pan=.3)
+# 13 you already thought of it: the line opens the stone again, and the first blow
+put(sweep(420,160,2.3),55.0,.016); put(hum(2.6),55.0,.011); put(breath(1.6),56.6,.028); put(bell(880),57.32,.012); put(strike(),58.0,.060); put(crack(),58.0,.060); grains(58.1,12,.45,.018)
