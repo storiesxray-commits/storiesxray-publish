@@ -18,7 +18,7 @@ def grains(at,n,span,g):
 # 1 the line goes up and the stone closes over her
 put(boom(1.2),0,.13); put(grind(2.1,70,150),0,.060); put(sweep(170,420,2.0),0,.016); put(breath(1.4),.15,.030); put(knock(),2.08,.12)
 # 2 the camera backs away, and she comes out of the other one
-put(whoosh(1.8),2.1,.040); put(hum(1.6),2.6,.008); put(grind(.95,80,160),4.25,.070); put(knock(),5.05,.07)
+put(grind(1.25,80,160),2.35,.070); put(knock(),3.5,.06); put(whoosh(1.8),2.6,.036); put(hum(1.6),3.2,.008)
 # 3 it pushes harder
 put(knock(),6.60,.12); grains(6.62,8,.5,.014); put(knock(),7.05,.15); grains(7.08,12,.6,.016); put(grind(1.0),7.2,.060); put(breath(1.),7.3,.022); grains(7.6,16,.8,.014)
 # 4 a hall of them
@@ -48,4 +48,4 @@ put(hum(4.4),46.1,.013); put(sweep(620,520,1.6),46.3,.006); put(sweep(540,700,1.
 for k in range(3): put(whoosh(1.2),51.0+1.5*k,.020)
 grains(51.0,40,3.6,.007)
 # 13 you already thought of it: the line opens the stone again, and the first blow
-put(sweep(420,160,2.3),55.0,.016); put(hum(2.6),55.0,.011); put(breath(1.6),56.6,.028); put(bell(880),57.32,.012); put(strike(),58.0,.060); put(crack(),58.0,.060); grains(58.1,12,.45,.018)
+put(sweep(420,160,2.3),55.0,.016); put(hum(2.6),55.0,.011); put(breath(1.6),56.6,.028); put(bell(880),57.32,.012); put(strike(),58.0,.060);

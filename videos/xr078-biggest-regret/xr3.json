@@ -113,9 +113,9 @@
   "0-0.3": "a woman inside the stone, line moving",
   "0.3-1": "her legs turn to blank stone",
   "1-2": "only her face is left, then the stone closes on REGRET",
-  "2-3": "the camera backs away in the same take",
-  "3-5": "a broken statue beside the block, and she comes out of the block",
-  "first_reward_s": 4.8
+  "2-3": "she pushes out of the closed stone, same take",
+  "3-5": "the camera backs away and a broken statue stands beside her",
+  "first_reward_s": 3.6
  },
  "loops": [
   {
@@ -314,12 +314,12 @@
   },
   {
    "t0": 2.4,
-   "t1": 4.3,
-   "sees": "the camera backs away: a broken statue beside the block",
-   "hears": "probably not a mistake",
-   "understands": "a break is a mistake",
+   "t1": 3.6,
+   "sees": "she pushes out of the closed stone",
+   "hears": "probably not",
+   "understands": "she is not gone",
    "open_question": "",
-   "new_info": "a break is a mistake",
+   "new_info": "she is not gone",
    "emotion": "",
    "visual_aid": "",
    "device": "",
@@ -327,13 +327,13 @@
    "reward": ""
   },
   {
-   "t0": 4.3,
+   "t0": 3.6,
    "t1": 5.3,
-   "sees": "she comes out of the unbroken block",
-   "hears": "you made",
-   "understands": "it is the other one",
+   "sees": "the camera backs away: a broken statue beside her",
+   "hears": "a mistake you made",
+   "understands": "a break is a mistake; she is the other one",
    "open_question": "",
-   "new_info": "it is the other one",
+   "new_info": "a break is a mistake; she is the other one",
    "emotion": "",
    "visual_aid": "",
    "device": "",
@@ -665,7 +665,7 @@
   {
    "t0": 57.0,
    "t1": 58.7,
-   "sees": "she is there; the first chips fall",
+   "sees": "she is there, the first frame again",
    "hears": "Didn't you?",
    "understands": "yes",
    "open_question": "",

@@ -36,14 +36,14 @@
       $("clips").outerHTML = S.map(([id, a, b], i) => `<div class="cam" id="c${id}" style="z-index:${1 + i}"><video id="v${id}" class="clip shot" src="assets/${id}.mp4" muted playsinline data-start="${a}" data-duration="${(Math.min(D, b + .02) - a).toFixed(3)}" data-track-index="${3 + i % 2}"></video></div>`).join("");
       if (window.TIMING_FULL) { TIMING_FULL.sentences[0].words.slice(0, 3).forEach((x, i) => { x.s = -0.9 + .1 * i; }); }
       X.captions2({ seed: "xr078-biggest-regret", size: 112, chars: 36, words: 9, lockPos: true, cuts: S.map((x) => x[1]).filter((x) => x > 0&& Math.abs(x - 2.4) > .01),
-        pos: (t) => (t >= 50.9 && t < 54.8 ? 300 : t < 2.4 || t >= 54.8 ? 1440 : t >= 29.6 && t < 32.5 ? 300 : (t >= 19.9 && t < 24.1) || (t >= 41.6 && t < 50.9) ? 1440 : 1310),
+        pos: (t) => (t >= 50.9 && t < 54.8 ? 300 : t < 2.4 || t >= 54.8 ? 1440 : t >= 29.6 && t < 31.15 ? 300 : t >= 48.7 && t < 50.9 ? 300 : (t >= 19.9 && t < 24.1) || (t >= 41.6 && t < 50.9) ? 1440 : 1310),
         show: { "76": "76%", percent: "" },
         keys: ["regret", "mistake", "hurt", "two", "kinds", "promise", "biggest", "same", "nobody", "sorry", "fix", "apologize", "never", "open", "already", "somebody", "myself"], big: ["76%"],
         prev: { line: "drop", key: "underline", big: "slam", num: "tick" },
         look: { line: "rise", key: "pop", key2: "settle", big: "grow", num: "count", exit: "fade" } });
       X.life((t) => {
         const sh = (a, b) => X.sm ? Math.min(1, Math.max(0, (t - a) / .35)) * Math.min(1, Math.max(0, (b - t) / .35)) : 0;
-        $("headg").style.opacity = Math.max(t < 8.6 ? Math.min(1, Math.max(0, (8.6 - t) / .2)) : 0, t >= 14.12 && t < 19.9 ? .7 : 0, t >= 32.5 && t < 39.48 ? 1 : 0, t >= 39.48 && t < 46.05 ? .7 : 0, t >= 54.8 ? 1 : 0);
+        $("headg").style.opacity = Math.max(t < 8.6 ? Math.min(1, Math.max(0, (8.6 - t) / .2)) : 0, t >= 14.12 && t < 19.9 ? .7 : 0, t >= 31.15 && t < 39.48 ? 1 : 0, t >= 39.48 && t < 46.05 ? .7 : 0, t >= 54.8 ? 1 : 0);
         S.forEach(([id, a, b]) => { $("c" + id).style.opacity = t >= a - .001 && t < b ? 1 : 0; });
       });
       const tl = gsap.timeline({ paused: true }), clock = { t: 0 }, gr = { k: 0 };

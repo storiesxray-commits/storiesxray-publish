@@ -52,7 +52,7 @@ def footage_check(vid):
     return e
 
 # Monetization shield (owner 24/12/2026, topics/REALISMO.md "Licencia y monetización"), from xr065
-BANKS = {"mixkit.co": "Mixkit", "coverr.co": "Coverr", "pexels.com": "Pexels", "dareful.com": "Dareful", "nasa.gov": "NASA", "cdc.gov": "CDC", "archive.org": "Internet Archive", "vecteezy.com": "Vecteezy", "videezy.com": "Videezy"}
+BANKS = {"freestockfootagearchive.com": "Free Stock Footage Archive", "mixkit.co": "Mixkit", "coverr.co": "Coverr", "pexels.com": "Pexels", "dareful.com": "Dareful", "nasa.gov": "NASA", "cdc.gov": "CDC", "archive.org": "Internet Archive", "vecteezy.com": "Vecteezy", "videezy.com": "Videezy"}
 def rights_check(foot, desc):
     """own work >= 50 % of screen time (story.MIN_OURS); only known banks; licence usable on a monetised channel; the description names each bank and what we made"""
     import story
