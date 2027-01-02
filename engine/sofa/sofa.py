@@ -93,8 +93,10 @@ def shot(cam,seats,arms=(),fov=58,W=1080,H=1920,spp=12,sun_to=102.,env='spruit_s
     g=bg*np.where(plane[...,None],sh,1.)
     zz=o[2]+D[...,2]*dd; P=o+D*np.minimum(dd,80.)[...,None]; near=(dd>0)&(dd<22)&(zz<.34)&plane                 # the grass stands in front of the base, and the base presses on the grass
     if near.any():
-        nz=vnoise(np.stack([P[...,0]*120+zz*9,P[...,1]*120+zz*6,np.zeros_like(zz)],-1),3)+.6*vnoise(np.stack([P[...,0]*310-zz*14,P[...,1]*310,np.zeros_like(zz)],-1),5); nz=(np.clip(nz,nz[near].min(),nz[near].max())-nz[near].min())/max(np.ptp(nz[near]),1e-6); hg=(grass[0]+grass[1]*nz**1.3)*np.clip((22-dd)/8,0,1); m=np.where(near,m*ss(hg-.012,hg+.022,zz),m).astype(np.float32)
+        nz=vnoise(np.stack([P[...,0]*120+zz*9,P[...,1]*120+zz*6,np.zeros_like(zz)],-1),3)+.6*vnoise(np.stack([P[...,0]*310-zz*14,P[...,1]*310,np.zeros_like(zz)],-1),5); nz=(np.clip(nz,nz[near].min(),nz[near].max())-nz[near].min())/max(np.ptp(nz[near]),1e-6); pt=.35+.65*np.clip(.5+.9*vnoise(np.stack([P[...,0]*5.3,P[...,1]*5.3,np.zeros_like(zz)],-1),9),0,1); hg=(grass[0]+grass[1]*nz**1.3*pt)*np.clip((22-dd)/8,0,1); m=np.where(near,m*ss(hg-.012,hg+.022,zz),m).astype(np.float32)
     sc=H/1920
+    if grass[0]>.05:                                                    # tall grass: no outline of the hidden base through it
+        bm=cv2.GaussianBlur(m,(0,0),34*sc); dm=cv2.GaussianBlur(np.where(dd<390,dd,0).astype(np.float32)*m,(0,0),34*sc)/np.maximum(bm,1e-3); q=(np.clip(bm*14,0,1)*np.clip(2-np.abs(t-dm)/1.2,0,1)*plane)[...,None]; g=g*(sh+(1-sh)*q)/np.maximum(sh,1e-3)
     for sg,ka in((9*sc,.50),(30*sc,.38)):
         bm=cv2.GaussianBlur(m,(0,0),sg); dm=cv2.GaussianBlur(np.where(dd<390,dd,0).astype(np.float32)*m,(0,0),sg)/np.maximum(bm,1e-3); cl=np.clip(1.25-np.abs(t-dm)/.55,0,1)*plane; g=g*(1-ka*(.35 if grass[0]>.05 else 1.)*np.clip(bm*1.9,0,1)*cl)[...,None]
     if bgk is not None: g=g*np.float32(bgk)

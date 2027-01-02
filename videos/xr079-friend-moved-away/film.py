@@ -48,9 +48,9 @@ def shot(T):
     elif n=='call':
         d.update(seats=chain(far(t)),arms=[far(t)+.47],cam=(mx((-1.30,-2.35,1.42),(-1.18,-2.05,1.36),ss(17,19.8,t)),(.12,3.,.80)),fov=54,F=far(t),people=['far','near2'],pulse=(17.9,19.6))
     elif n in('men','line','empty'):
-        d.update(seats=[(-q*S,0,0,0,q,1.) for q in range(0,9)],arms=[.47,-8*S-.47],fov=44,sun=102.,bgsun=46.,people=['him'],cam=(mx((-2.05,-.95,1.28),(-1.95,-.90,1.27),ss(23.5,25.3,t)),(.25,-.05,1.16)))
-        if n!='men': k=se(25.0,27.1,t); d.update(fov=48,sun=84.,bgsun=16.,people=['himfar','herfar'],centre=(-8.,-2.),cam=(mx((-9.0,-1.9,1.55),(-15.2,-2.96,1.75),k),mx((.2,-1.9,1.25),(.2,-2.96,1.55),k)))
-        if n=='empty': k=ss(26.9,29.3,t); g=2.2*ss(27.2,28.9,t); d.update(fov=42,sun=-142.,light=.72,bgsun=-47.,seats=[(0,0,0,0,0,1.)]+[(-q*S-(g%1)*S*(q>0) if 0 else -q*S,0,0,0,q,1.) for q in range(1,11)],her=-(8+g)*S,arms=[.47,-(8+g)*S-.47],centre=(-1.9,4.),cam=(mx((-2.15,4.45,1.42),(-1.95,3.95,1.40),k),mx((.34,-3.,1.62),(.38,-3.,1.58),k)))
+        d.update(seats=[(-q*S,0,0,0,q,1.) for q in range(0,(9 if n=='men' else 6))],her=-5*S,arms=[.47,(-8 if n=='men' else -5)*S-.47],fov=44,sun=102.,bgsun=46.,people=['him'],cam=(mx((-2.05,-.95,1.28),(-1.95,-.90,1.27),ss(23.5,25.3,t)),(.25,-.05,1.16)))
+        if n!='men': k=se(25.0,27.1,t); d.update(fov=48,sun=84.,bgsun=16.,people=['himfar','herfar'],centre=(-8.,-2.),cam=(mx((-6.4,-1.0,1.40),(-10.3,-1.85,1.62),k),mx((.2,-1.0,1.20),(.2,-1.85,1.42),k)))
+        if n=='empty': k=ss(26.9,29.3,t); g=2.2*ss(27.2,28.9,t); d.update(fov=42,sun=-142.,light=.72,bgsun=-47.,her=-(5+g)*S,arms=[.47,-(5+g)*S-.47],centre=(-1.9,4.),cam=(mx((-2.15,4.45,1.42),(-1.95,3.95,1.40),k),mx((.34,-3.,1.62),(.38,-3.,1.58),k)))
     elif n in('play','night'):
         G=S*(2-sum(se(a,a+.58,T) for a in(30.0,30.62))) if n=='play' else 0; kp=se(29.9,31.3,T)
         q=[(0,0,0,0,0,1.),(-.70-G,0,0,0,1,1.),(-.70-G-S,0,0,0,2,1.)]; y=-.70-G+S
@@ -101,7 +101,7 @@ def world(t,W,H,spp):
     if 'herfar' in P: ex.update(tor(d.get('her',-8*S),1))
     if 'herb' in P: ex.update(tor(-.70-d['G'],1))
     if 'here' in P: ex.update(tor(-.70,1))
-    env=d['env']; return Z.shot(d['cam'],[],d['arms'],fov=float(d['fov']),W=W,H=H,spp=spp,sun_to=d['sun'],env=env+'_4k.hdr',bg_env=(env+'_8k.hdr' if env[0]=='s' and W>700 else env+'_4k.hdr'),extra=ex,light=d['light'],centre=d['centre'],far=d['far'],haze=d.get('haze'),bgk=d.get('bgk'),bgsun=d.get('bgsun'),shmin=.62 if d.get('grid') else .22,grass=(.13,.15) if n in('line','play') else (.008,.075))+(d,)
+    env=d['env']; return Z.shot(d['cam'],[],d['arms'],fov=float(d['fov']),W=W,H=H,spp=spp,sun_to=d['sun'],env=env+'_4k.hdr',bg_env=(env+'_8k.hdr' if env[0]=='s' and W>700 else env+'_4k.hdr'),extra=ex,light=d['light'],centre=d['centre'],far=d['far'],haze=d.get('haze'),bgk=d.get('bgk'),bgsun=d.get('bgsun'),shmin=.62 if d.get('grid') else .22,grass=(.13,.15) if n in('line','play') else (.0,.060))+(d,)
 _cap=None
 def cap(Z,B):                                                         # a graduation cap: a board, a skull cap, a button and a tassel
     global _cap
