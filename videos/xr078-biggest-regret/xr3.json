@@ -194,7 +194,7 @@
    "quality": "medium",
    "limitations": "the visit and the promise are our examples",
    "interpretation": "worded as reported",
-   "epistemic": "INTERPRETACIÓN",
+   "epistemic": "CORRELACIÓN",
    "confidence": "medium",
    "status": "verified"
   },
@@ -235,6 +235,48 @@
    "study_type": "six survey studies",
    "quality": "medium",
    "limitations": "tendency, not a rule",
+   "interpretation": "worded as reported",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C7",
+   "line": 2,
+   "claim": "This regret is the one people name as their biggest more often than a mistake",
+   "source_url": "https://www.sciencedaily.com/releases/2018/05/180529153106.htm",
+   "evidence": "76 % single biggest regret",
+   "study_type": "six survey studies",
+   "quality": "medium",
+   "limitations": "how much it hurts was not measured: it was named as the biggest",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C8",
+   "line": 5,
+   "claim": "The other kind: falling short of the self you wanted to be",
+   "source_url": "https://www.sciencedaily.com/releases/2018/05/180529153106.htm",
+   "evidence": "ideal-self regrets: goals, dreams and aspirations not fulfilled",
+   "study_type": "six survey studies",
+   "quality": "medium",
+   "limitations": "our wording of the category",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C9",
+   "line": 11,
+   "claim": "That kind tends to stay unresolved for a long time",
+   "source_url": "https://bps.org.uk/research-digest/we-are-haunted-more-regrets-about-not-becoming-person-we-wanted-be-not-becoming",
+   "evidence": "ideal-self regrets were more often unresolved",
+   "study_type": "six survey studies",
+   "quality": "medium",
+   "limitations": "for years is our picture of it",
    "interpretation": "worded as reported",
    "epistemic": "HIPÓTESIS",
    "confidence": "medium",
@@ -689,7 +731,7 @@
   },
   {
    "role": "audiovisual_director",
-   "objection": "All grey",
+   "objection": "Everything is grey stone for a minute",
    "change": "one warm light, one mint light, each with a job"
   },
   {

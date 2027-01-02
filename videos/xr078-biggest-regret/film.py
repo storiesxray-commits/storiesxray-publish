@@ -55,7 +55,7 @@ def shot(t):
     if n in('open','end'):                                             # the same frame at both ends
         o=room()
         if n=='open': u=t/2.3; e=.120-.035*u-.215*max(0,(t-1.25)/1.1)**1.7; g=1.-.55*ss(1.3,2.2,t); z=ss(0,2.4,t)*.35; bd=.93-.62*cl(t/1.75)**1.15
-        else: e=mx(-.16,.155,se(54.6,56.7,t))-.035*ss(57.3,58.7,t); g=mx(.15,1.,ss(54.9,55.9,t)); bd=.93; z=mx(1.2,0,se(54.8,58.5,t)); e-=.018*ss(58.25,58.7,t)
+        else: e=mx(-.07,.155,se(54.5,56.7,t))-.035*ss(57.3,58.7,t); g=mx(.15,1.,ss(54.9,55.9,t)); bd=.93; z=mx(1.2,0,se(54.8,58.5,t)); e-=.018*ss(58.25,58.7,t)
         o.update({}); Z.block(o,'B',0,float(e),float(g),(1.,float(bd)),step=.0022); d.update(o=o,cam=(mx((-.20,-2.62,1.78),(-.10,-2.28,1.80),z),mx((.02,0,1.715),(.03,0,1.74),z)),fov=30.)
         d['breath']=1.
     elif n=='mistake':
@@ -91,7 +91,7 @@ def shot(t):
         o=room(.0,.50); P=[(46.05,1.45,-1.05,1.75),(47.0,.45,-1.02,2.05),(47.8,-.42,-.98,1.80),(48.5,-.30,-1.0,1.12),(49.2,.30,-1.0,1.25),(50.0,.09,-1.02,1.70),(51.,.09,-.98,1.72)]; q=np.array(P); from scipy.interpolate import CubicSpline; p=CubicSpline(q[:,0],q[:,1:])(t); off=ss(50.42,50.72,t); off<.97 and Z.orb(o,'mint',p,.032*(1-off)**.5,Z.MINT,150); Z.spot(o,'l2',(-3.6,-3.4,3.6),(0,-.5,1.4),(.75,.85,1.),9,26,17); Z.block(o,'B',0,-.5,0.,step=.005)
         k=ss(46.05,50.9,t); d.update(o=o,cam=(mx((.55,-4.6,1.50),(.05,-3.3,1.66),k),mx((.18,0,1.45),(.05,0,1.62),k)),fov=40.,radial=(p,.52*ss(46.9,47.6,t)*(1-off)),xray=1.,ex=1.35)
     elif n=='years':
-        u=(t-50.9)/3.9; days=4.5*(u**1.5)+.16; f=days%1; el=np.sin(np.pi*f); w=np.array([1.,mx(.62,.95,el),mx(.34,.86,el)]); pos=(-9.2,mx(-6.2,-1.3,f),2.6+3.2*el); o=room(1.25*el**.7+.0,1.0+2.2*el,c=w,sun=dict(pos=pos,to=(0,-.72,.8))); Z.block(o,'B',0,-.5,0.,step=.004); Z.dust(o,'du',.013*ss(.05,1.,u),x0=-.69,x1=.69,y0=-.955,y1=-.60,CH=CH); d.update(o=o,cam=(mx((.50,-1.95,1.16),(.36,-1.72,1.06),u),mx((.20,-.66,.62),(.20,-.68,.56),u)),fov=38.,lens=.004,focus=1.25)
+        u=(t-50.9)/3.9; days=4.5*(u**1.5)+.16; f=days%1; el=np.sin(np.pi*f); w=np.array([1.,mx(.62,.95,el),mx(.34,.86,el)]); pos=(-9.2,mx(-6.2,-1.3,f),2.6+3.2*el); o=room(1.25*el**.7+.0,2.0+1.6*el,c=w,sun=dict(pos=pos,to=(0,-.72,.8))); Z.block(o,'B',0,-.5,0.,step=.004); Z.dust(o,'du',.013*ss(.05,1.,u),x0=-.69,x1=.69,y0=-.955,y1=-.60,CH=CH); d.update(o=o,cam=(mx((.50,-1.95,1.16),(.36,-1.72,1.06),u),mx((.20,-.66,.62),(.20,-.68,.56),u)),fov=38.,lens=.004,focus=1.25)
     if n=='fix': d['seam']=ss(44.3,45.3,t)*(1-.25*ss(45.7,46.05,t))
     return d
 def xlook(c,o,cam,fov,W,H,spp,seed):                                   # what the mint line shows: her, inside the block
@@ -130,5 +130,5 @@ if __name__=='__main__':
         for n,a,b in L:
             i0,i1=round(a*60),round(b*60); q=f'{WD}/list_{n}.txt'; open(q,'w').write(''.join(f"file '{os.path.abspath(WD)}/{min(i,round(END*60)-1):05d}.jpg'\nduration {1/60:.8f}\n" for i in range(i0,i1+2)))
             subprocess.run(['ffmpeg','-y','-v','error','-r','60','-f','concat','-safe','0','-i',q,'-vf','scale=1080:1920:flags=lanczos,fps=60,format=yuv420p','-frames:v',str(i1-i0+1),'-c:v','libx264','-preset','medium','-crf','13','-g','30',f'{OD}/{n}.mp4'],check=True)
-        g="crop=930:1653:1790:480,scale=1080:1920:flags=lanczos,minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:vsbmc=1,eq=saturation=.62:contrast=1.10:brightness=-.10:gamma=.86,colorbalance=rs=.05:gs=.01:bs=-.07:rm=.05:bm=-.06,vignette=PI/4.2"
+        g="crop=930:1653:1790:480,scale=1080:1920:flags=lanczos,minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:vsbmc=1,eq=saturation=.62:contrast=1.10:brightness=-.01:gamma=1.02,colorbalance=rs=.05:gs=.01:bs=-.07:rm=.05:bm=-.06,vignette=PI/4.2"
         subprocess.run(['ffmpeg','-y','-v','error','-ss','7.2','-t','2.2','-i',TK,'-vf',g+',format=yuv420p','-frames:v',str(round((H1-H0)*60)+1),'-an','-c:v','libx264','-preset','medium','-crf','13','-g','30',f'{OD}/hands.mp4'],check=True)
