@@ -26,7 +26,7 @@ def glaze(col,wear=1.,seed=0,rough=.035):
     return {'type':'twosided','b':{'type':'roughplastic','distribution':'ggx','alpha':rough,'int_ior':1.52,'nonlinear':True,'diffuse_reflectance':{'type':'bitmap','filename':p,'to_uv':T().scale([1.6,1.6,1])}}}
 def person(o,key,kind,at=(0,0,0),rot=0.,s=1.,skin=0,hair=0,dress=(.75,.07,.06),pitch=0.,roll=0.,pose=None,mood=None,h=.011,base=0.):
     J=figs.joints(**(pose or {})); G=figs.figure(kind,J,h); G.update(figs.face(J,**(mood or {})))
-    Z=glaze; B=dict(skin=Z(SKIN[skin]),cloth=Z(IVORY if kind=='bride' else dress),legs=Z(SKIN[skin]),hair=Z(HAIR[hair]),shirt=Z((.84,.82,.77)),shoes=Z((.02,.018,.018) if kind=='groom' else np.float32(dress)*.55),bow=Z((.02,.018,.02)),white=Z((.86,.84,.80)),pupil=Z((.03,.018,.012)),ink=Z(np.float32(HAIR[hair])*.45),mouth=Z((.50,.09,.08)),cheek=Z(np.float32(SKIN[skin])*[1.02,.80,.78]))
+    Z=glaze; B=dict(skin=Z(SKIN[skin]),cloth=Z(IVORY if kind=='bride' else dress),legs=Z(SKIN[skin]),hair=Z(HAIR[hair]),shirt=Z((.84,.82,.77)),shoes=Z((.02,.018,.018) if kind=='groom' else np.float32(dress)*.55),bow=Z((.02,.018,.02)),white=Z((.86,.84,.80)),crack=mat((.10,.05,.04),.9),pupil=Z((.03,.018,.012)),ink=Z(np.float32(HAIR[hair])*.45),mouth=Z((.50,.09,.08)),cheek=Z(np.float32(SKIN[skin])*[1.02,.80,.78]))
     if base: q,Q=lathe([(0,base),(.018,base*1.01),(.03,base*.97),(.036,0)],60); G['base']=(q-V3(0,0,.03),Q); B['base']=Z((.80,.77,.70))
     for k,(v,f) in G.items(): o[key+k]={'type':'ply','filename':ply(key+k,put(v,at,rot,s,pitch,roll),f,np.stack([v[:,0]+v[:,1]*.5,v[:,2]],1),True),'bsdf':B[k]}
     return J
@@ -79,7 +79,7 @@ def veil(o,key,J,at,rot,s=1.,sway=0.):
     hd=J['head']; u,v=np.meshgrid(np.linspace(-1,1,60),np.linspace(0,1,40),indexing='ij'); w=.05+.20*v**.8; a=u*1.25; x=hd[0]+w*np.sin(a)*(1+.1*v)+sway*v**2*.2; y=hd[1]+.05+.06*v+w*np.cos(a)*.75+.010*np.sin(u*19)*v+abs(sway)*v**2*.1; z=hd[2]+.085-.80*v+.02*np.sin(3*u)*v; V=np.stack([x,y,z],-1).reshape(-1,3); i=np.arange(2400).reshape(60,40); p,q,c,d=[t.ravel() for t in(i[:-1,:-1],i[1:,:-1],i[1:,1:],i[:-1,1:])]
     o[key]={'type':'ply','filename':ply(key,put(V,at,rot,s),np.concatenate([np.stack([p,q,c],1),np.stack([p,c,d],1)]),None,True),'bsdf':{'type':'mask','opacity':{'type':'rgb','value':.34},'b':{'type':'twosided','b':{'type':'diffuse','reflectance':{'type':'rgb','value':[.95,.94,.93]}}}}}
 
-def cake_knife(o,key,tip,d,w,L=1.15,W=.30,hs=.62,steel=.42):
+def cake_knife(o,key,tip,d,w,L=1.15,W=.30,hs=.62,steel=.62):
     """a real wedding cake knife: ground blade with a belly, bolster, turned silver handle, satin ribbon. tip point, d = towards the handle, w = towards the spine"""
     d=V3(*d)/np.linalg.norm(d); w=V3(*w); w=w-(w@d)*d; w/=np.linalg.norm(w); n_=np.cross(d,w); tip=V3(*tip); X=lambda a,b,c:tip+np.asarray(a)[...,None]*d+np.asarray(b)[...,None]*w+np.asarray(c)[...,None]*n_
     n=90; u=np.linspace(0,1,n)**1.4*L; spine=W*(1-.55*np.maximum(0,1-u/.34)**2.2); edge=W*.48*np.maximum(0,1-u/.26)**2.0; bev=edge+(spine-edge)*.30; t=.014*np.minimum(1,.25+u/.3)
@@ -89,7 +89,7 @@ def cake_knife(o,key,tip,d,w,L=1.15,W=.30,hs=.62,steel=.42):
         i=np.arange(n-1); S.append(np.concatenate([A,B])); F.append(np.concatenate([np.stack([i,i+1,i+n+1],1),np.stack([i,i+n+1,i+n],1)])+k); k+=2*n
     for g in(-1,1): quad(X(u,edge,0*u),X(u,bev,g*t)); quad(X(u,bev,g*t),X(u,spine,g*t))
     quad(X(u,spine,-t),X(u,spine,t)); o[key]={'type':'ply','filename':ply(key,np.concatenate(S).astype(np.float32),np.concatenate(F)),'bsdf':{'type':'twosided','b':{'type':'roughconductor','material':'Ag','alpha':.05,'specular_reflectance':{'type':'rgb','value':[steel,steel*1.03,steel*1.08]}}}}
-    prof=[(0,.030),(.02,.055),(.05,.060),(.07,.036),(.10,.034),(.13,.050),(.30,.062),(.46,.052),(.58,.046),(.64,.066),(.70,.062),(.74,.030),(.755,0)]; z,r=np.array(prof).T; zz=np.linspace(0,.755,120); rr=np.interp(zz,z,r); v,Fh=lathe(list(zip(zz*hs,rr*.86)),64); th=np.arctan2(v[:,1],v[:,0]); m=1+.05*np.cos(10*th)*ss(.12,.16,v[:,2]/hs)*ss(.60,.54,v[:,2]/hs); H=tip+(v[:,2:3]+L-.01)*d+(v[:,0:1]*m[:,None]*1.1)*w*1.+W*.62*w+(v[:,1:2]*m[:,None]*.8)*n_
+    prof=[(0,.030),(.02,.055),(.05,.060),(.07,.036),(.10,.034),(.13,.050),(.30,.062),(.46,.052),(.58,.046),(.64,.066),(.70,.062),(.74,.030),(.755,0)]; z,r=np.array(prof).T; zz=np.linspace(0,.755,120); rr=np.interp(zz,z,r); v,Fh=lathe(list(zip(zz*hs,rr*.86)),64); th=np.arctan2(v[:,1],v[:,0]); m=1+.05*np.cos(10*th)*ss(.12,.16,v[:,2]/hs)*ss(.60,.54,v[:,2]/hs); H=tip+(v[:,2:3]+L-.035)*d+(v[:,0:1]*m[:,None]*1.1)*w*1.+W*.62*w+(v[:,1:2]*m[:,None]*.8)*n_
     o[key+'h']={'type':'ply','filename':ply(key+'h',H.astype(np.float32),Fh,None,True),'bsdf':{'type':'twosided','b':{'type':'roughconductor','material':'Ag','alpha':.11}}}
     c0=tip+(L+.05)*d+W*.62*w; R=[]; RF=[]; q=0
     def band(P,N_,wd):                                                # a ribbon along P, N_ = its width direction

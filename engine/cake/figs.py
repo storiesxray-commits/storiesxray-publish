@@ -75,7 +75,7 @@ def figure(kind,J,h=.011):
     J['rot']=rot
     for k in('skin','hair'): o[k]=(rot(o[k][0]),o[k][1])
     return {k:v for k,v in o.items() if v is not None}
-def face(J,smile=1.,lid=0.,brow=0.,gaze=(0,0),open_=0.):
+def face(J,smile=1.,lid=0.,brow=0.,gaze=(0,0),open_=0.,crack=0.):
     """painted-on face as thin raised shapes: eyes, brows, mouth, cheeks"""
     hd=J['head']; o={}
     def surf(x,z):
@@ -96,4 +96,6 @@ def face(J,smile=1.,lid=0.,brow=0.,gaze=(0,0),open_=0.):
     for s in(-1,1):
         cx,cz=s*.030+j(.0008),ez+j(.0010); W.append(line(cx+x*.0120,cz+0*x,op*(1-x*x)**.6+.0004,.0006)); g=gaze[0]*.0045; B.append(disc(cx+g,cz+gaze[1]*.0015,.0052,min(.0058,op*1.05),.0012)); L.append(line(cx+x*.0135,cz+op*(1-x*x)**.6+s*x*-.0006,.0011+.0005*(1+s*x),.0016)); L.append(line(s*.031+x*.0150,ez+.0215+.0026*(1-x*x)+brow*.0042*(s*x)+j(.0006),.0013*(1-.6*x*x)+.0002,.0010))
     o['white']=cat(W); o['pupil']=cat(B); o['ink']=cat(L+[line(x*.004,np.full(16,-.021),.0006,.0012)])
+    if crack>0:                                                       # a hairline crack runs from the brow over the cheek
+        K=np.array([(-.020,.046),(-.026,.032),(-.021,.020),(-.031,.004),(-.040,-.006),(-.035,-.020),(-.045,-.032),(-.039,-.046)]); k=np.linspace(0,len(K)-1,60)[:max(3,int(60*crack))]; q=lambda c:np.interp(k,np.arange(len(K)),K[:,c]); o['crack']=cat([line(q(0),q(1),.0017*(1-.55*np.linspace(0,1,len(k))),.0030)]+([line(np.linspace(-.031,-.052,12),.004+np.array([0,.001,.003,.002,.004,.006,.005,.008,.009,.011,.010,.012]),.0011,.0030)] if crack>.6 else []))
     z=-.045+smile*.0050*(x*x-.5); w=.0135; o['mouth']=cat([line(x*w,z+.0008*np.cos(x*9),.0030*(1-np.abs(x)**2.2)+.0003+open_*.006*(1-x*x),.0010)]); o['cheek']=cat([disc(s*.046,-.022,.0135,.0100,.0002) for s in(-1,1)]); return o
