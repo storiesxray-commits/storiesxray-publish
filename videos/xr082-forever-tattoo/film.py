@@ -36,7 +36,7 @@ SLV=[('🌊',(.045,.018),.060,20.35),('🦅',(.205,.012),.060,20.50),('🌹',(.1
 fn=S.fract((600,600),7,9)
 def fr(x,y): return x*.80+(1-y)*.10+.30*(map_coordinates(fn,[np.clip(np.asarray(y)*599,0,599),np.clip(np.asarray(x)*599,0,599)],order=1)-.5)
 def gone_k(t):                                                        # front of the escape over the word, 1.05 = nothing leaves
-    return .73-.05*ss(0,1.5,t)-.42*se(1.5,3.9,t) if t<20 else .95-.12*se(38.2,39.0,t)-.10*ss(38.9,40.0,t)
+    return .71-.13*t/1.5 if t<1.5 else .58-.32*se(1.3,3.9,t) if t<3.9 else .26+.80*se(3.9,5.2,t) if t<20 else .95-.33*se(38.3,40.0,t)
 yy,xx=np.mgrid[0:N,0:N]/N; FR=fr(xx,yy)
 def leap(P,uv,a,b,at0,at1,sp0,sp1,u,n=80,seed=0,h=.018):
     """drops that jump from one drawing to the next one"""
@@ -60,10 +60,9 @@ def skinmap(t,age):
     for t0,a,b,d in CH+CH2:
         if t>=t0: cur=(a,b,cl((t-t0)/d))
     if t>=20.3 and t>=21.95: cur=('🦋','H',cl((t-22.2)/.9))
-    if 3.3<t<8.85: cur=('H','H',1.)
-    if t<3.95 or t>38.2:                                              # the letters come loose
+    if 5.1<t<8.80: cur=('H','H',1.)
+    if t<5.2 or t>38.2:                                              # the letters come loose
         g=ss(0,.10,(FR-gone_k(t))/.30); mk=np.float32(1-.95*g); heart_in(c,AT,1,age,np.float32(1-.6*ss(.2,1.,(FR-gone_k(t))/.30)),ln=0); put(c,M['line']*mk,AT,SP,1,age=age)
-        if 3.3<t<3.95: pass
         return c
     a,b,k=cur or ('H','H',1.); hk=(1-k if a=='H' else 0)+(k if b=='H' else 0) if a!=b else float(a=='H'); q=max(0,1-4*k*(1-k)*.5)
     if hk>0: heart_in(c,AT,cl(hk*1.3-.3) if a!=b else 1,age,ln=0)
@@ -78,6 +77,9 @@ def drops(t,P,uv):
     if 14.0<t<15.2:                                                   # barely: one drop lifts, thinks about it, and goes back
         u=(t-14.05)/1.05
         if 0<u<1: p,n=skinpt(P,uv,np.array([[AT[0]+.020,.030]])); h=.0105*np.sin(np.pi*u)**.8; L.append((p+n*h,p+n*max(0,h-.006),np.array([.0016]),np.array([.0006])))
+    if 13.25<t<15.15:                                                 # the next ten: the whole drawing stirs, and settles where it was
+        r=np.random.default_rng(5); pk=np.argwhere(heart()['line'][::4,::4]>.6)[:,::-1]*4/N; p_=pk[r.integers(len(pk),size=70)]; d_=r.random(70)*.55; v_=np.clip((t-13.25-d_)/1.15,0,1); ok=(v_>0)&(v_<1); p_=p_[ok]
+        if len(p_): A_,N_=skinpt(P,uv,np.stack([AT[0]+(.5-p_[:,1])*SP,-AT[1]-(p_[:,0]-.5)*SP],1)); h_=(.0035+.006*r.random(70)**2)[ok]*np.sin(np.pi*v_[ok])**.7; R_=(.0007+.0011*r.random(70)**2)[ok]; L.append((A_+N_*h_[:,None],A_+N_*np.maximum(h_-.004,0)[:,None],R_,R_*.35))
     L=[x for x in L if x is not None]; return tuple(np.concatenate([np.asarray(x[j],np.float32) for x in L]) for j in range(4)) if L else None
 # ---------------------------------------------------------------- the others: a crowd of forearms, every one with its own drawing
 GL='⚓🌹🕊💀🦋🗡🌙⛵🎸🐍🍄🦅🐺🌵'; G2='🐢🦉🔥🧭🐉🎧⚓🌻🦁🎲🐙🌊⭐🪶'; TONE=[(1,1,1),(.62,.52,.46),(.88,.84,.80),(.36,.28,.25),(1.05,1.03,1.02),(.50,.41,.36),(.95,.90,.86),(.74,.66,.60),(.30,.23,.20),(1.02,.97,.95),(.84,.76,.70),(.44,.35,.31),(.98,.95,.92),(.68,.58,.52)]
@@ -96,39 +98,41 @@ def crowd(o,t):
     for a in range(40):
         for b in range(-17,18):
             if a==0 and b==0: continue
-            x=.050*a+.05*(r.random()-.5)-.01; y=b*.118+(.059 if a%2 else 0)+.025*(r.random()-.5); z=-.135*a+.05*(r.random()-.5); i=int(r.integers(n)); f=-1 if r.random()<.5 else 1; sw=2.2*np.sin(t*.9+r.random()*6.3)
+            x=.050*a+.05*(r.random()-.5)-.01; y=b*.134+(.067 if a%2 else 0)+.025*(r.random()-.5); z=-.135*a+.05*(r.random()-.5); i=int(r.integers(n)); f=-1 if r.random()<.5 else 1; sw=2.2*np.sin(t*.9+r.random()*6.3)
             if abs(y)>.42+.20*a*.9+.5: continue
             o[f'i{j}']={'type':'instance','g':o[f'grp{i}'],'to_world':T().translate([x,y,z]).rotate([0,0,1],float(6*(r.random()-.5)+sw)).scale([1,f,1]).rotate([1,0,0],float(16*(r.random()-.5)))}; j+=1
 # ---------------------------------------------------------------- camera: one take
-KEY=[(0,(.085,-.030,.385),(.136,.000,.02),26.),(1.5,(.085,-.034,.350),(.138,-.002,.02),26.),(3.2,(.095,-.045,.335),(.145,-.010,.02),26.),(5.2,(.33,-.08,1.10),(.245,-.02,-.3),30.),(7.3,(.52,-.04,1.36),(.300,-.01,-.6),31.),(8.45,(.40,-.03,1.10),(.250,0,-.35),31.),(9.35,(.10,-.030,.43),(.128,.004,.02),27.),(12.4,(.090,.020,.385),(.126,.003,.02),27.),(14.4,(.080,-.050,.300),(.128,.002,.025),27.),(15.3,(.085,-.060,.33),(.130,.002,.02),27.),(17.3,(.10,-.020,.62),(.150,.000,.0),29.),(19.8,(.085,.015,.47),(.125,.002,.015),28.),(21.4,(.09,-.015,.66),(.115,.004,.0),30.),(23.0,(.10,-.050,.52),(.125,.000,.01),28.),(24.7,(.05,-.055,.47),(.060,.002,.02),28.),(27.4,(.09,-.030,.45),(.110,.002,.02),28.),(29.8,(.17,.020,.43),(.205,.004,.01),28.),(31.6,(.19,-.030,.40),(.215,.000,.01),28.),(33.4,(.10,-.020,.47),(.130,-.010,.01),28.),(36.3,(.11,-.075,.80),(.130,-.066,.0),30.),(37.6,(.10,-.110,.62),(.132,-.100,.01),29.),(38.9,(.085,-.158,.385),(.136,-.128,.02),26.),(40.0,(.085,-.158,.385),(.136,-.128,.02),26.)]
+KEY=[(0,(.085,-.030,.385),(.136,.000,.02),26.),(1.5,(.085,-.034,.350),(.138,-.002,.02),26.),(3.2,(.095,-.045,.335),(.145,-.010,.02),26.),(5.2,(.33,-.08,1.10),(.245,-.02,-.3),30.),(7.3,(.52,-.04,1.36),(.300,-.01,-.6),31.),(8.45,(.40,-.03,1.10),(.250,0,-.35),31.),(9.35,(.10,-.030,.43),(.128,.004,.02),27.),(12.4,(.090,.020,.385),(.126,.003,.02),27.),(14.4,(.080,-.050,.300),(.128,.002,.025),27.),(15.3,(.085,-.060,.33),(.130,.002,.02),27.),(17.3,(.095,-.030,.37),(.138,.000,.015),27.),(19.8,(.085,.015,.45),(.125,.002,.015),28.),(21.4,(.09,-.015,.66),(.115,.004,.0),30.),(23.0,(.10,-.050,.50),(.125,.000,.01),28.),(24.9,(.080,-.055,.48),(.104,.002,.02),28.),(27.3,(.095,-.020,.46),(.118,.002,.02),28.),(29.8,(.17,.020,.43),(.205,.004,.01),28.),(31.6,(.19,-.030,.40),(.215,.000,.01),28.),(33.4,(.10,-.020,.47),(.130,-.010,.01),28.),(36.3,(.11,-.075,.80),(.130,-.066,.0),30.),(37.6,(.10,-.110,.62),(.132,-.100,.01),29.),(38.9,(.085,-.158,.385),(.136,-.128,.02),26.),(40.0,(.085,-.158,.385),(.136,-.128,.02),26.)]
 from scipy.interpolate import PchipInterpolator as PI
 _k=np.array([k[0] for k in KEY]); _c=[PI(_k,np.array([k[1] for k in KEY])),PI(_k,np.array([k[2] for k in KEY])),PI(_k,np.array([k[3] for k in KEY]))]
 OLD=(0,-.128,0)                                                       # where the one you have not met stands
 def sketch(t):                                                        # the drawing you cannot finish
-    k=ss(28.9,30.2,t)*(1-ss(31.0,31.9,t)); w=line('🐺','🐙',.5+.28*np.sin(t*2.3)); return w*np.clip((k*1.35-(.5+NZ*.9))*4,0,1)*(.5+.5*(NF>-.05))
+    k=ss(28.9,30.2,t)*(1-ss(31.0,31.9,t)); f=NZ*(1-.5*np.sin(t*.9))+.42*np.roll(NZ,int(t*26),0)+.16*NF; R=np.hypot(xx-.5,yy-.5); w=sum(np.exp(-(np.abs(f-l)/np.maximum(np.hypot(*np.gradient(f)),2e-4)/2.3)**2) for l in(-.16,0,.16)); return np.float32(np.clip(w,0,1)*np.clip((.40+.10*NZ*3-R)*14,0,1)*np.clip((k*1.5-(.5+NF*1.2))*3,0,1)*.9)
 def xmap(t):
     """what the mint line shows, in skin coordinates"""
     g=np.zeros((S.NY//4,S.NX//4),np.float32); px=S.PX/4
     def p(m,at,sp,k): n=m.shape[0]; A=cv2.getRotationMatrix2D((n/2,n/2),RO,sp*px/n); A[:,2]+=[(at[0]-A0)*px-n/2,(at[1]+S.VW/2)*px-n/2]; np.maximum(g,cv2.warpAffine(m,A,(g.shape[1],g.shape[0]),flags=cv2.INTER_AREA)*k,out=g)
-    for i,(c,at,sp) in enumerate([('🎧',(.000,.012),.056),('🐉',(.030,-.022),.064),('🌙',(.058,.020),.050),('⛵',(.082,-.016),.052),('🧸',(-.030,-.016),.050)]): p(glyph(c),at,sp,.85)
+    for i,(c,at,sp) in enumerate([('🎧',(.010,-.020),.050),('🐉',(.036,.016),.058),('🌙',(.056,-.026),.044),('⛵',(.082,.006),.050),('🎸',(-.022,.016),.050)]): p(glyph(c),at,sp,.85)
     p(heart()['line'],AT,SP,1.); p(sketch(t),(.218,.000),.066,.75); return g
 def frame(t,W,H,spp,seed=0):
     cam=(_c[0](t),_c[1](t)); fov=float(_c[2](t)); fib=.0006; cam=(cam[0]+np.array([np.sin(t*1.7),np.sin(t*1.3+1),0])*fib,cam[1]); o={}
-    age=.78*(se(15.45,16.9,t)-se(22.0,23.3,t)); last=t>35.2
+    age=.95*(se(15.45,17.3,t)-se(21.9,23.0,t)); last=t>35.2
     P=S.D['young']*(1-age)+S.D['old']*age; 
     if 15.4<t<23.4 or age: _d.pop('kt',None)
-    c=skinmap(t,age) if t<38.2 else skinmap(37.,0.); P,uv=S.arm(o,c,age); S.hair(o,P,uv,1500,grey=age*.8); S.lights(o,1.25); C=drops(t,P,uv)
-    go=t<4.6
-    if go: g0=gone_k(t); C=S.escape(hm(),P,uv,AT,SP,RO,lambda x,y:np.clip((fr(x,y)-g0)/.30,0,1),t=t*.25,n=230)
+    c=skinmap(t,age) if t<38.2 else skinmap(37.,0.); P,uv=S.arm(o,c,age); S.hair(o,P,uv,2300,grey=age*.8); S.lights(o,1.25); C=drops(t,P,uv)
+    go=t<5.2
+    if go: g0=gone_k(t); C=S.escape(hm(),P,uv,AT,SP,RO,lambda x,y:np.clip((fr(x,y)-g0)/.30,0,1),t=t*.25,n=130)
     if t>34.6:                                                        # the older you, beside you
         c2=S.albedo(1).copy(); ok=ss(36.0,37.5,t); mk=None; sh=T().translate(list(OLD)); 
         if t>38.2: g=ss(0,.10,(FR-gone_k(t))/.30); heart_in(c2,AT,.92,1.,ln=0); put(c2,heart()['line']*np.float32(1-.95*g),AT,SP,.86,age=1.)
         elif ok>0: m=np.clip((ok*1.5-(np.hypot(xx-.5,yy-.5)*1.1+NZ*.5))*5,0,1); heart_in(c2,AT,.92*cl(ok*1.4-.4),1.,m,ln=0); put(c2,heart()['line']*m,AT,SP,.86,age=1.)
-        q={}; P2=S.D['old']; S.arm(q,c2,1.,'arm2',pos=P2+np.float32(OLD)); o['arm2']=q['arm2']; h={}; S.hair(h,P2,uv,1300,seed=7,grey=.85); _hair_shift(h,o,P2,uv)
+        q={}; P2=S.D['old']; S.arm(q,c2,1.,'arm2',pos=P2+np.float32(OLD)); o['arm2']=q['arm2']; h={}; S.hair(h,P2,uv,900,seed=7,grey=.85); _hair_shift(h,o,P2,uv)
         if 35.9<t<37.9: C=cross(t,P,P2,uv)
-        if t>38.2: g0=gone_k(t); C=S.escape(hm(),P2,uv,AT,SP,RO,lambda x,y:np.clip((fr(x,y)-g0)/.30,0,1),t=t*.25-10.,n=230); C=(C[0]+np.float32(OLD),C[1]+np.float32(OLD),C[2],C[3]) if len(C[0]) else None
+        if t>38.2: g0=gone_k(t); C=S.escape(hm(),P2,uv,AT,SP,RO,lambda x,y:np.clip((fr(x,y)-g0)/.30,0,1),t=t*.25-10.,n=130); C=(C[0]+np.float32(OLD),C[1]+np.float32(OLD),C[2],C[3]) if len(C[0]) else None
+    if 22.5<t<28.0:                                                   # it is coming, out of focus, behind you
+        off=np.float32([.02,-.52+.465*se(22.5,24.0,t)-.45*se(25.9,28.0,t),-.34+.07*ss(23.6,25.9,t)]); q={}; c3=S.albedo(1)*np.float32([.62,.58,.56]); S.arm(q,c3,1.,'arm3',pos=S.D['old']*np.float32([1,1,1])+off); o['arm3']=q['arm2'] if 'arm2' in q else q['arm3']
     if C is not None and len(C[0]): Vv,Ff=S.ink_mesh(C,.00026 if t<4.7 or t>35 else .00022); o['ink']=Z.shape('ink',Vv,Ff,None,S.INK())
-    if 3.25<t<9.4: crowd(o,t); o['top']=mi.load_dict({'type':'rectangle','to_world':T().look_at([1.3,-.6,-1.0],[.1,0,-1.6],[0,0,1]).scale(1.0),'emitter':{'type':'area','radiance':{'type':'rgb','value':[float(a*2.6*se(3.3,4.6,t)) for a in(1.,.88,.74)]}}})
+    if 3.25<t<9.4: crowd(o,t); o['top']=mi.load_dict({'type':'rectangle','to_world':T().look_at([1.3,-.6,-1.0],[.1,0,-1.6],[0,0,1]).scale(1.0),'emitter':{'type':'area','radiance':{'type':'rgb','value':[float(a*1.5*se(3.3,4.6,t)) for a in(1.,.88,.74)]}}})
     dist=float(np.linalg.norm(cam[0]-cam[1])); im,a=S.render(o,cam,fov,W,H,spp,lens=.0032 if dist<.8 else .004,focus=max(.05,dist-.008),seed=seed,guides=True)
     sc=-.07+.40*se(24.55,28.9,t) if 24.3<t<33.6 else None
     if sc is not None:                                                # mint line: what is under the skin

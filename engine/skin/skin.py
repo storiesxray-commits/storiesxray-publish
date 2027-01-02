@@ -19,14 +19,14 @@ def _rel(age):
     """micro height of skin (0..1 about .5): cells between fine furrows, longer creases with age, pores"""
     if ('h',age) in _c: return _c['h',age]
     S=(NY,NX); r=np.random.default_rng(4); out=0
-    for d,w in((.0011,.62),(.00062,.38)):                             # furrow nets
-        n=int(NX*NY/(d*PX)**2); P=np.stack([r.random(n)*NX,r.random(n)*NY*(1.55 if d>.001 else 1.2)],1); t=cKDTree(P); yy,xx=np.mgrid[0:NY:2,0:NX:2]; q=np.stack([xx.ravel(),yy.ravel()*(1.55 if d>.001 else 1.2)],1).astype(np.float32); e,_=t.query(q,k=2,workers=-1); c=((e[:,1]-e[:,0])/(d*PX)).reshape(xx.shape).astype(np.float32); out=out+w*cv2.resize(1-np.exp(-(c/.16)**1.2),(NX,NY))
+    for d,w in((.00072,.55),(.00044,.45)):                             # furrow nets
+        n=int(NX*NY/(d*PX)**2); P=np.stack([r.random(n)*NX,r.random(n)*NY*(1.45 if d>.0006 else 1.15)],1); t=cKDTree(P); yy,xx=np.mgrid[0:NY:2,0:NX:2]; q=np.stack([xx.ravel(),yy.ravel()*(1.45 if d>.0006 else 1.15)],1).astype(np.float32); e,_=t.query(q,k=2,workers=-1); c=((e[:,1]-e[:,0])/(d*PX)).reshape(xx.shape).astype(np.float32); out=out+w*cv2.resize(1-np.exp(-(c/.16)**1.2),(NX,NY))
     f=fract(S,90,5); cr=np.abs(fract((NY,NX),70,6)-.5)*2; out=out*(.75+.5*f)-.35*age*np.exp(-(cr/.05)**1.2)
     if age>0:
         yy,xx=np.mgrid[0:NY:3,0:NX:3].astype(np.float32); g=0             # crepe: fine folds across the arm, in two slanted families, bent by the skin
         wb=(fract(yy.shape,24,31)-.5)*150
-        for an,w0,sd in((78,.0013,32),(112,.0017,33),(95,.0030,34)): u=(xx*np.sin(np.radians(an))+yy*np.cos(np.radians(an))+wb)/(w0*PX); n_=map_coordinates(gaussian_filter(np.random.default_rng(sd).random((int(NX/40)+80,3200)).astype(np.float32),(3.,.7)),[((yy*.9+xx*.1)/60)%(NX/40),(u*2)%3199],order=1); n_=(n_-n_.mean())/n_.std(); g=g+np.clip(n_,-2.2,1.2)*(.55+w0*120)
-        out=out+age*.24*cv2.resize(g,(NX,NY),interpolation=cv2.INTER_CUBIC)
+        for an,w0,sd in((74,.0010,32),(116,.0012,33),(95,.0019,34)): u=(xx*np.sin(np.radians(an))+yy*np.cos(np.radians(an))+wb)/(w0*PX); n_=map_coordinates(gaussian_filter(np.random.default_rng(sd).random((int(NX/40)+80,3200)).astype(np.float32),(3.,.7)),[((yy*.9+xx*.1)/60)%(NX/40),(u*2)%3199],order=1); n_=(n_-n_.mean())/n_.std(); g=g+np.clip(n_,-2.2,1.2)*(.55+w0*120)
+        out=out+age*.15*cv2.resize(g,(NX,NY),interpolation=cv2.INTER_CUBIC)
     _c['h',age]=gaussian_filter(out.astype(np.float32),1.); return _c['h',age]
 def _alb(age):
     if ('a',age) in _c: return _c['a',age]
@@ -63,7 +63,7 @@ def tattoo(c,M,at=(.125,.0),span=.088,rot=90.,amt=1.,age=0.):
 def save(n,a,g=True): p=f'{Z.TMP}/{n}_{os.getpid()}.png'; a=np.clip(a,0,1); a=np.where(a<=.0031308,a*12.92,1.055*a**(1/2.4)-.055) if g else a; cv2.imwrite(p,np.uint8(a[...,::-1]*255+.5) if a.ndim==3 else np.uint16(a*65535)); return p
 def arm(o,c,age=0.,name='arm',pos=None):
     P=D['young']*(1-age)+D['old']*age if pos is None else pos; uv=frame_uv(D['young']); q=np.stack([(uv[:,0]-U0)/(U1-U0),1-(uv[:,1]+VW/2)/VW],1); bt=lambda p,raw=False:{'type':'bitmap','filename':p,'raw':raw,'wrap_mode':'mirror'}
-    h=relief(age); hp=save('h',np.clip(h*.6+.2,0,1),False); b={'type':'principled','base_color':bt(save('c',c)),'roughness':.43,'specular':.45,'flatness':0.,'sheen':.25,'sheen_tint':.6}; b=mi.load_dict({'type':'twosided','b':{'type':'bumpmap','t':bt(hp,True),'scale':.00042*(1+2.6*age),'b':b}}); o[name]=Z.shape(name,P,F,q,b); return P,uv
+    h=relief(age); hp=save('h',np.clip(h*.6+.2,0,1),False); b={'type':'principled','base_color':bt(save('c',c)),'roughness':.43,'specular':.45,'flatness':0.,'sheen':.25,'sheen_tint':.6}; b=mi.load_dict({'type':'twosided','b':{'type':'bumpmap','t':bt(hp,True),'scale':.00030*(1+1.6*age),'b':b}}); o[name]=Z.shape(name,P,F,q,b); return P,uv
 def hair(o,P,uv,n=1500,seed=2,grey=0.,keep=None):
     """fine hair lying along the arm"""
     r=np.random.default_rng(seed); N=Z.normals(P,F); ok=np.where((P[:,0]>-.03)&(P[:,0]<.27)&(N[:,2]>-.2)&(r.random(len(P))<.9*np.clip(.35+np.abs(uv[:,1])/.035,0,1)))[0]; I=r.choice(ok,n); L=[]
@@ -74,7 +74,7 @@ def hair(o,P,uv,n=1500,seed=2,grey=0.,keep=None):
 INK=lambda:Z.memo(('b','ink'),lambda:mi.load_dict({'type':'principled','base_color':{'type':'rgb','value':[.006,.007,.010]},'roughness':.07,'specular':.6,'clearcoat':1.,'clearcoat_gloss':.95}))
 def lights(o,k=1.,warm=(1.,.90,.78)):
     def q(n,at,to,s,c,e): o[n]=mi.load_dict({'type':'rectangle','to_world':T().look_at(list(at),list(to),[0,0,1]).scale([s[0],s[1],1]),'emitter':{'type':'area','radiance':{'type':'rgb','value':[float(a*e) for a in c]}}})
-    q('key',(.02,-.42,.34),(.13,0,.03),(.10,.16),warm,26*k); q('fill',(.45,.38,.42),(.13,0,0),(.22,.22),(.55,.72,1.),1.5*k); q('rim',(.10,.34,.05),(.13,0,.03),(.20,.03),(.60,.80,1.),9*k)
+    q('key',(.02,-.46,.30),(.13,0,.03),(.08,.13),warm,40*k); q('fill',(.45,.38,.42),(.13,0,0),(.22,.22),(.55,.72,1.),1.1*k); q('rim',(.10,.34,.05),(.13,0,.03),(.20,.03),(.60,.80,1.),9*k)
 def render(o,cam,fov,W,H,spp=12,env=('artist_workshop',.25,0.),up=(1,0,0),lens=0.,focus=.3,seed=0,depth=6,guides=False):
     a,t=cam; d={'type':'scene','integrator':{'type':'aov','aovs':'al:albedo,nn:sh_normal,uu:uv','img':{'type':'path','max_depth':depth}},'env':Z.memo(('env',)+tuple(env[1:]),lambda:mi.load_dict({'type':'envmap','filename':f'{Z.PH}/{env[0]}_4k.hdr','scale':float(env[1]),'to_world':T().rotate([0,0,1],env[2]).rotate([1,0,0],90)})),**o}
     d['sensor']={'type':'thinlens' if lens else 'perspective','fov':float(fov),'fov_axis':'y','near_clip':.004,'far_clip':60,'to_world':T().look_at([float(x) for x in a],[float(x) for x in t],list(up)),'film':{'type':'hdrfilm','width':W,'height':H,'rfilter':{'type':'box'},'pixel_format':'rgb'},'sampler':{'type':'independent','sample_count':spp},**({'aperture_radius':float(lens),'focus_distance':float(focus)} if lens else {})}
@@ -86,7 +86,7 @@ def strands(S,N,age,lift=.022,drift=(.060,0,0),t=0.,steps=26,seed=0):
     """threads of ink leaving the skin. S start points, N normals, age 0..1 how far each has gone. returns list of (points, radii)"""
     r=np.random.default_rng(seed); n=len(S); ph=r.random(n); P=S.astype(float).copy(); L=[P.copy()]; h=1/steps
     for k in range(steps):
-        u=k*h; v=N*lift*(.55+.9*ph)[:,None]*(1.25-.6*u)+np.array(drift)*(.3+1.4*u)+flow(P,55.,t)*.030*min(1,u*2.2); P=P+v*h; L.append(P.copy())
+        u=k*h; v=N*lift*(.55+.9*ph)[:,None]*(1.25-.6*u)+np.array(drift)*(.3+1.4*u)+flow(P,38.,t)*.055*min(1,u*2.2); P=P+v*h; L.append(P.copy())
     return np.stack(L,1),ph
 def ink_mesh(C,res=.00022,k=.0006):
     """capsules (a,b,ra,rb) melted into one liquid surface"""
@@ -101,6 +101,6 @@ def escape(M,P,uv,at,span,rot,gone,t=0.,n=150,seed=1):
     A=cv2.getRotationMatrix2D((.5,.5),rot,span); A[:,2]+=[at[0]-.5,at[1]-.5]; q=np.stack([x,y,np.ones_like(x)],1)@A.T*[1,-1]; kk=('t3',round(float(P[:,2].sum()),3)); _c[kk]=_c.get(kk) or (cKDTree(uv[P[:,2]>0]),np.where(P[:,2]>0)[0]); I=_c[kk][1][_c[kk][0].query(q)[1]]; N=Z.normals(P,F)[I]; L,ph=strands(P[I],N,g,t=t,seed=seed); a=[];b=[];ra=[];rb=[]
     K=L.shape[1]-1
     for j in range(len(I)):
-        e=g[j]*K; s0=max(0,e-K*(.34+.3*ph[j])) if g[j]>.45 else 0.; at_=lambda u:np.array([np.interp(u,np.arange(K+1),L[j,:,c]) for c in range(3)]); T_=np.linspace(s0,e,9); pts=[at_(u) for u in T_]; w=.00013+.00022*ph[j]**3
-        for m in range(8): u0,u1=m/8,(m+1)/8; rr=lambda u:w*(.55+.5*np.sin(u*9+ph[j]*9)**2)*(1.6 if u==0 and s0==0 else 1)+(w*(3.2+2*ph[j])*max(0,(u-.78)/.22)**.6 if ph[j]>.3 else 0); a.append(pts[m]);b.append(pts[m+1]);ra.append(rr(u0));rb.append(rr(u1))
+        e=g[j]*K; s0=max(0,e-K*(.34+.3*ph[j])) if g[j]>.45 else 0.; at_=lambda u:np.array([np.interp(u,np.arange(K+1),L[j,:,c]) for c in range(3)]); T_=np.linspace(s0,e,9); pts=[at_(u) for u in T_]; w=.00022+.00042*ph[j]**3
+        for m in range(8): u0,u1=m/8,(m+1)/8; rr=lambda u:w*(.55+.5*np.sin(u*9+ph[j]*9)**2)*(1.6 if u==0 and s0==0 else 1)+(w*(1.6+1.5*ph[j])*max(0,(u-.70)/.30)**.8 if ph[j]>.3 else 0); a.append(pts[m]);b.append(pts[m+1]);ra.append(rr(u0));rb.append(rr(u1))
     return tuple(np.float32(v) for v in(a,b,ra,rb))
