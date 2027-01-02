@@ -50,8 +50,8 @@ def shot(t,Z):
             if t<11.1 and j==5: f.update(gaze=(-.9*ss(8.0,8.3,t)*(1-no)+.95*no,.15*no),brow=-.2+.75*no,k=.95-1.0*no); yaw=38*no; dx=1.0*no; roll=4*no
             if t<11.1 and j==6: dx=.5*no; roll=3*no; f.update(gaze=(-.9*no,0))
             B=Z.T().translate([(a-4.5)*5.5+dx,b*11.,hop]).rotate([0,0,1],yaw).rotate([0,1,0],roll).scale([1.12,1.,1.+.008*np.sin(t*2.6+j)]); Z.put(o,f't{j}','house',tuple(np.round(mx(c,g,s),3)),B,f,age=0.,sag=0.,depth=5.)
-        if t<7.85: Z.put(o,'me','house',MINE,A(0,-22.,t=t,i=3,roll=-1.6),tired(0,t,k=-.98,lid=.48))
-        u1=se(4.75,6.45,t); u2=se(6.1,7.95,t); u3=se(9.95,11.25,t); z=ss(11.,13.9,t); cam=mx(mx((0,-31.4,3.3),(0,-29.,19.),u1),(.2,-14.2,4.4),u2); tg=mx(mx((0,-22,5.15),(0,-3,2.5),u1),(.25,0,5.1),u2); cam=mx(cam+np.array([.25,.5,0])*ss(7.9,10,t),(0,-44,52),u3); tg=mx(tg,(0,46,0),u3)
+        if t<7.85: Z.put(o,'me','house',MINE,A(0,-22.,t=t,i=3,roll=-1.6),tired(0,t,k=-.98,lid=.48),depth=3.6)
+        u1=se(4.75,6.45,t); u2=se(6.1,7.95,t); u3=se(9.95,11.25,t); z=ss(11.,13.9,t); cam=mx(mx((0,-31.4,3.3),(0,-29.,19.),u1),(.2,-14.2,4.4),u2); cam[2]=float(mx(mx(3.3,19.,u1),4.4,se(6.85,8.15,t))); tg=mx(mx((0,-22,5.15),(0,-3,2.5),u1),(.25,0,5.1),u2); cam=mx(cam+np.array([.25,.5,0])*ss(7.9,10,t),(0,-44,52),u3); tg=mx(tg,(0,46,0),u3)
         d.update(cam=(mx(cam,(1.5,-39,53),z) if t>11.25 else cam,tg),fov=float(mx(mx(60,70,u2),50,u3)))
     elif n=='friend':
         o.update(Z.memo(('ground',),lambda:Z.ground())); w=ss(21.0,21.2,t)*(1-ss(21.5,21.7,t)); row([2,3,4]); Z.put(o,'me','house',MINE,A(-.12*se(20.65,20.8,t),.35,t=t,i=3,roll=-1.5-1.2*spring(20.7,t,1.6,4.)),tired(0,t,gaze=(.8,-.2),k=-.85+.25*ss(20.8,21.3,t))); Z.put(o,'f1','front',COLS[1],A(P-.30*se(20.3,20.75,t),-.25,t=t,i=1,roll=-4.5*spring(20.35,t,1.5,4.)),happy(1,t,gaze=(-.8*se(19.6,20.2,t),0),lid=(.08+.9*blink(1,t)*(t<20.5),.08+.92*w),k=.95),back=False)
@@ -114,7 +114,7 @@ if __name__=='__main__':
         for t in map(float,sys.argv[2].split(',')): a=time.time(); c,d=world(OLD(t),W,W*16//9,opt('--spp',6)); c=people(c,d,OLD(t)); cv2.putText(c,f'{t:.2f}',(6,22),0,.6,(0,0,255),2); I.append(c); print(t,d['name'],round(time.time()-a,1),flush=True)
         n=min(8,len(I)); I+=[np.zeros_like(I[0])]*(-len(I)%n); cv2.imwrite(sys.argv[3],np.vstack([np.hstack(I[k:k+n]) for k in range(0,len(I),n)]))
     elif sys.argv[1]=='world':
-        OD=sys.argv[2]; W=opt('--w',1080); F=opt('--fps',60); pi,pn=map(int,opt('--part','0/1').split('/')); os.makedirs(OD,exist_ok=True); L=list(range(round(END2*F))); q=[x for x in opt('--only','').split(',') if x]; L=[i for i in L if not q or [n for n,c in SEQ if i/F>=c-1e-6][-1] in q][pi::pn]
+        OD=sys.argv[2]; W=opt('--w',1080); F=opt('--fps',60); pi,pn=map(int,opt('--part','0/1').split('/')); os.makedirs(OD,exist_ok=True); L=list(range(round(END2*F))); q=[x for x in opt('--only','').split(',') if x and ':' not in x]; rg=[x for x in opt('--only','').split(',') if ':' in x]; L=[i for i in L if not rg or any(int(x.split(':')[0])<=i<int(x.split(':')[1]) for x in rg)]; L=[i for i in L if not q or [n for n,c in SEQ if i/F>=c-1e-6][-1] in q][pi::pn]
         for i in L:
             p=f'{OD}/{i:05d}.jpg'
             if not os.path.exists(p): c,d=world(clock(i,F),W,W*16//9,opt('--spp',7),seed=i%7); cv2.imwrite(p,c,[1,96]); print(i,flush=True)
