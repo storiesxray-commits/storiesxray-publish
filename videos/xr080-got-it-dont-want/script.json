@@ -1,0 +1,72 @@
+{
+ "lang": "en-us",
+ "tone": "mystery",
+ "voice": "xr1",
+ "cast": {
+  "her": "xr11"
+ },
+ "seed": 8001,
+ "max_gap": 0.75,
+ "max_pause": 0.9,
+ "tempo": 1.0,
+ "sentences": [
+  [
+   "I wanted it for months.",
+   0.35,
+   "her"
+  ],
+  [
+   "[quietly] Now it's mine. And I feel... nothing.",
+   0.5,
+   "her"
+  ],
+  [
+   "So why does getting it feel like nothing?",
+   0.6
+  ],
+  [
+   "Deep in your brain, a few cells fire when something good happens.",
+   0.35
+  ],
+  [
+   "Scientists watched them in monkeys. A drop of juice, and they fired. Pleasure, right?",
+   0.55
+  ],
+  [
+   "Then a light flashed right before every drop.",
+   0.35
+  ],
+  [
+   "Once the light meant juice was coming, the cells fired at the light. At the juice itself? Nothing.",
+   0.6
+  ],
+  [
+   "The thrill had moved to the waiting. Like her.",
+   0.5
+  ],
+  [
+   "Same in people. They kept winning money, and their happiness stayed flat.",
+   0.4
+  ],
+  [
+   "It rose only when a win beat what they expected.",
+   0.6
+  ],
+  [
+   "So those cells never fired for having it.",
+   0.4
+  ],
+  [
+   "They fire for the gap between what you expect and what you get.",
+   0.55
+  ],
+  [
+   "The day it's yours, the gap closes.",
+   0.6
+  ],
+  [
+   "[softly] And they start firing for the next thing you want.",
+   0.3
+  ]
+ ]
+}
