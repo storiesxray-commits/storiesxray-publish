@@ -1,0 +1,31 @@
+{
+ "wild_ideas": [
+  "Impossible: a taut thread of warm gold light is stretched between her reaching fingertips and the shoebox floating just above her bed; when her hand finally closes on the box, the light is squeezed out of the gap like water from a sponge and shoots across the room to the next thing.",
+  "Impossible: the thing she wanted loses its colour the moment she touches it; the colour runs off it, crosses the floor and climbs into something else on the shelf.",
+  "Her brain as an electrode recording: the clicks of a real spike amplifier are the soundtrack, dense while she waits, dead while she holds it, back when she looks at the next thing.",
+  "Told from the box's point of view: months on a shelf being stared at, then one hour in her lap, then pushed aside.",
+  "The bedside lamp plays Schultz's light: it clicks on before every drop from the juice carton and the thrill visibly jumps from the drop to the lamp.",
+  "Coins rain onto her duvet with a ghost outline of what she expected rising with them; only the thin sliver of pile that rises above the ghost glows.",
+  "A countdown hits zero and nothing happens; the digits simply roll over into the next countdown."
+ ],
+ "technique": "light that lives in the gap",
+ "why_this_topic_needs_it": "The answer is that the reward cells fire for a distance, the gap between what you expect and what you get, not for the thing. A warm light that exists only in empty space (between hand and box, between spout and drop, between the expected pile and the real one) and dies the instant that space closes is the mechanism itself, drawable on a napkin, and it only makes sense for wanting and getting.",
+ "trials": [
+  {
+   "dimension": "sound",
+   "what": "The cells' firing is heard as real spike-amplifier clicks: dense while she reaches, total silence when she holds the box, clicks on the lamp and none on the juice, and the last click jumps to the next thing",
+   "expect": "the silence at 3 s lands as the contradiction without a word, and a viewer can say from the sound alone where the thrill is"
+  },
+  {
+   "dimension": "editing",
+   "what": "The same shot of her reaching for the floating box three times with new meaning: wanting (0 s), the waiting that held the thrill ('Like her', 27 s), the gap closing (44 s)",
+   "expect": "the 'Like her' return makes people rewatch the opening, and the last frame loops into the first line"
+  },
+  {
+   "dimension": "light_colour",
+   "what": "Warm gold exists only inside gaps; everything that is already had turns grey-blue and desaturated; mint stays only for the scan line",
+   "expect": "with the sound off a cold viewer can point to where the brain's excitement is in every shot"
+  }
+ ],
+ "by": "creative director agent (independent)"
+}

@@ -1,0 +1,49 @@
+{
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "status": "hold",
+ "hold_reason": "in production: script v3 ready; narrator voice blocked (ElevenLabs starter 43,815/46,645 characters, XR-07 stopped at its cap on 1/1 22:46; resets 16/1); director, storyboard, world and film missing",
+ "title": "",
+ "sources": [
+  "https://web.math.princeton.edu/~sswang/fundamental-readings-for-Wang-lab-members/schultz_montague97_science.pdf",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC4143018"
+ ],
+ "claims": [
+  {
+   "said": "Scientists watched them in monkeys. A drop of juice, and they fired.",
+   "source": "Schultz, Dayan & Montague 1997, Science 275:1593, Fig. 1: dopamine neuron activated by unpredicted fruit juice"
+  },
+  {
+   "said": "Once the light meant juice was coming, the cells fired at the light. At the juice itself? Nothing.",
+   "source": "same, Fig. 1: activated by the reward-predicting stimulus but fails to be activated by the predicted reward"
+  },
+  {
+   "said": "They kept winning money, and their happiness stayed flat. It rose only when a win beat what they expected.",
+   "source": "Rutledge et al. 2014, PNAS 111:12252: earnings rose over the session, happiness did not; happiness tracked expectations and reward prediction errors (lab n=26, app n=18,420)"
+  }
+ ],
+ "experiment": {
+  "engine": "hyperframes",
+  "footage": true,
+  "x01": "none",
+  "tone": "mystery",
+  "voice": "xr1",
+  "voices": [
+   "xr1",
+   "xr11"
+  ],
+  "multi_voice": true,
+  "voice_tempo": 1.0,
+  "voices_why": "She lives it (I wanted it, now I feel nothing) and comes back in the narrator's 'Like her'; the narrator can't say 'I feel nothing' without turning it into a lecture.",
+  "topic_type": "desire",
+  "long_reason": "~56 s for one question: a new turn every ~5 s (her, the question, the cells, the juice, the light, the shift, like her, people, the gap, it closes, the next one) and the answer only in the last 12 s"
+ }
+}
