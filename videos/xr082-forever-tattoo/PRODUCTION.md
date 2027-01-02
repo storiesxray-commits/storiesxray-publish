@@ -1,0 +1,6 @@
+# xr082-forever-tattoo (H35) - claimed 2/1/2027 10:00 by the xr078 chat. Do not duplicate.
+Idea: the ink of a tattoo that says FOREVER leaves the skin. One forearm, one continuous take, no second place (lesson of xr078).
+Beats: heart + FOREVER loses its last letters -> ink redraws itself again and again (last ten years) -> hardly moves (next ten) -> the arm gets older, the ink still says the same -> the real ink runs far past the predicted outline -> mint line: old drawings are still under the skin, ahead the skin is blank -> an older arm, FOREVER again, same frame as the start.
+Facts (paper read): Quoidbach, Gilbert & Wilson 2013, Science 339:96. 19,000+ people, 18 to 68. Reported much change in the last decade, predicted little for the next. MIDUS comparison: reports match real change, predictions fall short. Still there in people over 50. The cause is only a guess by the authors: keep "maybe". Tattoos are their example, not a measured result. Pew 2023: 24 % regret one, so never say most people do.
+Engine: engine/skin/ (MakeHuman arm CC0, Rye font OFL, our skin and ink). The arm file is built by arm_from_makehuman.py.
+BLOCKED: voice. XR-07 stopped at its own 95 % cap on 2/1 (44,098 of 46,645; request counts as 534). Do not raise the cap without the owner's yes.
