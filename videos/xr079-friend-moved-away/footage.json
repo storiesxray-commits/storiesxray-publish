@@ -29,5 +29,11 @@
    "page": "https://coverr.co/videos/happy-couple-win-at-a-video-game-jmfhvoqfkg",
    "used": "they laugh together = the night out"
   }
- ]
+ ],
+ "mix": {
+  "real": 4.2,
+  "augmented": 0.0,
+  "ours": 95.8
+ },
+ "mix_note": "Only the fist bump is a plain take. In every other shot the place, the sofa, the light and what happens are ours; the two real friends are cut out and seated in it (22 to 30 % of the picture in s10, s13 and s14)."
 }

@@ -1,5 +1,8 @@
 # xr079: one sofa in a field at sunrise. The stretch is heard (cloth, springs), every month is a stitch, a call runs along the seam, and the sofa closes with a soft thump.
-MUSIC.update(tension_start=12.0, tension_len=15.0, resolve=29.1, dip=27.0, dip_w=1.0, gain=1.25, motif=dict(start=0.0, bpm=63, minor=[196.0, 293.66, 392.0, 349.23, 293.66, 233.08], major=[196.0, 246.94, 293.66, 392.0, 493.88, 392.0], gain=.14))
+MUSIC.update(tension_start=11.9, tension_len=16.0, resolve=31.2, dip=27.9, dip_w=1.0, gain=1.25, motif=dict(start=0.0, bpm=63, minor=[196.0, 293.66, 392.0, 349.23, 293.66, 233.08], major=[196.0, 246.94, 293.66, 392.0, 493.88, 392.0], gain=.14))
+_OC = [0, 1.83, 3.75, 5.95, 9.15, 12.02, 14.62, 17.05, 19.80, 23.58, 25.28, 27.20, 29.05, 30.60, 32.20, 35.45, 38.80, 42.80]; _NC = [0, 1.8667, 3.75, 5.75, 8.95, 11.95, 14.15, 17.45, 20.35, 24.25, 26.05, 28.0, 29.75, 32.2, 33.65, 37.35, 40.75, 45.2]
+_raw = put                                                            # the cues below were written on the first clock; the real voice runs on another (film.py)
+def put(x, t0, g=1.0, pan=0.0): _raw(x, float(np.interp(t0, _OC, _NC)), g, pan)
 def cloth(d=.4): t = t_(d); return bp(rng.standard_normal(len(t)), 350, 2800) * np.sin(np.pi * t / d) ** 2 * (.65 + .35 * np.sin(2 * np.pi * 7 * t))
 def stretch(d): t = t_(d); u = t / d; f = 70 + 120 * u ** 1.3; c = np.sign(np.sin(2 * np.pi * np.cumsum(9 + 16 * u) / SR)); return (bp(rng.standard_normal(len(t)), 260, 1500) * (.5 + .5 * np.clip(c, 0, 1)) + .5 * np.sin(2 * np.pi * np.cumsum(f) / SR + 2.2 * np.sin(2 * np.pi * np.cumsum(f * 1.5) / SR))) * env(d, .006, .25)
 def spring(f=150, d=.9): t = t_(d); return sum(np.sin(2 * np.pi * f * k * t * (1 + .05 * np.exp(-t * 9)) + 3 * np.sin(2 * np.pi * 11 * t) * np.exp(-t * 5)) / k for k in (1, 2.76, 5.4)) * np.exp(-t * 4.5) * np.minimum(1, t / .003)
@@ -29,8 +32,9 @@ put(field(3.8), 19.8, .016)
 for a in (23.75, 24.35): put(call(.55), a, .018, pan=.3)
 put(field(5.5), 23.6, .018); put(call(.9), 25.35, .010, pan=.4); put(call(.9), 26.2, .008, pan=.4); put(whoosh(1.2), 25.2, .014)
 put(stretch(1.7), 27.2, .016, pan=.4); put(bird(2900), 27.5, .006, pan=.5); put(bird(3200), 28.55, .005, pan=-.5)
-for a in (29.05, 29.17, 29.31, 29.44, 29.58, 29.72): put(btn(), a, .050, pan=-.2)
-put(stretch(1.2)[::-1], 29.0, .034, pan=.3); put(whoosh(.9), 29.15, .030, pan=.4); put(soft(), 30.14, .15); put(spring(180, .7), 30.15, .020); [put(btn(), 30.3 + .11 * k, .035) for k in range(4)]
+for a in (30.0, 30.62): _raw(stretch(.58)[::-1], a, .030, .3); _raw(whoosh(.55), a, .020, .4); _raw(soft(), a + .50, .09 if a < 30.5 else .15); _raw(spring(180, .6), a + .52, .016)        # two steps, and they sit side by side
+for k in range(6): _raw(btn(), 31.50 + .11 * k, .045, -.2 + .1 * k)
+_raw(bird(3000), 34.25, .006, .4); _raw(bird(3300), 34.5, .005, -.4)
 put(crowd(1.7), 30.55, .020); put(bell(784), 30.62, .008); put(cloth(.3), 31.1, .010)
 put(field(3.3), 32.15, .018); [put(soft(), 32.37 + .072 * k, .022 - .0004 * k, pan=.6 * np.sin(k * 2.1)) for k in range(24)]                       # twenty-five chairs land
 put(stretch(2.0), 35.5, .018); put(field(3.4), 35.4, .020)
