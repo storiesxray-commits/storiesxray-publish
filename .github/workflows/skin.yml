@@ -25,7 +25,7 @@ jobs:
         with: { filter: "blob:none", sparse-checkout: "/engine/marble/\n/engine/skin/\n/videos/xr082-forever-tattoo/", sparse-checkout-cone-mode: false }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q numpy scipy opencv-python-headless mitsuba==3.10.0 pyoidn cffi pillow
+      - run: pip install -q numpy scipy opencv-python-headless mitsuba==3.10.0 pyoidn cffi pillow scikit-image
       - run: python engine/marble/get.py /tmp/ph
       - run: python videos/xr082-forever-tattoo/film.py world out --w "$W" --spp "$SPP" --part "$PART/$OF" --every "$EVERY" --range "$RANGE" && ls out | wc -l
       - uses: actions/upload-artifact@v4
