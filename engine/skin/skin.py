@@ -5,7 +5,7 @@ import os,sys,numpy as np,cv2
 from scipy.ndimage import gaussian_filter,map_coordinates,distance_transform_edt
 from scipy.spatial import cKDTree
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE+'/../marble'); import studio as Z
-mi=Z.mi;T=Z.T;ss=Z.ss; ARM=os.environ.get('XR_ARM','/home/claude/w81/arm.npz'); D=np.load(ARM); F=D['F']; U0,U1,VW=-.06,.34,.24; PX=10000   # texture window and pixels per metre
+mi=Z.mi;T=Z.T;ss=Z.ss; ARM=HERE+'/a/arm.npz'; D=np.load(ARM); F=D['F']; U0,U1,VW=-.06,.34,.24; PX=10000   # texture window and pixels per metre
 NX,NY=int((U1-U0)*PX),int(VW*PX)
 def frame_uv(P):
     x=P[:,0]; b=np.linspace(-.13,.30,30); c=[P[(x>a-.012)&(x<a+.012)] for a in b]; yc=np.array([(q[:,1].min()+q[:,1].max())/2 for q in c]); zc=np.array([(q[:,2].min()+q[:,2].max())/2 for q in c]); r=np.array([np.hypot(q[:,1]-q[:,1].mean(),q[:,2]-q[:,2].mean()).mean() for q in c]); k=lambda a:np.interp(x,b,gaussian_filter(a,1.5))
@@ -13,7 +13,9 @@ def frame_uv(P):
 def fract(n,m,seed,blur=0):
     r=np.random.default_rng(seed).random((m,max(2,int(m*n[1]/n[0])))).astype(np.float32); r=gaussian_filter(r,blur) if blur else r; return cv2.resize(r,(n[1],n[0]),interpolation=cv2.INTER_CUBIC)
 _c={}
-def relief(age):
+def relief(age): return _rel(age) if age in(0,1) else _rel(0)*(1-age)+_rel(1)*age
+def albedo(age): return _alb(age) if age in(0,1) else _alb(0)*(1-age)+_alb(1)*age
+def _rel(age):
     """micro height of skin (0..1 about .5): cells between fine furrows, longer creases with age, pores"""
     if ('h',age) in _c: return _c['h',age]
     S=(NY,NX); r=np.random.default_rng(4); out=0
@@ -21,20 +23,23 @@ def relief(age):
         n=int(NX*NY/(d*PX)**2); P=np.stack([r.random(n)*NX,r.random(n)*NY*(1.55 if d>.001 else 1.2)],1); t=cKDTree(P); yy,xx=np.mgrid[0:NY:2,0:NX:2]; q=np.stack([xx.ravel(),yy.ravel()*(1.55 if d>.001 else 1.2)],1).astype(np.float32); e,_=t.query(q,k=2,workers=-1); c=((e[:,1]-e[:,0])/(d*PX)).reshape(xx.shape).astype(np.float32); out=out+w*cv2.resize(1-np.exp(-(c/.16)**1.2),(NX,NY))
     f=fract(S,90,5); cr=np.abs(fract((NY,NX),70,6)-.5)*2; out=out*(.75+.5*f)-.35*age*np.exp(-(cr/.05)**1.2)
     if age>0:
-        g=cv2.resize(gaussian_filter(r.random((700,60)).astype(np.float32),(1.2,2.)),(NX,NY),interpolation=cv2.INTER_CUBIC); g=(g-g.mean())/g.std(); out=out+age*.30*np.clip(g,-2,2)
+        yy,xx=np.mgrid[0:NY:3,0:NX:3].astype(np.float32); g=0             # crepe: fine folds across the arm, in two slanted families, bent by the skin
+        wb=(fract(yy.shape,24,31)-.5)*150
+        for an,w0,sd in((78,.0013,32),(112,.0017,33),(95,.0030,34)): u=(xx*np.sin(np.radians(an))+yy*np.cos(np.radians(an))+wb)/(w0*PX); n_=map_coordinates(gaussian_filter(np.random.default_rng(sd).random((int(NX/40)+80,3200)).astype(np.float32),(3.,.7)),[((yy*.9+xx*.1)/60)%(NX/40),(u*2)%3199],order=1); n_=(n_-n_.mean())/n_.std(); g=g+np.clip(n_,-2.2,1.2)*(.55+w0*120)
+        out=out+age*.24*cv2.resize(g,(NX,NY),interpolation=cv2.INTER_CUBIC)
     _c['h',age]=gaussian_filter(out.astype(np.float32),1.); return _c['h',age]
-def albedo(age):
+def _alb(age):
     if ('a',age) in _c: return _c['a',age]
-    S=(NY,NX); lo=fract(S,9,1)-.5; mid=fract(S,34,2)-.5; hi=fract(S,230,3)-.5; y=np.float32([.735,.505,.395]); o=np.float32([.70,.475,.37]); c=(y*(1-age)+o*age)[None,None]*np.ones((NY,NX,1),np.float32)
+    S=(NY,NX); lo=fract(S,9,1)-.5; mid=fract(S,34,2)-.5; hi=fract(S,230,3)-.5; y=np.float32([.735,.505,.395]); o=np.float32([.70,.46,.365]); c=(y*(1-age)+o*age)[None,None]*np.ones((NY,NX,1),np.float32)
     c=c*(1+(lo*.10+mid*.09)[...,None]*np.float32([.55,1.,1.05])); red=np.clip(mid+.35*hi,0,1)*.28*(1+.5*age); c=c*(1-red[...,None]*np.float32([.12,.55,.52]))
-    h=relief(age); c=c*(.90+.12*np.clip(h,0,1.1))[...,None]; r=np.random.default_rng(8); m=np.zeros((NY//2,NX//2),np.float32)
-    for k in range(int(60+260*age)): a=r.random()**3; cv2.circle(m,(int(r.random()*NX/2),int(r.random()*NY/2)),int(2+(5+16*age)*a),float(.25+.5*r.random()),-1,cv2.LINE_AA)
+    h=_rel(age); c=c*(.955+.05*np.clip(h,0,1.1))[...,None]; r=np.random.default_rng(8); m=np.zeros((NY//2,NX//2),np.float32)
+    for k in range(int(60+520*age)): a=r.random()**3.4; cv2.ellipse(m,(int(r.random()*NX/2),int(r.random()*NY/2)),(int(2+(5+24*age)*a),int(2+(4+17*age)*a)),float(r.random()*180),0,360,float(.15+.50*r.random()**1.3),-1,cv2.LINE_AA)
     m=cv2.resize(gaussian_filter(m,1.6),(NX,NY)); m=m*(.7+.6*(hi+.5)); c=c*(1-m[...,None]*np.float32([.30,.48,.60]))
     v=np.zeros((NY//4,NX//4),np.float32)                             # veins
     for k in range(7):
         x=np.linspace(0,NX/4,60); yv=NY/8+(k-3)*.019*PX/4+np.cumsum(r.normal(size=60))*3.2+20*np.sin(x/180+k*2); cv2.polylines(v,[np.int32(np.stack([x,gaussian_filter(yv,2)],1))],False,float(.5+.5*r.random()),int(6+5*r.random()),cv2.LINE_AA)
-    v=cv2.resize(gaussian_filter(v,4.),(NX,NY))*(.16+.16*age); _c['v',age]=v; c=c*(1-v[...,None]*np.float32([.95,.42,.25])); _c['a',age]=np.clip(c,0,1); return _c['a',age]
-FONT=os.environ.get('XR_FONT','')
+    v=cv2.resize(gaussian_filter(v,4.),(NX,NY))*(.13+.13*age); _c['v',age]=v; c=c*(1-v[...,None]*np.float32([.95,.42,.25])); _c['a',age]=np.clip(c,0,1); return _c['a',age]
+FONT=HERE+'/a/Rye-Regular.ttf'
 def design(word='FOREVER',S=2400,span=.088):
     """classic heart and banner. returns (line, red, gold) coverage maps, S px wide = span metres"""
     from PIL import Image,ImageDraw,ImageFont
@@ -53,12 +58,12 @@ def design(word='FOREVER',S=2400,span=.088):
 def tattoo(c,M,at=(.125,.0),span=.088,rot=90.,amt=1.,age=0.):
     """ink the skin map c with design M, centre at (u,v) metres"""
     S=M['line'].shape[0]; x0=(at[0]-U0)*PX; y0=(at[1]+VW/2)*PX; A=cv2.getRotationMatrix2D((S/2,S/2),rot,span*PX/S); A[:,2]+=[x0-S/2,y0-S/2]; w=lambda m,b:gaussian_filter(cv2.warpAffine(m,A,(NX,NY),flags=cv2.INTER_AREA),b+3*age)
-    gr=.90+.16*relief(round(age))-.02; l=np.clip(w(M['line'],1.3)*gr*amt,0,1); r=np.clip(w(M['red'],1.6)*gr*amt*.92,0,1); s=np.clip(w(M['shade'],1.1)*.85*amt,0,1); b=np.clip(w(M['ban'],1.6)*amt*.35,0,1); hal=w(M['line'],11.)*.20*amt
+    gr=.90+.16*relief(age)-.02; l=np.clip(w(M['line'],1.3)*gr*amt,0,1); r=np.clip(w(M['red'],1.6)*gr*amt*.92,0,1); s=np.clip(w(M['shade'],1.1)*.85*amt,0,1); b=np.clip(w(M['ban'],1.6)*amt*.35,0,1); hal=w(M['line'],11.)*.20*amt
     ink=lambda c,m,k:c*(1-m[...,None])+c*np.float32(k)*m[...,None]; c=ink(c,b,(1.10,1.16,1.10)); c=ink(c,r,(.80,.10,.12)); c=ink(c,s,(.16,.07,.09)); c=ink(c,hal,(.55,.70,.85)); return ink(c,l,(.045,.060,.085))
 def save(n,a,g=True): p=f'{Z.TMP}/{n}_{os.getpid()}.png'; a=np.clip(a,0,1); a=np.where(a<=.0031308,a*12.92,1.055*a**(1/2.4)-.055) if g else a; cv2.imwrite(p,np.uint8(a[...,::-1]*255+.5) if a.ndim==3 else np.uint16(a*65535)); return p
 def arm(o,c,age=0.,name='arm',pos=None):
     P=D['young']*(1-age)+D['old']*age if pos is None else pos; uv=frame_uv(D['young']); q=np.stack([(uv[:,0]-U0)/(U1-U0),1-(uv[:,1]+VW/2)/VW],1); bt=lambda p,raw=False:{'type':'bitmap','filename':p,'raw':raw,'wrap_mode':'mirror'}
-    h=relief(round(age)); hp=save('h',np.clip(h*.6+.2,0,1),False); b={'type':'principled','base_color':bt(save('c',c)),'roughness':.43,'specular':.45,'flatness':0.,'sheen':.25,'sheen_tint':.6}; b=mi.load_dict({'type':'twosided','b':{'type':'bumpmap','t':bt(hp,True),'scale':.0009,'b':b}}); o[name]=Z.shape(name,P,F,q,b); return P,uv
+    h=relief(age); hp=save('h',np.clip(h*.6+.2,0,1),False); b={'type':'principled','base_color':bt(save('c',c)),'roughness':.43,'specular':.45,'flatness':0.,'sheen':.25,'sheen_tint':.6}; b=mi.load_dict({'type':'twosided','b':{'type':'bumpmap','t':bt(hp,True),'scale':.00042*(1+2.6*age),'b':b}}); o[name]=Z.shape(name,P,F,q,b); return P,uv
 def hair(o,P,uv,n=1500,seed=2,grey=0.,keep=None):
     """fine hair lying along the arm"""
     r=np.random.default_rng(seed); N=Z.normals(P,F); ok=np.where((P[:,0]>-.03)&(P[:,0]<.27)&(N[:,2]>-.2)&(r.random(len(P))<.9*np.clip(.35+np.abs(uv[:,1])/.035,0,1)))[0]; I=r.choice(ok,n); L=[]
@@ -71,7 +76,7 @@ def lights(o,k=1.,warm=(1.,.90,.78)):
     def q(n,at,to,s,c,e): o[n]=mi.load_dict({'type':'rectangle','to_world':T().look_at(list(at),list(to),[0,0,1]).scale([s[0],s[1],1]),'emitter':{'type':'area','radiance':{'type':'rgb','value':[float(a*e) for a in c]}}})
     q('key',(.02,-.42,.34),(.13,0,.03),(.10,.16),warm,26*k); q('fill',(.45,.38,.42),(.13,0,0),(.22,.22),(.55,.72,1.),1.5*k); q('rim',(.10,.34,.05),(.13,0,.03),(.20,.03),(.60,.80,1.),9*k)
 def render(o,cam,fov,W,H,spp=12,env=('artist_workshop',.25,0.),up=(1,0,0),lens=0.,focus=.3,seed=0,depth=6,guides=False):
-    a,t=cam; d={'type':'scene','integrator':{'type':'aov','aovs':'al:albedo,nn:sh_normal','img':{'type':'path','max_depth':depth}},'env':Z.memo(('env',)+tuple(env[1:]),lambda:mi.load_dict({'type':'envmap','filename':f'{Z.PH}/{env[0]}_4k.hdr','scale':float(env[1]),'to_world':T().rotate([0,0,1],env[2]).rotate([1,0,0],90)})),**o}
+    a,t=cam; d={'type':'scene','integrator':{'type':'aov','aovs':'al:albedo,nn:sh_normal,uu:uv','img':{'type':'path','max_depth':depth}},'env':Z.memo(('env',)+tuple(env[1:]),lambda:mi.load_dict({'type':'envmap','filename':f'{Z.PH}/{env[0]}_4k.hdr','scale':float(env[1]),'to_world':T().rotate([0,0,1],env[2]).rotate([1,0,0],90)})),**o}
     d['sensor']={'type':'thinlens' if lens else 'perspective','fov':float(fov),'fov_axis':'y','near_clip':.004,'far_clip':60,'to_world':T().look_at([float(x) for x in a],[float(x) for x in t],list(up)),'film':{'type':'hdrfilm','width':W,'height':H,'rfilter':{'type':'box'},'pixel_format':'rgb'},'sampler':{'type':'independent','sample_count':spp},**({'aperture_radius':float(lens),'focus_distance':float(focus)} if lens else {})}
     a=np.nan_to_num(np.array(mi.render(mi.load_dict(d),spp=spp,seed=seed)).astype(np.float32)); c=np.ascontiguousarray(np.minimum(a[...,:3],25)); c=np.nan_to_num(Z.denoise(c,np.ascontiguousarray(a[...,3:6]),np.ascontiguousarray(a[...,6:9]))); return (c,a) if guides else c
 _g=[gaussian_filter(np.random.default_rng(50+k).random((40,40,40)).astype(np.float32),1.2,mode='wrap') for k in range(3)]; _g=[(g-g.mean())/g.std() for g in _g]

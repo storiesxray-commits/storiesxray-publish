@@ -16,7 +16,7 @@ def tgt(n,w):
         if len(p)==4 and p[0][0]!='#': D[int(p[0])]=[float(x) for x in p[1:]]
     return D*w
 Y=V+tgt('universal-male-young-averagemuscle-averageweight',1)+tgt('caucasian-male-young',1); O=V+tgt('universal-male-old-averagemuscle-averageweight',.85)+tgt('universal-male-old-minmuscle-averageweight',.15)+tgt('caucasian-male-old',1)
-keep=(V[F][:,:,0]>2.35).all(1)&(V[F][:,:,1]>0).all(1); F=F[keep]; ix=np.unique(F); mp=-np.ones(len(V),int); mp[ix]=np.arange(len(ix)); F=mp[F]; S=[Y[ix],O[ix]]
+keep=(V[F][:,:,0]>2.05).all(1)&(V[F][:,:,1]>0).all(1); F=F[keep]; ix=np.unique(F); mp=-np.ones(len(V),int); mp[ix]=np.arange(len(ix)); F=mp[F]; S=[Y[ix],O[ix]]
 def cc(Vs,F):                                                         # Catmull-Clark on quads
     n=len(Vs[0]); E=np.sort(np.stack([F,np.roll(F,-1,1)],2).reshape(-1,2),1); U,inv,cnt=np.unique(E,axis=0,return_inverse=True,return_counts=True); inv=inv.reshape(-1); m=len(F); fe=inv.reshape(m,4); out=[]
     for V in Vs:
