@@ -43,7 +43,8 @@
         look: { line: "rise", key: "pop", key2: "settle", big: "grow", num: "count", exit: "fade" } });
       X.life((t) => {
         const sh = (a, b) => X.sm ? Math.min(1, Math.max(0, (t - a) / .35)) * Math.min(1, Math.max(0, (b - t) / .35)) : 0;
-        $("headg").style.opacity = Math.max(t < 8.6 ? Math.min(1, Math.max(0, (8.6 - t) / .2)) : 0, t >= 14.12 && t < 19.9 ? .7 : 0, t >= 31.15 && t < 39.48 ? 1 : 0, t >= 39.48 && t < 46.05 ? .7 : 0, t >= 54.8 ? 1 : 0);
+const u = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, G = (a, b, v, i, o) => v * u((t - a + i) / (i || 1e-3)) * (o ? u((b - t) / o) : t < b - .004 ? 1 : 0);
+        $("headg").style.opacity = Math.max(t < 8.617 ? 1 : 0, G(14.117, 19.95, .7, 0, 0), G(31.75, 39.483, 1, .75, 0), t >= 39.48 && t < 46.05 ? .7 : 0, t >= 54.8 ? 1 : 0);
         S.forEach(([id, a, b]) => { $("c" + id).style.opacity = t >= a - .001 && t < b ? 1 : 0; });
       });
       const tl = gsap.timeline({ paused: true }), clock = { t: 0 }, gr = { k: 0 };

@@ -29,6 +29,7 @@ def relief(o,e,A_=None,step=.003,key='B',fillet=False):                 # the sc
     A_=A_ if A_ is not None else T().translate([0,0,Z.ST]); on=e>-.53; f=on and fillet; Z.block(o,key,0,float(e-.045) if f else -.5,.45 if f else 0.,(1.,1.),step=step,A_=A_)
     if on: Z.figure(o,key+'her','her_cut',A_.translate([0,float(-(Z.BD/2-.02)-e),0]),b=Z.marble('skin'))
 SEQ=[8,9,11,10,1,6,12,0,4,5,2,3,7]; FT={8:15.60,9:15.72,1:17.06,11:17.12,10:17.16}; [FT.setdefault(i,18.60+.035*k) for k,i in enumerate([0,6,12,4,5,2,3,7])]; _r=np.random.default_rng(6); VEL={i:((.35+.5*_r.random()+(.25 if i<4 else 0),-.55*_r.random()-.15,.05),(_r.normal()*3,_r.normal()*4,_r.normal()*3)) for i in range(NP)}
+FQ={i:3.92+.075*k for k,i in enumerate(SEQ)}                            # on the word MISTAKE she breaks in one go
 MK=lambda v:Z.memo(('b','mark',round(v,3)),lambda:Z.mi.load_dict({'type':'twosided','b':{'type':'diffuse','reflectance':{'type':'rgb','value':float(v)}}}))
 def other(o,t,state,rot=0.,mark=False):
     """state 'fall' on the film clock, 'broken' = after the fall, 'heal' = the pieces come back; rot turns everything about the stand"""
@@ -36,7 +37,8 @@ def other(o,t,state,rot=0.,mark=False):
     Z.figure(o,'ob','other_body',RT.translate([float(x) for x in O]),b=MK(.02) if mark else None); s=(.50,.55,1.); Z.stand(o,'s2',RT.translate([float(O[0]),float(O[1]),float(O[2])-Z.ST]).scale(list(s)))
     for i in range(NP):
         L=fall(i,FT[i],*VEL[i]); end=L[-1]
-        if state=='fall':
+        if state=='quick': p,a=L[min(int((t-FQ[i])*240),len(L)-1)] if t>=FQ[i] else (PC[i]+O+np.array([.003*bump(3.95,.12,t)*np.sin(t*70),0,0]),np.zeros(3))
+        elif state=='fall':
             if t<FT[i]: g=ss(15.50,15.62,t)*.008+ss(16.98,17.10,t)*.006+ss(17.85,17.95,t)*.004+ss(18.45,18.6,t)*.008; d=PC[i]-PC.mean(0); p=PC[i]+O+d/np.linalg.norm(d)*g+np.array([(.004*ss(18.35,18.6,t)+.0025*(bump(15.58,.10,t)+bump(17.05,.10,t)+bump(17.92,.08,t)))*np.sin(t*70),0,0]); a=np.zeros(3)
             else: p,a=L[min(int((t-FT[i])*240),len(L)-1)]
         elif state=='broken': p,a=end
@@ -66,17 +68,17 @@ def shot(t):
         o=room(.92); a0=((-.22,-4.05,1.58),(-.02,0,1.37)); a1=((-.10,-3.55,1.60),(0,0,1.40))
         if n=='end': z=se(54.8,58.6,t); a=(mx((-.02,-3.25,1.64),a0[0],z),mx((.02,0,1.45),a0[1],z)); d.update(scan=mx(2.36,.55,se(55.0,57.35,t)),xray=1.); Z.block(o,'B',0,-.5,0.,step=.004); d.update(o=o,cam=a,fov=36.)
         else:
-            k=se(2.55,4.35,t); z=ss(0,2.3,t); a=(mx(mx(a0[0],a1[0],z),(.80,-5.75,1.70),k),mx(mx(a0[1],a1[1],z),(.60,0,1.26),k)); bk=ss(2.12,3.55,t); other(o,t,'broken',-50.)
-            relief(o,float(mx(-.24,.140,bk)) if bk>1e-4 else -.56,step=.004); d.update(o=o,cam=a,fov=float(mx(36.,43.,k)))
+            k=se(2.05,3.85,t); z=ss(0,2.3,t); a=(mx(mx(a0[0],a1[0],z),(1.02,-5.9,1.62),k),mx(mx(a0[1],a1[1],z),(.92,0,1.20),k)); bk=ss(.95,2.55,t); other(o,t,'quick',-30.)
+            relief(o,float(mx(-.24,.140,bk)) if bk>1e-4 else -.56,step=.004); d.update(o=o,cam=a,fov=float(mx(36.,45.,k)))
             if t<2.27: d.update(xray=1.,scan=mx(.50,2.36,cl(t/2.08)**1.25),below=0)
     elif n=='why':
         sh=.004*np.sin(t*75)*(bump(6.6,.15,t)+bump(7.05,.15,t)+bump(7.6,.18,t)); o=room(); o['ch']=dict(o['ch'],to_world=T().translate([CH[0]+abs(sh),CH[1],Z.ST+.012+2*abs(sh)]).rotate([0,0,1],float(np.degrees(CH[2])+sh*900)).scale(1.35)); e=.128-.022*ss(5.3,6.4,t)+.018*bump(6.62,.16,t)+.024*bump(7.05,.16,t)+.085*ss(7.2,8.1,t); relief(o,float(e+.012),step=.003,A_=T().translate([sh*.6,0,Z.ST+abs(sh)*.5]))
         k=ss(5.3,8.7,t); d.update(o=o,cam=(mx((.62,-4.0,1.40),(.20,-2.75,1.66),k),mx((.05,0,1.34),(.05,0,1.62),k)),fov=42.)
     elif n in('hall','ask','count'):
-        NARROW[0]=int(n!='hall'); o={}; L=[]; W=np.array([1.,.86,.66]); C=np.array([.72,.86,1.]); q=(-.5,0.,(1.,0.))
+        NARROW[0]=int(n!='hall'); o={}; L=[]; W=np.array([1.,.86,.66]); C=np.array([.72,.86,1.]); W,C=(np.array([1.,.94,.85]),np.array([.97,.97,1.])) if n=='hall' else (W,C); q=(-.5,0.,(1.,0.))
         if n=='hall':
             for a,b in HB+HS: x,y=XY(a,b); on=max(.10,ss(0,.28,t-(8.42+.20*b+.05*abs(a-5.5)))); two=ss(12.55,12.95,t); w=0; S=(a,b)in HS; near=0; c=W*on*(0 if a in(4,5,6,7) and b>4 else 1)*(1-two)*.9+two*W*.02; L.append((x,y,1.12,c))
-            k=se(10.05,12.75,t)*.97+.02*ss(8.6,10.1,t)+.01*ss(12.6,14.1,t); cam=(mx((2.35,-7.0,1.72),(2.10,11.0,1.72),k),mx((2.35,4.5,1.42),(2.10,16.1,1.34),k)); fov=mx(56,58,k); L+=[(1.42,16.1,1.0,C*1.25*max(two,.5*ss(0,.3,t-10.))),(3.10,16.1,.95,W*1.35*max(two,.5*ss(0,.3,t-10.)))]
+            k=se(8.75,12.95,t)*.99+.01*ss(12.8,14.1,t); cam=(mx((2.35,-7.0,1.72),(2.10,11.0,1.72),k),mx((2.35,4.5,1.42),(2.10,16.1,1.34),k)); fov=mx(56,58,k); L+=[(1.42,16.1,1.0,C*1.25*max(two,.5*ss(0,.3,t-10.))),(3.10,16.1,.95,W*1.35*max(two,.5*ss(0,.3,t-10.)))]
             A=T().translate([1.42,16.1,Z.ST]); relief(o,float(mx(-.56,.14,se(12.2,13.25,t))),key='K',A_=A,step=.005); Z.stand(o,'Ks',T().translate([1.42,16.1,0])); M=T().translate([3.10,16.1,Z.ST]).rotate([0,0,1],-35); Z.figure(o,'Ko','other_body',M); Z.stand(o,'Kt',T().translate([3.10,16.1,0]).scale([.5,.55,1]))
         elif n=='ask':
             L=[(x,y,1.15,C*.10) for x,y in(XY(a,b) for a,b in HB+HS)]; f=ss(26.0,26.15,t); L.append((XY(4,0)[0],0,1.15,W*1.3*(1-f)))
