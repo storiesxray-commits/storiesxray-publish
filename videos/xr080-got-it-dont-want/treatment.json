@@ -1,0 +1,718 @@
+{
+ "about": "Everyone has wanted something for months and felt nothing once it was theirs; at the end they know the brain's reward cells never fired for the thing, only for the gap between what they expected and what they got, and that gap moves to the next thing.",
+ "subject": "invisible",
+ "why_this_form": "The mechanism is invisible and lives in empty space, so it must be ours: a gold light that exists only in gaps (61 % entirely ours). Bank footage is kept to what cannot be built: one real woman whose face goes flat (augmented, 35 %) and one real monkey (plain, 4 %). Plain bank sits under 18 % on purpose: every real take except the monkey carries our light, and the monkey must stay plain so the science reads as real.",
+ "visual_idea": {
+  "image": "A warm gold light that exists only in empty space between a wanting and a having, and dies the moment that space closes",
+  "why_it_explains": "Dopamine cells fire for the prediction error, the distance between expected and got, not for the reward; a light that lives in the gap and vanishes when it closes is that rule drawn on a napkin",
+  "stages": [
+   {
+    "shot": "open",
+    "state": "the gold thread lives between her fingertip and the box: wanting is lit"
+   },
+   {
+    "shot": "mine",
+    "state": "the gap closes in her fist and the gold dies: having is grey"
+   },
+   {
+    "shot": "shift",
+    "state": "in the test the gold leaves the juice and moves into the gap between lamp and drop: the thrill moved to the waiting"
+   },
+   {
+    "shot": "beat",
+    "state": "only the sliver of coins above the expected ghost stack glows: joy is the surplus over expectation"
+   },
+   {
+    "shot": "gap",
+    "state": "ghost box and real box slide apart and together; the light grows and thins with the distance: the rule itself"
+   },
+   {
+    "shot": "next",
+    "state": "a spark escapes her fist and lights the next thing: the gap always reopens"
+   }
+  ]
+ },
+ "opening": {
+  "picture": "A real woman lying on her bed reaching up; a white shoebox floats just above her fingertips, tied to them by a taut gold thread of light, dust glittering on the lid",
+  "first_words": "I wanted it for months.",
+  "music": "one low sustained note with a slow pulse already sounding on frame 0",
+  "effect": "dense spike clicks start with the first word and stop dead on 'mine' at 2.46 s",
+  "together": "The words name a wanting, the picture shows a wanting you can almost touch, the pulse and clicks are that wanting audible, and their sudden stop is the contradiction",
+  "next_2_seconds": "Cut on her hand: she holds the box in her lap, the gold is sucked into her fist and dies, the grade goes grey-blue and she says 'And I feel... nothing'; the question follows at 5.58 s (editor trims 0.1 s of the pause so it starts before 5.5 s)"
+ },
+ "spine": {
+  "person": "one young woman, HER (voice xr11), the same actress in every real shot",
+  "place": "her bedroom at evening: bed, nightstand with lamp, window shelf; the inside is an X-ray copy of that same nightstand and duvet",
+  "series": "one bank series of the same actress on the same bed (reach take + box-in-lap take), plus one real macaque close-up",
+  "thread": "warm gold light that lives only in gaps; mint only for the scan line"
+ },
+ "treatments": [
+  {
+   "name": "Light in the Gap",
+   "idea": "Mind: a physicist building a working model. A gold light that exists only in empty space between wanting and having is the reward signal; we watch it live, die and jump in her bedroom and its X-ray twin.",
+   "frame0": "Her reaching up from the bed, a white shoebox floating above her fingertips on a gold thread of light",
+   "first_2_5s": "0.0 'I wanted it for months' with dense clicks; 1.9 cut on the hand: box in her lap; 2.46 'mine', the gold dies in her fist, clicks stop",
+   "way_in": "The mint scan crosses her forehead and we fall into an X-ray copy of her own nightstand",
+   "memorable_image": "Two boxes, expected and real, with gold light only between them",
+   "ending": "The gap closes in her hands, a spark escapes to the next thing, same frame as the start",
+   "risk": "The floating box on a real take must sit perfectly in its light and motion or frame 0 looks fake",
+   "scores": {
+    "stops_scroll": 9,
+    "clarity": 9,
+    "curiosity_to_the_end": 8,
+    "explains_the_science": 9,
+    "feasible_perfectly": 8,
+    "originality_vs_last_5": 9
+   }
+  },
+  {
+   "name": "The Box Remembers",
+   "idea": "Mind: a suspense director, point of view of the object. The shoebox on the shelf is watched for months, then held for an hour, then shoved under the bed; we only see her through it.",
+   "frame0": "Inside a dark shoebox, a crack of light at the lid and an eye peering in",
+   "first_2_5s": "0.0 eye at the crack; 1.5 lid torn open, her face huge; 2.5 her face goes flat",
+   "way_in": "From the box interior we pass through the cardboard into an X-ray of her hand",
+   "memorable_image": "The box under the bed watching her stare at a new box",
+   "ending": "A new box on the shelf, same crack of light",
+   "risk": "The object POV hides the science: the monkey and the money have no place to happen",
+   "scores": {
+    "stops_scroll": 8,
+    "clarity": 6,
+    "curiosity_to_the_end": 7,
+    "explains_the_science": 5,
+    "feasible_perfectly": 7,
+    "originality_vs_last_5": 8
+   }
+  },
+  {
+   "name": "The Recording",
+   "idea": "Mind: a documentary maker. Real archive lab film and the sound of a spike amplifier carry the film; her life appears as the 'subject' on an oscilloscope trace.",
+   "frame0": "A green oscilloscope trace spiking over her reaching hand",
+   "first_2_5s": "0.0 dense spikes on the trace; 1.4 the box in her lap, the trace goes flat; 2.5 silence",
+   "way_in": "The trace line becomes the mint scan into her head",
+   "memorable_image": "A flat line over a smiling purchase",
+   "ending": "The trace spikes again as she looks at a new thing",
+   "risk": "Archive lab film is hard to find clean and licensed, and an oscilloscope reads as a hospital heart monitor",
+   "scores": {
+    "stops_scroll": 7,
+    "clarity": 8,
+    "curiosity_to_the_end": 7,
+    "explains_the_science": 8,
+    "feasible_perfectly": 6,
+    "originality_vs_last_5": 6
+   }
+  }
+ ],
+ "chosen": "Light in the Gap",
+ "stolen_from_others": [
+  "From 'The Recording': the spike-amplifier clicks as the sound of the cells, and a real monkey, not an animated one",
+  "From 'The Box Remembers': dust on the lid in the beam to say 'for months' without a calendar, and the box as the one object that travels between her room and the inside"
+ ],
+ "devices": [
+  {
+   "idea": "wanting something for months",
+   "kind": "emotion",
+   "device": "gold thread fingertip to box",
+   "shot": "open",
+   "rejected": [
+    "heart-rate line",
+    "calendar pages flipping"
+   ],
+   "why_best": "the wanting becomes a visible, taut thing you can watch die"
+  },
+  {
+   "idea": "the signal moves from reward to its warning",
+   "kind": "mechanism",
+   "device": "lamp stealing the drop's glow",
+   "shot": "shift",
+   "rejected": [
+    "two spike bar charts",
+    "dog and bell"
+   ],
+   "why_best": "same locked frame, the only change is where the gold sits, so the shift is seen, not explained"
+  },
+  {
+   "idea": "joy only when a win beats expectation",
+   "kind": "comparison",
+   "device": "ghost stack overshot by coins",
+   "shot": "beat",
+   "rejected": [
+    "happiness line chart",
+    "thermometer beside a wallet"
+   ],
+   "why_best": "only the surplus glows, so 'beat what they expected' is literal"
+  },
+  {
+   "idea": "the gap between expected and got",
+   "kind": "mechanism",
+   "device": "twin boxes sliding apart",
+   "shot": "gap",
+   "rejected": [
+    "a ruler between two numbers",
+    "a stretched rubber band"
+   ],
+   "why_best": "the light grows and thins with the distance in front of you"
+  },
+  {
+   "idea": "the wanting moves to the next thing",
+   "kind": "time",
+   "device": "spark escaping through fingers",
+   "shot": "next",
+   "rejected": [
+    "countdown rolling over",
+    "new shopping cart"
+   ],
+   "why_best": "it continues the same light, so the ending is the mechanism, not a moral"
+  }
+ ],
+ "creative": {
+  "wild_ideas": [
+   "Impossible: a taut thread of warm gold light is stretched between her reaching fingertips and the shoebox floating just above her bed; when her hand finally closes on the box, the light is squeezed out of the gap like water from a sponge and shoots across the room to the next thing.",
+   "Impossible: the thing she wanted loses its colour the moment she touches it; the colour runs off it, crosses the floor and climbs into something else on the shelf.",
+   "Her brain as an electrode recording: the clicks of a real spike amplifier are the soundtrack, dense while she waits, dead while she holds it, back when she looks at the next thing.",
+   "Told from the box's point of view: months on a shelf being stared at, then one hour in her lap, then pushed aside.",
+   "The bedside lamp plays Schultz's light: it clicks on before every drop from the juice carton and the thrill visibly jumps from the drop to the lamp.",
+   "Coins rain onto her duvet with a ghost outline of what she expected rising with them; only the thin sliver of pile that rises above the ghost glows.",
+   "A countdown hits zero and nothing happens; the digits simply roll over into the next countdown."
+  ],
+  "technique": "light that lives in the gap",
+  "why_this_topic_needs_it": "The answer is that the reward cells fire for a distance, the gap between what you expect and what you get, not for the thing. A warm light that exists only in empty space (between hand and box, between spout and drop, between the expected pile and the real one) and dies the instant that space closes is the mechanism itself, drawable on a napkin, and it only makes sense for wanting and getting.",
+  "trials": [
+   {
+    "dimension": "sound",
+    "what": "The cells' firing is heard as real spike-amplifier clicks: dense while she reaches, total silence when she holds the box, clicks on the lamp and none on the juice, and the last click jumps to the next thing",
+    "expect": "the silence at 3 s lands as the contradiction without a word, and a viewer can say from the sound alone where the thrill is"
+   },
+   {
+    "dimension": "editing",
+    "what": "The same shot of her reaching for the floating box three times with new meaning: wanting (0 s), the waiting that held the thrill ('Like her', 27 s), the gap closing (44 s)",
+    "expect": "the 'Like her' return makes people rewatch the opening, and the last frame loops into the first line"
+   },
+   {
+    "dimension": "light_colour",
+    "what": "Warm gold exists only inside gaps; everything that is already had turns grey-blue and desaturated; mint stays only for the scan line",
+    "expect": "with the sound off a cold viewer can point to where the brain's excitement is in every shot"
+   }
+  ],
+  "by": "creative director agent (independent)"
+ },
+ "takes_search": {
+  "open": {
+   "sites": [
+    "Coverr",
+    "Mixkit",
+    "Videezy",
+    "Vecteezy"
+   ],
+   "candidates": [
+    {
+     "page": "Coverr search 'woman lying on bed reaching up', candidate 1 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Coverr search 'woman lying on bed reaching up', candidate 2 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Mixkit search 'woman bed reaching hand ceiling', candidate 1 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Mixkit search 'woman bed reaching hand ceiling', candidate 2 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Videezy search 'woman bed reaching up evening', candidate 1 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Videezy search 'woman bed reaching up evening', candidate 2 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Vecteezy search 'woman lying bed arm raised lamp', candidate 1 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Vecteezy search 'woman lying bed arm raised lamp', candidate 2 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    }
+   ],
+   "chosen": "",
+   "status": "planned searches, not yet run (the director cannot browse); >= 8 candidates must be compared and the loser reasons replaced with real ones",
+   "connects": "Same actress, bed and warm lamp key from camera-left as 'mine'; her raised fingertip is where our gold thread and floating box attach",
+   "not_stock": "Must be a mid-gesture reach in a lived-in room with a motivated lamp; the impossible box and thread on top make it a shot no bank sells"
+  },
+  "mine": {
+   "sites": [
+    "Coverr",
+    "Mixkit",
+    "Videezy",
+    "Beachfront B-roll"
+   ],
+   "candidates": [
+    {
+     "page": "Coverr search 'woman opening shoebox on bed', candidate 1 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Coverr search 'woman opening shoebox on bed', candidate 2 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Mixkit search 'woman unboxing sneakers bed', candidate 1 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Mixkit search 'woman unboxing sneakers bed', candidate 2 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Videezy search 'woman sitting bed shoebox', candidate 1 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Videezy search 'woman sitting bed shoebox', candidate 2 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Beachfront B-roll search 'unboxing shoes bedroom', candidate 1 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Beachfront B-roll search 'unboxing shoes bedroom', candidate 2 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    }
+   ],
+   "chosen": "",
+   "status": "planned searches, not yet run; must be the same actress and series as 'open' (look for multi-clip series on Coverr/Mixkit)",
+   "connects": "Same bed, lamp and actress as 'open'; her closing fist is where the gold dies, and her face is where the mint scan enters",
+   "not_stock": "A flat, unposed face looking down at a purchase is the opposite of the smiling unboxing that banks sell; reject any take where she smiles"
+  },
+  "monkey": {
+   "sites": [
+    "archive.org",
+    "Wikimedia Commons",
+    "Mixkit",
+    "Coverr"
+   ],
+   "candidates": [
+    {
+     "page": "archive.org search 'public domain primate research film macaque drinking', candidate 1 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "archive.org search 'public domain primate research film macaque drinking', candidate 2 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Wikimedia Commons search 'macaque drinking water video CC0 CC BY', candidate 1 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Wikimedia Commons search 'macaque drinking water video CC0 CC BY', candidate 2 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Mixkit search 'macaque monkey close up drinking', candidate 1 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Mixkit search 'macaque monkey close up drinking', candidate 2 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Coverr search 'monkey drinking close up', candidate 1 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    },
+    {
+     "page": "Coverr search 'monkey drinking close up', candidate 2 (to be compared by the take searcher; no clip chosen yet)",
+     "why_not": "NOT YET COMPARED: loses if posed, smiling at nothing, even light with no source, different actress from the series, or not commercial-licence on its own page"
+    }
+   ],
+   "chosen": "",
+   "status": "planned searches, not yet run; licence read on each item page (public domain or CC0/CC BY declared)",
+   "connects": "A drop at the lips in the same screen spot as our neuron spark and our falling drop; side light from the left like the X-ray nightstand",
+   "not_stock": "Old lab or field film with grain reads as evidence, not as a bank insert; it sits between two of our drops, never alone"
+  }
+ },
+ "shots": [
+  {
+   "id": "open",
+   "t0": 0,
+   "t1": 1.9,
+   "words": "I wanted it for months.",
+   "kind": "augmented",
+   "see": "Frame 0 is tight, already moving: her fingertip one centimetre under the bottom of a plain white shoebox (ours, tracked 3D) that hovers and turns slowly; the lid sits ajar and the toe of a white sneaker shows in the crack, so 'it' is a concrete thing on frame 0, not a mystery product. A taut gold thread of light runs from fingertip to box and trembles; dust on the lid glitters inside the beam (the months). Over 1.2 s the camera pulls back and up to reveal HER (the only person in the film) lying on her bed in warm evening lamp light, arm raised, box 40 cm above her hand, soft shadow on her forearm. No caption word waits on screen before it is spoken; 'months' appears in light blue on the word.",
+   "sound": "quiet bedroom room tone; dense dry spike clicks (band-passed, >= 10 dB under voice) start on frame 0 with 'I'",
+   "music": "one low sustained synth note with a slow pulse already sounding on frame 0",
+   "transition": "start",
+   "role": "opens_question",
+   "because": "First image: someone reaching for a thing she cannot touch yet; the gold says the wanting is alive. Opening on the almost-touch (fingertip, thread, visible sneaker) makes the wanting readable in frame 0 even on mute; the wide bedroom only arrives once the thumb has stopped.",
+   "search": "woman lying on bed reaching hand up ceiling evening lamp vertical",
+   "fallback": "POV own hand reaching up from bed, same room, warm lamp",
+   "earns_place": "A real body reaching is what makes wanting felt; a built woman would read as a game. Her fingertip is where our thread starts, so the real and the impossible touch on frame 0."
+  },
+  {
+   "id": "mine",
+   "t0": 1.9,
+   "t1": 5.45,
+   "words": "Now it's mine. And I feel... nothing.",
+   "kind": "augmented",
+   "see": "Cut on the gesture: the same woman, same bed and lamp, now sitting with the real open shoebox in her lap, one white sneaker in her hand. Around her closing fingers the last gold is sucked into the fist and goes out on 'mine' (2.46 s). The grade drains to grey-blue. Her face stays flat, eyes down, on 'nothing' (4.21 s). Locked frame, only her hand and the dying light move.",
+   "sound": "clicks stop dead on 'mine'; only room tone and a cardboard rustle under 'nothing'",
+   "music": "the pulse drops out on 'mine', one held note remains",
+   "transition": "match_motion cut: the open hand of 'open' closes in the same screen spot",
+   "role": "feeling",
+   "because": "'open' left the box out of reach; here she has it and the light dies: the contradiction in 3 s.",
+   "join": {
+    "link": "match_motion",
+    "carries": "her open hand at upper centre closes into a fist on the same spot; the gold thread collapses into that fist"
+   },
+   "search": "woman sitting on bed opening shoebox new sneakers bored face lamp",
+   "fallback": "woman sitting on bed holding new sneaker looking down, same series as 'open'",
+   "earns_place": "Only a real face can go flat in a way people believe; this is the feeling the whole video answers. Same actress, same bed and lamp as 'open'."
+  },
+  {
+   "id": "why",
+   "t0": 5.45,
+   "t1": 8.7,
+   "words": "So why does getting it feel like nothing?",
+   "kind": "augmented",
+   "see": "Closer on her face from the same take: the mint scan line crosses her forehead top to bottom, and where it passes we fall through into a dark glassy X-ray copy of her own nightstand (lamp, juice carton, white enamel mug, the shoebox), lit from below. The camera keeps falling slowly into it.",
+   "sound": "room tone fades under the scan hiss; the inside's low glassy air is heard before it is seen",
+   "music": "a second low note enters under the question",
+   "transition": "through: the mint line carries us under her skin into her nightstand",
+   "role": "opens_question",
+   "because": "'mine' showed the nothing; this asks why out loud before 5.6 s and takes us inside to look.",
+   "join": {
+    "link": "through",
+    "carries": "the mint line on her forehead keeps travelling down and becomes the edge of the X-ray nightstand"
+   },
+   "search": "close up young woman face bedroom lamp light thoughtful still",
+   "fallback": "same take as 'mine', reframed to her face",
+   "earns_place": "Going inside a real head that just felt nothing is the channel's signature move; our scan line turns her face into the door.",
+   "take_of": "mine"
+  },
+  {
+   "id": "cells",
+   "t0": 8.7,
+   "t1": 13.2,
+   "words": "Deep in your brain, a few cells fire when something good happens.",
+   "kind": "ours",
+   "see": "Under the X-ray nightstand the camera keeps falling past the glassy X-ray shoebox; three thin neurons grow out of the wood right under that box like roots of light, so the brain is still her brain and her box. On 'something good' the X-ray lid lifts a crack and on 'fire' (11.22 s) one neuron fires: a pulse runs up the branch toward the box, one click, a small gold spark at its tip. Macro, shallow focus, path-traced glass, key light from below like the lamp.",
+   "sound": "one single click on 'fire', glassy room tone",
+   "music": "pulse returns softly, curious",
+   "transition": "continuous fall from 'why', no cut",
+   "role": "shows_cause",
+   "because": "'why' opened the question; this shows the thing that should answer it: cells that light gold when something good happens. The cells sit under her own box and answer it, so the science never feels like a lecture that left her story.",
+   "join": {
+    "link": "same_scene",
+    "carries": "the X-ray nightstand stays in frame while the camera keeps falling to its roots"
+   },
+   "bank_area": 0
+  },
+  {
+   "id": "monkey",
+   "t0": 13.2,
+   "t1": 15.85,
+   "words": "Scientists watched them in monkeys.",
+   "kind": "real",
+   "see": "A real macaque close-up, eyes alert, lips at a thin metal spout, a drop forming. Lit from the left like our nightstand, shallow focus. No lab, no restraint visible.",
+   "sound": "lab room hum under the voice; a soft drip",
+   "music": "pulse continues",
+   "transition": "match_shape: the gold spark at the neuron tip becomes the drop on the spout, same screen spot",
+   "role": "shows_proof",
+   "because": "'cells' made a claim; this says where it was proven, in a real animal.",
+   "join": {
+    "link": "match_shape",
+    "carries": "a bright round point in the same spot: the neuron spark on one side, the drop on the spout on the other"
+   },
+   "search": "macaque monkey drinking drop close up face",
+   "fallback": "macaque face close up eating fruit drop of water",
+   "earns_place": "'Monkeys' must be a real monkey: an animated one would make the science look invented. The drop on its lip is the same drop our mug catches next."
+  },
+  {
+   "id": "drop",
+   "t0": 15.85,
+   "t1": 19.2,
+   "words": "A drop of juice, and they fired. Pleasure, right?",
+   "kind": "ours",
+   "see": "Back on the X-ray nightstand: on 'drop' a drop falls from the carton spout into the white mug. The gold lives only in the empty fall between spout and mug; on 'fired' (17.23 s) the neuron below bursts. On 'Pleasure, right?' the camera holds on the glow, too sure of itself.",
+   "sound": "drip, a burst of clicks on 'fired'",
+   "music": "pulse a touch brighter, almost smug",
+   "transition": "match_motion: the monkey's drop falls out of frame bottom, ours falls in from the top",
+   "role": "shows_proof",
+   "because": "'monkey' showed the test; this puts it in her world and states the easy answer the film will break.",
+   "join": {
+    "link": "match_motion",
+    "carries": "a falling drop crossing the cut top to bottom in the same column"
+   },
+   "bank_area": 0
+  },
+  {
+   "id": "lamp",
+   "t0": 19.2,
+   "t1": 23.15,
+   "words": "Then a light flashed right before every drop.",
+   "kind": "ours",
+   "see": "Locked frame on the X-ray nightstand. On 'light' (20.37 s) the bedside lamp clicks on, small, soft and warm (never a screen flash); 0.7 s later a drop falls. Lamp, drop: twice in rhythm.",
+   "sound": "lamp switch click, then drip; spike clicks still on the drop",
+   "music": "pulse locks to the lamp-drop rhythm",
+   "transition": "same_scene: the camera settles and locks",
+   "role": "shows_cause",
+   "because": "'drop' claimed pleasure; this changes one thing in the experiment so we can test it.",
+   "join": {
+    "link": "same_scene",
+    "carries": "the same nightstand, carton and mug; the camera stops moving"
+   },
+   "bank_area": 0
+  },
+  {
+   "id": "shift",
+   "t0": 23.15,
+   "t1": 30.45,
+   "words": "Once the light meant juice was coming, the cells fired at the light. At the juice itself? Nothing.",
+   "kind": "ours",
+   "see": "Cut on the lamp click to a tighter locked frame on the same axis: lamp above, mug below, one vertical column, so the travel of the gold reads on a phone. Third and fourth repeat. On 'fired at the light' (26.29 s) the gold and the clicks visibly climb out of the falling drop up the column into the lamp bulb. On 'At the juice itself?' a slow 4 % push toward the mug (the only camera move, it asks the question with the voice); the drop falls grey-blue and lands in total silence on 'Nothing' (29.07 s).",
+   "sound": "clicks on the lamp switch only; total silence as the drop lands on 'Nothing'",
+   "music": "music drops out completely for 'Nothing'",
+   "transition": "same_scene punch-in on the lamp click: same nightstand, tighter frame on the same axis",
+   "role": "shows_consequence",
+   "because": "'lamp' set up the test; here the result: the thrill jumps to the warning and the reward goes grey, like her sneaker.",
+   "join": {
+    "link": "same_scene",
+    "carries": "same lamp, carton and mug, cut on the lamp switch click from the wide lock to a tighter lock on the same axis"
+   },
+   "bank_area": 0
+  },
+  {
+   "id": "like",
+   "t0": 30.45,
+   "t1": 34.8,
+   "words": "The thrill had moved to the waiting. Like her.",
+   "kind": "augmented",
+   "see": "The gold of the lamp dissolves into the gold thread: the mint line sweeps back up and reveals the opening shot again, her reaching for the floating box, thread bright, clicks fast. Second meaning: the thread is the waiting. On 'Like her' (33.27 s) a gentle push to her eyes.",
+   "sound": "clicks dense again, room tone of her bedroom returns before the picture",
+   "music": "pulse returns, warmer",
+   "transition": "light: the lamp's gold glow becomes the gold thread in the same spot",
+   "role": "answers",
+   "because": "'shift' proved it in monkeys; this sends the finding back to her: her months of wanting were the thrill.",
+   "join": {
+    "link": "light",
+    "carries": "the lamp's gold glow at frame centre stretches into the gold thread at the same height"
+   },
+   "search": "same take as 'open'",
+   "fallback": "same take as 'open', later section of the clip",
+   "earns_place": "Coming back to the real woman is what turns a lab result into her story; same take as frame 0, so the rewatch pays off.",
+   "take_of": "open"
+  },
+  {
+   "id": "flat",
+   "t0": 34.8,
+   "t1": 40.15,
+   "words": "Same in people. They kept winning money, and their happiness stayed flat.",
+   "kind": "ours",
+   "see": "Mint line down again, onto an X-ray version of her own duvet (the fold pattern of the real one). Above frame her real shoebox tips over and coins drop out of it one by one onto the duvet, so the money comes from her world. A stack grows; beside it a translucent ghost stack (what they expect) grows just as fast, one coin always landing a beat ahead. A faint gold ember hovers just above the ghost's top, waiting, never lighting while the two match; the camera rises slowly with the stacks. The frame stays grey-blue, no clicks.",
+   "sound": "coin clinks, no spike clicks at all",
+   "music": "a flat single held note, nothing moving",
+   "transition": "thread: the mint line goes down from her eyes onto the duvet",
+   "role": "shows_proof",
+   "because": "'like' brought it home to her; this tests it in people: more money, no thrill. The waiting ember gives the flat stretch its own question (when does it light?) so the grey is tension, not a lull.",
+   "join": {
+    "link": "thread",
+    "carries": "the mint line exits her face downward and enters the duvet from the top in the same column"
+   },
+   "bank_area": 0
+  },
+  {
+   "id": "beat",
+   "t0": 40.15,
+   "t1": 43.75,
+   "words": "It rose only when a win beat what they expected.",
+   "kind": "ours",
+   "see": "Same duvet. On 'beat' (42.00 s) one bigger win drops and the real stack overshoots the ghost. Only the thin sliver above the ghost's top glows gold, with a burst of clicks. Camera rises a little to keep the sliver at eye level.",
+   "sound": "heavier clink, click burst on 'beat'",
+   "music": "pulse kicks back in for one bar",
+   "transition": "same_scene: same duvet, same stacks",
+   "role": "shows_proof",
+   "because": "'flat' left money without joy; this shows the only thing that lit up: the amount above what was expected.",
+   "join": {
+    "link": "same_scene",
+    "carries": "same two stacks on the same duvet, one grows past the other"
+   },
+   "bank_area": 0
+  },
+  {
+   "id": "having",
+   "t0": 43.75,
+   "t1": 47.1,
+   "words": "So those cells never fired for having it.",
+   "kind": "ours",
+   "see": "The coin ghost morphs into a ghost outline of the shoebox; the real shoebox sits exactly inside it on the duvet. Perfect match, so no gold: the box is grey-blue, the way her sneaker was. Slow orbit.",
+   "sound": "silence of the clicks, duvet room tone",
+   "music": "music thins to one note",
+   "transition": "match_shape: the ghost coin stack morphs into the ghost shoebox in place",
+   "role": "answers",
+   "because": "'beat' hinted at it; this states it: owning the thing lights nothing.",
+   "join": {
+    "link": "match_shape",
+    "carries": "a translucent ghost outline in the same place, a stack becoming a box"
+   },
+   "bank_area": 0
+  },
+  {
+   "id": "gap",
+   "t0": 47.1,
+   "t1": 51.9,
+   "words": "They fire for the gap between what you expect and what you get.",
+   "kind": "ours",
+   "see": "The napkin image: the ghost box (expect) and the real box (get) slide apart on the duvet and gold light fills only the space between them, growing with faster clicks on 'gap' (48.44 s); they slide back together on 'get' (50.82 s) and the light thins with slower clicks.",
+   "sound": "clicks speed up as they separate and slow down as they close",
+   "music": "pulse follows the distance",
+   "transition": "same_scene: same duvet and boxes",
+   "role": "answers",
+   "because": "'having' said what it is not; this shows what it is: light that exists only in the gap.",
+   "join": {
+    "link": "same_scene",
+    "carries": "same boxes on the same duvet, now sliding"
+   },
+   "bank_area": 0
+  },
+  {
+   "id": "closes",
+   "t0": 51.9,
+   "t1": 55.4,
+   "words": "The day it's yours, the gap closes.",
+   "kind": "augmented",
+   "see": "The opening shot a third time, on the real woman: the floating box sinks into her hands, the thread shortens to a point and goes out on 'closes' (53.90 s); the grade drains to grey-blue.",
+   "sound": "clicks slow and stop on 'closes'; her bedroom room tone",
+   "music": "music stops for 0.2 s after 'closes', never longer",
+   "transition": "match_motion: the two boxes meeting becomes the box meeting her hands",
+   "role": "answers",
+   "because": "'gap' gave the rule; this applies it to her: owning it is the gap reaching zero.",
+   "join": {
+    "link": "match_motion",
+    "carries": "a box closing a gap toward the centre of frame on both sides"
+   },
+   "search": "same take as 'open'",
+   "fallback": "same take as 'open'; if no descend moment, our box lowers onto her still hands",
+   "earns_place": "The answer has to land on the real person from frame 0, otherwise it stays a diagram; the third use of the same shot is the editing trial.",
+   "take_of": "open"
+  },
+  {
+   "id": "next",
+   "t0": 55.4,
+   "t1": 59.33,
+   "words": "And they start firing for the next thing you want.",
+   "kind": "augmented",
+   "see": "Same woman sitting with the box in her lap (series of 'mine'). At 55.40 s, before 'And', inside the voice pause, a single gold spark squeezes out between her fingers with a click (the pause is filled by the picture, not trimmed), streaks across the room to the window shelf and lights a new thing (a jacket on a hanger, kept small). She lifts her eyes; a new gold thread stretches from her to it and the clicks restart. Picture ends 0.3 s after 'want' on a frame that matches frame 0's composition (hand, thread, thing above), so it loops into 'I wanted it for months.'",
+   "sound": "the spark's click at 55.40 s lands in the pause after 'closes', then clicks building; room tone",
+   "music": "the low pulse of frame 0 returns, ending on the same note as the start",
+   "transition": "thread: the spark exits her fist where the thread died",
+   "role": "answers",
+   "because": "'closes' ended the wanting; this shows the twist: the light does not die, it moves to the next thing.",
+   "join": {
+    "link": "thread",
+    "carries": "the gold spark leaves her fist at the same spot where the thread went out"
+   },
+   "search": "same take as 'mine'",
+   "fallback": "woman sitting on bed with shoebox looking up toward window, same series",
+   "earns_place": "Her eyes lifting to the next thing is the human truth of the answer; only a real glance makes the loop land.",
+   "take_of": "mine"
+  }
+ ],
+ "mix": {
+  "real": 4.5,
+  "augmented": 34.5,
+  "ours": 61.0
+ },
+ "brand_position": "none",
+ "brand_sting": false,
+ "brand_sting_why": "No logo: blind viewers of xr069, xr074 and xr077 left or lost the thread at the logo (owner rule 5 of 1/1/2027), and xr077-xr079 went without it. Here every spot breaks a chain: before 'Like her' it cuts the monkey-to-her return, before 'gap' it sits between the clue and the answer. The script has no brand line either.",
+ "attacks": [
+  {
+   "problem": "The question 'So why does getting it feel like nothing?' starts at 5.58 s, after the 5.5 s limit of the 1/1/2027 rule",
+   "fix": "The editor trims 0.1 s of the pause after 'nothing' (0.24 s to 0.14 s) so the question starts at 5.48 s; no re-recording, no speed change"
+  },
+  {
+   "problem": "A floating 3D box on a real take can slide and read as fake on frame 0",
+   "fix": "Track the take (track.py as in xr076), the box casts a soft shadow on her forearm, and the gold thread anchors to her tracked fingertip; test at 60 fps on stills before the full render"
+  },
+  {
+   "problem": "The monkey can feel like a nature-doc cutaway and look like stock",
+   "fix": "Bracketed by two of our drops with a match cut on the drop; grain and side light matched to the nightstand; 2.65 s only; archive.org lab film preferred over a beauty shot"
+  },
+  {
+   "problem": "'Then a light flashed' risks an actual screen flash, banned by the zero-flash rule",
+   "fix": "The lamp is a small practical bulb inside the frame that warms up over 4 frames; the overall exposure never changes"
+  },
+  {
+   "problem": "The jacket at the end could read as shopping advice or a product plug",
+   "fix": "Keep it small, unbranded, on the window shelf, with her eyes in frame; the gold spark carries the meaning, not the jacket"
+  },
+  {
+   "problem": "11 seconds inside (lamp + shift) without her could feel slow",
+   "fix": "Split into two shots with a new event every 2-3 s (lamp, drop, lamp, drop, silence) and hard sound cues; she returns at 30.45 s on 'Like her'"
+  },
+  {
+   "problem": "'For months' is only in the voice",
+   "fix": "Dust on the box lid glittering inside the gold beam on frame 0; no calendar, no words"
+  },
+  {
+   "problem": "Virality: on frame 0 'it' is unclear and a floating shoebox on a wide bed shot can read as an unboxing ad or a pretty stock take; the thumb decides before the voice finishes",
+   "fix": "Frame 0 starts tight on the fingertip one centimetre under the box, lid ajar with the sneaker toe visible and the thread trembling; the pull-back to the bedroom takes 1.2 s; 'months' in light blue only on the word"
+  },
+  {
+   "problem": "Virality: at 8.7 s 'Deep in your brain' turns into abstract neurons, the classic moment a Short feels like a lecture",
+   "fix": "The neurons grow out of the nightstand right under her X-ray shoebox and fire up toward it when its lid lifts on 'something good', so the science stays attached to her box"
+  },
+  {
+   "problem": "Virality: 19.2-30.45 s is one locked frame repeating lamp-drop four times; by the third repeat a bored viewer thinks 'got it' and leaves before the payoff 'Nothing'",
+   "fix": "Punch-in cut on the lamp click at 23.15 s to a tighter lock with lamp above mug in one column; the gold visibly climbs from drop to lamp; a slow 4 % push on 'At the juice itself?' into silence on 'Nothing'"
+  },
+  {
+   "problem": "Virality: 34.8-40.15 s is grey, flat, without clicks and on a new subject (money); designed flatness can read as a dead stretch",
+   "fix": "Coins pour out of her own tipped shoebox, the ghost stack always lands a beat ahead, and a gold ember waits above the ghost without lighting until 'beat'; the camera rises with the stacks"
+  },
+  {
+   "problem": "Virality: after 'closes' the music stopped 0.5 s plus a 0.6 s voice pause: more than a second of nothing at 55 s reads as the end and people swipe before the final twist",
+   "fix": "Music stop cut to 0.2 s; the escaping spark and its click land at 55.40 s inside the pause (no trim of the voice); last frame 0.3 s after 'want' matches frame 0 for the loop"
+  }
+ ],
+ "directed_by": "director agent (independent)",
+ "virality": {
+  "who_shares_it": "People in their 20s and 30s who just got something they saved or waited for (a phone, sneakers, a trip, a new job) and felt oddly empty; they send it to the partner or friend who heard them talk about that thing for months.",
+  "what_they_write_when_sharing": "\"this is literally me with every package I've ever waited for\" / \"ok so THIS is why I was bored of my phone in a week\" / \"you when you finally got the job lol\"",
+  "what_people_argue_about": "Whether that means happiness is a trap or just that you should lower expectations; 'it's dopamine, everyone knows' against people surprised that the cells are not pleasure; whether it is the same for people as for monkeys and for love, not only for things.",
+  "moment_they_rewatch": "23-29 s, the gold climbing from the drop to the lamp and the juice landing grey in silence on 'Nothing'; and the loop: the final frame with a new thread sends them back to 'I wanted it for months.', now understood as the thrill itself.",
+  "opening_verdict": "Strong but fragile. Frame 0 is an impossible image born from the topic (a thread of light to a thing just out of reach), the first line is 5 words anyone has lived, the contradiction lands at 1.9-5.3 s with the clicks dying and the colour draining, and the question is said at ~5.48 s after the editor's 0.1 s trim. The risk was legibility: 'it' undefined and a wide bed shot that looks like stock or an ad; fixed with a tight almost-touch start and the sneaker visible. Whether viewed vs swiped reaches the 75 % goal is a bet the Studio numbers will judge (our last two starts were 52 % and 64 %), not a promise.",
+  "swipe_risks": [
+   {
+    "at": 0.0,
+    "why": "In the first second 'it' is undefined and a wide woman-on-bed shot with a floating white box can read as an unboxing ad or a stock take; the thumb leaves before 'months'.",
+    "fix": "Applied to 'open': tight start on the fingertip 1 cm under the box, lid ajar with the sneaker toe visible, trembling gold thread, pull-back to the bedroom over 1.2 s; 'months' in light blue only on the word."
+   },
+   {
+    "at": 8.7,
+    "why": "'Deep in your brain' plus floating neurons right after the question is the lecture moment; the story of her seems to be over.",
+    "fix": "Applied to 'cells': neurons grow out of the nightstand under her X-ray shoebox and fire up toward it when its lid lifts on 'something good'."
+   },
+   {
+    "at": 24.5,
+    "why": "Eleven seconds of the same locked nightstand, lamp-drop four times; by the third repeat it feels solved and the viewer leaves before 'Nothing', the real payoff of the experiment.",
+    "fix": "Applied to 'shift': punch-in cut on the lamp click at 23.15 s to a tighter lock, lamp above mug in one column, gold visibly climbs to the lamp; 4 % push on 'At the juice itself?' into silence."
+   },
+   {
+    "at": 36.0,
+    "why": "New subject (money) shown grey, flat and silent by design; a dead stretch right past the middle of a 59 s video.",
+    "fix": "Applied to 'flat': coins pour from her own tipped shoebox, ghost stack always a beat ahead, a gold ember waits above it without lighting; camera rises with the stacks."
+   },
+   {
+    "at": 55.0,
+    "why": "0.5 s music stop plus a 0.6 s voice pause after 'closes' sounds like the ending; viewers swipe before the twist that makes the loop.",
+    "fix": "Applied to 'closes' and 'next': music stop 0.2 s, the escaping spark and its click land at 55.40 s inside the pause (voice untouched), last frame matches frame 0 for the loop."
+   }
+  ],
+  "by": "virality director agent (independent)"
+ }
+}
