@@ -36,8 +36,8 @@ Los arranques son propuestas: los mejora el laboratorio de ganchos. Todo dato se
 | xr084 | H21, te estás olvidando de su voz | `historia_real` | "Her husband died. But his voice still played at the train station." | largo | Margaret McCollum y Oswald Laurence, "Mind the gap", estación Embankment, 2012 y 2013. Fuente principal: London Transport Museum. No mostrarla ni imitarla, no usar la grabación ni clonar la voz; no decir "todos los días" (las fuentes dicen "a menudo"). Fuentes distintas dan otro año de muerte: usar 2007 (museo) |
 | xr085 | H23, sentiste vibrar el celular | `probalo_vos` | "Check your phone. Did it really buzz?" | corto | verificar el estudio |
 | xr086 | H17, alguien se rió cuando pasaste | `sospechosos` | "You walk by. They laugh. Was it about you?" | medio | efecto foco: verificar en Gilovich 2000 |
-| xr087 | H20, un día lo alzaste por última vez | `carta` | "One day, you carried your kid for the last time." | corto | sin cifras ni golpe bajo |
-| xr088 | H38, tus mejores recuerdos, entre los 15 y los 25 | `viaje_en_el_tiempo` | "He's eighty. He still knows every song from high school." | largo | presentarlo como personaje, no como caso real |
+| xr087 | H38, tus mejores recuerdos, entre los 15 y los 25 | `viaje_en_el_tiempo` | "He's eighty. He still knows every song from high school." | largo | presentarlo como personaje, no como caso real |
+| xr088 | H20, un día lo alzaste por última vez | `carta` | "One day, you carried your kid for the last time." | corto | sin cifras ni golpe bajo |
 | xr089 | H40, no te contesta | `discusion` | "He didn't text back. That's a GOOD sign." | medio | dos voces porque discuten |
 | xr090 | P04, 23 personas | `demostracion` | "Twenty-three strangers walk in. Do two share a birthday?" | corto | matemática: 50,7 % |
 H37 (corazón roto y un analgésico) queda al final: salud más voz sintética es la tercera categoría que YouTube no monetiza, y puede leerse como consejo médico.

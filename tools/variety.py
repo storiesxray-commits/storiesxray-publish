@@ -23,7 +23,7 @@ FORMS = {
 }
 TAG = re.compile(r"\[[^\]]*\]")
 STUDY = re.compile(r"\b(scientists?|researchers?|stud(y|ies)|survey|experiment|psychologists?)\b|\bwere asked\b", re.I)
-CMD = re.compile(r"^(please )?(imagine|think|look|pick|choose|try|listen|count|put|close|hold|picture|don'?t|touch|say|stop|watch|raise|read)\b", re.I)
+CMD = re.compile(r"^(please )?(imagine|check|think|look|pick|choose|try|listen|count|put|close|hold|picture|don'?t|touch|say|stop|watch|raise|read)\b", re.I)
 NUM = re.compile(r"\d|\b(two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion)\b", re.I)
 def num(v): m = re.match(r"xr(\d+)", v); return int(m[1]) if m else 0
 def load(v, f):
