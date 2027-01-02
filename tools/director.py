@@ -78,6 +78,8 @@ def check(vid):
     if num(vid) >= 73: e += devices_check(vid, d)
     import creative
     if num(vid) >= creative.FROM: e += creative.check(vid, d)   # creative + virality directors (owner 25/12/2026)
+    import variety
+    e += variety.check(vid)   # the script never follows the same skeleton as the last ones (owner 2/1/2027, from xr083)
     for a, b in zip(S, S[1:]):
         if abs(float(b["t0"]) - float(a["t1"])) > .05: e.append(f"gap_or_overlap_at_{a['t1']}")
     if float(S[0]["t0"]) > .01: e.append("does_not_start_at_0")

@@ -79,3 +79,6 @@ Be concrete enough that another person could shoot it. Never invent facts. No co
 Write videos/{ID}/treatment.json (English): {"about", "subject", "why_this_form", "visual_idea", "opening", "spine", "treatments": [3 x {"name","idea","frame0","first_2_5s","way_in","memorable_image","ending","risk","scores":{6 keys}}],
 "chosen": name, "stolen_from_others": [], "shots": [{"id","t0","t1","words","kind","see","sound","music","transition","search","fallback","join","role","because","bank_area","earns_place"}], "mix": {"real","augmented","ours"}, "attacks": [{"problem","fix"}], "directed_by": "independent agent"}
 Modify no other file. Then run: python3 tools/director.py check {ID}   and fix your file until it says PASS.
+
+FORM OF THE SCRIPT (owner 2/1/2027): read videos/{ID}/form.json and topics/FORMAS.md. The treatment must make that form visible: a story is filmed as a story, a test as a test,
+   an argument as two sides. Never bend it back into "question, study, answer". If the form does not suit the topic, say so and name the one that does.
