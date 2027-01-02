@@ -1,7 +1,7 @@
 {
  "about": "The regret that lasts is not the harm you did, which you repaired, but the person you never became, because nobody is there to receive the apology.",
  "subject": "object",
- "why_this_form": "The regret is about somebody who does not exist, so there is nothing to film: it needs a person who is there and never came out. 2.7 % plain bank footage: one real gesture, because stone people cannot repair anything by themselves.",
+ "why_this_form": "The regret is about somebody who does not exist, so there is nothing to film: it needs a person who is there and never came out. 0 % plain bank footage: a real gesture of repair was cut in, two reviewers saw a stock insert, and it came out; the only bank layer is dust in our light.",
  "visual_idea": {
   "image": "Uncarved marble with a person still inside it, next to a statue that broke and was repaired",
   "why_it_explains": "A break has edges you can join. A stone nobody carved has no break, so there is nothing to repair and no way in",
@@ -19,7 +19,7 @@
     "state": "in this kind the one inside is you, whole and never carved"
    },
    {
-    "shot": "mend",
+    "shot": "fix",
     "state": "a break can be closed"
    },
    {
@@ -38,7 +38,7 @@
   "music": "two low notes already sounding on frame 0",
   "effect": "marble grinding, then a dull knock as it closes on the word regret",
   "together": "the voice asks for what you keep inside, and the stone shows something kept inside that is pulled back on the word",
-  "next_2_seconds": "a broken statue and the block side by side; the light leaves the broken one on NOT"
+  "next_2_seconds": "same take: the camera backs away, a broken statue stands beside the block, and she comes out of the one that is not broken"
  },
  "spine": {
   "person": "the woman in the stone: the person you never became",
@@ -230,21 +230,37 @@
   "by": "virality director: separate agent"
  },
  "takes_search": {
-  "hands": {
+  "years": {
    "sites": [
+    "Free Stock Footage Archive",
     "Mixkit",
     "Coverr",
-    "Videezy",
     "archive.org"
    ],
    "candidates": [
     {
-     "page": "https://mixkit.co/free-stock-video/ceramic-artist-with-clay-tool-1979/",
+     "page": "https://freestockfootagearchive.com/subtle-dusty-particles-overlay-black-background-loop/",
      "why_not": ""
+    },
+    {
+     "page": "https://freestockfootagearchive.com/glitch-particles-creepy-abstract-snow-dust-overlay/",
+     "why_not": "digital glitches in it"
+    },
+    {
+     "page": "https://freestockfootagearchive.com/green-screen-dust-snow-particles/",
+     "why_not": "snow, too thick for a room"
+    },
+    {
+     "page": "https://freestockfootagearchive.com/blue-light-leak-overlay-dusty-surface-black-background/",
+     "why_not": "a blue light of its own"
     },
     {
      "page": "https://mixkit.co/free-stock-video/sculptor-working-on-a-model-21071/",
      "why_not": "restricted licence: not for a monetised channel"
+    },
+    {
+     "page": "https://mixkit.co/free-stock-video/ceramic-artist-with-clay-tool-1979/",
+     "why_not": "tried in the cut: two reviewers called it a stock insert and it broke the repair in two"
     },
     {
      "page": "https://mixkit.co/free-stock-video/a-ceramic-artist-modeling-pottery-1973/",
@@ -255,29 +271,17 @@
      "why_not": "a whole pot and a face: a new character for one second"
     },
     {
-     "page": "https://coverr.co/videos/man-hammering-a-car-piece-fgy8h3exdh",
-     "why_not": "metal and a garage, another world"
-    },
-    {
-     "page": "https://coverr.co/videos/concentrated-craftsman-nbxww39fjr",
-     "why_not": "a face in close-up, no gesture of repair"
-    },
-    {
-     "page": "https://www.videezy.com/industry/56626-potter-uses-a-knife-to-remove-excess-clay",
-     "why_not": "licence of the clip not confirmed"
+     "page": "https://coverr.co/videos/old-bible-covered-in-dust-iksvjjn7s6",
+     "why_not": "a book, and a religion the story does not talk about"
     },
     {
      "page": "https://archive.org/details/general-introduction-to-shona-stone-carving",
      "why_not": "non-commercial licence"
-    },
-    {
-     "page": "https://archive.org/details/dni.ncaa.RS-148-MDV",
-     "why_not": "non-commercial licence, standard definition"
     }
    ],
-   "chosen": "https://mixkit.co/free-stock-video/ceramic-artist-with-clay-tool-1979/",
-   "connects": "grey wet clay graded like our marble, the tool enters where the statue is broken before and after the cut",
-   "not_stock": "cropped until only a hand, a tool and a grey surface are left; no studio, no pose, no face"
+   "chosen": "https://freestockfootagearchive.com/subtle-dusty-particles-overlay-black-background-loop/",
+   "connects": "the same motes float in every daylight shot of the studio, lit by our window",
+   "not_stock": "only specks are left of it: they are inside our room and our light"
   }
  },
  "shots": [
@@ -287,13 +291,13 @@
    "t1": 2.4,
    "words": "Think of your biggest regret.",
    "kind": "ours",
-   "see": "A thinking woman, hand at her face, is sinking into a raw marble block: dress first, face and hand last, until the stone is flat.",
+   "see": "A thinking woman sinks into a raw marble block: dress first, face and hand last.",
    "sound": "stone grinding, a breath, one dull knock",
    "music": "two low notes from frame 0",
    "transition": "start",
    "role": "opens_question",
-   "because": "First image: somebody is inside the stone, and the sentence says regret.",
-   "bank_area": 0
+   "because": "First image: somebody goes back into the stone on the word regret.",
+   "bank_area": 0.05
   },
   {
    "id": "mistake",
@@ -301,16 +305,16 @@
    "t1": 5.3,
    "words": "It's probably not a mistake you made.",
    "kind": "ours",
-   "see": "A broken statue in warm light beside the block. Its light goes out on NOT, the light on the block comes up and she shows again.",
-   "sound": "two lamps switching",
+   "see": "Same take, no cut: the camera backs away, a broken statue stands next to the block, and she comes out of the one that is not broken.",
+   "sound": "air, then stone grinding",
    "music": "low strings",
-   "transition": "cut on her disappearing",
+   "transition": "no cut: one take",
    "role": "feeling",
-   "because": "She went back in: what was that? It was not the broken thing next to her.",
-   "bank_area": 0,
+   "because": "She went in: into what? The camera backs away to show it, and what it is not.",
+   "bank_area": 0.05,
    "join": {
-    "link": "light",
-    "carries": "the same block, now with its neighbour"
+    "link": "same_scene",
+    "carries": "the same take goes on, the camera only backs away"
    }
   },
   {
@@ -325,7 +329,7 @@
    "transition": "cut closer",
    "role": "opens_question",
    "because": "The light chose the block, so now it has to explain itself.",
-   "bank_area": 0,
+   "bank_area": 0.05,
    "join": {
     "link": "same_scene",
     "carries": "the same block and bench, closer and lower"
@@ -361,7 +365,7 @@
    "transition": "cut to the statue",
    "role": "shows_consequence",
    "because": "Two kinds are standing there: this is the first one, close.",
-   "bank_area": 0,
+   "bank_area": 0.05,
    "join": {
     "link": "match_shape",
     "carries": "the same statue"
@@ -379,7 +383,7 @@
    "transition": "cut to the block",
    "role": "shows_cause",
    "because": "We saw who breaks in the first kind. Who is in the second?",
-   "bank_area": 0,
+   "bank_area": 0.05,
    "join": {
     "link": "same_scene",
     "carries": "the same studio, one step to the left"
@@ -433,7 +437,7 @@
    "transition": "cut home",
    "role": "opens_question",
    "because": "So many people, and there is nothing to see on the stone.",
-   "bank_area": 0,
+   "bank_area": 0.05,
    "join": {
     "link": "match_shape",
     "carries": "a block on its bench in the centre"
@@ -442,58 +446,19 @@
   {
    "id": "fix",
    "t0": 39.48,
-   "t1": 41.68,
-   "words": "Because when you hurt somebody,",
+   "t1": 46.05,
+   "words": "Because when you hurt somebody, you usually do something about it. You say sorry. You fix it.",
    "kind": "ours",
-   "see": "The pieces on the floor, then up to the broken statue.",
-   "sound": "small chips",
-   "music": "low",
-   "transition": "pan up from the rubble",
-   "role": "shows_cause",
-   "because": "Compare with the other kind: that one did leave damage.",
-   "bank_area": 0,
+   "see": "The pieces on the floor tremble, rise and go back one by one; where they meet, the seams shine mint.",
+   "sound": "chips moving, pieces landing, small bells",
+   "music": "opens up",
+   "transition": "up from the rubble",
+   "role": "shows_consequence",
+   "because": "Compare with the other kind: that one did leave damage, and damage can be joined.",
+   "bank_area": 0.05,
    "join": {
     "link": "same_scene",
     "carries": "the same studio, one step to the right"
-   }
-  },
-  {
-   "id": "hands",
-   "t0": 41.68,
-   "t1": 43.28,
-   "words": "you usually do something about it.",
-   "kind": "real",
-   "see": "Real hands hold a tool against wet clay and work.",
-   "sound": "scrape of the tool",
-   "music": "low",
-   "transition": "cut on DO",
-   "role": "shows_cause",
-   "because": "There is damage, so somebody gets to work.",
-   "bank_area": 1,
-   "join": {
-    "link": "match_motion",
-    "carries": "grey stone and grey clay, hands where the break is"
-   },
-   "earns_place": "skin, weight and a tool biting into something wet: a real person doing something about it is what our stone people cannot do",
-   "search": "hands carving clay tool close up",
-   "fallback": "hands working clay"
-  },
-  {
-   "id": "mend",
-   "t0": 43.28,
-   "t1": 46.05,
-   "words": "You say sorry. You fix it.",
-   "kind": "ours",
-   "see": "The pieces fly back one by one; where they meet, the seams shine mint.",
-   "sound": "pieces landing, small bells",
-   "music": "opens up",
-   "transition": "cut on the gesture",
-   "role": "shows_consequence",
-   "because": "The hands started it, the statue ends whole.",
-   "bank_area": 0,
-   "join": {
-    "link": "match_shape",
-    "carries": "the broken side in the same place"
    }
   },
   {
@@ -508,7 +473,7 @@
    "transition": "the light crosses the cut",
    "role": "answers",
    "because": "The light fixed the other one; now it tries this one.",
-   "bank_area": 0,
+   "bank_area": 0.05,
    "join": {
     "link": "thread",
     "carries": "the mint light that closed the statue"
@@ -519,18 +484,21 @@
    "t0": 50.9,
    "t1": 54.8,
    "words": "So that one stays open. For years.",
-   "kind": "ours",
+   "kind": "augmented",
    "see": "Days go by through the window, faster; dust buries the chisel nobody picked up.",
    "sound": "one breath of air per day",
    "music": "low",
    "transition": "cut down to the bench",
    "role": "shows_consequence",
    "because": "No way in, so nothing happens. For how long?",
-   "bank_area": 0,
+   "bank_area": 0.3,
    "join": {
     "link": "same_scene",
     "carries": "the same block, down at its foot"
-   }
+   },
+   "earns_place": "dust in the air is the clock of this shot: small irregular motes that drift without a pattern, settling on the tool nobody picked up",
+   "search": "dust particles black background",
+   "fallback": "floating dust light beam"
   },
   {
    "id": "end",
@@ -544,7 +512,7 @@
    "transition": "cut back to frame 0",
    "role": "answers",
    "because": "The chisel is buried, but she is still in there.",
-   "bank_area": 0,
+   "bank_area": 0.05,
    "join": {
     "link": "match_shape",
     "carries": "the same frame as second 0"
@@ -552,9 +520,9 @@
   }
  ],
  "mix": {
-  "real": 2.7,
-  "augmented": 0.0,
-  "ours": 97.3
+  "real": 0.0,
+  "augmented": 6.6,
+  "ours": 93.4
  },
  "attacks": [
   {

@@ -112,10 +112,10 @@
  "windows": {
   "0-0.3": "a woman in the stone, moving",
   "0.3-1": "she comes further out",
-  "1-2": "the stone takes her back on REGRET",
-  "2-3": "a broken statue beside the block",
-  "3-5": "the light leaves the broken one and she shows again",
-  "first_reward_s": 4.6
+  "1-2": "only her face and hand are left, then the stone closes on REGRET",
+  "2-3": "the camera backs away in the same take",
+  "3-5": "a broken statue beside the block, and she comes out of the block",
+  "first_reward_s": 4.8
  },
  "loops": [
   {
@@ -314,9 +314,9 @@
   },
   {
    "t0": 2.4,
-   "t1": 3.6,
-   "sees": "a broken statue, lit",
-   "hears": "probably not",
+   "t1": 4.3,
+   "sees": "the camera backs away: a broken statue beside the block",
+   "hears": "probably not a mistake",
    "understands": "a break is a mistake",
    "open_question": "",
    "new_info": "a break is a mistake",
@@ -327,10 +327,10 @@
    "reward": ""
   },
   {
-   "t0": 3.6,
+   "t0": 4.3,
    "t1": 5.3,
-   "sees": "light moves to the block, she shows",
-   "hears": "a mistake you made",
+   "sees": "she comes out of the unbroken block",
+   "hears": "you made",
    "understands": "it is the other one",
    "open_question": "",
    "new_info": "it is the other one",
@@ -552,8 +552,8 @@
   },
   {
    "t0": 39.48,
-   "t1": 41.68,
-   "sees": "rubble, broken statue",
+   "t1": 41.9,
+   "sees": "rubble that trembles, broken statue",
    "hears": "when you hurt somebody",
    "understands": "there is damage",
    "open_question": "",
@@ -565,13 +565,13 @@
    "reward": ""
   },
   {
-   "t0": 41.68,
-   "t1": 43.28,
-   "sees": "real hands at work",
+   "t0": 41.9,
+   "t1": 43.9,
+   "sees": "pieces rise and go back",
    "hears": "do something about it",
-   "understands": "somebody acts",
+   "understands": "it can be joined",
    "open_question": "",
-   "new_info": "somebody acts",
+   "new_info": "it can be joined",
    "emotion": "",
    "visual_aid": "",
    "device": "",
@@ -579,9 +579,9 @@
    "reward": ""
   },
   {
-   "t0": 43.28,
+   "t0": 43.9,
    "t1": 46.05,
-   "sees": "pieces return, seams shine",
+   "sees": "seams shine",
    "hears": "You fix it",
    "understands": "it closes",
    "open_question": "",
