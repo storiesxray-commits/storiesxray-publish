@@ -25,7 +25,7 @@ def fall(i,t0,v0,w):                                                   # one pie
             L.append((p.copy(),a.copy()))
         _sim[key]=L
     return _sim[key]
-SEQ=[11,12,8,7, 9,10,6,5,0,1,4,2,3]; FT={11:17.10,12:17.22,8:17.62,7:17.74}; [FT.setdefault(i,18.60+.035*k) for k,i in enumerate(SEQ[4:])]; _r=np.random.default_rng(6); VEL={i:((.35+.5*_r.random()+(.25 if i<4 else 0),-.55*_r.random()-.15,.10),(_r.normal()*3,_r.normal()*4,_r.normal()*3)) for i in range(NP)}
+SEQ=[11,12,8,7, 9,10,6,5,0,1,4,2,3]; FT={11:15.62,12:15.70,9:15.80,8:17.10,7:17.18,10:17.30,6:17.95}; [FT.setdefault(i,18.60+.035*k) for k,i in enumerate([5,0,1,4,2,3])]; _r=np.random.default_rng(6); VEL={i:((.35+.5*_r.random()+(.25 if i<4 else 0),-.55*_r.random()-.15,.10),(_r.normal()*3,_r.normal()*4,_r.normal()*3)) for i in range(NP)}
 MK=lambda v:Z.memo(('b','mark',round(v,3)),lambda:Z.mi.load_dict({'type':'twosided','b':{'type':'diffuse','reflectance':{'type':'rgb','value':float(v)}}}))
 def other(o,t,state,rot=0.,mark=False):
     """state 'fall' on the film clock, 'broken' = after the fall, 'heal' = the pieces come back; rot turns everything about the stand"""
@@ -34,7 +34,7 @@ def other(o,t,state,rot=0.,mark=False):
     for i in range(NP):
         L=fall(i,FT[i],*VEL[i]); end=L[-1]
         if state=='fall':
-            if t<FT[i]: g=ss(15.55,15.72,t)*.005+ss(16.95,17.05,t)*.003+ss(18.45,18.6,t)*.006; d=PC[i]-PC.mean(0); p=PC[i]+O+d/np.linalg.norm(d)*g+np.array([.004*ss(18.35,18.6,t)*np.sin(t*70),0,0]); a=np.zeros(3)
+            if t<FT[i]: g=ss(15.50,15.62,t)*.008+ss(16.98,17.10,t)*.006+ss(17.85,17.95,t)*.004+ss(18.45,18.6,t)*.008; d=PC[i]-PC.mean(0); p=PC[i]+O+d/np.linalg.norm(d)*g+np.array([(.004*ss(18.35,18.6,t)+.0025*(bump(15.58,.10,t)+bump(17.05,.10,t)+bump(17.92,.08,t)))*np.sin(t*70),0,0]); a=np.zeros(3)
             else: p,a=L[min(int((t-FT[i])*240),len(L)-1)]
         elif state=='broken': p,a=end
         else:
@@ -53,8 +53,8 @@ def shot(t):
     n=NAMES[max(k for k,c in enumerate(CUTS) if t>=c-1e-6)]; d=dict(name=n,fov=32.,lens=0.,focus=3.,ex=1.,env=.05)
     if n in('open','end'):                                             # the same frame at both ends
         o=room()
-        if n=='open': e=.120+.040*ss(0,.95,t)-.62*se(1.30,2.25,t); g=1.-.80*ss(1.45,2.1,t); z=ss(0,2.4,t)*.35
-        else: e=mx(-.42,.155,se(54.95,57.1,t))-.035*ss(57.3,58.7,t); g=mx(.15,1.,ss(55.4,56.5,t)); z=mx(1.2,0,se(54.8,58.5,t))
+        if n=='open': e=.120+.040*ss(0,.95,t)-.62*se(1.45,2.38,t); g=1.-.80*ss(1.6,2.25,t); z=ss(0,2.4,t)*.35
+        else: e=mx(-.42,.155,se(54.5,56.5,t))-.035*ss(57.3,58.7,t); g=mx(.15,1.,ss(54.9,55.9,t)); z=mx(1.2,0,se(54.8,58.5,t))
         o.update({}); Z.block(o,'B',0,float(e),float(g),(1.,.93),step=.0022); d.update(o=o,cam=(mx((-.20,-2.62,1.78),(-.10,-2.28,1.80),z),mx((.02,0,1.715),(.03,0,1.74),z)),fov=30.)
         d['breath']=1.
     elif n=='mistake':
@@ -66,13 +66,13 @@ def shot(t):
     elif n in('hall','ask','count'):
         o={}; L=[]; W=np.array([1.,.86,.66]); C=np.array([.72,.86,1.]); q=(-.5,0.,(1.,0.))
         if n=='hall':
-            for a,b in HB+HS: x,y=XY(a,b); on=ss(0,.28,t-(8.75+.17*b+.05*abs(a-4.5))); two=ss(12.55,12.95,t); w=0; S=(a,b)in HS; near=0; c=W*on*(0 if (a,b) in((5,5),(6,5),(5,6),(6,6)) else 1)*(1-two)*.9+two*(W*1.25 if (a,b)==(6,7) else C*1.25 if (a,b)==(5,7) else W*.02); L.append((x,y,1.12,c))
+            for a,b in HB+HS: x,y=XY(a,b); on=max(.10,ss(0,.28,t-(8.42+.20*b+.05*abs(a-5.5)))); two=ss(12.55,12.95,t); w=0; S=(a,b)in HS; near=0; c=W*on*(0 if (a,b) in((5,5),(6,5),(5,6),(6,6)) else 1)*(1-two)*.9+two*(W*1.25 if (a,b)==(6,7) else C*1.25 if (a,b)==(5,7) else W*.02); L.append((x,y,1.12,c))
             k=se(8.2,12.9,t); x0=XY(5,7)[0]; cam=(mx((2.35,-8.0,2.35),(2.35,9.9,1.72),k),mx((2.35,4.5,1.2),(2.38,16.45,1.30),k)); fov=mx(60,58,k)
         elif n=='ask':
             s=(t-24.15)/5.5; r=(t-26.1); px,py=XY(mx(4,1,0),0); sx=4.5*SP*.8*np.sin(1.3*r+.4); sy=8.+7.5*np.sin(.9*r-.7); L=[(x,y,1.15,C*.10) for x,y in(XY(a,b) for a,b in HB+HS)]; f=ss(26.0,26.4,t); L.append((sx,sy,1.9,W*1.5*f)); L.append((XY(4,0)[0],0,1.15,W*1.3*(1-f))); k=se(24.3,27.6,t); cam=(mx((XY(4,0)[0]-.9,-5.2,1.6),(-.2,-13.5,36.),k),mx((XY(4,0)[0],0,1.3),(0,10.4,0),k)); fov=mx(42,50,k)
         else:
-            for a,b in HB: x,y=XY(a,b); on=ss(0,.16,t-(29.84+.0155*(b*10+a))); L.append((x,y,1.15,(W*.95+C*.15)*on))
-            for a,b in HS: x,y=XY(a,b); L.append((x,y,1.15,C*.20*ss(29.7,30.2,t)))
+            for a,b in HB: x,y=XY(a,b); on=ss(0,.16,t-(29.84+.0155*(b*10+a))); L.append((x,y,1.15,C*.10*(1-on)+(W*.95+C*.15)*on))
+            for a,b in HS: x,y=XY(a,b); L.append((x,y,1.15,C*(.10+.10*ss(29.7,30.2,t))))
             e=mx(-.45,.13,se(32.15,33.35,t)); q=(float(np.round(e,2)),1.,(1.,1.)); k=se(31.5,34.3,t); cam=(mx((-.2,-13.5,36.),(-.95,-5.3,2.15),k),mx((0,10.4,0),(-1.10,0,1.32),k)); fov=mx(50,47,k)
         many(o,*q,step=.010 if n=='count' and t>32.8 else .016,fine=n=='count' and t>33.3,skip=((5,5),(6,5),(5,6),(6,6)) if n=='hall' else ()); Z.pools(o,'pool',L,k=1.9); d.update(o=o,cam=cam,fov=float(fov),env=-1.)
     elif n=='down':
@@ -80,11 +80,11 @@ def shot(t):
     elif n=='you':
         o=room(.85); Z.block(o,'B',0,-.5,0.,step=.005); k=ss(19.9,24.2,t); d.update(o=o,cam=(mx((-.55,-5.2,1.55),(-.25,-4.5,1.58),k),(0.,0,1.33)),fov=36.,scan=(2.42-2.05*ss(20.75,22.7,t)),xray=1.)
     elif n=='nohurt':
-        p=.55*bump(37.55,.13,t)+.75*bump(37.98,.13,t)+ss(38.35,38.75,t); sh=.0035*np.sin(t*80)*(bump(37.55,.1,t)+bump(37.98,.1,t)+bump(38.5,.12,t)); o=room(1.); Z.block(o,'B',0,float(mx(-.42,.14,cl(p)) if p>.01 else -.5),float(mx(.4,1.,ss(38.2,38.8,t))),(1.,.95),step=.003); k=se(35.0,37.5,t); d.update(o=o,cam=(mx((-1.50,-1.9,2.05),(.42,-2.25,1.62),k)+np.array([0,0,sh]),mx((-.30,-.5,1.85),(.09,-.5,1.72),k)),fov=36.)
+        p=.55*bump(37.55,.13,t)+.75*bump(37.98,.13,t)+ss(38.35,38.75,t); sh=.0035*np.sin(t*80)*(bump(37.55,.1,t)+bump(37.98,.1,t)+bump(38.5,.12,t)); o=room(1.); Z.block(o,'B',0,float(mx(-.42,.14,cl(p)) if p>.01 else -.5),float(mx(.4,1.,ss(38.2,38.8,t))),(1.,.95),step=.003); k=se(34.9,37.5,t); d.update(o=o,cam=(mx((-1.05,-5.1,1.75),(.42,-2.25,1.62),k)+np.array([0,0,sh]),mx((.02,-.3,1.30),(.09,-.5,1.72),k)),fov=36.)
     elif n=='fix':
-        o=room(.55,2.2); other(o,t,'heal',-28.); g=ss(43.5,44.1,t); q=PC.mean(0)+np.array([-.03,.02,.05]); ca,sa=np.cos(np.radians(-28)),np.sin(np.radians(-28)); c=O+np.array([q[0]*ca-q[1]*sa,q[0]*sa+q[1]*ca,q[2]]); g>.01 and Z.orb(o,'mint',c,.035,Z.MINT,(110+170*ss(44.6,45.4,t))*g); k=se(43.2,45.9,t); a=ss(39.4,42.,t); d.update(o=o,cam=(mx(mx((1.05,-4.6,1.35),(1.25,-4.2,1.30),a),(1.60,-2.85,1.72),k),mx((1.72,-.75,.98),(1.63,-.75,1.62),k)),fov=42.)
+        o=room(.55,2.2); other(o,t,'heal',-28.); g=ss(43.5,44.1,t); q=PC.mean(0)+np.array([-.03,.02,.05]); ca,sa=np.cos(np.radians(-28)),np.sin(np.radians(-28)); c=O+np.array([q[0]*ca-q[1]*sa,q[0]*sa+q[1]*ca,q[2]]); g>.01 and Z.orb(o,'mint',c,.035,Z.MINT,(110+170*ss(44.6,45.4,t))*g); k=se(43.2,45.9,t); a=se(39.5,41.4,t); d.update(o=o,cam=(mx(mx((1.9,-3.3,.62),(1.45,-4.1,1.30),a),(1.60,-2.85,1.72),k),mx(mx((1.95,-.95,.22),(1.66,-.75,1.05),a),(1.63,-.75,1.62),k)),fov=42.)
     elif n=='sorry':
-        o=room(.0,.50); P=[(46.05,1.45,-1.05,1.75),(47.0,.45,-1.02,2.05),(47.8,-.42,-.98,1.80),(48.5,-.30,-1.0,1.12),(49.2,.30,-1.0,1.25),(50.0,.09,-1.02,1.70),(51.,.09,-.98,1.72)]; q=np.array(P); from scipy.interpolate import CubicSpline; p=CubicSpline(q[:,0],q[:,1:])(t); off=ss(50.42,50.72,t); Z.orb(o,'mint',p,.032,Z.MINT,mx(150,0.01,off)); Z.spot(o,'l2',(-3.6,-3.4,3.6),(0,-.5,1.4),(.75,.85,1.),9,26,17); Z.block(o,'B',0,-.5,0.,step=.005)
+        o=room(.0,.50); P=[(46.05,1.45,-1.05,1.75),(47.0,.45,-1.02,2.05),(47.8,-.42,-.98,1.80),(48.5,-.30,-1.0,1.12),(49.2,.30,-1.0,1.25),(50.0,.09,-1.02,1.70),(51.,.09,-.98,1.72)]; q=np.array(P); from scipy.interpolate import CubicSpline; p=CubicSpline(q[:,0],q[:,1:])(t); off=ss(50.42,50.72,t); off<.97 and Z.orb(o,'mint',p,.032*(1-off)**.5,Z.MINT,150); Z.spot(o,'l2',(-3.6,-3.4,3.6),(0,-.5,1.4),(.75,.85,1.),9,26,17); Z.block(o,'B',0,-.5,0.,step=.005)
         k=ss(46.05,50.9,t); d.update(o=o,cam=(mx((.55,-4.6,1.50),(.05,-3.3,1.66),k),mx((.18,0,1.45),(.05,0,1.62),k)),fov=40.,radial=(p,.52*ss(46.9,47.6,t)*(1-off)),xray=1.,ex=1.35)
     elif n=='years':
         u=(t-50.9)/3.9; days=4.5*(u**1.5)+.16; f=days%1; el=np.sin(np.pi*f); w=np.array([1.,mx(.62,.95,el),mx(.34,.86,el)]); pos=(-9.2,mx(-6.2,-1.3,f),2.6+3.2*el); o=room(1.25*el**.7+.0,1.0+2.2*el,c=w,sun=dict(pos=pos,to=(0,-.72,.8))); Z.block(o,'B',0,-.5,0.,step=.004); Z.dust(o,'du',.013*ss(.05,1.,u),x0=-.69,x1=.69,y0=-.955,y1=-.60,CH=CH); d.update(o=o,cam=(mx((.50,-1.95,1.16),(.36,-1.72,1.06),u),mx((.20,-.66,.62),(.20,-.68,.56),u)),fov=38.,lens=.004,focus=1.25)
