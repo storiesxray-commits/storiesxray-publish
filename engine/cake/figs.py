@@ -42,6 +42,7 @@ def figure(kind,J,h=.011):
             Q=P.copy(); Q[...,0]-=J['hip']*ss(.0,.5,P[...,2])*ss(.9,.5,P[...,2])+nk[0]*ss(.45,.75,P[...,2]); Q[...,1]*=1+.30*ss(.35,.6,P[...,2]); return lathe(Q,prof,flut=.045,n=13 if kind=='bride' else 11)
         o['cloth']=mesh(dress,*box,h)
         if kind=='woman': o['legs']=mesh(lambda P:np.minimum(*[smin(cap(P,(s*.045,0,.03),(s*.05,0,.25),.030,.040),ell(P,(s*.045,-.03,.022),(.032,.060,.024)),.03) for s in(-1,1)]),*box,h)
+        if kind=='woman': o['shoes']=mesh(lambda P:np.minimum(*[np.maximum(smin(ell(P,(s*.045,-.034,.022),(.037,.068,.030)),ell(P,(s*.045,.018,.030),(.034,.034,.034)),.02),P[...,2]-.040-.25*np.maximum(P[...,1],0)) for s in(-1,1)]),*box,h)
         def hair(P):                                                  # combed back in strands; the bride wears a bun, the other a long bob
             q=P-hd; an=np.arctan2(q[...,0],q[...,2]+.02); st=.0032*np.sin(30*an+26*q[...,1])+.0016*np.sin(61*an+9*q[...,1]); d=ell(P,hd+V3(0,.018,.018),(.097,.096,.100))
             if kind=='bride': b=P-hd-V3(0,.088,.062); ab=np.arctan2(b[...,0],b[...,2]); d=smin(d,np.linalg.norm(b/V3(.056,.050,.052),axis=-1)*.050-.050+.0035*np.sin(7*ab+70*np.linalg.norm(b[...,::2],axis=-1)),.018)
