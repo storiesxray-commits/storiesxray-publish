@@ -44,7 +44,7 @@ def s24(t):   # 63.40 drip, drip, and a ring that did not wait for the drop
 def s28(t):   # 74.60 a sleeping brain over its reflection; 78.90 its own name; 80.30 other names
     k=io(-.6,6.2,t);br=.5+.5*math.sin(2*math.pi*(t-1.1)/3.4);w=.95*ss(4.22,4.5,t)*(1-.72*ss(4.9,5.6,t))+.20*ss(5.70,5.9,t)*(1-ss(6.1,6.7,t))
     D=[];mv=lambda a,b:io(a,b,t)
-    a=mv(2.75,4.35);D.append((0,0,3.0+2.9*a,.95,1.5*ss(2.75,3.15,t)*(1-ss(4.25,4.75,t)),WHITE))
+    a=mv(-2.3,4.35) if SLOW else mv(2.75,4.35);D.append((0,0,3.0+2.9*a,.95,1.5*(ss(-1.6,-.5,t) if SLOW else ss(2.75,3.15,t))*(1-ss(4.25,4.75,t)),WHITE))
     a=mv(4.55,5.80);g=0. if SOLO else 1.15*ss(4.55,4.9,t)*(1-ss(5.9,6.4,t));D+=[(1,-.52,3.7+2.0*a,.50,g,WHITE),(2,.52,3.5+2.0*a,.50,g,WHITE)]
     R=[(0,5.9,(t-4.25)*1.0,.9*(1-ss(.8,1.5,t-4.25)),WHITE,.5),(-.52,5.7,(t-5.75)*.7,.35*(1-ss(.4,.8,t-5.75)),WHITE,.3),(.52,5.5,(t-5.80)*.7,.35*(1-ss(.4,.8,t-5.80)),WHITE,.3)]
     R+=[(x,z,(t-b)*.55,.30*(1-ss(.7,1.5,t-b)),WHITE,.4) for x,z,b in((-1.5,8.6,.1),(1.3,8.0,1.0),(-.9,7.6,1.9))]
@@ -63,7 +63,7 @@ def NO_OTHERS(u):
     global SOLO
     SOLO=True;r=s28(u);SOLO=False;return r
 SOLO=False   # short cut: only his own name arrives
-SH=dict(s15p=(s15p,3.4),s28n=(s28n,3.95),s05=(s05,7.9),s10=(s10,7.23),s13=(s13,3.0),s21=(s21,2.8),s24=(s24,2.95),s28=(s28,6.6),s33=(s33,7.65))
+SH=dict(s15p=(s15p,3.4),s28n=(s28n,3.95),s28l=(s28l,10.05),s05=(s05,7.9),s10=(s10,7.23),s13=(s13,3.0),s21=(s21,2.8),s24=(s24,2.95),s28=(s28,6.6),s33=(s33,7.65))
 def assets():
     sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../street'));from brain import make
     v,a,h=make(512);yy,xx=np.mgrid[0:512,0:512]/512.;a1=np.exp(-(((xx-.56)/.13)**2+((yy-.50)/.075)**2));a=cv2.GaussianBlur(a,(0,0),1.2)
