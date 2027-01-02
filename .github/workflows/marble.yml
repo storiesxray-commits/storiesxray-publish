@@ -10,6 +10,7 @@ on:
       w: { required: false, type: string, default: "1080" }
       every: { required: false, type: string, default: "1" }
       only: { required: false, type: string, default: "" }
+      range: { required: false, type: string, default: "" }
 permissions:
   contents: read
 jobs:
@@ -20,7 +21,7 @@ jobs:
       fail-fast: false
       matrix:
         part: ${{ fromJSON(inputs.parts) }}
-    env: { PART: "${{ matrix.part }}", OF: "${{ inputs.of }}", SPP: "${{ inputs.spp }}", W: "${{ inputs.w }}", EVERY: "${{ inputs.every }}", ONLY: "${{ inputs.only }}", XR_PH: /tmp/ph }
+    env: { PART: "${{ matrix.part }}", OF: "${{ inputs.of }}", SPP: "${{ inputs.spp }}", W: "${{ inputs.w }}", EVERY: "${{ inputs.every }}", ONLY: "${{ inputs.only }}", RANGE: "${{ inputs.range }}", XR_PH: /tmp/ph }
     steps:
       - uses: actions/checkout@v4
         with: { filter: "blob:none", sparse-checkout: "/engine/marble/\n/videos/xr078-biggest-regret/", sparse-checkout-cone-mode: false }
@@ -28,6 +29,6 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q numpy scipy opencv-python-headless mitsuba==3.10.0 pyoidn cffi
       - run: python engine/marble/get.py /tmp/ph
-      - run: python videos/xr078-biggest-regret/film.py world out --w "$W" --spp "$SPP" --part "$PART/$OF" --every "$EVERY" --only "$ONLY" && ls out | wc -l
+      - run: python videos/xr078-biggest-regret/film.py world out --w "$W" --spp "$SPP" --part "$PART/$OF" --every "$EVERY" --only "$ONLY" --range "$RANGE" && ls out | wc -l
       - uses: actions/upload-artifact@v4
         with: { name: "marble-${{ inputs.w }}-${{ matrix.part }}", path: out, retention-days: 3, compression-level: 0 }

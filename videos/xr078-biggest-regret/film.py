@@ -25,6 +25,9 @@ def fall(i,t0,v0,w):                                                   # one pie
             L.append((p.copy(),a.copy()))
         _sim[key]=L
     return _sim[key]
+def relief(o,e,A_=None,step=.003,key='B',fillet=False):                 # the sculpture itself comes through the solid stone; no swelling: it smeared the folds
+    A_=A_ if A_ is not None else T().translate([0,0,Z.ST]); on=e>-.53; f=on and fillet; Z.block(o,key,0,float(e-.045) if f else -.5,.45 if f else 0.,(1.,1.),step=step,A_=A_)
+    if on: Z.figure(o,key+'her','her_cut',A_.translate([0,float(-(Z.BD/2-.02)-e),0]),b=Z.marble('skin'))
 SEQ=[8,9,11,10,1,6,12,0,4,5,2,3,7]; FT={8:15.60,9:15.72,1:17.06,11:17.12,10:17.16}; [FT.setdefault(i,18.60+.035*k) for k,i in enumerate([0,6,12,4,5,2,3,7])]; _r=np.random.default_rng(6); VEL={i:((.35+.5*_r.random()+(.25 if i<4 else 0),-.55*_r.random()-.15,.05),(_r.normal()*3,_r.normal()*4,_r.normal()*3)) for i in range(NP)}
 MK=lambda v:Z.memo(('b','mark',round(v,3)),lambda:Z.mi.load_dict({'type':'twosided','b':{'type':'diffuse','reflectance':{'type':'rgb','value':float(v)}}}))
 def other(o,t,state,rot=0.,mark=False):
@@ -63,18 +66,18 @@ def shot(t):
         o=room(.92); a0=((-.22,-4.05,1.58),(-.02,0,1.37)); a1=((-.10,-3.55,1.60),(0,0,1.40))
         if n=='end': z=se(54.8,58.6,t); a=(mx((-.02,-3.25,1.64),a0[0],z),mx((.02,0,1.45),a0[1],z)); d.update(scan=mx(2.36,.55,se(55.0,57.35,t)),xray=1.); Z.block(o,'B',0,-.5,0.,step=.004); chips(o,t); d.update(o=o,cam=a,fov=36.)
         else:
-            k=se(2.0,3.75,t); z=ss(0,2.3,t); a=(mx(mx(a0[0],a1[0],z),(.92,-6.15,1.70),k),mx(mx(a0[1],a1[1],z),(.60,0,1.26),k)); bk=se(4.25,5.05,t); other(o,t,'broken',-50.)
-            e=mx(-.10,.140,bk) if bk>1e-4 else -.5; Z.block(o,'B',0,float(e),float(mx(.6,1,ss(4.3,4.7,t))),(1.,float(mx(.5,1.,ss(4.35,5.1,t)))),step=.004); d.update(o=o,cam=a,fov=float(mx(36.,43.,k)))
+            k=se(2.0,3.75,t); z=ss(0,2.3,t); a=(mx(mx(a0[0],a1[0],z),(.92,-6.15,1.70),k),mx(mx(a0[1],a1[1],z),(.60,0,1.26),k)); bk=se(4.0,5.1,t); other(o,t,'broken',-50.)
+            relief(o,float(mx(-.56,.140,bk)) if bk>1e-4 else -.56,step=.004); d.update(o=o,cam=a,fov=float(mx(36.,43.,k)))
             if t<2.2: d.update(xray=1.,scan=mx(.50,2.36,cl(t/2.08)**1.25),below=0)
     elif n=='why':
-        sh=.004*np.sin(t*75)*(bump(6.6,.15,t)+bump(7.05,.15,t)+bump(7.6,.18,t)); o=room(); o['ch']=dict(o['ch'],to_world=T().translate([CH[0]+abs(sh),CH[1],Z.ST+.012+2*abs(sh)]).rotate([0,0,1],float(np.degrees(CH[2])+sh*900)).scale(1.35)); e=.128-.022*ss(5.3,6.4,t)+.018*bump(6.62,.16,t)+.024*bump(7.05,.16,t)+.085*ss(7.2,8.1,t); Z.block(o,'B',0,float(e),1.,(1.,1.),step=.004,A_=T().translate([sh*.6,0,Z.ST+abs(sh)*.5]))
+        sh=.004*np.sin(t*75)*(bump(6.6,.15,t)+bump(7.05,.15,t)+bump(7.6,.18,t)); o=room(); o['ch']=dict(o['ch'],to_world=T().translate([CH[0]+abs(sh),CH[1],Z.ST+.012+2*abs(sh)]).rotate([0,0,1],float(np.degrees(CH[2])+sh*900)).scale(1.35)); e=.128-.022*ss(5.3,6.4,t)+.018*bump(6.62,.16,t)+.024*bump(7.05,.16,t)+.085*ss(7.2,8.1,t); relief(o,float(e+.012),step=.003,A_=T().translate([sh*.6,0,Z.ST+abs(sh)*.5]))
         k=ss(5.3,8.7,t); d.update(o=o,cam=(mx((.62,-4.0,1.40),(.20,-2.75,1.66),k),mx((.05,0,1.34),(.05,0,1.62),k)),fov=42.)
     elif n in('hall','ask','count'):
         NARROW[0]=int(n!='hall'); o={}; L=[]; W=np.array([1.,.86,.66]); C=np.array([.72,.86,1.]); q=(-.5,0.,(1.,0.))
         if n=='hall':
             for a,b in HB+HS: x,y=XY(a,b); on=max(.10,ss(0,.28,t-(8.42+.20*b+.05*abs(a-5.5)))); two=ss(12.55,12.95,t); w=0; S=(a,b)in HS; near=0; c=W*on*(0 if a in(4,5,6,7) and b>4 else 1)*(1-two)*.9+two*W*.02; L.append((x,y,1.12,c))
             k=se(10.05,12.75,t)*.97+.02*ss(8.6,10.1,t)+.01*ss(12.6,14.1,t); cam=(mx((2.35,-7.0,1.72),(2.10,11.0,1.72),k),mx((2.35,4.5,1.42),(2.10,16.1,1.34),k)); fov=mx(56,58,k); L+=[(1.42,16.1,1.0,C*1.25*max(two,.5*ss(0,.3,t-10.))),(3.10,16.1,.95,W*1.35*max(two,.5*ss(0,.3,t-10.)))]
-            A=T().translate([1.42,16.1,Z.ST]); Z.block(o,'K',0,float(mx(-.35,.128,se(12.45,13.25,t))),float(ss(12.6,13.,t)),(1.,1.),step=.005,A_=A); Z.stand(o,'Ks',T().translate([1.42,16.1,0])); M=T().translate([3.10,16.1,Z.ST]).rotate([0,0,1],-35); Z.figure(o,'Ko','other_body',M); Z.stand(o,'Kt',T().translate([3.10,16.1,0]).scale([.5,.55,1]))
+            A=T().translate([1.42,16.1,Z.ST]); relief(o,float(mx(-.56,.14,se(12.2,13.25,t))),key='K',A_=A,step=.005); Z.stand(o,'Ks',T().translate([1.42,16.1,0])); M=T().translate([3.10,16.1,Z.ST]).rotate([0,0,1],-35); Z.figure(o,'Ko','other_body',M); Z.stand(o,'Kt',T().translate([3.10,16.1,0]).scale([.5,.55,1]))
         elif n=='ask':
             L=[(x,y,1.15,C*.10) for x,y in(XY(a,b) for a,b in HB+HS)]; f=ss(26.0,26.15,t); L.append((XY(4,0)[0],0,1.15,W*1.3*(1-f)))
             TR=[(26.05,(2,1)),(26.80,(7,3)),(27.40,(1,5)),(27.90,(8,6)),(28.32,(4,2)),(28.66,(3,8)),(28.94,(6,4)),(29.16,(0,3)),(29.33,(9,1)),(29.47,(5,5))]
@@ -83,14 +86,16 @@ def shot(t):
         else:
             for a,b in HB: x,y=XY(a,b); on=ss(0,.16,t-(29.80+.0095*(b*10+a))); L.append((x,y,.95,C*.10*(1-on)+(W*.95+C*.15)*on))
             for a,b in HS: x,y=XY(a,b); L.append((x,y,1.15,C*.10+W*.34*ss(29.9,30.6,t)))
-            e=mx(-.45,.13,se(32.15,33.35,t)); q=(float(np.round(e,2)),1.,(1.,1.)); k=se(31.5,34.3,t); cam=(mx((0,-7.,37.5),(-.72,-5.3,2.15),k),mx((0,16.9,0),(-.90,0,1.32),k)); fov=mx(50,47,k)
+            e=mx(-.56,.14,se(32.1,33.4,t)); k=se(31.5,34.3,t); cam=(mx((0,-7.,37.5),(-.72,-5.3,2.15),k),mx((0,16.9,0),(-.90,0,1.32),k)); fov=mx(50,47,k)
+        if n=='count' and t>32.1:
+            for a,b in HB: x,y=XY(a,b); Z.figure(o,f'hh{a}_{b}','her_cut',T().translate([x,y-(Z.BD/2-.02)-float(e),Z.ST]),b=Z.marble('skin'))
         many(o,*q,step=.010 if n=='count' and t>32.8 else .016,words=n=='hall',fine=n=='count' and t>33.3,skip=[(a,b) for a in(4,5,6,7) for b in(5,6,7)] if n=='hall' else ()); Z.pools(o,'pool',L,k=1.9); d.update(o=o,cam=cam,fov=float(fov),env=-1.)
     elif n=='down':
         o=room(.9); Z.spot(o,'rim',(4.4,-3.2,2.9),(1.75,-.8,1.5),(1.,.86,.70),26.,24,14); other(o,t,'fall'); k=ss(14.1,18.5,t); h=se(18.5,19.5,t); d.update(o=o,cam=(mx(mx((1.45,-3.7,1.60),(1.60,-2.95,1.68),k),(1.60,-4.7,1.25),h),mx(mx((1.56,-.7,1.48),(1.62,-.7,1.56),k),(1.78,-.75,1.10),h)),fov=42.,shake=.006*bump(19.02,.12,t))
     elif n=='you':
         o=room(.85); Z.block(o,'B',0,-.5,0.,step=.005); k=ss(19.9,24.2,t); d.update(o=o,cam=(mx((-.55,-5.2,1.55),(-.25,-4.5,1.58),k),(0.,0,1.33)),fov=36.,scan=(2.42-2.05*ss(20.75,22.7,t)),xray=1.)
     elif n=='nohurt':
-        sh=.0035*np.sin(t*80)*(bump(36.15,.1,t)+bump(36.60,.1,t)+.6*bump(37.9,.15,t)); o=room(1.); w=se(36.75,37.9,t); Z.block(o,'B',0,float(mx(-.09,.145,w)) if t>36.76 else -.5,float(mx(.7,1.,ss(37.1,37.6,t))),(1.,.97),step=.003); k=se(34.9,38.3,t); d.update(o=o,cam=(mx((-1.05,-5.1,1.75),(.30,-2.35,1.68),k)+np.array([0,0,sh]),mx((.02,-.3,1.30),(.07,-.5,1.72),k)),fov=36.)
+        sh=.0035*np.sin(t*80)*(bump(36.15,.1,t)+bump(36.60,.1,t)+.6*bump(37.9,.15,t)); o=room(1.); w=se(36.55,37.95,t); relief(o,float(mx(-.56,.15,w)) if t>36.56 else -.56); k=se(34.9,38.3,t); d.update(o=o,cam=(mx((-1.05,-5.1,1.75),(.30,-2.35,1.68),k)+np.array([0,0,sh]),mx((.02,-.3,1.30),(.07,-.5,1.72),k)),fov=36.)
     elif n=='fix':
         o=room(.60,2.2); Z.spot(o,'rim',(4.2,-3.6,2.7),(1.7,-.8,1.35),(1.,.86,.70),20.,24,14); other(o,t,'heal',-28.); g=ss(41.9,42.6,t); q=PC.mean(0)+np.array([-.03,.02,.05]); ca,sa=np.cos(np.radians(-28)),np.sin(np.radians(-28)); c=O+np.array([q[0]*ca-q[1]*sa,q[0]*sa+q[1]*ca,q[2]]); g>.01 and Z.orb(o,'mint',c,.035,Z.MINT,(110+170*ss(44.6,45.4,t))*g); k=se(41.9,45.4,t); a=se(39.5,41.4,t); d.update(o=o,cam=(mx(mx((1.9,-3.3,.62),(1.45,-4.1,1.30),a),(1.60,-3.05,1.62),k),mx(mx((1.95,-.95,.22),(1.66,-.75,1.05),a),(1.66,-.75,1.47),k)),fov=42.)
     elif n=='sorry':
@@ -126,7 +131,7 @@ if __name__=='__main__':
         for t in map(float,sys.argv[2].split(',')): a=time.time(); c=frame(t,W,W*16//9,opt('--spp',8)); cv2.putText(c,f'{t:.2f}',(6,22),0,.6,(0,0,255),2); I.append(c); print(t,round(time.time()-a,1),flush=True)
         n=min(opt('--n',8),len(I)); I+=[np.zeros_like(I[0])]*(-len(I)%n); cv2.imwrite(sys.argv[3],np.vstack([np.hstack(I[k:k+n]) for k in range(0,len(I),n)]))
     elif sys.argv[1]=='world':
-        OD=sys.argv[2]; W=opt('--w',1080); F=60; pi,pn=map(int,opt('--part','0/1').split('/')); os.makedirs(OD,exist_ok=True); q=[x for x in opt('--only','').split(',') if x]; nm=lambda i:NAMES[max(k for k,c in enumerate(CUTS) if i/F>=c-1e-6)]; L=[i for i in range(0,round(END*F),opt('--every',1)) if not q or nm(i) in q][pi::pn]
+        OD=sys.argv[2]; W=opt('--w',1080); F=60; pi,pn=map(int,opt('--part','0/1').split('/')); os.makedirs(OD,exist_ok=True); q=[x for x in opt('--only','').split(',') if x]; rg=[tuple(map(float,x.split('-'))) for x in opt('--range','').split(',') if x]; nm=lambda i:NAMES[max(k for k,c in enumerate(CUTS) if i/F>=c-1e-6)]; L=[i for i in range(0,round(END*F),opt('--every',1)) if (not q or nm(i) in q) and (not rg or any(a<=i/F<b for a,b in rg))][pi::pn]
         for i in L:
             p=f'{OD}/{i:05d}.jpg'
             if not os.path.exists(p): a=time.time(); cv2.imwrite(p,frame(i/F,W,W*16//9,opt('--spp',8),seed=i%5),[1,96]); print(i,round(time.time()-a,1),flush=True)
