@@ -12,7 +12,7 @@
  "status": "hold",
  "hold_reason": "IN PRODUCTION 1/1/2027 22:50 Cordoba (owner 1/1 22:45 chat session): recut to ~60 s with the recorded voices, answer at the end, new 5 s opening. Others: take another topic.",
  "title": "You heard your name. NOBODY called you.",
- "thumb_time": 0.9,
+ "thumb_time": 0.35,
  "experiment": {
   "engine": "hyperframes",
   "engine_note": "Real licensed footage (Coverr) with rings of light on the walls and a brain inside a real head, plus own worlds: a ray-traced pool (engine/pool) and a path-traced night hallway (engine/house)",
@@ -21,7 +21,7 @@
   "lab_id": "H24",
   "topic_type": "mystery-perception",
   "duration_bucket": "long",
-  "duration_s": 70.2,
+  "duration_s": 69.733,
   "duration_note": "Owner 24/12: up to 2 minutes when the explanation needs it",
   "x01": "none",
   "hook_type": "personal_situation_with_sound",
@@ -162,7 +162,7 @@
   ]
  },
  "thumbnail": {
-  "time": 0.9,
+  "time": 0.35,
   "zoom": 1.0,
   "focus": [
    0.5,
@@ -170,9 +170,9 @@
   ],
   "protect": [
    150,
-   535,
-   930,
-   1420
+   90,
+   1010,
+   1130
   ],
   "circle": false,
   "rays": false,
@@ -180,7 +180,7 @@
   "glow": false,
   "font": "anton",
   "tilt": 0,
-  "text_y": 130,
+  "text_y": 1230,
   "band": 0,
   "lines": [
    {
@@ -198,16 +198,23 @@
       "text": "NOBODY CALLED"
      }
     ],
-    "text_y": 230
+    "text_y": 1300
    },
    {
-    "font": "space-grotesk"
+    "lines": [
+     {
+      "text": "WHO SAID"
+     },
+     {
+      "text": "THAT?"
+     }
+    ]
    }
   ],
   "pick": 0,
   "saturation": 1.08,
   "contrast": 1.06,
-  "design_note": "Element: a man from behind, facing his own name glowing in his empty house"
+  "design_note": "Element: his own name, in light, going into his ear"
  },
  "brand_sting": false
 }

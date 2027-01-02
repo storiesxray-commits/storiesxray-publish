@@ -4,7 +4,7 @@
  "topic": "Hearing your name when nobody called",
  "central_question": "If nobody called you, whose voice was it?",
  "duration_estimated_s": 70,
- "duration_real_s": 70.1833,
+ "duration_real_s": 69.7333,
  "hook_lab": {
   "chosen": "You heard your name.",
   "why": "Four words that have happened to almost everyone; the call itself follows at 1.2 s and nobody is there.",
@@ -107,7 +107,7 @@
   "0-0.3": "the letters of his name already glow on his hair",
   "0.3-1": "they slide toward his ear",
   "1-2": "the far call, and they go in",
-  "2-3": "the whole room: nobody",
+  "2-3": "a look around: nobody in the whole house",
   "3-5": "his face: who is calling us?",
   "first_reward_s": 2.2
  },
@@ -117,7 +117,7 @@
    "type": "macro",
    "question": "If nobody called you, whose voice was it?",
    "open_s": 4.2,
-   "close_s": 57.52,
+   "close_s": 57.07,
    "promise": "So who's calling us?",
    "reward": "one of your brain's guesses"
   },
@@ -143,7 +143,7 @@
    "id": "L3",
    "type": "micro",
    "question": "Why my name?",
-   "open_s": 43.73,
+   "open_s": 43.28,
    "close_s": 53.5,
    "promise": "But why my name?",
    "reward": "your brain reacts more to it, even asleep"
@@ -257,14 +257,14 @@
   {
    "t0": 2.117,
    "t1": 3.95,
-   "sees": "the whole room: one lamp, one chair, one man; the last mint ring crosses the wall and dies",
+   "sees": "a slow look around: an open door with a bare room, and a moonlit hallway with nobody in it",
    "hears": "But nobody called you.",
-   "understands": "somebody seemed to call; the wide shot proves the room is empty",
+   "understands": "somebody seemed to call; we turn to look and the house is empty",
    "open_question": "then who?",
-   "new_info": "the whole room: one lamp, one chair, one man; the last mint ring crosses the wall and dies",
+   "new_info": "a slow look around: an open door with a bare room, and a moonlit hallway with nobody in it",
    "emotion": "unease",
-   "visual_aid": "augmented",
-   "device": "augmented shot s02",
+   "visual_aid": "ours",
+   "device": "ours shot s02h",
    "exit_risk": "low",
    "reward": "unease"
   },
@@ -298,7 +298,7 @@
   },
   {
    "t0": 7.217,
-   "t1": 9.628,
+   "t1": 10.608,
    "sees": "the board over black water: two flashes with a beep and a white ring on the water, a third with neither",
    "hears": "When these squares light up, listen for a beep. (beep, beep, nothing)",
    "understands": "you were told to try something: this is the test",
@@ -306,13 +306,13 @@
    "new_info": "the board over black water: two flashes with a beep and a white ring on the water, a third with neither",
    "emotion": "suspense",
    "visual_aid": "ours",
-   "device": "ours shot s10",
+   "device": "ours shot s10n",
    "exit_risk": "medium: a test with no words",
    "reward": "suspense"
   },
   {
-   "t0": 9.628,
-   "t1": 12.039,
+   "t0": 10.608,
+   "t1": 14.0,
    "sees": "the board over black water: two flashes with a beep and a white ring on the water, a third with neither",
    "hears": "When these squares light up, listen for a beep. (beep, beep, nothing)",
    "understands": "you were told to try something: this is the test",
@@ -320,27 +320,13 @@
    "new_info": "the board over black water: two flashes with a beep and a white ring on the water, a third with neither",
    "emotion": "suspense",
    "visual_aid": "ours",
-   "device": "ours shot s10",
+   "device": "ours shot s10n",
    "exit_risk": "medium: a test with no words",
    "reward": "suspense"
   },
   {
-   "t0": 12.039,
-   "t1": 14.45,
-   "sees": "the board over black water: two flashes with a beep and a white ring on the water, a third with neither",
-   "hears": "When these squares light up, listen for a beep. (beep, beep, nothing)",
-   "understands": "you were told to try something: this is the test",
-   "open_question": "did the third one beep?",
-   "new_info": "the board over black water: two flashes with a beep and a white ring on the water, a third with neither",
-   "emotion": "suspense",
-   "visual_aid": "ours",
-   "device": "ours shot s10",
-   "exit_risk": "medium: a test with no words",
-   "reward": "suspense"
-  },
-  {
-   "t0": 14.45,
-   "t1": 16.7667,
+   "t0": 14.0,
+   "t1": 16.3167,
    "sees": "he lowers the page, unsure",
    "hears": "Wait. Did that last one beep?",
    "understands": "the third flash was different and he says what you are thinking",
@@ -353,8 +339,8 @@
    "reward": "doubt"
   },
   {
-   "t0": 16.767,
-   "t1": 19.7667,
+   "t0": 16.317,
+   "t1": 19.3167,
    "sees": "the last flash again from the water: the reflection is a perfect mirror, not one ripple",
    "hears": "No. The last one was silent.",
    "understands": "his doubt is settled by looking at the water",
@@ -367,8 +353,8 @@
    "reward": "proof"
   },
   {
-   "t0": 19.767,
-   "t1": 22.8667,
+   "t0": 19.317,
+   "t1": 22.4167,
    "sees": "the volunteer before the lit squares; with each flash a white ring closes on her ears",
    "hears": "Scientists at Yale tried this for real.",
    "understands": "your test was a toy; this is the real one",
@@ -381,8 +367,8 @@
    "reward": "focus"
   },
   {
-   "t0": 22.867,
-   "t1": 26.2667,
+   "t0": 22.417,
+   "t1": 24.117,
    "sees": "seen from above: flash and ring, flash and ring, flash and ring; then a flash with no ring",
    "hears": "After many rounds, they left the beep out,",
    "understands": "she has learned flash and beep together; now one goes missing",
@@ -395,8 +381,22 @@
    "reward": "trap"
   },
   {
-   "t0": 26.267,
-   "t1": 28.2167,
+   "t0": 24.117,
+   "t1": 25.8167,
+   "sees": "seen from above: flash and ring, flash and ring, flash and ring; then a flash with no ring",
+   "hears": "After many rounds, they left the beep out,",
+   "understands": "she has learned flash and beep together; now one goes missing",
+   "open_question": "did she notice?",
+   "new_info": "seen from above: flash and ring, flash and ring, flash and ring; then a flash with no ring",
+   "emotion": "trap",
+   "visual_aid": "ours",
+   "device": "ours shot s15p",
+   "exit_risk": "low",
+   "reward": "trap"
+  },
+  {
+   "t0": 25.817,
+   "t1": 27.7667,
    "sees": "she turns her head, a silhouette with no face",
    "hears": "and asked: did you hear it?",
    "understands": "the beep was missing: what will she say?",
@@ -409,8 +409,8 @@
    "reward": "question"
   },
   {
-   "t0": 28.217,
-   "t1": 31.1333,
+   "t0": 27.767,
+   "t1": 30.6833,
    "sees": "the squares light in silence; the mint line crosses her and a ring opens from inside her head",
    "hears": "Many people said yes. Including",
    "understands": "the answer to the question, and where it came from",
@@ -423,22 +423,22 @@
    "reward": "shock"
   },
   {
-   "t0": 31.133,
-   "t1": 32.6667,
-   "sees": "an ordinary young man looks at us, calm",
+   "t0": 30.683,
+   "t1": 32.2167,
+   "sees": "him, alone in his chair, an ordinary evening",
    "hears": "perfectly healthy people.",
-   "understands": "you suspect something was wrong with them: look at him",
+   "understands": "you suspect something was wrong with them: look at him, he is fine",
    "open_question": "what did they hear?",
-   "new_info": "an ordinary young man looks at us, calm",
+   "new_info": "him, alone in his chair, an ordinary evening",
    "emotion": "recognition",
    "visual_aid": "real",
-   "device": "real shot s20",
+   "device": "real shot s07n",
    "exit_risk": "low",
    "reward": "recognition"
   },
   {
-   "t0": 32.667,
-   "t1": 35.2167,
+   "t0": 32.217,
+   "t1": 34.7667,
    "sees": "the same frame as your test: a mint ring crosses and the water under it does not move",
    "hears": "They heard a beep that was never played.",
    "understands": "what they heard, drawn in the place where you heard nothing",
@@ -451,8 +451,8 @@
    "reward": "awe"
   },
   {
-   "t0": 35.217,
-   "t1": 38.5167,
+   "t0": 34.767,
+   "t1": 38.0667,
    "sees": "the mint line opens his head: a white ring from outside reaches the brain and the hearing area wakes",
    "hears": "Your brain doesn't just wait for sounds.",
    "understands": "if the water did not move, the sound was somewhere else: inside",
@@ -465,8 +465,8 @@
    "reward": "discovery"
   },
   {
-   "t0": 38.517,
-   "t1": 41.4667,
+   "t0": 38.067,
+   "t1": 41.0167,
    "sees": "a drop, a ring; a drop, a ring; the third drop still hangs and a mint ring is already on the water",
    "hears": "It guesses what comes next. And",
    "understands": "how a guess gets ahead of the sound",
@@ -479,8 +479,8 @@
    "reward": "insight"
   },
   {
-   "t0": 41.467,
-   "t1": 43.7333,
+   "t0": 41.017,
+   "t1": 43.2833,
    "sees": "the ring is born in his brain and spills into the empty room",
    "hears": "sometimes, you hear the guess.",
    "understands": "the same thing that happened on the water happens in him",
@@ -493,8 +493,8 @@
    "reward": "click"
   },
   {
-   "t0": 43.733,
-   "t1": 44.6167,
+   "t0": 43.283,
+   "t1": 44.1667,
    "sees": "his eyes stay open, fixed ahead",
    "hears": "But why my name?",
    "understands": "a beep is not a name, and he notices",
@@ -507,8 +507,8 @@
    "reward": "challenge"
   },
   {
-   "t0": 44.617,
-   "t1": 47.967,
+   "t0": 44.167,
+   "t1": 47.517,
    "sees": "a sleeping brain breathes over its reflection; Danny drifts in and a large area wakes; Emma and Lucas arrive and it flickers",
    "hears": "Nobody knows for sure. But your name is special. In some studies, sleeping brains reacted more to their own name than to other names.",
    "understands": "the honest answer, and the best clue there is",
@@ -521,8 +521,8 @@
    "reward": "wonder"
   },
   {
-   "t0": 47.967,
-   "t1": 51.317,
+   "t0": 47.517,
+   "t1": 50.867,
    "sees": "a sleeping brain breathes over its reflection; Danny drifts in and a large area wakes; Emma and Lucas arrive and it flickers",
    "hears": "Nobody knows for sure. But your name is special. In some studies, sleeping brains reacted more to their own name than to other names.",
    "understands": "the honest answer, and the best clue there is",
@@ -535,8 +535,8 @@
    "reward": "wonder"
   },
   {
-   "t0": 51.317,
-   "t1": 54.6667,
+   "t0": 50.867,
+   "t1": 54.2167,
    "sees": "a sleeping brain breathes over its reflection; Danny drifts in and a large area wakes; Emma and Lucas arrive and it flickers",
    "hears": "Nobody knows for sure. But your name is special. In some studies, sleeping brains reacted more to their own name than to other names.",
    "understands": "the honest answer, and the best clue there is",
@@ -549,8 +549,8 @@
    "reward": "wonder"
   },
   {
-   "t0": 54.667,
-   "t1": 57.3167,
+   "t0": 54.217,
+   "t1": 56.8667,
    "sees": "a moonlit hallway with nobody in it; we walk in slowly",
    "hears": "So in a quiet house,",
    "understands": "sleep and silence: where it happens",
@@ -563,8 +563,8 @@
    "reward": "stillness"
   },
   {
-   "t0": 57.317,
-   "t1": 59.117,
+   "t0": 56.867,
+   "t1": 58.667,
    "sees": "faint dotted rings around his head, the guesses; one of them grows and fills the room",
    "hears": "your name may be one of your brain's favorite guesses.",
    "understands": "the answer to the question of the film",
@@ -577,8 +577,8 @@
    "reward": "resolution"
   },
   {
-   "t0": 59.117,
-   "t1": 60.9167,
+   "t0": 58.667,
+   "t1": 60.4667,
    "sees": "faint dotted rings around his head, the guesses; one of them grows and fills the room",
    "hears": "your name may be one of your brain's favorite guesses.",
    "understands": "the answer to the question of the film",
@@ -591,10 +591,10 @@
    "reward": "resolution"
   },
   {
-   "t0": 60.917,
-   "t1": 63.958,
+   "t0": 60.467,
+   "t1": 62.906,
    "sees": "135 calm lights; one of them, whose ring keeps coming back; a warm light arrives beside it",
-   "hears": "But if the voices keep coming, or they scare you,",
+   "hears": "Once in a while? That is common. But if the voices keep coming, or they scare you, talk to a doctor.",
    "understands": "common does not mean always fine: when to ask for help",
    "open_question": "and then?",
    "new_info": "135 calm lights; one of them, whose ring keeps coming back; a warm light arrives beside it",
@@ -605,10 +605,10 @@
    "reward": "care"
   },
   {
-   "t0": 63.958,
-   "t1": 67.0,
+   "t0": 62.906,
+   "t1": 65.344,
    "sees": "135 calm lights; one of them, whose ring keeps coming back; a warm light arrives beside it",
-   "hears": "But if the voices keep coming, or they scare you,",
+   "hears": "Once in a while? That is common. But if the voices keep coming, or they scare you, talk to a doctor.",
    "understands": "common does not mean always fine: when to ask for help",
    "open_question": "and then?",
    "new_info": "135 calm lights; one of them, whose ring keeps coming back; a warm light arrives beside it",
@@ -619,22 +619,22 @@
    "reward": "care"
   },
   {
-   "t0": 67.0,
-   "t1": 68.2333,
-   "sees": "a real doctor, in cap and mask, leans over the work",
-   "hears": "talk to a doctor.",
-   "understands": "the warm light has a face",
-   "open_question": "and tonight?",
-   "new_info": "a real doctor, in cap and mask, leans over the work",
-   "emotion": "trust",
-   "visual_aid": "real",
-   "device": "real shot s33b",
+   "t0": 65.344,
+   "t1": 67.7833,
+   "sees": "135 calm lights; one of them, whose ring keeps coming back; a warm light arrives beside it",
+   "hears": "Once in a while? That is common. But if the voices keep coming, or they scare you, talk to a doctor.",
+   "understands": "common does not mean always fine: when to ask for help",
+   "open_question": "and then?",
+   "new_info": "135 calm lights; one of them, whose ring keeps coming back; a warm light arrives beside it",
+   "emotion": "care",
+   "visual_aid": "ours",
+   "device": "ours shot s33",
    "exit_risk": "low",
-   "reward": "trust"
+   "reward": "care"
   },
   {
-   "t0": 68.233,
-   "t1": 70.1833,
+   "t0": 67.783,
+   "t1": 69.7333,
    "sees": "the empty hallway: a mint ring comes from the dark end and passes us; nothing moves",
    "hears": "(whisper) Danny.",
    "understands": "you know who it is now, and it still gives you a shiver",

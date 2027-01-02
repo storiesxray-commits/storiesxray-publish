@@ -167,6 +167,7 @@ def s02():
     for i,f in enumerate(A):t=i/60;yield ring(f,(-260,620),330+2100*io(-.45,1.75,t),1.35*ss(0,.05,t)*(1-ss(.85,1.3,t)),M(f),w=150)
 def s04():yield from takes(SC(),11.8,1.95,lambda u:585+45*u,(1.06,1.14),y=0.,ex=1.5,g=.80)
 def s07():yield from takes(US(),0.,2.5,745,(1.,1.10),y=.55,ex=1.15)
+def s07n():yield from takes(US(),2.,1.62,738,(1.10,1.18),y=.42,ex=1.18)   # a perfectly healthy person: him
 def s08():yield from takes(CA(),6.55,1.5,lambda u:205-20*u,(1.12,1.17),y=.10,ex=1.22)   # eyes up, serious
 def s02b():yield from takes(CA(),4.95,1.88,lambda u:268-45*u,(1.20,1.30),y=.12,ex=1.25)   # he blinks, and his eyes stay open: he heard it
 def s12():yield from takes(SC(),8.9,2.32,lambda u:440+40*u,(1.,1.06),ex=1.5,g=.80)
@@ -224,7 +225,7 @@ def vol(src,a,d,x,z,glow,speed=1.,y=0.,extra=None,py=-120,ps=1.):
     for i,f in enumerate(A):
         t=i/60;g=cv2.cvtColor(f,cv2.COLOR_BGR2GRAY).astype(np.float32)/255;k=np.clip((g-.085)/.10,0,1);k=cv2.GaussianBlur(k,(0,0),1.1);e=glow(t);pl=cv2.addWeighted(lo,1-e,hi,e,0);o=Tk[i]-Tk[0];zz=1.+.05*i/len(A)
         T=np.float32([[zz*ps,0,540-540*zz*ps+o[0]],[0,zz*ps,960-960*zz*ps+o[1]+py]]);pl=cv2.warpAffine(pl,T,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE);fog=ss(1500,1050,yy)
-        wrap=cv2.resize(cv2.GaussianBlur(cv2.resize(pl*k[...,None],(135,240),interpolation=cv2.INTER_AREA),(0,0),4.5),(W,H));body=np.clip(f.astype(np.float32)/255*.55*(1-k[...,None]),0,.10)*np.float32([1.05,1.,.92])
+        wrap=cv2.resize(cv2.GaussianBlur(cv2.resize(pl*k[...,None],(135,240),interpolation=cv2.INTER_AREA),(0,0),4.5),(W,H));body=np.clip(f.astype(np.float32)/255*1.05*(1-k[...,None]),0,.19)*np.float32([1.05,1.,.92])
         q=pl*k[...,None]*fog[...,None]+body+wrap*(.05+.17*(1-k[...,None]))+np.float32([.022,.017,.013]);q=np.clip(q*255,0,255).astype(np.uint8)
         yield extra(q,t,i,1-k,A) if extra else q
 KW=([0,1,2,3,4,5,6.5,8,9,10,11,12,13,14,15,17],[750,735,715,700,690,680,675,625,592,585,615,705,802,870,890,890]);KL=([0,.6,1.2,1.8,2.4,3,3.6,4.2,4.8,5.4,6],[790,705,660,615,570,562,540,570,600,592,495])
@@ -255,7 +256,7 @@ def s10b():yield from vol(LI(),.7,1.55,fol(KL,.7,1.55),(1.10,1.16),lambda t:0.) 
 def s28b():   # asleep, and something under the blanket stirs; night light
     b=lut(.92,.98,.30,(1.20,1.0,.80))
     for i,f in enumerate(read(SL(),1.75,1.66,lambda u:640+15*u,(1.12,1.20),y=.08)):yield fin(f,b)
-SH=dict(s01e=2.14,s02b=1.88,s33b=1.60,s05b=1.40,s10b=1.55,s28b=1.66,s01=1.6,s01b=1.25,s01c=1.25,s01d=1.25,s02=2.78,s04=1.95,s07=2.5,s08=1.5,s09=1.85,s12=2.32,s14=3.1,s15=3.4,s16=2.0,s17=1.85,s18=4.2,s19=3.0,s20=2.35,s22=1.35,s23=3.3,s25=2.4,s26=2.35,s27=3.5,s30=2.65,s31=3.75,s32=1.6,s36=1.65,s37=4.95)
+SH=dict(s07n=1.60,s01e=2.14,s02b=1.88,s33b=1.60,s05b=1.40,s10b=1.55,s28b=1.66,s01=1.6,s01b=1.25,s01c=1.25,s01d=1.25,s02=2.78,s04=1.95,s07=2.5,s08=1.5,s09=1.85,s12=2.32,s14=3.1,s15=3.4,s16=2.0,s17=1.85,s18=4.2,s19=3.0,s20=2.35,s22=1.35,s23=3.3,s25=2.4,s26=2.35,s27=3.5,s30=2.65,s31=3.75,s32=1.6,s36=1.65,s37=4.95)
 def run(n,st):
     if st:
         a=[f for i,f in enumerate(globals()[n]())];k=[a[int(j)] for j in np.linspace(2,len(a)-3,5)];cv2.imwrite(f'{O}st_{n}.jpg',np.hstack([cv2.resize(x,(270,480),interpolation=cv2.INTER_AREA) for x in k]));print(n,len(a),flush=True);return

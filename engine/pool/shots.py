@@ -28,6 +28,9 @@ CAM=((0,1.5,-1.5),(0,1.75,12),.85)
 def s10(t):   # 23.85 the hall, then the test: 27.20 beep, 28.60 beep, 30.00 nothing
     k=io(-1.6,2.5,t);cam=mx((0,2.05,-5.6),CAM[0],k);p=.045*ss(.15,.9,t)+flash(t,3.35)+flash(t,4.75)+flash(t,6.15)
     R=[(0,5.2,(t-a)*1.12,1.05*(1-ss(.95,1.45,t-a)),WHITE,1) for a in(3.35,4.75)];return F(t,cam,CAM[1],CAM[2],p,R)
+def s10n(t):   # 2/1/2027: the board wakes while it is named, a shorter wait, then beep, beep, nothing
+    k=io(-1.2,2.3,t);cam=mx((.55,1.15,-3.4),CAM[0],k);p=.07*ss(-.1,.25,t)+.17*ss(.35,.85,t)*(1-ss(1.7,2.5,t))+.0*t+flash(t,2.90)+flash(t,4.30)+flash(t,5.70)
+    R=[(0,5.2,(t-a)*1.12,1.05*(1-ss(.95,1.45,t-a)),WHITE,1) for a in(2.90,4.30)];return F(t,cam,CAM[1],CAM[2],p,R)
 def s13(t):   # 33.40 the last one again, from the water: not one ripple
     k=io(-.8,3.6,t);return F(t,mx((.95,.30,1.2),(.45,.24,2.0),k),(0,1.72,12),.80,.045+.80*ss(1.42,1.58,t)*(1-ss(2.22,2.6,t)),lens=.01,foc=7)
 def s21(t):   # 55.95 same frame as the test; a ring of light crosses, the water does not move
@@ -44,10 +47,15 @@ def s24(t):   # 63.40 drip, drip, and a ring that did not wait for the drop
 def s28(t):   # 74.60 a sleeping brain over its reflection; 78.90 its own name; 80.30 other names
     k=io(-.6,6.2,t);br=.5+.5*math.sin(2*math.pi*(t-1.1)/3.4);w=.95*ss(4.22,4.5,t)*(1-.72*ss(4.9,5.6,t))+.20*ss(5.70,5.9,t)*(1-ss(6.1,6.7,t))
     D=[];mv=lambda a,b:io(a,b,t)
-    a=mv(-2.3,4.35) if SLOW else mv(2.75,4.35);D.append((0,0,3.0+2.9*a,.95,1.5*(ss(-1.6,-.5,t) if SLOW else ss(2.75,3.15,t))*(1-ss(4.25,4.75,t)),WHITE))
-    a=mv(4.55,5.80);g=0. if SOLO else 1.15*ss(4.55,4.9,t)*(1-ss(5.9,6.4,t));D+=[(1,-.52,3.7+2.0*a,.50,g,WHITE),(2,.52,3.5+2.0*a,.50,g,WHITE)]
+    a=mv(-4.1,4.35) if SLOW else mv(2.75,4.35);D.append((0,0,3.0+2.9*a,.95,1.5*(ss(-3.3,-2.5,t) if SLOW else ss(2.75,3.15,t))*(1-ss(4.25,4.75,t)),WHITE))
+    a=mv(4.55,5.80);g=0. if SOLO else 1.15*(ss(5.22,5.45,t) if SLOW else ss(4.55,4.9,t))*(1-ss(5.9,6.4,t));D+=[(1,-.52,3.7+2.0*a,.50,g,WHITE),(2,.52,3.5+2.0*a,.50,g,WHITE)]
     R=[(0,5.9,(t-4.25)*1.0,.9*(1-ss(.8,1.5,t-4.25)),WHITE,.5),(-.52,5.7,(t-5.75)*.7,.35*(1-ss(.4,.8,t-5.75)),WHITE,.3),(.52,5.5,(t-5.80)*.7,.35*(1-ss(.4,.8,t-5.80)),WHITE,.3)]
     R+=[(x,z,(t-b)*.55,.30*(1-ss(.7,1.5,t-b)),WHITE,.4) for x,z,b in((-1.5,8.6,.1),(1.3,8.0,1.0),(-.9,7.6,1.9))]
+    if SLOW:   # three setups: beside it, from above, and in front for the answer
+        if t<0:c,a=mx((1.9,.70,3.0),(1.35,.62,3.3),io(-3.6,.1,t)),(.05,.95,7)
+        elif t<2.95:c,a=mx((-.20,2.75,.10),(-.05,2.45,.60),io(-.2,3.1,t)),(0,1.06,6.4)
+        else:c,a=mx((.06,1.12,.9),(0,1.02,1.7),io(2.8,6.7,t)),(0,.92,7)
+        return F(t,c,a,.80,-1.,R,board=(0,1.12+.02*br,7.0,1.12,.50+.26*br+.5*w,w),dec=[d for d in D if d[4]>.01])
     return F(t,mx((.10,1.22,.1),(0,1.05,1.5),k),(0,.92,7),.80,-1.,R,board=(0,1.12+.02*br,7.0,1.12,.50+.26*br+.5*w,w),dec=[d for d in D if d[4]>.01])
 def s33(t):   # 89.20 the same 135, calm; down to one; 92.80 its ring comes back, closer and closer
     k=io(.5,3.5,t);cam=mx(TOP[0],(.16,1.25,2.95),k);aim=mx(TOP[1],(.13,.03,4.66),k);far=ss(1.8,3.4,t);fl=np.where(PICK,.85,-.12)*(1-far*.94);fl[0]=.95+.15*math.sin(t*2.2)
@@ -66,7 +74,7 @@ SOLO=SLOW=False
 def s28l(t):   # 1/1/2027: the whole answer about the name in one take: his name drifts in from far, slowly, and lands on 'own name'
     global SLOW
     SLOW=True;r=s28(t-3.45);SLOW=False;return r
-SH=dict(s15p=(s15p,3.4),s28n=(s28n,3.95),s28l=(s28l,10.05),s05=(s05,7.9),s10=(s10,7.23),s13=(s13,3.0),s21=(s21,2.8),s24=(s24,2.95),s28=(s28,6.6),s33=(s33,7.65))
+SH=dict(s10n=(s10n,6.85),s15p=(s15p,3.4),s28n=(s28n,3.95),s28l=(s28l,10.05),s05=(s05,7.9),s10=(s10,7.23),s13=(s13,3.0),s21=(s21,2.8),s24=(s24,2.95),s28=(s28,6.6),s33=(s33,7.65))
 def assets():
     sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../street'));from brain import make
     v,a,h=make(512);yy,xx=np.mgrid[0:512,0:512]/512.;a1=np.exp(-(((xx-.56)/.13)**2+((yy-.50)/.075)**2));a=cv2.GaussianBlur(a,(0,0),1.2)

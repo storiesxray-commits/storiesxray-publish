@@ -85,6 +85,8 @@ def s38(t):   # the same hallway; the call comes from the dark end and nothing m
     return cam,(wave((0,1.2,9.3),r,w=.42,k=1.75*ss_(0,.35,t-.20)*(1+.9*ss_(5,8.5,r)))if r>0 else None)
 def s30h(t):   # short cut: the quiet house, nothing in it; the camera walks in slowly
     return ((.16,1.38,.45+.34*t),(-.02,1.14,9.4),57),None
+def s02h(t):   # the head turns to look for whoever called: an open door, an empty room, an empty hallway
+    k=io(-.25,1.35,t);return ((-.18+.16*k,1.50,.50+.10*t),(.98-1.0*k,1.30-.14*k,3.5+5.9*k),60),None
 zw=lambda t:4.55-.55*t
 WY=1.92   # height of the word
 def s01h(t):   # the house is empty and it says his name: letters of light come down the hallway and light the walls as they pass
@@ -101,7 +103,7 @@ def word(im,cam,z,w='Danny',width=1.42):   # im: linear picture, float
     P_=np.array([[-width/2,WY+hh/2,z],[width/2,WY+hh/2,z],[width/2,WY-hh/2,z],[-width/2,WY-hh/2,z]]);x,y,_=proj(cam,P_,W_,H_);T=cv2.getPerspectiveTransform(np.float32([[0,0],[wd,0],[wd,h],[0,h]]),np.float32(np.stack([x,y],1)))
     K=cv2.warpPerspective(cv2.GaussianBlur(g,(0,0),2),T,(W_,H_),flags=cv2.INTER_AREA);y2=2*0-1.36;P2=P_.copy();P2[:,1]=-P2[:,1];x,y,_=proj(cam,P2,W_,H_);T2=cv2.getPerspectiveTransform(np.float32([[0,0],[wd,0],[wd,h],[0,h]]),np.float32(np.stack([x,y],1)));R=cv2.GaussianBlur(cv2.warpPerspective(g,T2,(W_,H_),flags=cv2.INTER_AREA),(0,0),W_/90)
     s=W_/1080;gl=cv2.GaussianBlur(K,(0,0),14*s)*.42+cv2.GaussianBlur(K,(0,0),60*s)*.30;c=np.float32([.30,1.,.78]);return im+(K*1.10)[...,None]*np.float32([.50,1.,.86])+(gl*.55)[...,None]*c+(R*.10)[...,None]*c
-SH=dict(s30h=(s30h,2.65),s01h=(s01h,1.3),s03=(s03,4.2),s38=(s38,2.15))
+SH=dict(s02h=(s02h,1.85),s30h=(s30h,2.65),s01h=(s01h,1.3),s03=(s03,4.2),s38=(s38,2.15))
 if __name__=='__main__':
     n=sys.argv[1];g,d=SH[n];FPS=30;S=house(lamp=.42 if n=='s01h' else 1.,moon=.20 if n=='s01h' else 1.)
     st=[float(x) for x in sys.argv[3].split(',')] if len(sys.argv)>2 else None;out=[];F_=None

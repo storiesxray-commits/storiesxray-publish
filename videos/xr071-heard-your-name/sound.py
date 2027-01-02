@@ -5,7 +5,7 @@ import json as _j; _G=_j.load(open(f'{ROOT}/videos/{VID}/seg.json'))
 def old(t):
     for (a,b),f in zip(_G['seg'],_G['off']):
         if a-.001<=t<b-.001: return f+t-a
-MUSIC.update(tension_start=16.4, tension_len=19.0, resolve=55.0, dip=2.55, dip_w=.9, gain=1.30, sfx_duck=1.0, sting_gain=.62, mute=[(6.25, 17.25), (54.9, 57.2)], motif=dict(start=0.0, bpm=46, minor=[293.66, 440.0, 349.23, 329.63, 220.0], major=[293.66, 440.0, 369.99, 554.37, 440.0], gain=.13))
+MUSIC.update(tension_start=16.0, tension_len=19.0, resolve=56.8, dip=2.55, dip_w=.9, gain=1.30, sfx_duck=1.0, sting_gain=.62, mute=[(6.25, 16.8), (54.4, 56.7)], motif=dict(start=0.0, bpm=46, minor=[293.66, 440.0, 349.23, 329.63, 220.0], major=[293.66, 440.0, 369.99, 554.37, 440.0], gain=.13))
 _put = put
 def put(x, at, g=.01, *a, **k):
     t = old(at)
@@ -27,7 +27,7 @@ def night(d): t = t_(d); return bp(rng.standard_normal(len(t)), 3800, 5200) * .1
 def tile(d): t = t_(d); return bp(rng.standard_normal(len(t)), 180, 620) * env(d, .5, .4)
 # 1. the page, the call, the empty house
 put(tile(1.4), 0, .012); put(swell(1.3), .0, .030); put(thump(95, .16), .10, .050); put(thump(90, .16), .82, .045)
-put(lamp(2.7), 1.20, .0035); put(swell(.9, 330.), 1.18, .016)
+put(swell(.9, 330.), 1.18, .016); put(whoosh(.9), 2.12, .010); put(tile(1.8), 2.12, .012); put(clock(), 2.5, .010, pan=-.5); put(clock(), 3.5, .008, pan=-.5)
 put(tile(1.0), 3.94, .010); put(swell(1.3, 293.7), 4.2, .012); put(swell(1.3, 293.7), 5.75, .010); put(thump(120, .12), 6.42, .030, pan=.3); put(lp(rng.standard_normal(int(SR * .3)), 700) * np.exp(-np.arange(int(SR * .3)) / 3000.), 6.43, .02, pan=.3)
 put(room(2.0), 8.15, .008); put(cloth(.4), 8.3, .012)
 for k in range(2): put(clock(), 8.6 + k, .010, pan=-.5)
@@ -42,19 +42,19 @@ put(ghost(1.3, 880), 16.1, .010)
 put(room(2.5), 18.0, .008); put(lamp(2.5), 18.0, .0040); put(room(1.6), 20.4, .007); put(click(900, .03), 20.62, .020); put(cloth(.5), 21.3, .010)
 put(cloth(.8), 22.0, .024); put(thump(150, .10), 22.7, .050); put(thump(140, .10), 22.78, .045)
 # 4. THE TEST. two real beeps. then the squares alone: nothing
-put(tile(4.4), 23.7, .009); put(drip(620), 24.05, .016, pan=.4)
+put(tile(3.0), 23.86, .009); put(swell(1.3, 250.), 24.15, .012); put(drip(620), 24.05, .016, pan=.4)
 for a in (27.20, 28.60): put(real(), a, .30); put(hall(), a + .02, .045); put(swell(1.2, 250.), a + .02, .010)
 # 5. the last one was silent
 put(page(.4), 31.2, .012); put(room(2.2), 31.1, .007); put(thump(52, .6), 33.62, .080)
 # 6. Yale: beeps leak out of the headphones, the missing one is a hole
 put(room(3.2), 36.4, .008)
 for a in (36.75, 37.75, 38.75): put(bp(real(1000, .28), 700, 1500), a, .024); put(click(420, .03), a, .012)
-for a in (.10, .95, 1.80): put(real(1000, .24), 39.5 + a, .10); put(hall(1.0), 39.52 + a, .030); put(click(420, .03), 39.5 + a, .012)
+for a in (.10, .95, 1.80): put(real(1000, .16), 39.5 + a, .045); put(hall(.8), 39.52 + a, .016); put(click(420, .03), 39.5 + a, .012)
 put(click(420, .03), 42.12, .014); put(room(2.0), 42.9, .008); put(cloth(.7), 43.6, .020)
 put(room(1.9), 44.9, .007); put(page(.5), 45.3, .018)
 # 7. where it gets strange
 put(tile(3.0), 51.8, .006); put(click(420, .03), 51.90, .012); put(scanl(1.1), 52.35, .018); put(ghost(1.0), 53.35, .024); put(hall(1.2), 54.30, .012)
-put(under(1.5) * .35, 54.72, .009); put(swell(1.4, 293.7), 54.75, .012)
+put(lamp(1.5), 54.72, .0035); put(room(1.5), 54.72, .007); put(swell(1.4, 293.7), 54.75, .012)
 put(tile(2.8), 55.95, .007); put(click(420, .03), 56.25, .014); put(ghost(1.0), 56.0, .032); put(hall(1.6), 56.98, .022); put(whoosh(.9), 57.3, .006)
 # 8. the brain
 put(room(1.4), 58.75, .007); put(lamp(1.4), 58.75, .0030)

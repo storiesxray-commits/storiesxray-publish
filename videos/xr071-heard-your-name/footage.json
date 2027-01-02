@@ -1,9 +1,9 @@
 {
  "licence_check": "24/12/2026: every clip read with tools/coverr.py before download: real footage, not AI, not premium, not sponsored. Coverr licence: free for commercial use, no attribution needed (https://coverr.co/license).",
  "mix": {
-  "real": 10.6,
-  "augmented": 32.6,
-  "ours": 56.8
+  "real": 8.9,
+  "augmented": 30.2,
+  "ours": 60.9
  },
  "clips": [
   {
@@ -37,7 +37,7 @@
    "license": "Coverr free licence (commercial use)",
    "downloaded": "2026-12-24",
    "shows": "the same man, whole room",
-   "used_for": "s02 s31",
+   "used_for": "s31",
    "why_this_part": "one lamp, one chair: alone",
    "xray": false,
    "warnings": []
@@ -63,30 +63,6 @@
    "shows": "the same woman turns her head",
    "used_for": "s16 s19",
    "why_this_part": "the turn on the question",
-   "xray": false,
-   "warnings": []
-  },
-  {
-   "name": "healthy-man",
-   "page": "https://coverr.co/videos/man-looking-at-the-camera-8qwpqcc5cz",
-   "author": "Coverr",
-   "license": "Coverr free licence (commercial use)",
-   "downloaded": "2026-12-24",
-   "shows": "a young man looks into the camera",
-   "used_for": "s20",
-   "why_this_part": "calm, awake, ordinary: nothing wrong with him",
-   "xray": false,
-   "warnings": []
-  },
-  {
-   "name": "doctor",
-   "page": "https://coverr.co/videos/doctor-wearing-mask-y3puzpk5d3",
-   "author": "Coverr",
-   "license": "Coverr free licence (commercial use)",
-   "downloaded": "2026-12-24",
-   "shows": "a doctor in cap and mask, in profile",
-   "used_for": "s33b",
-   "why_this_part": "the advice gets a real person",
    "xray": false,
    "warnings": []
   }

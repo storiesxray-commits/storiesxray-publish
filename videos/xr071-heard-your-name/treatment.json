@@ -1,7 +1,7 @@
 {
  "about": "Almost everyone has turned round in an empty house sure that someone said their name; by the end you know that a brain can hear what it expects, because healthy people heard beeps that were never played, and that your name may be one of its favourite guesses.",
  "subject": "body",
- "why_this_form": "The thing to explain is a sound nobody made, which cannot be filmed. A ring on water makes a sound visible and makes its absence provable: a real sound moves the water, a guess does not. One real man alone at night gives the feeling, the viewer's own ears give the proof, and his glowing brain gives the answer. Plain bank footage is 11 %: only his doubt, one healthy face and a doctor need to be real.",
+ "why_this_form": "The thing to explain is a sound nobody made, which cannot be filmed. A ring on water makes a sound visible and makes its absence provable: a real sound moves the water, a guess does not. One real man alone at night gives the feeling, the viewer's own ears give the proof, and his glowing brain gives the answer. Plain bank footage is 9 %: only his doubt needs to be real.",
  "retold_in_own_words": "Someone hears his name at home, alone. It is common: over a third of 375 students said so. You take a test: two flashes beep, the third does not. In a lab, after many pairings, people heard the missing beep, healthy people included. So hearing is partly guessing. Your name matters to your brain, even asleep in some studies, so it may be a guess it makes often. Now and then is common; often or frightening means see a doctor.",
  "lines_a_newcomer_might_miss": [
   "'When these squares light up': no squares have been seen; solved by the board already in the window in s09",
@@ -99,25 +99,22 @@
    "earns_place": "his real ear and real eyes: the name enters a person, not a diagram"
   },
   {
-   "id": "s02",
+   "id": "s02h",
    "t0": 2.1167,
    "t1": 3.95,
    "words": "But nobody called you.",
-   "kind": "augmented",
-   "see": "the whole room: one lamp, one chair, one man; the last mint ring crosses the wall and dies",
-   "sound": "lamp hum, the swell dies",
+   "kind": "ours",
+   "see": "a slow look around: an open door with a bare room, and a moonlit hallway with nobody in it",
+   "sound": "a clock, air",
    "music": "composed score under the voice",
-   "transition": "same_scene",
+   "transition": "eyeline",
    "role": "shows_proof",
-   "because": "somebody seemed to call; the wide shot proves the room is empty",
-   "bank_area": 1,
+   "because": "somebody seemed to call; we turn to look and the house is empty",
+   "bank_area": 0,
    "join": {
-    "link": "same_scene",
-    "carries": "same man, same chair, same shirt"
-   },
-   "search": "in hand, see footage.json",
-   "fallback": "another stretch of the same series",
-   "earns_place": "a real empty room is the proof that nobody is there"
+    "link": "eyeline",
+    "carries": "his ear heard it; now we look where it came from"
+   }
   },
   {
    "id": "s08",
@@ -162,9 +159,9 @@
    "earns_place": "the headphones tell you to listen"
   },
   {
-   "id": "s10",
+   "id": "s10n",
    "t0": 7.2167,
-   "t1": 14.45,
+   "t1": 14.0,
    "words": "When these squares light up, listen for a beep. (beep, beep, nothing)",
    "kind": "ours",
    "see": "the board over black water: two flashes with a beep and a white ring on the water, a third with neither",
@@ -181,8 +178,8 @@
   },
   {
    "id": "s12",
-   "t0": 14.45,
-   "t1": 16.7667,
+   "t0": 14.0,
+   "t1": 16.3167,
    "words": "Wait. Did that last one beep?",
    "kind": "real",
    "see": "he lowers the page, unsure",
@@ -202,8 +199,8 @@
   },
   {
    "id": "s13",
-   "t0": 16.7667,
-   "t1": 19.7667,
+   "t0": 16.3167,
+   "t1": 19.3167,
    "words": "No. The last one was silent.",
    "kind": "ours",
    "see": "the last flash again from the water: the reflection is a perfect mirror, not one ripple",
@@ -220,8 +217,8 @@
   },
   {
    "id": "s14",
-   "t0": 19.7667,
-   "t1": 22.8667,
+   "t0": 19.3167,
+   "t1": 22.4167,
    "words": "Scientists at Yale tried this for real.",
    "kind": "augmented",
    "see": "the volunteer before the lit squares; with each flash a white ring closes on her ears",
@@ -241,8 +238,8 @@
   },
   {
    "id": "s15p",
-   "t0": 22.8667,
-   "t1": 26.2667,
+   "t0": 22.4167,
+   "t1": 25.8167,
    "words": "After many rounds, they left the beep out,",
    "kind": "ours",
    "see": "seen from above: flash and ring, flash and ring, flash and ring; then a flash with no ring",
@@ -259,8 +256,8 @@
   },
   {
    "id": "s16",
-   "t0": 26.2667,
-   "t1": 28.2167,
+   "t0": 25.8167,
+   "t1": 27.7667,
    "words": "and asked: did you hear it?",
    "kind": "augmented",
    "see": "she turns her head, a silhouette with no face",
@@ -280,8 +277,8 @@
   },
   {
    "id": "s19",
-   "t0": 28.2167,
-   "t1": 31.1333,
+   "t0": 27.7667,
+   "t1": 30.6833,
    "words": "Many people said yes. Including",
    "kind": "augmented",
    "see": "the squares light in silence; the mint line crosses her and a ring opens from inside her head",
@@ -300,30 +297,30 @@
    "earns_place": "the ring is born inside a real head"
   },
   {
-   "id": "s20",
-   "t0": 31.1333,
-   "t1": 32.6667,
+   "id": "s07n",
+   "t0": 30.6833,
+   "t1": 32.2167,
    "words": "perfectly healthy people.",
    "kind": "real",
-   "see": "an ordinary young man looks at us, calm",
-   "sound": "air",
+   "see": "him, alone in his chair, an ordinary evening",
+   "sound": "lamp hum",
    "music": "composed score under the voice",
-   "transition": "match_shape",
+   "transition": "light",
    "role": "feeling",
-   "because": "you suspect something was wrong with them: look at him",
+   "because": "you suspect something was wrong with them: look at him, he is fine",
    "bank_area": 1,
    "join": {
-    "link": "match_shape",
-    "carries": "head in the same place"
+    "link": "light",
+    "carries": "the same lamp and the same night as the first shot"
    },
    "search": "in hand, see footage.json",
    "fallback": "another stretch of the same series",
-   "earns_place": "ordinary eyes: it could be you"
+   "earns_place": "he is the healthy person, and so are you"
   },
   {
    "id": "s21",
-   "t0": 32.6667,
-   "t1": 35.2167,
+   "t0": 32.2167,
+   "t1": 34.7667,
    "words": "They heard a beep that was never played.",
    "kind": "ours",
    "see": "the same frame as your test: a mint ring crosses and the water under it does not move",
@@ -340,8 +337,8 @@
   },
   {
    "id": "s23",
-   "t0": 35.2167,
-   "t1": 38.5167,
+   "t0": 34.7667,
+   "t1": 38.0667,
    "words": "Your brain doesn't just wait for sounds.",
    "kind": "augmented",
    "see": "the mint line opens his head: a white ring from outside reaches the brain and the hearing area wakes",
@@ -361,8 +358,8 @@
   },
   {
    "id": "s24",
-   "t0": 38.5167,
-   "t1": 41.4667,
+   "t0": 38.0667,
+   "t1": 41.0167,
    "words": "It guesses what comes next. And",
    "kind": "ours",
    "see": "a drop, a ring; a drop, a ring; the third drop still hangs and a mint ring is already on the water",
@@ -379,8 +376,8 @@
   },
   {
    "id": "s25",
-   "t0": 41.4667,
-   "t1": 43.7333,
+   "t0": 41.0167,
+   "t1": 43.2833,
    "words": "sometimes, you hear the guess.",
    "kind": "augmented",
    "see": "the ring is born in his brain and spills into the empty room",
@@ -400,8 +397,8 @@
   },
   {
    "id": "s02b",
-   "t0": 43.7333,
-   "t1": 44.6167,
+   "t0": 43.2833,
+   "t1": 44.1667,
    "words": "But why my name?",
    "kind": "real",
    "see": "his eyes stay open, fixed ahead",
@@ -421,8 +418,8 @@
   },
   {
    "id": "s28l",
-   "t0": 44.6167,
-   "t1": 54.6667,
+   "t0": 44.1667,
+   "t1": 54.2167,
    "words": "Nobody knows for sure. But your name is special. In some studies, sleeping brains reacted more to their own name than to other names.",
    "kind": "ours",
    "see": "a sleeping brain breathes over its reflection; Danny drifts in and a large area wakes; Emma and Lucas arrive and it flickers",
@@ -439,26 +436,26 @@
   },
   {
    "id": "s30h",
-   "t0": 54.6667,
-   "t1": 57.3167,
+   "t0": 54.2167,
+   "t1": 56.8667,
    "words": "So in a quiet house,",
    "kind": "ours",
    "see": "a moonlit hallway with nobody in it; we walk in slowly",
    "sound": "almost nothing, a clock",
    "music": "composed score under the voice",
-   "transition": "match_motion",
+   "transition": "thread",
    "role": "feeling",
    "because": "sleep and silence: where it happens",
    "bank_area": 0,
    "join": {
-    "link": "match_motion",
-    "carries": "we keep moving forward, slowly"
+    "link": "thread",
+    "carries": "the hallway from the opening, in the same moonlight"
    }
   },
   {
    "id": "s31",
-   "t0": 57.3167,
-   "t1": 60.9167,
+   "t0": 56.8667,
+   "t1": 60.4667,
    "words": "your name may be one of your brain's favorite guesses.",
    "kind": "augmented",
    "see": "faint dotted rings around his head, the guesses; one of them grows and fills the room",
@@ -478,9 +475,9 @@
   },
   {
    "id": "s33",
-   "t0": 60.9167,
-   "t1": 67.0,
-   "words": "But if the voices keep coming, or they scare you,",
+   "t0": 60.4667,
+   "t1": 67.7833,
+   "words": "Once in a while? That is common. But if the voices keep coming, or they scare you, talk to a doctor.",
    "kind": "ours",
    "see": "135 calm lights; one of them, whose ring keeps coming back; a warm light arrives beside it",
    "sound": "glass notes, a warm chord",
@@ -495,30 +492,9 @@
    }
   },
   {
-   "id": "s33b",
-   "t0": 67.0,
-   "t1": 68.2333,
-   "words": "talk to a doctor.",
-   "kind": "real",
-   "see": "a real doctor, in cap and mask, leans over the work",
-   "sound": "warm chord holds",
-   "music": "composed score under the voice",
-   "transition": "light",
-   "role": "feeling",
-   "because": "the warm light has a face",
-   "bank_area": 1,
-   "join": {
-    "link": "light",
-    "carries": "the warm light beside the one in trouble"
-   },
-   "search": "in hand, see footage.json",
-   "fallback": "another stretch of the same series",
-   "earns_place": "the advice gets a real person"
-  },
-  {
    "id": "s38",
-   "t0": 68.2333,
-   "t1": 70.1833,
+   "t0": 67.7833,
+   "t1": 69.7333,
    "words": "(whisper) Danny.",
    "kind": "ours",
    "see": "the empty hallway: a mint ring comes from the dark end and passes us; nothing moves",
@@ -535,9 +511,9 @@
   }
  ],
  "mix": {
-  "real": 10.6,
-  "augmented": 32.6,
-  "ours": 56.8
+  "real": 8.9,
+  "augmented": 30.2,
+  "ours": 60.9
  },
  "attacks": [
   {
@@ -594,7 +570,7 @@
   }
  ],
  "directed_by": "independent agent",
- "cut_note": "1/1/2027: the independent director chose this film on 24/12; the producing session cut it to 70 s after the owner rule of the first 5 seconds and one cold reading. Shots s01e, s15p, s28l and s30h are new.",
+ "cut_note": "1/1/2027: the independent director chose this film on 24/12; the producing session cut it to 70 s after the owner rule of the first 5 seconds and one cold reading. Shots s01e, s02h, s10n, s15p, s28l and s30h are new.",
  "spine": {
   "person": "Danny, one man alone at night",
   "place": "his room, and the hallway of his house",
@@ -607,14 +583,14 @@
   "music": "one low held note from frame 0",
   "effect": "five small notes, one per letter, on the far call",
   "together": "picture, words and call say the same thing at once, and the room is empty",
-  "next_2_seconds": "the wide room: nobody. Then he asks who is calling"
+  "next_2_seconds": "a look around the empty house. Then he asks who is calling"
  },
  "visual_idea": {
   "image": "a sound is a ring: white rings are real and move the water, mint rings are guesses and move nothing",
   "why_it_explains": "it makes a sound that is not there visible, and the still water proves it was not there",
   "stages": [
    {
-    "shot": "s10",
+    "shot": "s10n",
     "state": "white rings on water: real beeps"
    },
    {
