@@ -142,6 +142,26 @@ def s01b():   # his name lands on the curtain, right behind him, and he is alone
         lum=cv2.cvtColor(f,cv2.COLOR_BGR2GRAY).astype(np.float32)/255;sob=cv2.GaussianBlur(lum,(0,0),3)-cv2.GaussianBlur(lum,(0,0),16);K=cv2.remap(K,xx+sob*70,yy+sob*24,cv2.INTER_LINEAR)
         gl=cv2.resize(cv2.GaussianBlur(cv2.resize(K,(270,480),interpolation=cv2.INTER_AREA),(0,0),16),(W,H));L=(K*(.50+.95*lum)+gl*(.10+1.1*lum))*(1-m);spill=gl*m*.55*lum
         a=f.astype(np.float32)*(.80+.20*m[...,None])+((L+spill)*255)[...,None]*MINT*np.float32([1.,1.,1.25]);f=np.clip(a,0,255).astype(np.uint8);yield ring(f,(820,560),420+620*t,.55,m,w=80)
+def s01e():   # 1/1/2027 opening: his name, made of light, goes into his ear; the room around him is empty
+    from PIL import Image,ImageDraw,ImageFont
+    A=takes(CA(),.35,2.16,lambda u:112+4*u,(1.,1.07),y=.10,ex=1.10);Q=track(A,(455,700),120);M=Mat();ft=ImageFont.truetype(P.FONT,420);L=[]
+    for ch in 'DANNY':
+        im=Image.new('L',(560,560));ImageDraw.Draw(im).text((280,280),ch,255,font=ft,anchor='mm');L.append(np.asarray(im).astype(np.float32)/255)
+    E0=np.float32([447,702]);CT=np.float32([[0,0],[40,-330],[330,-520],[505,-400]])
+    def at(u):a=1-u;return a**3*CT[0]+3*a*a*u*CT[1]+3*a*u*u*CT[2]+u**3*CT[3]
+    U0=[.20,.38,.57,.78,1.0]
+    for i,f in enumerate(A):
+        t=i/60;e=E0+(Q[i]-Q[0]);K=np.zeros((H,W),np.float32);LT=np.zeros((H//4,W//4),np.float32);hit=0.
+        for j,g in enumerate(L):
+            u=U0[j]-.09*t-1.05*max(t-.95,0)**1.35
+            if u<=0:hit=max(hit,float(np.exp(-max(-u,0)*5)));continue
+            p=e+at(u)+np.float32([0,9*np.sin(t*5+j*1.3)*u]);sc=.11+.50*u**.9;d=at(min(u+.02,1.2))-at(max(u-.02,0));an=float(np.clip(-np.degrees(np.arctan2(d[1],d[0]))*.45*(1-u),-32,32))
+            T=cv2.getRotationMatrix2D((280,280),an,sc);T[:,2]+=p-280;fd=float(ss(0,.10,u));K=np.maximum(K,cv2.warpAffine(g,T,(W,H),flags=cv2.INTER_AREA)*fd)
+            dd=((xx[::4,::4]-p[0])**2+(yy[::4,::4]-p[1])**2);LT+=np.exp(-dd/(2*(240*sc+70)**2))*fd*sc
+        LT+=np.exp(-((xx[::4,::4]-e[0])**2+(yy[::4,::4]-e[1])**2)/(2*95.**2))*hit*1.1
+        small=cv2.resize(K,(270,480),interpolation=cv2.INTER_AREA);g1=cv2.resize(cv2.GaussianBlur(small,(0,0),5),(W,H));g2=cv2.resize(cv2.GaussianBlur(small,(0,0),20),(W,H));LT=cv2.resize(LT,(W,H))
+        lum=cv2.GaussianBlur(cv2.cvtColor(f,cv2.COLOR_BGR2GRAY),(0,0),1.2).astype(np.float32)/255;x=f.astype(np.float32)/255*.80;x=x+((lum*1.5+.02)*LT*.95)[...,None]*MINT
+        x=x*(1-.55*K[...,None])+(K*.98)[...,None]*np.float32([.93,1.,.80])+(g1*.42+g2*.38)[...,None]*MINT;yield np.clip(x*255,0,255).astype(np.uint8)
 def s02():
     A=takes(PO(),0.,2.78,745,(1.,1.05),ex=1.12);M=Mat()
     for i,f in enumerate(A):t=i/60;yield ring(f,(-260,620),330+2100*io(-.45,1.75,t),1.35*ss(0,.05,t)*(1-ss(.85,1.3,t)),M(f),w=150)
@@ -235,7 +255,7 @@ def s10b():yield from vol(LI(),.7,1.55,fol(KL,.7,1.55),(1.10,1.16),lambda t:0.) 
 def s28b():   # asleep, and something under the blanket stirs; night light
     b=lut(.92,.98,.30,(1.20,1.0,.80))
     for i,f in enumerate(read(SL(),1.75,1.66,lambda u:640+15*u,(1.12,1.20),y=.08)):yield fin(f,b)
-SH=dict(s02b=1.88,s33b=1.60,s05b=1.40,s10b=1.55,s28b=1.66,s01=1.6,s01b=1.25,s01c=1.25,s01d=1.25,s02=2.78,s04=1.95,s07=2.5,s08=1.5,s09=1.85,s12=2.32,s14=3.1,s15=3.4,s16=2.0,s17=1.85,s18=4.2,s19=3.0,s20=2.35,s22=1.35,s23=3.3,s25=2.4,s26=2.35,s27=3.5,s30=2.65,s31=3.75,s32=1.6,s36=1.65,s37=4.95)
+SH=dict(s01e=2.14,s02b=1.88,s33b=1.60,s05b=1.40,s10b=1.55,s28b=1.66,s01=1.6,s01b=1.25,s01c=1.25,s01d=1.25,s02=2.78,s04=1.95,s07=2.5,s08=1.5,s09=1.85,s12=2.32,s14=3.1,s15=3.4,s16=2.0,s17=1.85,s18=4.2,s19=3.0,s20=2.35,s22=1.35,s23=3.3,s25=2.4,s26=2.35,s27=3.5,s30=2.65,s31=3.75,s32=1.6,s36=1.65,s37=4.95)
 def run(n,st):
     if st:
         a=[f for i,f in enumerate(globals()[n]())];k=[a[int(j)] for j in np.linspace(2,len(a)-3,5)];cv2.imwrite(f'{O}st_{n}.jpg',np.hstack([cv2.resize(x,(270,480),interpolation=cv2.INTER_AREA) for x in k]));print(n,len(a),flush=True);return

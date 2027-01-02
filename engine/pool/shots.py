@@ -45,7 +45,7 @@ def s28(t):   # 74.60 a sleeping brain over its reflection; 78.90 its own name; 
     k=io(-.6,6.2,t);br=.5+.5*math.sin(2*math.pi*(t-1.1)/3.4);w=.95*ss(4.22,4.5,t)*(1-.72*ss(4.9,5.6,t))+.20*ss(5.70,5.9,t)*(1-ss(6.1,6.7,t))
     D=[];mv=lambda a,b:io(a,b,t)
     a=mv(2.75,4.35);D.append((0,0,3.0+2.9*a,.95,1.5*ss(2.75,3.15,t)*(1-ss(4.25,4.75,t)),WHITE))
-    a=mv(4.55,5.80);g=1.15*ss(4.55,4.9,t)*(1-ss(5.9,6.4,t));D+=[(1,-.52,3.7+2.0*a,.50,g,WHITE),(2,.52,3.5+2.0*a,.50,g,WHITE)]
+    a=mv(4.55,5.80);g=0. if SOLO else 1.15*ss(4.55,4.9,t)*(1-ss(5.9,6.4,t));D+=[(1,-.52,3.7+2.0*a,.50,g,WHITE),(2,.52,3.5+2.0*a,.50,g,WHITE)]
     R=[(0,5.9,(t-4.25)*1.0,.9*(1-ss(.8,1.5,t-4.25)),WHITE,.5),(-.52,5.7,(t-5.75)*.7,.35*(1-ss(.4,.8,t-5.75)),WHITE,.3),(.52,5.5,(t-5.80)*.7,.35*(1-ss(.4,.8,t-5.80)),WHITE,.3)]
     R+=[(x,z,(t-b)*.55,.30*(1-ss(.7,1.5,t-b)),WHITE,.4) for x,z,b in((-1.5,8.6,.1),(1.3,8.0,1.0),(-.9,7.6,1.9))]
     return F(t,mx((.10,1.22,.1),(0,1.05,1.5),k),(0,.92,7),.80,-1.,R,board=(0,1.12+.02*br,7.0,1.12,.50+.26*br+.5*w,w),dec=[d for d in D if d[4]>.01])
@@ -54,7 +54,16 @@ def s33(t):   # 89.20 the same 135, calm; down to one; 92.80 its ring comes back
     x,z=fpos(0,.68+.55*far,t);R=[(x,z,.05+(t-a)*.42,.42*(1-ss(.6,1.3,t-a)),MINT,.7) for a in(3.55,4.10,4.55,4.90,5.18,5.42)]
     w=ss(5.95,6.55,t);fl[1]=-1.05*w if w>0 else fl[1];x1,z1=fpos(1,.68+.55*far,t);R=[(a,b,c,d*(1-.75*ss(5.8,6.4,t)),e,g) for a,b,c,d,e,g in R]+[(x1,z1,.05+(t-6.15)*.34,.50*(1-ss(.9,1.7,t-6.15)),WARM,.7)]
     return F(t,cam,aim,TOP[2]+(.62-TOP[2])*k,0.,R,fl,.68+.55*far,lens=.012*k,foc=2.1+2.4*(1-k))
-SH=dict(s05=(s05,7.9),s10=(s10,7.23),s13=(s13,3.0),s21=(s21,2.8),s24=(s24,2.95),s28=(s28,6.6),s33=(s33,7.65))
+def s15p(t):   # 1/1/2027 short cut: round after round, flash and ring, seen from above the water; the fourth flash has no ring
+    B=(.10,.95,1.80);k=io(-.4,3.8,t);p=.045+sum(flash(t,a,.30)*.72 for a in B)+flash(t,2.62,.55)
+    R=[(0,5.2,(t-a)*1.5,1.15*(1-ss(.62,1.05,t-a)),WHITE,1) for a in B];return F(t,mx((-1.5,3.3,1.0),(-.55,2.9,1.7),k),(-.35,.55,6.9),.92,p,R)
+def s28n(t):
+    return NO_OTHERS(t+1.62)
+def NO_OTHERS(u):
+    global SOLO
+    SOLO=True;r=s28(u);SOLO=False;return r
+SOLO=False   # short cut: only his own name arrives
+SH=dict(s15p=(s15p,3.4),s28n=(s28n,3.5),s05=(s05,7.9),s10=(s10,7.23),s13=(s13,3.0),s21=(s21,2.8),s24=(s24,2.95),s28=(s28,6.6),s33=(s33,7.65))
 def assets():
     sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../street'));from brain import make
     v,a,h=make(512);yy,xx=np.mgrid[0:512,0:512]/512.;a1=np.exp(-(((xx-.56)/.13)**2+((yy-.50)/.075)**2));a=cv2.GaussianBlur(a,(0,0),1.2)

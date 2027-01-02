@@ -1,0 +1,31 @@
+# Renders the empty house of xr071 (engine/house, path traced) in parts at the same time. Only our own world: no bank takes here.
+# gh api -X POST repos/<repo>/actions/workflows/house.yml/dispatches -f ref=main -f 'inputs[shot]=s38' -f 'inputs[parts]=[0,1]' -f 'inputs[of]=10'
+name: house
+on:
+  workflow_dispatch:
+    inputs:
+      shot: { required: true, type: string }
+      parts: { required: true, type: string }
+      of: { required: true, type: string }
+permissions:
+  contents: read
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.parts) }}
+    env: { PART: "${{ matrix.part }}/${{ inputs.of }}", SHOT: "${{ inputs.shot }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { filter: "blob:none", sparse-checkout: "/engine/house/\n/engine/rooms/", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy scipy pillow trimesh opencv-python-headless mitsuba pyoidn
+      - run: mkdir -p /tmp/w65/ply /tmp/w65/out && cp engine/rooms/*.py engine/house/house.py /tmp/w65/
+      - run: cd /tmp/w65 && python get.py m ClassicConsole_01 potted_plant_02 potted_plant_04 && python get.py t laminate_floor_02 poly_wool_herringbone
+      - run: cd /tmp/w65 && python house.py "$SHOT" && ls png | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "house-${{ inputs.shot }}-${{ matrix.part }}", path: /tmp/w65/png, retention-days: 3, compression-level: 0 }
