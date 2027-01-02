@@ -91,7 +91,7 @@ def crowd(o,t):
     Y,O,F,uv=light_mesh(); r=np.random.default_rng(12); q=np.stack([(uv[:,0]-A0)/(A1-A0),1-(uv[:,1]+S.VW/2)/S.VW],1); n=len(TONE); k=cl((t-7.25)/1.0)
     for i in range(n):
         ag=[0,.3,.8,0,1,.5,.1,.9,.2,.6,0,1,.4,.7][i]; key=('cs',i)
-        if key not in _d: a=cv2.resize(S.albedo(ag),(1000,600),interpolation=cv2.INTER_AREA); _d[key]=a*np.float32(TONE[i])
+        if key not in _d: a=cv2.resize(S.plain(ag),(1000,600),interpolation=cv2.INTER_AREA); _d[key]=a*np.float32(TONE[i])
         c=_d[key].copy(); kk=cl(k*1.5-.5*((i*5)%n)/n); m=cv2.resize(line(GL[i],G2[i],kk),(300,300),interpolation=cv2.INTER_AREA); m=cv2.rotate(m,cv2.ROTATE_90_CLOCKWISE); x0=int((AT[0]-A0)/(A1-A0)*1000); s=c[150:450,x0-150:x0+150]; w=m[...,None]*.94; c[150:450,x0-150:x0+150]=s*(1-w)+np.float32([.03,.035,.05])*w
         b=mi.load_dict({'type':'twosided','b':{'type':'principled','base_color':{'type':'bitmap','filename':S.save(f'cr{i}',c),'raw':False,'wrap_mode':'mirror'},'roughness':.45,'specular':.45}}); o[f'grp{i}']=mi.load_dict({'type':'shapegroup','s':Z.shape(f'cw{i}',Y*(1-ag)+O*ag,F,q,b)})
     j=0

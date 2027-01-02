@@ -28,6 +28,8 @@ def _rel(age):
         for an,w0,sd in((74,.0010,32),(116,.0012,33),(95,.0019,34)): u=(xx*np.sin(np.radians(an))+yy*np.cos(np.radians(an))+wb)/(w0*PX); n_=map_coordinates(gaussian_filter(np.random.default_rng(sd).random((int(NX/40)+80,3200)).astype(np.float32),(3.,.7)),[((yy*.9+xx*.1)/60)%(NX/40),(u*2)%3199],order=1); n_=(n_-n_.mean())/n_.std(); g=g+np.clip(n_,-2.2,1.2)*(.55+w0*120)
         out=out+age*.15*cv2.resize(g,(NX,NY),interpolation=cv2.INTER_CUBIC)
     _c['h',age]=gaussian_filter(out.astype(np.float32),1.); return _c['h',age]
+def plain(age):
+    _alb(0),_alb(1); return _c['plain',0]*(1-age)+_c['plain',1]*age
 def _alb(age):
     if ('a',age) in _c: return _c['a',age]
     S=(NY,NX); lo=fract(S,9,1)-.5; mid=fract(S,34,2)-.5; hi=fract(S,230,3)-.5; y=np.float32([.735,.505,.395]); o=np.float32([.70,.46,.365]); c=(y*(1-age)+o*age)[None,None]*np.ones((NY,NX,1),np.float32)
@@ -38,7 +40,13 @@ def _alb(age):
     v=np.zeros((NY//4,NX//4),np.float32)                             # veins
     for k in range(7):
         x=np.linspace(0,NX/4,60); yv=NY/8+(k-3)*.019*PX/4+np.cumsum(r.normal(size=60))*3.2+20*np.sin(x/180+k*2); cv2.polylines(v,[np.int32(np.stack([x,gaussian_filter(yv,2)],1))],False,float(.5+.5*r.random()),int(6+5*r.random()),cv2.LINE_AA)
-    v=cv2.resize(gaussian_filter(v,4.),(NX,NY))*(.13+.13*age); _c['v',age]=v; c=c*(1-v[...,None]*np.float32([.95,.42,.25])); _c['a',age]=np.clip(c,0,1); return _c['a',age]
+    v=cv2.resize(gaussian_filter(v,4.),(NX,NY))*(.13+.13*age); _c['v',age]=v; c=c*(1-v[...,None]*np.float32([.95,.42,.25])); _c['plain',age]=np.clip(c,0,1); c=mark(c,age); _c['a',age]=np.clip(c,0,1); return _c['a',age]
+SCAR=np.array([[.1835,-.0165],[.1795,-.0085],[.1785,.0000],[.1800,.0075]])  # the same scar on the young arm and on the old one: it is the same person
+def mark(c,age):
+    from scipy.interpolate import splprep,splev
+    k,_=splprep(SCAR.T,s=0); q=np.array(splev(np.linspace(0,1,80),k)).T; m=np.zeros((NY,NX),np.float32); P=np.int32(np.stack([(q[:,0]-U0)*PX,(q[:,1]+VW/2)*PX],1)*16); cv2.polylines(m,[P],False,1.,17,cv2.LINE_AA,4); 
+    for i in(14,30,46,62): t=q[i+1]-q[i-1]; t/=np.linalg.norm(t); n=np.array([-t[1],t[0]])*.0026; w=[(q[i]-n-[U0,-VW/2])*PX*16,(q[i]+n-[U0,-VW/2])*PX*16]; cv2.line(m,tuple(int(x) for x in w[0]),tuple(int(x) for x in w[1]),1.,8,cv2.LINE_AA,4)
+    e=gaussian_filter(m,14.)*1.3; m=gaussian_filter(m,2.2); c=c*(1-np.clip(e,0,1)[...,None]*np.float32([.10,.46,.42])); return c*(1-m[...,None]*.80)+m[...,None]*.80*np.float32([.95,.74,.68])
 FONT=HERE+'/a/Rye-Regular.ttf'
 def design(word='FOREVER',S=2400,span=.088):
     """classic heart and banner. returns (line, red, gold) coverage maps, S px wide = span metres"""
