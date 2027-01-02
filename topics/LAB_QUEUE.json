@@ -1389,10 +1389,12 @@
       "rank": 5.8,
       "score": 0,
       "sources_checked": [],
-      "status": "todo",
+      "status": "claimed",
       "title_es": "Siempre querés lo que no tenés",
       "verification": "pendiente",
-      "visual": ""
+      "visual": "",
+      "claimed_by": "xr080",
+      "claimed_at": "2027-01-01T22:40:00-03:00"
     },
     {
       "added_by": "dueño 31/12/2026",
