@@ -5,7 +5,7 @@ import json as _j; _G=_j.load(open(f'{ROOT}/videos/{VID}/seg.json'))
 def old(t):
     for (a,b),f in zip(_G['seg'],_G['off']):
         if a-.001<=t<b-.001: return f+t-a
-MUSIC.update(tension_start=16.4, tension_len=19.0, resolve=50.0, dip=2.55, dip_w=.9, gain=1.30, sfx_duck=1.0, sting_gain=.62, mute=[(6.25, 17.25), (50.1, 52.4)], motif=dict(start=0.0, bpm=46, minor=[293.66, 440.0, 349.23, 329.63, 220.0], major=[293.66, 440.0, 369.99, 554.37, 440.0], gain=.13))
+MUSIC.update(tension_start=16.4, tension_len=19.0, resolve=55.0, dip=2.55, dip_w=.9, gain=1.30, sfx_duck=1.0, sting_gain=.62, mute=[(6.25, 17.25), (54.9, 57.2)], motif=dict(start=0.0, bpm=46, minor=[293.66, 440.0, 349.23, 329.63, 220.0], major=[293.66, 440.0, 369.99, 554.37, 440.0], gain=.13))
 _put = put
 def put(x, at, g=.01, *a, **k):
     t = old(at)
@@ -63,8 +63,7 @@ put(tile(3.0), 63.4, .006); put(drip(520), 63.50, .044); put(drip(560), 64.30, .
 put(room(2.4), 66.35, .007); put(ghost(1.0), 66.45, .030); put(swell(1.6, 220.), 67.4, .012)
 put(page(.6), 68.8, .026); put(thump(150, .10), 69.6, .020); put(cloth(.4), 70.4, .014)
 # 9. your name
-for k, f in enumerate((587.3, 880.0, 698.5, 659.3, 440.0)): put(bell(f), 73.62 + .13 * k, .011, pan=-.4 + .2 * k)
-put(tile(3.9), 71.2, .007); put(swell(1.4, 293.7), 73.55, .018); put(hall(1.2, 880), 73.80, .008)
+put(night(9.6), 71.3, .010); put(breath(1.7), 73.0, .010); put(breath(1.8), 76.9, .010)
 put(whoosh(1.3), 77.7, .008); put(swell(1.4, 293.7), 78.75, .022); put(bell(587.3), 78.88, .014); put(bell(880), 79.02, .010); put(blip(520, .12), 80.40, .010, pan=-.4); put(blip(470, .12), 80.48, .010, pan=.4)
 # 10. the quiet house
 put(lamp(1.5), 81.2, .0040); put(clock(), 81.5, .010, pan=-.5); put(clock(), 82.5, .006, pan=-.5)

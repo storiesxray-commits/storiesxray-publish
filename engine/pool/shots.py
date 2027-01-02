@@ -62,7 +62,10 @@ def s28n(t):
 def NO_OTHERS(u):
     global SOLO
     SOLO=True;r=s28(u);SOLO=False;return r
-SOLO=False   # short cut: only his own name arrives
+SOLO=SLOW=False
+def s28l(t):   # 1/1/2027: the whole answer about the name in one take: his name drifts in from far, slowly, and lands on 'own name'
+    global SLOW
+    SLOW=True;r=s28(t-3.45);SLOW=False;return r
 SH=dict(s15p=(s15p,3.4),s28n=(s28n,3.95),s28l=(s28l,10.05),s05=(s05,7.9),s10=(s10,7.23),s13=(s13,3.0),s21=(s21,2.8),s24=(s24,2.95),s28=(s28,6.6),s33=(s33,7.65))
 def assets():
     sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../street'));from brain import make
