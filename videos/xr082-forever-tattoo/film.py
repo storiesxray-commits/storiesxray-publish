@@ -126,7 +126,7 @@ def frame(t,W,H,spp,seed=0):
         elif ok>0: m=np.clip((ok*1.5-(np.hypot(xx-.5,yy-.5)*1.1+NZ*.5))*5,0,1); heart_in(c2,AT,.92*cl(ok*1.4-.4),1.,m,ln=0); put(c2,heart()['line']*m,AT,SP,.86,age=1.)
         q={}; P2=S.D['old']; S.arm(q,c2,1.,'arm2',pos=P2+np.float32(OLD)); o['arm2']=q['arm2']; h={}; S.hair(h,P2,uv,1300,seed=7,grey=.85); _hair_shift(h,o,P2,uv)
         if 35.9<t<37.9: C=cross(t,P,P2,uv)
-        if t>38.2: g0=gone_k(t); C=S.escape(hm(),P2,uv,AT,SP,RO,lambda x,y:np.clip((fr(x,y)-g0)/.30,0,1),t=t*.25-10.,n=230); C=(C[0]+np.float32(OLD),C[1]+np.float32(OLD),C[2],C[3]) if len(C[0]) else None; S._c['t3']=S._c.get('t3')
+        if t>38.2: g0=gone_k(t); C=S.escape(hm(),P2,uv,AT,SP,RO,lambda x,y:np.clip((fr(x,y)-g0)/.30,0,1),t=t*.25-10.,n=230); C=(C[0]+np.float32(OLD),C[1]+np.float32(OLD),C[2],C[3]) if len(C[0]) else None
     if C is not None and len(C[0]): Vv,Ff=S.ink_mesh(C,.00026 if t<4.7 or t>35 else .00022); o['ink']=Z.shape('ink',Vv,Ff,None,S.INK())
     if 3.25<t<9.4: crowd(o,t); o['top']=mi.load_dict({'type':'rectangle','to_world':T().look_at([1.3,-.6,-1.0],[.1,0,-1.6],[0,0,1]).scale(1.0),'emitter':{'type':'area','radiance':{'type':'rgb','value':[float(a*2.6*se(3.3,4.6,t)) for a in(1.,.88,.74)]}}})
     dist=float(np.linalg.norm(cam[0]-cam[1])); im,a=S.render(o,cam,fov,W,H,spp,lens=.0032 if dist<.8 else .004,focus=max(.05,dist-.008),seed=seed,guides=True)

@@ -98,7 +98,7 @@ def ink_mesh(C,res=.00022,k=.0006):
 def escape(M,P,uv,at,span,rot,gone,t=0.,n=150,seed=1):
     """gone: function (x,y in 0..1 of the design) -> 0..1 how long ago that bit of line came loose. returns capsules"""
     S=M['line'].shape[0]; r=np.random.default_rng(seed); ys,xs=np.where(M['line'][::6,::6]>.6); i=r.choice(len(ys),min(n*6,len(ys)),replace=False); x=xs[i]*6/S; y=ys[i]*6/S; g=gone(x,y); ok=np.where(g>0)[0][:n]; x,y,g=x[ok],y[ok],g[ok]
-    A=cv2.getRotationMatrix2D((.5,.5),rot,span); A[:,2]+=[at[0]-.5,at[1]-.5]; q=np.stack([x,y,np.ones_like(x)],1)@A.T*[1,-1]; t3=_c.setdefault('t3',None) or cKDTree(uv[P[:,2]>0]); _c['t3']=t3; I=np.where(P[:,2]>0)[0][t3.query(q)[1]]; N=Z.normals(P,F)[I]; L,ph=strands(P[I],N,g,t=t,seed=seed); a=[];b=[];ra=[];rb=[]
+    A=cv2.getRotationMatrix2D((.5,.5),rot,span); A[:,2]+=[at[0]-.5,at[1]-.5]; q=np.stack([x,y,np.ones_like(x)],1)@A.T*[1,-1]; kk=('t3',round(float(P[:,2].sum()),3)); _c[kk]=_c.get(kk) or (cKDTree(uv[P[:,2]>0]),np.where(P[:,2]>0)[0]); I=_c[kk][1][_c[kk][0].query(q)[1]]; N=Z.normals(P,F)[I]; L,ph=strands(P[I],N,g,t=t,seed=seed); a=[];b=[];ra=[];rb=[]
     K=L.shape[1]-1
     for j in range(len(I)):
         e=g[j]*K; s0=max(0,e-K*(.34+.3*ph[j])) if g[j]>.45 else 0.; at_=lambda u:np.array([np.interp(u,np.arange(K+1),L[j,:,c]) for c in range(3)]); T_=np.linspace(s0,e,9); pts=[at_(u) for u in T_]; w=.00013+.00022*ph[j]**3
