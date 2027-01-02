@@ -2,7 +2,7 @@
  "sha256": "fae45969ae54980d5580f7e5601b368dc8a71e233b070b2042cd98919e914b1f",
  "viewer": "blind viewer on this exact file, 2/1/2027",
  "told_back": "Your biggest regret is usually not something you did wrong but the person you never became. Of two kinds (letting somebody down, letting yourself down) 76% name the second. When you hurt somebody you apologize and repair it, so it closes; there is nobody to apologize to for the person you never became, so it stays open.",
- "tells_the_topic": true,
+ "tells_the_topic": 9,
  "got_lost_at": [
   8.6,
   26.5

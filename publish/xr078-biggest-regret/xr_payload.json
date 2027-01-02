@@ -1,0 +1,47 @@
+{
+  "content_id": "xr-078",
+  "repo_id": "xr078-biggest-regret",
+  "sha256": "fae45969ae54980d5580f7e5601b368dc8a71e233b070b2042cd98919e914b1f",
+  "file_size_bytes": 88666369,
+  "duration_seconds": 58.709,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 60.0,
+  "video_bit_rate": 11945337,
+  "faststart": true,
+  "title_youtube": "Your BIGGEST regret probably isn't a mistake",
+  "description_youtube": "Think about your biggest regret for a second. Six studies with hundreds of people found it's rarely the thing you did to somebody, and 76 percent picked the person they never became. The other kind you tend to fix.\n\nWe built the whole studio, the stone and the light for this one. The two sculptures are real museum pieces, scanned in 3D by Three D Scans. Dust by Free Stock Footage Archive (CC BY 4.0): https://freestockfootagearchive.com/subtle-dusty-particles-overlay-black-background-loop/\n\nSources:\nhttps://www.sciencedaily.com/releases/2018/05/180529153106.htm\nhttps://bps.org.uk/research-digest/we-are-haunted-more-regrets-about-not-becoming-person-we-wanted-be-not-becoming\n\n#regret #psychology #life",
+  "caption_instagram": "Two camps.\n\nOne side says the worst regret is something you did to somebody. The other says it's the person you never got around to being. When researchers asked, 76% landed on the second one.\n\nWhich side are you on, and would you have said the same ten years ago?\n\n#regret #psychology #selfgrowth",
+  "tags": [
+    "biggest regret",
+    "biggest regret in life",
+    "psychology of regret",
+    "regrets people have",
+    "ideal self",
+    "the person you never became",
+    "why regret hurts",
+    "regret inaction",
+    "Gilovich regret study",
+    "X-Ray Everyday"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Cornell / ScienceDaily (2018): Woulda, coulda, shoulda: the haunting regret of failing our ideal selves",
+      "url": "https://www.sciencedaily.com/releases/2018/05/180529153106.htm"
+    },
+    {
+      "title": "British Psychological Society, Research Digest (2018), on Davidai and Gilovich, The ideal road not taken, Emotion",
+      "url": "https://bps.org.uk/research-digest/we-are-haunted-more-regrets-about-not-becoming-person-we-wanted-be-not-becoming"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "14:02",
+  "checks_failed": []
+}

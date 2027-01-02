@@ -1,0 +1,30 @@
+{
+ "date": "2027-01-02 09:20 Cordoba",
+ "quote": "Dale",
+ "asked": "whether to schedule xr078 as it is for 9/1 knowing these faults, or to remake the hall first; he answered \"Dale\", read as the first option (as with xr069, xr074, xr076) and told back to him so",
+ "told_before": "first 3 s 7, want to keep watching 7, end 7.5, one film 8, weakest cut 4 at 8.6 s, cuts at 14 and 39 s 5; the viewer would leave at 9.5-11 s; got lost at 8.6 and 26.5; four slow stretches; five shots that do not show their phrase; 7.9 s without anything new; three-opening test and three technical gates not completed; audio not heard",
+ "sha256": "fae45969ae54980d5580f7e5601b368dc8a71e233b070b2042cd98919e914b1f",
+ "codes": [
+  "xr3:opening_test_only_0_complete_candidates(need 3)",
+  "xr3:opening_test_not_scored_by_independent_reviewer",
+  "xr3:gate_04_first_frame:pending",
+  "xr3:gate_05_first_second:pending",
+  "xr3:gate_22_technical:pending",
+  "joins:weak_join@8.62:4(min 6)",
+  "joins:weak_join@14.12:5(min 6)",
+  "joins:weak_join@39.48:5(min 6)",
+  "joins:feels_like_stock_clips:8(min 8.5)",
+  "story:viewer_got_lost_at:[8.6, 26.5]",
+  "story:first_3s_do_not_stop_the_scroll:7(min 9)",
+  "story:does_not_leave_you_amazed:7.5(min 8.5)",
+  "story:first_5s_score_want_to_keep_watching:7(min 8)",
+  "story:long_and_the_viewer_leaves_at:11 s: dark corridor of near-identical blocks while the caption only says researchers asked about regrets",
+  "story:long_with_slow_stretches:[[9, 12.5, 'travel past blank slabs'], [22, 24.1, 'figure already revealed'], [26.5, 29.6, 'tiny dark blocks, one light'], [50.9, 54.8, 'stone and chisel, point already made']]",
+  "story:why:does_not_explain_its_phrase:5(min 7)",
+  "story:hall:does_not_explain_its_phrase:6(min 7)",
+  "story:ask:does_not_explain_its_phrase:5(min 7)",
+  "story:nohurt:does_not_explain_its_phrase:6(min 7)",
+  "story:years:does_not_explain_its_phrase:6(min 7)",
+  "dynamics:7.9s_without_a_visual_event"
+ ]
+}
