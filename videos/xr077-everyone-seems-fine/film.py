@@ -31,10 +31,10 @@ def shot(t,Z):
             Z.put(o,'me','house',MINE,A(0,.35,t=t,i=3),tired(0,t,k=-.55-.15*g,lid=.20+.15*g,gaze=(.55*np.sin(t*4.2),-.15-.2*g),brow=-.55-.2*g))
             d.update(cam=(mx((.25,-15.4,1.95),(0,-14.3,2.0),ss(0,1.75,t)),(.0,0,4.7)),fov=54.,people=['her'])
         if n=='stare':
-            dr=se(1.74,2.10,t); k=se(3.15,4.2,t); Z.put(o,'me','house',MINE,A(0,.35,t=t,i=3,roll=-1.6*dr),tired(0,t,k=-.70-.28*dr,lid=.20+.28*dr+.05*np.sin(t*9)*k,gaze=(.8*np.sin((t-3.1)*5.2)*k,-.25-.35*dr*(1-k)),brow=-.6-.35*dr))
-            for j,q in((-1,1),(1,-1)): Z.put(o,f'n{j+2}','front',COLS[j%8],A(j*(P-.55*k),-1.35*k,t=t,i=j,yaw=q*34*k,roll=q*(2.5+2.5*k)),happy(j,t,gaze=(q*.95,-.1),brow=.45*k,lid=.05,k=.95-.55*k),back=True); Z.put(o,f'b{j+2}','house',TIRED[j%5],A(j*P,3.4,sway=0),None)
+            slip=se(3.95,4.25,t)*(1-se(4.50,4.72,t)); dr=se(1.74,2.10,t); k=se(3.15,4.2,t); Z.put(o,'me','house',MINE,A(0,.35,t=t,i=3,roll=-1.6*dr),tired(0,t,k=-.70-.28*dr,lid=.20+.28*dr+.05*np.sin(t*9)*k,gaze=(.8*np.sin((t-3.1)*5.2)*k*(1-slip)-.95*slip,-.25-.35*dr*(1-k)+.2*slip),brow=-.6-.35*dr))
+            for j,q in((-1,1),(1,-1)): Z.put(o,f'n{j+2}','front',COLS[j%8],A(j*(P-.55*k)-(1.5*slip if j<0 else 0),-1.35*k-.5*(slip if j<0 else 0),t=t,i=j,yaw=q*(34*k+(44*slip if j<0 else 0)),roll=q*(2.5+2.5*k)),happy(j,t,gaze=(q*.95,-.1),brow=.45*k,lid=.05,k=.95-.55*k),back=True); Z.put(o,f'b{j+2}','house',TIRED[j%5],A(j*P+(.9 if j<0 else 0),3.0,sway=.3,t=t),tired(j+3,t,gaze=(.5,-.2)) if j<0 else None)
             for j in(-2,2): Z.put(o,f'n{j+2}','front',COLS[j%8],A(j*P,0,t=t,i=j),happy(j,t,gaze=(-np.sign(j)*.9,0)),back=False)
-            d.update(cam=(mx((-.15,-11.4,3.0),(.0,-9.4,3.3),.45*ss(1.7,3.2,t)+.55*ss(3.0,4.9,t)),(0,0,mx(4.7,5.15,ss(1.7,4.,t)))),fov=60.)
+            q=ss(3.5,4.2,t); d.update(cam=(mx((-.1,-10.4,3.0),(.35,-11.4,3.3),q)+np.array([0,.7*ss(1.7,3.2,t),0]),(float(-.95*q),0,float(mx(4.9,5.15,ss(1.7,4.,t))))),fov=60.)
         if n=='ease':
             e=se(47.15,47.95,t); w=se(47.0,48.1,t); d.update(env='belfast_sunset_puresky',az=322.,light=1.5); Z.put(o,'me','house',MINE,A(0,.35,t=t,i=3,roll=-1.6*(1-e)),tired(0,t,k=-.92+.92*e,lid=.48-.34*e,gaze=(0,-.5+.5*e),brow=-.9+.75*e,power=.6+.25*e))
             for j,q in((-1,1),(1,-1),(-2,1),(2,-1)): Z.put(o,f'f{j+2}','front',COLS[j%8],A(j*(P+.9*w*(abs(j)==1)),-.2,t=t,i=j,yaw=q*-46*w*(abs(j)==1)),happy(j,t),back=True); Z.put(o,f'h{j+2}','house',TIRED[j%5],A(j*P,3.4,sway=.4,t=t,i=j),tired(j+2,t,gaze=(q*.8,-.2)))
@@ -64,19 +64,19 @@ def shot(t,Z):
         x=9.3+2.11; X=mx(mx(0,x,se(22.95,23.75,t)),25.26,se(24.15,25.0,t)); d.update(cam=((X-1.2+.5*ss(21.7,25.8,t),-14.2+.9*(0 if t<23 else 1)*0,2.5),(X,0,5.0)),fov=56.)
     elif n=='lean':
         o.update(Z.memo(('ground',),lambda:Z.ground())); q=1.6*np.sin(t*26)*np.exp(-((t-26.35)/.22)**2)+.6*np.sin(t*31)*np.exp(-((t-28.6)/.25)**2)+.8*np.sin(t*29)*np.exp(-((t-29.65)/.30)**2)
-        sl=ss(28.34,28.62,t)*(1-ss(29.88,30.14,t))
-        Z.put(o,'f','front',COLS[1],A(0,0,t=t,i=1,roll=q,pitch=1.2*q),happy(1,t,k=.95-1.55*sl,lid=.08+.25*sl,light=tuple(np.round(mx(Z.WARM,Z.COLD,sl),2)),power=2.0-1.2*sl,gaze=(-.5+.9*ss(28.3,28.9,t),0),brow=-.2-.6*sl),back=True); Z.put(o,'h','house',TIRED[1],A(-.0,3.3,sway=.3,t=t),tired(1,t,gaze=(-.9,-.3)))
+        sl=ss(29.86,30.12,t)*(1-ss(31.02,31.28,t))
+        Z.put(o,'f','front',COLS[1],A(0,0,t=t,i=1,roll=q,pitch=1.2*q),happy(1,t,k=.95-1.55*sl,lid=.08+.25*sl,light=tuple(np.round(mx(Z.WARM,Z.COLD,sl),2)),power=2.0-1.2*sl,gaze=(-.5+.9*ss(27.0,27.6,t)+.6*np.sin(t*2.)*(1-sl)*ss(27.6,28.,t),-.45*sl),brow=-.2-.65*sl),back=True); Z.put(o,'h','house',TIRED[1],A(-.0,3.3,sway=.3,t=t),tired(1,t,gaze=(-.9,-.3)))
         for j in(1,2): Z.put(o,f'f{j}','front',COLS[j+1],A(j*P,0,t=t,i=j),happy(j,t),back=False); Z.put(o,f'h{j}','house',TIRED[j],A(j*P,3.3,sway=0),None)
-        k=se(27.4,29.6,t); d.update(cam=(mx((.6,-11.5,2.5),(-5.2,-8.6,2.7),k)+np.array([-.5*ss(29.5,31.7,t),0,0]),mx((.1,0,5.1),(-.9,.6,5.0),k)),fov=57.)
+        k=se(26.5,29.7,t); d.update(cam=(mx((.6,-11.5,2.5),(-5.2,-8.6,2.7),k)+np.array([-.5*ss(29.5,31.7,t),0,0]),mx((.1,0,5.1),(-.9,.6,5.0),k)),fov=57.)
     elif n=='behind':
         o.update(Z.memo(('ground',),lambda:Z.ground()))
         for j in range(0,4): Z.put(o,f'f{j}','front',COLS[j+1],A(j*P,0,t=t,i=j+1,roll=(1.1*np.sin(t*24)*np.exp(-((t-32.55)/.22)**2) if j==0 else 0)),happy(j+1,t,lid=.05,k=1.02),back=True); Z.put(o,f'h{j}','house',TIRED[(j+1)%5],A(j*P,4.2,sway=.4,t=t,i=j),tired(j+1,t,gaze=(-.5,-.4)))
         k=se(33.95,35.25,t); a=mx(mx((-.15,-6.0,3.9),(-.25,-4.9,3.9),ss(31.6,33.6,t)),(-5.6,-1.2,3.2),se(33.45,34.55,t)); cam=mx(a,(-7.4,1.15,3.3),k); tg=mx((0.05,0,4.1),(.55,2.35,3.95),se(33.6,35.1,t)); drift=ss(35.5,36.5,t); d.update(cam=(mx(cam,cam+np.array([.35,.05,.1]),drift),tg),fov=mx(50,62,k))
     elif n=='hide':
         g=se(40.45,40.95,t); shut=[0.]*15; 
-        for m_,j in enumerate((7,1,13,4,10,11)): shut[j]=spring(38.72+.11*m_,t,1.5,9.)*(1-g)
+        for m_,j in enumerate((7,1,13,4,10,11)): shut[j]=spring(36.98 if m_==0 else 38.70+.11*m_,t,1.5,9.)*(1-g)
         for m_,j in enumerate((3,12)): shut[j]=shut[j]+spring(41.60+.16*m_,t,1.5,9.)
-        Z.window_wall(o,'w',Z.T(),np.clip(shut,0,1.04),tuple(np.round(mx(Z.COLD,Z.WARM,g),3)),float(mx(1.1,2.3,g)),up=g,t=t,col=tuple(np.round(mx((.47,.57,.55),(.60,.60,.50),g),3)),age=1.); z=ss(36.4,42.9,t); fl=Z.memo(('ground',),lambda:Z.ground()); o.update(fl); d.update(cam=(mx((-1.3,-13.4,4.4),(.7,-12.5,5.6),z),mx((-.1,0,6.7),(.05,0,6.8),z)),fov=54.)
+        Z.window_wall(o,'w',Z.T(),np.clip(shut,0,1.04),tuple(np.round(mx(Z.COLD,Z.WARM,g),3)),float(mx(1.1,2.3,g)),up=g,t=t,col=tuple(np.round(mx((.47,.57,.55),(.60,.60,.50),g),3)),age=1.); z=ss(36.4,42.9,t); fl=Z.memo(('ground',),lambda:Z.ground()); o.update(fl); d.update(cam=(mx((-1.3,-13.4,4.4),(.7,-12.5,5.6),z),mx((-.1,0,7.25),(.05,0,7.3),z)),fov=54.)
     elif n=='corridor':
         o.update(Z.memo(('ground',),lambda:Z.ground()))
         for j in range(-1,11): Z.put(o,f'f{j+1}','front',COLS[(j+1)%8],A(j*P,0,t=t,i=j+1),happy(j+1,t),back=True); Z.put(o,f'h{j+1}','house',TIRED[(j+1)%5],A(j*P,4.4,sway=.4,t=t,i=j),tired(j+1,t))

@@ -16,7 +16,7 @@ def slam(): t=t_(.34); return wood(120,.34)+np.sin(2*np.pi*(78*t-50*t*t))*np.exp
 # street
 put(boom(1.0),0,.11); put(creak(.55),.22,.030,pan=-.4); put(creak(.5,250,370),.30,.026,pan=.4); birds(.2,5,1.4,.006)
 put(slam(),1.76,.13); put(creak(.8,190,120),1.80,.040); put(rumble(1.2),1.75,.016)
-put(creak(1.0,160,260),3.15,.045,pan=-.5); put(creak(1.0,180,290),3.25,.042,pan=.5); put(thump(50,.5),4.42,.07)
+put(creak(1.0,160,260),3.15,.045,pan=-.5); put(creak(1.0,180,290),3.25,.042,pan=.5); put(creak(.35,300,520),3.95,.050,pan=-.6); put(slam(),4.68,.085,pan=-.6)
 # town
 put(whoosh(1.5),4.85,.040); put(airin(2.0),5.2,.014); put(whoosh(1.1),6.5,.026)
 put(creak(.7,220,360),7.55,.034,pan=-.2); put(wood(420,.1),8.30,.030); put(creak(.6,300,160),8.55,.050,pan=.3); put(slam(),8.92,.060,pan=.2); put(sweep(620,240,.45),8.95,.010,pan=-.2); put(wood(560,.1),9.78,.040,pan=-.2); put(whoosh(1.2),9.95,.030); birds(7.4,3,.9,.003)
@@ -32,11 +32,12 @@ put(whoosh(.7),17.42,.022); birds(18,6,2.6,.006); put(creak(.5,240,330),20.3,.03
 for a,p in((22.62,0),(23.42,-.3),(23.52,.3),(24.64,-.3),(24.74,.3)): put(creak(.4,230,340),a,.026,pan=p); put(wood(200,.18),a+.28,.045,pan=p)
 # something is loose
 put(creak(.5,150,420),26.22,.055); put(slam(),26.45,.05); put(wind(3.6),27.5,.016)
-put(thump(64,.35),28.45,.07); put(hum(1.45),28.45,.009); put(wood(420,.1),30.05,.045); put(creak(.9,130,210),30.2,.030)
+put(thump(64,.35),29.96,.07); put(hum(1.1),29.96,.009); put(wood(420,.1),31.2,.045); put(creak(.9,130,210),30.2,.030)
 # behind
 put(creak(.5,160,300),32.5,.040); put(creak(.9,110,190),32.95,.030); put(whoosh(.9),33.5,.045); put(boom(1.4),34.45,.13); put(wind(2.4),34.3,.034); put(creak(1.0,90,150),35.5,.034,pan=.5)
 # shutters
-for k in range(6): put(slam(),38.80+.11*k,.10,pan=-.5+.2*k)
+put(slam(),37.06,.10)
+for k in range(1,6): put(slam(),38.78+.11*k,.10,pan=-.5+.2*k)
 put(whoosh(.5),40.42,.022); birds(40.45,3,.35,.002)
 put(slam(),41.68,.11,pan=.3); put(slam(),41.84,.10,pan=-.2)
 # corridor

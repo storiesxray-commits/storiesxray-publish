@@ -45,8 +45,8 @@
    "line": "drop",
    "key": "underline",
    "key2": "pop",
-   "big": "slam",
-   "num": "tick",
+   "big": "stack",
+   "num": "count",
    "exit": "up"
   },
   "why_this_form": "A mistake about where you stand needs a place with a front and a back.",
