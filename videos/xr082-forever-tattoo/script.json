@@ -2,7 +2,7 @@
  "lang": "en-us",
  "tone": "mystery",
  "voice": "xr11",
- "seed": 8101,
+ "seed": 8201,
  "max_gap": 0.7,
  "max_pause": 0.85,
  "tempo": 1.0,
@@ -16,36 +16,40 @@
    0.5
   ],
   [
-   "Scientists asked over 19,000 people.",
+   "Scientists asked over 19,000 people how much they change.",
    0.35
   ],
   [
-   "The last ten years changed them a lot.",
+   "In the last ten years? A lot, they said.",
    0.35
   ],
   [
-   "The next ten? Barely would.",
+   "In the next ten? Barely at all.",
    0.45
   ],
   [
-   "Even people over fifty said it.",
-   0.4
+   "Even people in their fifties said that.",
+   0.45
   ],
   [
-   "They were wrong. So why didn't they see it coming?",
+   "They were wrong. People keep changing, more than they expect.",
    0.5
+  ],
+  [
+   "So why don't you see it coming?",
+   0.55
   ],
   [
    "Maybe because the past, you remember. The future, you have to imagine.",
    0.4
   ],
   [
-   "Can't picture a change? You think it isn't coming.",
+   "Can't picture the change? You think it isn't coming.",
    0.55
   ],
   [
-   "So you're picking for someone you haven't met.",
-   0.5
+   "So this tattoo isn't for you. It's for someone you haven't met.",
+   0.55
   ],
   [
    "Would they love it?",
