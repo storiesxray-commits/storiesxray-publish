@@ -1425,10 +1425,12 @@
       "rank": 5.802,
       "score": 0,
       "sources_checked": [],
-      "status": "todo",
+      "status": "claimed",
       "title_es": "Todos tus amigos se casan y vos estás solo",
       "verification": "pendiente",
-      "visual": ""
+      "visual": "",
+      "claimed_by": "xr081",
+      "claimed_at": "2027-01-02T09:55:00-03:00"
     },
     {
       "added_by": "dueño 31/12/2026",
