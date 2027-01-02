@@ -1,0 +1,658 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md.",
+ "idea_id": "H35",
+ "topic": "You think you are done changing",
+ "central_question": "Will the person you become love what you choose today?",
+ "duration_estimated_s": 40,
+ "duration_real_s": 40.0,
+ "hook_lab": {
+  "chosen": "You love this tattoo.",
+  "why": "It says you love it while the picture shows it leaving: the question is already there.",
+  "hooks": [
+   {
+    "architecture": "personal_question",
+    "text": "You love this tattoo."
+   },
+   {
+    "architecture": "new:direct_memory",
+    "text": "Think of a song you loved at sixteen."
+   },
+   {
+    "architecture": "extraordinary_number",
+    "text": "19,000 people made the same mistake about themselves."
+   },
+   {
+    "architecture": "visual_demo",
+    "text": "This ink does not want to stay."
+   },
+   {
+    "architecture": "instant_experiment",
+    "text": "Name your favourite band. Now name it ten years ago."
+   },
+   {
+    "architecture": "false_intuition",
+    "text": "You think you are finished. You are not."
+   },
+   {
+    "architecture": "scientific_contradiction",
+    "text": "At fifty people still say: this is me, for good."
+   },
+   {
+    "architecture": "paradox",
+    "text": "Everybody changed. Nobody is going to."
+   },
+   {
+    "architecture": "perspective_shift",
+    "text": "You are buying a present for a stranger."
+   },
+   {
+    "architecture": "inexplicable_everyday",
+    "text": "Why does your old self look so embarrassing?"
+   },
+   {
+    "architecture": "unexpected_consequence",
+    "text": "That is why you overpay for tomorrow."
+   },
+   {
+    "architecture": "hidden_discovery",
+    "text": "The past is full. The future looks empty."
+   },
+   {
+    "architecture": "alien_perspective",
+    "text": "Humans sign their skin for somebody they never met."
+   },
+   {
+    "architecture": "impossible_scenario",
+    "text": "Your tattoo gets up and leaves."
+   },
+   {
+    "architecture": "extreme_comparison",
+    "text": "Ten years back against ten years ahead."
+   },
+   {
+    "architecture": "contextual_warning",
+    "text": "Before you book that appointment."
+   },
+   {
+    "architecture": "emotional_inversion",
+    "text": "The you that loved it is already gone."
+   },
+   {
+    "architecture": "childhood_identification",
+    "text": "What did you draw on your arm at school?"
+   },
+   {
+    "architecture": "alternate_world",
+    "text": "What if ink changed when you did?"
+   },
+   {
+    "architecture": "unsettling_reveal",
+    "text": "Somebody older has been behind you all along."
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "a heart with FOREVER on a forearm, its last letters turning into black liquid",
+  "verbal": "'You love' readable from frame 0",
+  "audio": "a heart beat and wet ink",
+  "emotional": "something you trusted is leaving",
+  "cognitive": "ink does not do that",
+  "motion": "the ink is already moving"
+ },
+ "opening_test": {
+  "candidates": [],
+  "chosen": 0,
+  "strongest_later_shot": {
+   "shot": "",
+   "score": null
+  },
+  "scored_by": "",
+  "why": ""
+ },
+ "windows": {
+  "0-0.3": "FOREV readable, the last letters already liquid",
+  "0.3-1": "the ink climbs off the heart",
+  "1-2": "the question, and the tear runs to the left",
+  "2-3": "the whole word is in the air",
+  "3-5": "other arms appear behind",
+  "first_reward_s": 2.6
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "Will you still love it in ten years?",
+   "open_s": 1.7,
+   "close_s": 37.8,
+   "promise": "Will you in ten years?",
+   "reward": "it is for someone you have not met"
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "How much do people change?",
+   "open_s": 7.3,
+   "close_s": 21.9,
+   "promise": "how much they change",
+   "reward": "more than they expect"
+  },
+  {
+   "id": "L2",
+   "type": "micro",
+   "question": "Why does nobody see it coming?",
+   "open_s": 22.5,
+   "close_s": 33.2,
+   "promise": "why don't you see it coming",
+   "reward": "the past is full and the future looks empty"
+  },
+  {
+   "id": "L3",
+   "type": "visual",
+   "question": "Whose arm is that behind you?",
+   "open_s": 23.2,
+   "close_s": 37.6,
+   "promise": "an older arm passes",
+   "reward": "yours, with the same scar"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C0",
+   "line": 1,
+   "claim": "Somebody who has a tattoo may or may not love it years later",
+   "source_url": "https://www.pewresearch.org/short-reads/2023/08/15/32-of-americans-have-a-tattoo-including-22-who-have-more-than-one/",
+   "evidence": "24 % of tattooed Americans regret at least one",
+   "study_type": "six survey studies, cross-sectional",
+   "quality": "medium",
+   "limitations": "most do not: the voice only asks",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C1",
+   "line": 2,
+   "claim": "Scientists asked over 19,000 people how much they change",
+   "source_url": "https://www.icpsr.umich.edu/web/ICPSR/studies/34516",
+   "evidence": "more than 19,000 people aged 18 to 68 reported past change or predicted future change",
+   "study_type": "six survey studies, cross-sectional",
+   "quality": "medium",
+   "limitations": "online volunteers, mostly women; most people answered only one of the two questions",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": 3,
+   "claim": "They said they changed a lot in the last ten years",
+   "source_url": "https://www.icpsr.umich.edu/web/ICPSR/studies/34516",
+   "evidence": "young, middle-aged and older people all believed they had changed a lot in the past",
+   "study_type": "six survey studies, cross-sectional",
+   "quality": "medium",
+   "limitations": "self reports",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": 4,
+   "claim": "They expected to change barely in the next ten",
+   "source_url": "https://www.icpsr.umich.edu/web/ICPSR/studies/34516",
+   "evidence": "they believed they would change relatively little in the future",
+   "study_type": "six survey studies, cross-sectional",
+   "quality": "medium",
+   "limitations": "barely at all is our wording of relatively little",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "line": 5,
+   "claim": "People in their fifties said so too",
+   "source_url": "https://midus.wisc.edu/wp-content/uploads/2024/04/1256.pdf",
+   "evidence": "the illusion was smaller with age but still present in participants 50 and older",
+   "study_type": "six survey studies, cross-sectional",
+   "quality": "medium",
+   "limitations": "smaller at that age",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": 6,
+   "claim": "They were wrong: people keep changing more than they expect",
+   "source_url": "https://midus.wisc.edu/wp-content/uploads/2024/04/1256.pdf",
+   "evidence": "real change measured in another panel (MIDUS) matches what people report and not what people predict",
+   "study_type": "six survey studies, cross-sectional",
+   "quality": "medium",
+   "limitations": "different personality scales; part of the gap may be memory",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "line": 8,
+   "claim": "Maybe because remembering is easier than imagining",
+   "source_url": "https://midus.wisc.edu/wp-content/uploads/2024/04/1256.pdf",
+   "evidence": "offered by the authors as a likely reason; they write that the data cannot tell the cause",
+   "study_type": "six survey studies, cross-sectional",
+   "quality": "medium",
+   "limitations": "not tested: the voice says maybe",
+   "interpretation": "worded as reported",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C7",
+   "line": 9,
+   "claim": "If you cannot picture the change you think it is not coming",
+   "source_url": "https://midus.wisc.edu/wp-content/uploads/2024/04/1256.pdf",
+   "evidence": "people may take the difficulty of imagining as a sign that change is unlikely",
+   "study_type": "six survey studies, cross-sectional",
+   "quality": "medium",
+   "limitations": "same hypothesis as the line before",
+   "interpretation": "worded as reported",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "medium",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0,
+   "t1": 1.6,
+   "sees": "FOREVER, its last letters turning liquid",
+   "hears": "You love this tattoo",
+   "understands": "it should not do that",
+   "open_question": "",
+   "new_info": "it should not do that",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 1.6,
+   "t1": 3.3,
+   "sees": "the whole word tears off",
+   "hears": "Will you in ten years?",
+   "understands": "will it last",
+   "open_question": "",
+   "new_info": "will it last",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 3.3,
+   "t1": 5.2,
+   "sees": "other arms appear, the ink goes back",
+   "hears": "Scientists asked",
+   "understands": "I am one of many",
+   "open_question": "",
+   "new_info": "I am one of many",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 5.2,
+   "t1": 7.2,
+   "sees": "a crowd of forearms",
+   "hears": "over 19,000 people",
+   "understands": "so many",
+   "open_question": "",
+   "new_info": "so many",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 7.2,
+   "t1": 8.7,
+   "sees": "all the drawings change",
+   "hears": "how much they change",
+   "understands": "everybody changes",
+   "open_question": "",
+   "new_info": "everybody changes",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 8.7,
+   "t1": 10.4,
+   "sees": "headphones, a dragon",
+   "hears": "In the last ten years?",
+   "understands": "I was someone else",
+   "open_question": "",
+   "new_info": "I was someone else",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 10.4,
+   "t1": 12.6,
+   "sees": "a moon, a boat, the heart",
+   "hears": "A lot, they said",
+   "understands": "yes",
+   "open_question": "",
+   "new_info": "yes",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 12.6,
+   "t1": 15.4,
+   "sees": "the ink rises and settles in place",
+   "hears": "Barely at all",
+   "understands": "sure of it",
+   "open_question": "",
+   "new_info": "sure of it",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 15.4,
+   "t1": 18.0,
+   "sees": "the arm grows older",
+   "hears": "Even people in their fifties",
+   "understands": "at any age",
+   "open_question": "",
+   "new_info": "at any age",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 18.0,
+   "t1": 19.0,
+   "sees": "the heart breaks into a skull",
+   "hears": "They were wrong",
+   "understands": "it was not over",
+   "open_question": "",
+   "new_info": "it was not over",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 19.0,
+   "t1": 20.4,
+   "sees": "a lion, a butterfly",
+   "hears": "People keep changing",
+   "understands": "again and again",
+   "open_question": "",
+   "new_info": "again and again",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 20.4,
+   "t1": 22.2,
+   "sees": "drawings all over the arm",
+   "hears": "more than they expect",
+   "understands": "a lot",
+   "open_question": "",
+   "new_info": "a lot",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 22.2,
+   "t1": 24.7,
+   "sees": "an older arm passes behind",
+   "hears": "why don't you see it coming",
+   "understands": "it is right there",
+   "open_question": "",
+   "new_info": "it is right there",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 24.7,
+   "t1": 27.7,
+   "sees": "old drawings under the skin",
+   "hears": "the past, you remember",
+   "understands": "the past is full",
+   "open_question": "",
+   "new_info": "the past is full",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 27.7,
+   "t1": 30.2,
+   "sees": "loose lines further up",
+   "hears": "you have to imagine",
+   "understands": "nothing there",
+   "open_question": "",
+   "new_info": "nothing there",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 30.2,
+   "t1": 32.0,
+   "sees": "the lines never close into a drawing",
+   "hears": "Can't picture the change?",
+   "understands": "nothing comes",
+   "open_question": "",
+   "new_info": "nothing comes",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 32.0,
+   "t1": 33.7,
+   "sees": "the lines go out, the skin is back",
+   "hears": "it isn't coming",
+   "understands": "empty looks like never",
+   "open_question": "",
+   "new_info": "empty looks like never",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 33.7,
+   "t1": 36.15,
+   "sees": "another arm arrives",
+   "hears": "isn't for you",
+   "understands": "for whom?",
+   "open_question": "",
+   "new_info": "for whom?",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 36.15,
+   "t1": 38.35,
+   "sees": "the ink crosses to it, same scar",
+   "hears": "someone you haven't met",
+   "understands": "it is me, older",
+   "open_question": "",
+   "new_info": "it is me, older",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 38.35,
+   "t1": 40.0,
+   "sees": "the letters start leaving again",
+   "hears": "Would they love it?",
+   "understands": "and it goes on",
+   "open_question": "",
+   "new_info": "and it goes on",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  }
+ ],
+ "payoff": {
+  "type": "reframe",
+  "answers_macroloop": "You cannot know: you are choosing for a person you have not met, and it is you",
+  "text": "It's for someone you haven't met"
+ },
+ "rewatch": {
+  "used": true,
+  "how": "the last picture is the first one, on the old arm"
+ },
+ "share_reason": "something to send to whoever is about to get a tattoo",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 14,
+   "verbal_hook": 12,
+   "curiosity": 13,
+   "universal_identification": 9,
+   "originality": 10,
+   "microhook_capacity": 8,
+   "payoff": 9,
+   "educational_depth": 4,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 5
+  },
+  "penalties": [],
+  "total": 89
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "Ink on skin can look like insects",
+   "change": "long shiny ribbons, and the word stays readable"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "Most people answered one question, not both",
+   "change": "the voice says people, never the same person"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "One arm for 40 seconds",
+   "change": "the drawing, the age, the crowd, the X-ray and a second arm: something new every 2 to 3 s"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "Not everybody has a tattoo",
+   "change": "FOREVER coming off works for anything you were sure about"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "Who is the other arm?",
+   "change": "the same scar"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "A single take has no cuts to help the rhythm",
+   "change": "the ink itself moves on the words"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "Where is the X-ray?",
+   "change": "the mint line goes up the arm at 24.7 s"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "Animated tattoos exist",
+   "change": "here the ink is liquid, leaves the skin and goes to another person"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "1.0 s: The heart could dissolve before the brain has read FOREVER.",
+  "3.5 s: Scientists asked is the classic lecture handoff.",
+  "10.5 s: The changing drawings could read as a morph demo.",
+  "17.0 s: The ageing was easy to miss.",
+  "22.5 s: After the twist it feels finished.",
+  "29.0 s: The failed drawing was ugly.",
+  "36.0 s: Someone you haven't met can sound like a future partner."
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "19_sync": "pass",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "23_identity": "pass",
+  "04_first_frame": "pending",
+  "05_first_second": "pending",
+  "17_audiovisual": "pending",
+  "18_sound": "pending",
+  "22_technical": "pending",
+  "24_final_editorial": "pending"
+ }
+}

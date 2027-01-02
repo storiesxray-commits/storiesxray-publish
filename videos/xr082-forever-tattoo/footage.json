@@ -1,0 +1,24 @@
+{
+ "licence_check": "2/1/2027. Dust: CC BY 4.0, read on 1/1/2027 on the page of the clip. Arm: MakeHuman base mesh and targets (makehumancommunity/mpfb2, LICENSE.ASSETS.md), CC0. Small drawings: Noto Emoji, lettering: Rye, both SIL Open Font License. Room light: Poly Haven, CC0. Skin, hair, heart and ink: ours.",
+ "mix": {
+  "real": 0.0,
+  "augmented": 6.1,
+  "ours": 93.9
+ },
+ "clips": [
+  {
+   "name": "dust",
+   "page": "https://freestockfootagearchive.com/subtle-dusty-particles-overlay-black-background-loop/",
+   "author": "Free Stock Footage Archive",
+   "license": "CC BY 4.0 (credit and link in the description)",
+   "downloaded": "2027-01-01",
+   "shows": "small motes drifting on black",
+   "used_for": "air in the light; main use you 33.7-36.15",
+   "why_this_part": "loops without a seam, no glitch, motes stay small",
+   "xray": false,
+   "warnings": [
+    "attribution required"
+   ]
+  }
+ ]
+}

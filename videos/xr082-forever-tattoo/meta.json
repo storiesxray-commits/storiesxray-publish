@@ -1,8 +1,167 @@
 {
- "status": "hold",
- "hold_reason": "in production by the xr078 chat (2/1)",
  "render_style": "hyperframes",
  "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "status": "hold",
+ "hold_reason": "in production by the xr078 chat (2/1): final render running",
+ "title": "Your tattoo isn't for you. You haven't met them yet",
+ "thumb_time": 17.2,
  "brand_sting": false,
- "title": "x"
+ "experiment": {
+  "engine": "hyperframes",
+  "footage": true,
+  "x01": "none",
+  "tone": "mystery",
+  "voice": "xr11",
+  "voices": [
+   "xr11"
+  ],
+  "multi_voice": false,
+  "voice_tempo": 1.0,
+  "voices_why": "One voice, close and low: it talks to you about your own arm.",
+  "subject": "object",
+  "hook_type": "personal_question",
+  "technique": "living liquid ink leaving photoreal skin",
+  "brand_position": "none",
+  "brand_sting_why": "One unbroken take of 40 s: a plate would cut it in two, and blind viewers of xr069, xr074 and xr077 left at the logo (rule 5 of 1/1/2027)",
+  "engine_note": "Own skin, hair, tattoo and liquid ink, path-traced (engine/skin), one single take",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
+  "topic_type": "change",
+  "duration_bucket": "long",
+  "duration_s": 40.0,
+  "loop": true,
+  "cta": "none",
+  "opening": "forever_coming_off",
+  "ending": "same_picture_on_the_old_arm",
+  "caption_look": {
+   "line": "scale",
+   "key": "grow",
+   "key2": "settle",
+   "big": "pop",
+   "num": "count",
+   "exit": "drop"
+  },
+  "why_this_form": "The tattoo is the topic itself, not a symbol for it."
+ },
+ "writing": {
+  "title_form": "oración",
+  "desc_form": "one question and the number, plain",
+  "desc_len": "corta",
+  "pinned_type": "pregunta"
+ },
+ "human_angle": "Takes a survey finding about how little change people expect and puts it on the one thing people buy to last: the same ink that says FOREVER has already been four other drawings.",
+ "promise_check": "0:34 says the tattoo is not for you and 0:36 shows who it is for, the same arm, older, with the same scar",
+ "description": "Tattoo regret hits about 1 in 4 people who have one. Maybe because at every age we think we've finished changing. Over 19,000 people were asked, and they hadn't.\n\nWhy we do it is still a guess. The arm, skin and ink are ours.\n\nSources:\nhttps://midus.wisc.edu/wp-content/uploads/2024/04/1256.pdf\nhttps://www.icpsr.umich.edu/web/ICPSR/studies/34516\nhttps://www.pewresearch.org/short-reads/2023/08/15/32-of-americans-have-a-tattoo-including-22-who-have-more-than-one/\nDust: Free Stock Footage Archive, CC BY 4.0 https://freestockfootagearchive.com/subtle-dusty-particles-overlay-black-background-loop/\n\n#tattoo #psychology #change",
+ "tags": [
+  "tattoo regret",
+  "will i regret my tattoo",
+  "end of history illusion",
+  "how much do people change",
+  "future self",
+  "psychology of change",
+  "first tattoo",
+  "tattoo ideas",
+  "Daniel Gilbert",
+  "X-Ray Everyday"
+ ],
+ "pinned_comment": "What did you swear you'd love forever, and quietly stopped loving?",
+ "sources": [
+  {
+   "title": "Quoidbach, Gilbert and Wilson (2013), The End of History Illusion, Science",
+   "url": "https://midus.wisc.edu/wp-content/uploads/2024/04/1256.pdf"
+  },
+  {
+   "title": "ICPSR 34516: The End of History Illusion, data and summary",
+   "url": "https://www.icpsr.umich.edu/web/ICPSR/studies/34516"
+  },
+  {
+   "title": "Pew Research Center (2023): 32% of Americans have a tattoo",
+   "url": "https://www.pewresearch.org/short-reads/2023/08/15/32-of-americans-have-a-tattoo-including-22-who-have-more-than-one/"
+  }
+ ],
+ "caption_instagram": "Confession box: what did you love ten years ago that you can't explain now? The band, the haircut, the person, the shoes. 🖤\n\nAlmost nobody thinks it'll happen again. That's the funny part.\n\nWorst one wins nothing but our respect. What was it?\n\n#tattoo #psychology #growingup",
+ "thumbnail": {
+  "time": 2.0,
+  "zoom": 1.0,
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "protect": [
+   120,
+   620,
+   980,
+   1250
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "space-grotesk",
+  "tilt": 0,
+  "text_y": 1400,
+  "band": 0,
+  "lines": [
+   {
+    "text": "10 YEARS?"
+   }
+  ],
+  "saturation": 1.06,
+  "contrast": 1.08,
+  "variants": [
+   {},
+   {
+    "time": 17.2,
+    "lines": [
+     {
+      "text": "STILL YOU?"
+     }
+    ]
+   },
+   {
+    "time": 0.1,
+    "lines": [
+     {
+      "text": "FOR WHO?"
+     }
+    ]
+   }
+  ],
+  "pick": 0
+ },
+ "qa_words_ok": [
+  "quoidbach",
+  "gilbert",
+  "cc"
+ ],
+ "seo": {
+  "keyword": "tattoo regret",
+  "playlist": "X-Ray Everyday: your brain vs everyday life",
+  "title_alts": [
+   "Will you still love this tattoo in ten years?",
+   "You think you're done changing"
+  ],
+  "questions": [
+   {
+    "q": "Do people regret their tattoos?",
+    "a": "Most do not. In a 2023 Pew survey, 24 percent of tattooed Americans said they regret at least one."
+   },
+   {
+    "q": "What is the end of history illusion?",
+    "a": "At every age people report that they changed a lot over the last ten years and expect to change little over the next ten."
+   },
+   {
+    "q": "Do people keep changing after 50?",
+    "a": "Yes. In the 2013 study the illusion got smaller with age but was still there in people over 50."
+   }
+  ]
+ }
 }

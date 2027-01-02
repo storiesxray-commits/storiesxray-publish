@@ -4,6 +4,10 @@
   "start": 0
  },
  {
+  "id": "leave",
+  "start": 1.6
+ },
+ {
   "id": "others",
   "start": 3.3
  },
