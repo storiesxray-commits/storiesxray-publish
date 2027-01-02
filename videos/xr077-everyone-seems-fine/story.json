@@ -1,0 +1,118 @@
+{
+ "sha256": "8dfd3680f3f5df1026baa11a5001c7ed9688be8f16cfea6bd3736e226caba878",
+ "viewer": "independent agent, picture and captions only (nobody heard the audio), 2/1/2027; given only the brief, no repo files; the repo rules may have been loaded in its session",
+ "told_back": "When you feel bad everyone else seems fine, so you conclude something is wrong with you. Students guessed 22% of classmates had been rejected in the last two weeks; the real figure was 31%. Close friends, roommates and couples were misjudged too. People deliberately hide bad moments (40%) far more than good ones (13%), so you see a cheerful front. Nothing is wrong with you, and somebody is probably thinking you are the one who is fine.",
+ "tells_the_topic": 9,
+ "got_lost_at": [
+  4.3
+ ],
+ "would_swipe_at": null,
+ "slow_stretches": [
+  [
+   24.0,
+   28.0,
+   "the same turquoise house smiling for four seconds; the house behind is small and dark"
+  ],
+  [
+   29.95,
+   32.2,
+   "close-up of the same smile, slow push-in"
+  ],
+  [
+   51.5,
+   53.2,
+   "final hold, only a blink"
+  ]
+ ],
+ "first_3s": {
+  "sees": "A row of houses with faces: two bright ones smiling, a peeling blue one frowning in the middle, a real woman watching; then a push-in on the sad one",
+  "never_seen_because": "Houses with living faces and a real person in front; but houses with faces are a familiar cartoon idea, charming rather than unbelievable",
+  "score": 7.5
+ },
+ "first_5s": {
+  "at_1s": "Everybody looks happy except one",
+  "at_3s": "The sad house is me: everyone is fine except me",
+  "at_5s": "It will say why I feel like the only one who is not fine; maybe the others are not so fine either",
+  "understood_at": 2.3,
+  "question_in_my_head": "Is something really wrong with me, or are the others faking it?",
+  "score_understood": 9,
+  "score_want_to_keep_watching": 7.5,
+  "change": "the glimpse behind the orange house reads as just another sad house: show the thin edge and the wooden props, or snap it shut as if caught"
+ },
+ "after_the_end": {
+  "learned": "People hide about 40% of their bad moments but only 13% of the good ones, so even close friends and partners are lonelier than we think",
+  "knew_it_before": false,
+  "would_tell_a_friend": "You know when you think everyone is fine except you? They tested it, and even couples get it wrong. And somebody is looking at you thinking you're the one who's fine.",
+  "image_that_stays": "the camera going round the smiling house and finding a flat stage front on sticks with a sad house behind",
+  "score": 8
+ },
+ "looks_like_stock": [],
+ "shots": [
+  {
+   "id": "street",
+   "sees": "a worn sad house between two smiling ones, a real woman watching",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "stare",
+   "sees": "closer; the neighbours look at it; the orange one swings aside and a grey sad house shows",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "town",
+   "sees": "a whole town of smiling houses; aerial view where rows turn grey for 22% and 31%",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "friend",
+   "sees": "the turquoise house leans and winks",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "pairs",
+   "sees": "roommates and couple as pairs of houses",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "lean",
+   "sees": "the face turns sad for a second and snaps back",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "behind",
+   "sees": "the happy house is a flat front on props",
+   "explains": 10,
+   "belongs": true
+  },
+  {
+   "id": "hide",
+   "sees": "a wall of windows; 6 shutters close for 40%, 2 for 13%",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "corridor",
+   "sees": "alley between sad houses and the backs of the fronts",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "ease",
+   "sees": "the fronts swing open and the sad mouth relaxes",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "you",
+   "sees": "its own smiling front rises; a man looks at it",
+   "explains": 10,
+   "belongs": true
+  }
+ ]
+}

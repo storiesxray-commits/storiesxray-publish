@@ -100,14 +100,30 @@
   "motion": "the neighbours slide their eyes to the middle house"
  },
  "opening_test": {
-  "candidates": [],
+  "candidates": [
+   {
+    "frame0": "sad house between two smiling ones, a real woman watching",
+    "contradiction_seen": "yes, at once",
+    "score": 7.5
+   },
+   {
+    "frame0": "closer on the sad house, smiling neighbours cropped",
+    "contradiction_seen": "partly",
+    "score": 7
+   },
+   {
+    "frame0": "a second sad house showing behind the orange front",
+    "contradiction_seen": "no, two sad houses",
+    "score": 6.5
+   }
+  ],
   "chosen": 0,
   "strongest_later_shot": {
-   "shot": "",
-   "score": null
+   "shot": "behind, 32.5-33.0",
+   "score": 9
   },
-  "scored_by": "",
-  "why": ""
+  "scored_by": "independent agent, 2/1/2027",
+  "why": "frame 0 tells the situation without sound, but the later reveal is a clear step above"
  },
  "windows": {
   "0-0.3": "three faces, two grins and a frown",
@@ -678,7 +694,7 @@
   "05_first_second": "pending",
   "17_audiovisual": "pending",
   "18_sound": "pending",
-  "22_technical": "pending",
+  "22_technical": "pass",
   "24_final_editorial": "pending"
  }
 }

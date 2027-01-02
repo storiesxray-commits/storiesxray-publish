@@ -1,103 +1,96 @@
 {
  "spine": {
-  "person": "",
-  "place": "",
-  "series": "",
-  "share": null
+  "person": "the sad blue house (and, of the real footage, the woman in red)",
+  "place": "one street of houses with faces",
+  "series": "our own 3D world; Coverr woman and man as cut-outs",
+  "share": 0.56
  },
+ "spine_note": "share = woman's part of the real footage (4.0 of 7.2 s); the rest is the man who looks at you at the end",
  "joins": [
   {
    "at": 1.72,
+   "link": "same_scene",
+   "carries": "same house, same light",
+   "score": 8.5,
    "from": "street",
-   "to": "stare",
-   "link": "",
-   "carries": "",
-   "score": null
+   "to": "stare"
   },
   {
-   "at": 4.88,
+   "at": 5.17,
+   "link": "match_shape",
+   "carries": "the sad house keeps its place and size",
+   "score": 7.5,
    "from": "stare",
-   "to": "town",
-   "link": "",
-   "carries": "",
-   "score": null
+   "to": "town"
   },
   {
-   "at": 13.87,
+   "at": 15.18,
+   "link": "contrast",
+   "carries": "only the sad/happy house language",
+   "score": 5.5,
    "from": "town",
-   "to": "fights",
-   "link": "",
-   "carries": "",
-   "score": null
+   "to": "friend"
   },
   {
-   "at": 17.45,
-   "from": "fights",
-   "to": "friend",
-   "link": "",
-   "carries": "",
-   "score": null
-  },
-  {
-   "at": 21.72,
+   "at": 19.63,
+   "link": "match_shape",
+   "carries": "the turquoise house stays",
+   "score": 7,
    "from": "friend",
-   "to": "pairs",
-   "link": "",
-   "carries": "",
-   "score": null
+   "to": "pairs"
   },
   {
-   "at": 25.72,
+   "at": 23.85,
+   "link": "same_scene",
+   "carries": "the red house stays at the edge, turquoise is back",
+   "score": 6.5,
    "from": "pairs",
-   "to": "lean",
-   "link": "",
-   "carries": "",
-   "score": null
+   "to": "lean"
   },
   {
-   "at": 31.62,
+   "at": 29.92,
+   "link": "same_scene",
+   "carries": "same turquoise face, closer",
+   "score": 8,
    "from": "lean",
-   "to": "behind",
-   "link": "",
-   "carries": "",
-   "score": null
+   "to": "behind"
   },
   {
-   "at": 36.42,
+   "at": 34.97,
+   "link": "contrast",
+   "carries": "peeling wall and sad eyes",
+   "score": 5.5,
    "from": "behind",
-   "to": "hide",
-   "link": "",
-   "carries": "",
-   "score": null
+   "to": "hide"
   },
   {
-   "at": 42.95,
+   "at": 41.85,
+   "link": "contrast",
+   "carries": "back to the known alley, but the light jumps to dusk",
+   "score": 5,
    "from": "hide",
-   "to": "corridor",
-   "link": "",
-   "carries": "",
-   "score": null
+   "to": "corridor"
   },
   {
-   "at": 46.37,
+   "at": 45.43,
+   "link": "same_scene",
+   "carries": "the row of fronts and the dusk light",
+   "score": 7,
    "from": "corridor",
-   "to": "ease",
-   "link": "",
-   "carries": "",
-   "score": null
+   "to": "ease"
   },
   {
-   "at": 48.45,
+   "at": 47.73,
+   "link": "same_scene",
+   "carries": "same house, centred",
+   "score": 8,
    "from": "ease",
-   "to": "you",
-   "link": "",
-   "carries": "",
-   "score": null
+   "to": "you"
   }
  ],
  "one_film": {
-  "score": null,
-  "by": "",
-  "note": ""
+  "score": 8.5,
+  "by": "independent agent, 2/1/2027",
+  "note": "One world, one idea that grows; breaks at the window wall (34.97, 41.85) and midday to dusk at a cut"
  }
 }

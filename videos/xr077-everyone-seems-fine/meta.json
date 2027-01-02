@@ -10,7 +10,7 @@
  ],
  "series": "X-Ray Everyday",
  "status": "hold",
- "hold_reason": "in production",
+ "hold_reason": "finished 2/1/2027, waiting for the owner: first 3 s 7.5, want to keep watching 7.5, after the end 8, weakest join 5; see PRODUCTION.md",
  "title": "Why does everyone seem FINE except you?",
  "thumb_time": 4.7,
  "brand_sting": false,
