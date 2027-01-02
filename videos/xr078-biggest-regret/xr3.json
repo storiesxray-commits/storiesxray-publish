@@ -1,0 +1,741 @@
+{
+ "_doc": "System 3.0 production record, see topics/SYSTEM_3.md.",
+ "idea_id": "H34",
+ "topic": "The regret that stays",
+ "central_question": "Why does a regret that hurt nobody hurt the most?",
+ "duration_estimated_s": 59,
+ "duration_real_s": 58.7,
+ "hook_lab": {
+  "chosen": "Think of your biggest regret.",
+  "why": "Nobody can hear it without thinking of theirs, and from there the video is about them.",
+  "hooks": [
+   {
+    "architecture": "new:direct_memory",
+    "text": "Think of your biggest regret."
+   },
+   {
+    "architecture": "personal_question",
+    "text": "Who would you have to apologize to for your life?"
+   },
+   {
+    "architecture": "extraordinary_number",
+    "text": "76 percent of people gave the same kind of answer."
+   },
+   {
+    "architecture": "visual_demo",
+    "text": "There is somebody inside this block of marble."
+   },
+   {
+    "architecture": "instant_experiment",
+    "text": "Name one thing you never tried. Now notice your stomach."
+   },
+   {
+    "architecture": "false_intuition",
+    "text": "You think you regret your mistakes. Mostly you do not."
+   },
+   {
+    "architecture": "scientific_contradiction",
+    "text": "The regret that hurts longest is the one that hurt nobody."
+   },
+   {
+    "architecture": "paradox",
+    "text": "You can fix what you broke. You cannot fix what you never made."
+   },
+   {
+    "architecture": "perspective_shift",
+    "text": "The person you let down the most has never complained."
+   },
+   {
+    "architecture": "inexplicable_everyday",
+    "text": "Why does a thing you never did keep you awake?"
+   },
+   {
+    "architecture": "unexpected_consequence",
+    "text": "Saying sorry works. That is why the other regret stays."
+   },
+   {
+    "architecture": "hidden_discovery",
+    "text": "Two kinds of regret. Only one of them closes."
+   },
+   {
+    "architecture": "alien_perspective",
+    "text": "Humans mourn people who were never born: themselves."
+   },
+   {
+    "architecture": "impossible_scenario",
+    "text": "Meet the version of you that went for it."
+   },
+   {
+    "architecture": "extreme_comparison",
+    "text": "One broken promise against one life not lived."
+   },
+   {
+    "architecture": "contextual_warning",
+    "text": "Careful with the thing you already thought of."
+   },
+   {
+    "architecture": "emotional_inversion",
+    "text": "Your worst mistake stopped hurting years ago. This did not."
+   },
+   {
+    "architecture": "childhood_identification",
+    "text": "Remember what you said you would be?"
+   },
+   {
+    "architecture": "alternate_world",
+    "text": "What if your other self could knock?"
+   },
+   {
+    "architecture": "unsettling_reveal",
+    "text": "Something in there is still pushing."
+   }
+  ]
+ },
+ "first_frame": {
+  "visual": "a thinking woman half out of a raw marble block",
+  "verbal": "'Think of' readable from frame 0",
+  "audio": "marble grinding over two low notes",
+  "emotional": "longing, not fear",
+  "cognitive": "stone does not do that",
+  "motion": "she is already pushing out"
+ },
+ "opening_test": {
+  "candidates": [],
+  "chosen": 0,
+  "strongest_later_shot": {
+   "shot": "",
+   "score": null
+  },
+  "scored_by": "",
+  "why": ""
+ },
+ "windows": {
+  "0-0.3": "a woman in the stone, moving",
+  "0.3-1": "she comes further out",
+  "1-2": "the stone takes her back on REGRET",
+  "2-3": "a broken statue beside the block",
+  "3-5": "the light leaves the broken one and she shows again",
+  "first_reward_s": 4.6
+ },
+ "loops": [
+  {
+   "id": "L0",
+   "type": "macro",
+   "question": "Why does it hurt more than a mistake?",
+   "open_s": 5.4,
+   "close_s": 50.6,
+   "promise": "why does it hurt more than one?",
+   "reward": "there is nobody to apologize to"
+  },
+  {
+   "id": "L1",
+   "type": "micro",
+   "question": "What are the two kinds?",
+   "open_s": 12.2,
+   "close_s": 23.8,
+   "promise": "two kinds",
+   "reward": "somebody, or you"
+  },
+  {
+   "id": "L2",
+   "type": "micro",
+   "question": "Which one wins?",
+   "open_s": 24.4,
+   "close_s": 31.0,
+   "promise": "the single biggest",
+   "reward": "76 percent"
+  },
+  {
+   "id": "L3",
+   "type": "visual",
+   "question": "Who is inside the stone?",
+   "open_s": 0.2,
+   "close_s": 23.5,
+   "promise": "she pushes out",
+   "reward": "you"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "line": 3,
+   "claim": "Researchers asked hundreds of people about their regrets and sorted them in two kinds",
+   "source_url": "https://www.sciencedaily.com/releases/2018/05/180529153106.htm",
+   "evidence": "Six studies, hundreds of participants: ideal-self regrets and ought-self regrets (72 % against 28 % overall)",
+   "study_type": "six survey studies",
+   "quality": "medium",
+   "limitations": "online and campus samples in the US",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "line": 1,
+   "claim": "The biggest regret is probably not a mistake you made",
+   "source_url": "https://www.sciencedaily.com/releases/2018/05/180529153106.htm",
+   "evidence": "76 % named an ideal-self regret as the single biggest one",
+   "study_type": "six survey studies",
+   "quality": "medium",
+   "limitations": "said as probably, not always",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "line": 4,
+   "claim": "One kind: duties to others, such as a visit or a promise",
+   "source_url": "https://bps.org.uk/research-digest/we-are-haunted-more-regrets-about-not-becoming-person-we-wanted-be-not-becoming",
+   "evidence": "ought-self regrets are about duties, obligations and responsibilities",
+   "study_type": "six survey studies",
+   "quality": "medium",
+   "limitations": "the visit and the promise are our examples",
+   "interpretation": "worded as reported",
+   "epistemic": "INTERPRETACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "line": 7,
+   "claim": "76 percent said the same kind of thing",
+   "source_url": "https://www.sciencedaily.com/releases/2018/05/180529153106.htm",
+   "evidence": "76 % single biggest regret: not fulfilling the ideal self",
+   "study_type": "six survey studies",
+   "quality": "medium",
+   "limitations": "\"I let myself down\" is our wording of the category",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "line": 9,
+   "claim": "People usually do something about the regrets of the other kind",
+   "source_url": "https://bps.org.uk/research-digest/we-are-haunted-more-regrets-about-not-becoming-person-we-wanted-be-not-becoming",
+   "evidence": "participants reported more steps to cope with and resolve ought-self regrets",
+   "study_type": "six survey studies",
+   "quality": "medium",
+   "limitations": "self reports",
+   "interpretation": "worded as reported",
+   "epistemic": "CORRELACIÓN",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "line": 10,
+   "claim": "The regret about the person you never became stays open",
+   "source_url": "https://bps.org.uk/research-digest/we-are-haunted-more-regrets-about-not-becoming-person-we-wanted-be-not-becoming",
+   "evidence": "ideal-self regrets were more often left unresolved",
+   "study_type": "six survey studies",
+   "quality": "medium",
+   "limitations": "tendency, not a rule",
+   "interpretation": "worded as reported",
+   "epistemic": "HIPÓTESIS",
+   "confidence": "medium",
+   "status": "verified"
+  }
+ ],
+ "seconds": [
+  {
+   "t0": 0,
+   "t1": 1.45,
+   "sees": "a woman pushes out of marble",
+   "hears": "Think of your biggest",
+   "understands": "somebody is in there",
+   "open_question": "",
+   "new_info": "somebody is in there",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 1.45,
+   "t1": 2.4,
+   "sees": "the stone closes",
+   "hears": "regret",
+   "understands": "and cannot get out",
+   "open_question": "",
+   "new_info": "and cannot get out",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 2.4,
+   "t1": 3.6,
+   "sees": "a broken statue, lit",
+   "hears": "probably not",
+   "understands": "a break is a mistake",
+   "open_question": "",
+   "new_info": "a break is a mistake",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 3.6,
+   "t1": 5.3,
+   "sees": "light moves to the block, she shows",
+   "hears": "a mistake you made",
+   "understands": "it is the other one",
+   "open_question": "",
+   "new_info": "it is the other one",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 5.3,
+   "t1": 7.0,
+   "sees": "she pushes, the block jumps",
+   "hears": "why does it hurt",
+   "understands": "it has force",
+   "open_question": "",
+   "new_info": "it has force",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 7.0,
+   "t1": 8.62,
+   "sees": "she pushes harder",
+   "hears": "more than one",
+   "understands": "question open",
+   "open_question": "",
+   "new_info": "question open",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 8.62,
+   "t1": 11.9,
+   "sees": "lamps row by row",
+   "hears": "asked hundreds of people",
+   "understands": "it was studied",
+   "open_question": "",
+   "new_info": "it was studied",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 11.9,
+   "t1": 14.12,
+   "sees": "a block and a broken statue left",
+   "hears": "two kinds",
+   "understands": "two kinds",
+   "open_question": "",
+   "new_info": "two kinds",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 14.12,
+   "t1": 16.9,
+   "sees": "first crack, a piece falls",
+   "hears": "you let somebody down",
+   "understands": "kind one: a break",
+   "open_question": "",
+   "new_info": "kind one: a break",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 16.9,
+   "t1": 18.4,
+   "sees": "another piece",
+   "hears": "skipped the visit",
+   "understands": "it gets worse",
+   "open_question": "",
+   "new_info": "it gets worse",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 18.4,
+   "t1": 19.95,
+   "sees": "the side collapses",
+   "hears": "broke the promise",
+   "understands": "a real harm",
+   "open_question": "",
+   "new_info": "a real harm",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 19.95,
+   "t1": 21.9,
+   "sees": "mint line goes down the block",
+   "hears": "In the other",
+   "understands": "what is inside?",
+   "open_question": "",
+   "new_info": "what is inside?",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 21.9,
+   "t1": 24.15,
+   "sees": "the woman inside, whole",
+   "hears": "was you",
+   "understands": "it is me",
+   "open_question": "",
+   "new_info": "it is me",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 24.15,
+   "t1": 27.0,
+   "sees": "the camera climbs",
+   "hears": "Then they asked",
+   "understands": "which one wins",
+   "open_question": "",
+   "new_info": "which one wins",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 27.0,
+   "t1": 29.62,
+   "sees": "a lamp wanders over 100",
+   "hears": "biggest regret of your life",
+   "understands": "suspense",
+   "open_question": "",
+   "new_info": "suspense",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 29.62,
+   "t1": 32.1,
+   "sees": "76 lamps",
+   "hears": "76 percent",
+   "understands": "most of them",
+   "open_question": "",
+   "new_info": "most of them",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 32.1,
+   "t1": 35.0,
+   "sees": "somebody in every block",
+   "hears": "I let myself down",
+   "understands": "so many",
+   "open_question": "",
+   "new_info": "so many",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 35.0,
+   "t1": 37.4,
+   "sees": "a whole block",
+   "hears": "nobody got hurt",
+   "understands": "no damage",
+   "open_question": "",
+   "new_info": "no damage",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 37.4,
+   "t1": 39.48,
+   "sees": "two knocks, she is there",
+   "hears": "why won't it go away",
+   "understands": "still there",
+   "open_question": "",
+   "new_info": "still there",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 39.48,
+   "t1": 41.68,
+   "sees": "rubble, broken statue",
+   "hears": "when you hurt somebody",
+   "understands": "there is damage",
+   "open_question": "",
+   "new_info": "there is damage",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 41.68,
+   "t1": 43.28,
+   "sees": "real hands at work",
+   "hears": "do something about it",
+   "understands": "somebody acts",
+   "open_question": "",
+   "new_info": "somebody acts",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 43.28,
+   "t1": 46.05,
+   "sees": "pieces return, seams shine",
+   "hears": "You fix it",
+   "understands": "it closes",
+   "open_question": "",
+   "new_info": "it closes",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 46.05,
+   "t1": 48.7,
+   "sees": "the mint light circles the block",
+   "hears": "who do you apologize to",
+   "understands": "no crack",
+   "open_question": "",
+   "new_info": "no crack",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 48.7,
+   "t1": 50.9,
+   "sees": "it lights her and goes out",
+   "hears": "the person you never became",
+   "understands": "no way in",
+   "open_question": "",
+   "new_info": "no way in",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 50.9,
+   "t1": 53.0,
+   "sees": "days pass, dust",
+   "hears": "stays open",
+   "understands": "time",
+   "open_question": "",
+   "new_info": "time",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 53.0,
+   "t1": 54.8,
+   "sees": "the chisel is buried",
+   "hears": "For years",
+   "understands": "nobody picked it up",
+   "open_question": "",
+   "new_info": "nobody picked it up",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 54.8,
+   "t1": 57.0,
+   "sees": "she comes out",
+   "hears": "You already thought of it",
+   "understands": "mine",
+   "open_question": "",
+   "new_info": "mine",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  },
+  {
+   "t0": 57.0,
+   "t1": 58.7,
+   "sees": "the first frame again",
+   "hears": "Didn't you?",
+   "understands": "yes",
+   "open_question": "",
+   "new_info": "yes",
+   "emotion": "",
+   "visual_aid": "",
+   "device": "",
+   "exit_risk": "low: something new happens in this stretch",
+   "reward": ""
+  }
+ ],
+ "payoff": {
+  "type": "reframe",
+  "answers_macroloop": "There is nobody to apologize to for the person you never became",
+  "text": "So that one stays open"
+ },
+ "rewatch": {
+  "used": true,
+  "how": "the last frame is the first one"
+ },
+ "share_reason": "says something people have not said out loud without naming it",
+ "viral_score": {
+  "parts": {
+   "first_second_visual": 13,
+   "verbal_hook": 12,
+   "curiosity": 13,
+   "universal_identification": 10,
+   "originality": 9,
+   "microhook_capacity": 8,
+   "payoff": 9,
+   "educational_depth": 4,
+   "audiovisual_potential": 5,
+   "emotional_shareable": 5
+  },
+  "penalties": [],
+  "total": 88
+ },
+ "red_team": [
+  {
+   "role": "antiviral_editor",
+   "objection": "Statues can look like a museum video",
+   "change": "the stone moves on frame 0"
+  },
+  {
+   "role": "scientific_researcher",
+   "objection": "76 is about a category, not a sentence people said",
+   "change": "the description says what they picked; the voice sums it up"
+  },
+  {
+   "role": "antiboredom_editor",
+   "objection": "Same block many times",
+   "change": "another place, action and light each time"
+  },
+  {
+   "role": "hook_specialist",
+   "objection": "An order, not a question",
+   "change": "the question comes at 5.4 s and she disappears on the word regret"
+  },
+  {
+   "role": "clarity_specialist",
+   "objection": "Who is the woman?",
+   "change": "the line crosses her on YOU"
+  },
+  {
+   "role": "audiovisual_director",
+   "objection": "All grey",
+   "change": "one warm light, one mint light, each with a job"
+  },
+  {
+   "role": "identity_editor",
+   "objection": "Where is the X-ray?",
+   "change": "the mint line goes through marble at 20 s"
+  },
+  {
+   "role": "originality_editor",
+   "objection": "The statue in the stone is an old idea",
+   "change": "here the repair of one is tried on the other and fails"
+  }
+ ],
+ "audience_simulation": "editorial simulation only, not real audience data",
+ "abandon_risks": [
+  "0.5 s: A still grey statue looked like an art history video; the impossible part came too late and too fast.",
+  "2.6 s: The contradiction played over a dark, small, wide frame.",
+  "8.8 s: 'Researchers asked' sounds like homework and the blocks were anonymous.",
+  "24.4 s: A spot wandering over dark boxes for four seconds.",
+  "35.3 s: Blank rock after the payoff looked frozen.",
+  "39.9 s: The broken statue stood still and its split head looked like an error."
+ ],
+ "gates": {
+  "01_originality": "pass",
+  "02_antiboredom": "pass",
+  "03_universal_curiosity": "pass",
+  "06_immediate_clarity": "pass",
+  "07_researchable": "pass",
+  "08_scientific_verification": "pass",
+  "09_hook_matches_evidence": "pass",
+  "10_macroloop": "pass",
+  "11_microloops": "pass",
+  "12_second_by_second": "pass",
+  "13_no_redundancy": "pass",
+  "14_explanation_clarity": "pass",
+  "15_educational_depth": "pass",
+  "16_payoff": "pass",
+  "19_sync": "pass",
+  "20_visual_originality": "pass",
+  "21_rights": "pass",
+  "23_identity": "pass",
+  "04_first_frame": "pending",
+  "05_first_second": "pending",
+  "17_audiovisual": "pending",
+  "18_sound": "pending",
+  "22_technical": "pending",
+  "24_final_editorial": "pending"
+ }
+}

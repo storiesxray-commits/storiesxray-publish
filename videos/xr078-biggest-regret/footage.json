@@ -1,0 +1,22 @@
+{
+ "licence_check": "1/1/2027: licence read from the download button with tools/mixkit.py: Mixkit Stock Video Free License. Sculptures: Three D Scans (Penelope; Zenobia in Chains by Harriet Hosmer, c. 1859), offered by the author of the scans without copyright restrictions; objects in the public domain. Textures, props and light: Poly Haven, CC0.",
+ "mix": {
+  "real": 2.7,
+  "augmented": 0.0,
+  "ours": 97.3
+ },
+ "clips": [
+  {
+   "name": "hands",
+   "page": "https://mixkit.co/free-stock-video/ceramic-artist-with-clay-tool-1979/",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License",
+   "downloaded": "2027-01-01",
+   "shows": "hands holding a trimming tool against wet clay",
+   "used_for": "hands 41.68-43.28",
+   "why_this_part": "the tool is already biting, a ribbon of clay comes off, no face and no brand",
+   "xray": false,
+   "warnings": []
+  }
+ ]
+}

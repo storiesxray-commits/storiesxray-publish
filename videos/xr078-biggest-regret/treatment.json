@@ -1,0 +1,578 @@
+{
+ "about": "The regret that lasts is not the harm you did, which you repaired, but the person you never became, because nobody is there to receive the apology.",
+ "subject": "object",
+ "why_this_form": "The regret is about somebody who does not exist, so there is nothing to film: it needs a person who is there and never came out. 2.7 % plain bank footage: one real gesture, because stone people cannot repair anything by themselves.",
+ "visual_idea": {
+  "image": "Uncarved marble with a person still inside it, next to a statue that broke and was repaired",
+  "why_it_explains": "A break has edges you can join. A stone nobody carved has no break, so there is nothing to repair and no way in",
+  "stages": [
+   {
+    "shot": "open",
+    "state": "somebody is inside the stone and it does not let her out"
+   },
+   {
+    "shot": "down",
+    "state": "the other kind of regret is a break"
+   },
+   {
+    "shot": "you",
+    "state": "in this kind the one inside is you, whole and never carved"
+   },
+   {
+    "shot": "mend",
+    "state": "a break can be closed"
+   },
+   {
+    "shot": "sorry",
+    "state": "the same repair finds no way into the block"
+   },
+   {
+    "shot": "end",
+    "state": "she is still in there, and the chisel is still on the bench"
+   }
+  ]
+ },
+ "opening": {
+  "picture": "a thinking woman stretching out of a raw marble block",
+  "first_words": "Think of your biggest regret.",
+  "music": "two low notes already sounding on frame 0",
+  "effect": "marble grinding, then a dull knock as it closes on the word regret",
+  "together": "the voice asks for what you keep inside, and the stone shows something kept inside that is pulled back on the word",
+  "next_2_seconds": "a broken statue and the block side by side; the light leaves the broken one on NOT"
+ },
+ "spine": {
+  "person": "the woman in the stone: the person you never became",
+  "place": "one sculptor's studio, and the hall the camera reaches by going up",
+  "series": "our own path-traced studio; museum scans of two sculptures",
+  "thread": "light: it chooses the block, counts 76, repairs the statue in mint, and then finds no way in"
+ },
+ "treatments": [
+  {
+   "name": "The One Inside the Stone",
+   "idea": "Mind: a magician. Solid marble behaves like a sheet over somebody.",
+   "frame0": "a face in a marble block",
+   "first_2_5s": "she pushes out, the stone takes her back",
+   "way_in": "the mint line makes the stone clear",
+   "memorable_image": "a light circling a block with no crack",
+   "ending": "she comes out again",
+   "risk": "read as a ghost, not as you",
+   "scores": {
+    "stops_scroll": 9,
+    "clarity": 8,
+    "curiosity_to_the_end": 8,
+    "explains_the_science": 9,
+    "feasible_perfectly": 9,
+    "originality_vs_last_5": 10
+   }
+  },
+  {
+   "name": "The Lost Property Office",
+   "idea": "Mind: a documentary maker. An office where people hand in what they never did.",
+   "frame0": "a counter with a guitar nobody collected",
+   "first_2_5s": "a label with your name",
+   "way_in": "the back room",
+   "memorable_image": "shelves of untouched things",
+   "ending": "a box with today's date",
+   "risk": "many objects, no single image",
+   "scores": {
+    "stops_scroll": 6,
+    "clarity": 8,
+    "curiosity_to_the_end": 7,
+    "explains_the_science": 6,
+    "feasible_perfectly": 7,
+    "originality_vs_last_5": 8
+   }
+  },
+  {
+   "name": "Two Debts",
+   "idea": "Mind: a suspense director. Two envelopes arrive: one can be paid, one has no address.",
+   "frame0": "an envelope without an address",
+   "first_2_5s": "it comes back",
+   "way_in": "the letter is opened",
+   "memorable_image": "a mountain of returned mail",
+   "ending": "the address is yours",
+   "risk": "paper and text, little to look at",
+   "scores": {
+    "stops_scroll": 6,
+    "clarity": 7,
+    "curiosity_to_the_end": 8,
+    "explains_the_science": 8,
+    "feasible_perfectly": 8,
+    "originality_vs_last_5": 7
+   }
+  }
+ ],
+ "chosen": "The One Inside the Stone",
+ "stolen_from_others": [
+  "from Two Debts: the apology that has nowhere to go, now a light without a way in",
+  "from The Lost Property Office: the untouched tool under dust"
+ ],
+ "devices": [
+  {
+   "idea": "a person you never became",
+   "kind": "emotion",
+   "device": "marble stretching like a sheet",
+   "shot": "open",
+   "rejected": [
+    "an empty chair",
+    "a faded photo"
+   ],
+   "why_best": "somebody who exists and never came out, read without words"
+  },
+  {
+   "idea": "letting somebody down",
+   "kind": "mechanism",
+   "device": "statue losing pieces on words",
+   "shot": "down",
+   "rejected": [
+    "a torn letter",
+    "a phone ringing"
+   ],
+   "why_best": "a break is visible, has edges and can be joined"
+  },
+  {
+   "idea": "76 of 100",
+   "kind": "quantity",
+   "device": "lamps over a hundred plinths",
+   "shot": "count",
+   "rejected": [
+    "a pie chart",
+    "a crowd raising hands"
+   ],
+   "why_best": "each one is a person still inside, and the 24 are broken statues"
+  },
+  {
+   "idea": "why one closes and the other does not",
+   "kind": "comparison",
+   "device": "mint light without entrance",
+   "shot": "sorry",
+   "rejected": [
+    "two clocks",
+    "a scale"
+   ],
+   "why_best": "the same repair works on one and fails on the other in front of you"
+  },
+  {
+   "idea": "years",
+   "kind": "time",
+   "device": "window light burying a chisel",
+   "shot": "years",
+   "rejected": [
+    "a calendar",
+    "a clock"
+   ],
+   "why_best": "the tool that was needed is what disappears"
+  }
+ ],
+ "creative": {
+  "wild_ideas": [
+   "Impossible: solid marble behaves like a wet bedsheet: a face pushes out from inside, stretches it thin and sinks back leaving it flat and hard.",
+   "Impossible: the broken statue heals backwards: chips slide across the floor, climb the plinth and lock into the wound, and the seam glows mint.",
+   "The window is the clock: one patch of sun sweeps over the block again and again, faster each time, and every pass leaves a thicker coat of dust.",
+   "An apology with no address: the mint light that healed the other statue circles the block looking for a crack to enter, finds none and goes out.",
+   "100 plinths seen from above as one chart: 76 blocks breathe outwards at the same moment, 24 chipped statues stay still.",
+   "The chisel has been lying there all along: lifted at last, it leaves a clean chisel-shaped hole in years of dust."
+  ],
+  "technique": "elastic marble, trapped figure surfacing",
+  "why_this_topic_needs_it": "The regret is about somebody who does not exist, so there is no event to film. A figure pressing from inside uncut stone is there but never came out; a broken statue has edges that can be rejoined, an uncarved block has no break to repair.",
+  "trials": [
+   {
+    "dimension": "light_colour",
+    "what": "Mint appears only when something gets repaired, and it fails to enter the block",
+    "expect": "with the sound off a cold viewer can say which stone got repaired and why the other stays open"
+   },
+   {
+    "dimension": "sound",
+    "what": "The block has one sound of its own, a muffled stone creak with a breath behind it, and one clean chisel strike ends the film",
+    "expect": "the single clear strike lands as an answer and lifts the last 3 seconds"
+   }
+  ],
+  "by": "creative director: separate agent"
+ },
+ "virality": {
+  "who_shares_it": "Somebody in their late 20s to 40s who sends it to the one friend who keeps saying 'one day I'll do it', or reposts it without a comment because it says something they would not say out loud.",
+  "what_they_write_when_sharing": "who do you apologize to, for the person you never became. ok. ouch.",
+  "what_people_argue_about": "Whether it is true for them: 'my worst regret is someone I hurt, and sorry didn't fix it' against 'at least you tried, I never even started'.",
+  "moment_they_rewatch": "46 to 51 s: the light draws the woman inside the closed stone on 'the person you never became'; and the first two seconds, when she sinks into solid marble.",
+  "opening_verdict": "First draft: a coin flip, she was still until 1.5 s and then vanished in a blink. Rebuilt: she is already sinking on frame 0, dress first, face and hand last, over two seconds.",
+  "swipe_risks": [
+   {
+    "at": 0.5,
+    "why": "A still grey statue looked like an art history video; the impossible part came too late and too fast.",
+    "fix": "She is sinking from frame 0, slowly, face and hand last, with stone grinding from the first instant."
+   },
+   {
+    "at": 2.6,
+    "why": "The contradiction played over a dark, small, wide frame.",
+    "fix": "Camera much closer, the broken statue large on 'mistake', then the light and the camera leave it for the block."
+   },
+   {
+    "at": 8.8,
+    "why": "'Researchers asked' sounds like homework and the blocks were anonymous.",
+    "fix": "Short regrets carved in the blocks: never left, never tried, never asked."
+   },
+   {
+    "at": 24.4,
+    "why": "A spot wandering over dark boxes for four seconds.",
+    "fix": "The lamp now picks one, rejects it, picks another, faster and faster, until the number."
+   },
+   {
+    "at": 35.3,
+    "why": "Blank rock after the payoff looked frozen.",
+    "fix": "The camera arrives sooner and she starts showing at 36.3 s, before the two knocks."
+   },
+   {
+    "at": 39.9,
+    "why": "The broken statue stood still and its split head looked like an error.",
+    "fix": "The break no longer touches the head, and the fallen pieces tremble and lift before the hands arrive."
+   }
+  ],
+  "by": "virality director: separate agent"
+ },
+ "takes_search": {
+  "hands": {
+   "sites": [
+    "Mixkit",
+    "Coverr",
+    "Videezy",
+    "archive.org"
+   ],
+   "candidates": [
+    {
+     "page": "https://mixkit.co/free-stock-video/ceramic-artist-with-clay-tool-1979/",
+     "why_not": ""
+    },
+    {
+     "page": "https://mixkit.co/free-stock-video/sculptor-working-on-a-model-21071/",
+     "why_not": "restricted licence: not for a monetised channel"
+    },
+    {
+     "page": "https://mixkit.co/free-stock-video/a-ceramic-artist-modeling-pottery-1973/",
+     "why_not": "a spinning wheel: reads as making a pot, not as repairing"
+    },
+    {
+     "page": "https://coverr.co/videos/woman-making-a-clay-pot-svtsrskxwd",
+     "why_not": "a whole pot and a face: a new character for one second"
+    },
+    {
+     "page": "https://coverr.co/videos/man-hammering-a-car-piece-fgy8h3exdh",
+     "why_not": "metal and a garage, another world"
+    },
+    {
+     "page": "https://coverr.co/videos/concentrated-craftsman-nbxww39fjr",
+     "why_not": "a face in close-up, no gesture of repair"
+    },
+    {
+     "page": "https://www.videezy.com/industry/56626-potter-uses-a-knife-to-remove-excess-clay",
+     "why_not": "licence of the clip not confirmed"
+    },
+    {
+     "page": "https://archive.org/details/general-introduction-to-shona-stone-carving",
+     "why_not": "non-commercial licence"
+    },
+    {
+     "page": "https://archive.org/details/dni.ncaa.RS-148-MDV",
+     "why_not": "non-commercial licence, standard definition"
+    }
+   ],
+   "chosen": "https://mixkit.co/free-stock-video/ceramic-artist-with-clay-tool-1979/",
+   "connects": "grey wet clay graded like our marble, the tool enters where the statue is broken before and after the cut",
+   "not_stock": "cropped until only a hand, a tool and a grey surface are left; no studio, no pose, no face"
+  }
+ },
+ "shots": [
+  {
+   "id": "open",
+   "t0": 0,
+   "t1": 2.4,
+   "words": "Think of your biggest regret.",
+   "kind": "ours",
+   "see": "A thinking woman, hand at her face, is sinking into a raw marble block: dress first, face and hand last, until the stone is flat.",
+   "sound": "stone grinding, a breath, one dull knock",
+   "music": "two low notes from frame 0",
+   "transition": "start",
+   "role": "opens_question",
+   "because": "First image: somebody is inside the stone, and the sentence says regret.",
+   "bank_area": 0
+  },
+  {
+   "id": "mistake",
+   "t0": 2.4,
+   "t1": 5.3,
+   "words": "It's probably not a mistake you made.",
+   "kind": "ours",
+   "see": "A broken statue in warm light beside the block. Its light goes out on NOT, the light on the block comes up and she shows again.",
+   "sound": "two lamps switching",
+   "music": "low strings",
+   "transition": "cut on her disappearing",
+   "role": "feeling",
+   "because": "She went back in: what was that? It was not the broken thing next to her.",
+   "bank_area": 0,
+   "join": {
+    "link": "light",
+    "carries": "the same block, now with its neighbour"
+   }
+  },
+  {
+   "id": "why",
+   "t0": 5.3,
+   "t1": 8.62,
+   "words": "So why does it hurt more than one?",
+   "kind": "ours",
+   "see": "She pushes harder, twice; the block jumps, the chisel on the bench rattles.",
+   "sound": "two knocks, chips rolling",
+   "music": "tension enters",
+   "transition": "cut closer",
+   "role": "opens_question",
+   "because": "The light chose the block, so now it has to explain itself.",
+   "bank_area": 0,
+   "join": {
+    "link": "same_scene",
+    "carries": "the same block and bench, closer and lower"
+   }
+  },
+  {
+   "id": "hall",
+   "t0": 8.62,
+   "t1": 14.12,
+   "words": "Researchers asked hundreds of people about their regrets. They saw two kinds.",
+   "kind": "ours",
+   "see": "A dark hall of plinths; lamps come on row by row as we walk in, until two are left: one block, one broken statue.",
+   "sound": "lamps, row by row",
+   "music": "tension",
+   "transition": "cut to many blocks",
+   "role": "shows_proof",
+   "because": "One regret hurts: so somebody asked many people.",
+   "bank_area": 0,
+   "join": {
+    "link": "match_shape",
+    "carries": "a marble block in the centre"
+   }
+  },
+  {
+   "id": "down",
+   "t0": 14.12,
+   "t1": 19.95,
+   "words": "In one, you let somebody down. You skipped the visit. You broke the promise.",
+   "kind": "ours",
+   "see": "The statue of somebody else cracks on SOMEBODY, loses a piece on SKIPPED and the whole arm side falls and shatters on PROMISE.",
+   "sound": "three cracks, stone hitting the floor",
+   "music": "holds",
+   "transition": "cut to the statue",
+   "role": "shows_consequence",
+   "because": "Two kinds are standing there: this is the first one, close.",
+   "bank_area": 0,
+   "join": {
+    "link": "match_shape",
+    "carries": "the same statue"
+   }
+  },
+  {
+   "id": "you",
+   "t0": 19.95,
+   "t1": 24.15,
+   "words": "In the other, the only one you let down was you.",
+   "kind": "ours",
+   "see": "The mint line goes down the block and the stone turns clear: the same thinking woman is sitting inside, whole and never carved.",
+   "sound": "a low sweep with the line",
+   "music": "a held chord",
+   "transition": "cut to the block",
+   "role": "shows_cause",
+   "because": "We saw who breaks in the first kind. Who is in the second?",
+   "bank_area": 0,
+   "join": {
+    "link": "same_scene",
+    "carries": "the same studio, one step to the left"
+   }
+  },
+  {
+   "id": "ask",
+   "t0": 24.15,
+   "t1": 29.62,
+   "words": "Then they asked: what's the single biggest regret of your life?",
+   "kind": "ours",
+   "see": "The camera climbs from one block until 100 plinths are in view; one lamp wanders over them, looking.",
+   "sound": "air, a wandering hum",
+   "music": "thins out",
+   "transition": "the camera leaves the studio upwards",
+   "role": "opens_question",
+   "because": "Two kinds, but which one wins?",
+   "bank_area": 0,
+   "join": {
+    "link": "match_shape",
+    "carries": "a block in the middle, lit"
+   }
+  },
+  {
+   "id": "count",
+   "t0": 29.62,
+   "t1": 35.0,
+   "words": "76 percent said the same thing. I let myself down.",
+   "kind": "ours",
+   "see": "76 blocks light up one by one, 24 broken statues stay blue; then somebody pushes out of every block at once, and we come down to one.",
+   "sound": "76 small clicks, one hit",
+   "music": "rises",
+   "transition": "no cut in the camera",
+   "role": "shows_proof",
+   "because": "The lamp was looking for an answer: here are 76.",
+   "bank_area": 0,
+   "join": {
+    "link": "same_scene",
+    "carries": "the same 100 plinths from the same place"
+   }
+  },
+  {
+   "id": "nohurt",
+   "t0": 35.0,
+   "t1": 39.48,
+   "words": "But nobody got hurt. So why won't it go away?",
+   "kind": "ours",
+   "see": "The block, whole, not a scratch, clean floor. Then two knocks from inside and she is there.",
+   "sound": "silence, two knocks",
+   "music": "drops",
+   "transition": "cut home",
+   "role": "opens_question",
+   "because": "So many people, and there is nothing to see on the stone.",
+   "bank_area": 0,
+   "join": {
+    "link": "match_shape",
+    "carries": "a block on its bench in the centre"
+   }
+  },
+  {
+   "id": "fix",
+   "t0": 39.48,
+   "t1": 41.68,
+   "words": "Because when you hurt somebody,",
+   "kind": "ours",
+   "see": "The pieces on the floor, then up to the broken statue.",
+   "sound": "small chips",
+   "music": "low",
+   "transition": "pan up from the rubble",
+   "role": "shows_cause",
+   "because": "Compare with the other kind: that one did leave damage.",
+   "bank_area": 0,
+   "join": {
+    "link": "same_scene",
+    "carries": "the same studio, one step to the right"
+   }
+  },
+  {
+   "id": "hands",
+   "t0": 41.68,
+   "t1": 43.28,
+   "words": "you usually do something about it.",
+   "kind": "real",
+   "see": "Real hands hold a tool against wet clay and work.",
+   "sound": "scrape of the tool",
+   "music": "low",
+   "transition": "cut on DO",
+   "role": "shows_cause",
+   "because": "There is damage, so somebody gets to work.",
+   "bank_area": 1,
+   "join": {
+    "link": "match_motion",
+    "carries": "grey stone and grey clay, hands where the break is"
+   },
+   "earns_place": "skin, weight and a tool biting into something wet: a real person doing something about it is what our stone people cannot do",
+   "search": "hands carving clay tool close up",
+   "fallback": "hands working clay"
+  },
+  {
+   "id": "mend",
+   "t0": 43.28,
+   "t1": 46.05,
+   "words": "You say sorry. You fix it.",
+   "kind": "ours",
+   "see": "The pieces fly back one by one; where they meet, the seams shine mint.",
+   "sound": "pieces landing, small bells",
+   "music": "opens up",
+   "transition": "cut on the gesture",
+   "role": "shows_consequence",
+   "because": "The hands started it, the statue ends whole.",
+   "bank_area": 0,
+   "join": {
+    "link": "match_shape",
+    "carries": "the broken side in the same place"
+   }
+  },
+  {
+   "id": "sorry",
+   "t0": 46.05,
+   "t1": 50.9,
+   "words": "But who do you apologize to, for the person you never became?",
+   "kind": "ours",
+   "see": "The same mint light goes to the block and looks for a crack to enter. It shows her inside as it passes, finds no way in, and goes out.",
+   "sound": "a hum that circles and dies",
+   "music": "one note, then nothing",
+   "transition": "the light crosses the cut",
+   "role": "answers",
+   "because": "The light fixed the other one; now it tries this one.",
+   "bank_area": 0,
+   "join": {
+    "link": "thread",
+    "carries": "the mint light that closed the statue"
+   }
+  },
+  {
+   "id": "years",
+   "t0": 50.9,
+   "t1": 54.8,
+   "words": "So that one stays open. For years.",
+   "kind": "ours",
+   "see": "Days go by through the window, faster; dust buries the chisel nobody picked up.",
+   "sound": "one breath of air per day",
+   "music": "low",
+   "transition": "cut down to the bench",
+   "role": "shows_consequence",
+   "because": "No way in, so nothing happens. For how long?",
+   "bank_area": 0,
+   "join": {
+    "link": "same_scene",
+    "carries": "the same block, down at its foot"
+   }
+  },
+  {
+   "id": "end",
+   "t0": 54.8,
+   "t1": 58.7,
+   "words": "You already thought of it. Didn't you?",
+   "kind": "ours",
+   "see": "She comes out of the stone one more time, the same frame as the beginning. One strike of a chisel.",
+   "sound": "stone, a breath, one clear strike",
+   "music": "resolves",
+   "transition": "cut back to frame 0",
+   "role": "answers",
+   "because": "The chisel is buried, but she is still in there.",
+   "bank_area": 0,
+   "join": {
+    "link": "match_shape",
+    "carries": "the same frame as second 0"
+   }
+  }
+ ],
+ "mix": {
+  "real": 2.7,
+  "augmented": 0.0,
+  "ours": 97.3
+ },
+ "attacks": [
+  {
+   "problem": "She could be a ghost or a woman buried alive",
+   "fix": "hand at her face, thinking, never in pain; the mint line says you on the word you"
+  },
+  {
+   "problem": "76 could be read as 76 regrets",
+   "fix": "the voice says percent said; each plinth is one answer"
+  },
+  {
+   "problem": "The study was not about old people or every country",
+   "fix": "the script says hundreds of people; the description says what was asked and that it is a press summary plus a digest"
+  },
+  {
+   "problem": "Four shots of the same block",
+   "fix": "each from another place, with another action and another light"
+  }
+ ],
+ "directed_by": "director: Claude, this session, 1/1/2027"
+}

@@ -88,7 +88,7 @@ def sides(step=.012):
             o.append((Q,F,np.stack([P[:,1]+.3 if ax==0 else P[:,0]+.7,P[:,2] if ax!=2 else P[:,1]],1)))
         return o
     return memo(('sides',step),f)
-def block(o,key,t_,out=-.5,tight=0.,who=(1.,0.),step=.004,A_=None,bsdf=None,dent=None,cached=False):
+def block(o,key,t_,out=-.5,tight=0.,who=(1.,0.),step=.004,A_=None,bsdf=None,dent=None,cached=False,text=None):
     """adds the whole block. out, tight, who: see front_y; dent: extra (x,z,r,h) knocks from inside"""
     b=bsdf or marble('raw'); W=A_ if A_ is not None else T().translate([0,0,ST])
     for j,(V,F,U) in enumerate(sides(.012)): o[f'{key}s{j}']={'type':'instance','to_world':W,'g':memo(('bs',j,id(b)),lambda:mi.load_dict({'type':'shapegroup','m':shape(f'bs{j}',V,F,U,b)}))}
@@ -96,9 +96,16 @@ def block(o,key,t_,out=-.5,tight=0.,who=(1.,0.),step=.004,A_=None,bsdf=None,dent
         nx,nz=int(round(BW/step))+1,int(round(BH/step))+1; X,Z=np.meshgrid(np.linspace(-BW/2,BW/2,nx),np.linspace(0,BH,nz)); x,z=X.ravel(),Z.ravel(); P0=np.stack([x,np.full_like(x,-BD/2),z],1); R=memo(('rock',step),lambda:(rbox(P0),rock(P0))); Q=R[0].copy(); base=Q[:,1]-R[1]; y,h=front_y(x,z,out,tight,who,P=base)
         e=ss(0,.07,np.minimum.reduce([x+BW/2,BW/2-x,z,BH-z])); y=base*(1-e)+y*e
         for (dx,dz,dr,dh) in dent or (): y=y-dh*np.exp(-((x-dx)**2+(z-dz)**2)/(2*dr*dr))
+        if text: y=y+.030*map_coordinates(carved(text),[(BH-z)*500,(x+BW/2)*500],order=1,mode='nearest')
         Q[:,1]=y; F=grid(nx,nz); return shape('bf'+key,Q,F,np.stack([x+.7,z],1),b)
-    if cached: o[key+'f']={'type':'instance','to_world':W,'g':memo(('bfront',round(out,3),round(tight,2),tuple(np.round(who,2)),step,id(b)),lambda:mi.load_dict({'type':'shapegroup','m':mk()}))}
+    if cached: o[key+'f']={'type':'instance','to_world':W,'g':memo(('bfront',text,round(out,3),round(tight,2),tuple(np.round(who,2)),step,id(b)),lambda:mi.load_dict({'type':'shapegroup','m':mk()}))}
     else: o[key+'f']={'type':'instance','to_world':W,'g':mi.load_dict({'type':'shapegroup','m':mk()})}
+def carved(text):                                                      # letters cut into the front of a block, 2 mm per pixel
+    def f():
+        m=np.zeros((int(BH*500),int(BW*500)),np.uint8); L=text.split('\n')
+        for i,w in enumerate(L): k=min(4.6,570/cv2.getTextSize(w,cv2.FONT_HERSHEY_TRIPLEX,1,3)[0][0]); (a,h),_=cv2.getTextSize(w,cv2.FONT_HERSHEY_TRIPLEX,k,16); cv2.putText(m,w,((m.shape[1]-a)//2,360+i*190),cv2.FONT_HERSHEY_TRIPLEX,k,255,16,cv2.LINE_AA)
+        return gaussian_filter(m.astype(np.float32)/255,2.2)
+    return memo(('carved',text),f)
 def stand(o,key,A_=None,h=ST):
     def f():
         V,F,U=[],[],[]; n=0

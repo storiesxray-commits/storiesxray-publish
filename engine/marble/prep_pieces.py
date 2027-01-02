@@ -18,7 +18,7 @@ def save(x,n):
     m=x.to_mesh(); v=np.asarray(m.vert_properties)[:,:3]; f=np.asarray(m.tri_verts); np.savez_compressed(f'{A}/{n}.npz',v=np.round(v,4).astype(np.float32),f=f.astype(np.int32)); return v,f
 SIDE=float(sys.argv[1]) if len(sys.argv)>1 else 1
 # the arm side: everything beyond a diagonal from the shoulder to the hip
-H=half((.055*SIDE,0,1.45),(1.0*SIDE,0,.2)); H2=half((0,0,.72),(-.15*SIDE,0,1.)); arm=(M-H)-H2; body=M-arm; L=parts(arm); big=max(L,key=lambda x:x.volume()); B=parts(body); b0=max(B,key=lambda x:x.volume()); print('arm pieces',[round(x.volume()*1e3,2) for x in L],'body',[round(x.volume()*1e3,2) for x in B][:6]); save(b0,'other_body')
+H=half((.075*SIDE,0,1.2),(1.0*SIDE,0,-.06),.014); H2=half((0,0,.74),(-.15*SIDE,0,1.)); H3=half((0,0,1.41),(-.25*SIDE,.1,1.),.010); arm=((M-H)-H2)^H3; body=M-arm; L=parts(arm); big=max(L,key=lambda x:x.volume()); B=parts(body); b0=max(B,key=lambda x:x.volume()); print('arm pieces',[round(x.volume()*1e3,2) for x in L],'body',[round(x.volume()*1e3,2) for x in B][:6]); save(b0,'other_body')
 P=[big]
 for p,n in(((.2*SIDE,0,1.22),(.2,.3,1)),((.2*SIDE,0,1.02),(-.3,.2,1)),((.2*SIDE,-.03,.9),(.5,1,.3)),((.24*SIDE,.0,1.1),(1,.2,.2)),((.2*SIDE,0,.83),(.1,-.4,1))):
     Q=[]; 

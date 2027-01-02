@@ -1,0 +1,24 @@
+{
+ "wild_ideas": [
+  "Impossible: solid marble behaves like a wet bedsheet: a face pushes out from inside, stretches it thin and sinks back leaving it flat and hard.",
+  "Impossible: the broken statue heals backwards: chips slide across the floor, climb the plinth and lock into the wound, and the seam glows mint.",
+  "The window is the clock: one patch of sun sweeps over the block again and again, faster each time, and every pass leaves a thicker coat of dust.",
+  "An apology with no address: the mint light that healed the other statue circles the block looking for a crack to enter, finds none and goes out.",
+  "100 plinths seen from above as one chart: 76 blocks breathe outwards at the same moment, 24 chipped statues stay still.",
+  "The chisel has been lying there all along: lifted at last, it leaves a clean chisel-shaped hole in years of dust."
+ ],
+ "technique": "elastic marble, trapped figure surfacing",
+ "why_this_topic_needs_it": "The regret is about somebody who does not exist, so there is no event to film. A figure pressing from inside uncut stone is there but never came out; a broken statue has edges that can be rejoined, an uncarved block has no break to repair.",
+ "trials": [
+  {
+   "dimension": "light_colour",
+   "what": "Mint appears only when something gets repaired, and it fails to enter the block",
+   "expect": "with the sound off a cold viewer can say which stone got repaired and why the other stays open"
+  },
+  {
+   "dimension": "sound",
+   "what": "The block has one sound of its own, a muffled stone creak with a breath behind it, and one clean chisel strike ends the film",
+   "expect": "the single clear strike lands as an answer and lifts the last 3 seconds"
+  }
+ ]
+}

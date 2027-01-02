@@ -1,0 +1,163 @@
+{
+ "render_style": "hyperframes",
+ "language": "en-US",
+ "category": "Education",
+ "made_for_kids": false,
+ "altered_or_synthetic_realistic": false,
+ "publish_timezone": "America/New_York",
+ "platforms": [
+  "youtube"
+ ],
+ "series": "X-Ray Everyday",
+ "status": "hold",
+ "hold_reason": "in production",
+ "title": "Your BIGGEST regret probably isn't a mistake",
+ "thumb_time": 57.2,
+ "brand_sting": false,
+ "experiment": {
+  "engine": "hyperframes",
+  "footage": true,
+  "x01": "none",
+  "tone": "mystery",
+  "voice": "xr10",
+  "voices": [
+   "xr10"
+  ],
+  "multi_voice": false,
+  "voice_tempo": 1.0,
+  "voices_why": "One voice: it speaks to you in private about something you have not said out loud.",
+  "subject": "object",
+  "hook_type": "direct_memory",
+  "technique": "elastic marble, trapped figure surfacing",
+  "brand_position": "none",
+  "brand_sting_why": "Blind viewers of xr069, xr074 and xr077 left or lost the thread at the logo (rule 5 of 1/1/2027); here it would sit between the question and its answer",
+  "engine_note": "Own sculptor's studio, path-traced (engine/marble): museum scans, marble that stretches, a statue that breaks and is repaired",
+  "universe": "X-Ray Everyday",
+  "format": "lab",
+  "topic_type": "regret",
+  "duration_bucket": "long",
+  "duration_s": 58.7,
+  "loop": true,
+  "cta": "none",
+  "opening": "woman_surfacing_from_marble",
+  "ending": "same_frame_as_opening",
+  "caption_look": {
+   "line": "rise",
+   "key": "pop",
+   "key2": "settle",
+   "big": "grow",
+   "num": "count",
+   "exit": "fade"
+  },
+  "why_this_form": "Somebody who never existed cannot be filmed; stone that was never carved can hold her.",
+  "long_reason": "59 s for one question: a new turn every 4 to 6 s (the broken one, the hall, the fall, the line through the stone, the 76, the knocks, the repair, the light with no way in, the years) and the answer only at second 46"
+ },
+ "writing": {
+  "title_form": "MAYÚSCULA",
+  "desc_form": "short talk, 3 sentences and a personal remark",
+  "desc_len": "corta",
+  "pinned_type": "opinión"
+ },
+ "human_angle": "Turns a finding about the self we never became into one image you can test: a repair that works on a broken statue and finds no way into a stone nobody carved.",
+ "promise_check": "0:02 says it is probably not a mistake; 0:30 gives the 76 percent; 0:46 shows why that regret stays",
+ "description": "Think about your biggest regret for a second. Six studies with hundreds of people found it's rarely the thing you did to somebody, and 76 percent picked the person they never became. The other kind you tend to fix.\n\nThe studio, the stone and the light are ours. The two sculptures are real museum pieces, scanned in 3D, and the working hands are from Mixkit.\n\nSources:\nhttps://www.sciencedaily.com/releases/2018/05/180529153106.htm\nhttps://bps.org.uk/research-digest/we-are-haunted-more-regrets-about-not-becoming-person-we-wanted-be-not-becoming\n\n#regret #psychology #life",
+ "tags": [
+  "biggest regret",
+  "biggest regret in life",
+  "psychology of regret",
+  "regrets people have",
+  "ideal self",
+  "the person you never became",
+  "why regret hurts",
+  "regret inaction",
+  "Gilovich regret study",
+  "X-Ray Everyday"
+ ],
+ "pinned_comment": "Saying sorry to somebody else is easy. Try saying it to the person you were supposed to be.",
+ "sources": [
+  {
+   "title": "Cornell / ScienceDaily (2018): Woulda, coulda, shoulda: the haunting regret of failing our ideal selves",
+   "url": "https://www.sciencedaily.com/releases/2018/05/180529153106.htm"
+  },
+  {
+   "title": "British Psychological Society, Research Digest (2018), on Davidai and Gilovich, The ideal road not taken, Emotion",
+   "url": "https://bps.org.uk/research-digest/we-are-haunted-more-regrets-about-not-becoming-person-we-wanted-be-not-becoming"
+  }
+ ],
+ "caption_instagram": "Finish this one, even if only in your head:\n\n\"By now I thought I'd be ______.\"\n\nThat blank has a name in psychology, and it outlasts almost every mistake you ever made. Watch what the green light does when it gets to the second stone.\n\n#regret #psychology #selfgrowth",
+ "thumbnail": {
+  "time": 0.55,
+  "zoom": 1.0,
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "protect": [
+   250,
+   250,
+   1000,
+   1180
+  ],
+  "circle": false,
+  "rays": false,
+  "badge": false,
+  "glow": false,
+  "font": "space-grotesk",
+  "tilt": 0,
+  "text_y": 1290,
+  "band": 0,
+  "lines": [
+   {
+    "text": "NEVER LET OUT"
+   }
+  ],
+  "saturation": 1.05,
+  "contrast": 1.08,
+  "variants": [
+   {},
+   {
+    "lines": [
+     {
+      "text": "STILL IN THERE"
+     }
+    ]
+   },
+   {
+    "time": 45.7,
+    "lines": [
+     {
+      "text": "NOT A MISTAKE"
+     }
+    ]
+   }
+  ],
+  "pick": 0
+ },
+ "qa_words_ok": [
+  "mixkit",
+  "davidai",
+  "gilovich"
+ ],
+ "seo": {
+  "keyword": "biggest regret",
+  "playlist": "X-Ray Everyday: your brain vs everyday life",
+  "title_alts": [
+   "\"I let myself down.\" 76 percent said it",
+   "What do you do with a regret nobody can forgive?"
+  ],
+  "questions": [
+   {
+    "q": "What is the most common biggest regret in life?",
+    "a": "In a 2018 set of studies, 76 percent of people named a regret about not becoming the person they wanted to be, rather than failing a duty to someone."
+   },
+   {
+    "q": "Why do some regrets never go away?",
+    "a": "People tend to act on regrets about duties and mistakes. Regrets about the self they never became come with no clear thing to repair, so they are left unresolved."
+   },
+   {
+    "q": "Do we regret what we did or what we did not do?",
+    "a": "The same line of research links lasting regrets to goals and dreams people did not pursue."
+   }
+  ]
+ }
+}
