@@ -5,7 +5,7 @@ import sys,os,json,numpy as np,cv2
 V=os.path.dirname(os.path.abspath(__file__)); R=os.path.abspath(V+'/../..'); sys.path.insert(0,R+'/engine/facades')
 ss=lambda a,b,t:(lambda u:float(u*u*(3-2*u)))(np.clip((t-a)/(b-a),0,1)); se=lambda a,b,t:(lambda u:float(u**3*(u*(6*u-15)+10)))(np.clip((t-a)/(b-a),0,1)); mx=lambda a,b,k:np.array(a,float)*(1-k)+np.array(b,float)*k
 spring=lambda a,t,f=3.2,z=5.:0. if t<a else float(1-np.exp(-z*(t-a))*np.cos(2*np.pi*f*(t-a)))
-AZ=30.; END=53.80; CUTS=[0,1.72,4.88,13.86,17.45,21.72,25.72,31.62,36.42,42.95,46.36,48.45]; NAMES=['street','stare','town','fights','friend','pairs','lean','behind','hide','corridor','ease','you']
+AZ=30.; END=53.80; CUTS=[-2.07,1.61,4.88,13.86,17.45,21.72,25.72,31.62,36.42,42.95,46.36,48.45]; NAMES=['street','stare','town','fights','friend','pairs','lean','behind','hide','corridor','ease','you']
 TMAP=json.load(open(V+'/timemap.json')); OLD=lambda t:float(np.interp(t,[a for a,b in TMAP],[b for a,b in TMAP])); NEW=lambda o:float(np.interp(o,[b for a,b in TMAP],[a for a,b in TMAP])); END2=TMAP[-1][0]   # cut 3 (1/1/2027): same film clock, new pauses, without 'Fights?'
 SEQ=[(n,round(NEW(c)*60)/60) for n,c in zip(NAMES,CUTS) if n!='fights']
 P=4.62; COLS=[(.95,.58,.10),(.13,.58,.56),(.90,.32,.34),(.93,.78,.30),(.42,.62,.24),(.86,.45,.62),(.25,.45,.78),(.95,.50,.28)]; TIRED=[(.60,.54,.46),(.47,.57,.55),(.58,.50,.50),(.55,.56,.60),(.52,.56,.48)]; MINE=(.46,.58,.70)
@@ -25,16 +25,21 @@ def shot(t,Z):
         for j in xs: Z.put(o,f'f{j+20}','front',COLS[j%8],A(j*P,y,t=t,i=j),happy(j,t,**k.get('face',{})),back=False); Z.put(o,f'b{j+20}','house',TIRED[j%5],A(j*P,y+3.3,sway=0),None) if k.get('behind') else None
     if n in('street','stare','ease'):
         o.update(Z.memo(('ground',),lambda:Z.ground()))
+        v=t+2.07                                                     # the opening (2/1/2027) is written on the clock of the film: 'Imagine everyone you know is a house. They're all smiling. | Except yours. So what's wrong with you?'
         if n=='street':
-            g=se(.25,.70,t)
-            for j in(-2,-1,1,2): Z.put(o,f'f{j+2}','front',COLS[j%8],A(j*P,0,t=t,i=j,roll=-np.sign(j)*2.5*g),happy(j,t,gaze=(-np.sign(j)*.95*g,-.15*g),lid=.06,k=.97),back=True); Z.put(o,f'b{j+2}','house',TIRED[j%5],A(j*P,3.4,sway=0),None)
-            Z.put(o,'me','house',MINE,A(0,.35,t=t,i=3),tired(0,t,k=-.55-.15*g,lid=.20+.15*g,gaze=(.55*np.sin(t*4.2),-.15-.2*g),brow=-.55-.2*g))
-            d.update(cam=(mx((.25,-15.4,1.95),(0,-14.3,2.0),ss(0,1.75,t)),(.0,0,4.7)),fov=54.,people=['her'])
+            g=se(2.45,2.95,v); hi=lambda a:np.sin(np.pi*np.clip((v-a)/.34,0,1))
+            for j in(-2,-1,1,2):
+                h=hi({-1:.36,1:.74}.get(j,1.1)); w=hi(2.62+.07*(j>0)); Z.put(o,f'f{j+2}','front',COLS[j%8],A(j*P,-.15*h,t=t,i=j,roll=-np.sign(j)*(1.2*h+2.0*g))@Z.T().scale([1-.02*(h+w),1,1+.045*(h+w)]),happy(j,t,gaze=(-np.sign(j)*.95*se(3.0,3.3,v)+.25*np.sin(v*1.7+j)*(1-se(2.9,3.2,v)),-.1),lid=.06+.8*blink(j,t)*(v>.3),k=.62+.36*g),back=True); Z.put(o,f'b{j+2}','house',TIRED[j%5],A(j*P,3.4,sway=0),None)
+            Z.put(o,'me','house',MINE,A(0,.35,t=t,i=3),tired(0,t,k=-.62-.1*g,lid=.22+.10*g,gaze=(.75*np.sin((v-.2)*2.2),-.15),brow=-.6-.15*g))
+            d.update(cam=(mx((.15,-22.4,2.3),(0,-21.0,2.3),ss(-.4,3.9,v)),(.0,0,4.35)),fov=54.,people=['her'])
         if n=='stare':
-            slip=se(3.95,4.25,t)*(1-se(4.50,4.72,t)); dr=se(1.74,2.10,t); k=se(3.15,4.2,t); Z.put(o,'me','house',MINE,A(0,.35,t=t,i=3,roll=-1.6*dr),tired(0,t,k=-.70-.28*dr,lid=.20+.28*dr+.05*np.sin(t*9)*k,gaze=(.8*np.sin((t-3.1)*5.2)*k*(1-slip)-.95*slip,-.25-.35*dr*(1-k)+.2*slip),brow=-.6-.35*dr))
-            for j,q in((-1,1),(1,-1)): Z.put(o,f'n{j+2}','front',COLS[j%8],A(j*(P-.55*k)-(1.5*slip if j<0 else 0),-1.35*k-.5*(slip if j<0 else 0),t=t,i=j,yaw=q*(34*k+(44*slip if j<0 else 0)),roll=q*(2.5+2.5*k)),happy(j,t,gaze=(q*.95,-.1),brow=.45*k,lid=.05,k=.95-.55*k),back=True); Z.put(o,f'b{j+2}','house',TIRED[j%5],A(j*P+(.9 if j<0 else 0),3.0,sway=.3,t=t),tired(j+3,t,gaze=(.5,-.2)) if j<0 else None)
+            slip=se(5.62,6.02,v)*(1-se(6.52,6.76,v)); dr=se(3.70,4.08,v); k=se(4.75,5.35,v)*(1-se(5.55,5.95,v)); Z.put(o,'me','house',MINE,A(0,.35,t=t,i=3,roll=-1.6*dr),tired(0,t,k=-.70-.28*dr,lid=.20+.28*dr*(1-.6*slip),gaze=(.8*np.sin((v-4.7)*5.2)*k-.95*se(5.7,5.95,v)*(1-.5*se(6.7,6.9,v)),-.25-.35*dr*(1-k)*(1-slip)),brow=-.6-.35*dr))
+            for j,q in((-1,1),(1,-1)):
+                B=A(j*(P-.55*k),-1.35*k,t=t,i=j,yaw=q*34*k,roll=q*(2.5+2.5*k)*(1-(slip if j<0 else 0)))
+                if j<0: B=Z.T().translate([-P-Z.W2,0,0]).rotate([0,0,1],-82*slip).translate([P+Z.W2,0,0])@B   # a door, hinged on its outer edge
+                Z.put(o,f'n{j+2}','front',COLS[j%8],B,happy(j,t,gaze=(q*.95,-.1),brow=.45*k,lid=.05,k=.95-.55*k),back=True); Z.put(o,f'b{j+2}','house',TIRED[j%5],A(j*P,3.0,sway=.3,t=t),tired(j+3,t,gaze=(.7*slip,-.2)) if j<0 else None)
             for j in(-2,2): Z.put(o,f'n{j+2}','front',COLS[j%8],A(j*P,0,t=t,i=j),happy(j,t,gaze=(-np.sign(j)*.9,0)),back=False)
-            q=ss(3.5,4.2,t); d.update(cam=(mx((-.1,-10.4,3.0),(.35,-11.4,3.3),q)+np.array([0,.7*ss(1.7,3.2,t),0]),(float(-.95*q),0,float(mx(4.9,5.15,ss(1.7,4.,t))))),fov=60.)
+            q=se(5.35,6.0,v); d.update(cam=(mx((-.1,-10.4,3.0),(.35,-15.2,3.0),q)+np.array([0,.6*ss(3.68,5.2,v)*(1-q)-.35*ss(5.9,6.95,v),0]),(float(-2.35*q),float(.6*q),float(mx(4.9,4.75,q)))),fov=60.)
         if n=='ease':
             e=se(47.15,47.95,t); w=se(47.0,48.1,t); d.update(env='belfast_sunset_puresky',az=322.,light=1.5); Z.put(o,'me','house',MINE,A(0,.35,t=t,i=3,roll=-1.6*(1-e)),tired(0,t,k=-.92+.92*e,lid=.48-.34*e,gaze=(0,-.5+.5*e),brow=-.9+.75*e,power=.6+.25*e))
             for j,q in((-1,1),(1,-1),(-2,1),(2,-1)): Z.put(o,f'f{j+2}','front',COLS[j%8],A(j*(P+.9*w*(abs(j)==1)),-.2,t=t,i=j,yaw=q*-46*w*(abs(j)==1)),happy(j,t),back=True); Z.put(o,f'h{j+2}','house',TIRED[j%5],A(j*P,3.4,sway=.4,t=t,i=j),tired(j+2,t,gaze=(q*.8,-.2)))
@@ -92,7 +97,44 @@ def clock(i,F=60):                                                   # film fram
     n,c=[x for x in SEQ if i/F>=x[1]-1e-6][-1]; k=NAMES.index(n); return float(np.clip(OLD(i/F),CUTS[k]+1e-4,(CUTS+[END])[k+1]-1e-4))
 def world(t,W,H,spp,seed=0):
     import street as Z; d=shot(t,Z); c,z=Z.render(d['o'],d['cam'],float(d['fov']),W,H,spp,env=d['env'],az=d['az'],light=d['light'],seed=seed); return Z.tone(c,1.25),d
-PP=os.environ.get('XR_PP','/home/claude/w77/pp'); WHO=dict(her=((-.46,-12.2),1.68,(985,165),930.,0.,(1.16,1.05,.96)),her2=((-.55,-13.5),1.68,(985,165),930.,46.36,(1.16,1.05,.96)),him=((-.30,-14.35),1.80,(1000,170),1010.,49.9,(.86,.84,.95)))
+TAGS=dict(street=dict(f1='MOM',me='YOU',f3='BEST FRIEND'),stare=dict(n1='MOM',me='YOU',n3='BEST FRIEND'),friend=dict(me='YOU',f1='BEST FRIEND'),pairs=dict(p0='BEST FRIEND',p1='ROOM MATE',p2='ROOM MATE',p3='BOY FRIEND',p4='GIRL FRIEND'),lean=dict(f='BEST FRIEND'),behind=dict(f0='BEST FRIEND'),ease=dict(f1='MOM',me='YOU',f3='BEST FRIEND'),you=dict(f1='MOM',f2='YOU',f3='BEST FRIEND'))
+class Lite:                                                           # shot() without geometry: only where things are
+    def __init__(s): import mitsuba as mi; mi.set_variant('scalar_rgb'); s.T=mi.ScalarTransform4f; s.mi=mi; s.WARM,s.COLD,s.W2=(1.,.66,.30),(.30,.48,.78),2.1
+    def put(s,o,k,kind,col,A_,face_=None,**q): o[k]=np.array(A_.matrix)
+    def memo(s,k,f): return {}
+    def window_wall(s,*a,**k): pass
+_bd={}
+def board(txt,W=1000,H=480):
+    if txt in _bd: return _bd[txt]
+    from PIL import Image,ImageDraw,ImageFont
+    I=Image.new('RGB',(W,H),(250,246,236)); D_=ImageDraw.Draw(I); D_.rounded_rectangle((14,14,W-15,H-15),26,outline=(36,44,66),width=12); L=txt.split(' '); F=R+'/assets/fonts/SpaceGrotesk-700.ttf'; z=400
+    while True:
+        f=ImageFont.truetype(F,z); B=[D_.textbbox((0,0),x,font=f) for x in L]; cap=max(b[3]-b[1] for b in B); gap=.20*cap
+        if max(b[2]-b[0] for b in B)<=W-110 and cap*len(L)+gap*(len(L)-1)<=H-110: break
+        z-=4
+    y=(H-cap*len(L)-gap*(len(L)-1))/2
+    for x,b in zip(L,B): D_.text(((W-b[2]+b[0])/2-b[0],y-b[1]),x,font=f,fill=(36,44,66)); y+=cap+gap
+    _bd[txt]=np.asarray(I)[...,::-1].astype(np.float32)/255; return _bd[txt]
+def tags(c,d):
+    """a painted board with a name on the gable: this house is a person (owner 2/1/2027: 'son casas, que tiene que ver?')"""
+    import street as Z; H,W=c.shape[:2]; cam,fov=d['cam'],float(d['fov']); eve=d['env'].startswith('belfast'); g=c.astype(np.float32)/255; Q=[]
+    for k,txt in TAGS.get(d['name'],{}).items():
+        M=d['o'].get(k)
+        if M is None: continue
+        w=lambda x,y,z:(M@np.array([x,y,z,1.]))[:3]; C=w(0,-.2,6.75); n=w(0,-1.2,6.75)-C; to=np.array(cam[0],float)-C; fc=float(n@to/np.linalg.norm(to)/np.linalg.norm(n))
+        if fc<.06: continue
+        P4=[Z.project(cam,fov,W,H,w(x,-.2,z)) for x,z in((-1.3,7.38),(1.3,7.38),(1.3,6.13),(-1.3,6.13))]
+        if min(p[3] for p in P4)<.5: continue
+        Q.append((-np.linalg.norm(to),txt,np.float32([p[:2] for p in P4]),fc))
+    for _,txt,q,fc in sorted(Q,key=lambda x:x[0]):
+        b=board(txt); h,w_=b.shape[:2]; s_=2; K=cv2.getPerspectiveTransform(np.float32([[0,0],[w_,0],[w_,h],[0,h]]),(q+.5)*s_-.5); x0,y0=np.maximum(np.floor(q.min(0)).astype(int)-30,0); x1,y1=np.minimum(np.ceil(q.max(0)).astype(int)+40,(W,H))
+        if x1<=x0 or y1<=y0: continue
+        K=np.float64([[1,0,-x0*s_],[0,1,-y0*s_],[0,0,1]])@K; sz=(int(x1-x0)*s_,int(y1-y0)*s_); sc=max(1.,w_/(np.linalg.norm(q[1]-q[0])*s_)); b=cv2.GaussianBlur(b,(0,0),.42*sc) if sc>1.2 else b
+        f=cv2.warpPerspective(b,K,sz,flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); a=cv2.warpPerspective(np.ones((h,w_),np.float32),K,sz,flags=cv2.INTER_LINEAR); D2=(sz[0]//s_,sz[1]//s_); f=cv2.resize(f,D2,interpolation=cv2.INTER_AREA); a=cv2.resize(a,D2,interpolation=cv2.INTER_AREA)
+        u=np.linalg.norm(q[3]-q[0]); sh=cv2.GaussianBlur(cv2.warpAffine(a,np.float32([[1,0,.03*u],[0,1,.07*u]]),D2),(0,0),max(.6,.035*u))*.42; f=f*np.float32((.88,.82,.90) if eve else (.93,.95,.97))*(.80+.20*min(1,fc*1.3))
+        r=g[y0:y1,x0:x1]; r=r*(1-sh[...,None]); g[y0:y1,x0:x1]=r*(1-a[...,None])+f*a[...,None]
+    return np.uint8(np.clip(g,0,1)*255+.5)
+PP=os.environ.get('XR_PP','/home/claude/w77/pp'); WHO=dict(her=((-.75,-15.6),1.68,(985,165),930.,-2.07,(1.16,1.05,.96)),her2=((-.55,-13.5),1.68,(985,165),930.,46.36,(1.16,1.05,.96)),him=((-.30,-14.35),1.80,(1000,170),1010.,49.9,(.86,.84,.95)))
 def people(c,d,t):
     import street as Z; H,W=c.shape[:2]
     for w in d.get('people',()):
@@ -111,7 +153,7 @@ if __name__=='__main__':
     opt=lambda k,q:type(q)(sys.argv[sys.argv.index(k)+1]) if k in sys.argv else q
     if sys.argv[1]=='still':
         import time; W=opt('--w',270); I=[]
-        for t in map(float,sys.argv[2].split(',')): a=time.time(); c,d=world(OLD(t),W,W*16//9,opt('--spp',6)); c=people(c,d,OLD(t)); cv2.putText(c,f'{t:.2f}',(6,22),0,.6,(0,0,255),2); I.append(c); print(t,d['name'],round(time.time()-a,1),flush=True)
+        for t in map(float,sys.argv[2].split(',')): a=time.time(); c,d=world(OLD(t),W,W*16//9,opt('--spp',6)); c=tags(c,shot(OLD(t),Lite())); c=people(c,d,OLD(t)) if os.path.isdir(PP+'/her/a') and '--nop' not in sys.argv else c; cv2.putText(c,f'{t:.2f}',(6,22),0,.6,(0,0,255),2); I.append(c); print(t,d['name'],round(time.time()-a,1),flush=True)
         n=min(8,len(I)); I+=[np.zeros_like(I[0])]*(-len(I)%n); cv2.imwrite(sys.argv[3],np.vstack([np.hstack(I[k:k+n]) for k in range(0,len(I),n)]))
     elif sys.argv[1]=='world':
         OD=sys.argv[2]; W=opt('--w',1080); F=opt('--fps',60); pi,pn=map(int,opt('--part','0/1').split('/')); os.makedirs(OD,exist_ok=True); L=list(range(round(END2*F))); q=[x for x in opt('--only','').split(',') if x and ':' not in x]; rg=[x for x in opt('--only','').split(',') if ':' in x]; L=[i for i in L if not rg or any(int(x.split(':')[0])<=i<int(x.split(':')[1]) for x in rg)]; L=[i for i in L if not q or [n for n,c in SEQ if i/F>=c-1e-6][-1] in q][pi::pn]
@@ -119,7 +161,7 @@ if __name__=='__main__':
             p=f'{OD}/{i:05d}.jpg'
             if not os.path.exists(p): c,d=world(clock(i,F),W,W*16//9,opt('--spp',7),seed=i%7); cv2.imwrite(p,c,[1,96]); print(i,flush=True)
     elif sys.argv[1]=='comp':                                         # one file per shot, people on top
-        import subprocess,street as Z; WD,OD=sys.argv[2:4]; os.makedirs(OD,exist_ok=True); E=[c for n,c in SEQ[1:]]+[END2]
+        import subprocess,street as Z; WD,OD=sys.argv[2:4]; LT=Lite(); os.makedirs(OD,exist_ok=True); E=[c for n,c in SEQ[1:]]+[END2]
         for (n,a),b in zip(SEQ,E):
             if '--only' in sys.argv and n not in sys.argv[sys.argv.index('--only')+1].split(','): continue
             p=None; i1=round(b*60)
@@ -127,6 +169,6 @@ if __name__=='__main__':
                 i=min(i,i1-1); c=cv2.imread(f'{WD}/{i:05d}.jpg'); H,W=c.shape[:2]
                 if p is None: p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','60','-i','-','-c:v','libx264','-preset','medium','-crf','13','-pix_fmt','yuv420p','-g','30',f'{OD}/{n}.mp4'],stdin=subprocess.PIPE)
                 t=clock(i)
-                if n in('street','ease') or n=='you' and t>49.9: d=shot(t,Z); c=people(c,d,t)
+                d=shot(t,LT) if n in TAGS else None; c=tags(c,d) if d else c; c=people(c,d,t) if n in('street','ease') or n=='you' and t>49.9 else c
                 p.stdin.write(c.tobytes())
             p.stdin.close(); p.wait(); print(n,flush=True)
