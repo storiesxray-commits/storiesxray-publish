@@ -24,12 +24,13 @@ def fall(i,t0,v0,w):                                                   # one pie
                 if on and h<.9: v[:2]+=np.array([.16,-.10])*.02
             L.append((p.copy(),a.copy()))
         _sim[key]=L
-    L=_sim[key]; j=min(max(0,t-0)*0,0); return L
+    return _sim[key]
 SEQ=[11,12,8,7, 9,10,6,5,0,1,4,2,3]; FT={11:17.10,12:17.22,8:17.62,7:17.74}; [FT.setdefault(i,18.60+.035*k) for k,i in enumerate(SEQ[4:])]; _r=np.random.default_rng(6); VEL={i:((.35+.5*_r.random()+(.25 if i<4 else 0),-.55*_r.random()-.15,.10),(_r.normal()*3,_r.normal()*4,_r.normal()*3)) for i in range(NP)}
+MK=lambda v:Z.memo(('b','mark',round(v,3)),lambda:Z.mi.load_dict({'type':'twosided','b':{'type':'diffuse','reflectance':{'type':'rgb','value':float(v)}}}))
 def other(o,t,state,rot=0.,mark=False):
     """state 'fall' on the film clock, 'broken' = after the fall, 'heal' = the pieces come back; rot turns everything about the stand"""
     RT=T().translate([float(O[0]),float(O[1]),0]).rotate([0,0,1],rot).translate([-float(O[0]),-float(O[1]),0])
-    Z.figure(o,'ob','other_body',RT.translate([float(x) for x in O]),b=Z.col((.02,.02,.02)) if mark else None); s=(.50,.55,1.); Z.stand(o,'s2',RT.translate([float(O[0]),float(O[1]),float(O[2])-Z.ST]).scale(list(s)))
+    Z.figure(o,'ob','other_body',RT.translate([float(x) for x in O]),b=MK(.02) if mark else None); s=(.50,.55,1.); Z.stand(o,'s2',RT.translate([float(O[0]),float(O[1]),float(O[2])-Z.ST]).scale(list(s)))
     for i in range(NP):
         L=fall(i,FT[i],*VEL[i]); end=L[-1]
         if state=='fall':
@@ -39,7 +40,7 @@ def other(o,t,state,rot=0.,mark=False):
         else:
             k=SEQ[::-1].index(i); t0=43.35+.09*k; u=se(t0,t0+1.0,t); q=PC[i]+O; d=PC[i]-PC.mean(0); q=q+d/np.linalg.norm(d)*(.0045*(1-ss(45.35,45.75,t))+.0030); p=mx(end[0],q,u)+np.array([.10*np.sin(np.pi*u),-.38*np.sin(np.pi*u),.22*np.sin(np.pi*u)]); a=end[1]*(1-u)
         an=float(np.linalg.norm(a)); A=RT.translate([float(x) for x in p]); A=A.rotate([float(x) for x in a/an],float(np.degrees(an))) if an>1e-4 else A
-        Z.figure(o,f'p{i}',f'piece{i:02d}',A.translate([float(-x) for x in PC[i]]),b=Z.col((.35+.05*i,)*3) if mark else Z.marble('old'))
+        Z.figure(o,f'p{i}',f'piece{i:02d}',A.translate([float(-x) for x in PC[i]]),b=MK(.35+.05*i) if mark else Z.marble('old'))
 # ---------------------------------------------------------------- a hundred of them
 SP=2.35; HB=[(i%10,i//10) for i in range(76)]; HS=[(i%10,i//10) for i in range(76,100)]; XY=lambda a,b:((a-4.5)*SP,b*SP)
 def many(o,out,tight,who,step=.016,skip=(),fine=0):
@@ -94,7 +95,7 @@ def xlook(c,o,cam,fov,W,H,spp,seed):                                   # what th
     f=np.array(cam[1],float)-np.array(cam[0],float); f/=np.linalg.norm(f); fr=1-np.abs((N@f)/L); rim=(fr**1.7)[...,None]; lit=np.clip((N@np.array([-.72,-.42,.55]))/L,0,1)[...,None]**1.5
     return np.float32(c*.16*(1-m*.6)+m*(rim*np.float32([.50,1.0,.90])*.80+lit*np.float32([.80,.88,.86])*.42+np.float32([.02,.05,.05])))
 def seam(t,cam,fov,W,H):                                               # where the pieces meet: the repair shines
-    q={}; other(q,t,'heal',-28.,mark=True); _,a=Z.render(q,cam,fov,W,H,8,env=('artist_workshop',.3,0.),guides=True,depth=2); g=a[...,4:7].mean(2); z=a[...,3]; k=max(1,round(W/540)); K=np.ones((2*k+1,2*k+1),np.uint8); dz=cv2.dilate(z,K)-cv2.erode(z,K); e=((cv2.dilate(g,K)-cv2.erode(g,K))>.035)&(dz<.05)&(z>0); e=cv2.GaussianBlur(e.astype(np.float32),(0,0),W/1080*1.3); return e*1.5+cv2.GaussianBlur(e,(0,0),W/1080*9)*1.6
+    q={}; other(q,t,'heal',-28.,mark=True); q.pop('s2'); _,a=Z.render(q,cam,fov,W,H,8,env=('artist_workshop',.3,0.),guides=True,depth=2); g=a[...,4:7].mean(2); z=a[...,3]; k=max(1,round(W/720)); K=np.ones((2*k+1,2*k+1),np.uint8); dz=cv2.dilate(z,K)-cv2.erode(z,K); e=((cv2.dilate(g,K)-cv2.erode(g,K))>.035)&(dz<.05)&(z>0); e=cv2.GaussianBlur(e.astype(np.float32),(0,0),W/1080*1.1); return e*1.3+cv2.GaussianBlur(e,(0,0),W/1080*9)*1.6
 def frame(t,W,H,spp,seed=0):
     d=shot(t); cam=d['cam']; 
     if d.get('shake'): cam=(cam[0]+np.array([0,0,d['shake']*np.sin(t*90)]),cam[1]+np.array([0,0,d['shake']*np.sin(t*90)]))
