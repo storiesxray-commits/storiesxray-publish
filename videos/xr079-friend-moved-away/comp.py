@@ -68,11 +68,12 @@ def pulse(c,cam,fov,y0,y1,k,side=-.43,z=.462,w=1.):
 CALLS=[(17.55,18.45),(18.05,18.95),(18.55,19.45)]; WOMEN=[(20.35,20.95),(21.30,21.90),(21.75,22.30),(22.15,22.67)]; MEN=[(23.75,24.35),(24.35,24.95)]; LINE=[(25.35,26.3),(26.2,27.1)]
 rng=np.random.default_rng(4); GR=[cv2.resize(rng.normal(0,3.0,(H,W,1)).astype(np.float32),(W,H))[...,None]*.9 for _ in range(11)]; YY,XX=np.mgrid[0:H,0:W].astype(np.float32); VG=(1-.24*np.clip(np.hypot((XX-540)/800,(YY-930)/1300)-.55,0,1))[...,None]
 def bump(t):                                                          # the promise: a real fist bump on their real sofa
-    L=sorted(glob.glob(F.PP+'/d60/f/*.jpg')); u=t-1.83; f=cv2.imread(L[min(len(L)-1,int(round((.62+u*.985)*60)))]); z=1.80+.13*sm(1.83,3.75,t); cx,cy=905,480+10*u; m=np.float32([[z,0,540-cx*z],[0,z,960-cy*z]]); cy=max(960/z,min(1080-960/z,cy)); m[1,2]=960-cy*z; g=cv2.warpAffine(f,m,(W,H),flags=cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REPLICATE); q=cv2.GaussianBlur(g,(0,0),2.0); g=cv2.addWeighted(g,1.30,q,-.30,0).astype(np.float32); return g*np.float32([1.02,1.08,1.14])+4
+    L=sorted(glob.glob(F.PP+'/d60/f/*.jpg')); u=t-F.CUTS[1]; f=cv2.imread(L[min(len(L)-1,int(round((.62+u*.985)*60)))]); z=1.80+.13*sm(F.CUTS[1],F.CUTS[2],t); cx,cy=905,480+10*u; m=np.float32([[z,0,540-cx*z],[0,z,960-cy*z]]); cy=max(960/z,min(1080-960/z,cy)); m[1,2]=960-cy*z; g=cv2.warpAffine(f,m,(W,H),flags=cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REPLICATE); q=cv2.GaussianBlur(g,(0,0),2.0); g=cv2.addWeighted(g,1.30,q,-.30,0).astype(np.float32); return g*np.float32([1.02,1.08,1.14])+4
 def frame(i):
-    t=i/60; d=F.shot(t); n=d['name']
+    t=T_=i/60; d=F.shot(t); n=d['name']
     if n=='bump': g=bump(t)
     else:
+        t=F.warp(T_)                                                   # the effects were drawn on the old clock; words and people live on the real one
         c,m=world(i); c=c.copy(); cam,fov=d['cam'],float(d['fov'])
         if n=='crane': c=mist(c,m,cam,fov,t).astype(np.float32)
         if n=='call':
@@ -82,22 +83,22 @@ def frame(i):
                 if a<t<b: c=pulse(c,cam,fov,.15,d['F'],((t-a)/(b-a))**1.25*1.1)
         if n=='women':
             for a,b in WOMEN:
-                if a<t<b: c=pulse(c,cam,fov,.2,d['F'],(t-a)/(b-a)*1.1)
+                if a<t<b: c=pulse(c,cam,fov,.2,d['F'],(t-a)/(b-a)*1.1,w=2.2)
         if n=='men':
             for a,b in MEN:
                 if a<t<b+.1: c=pulse(c,cam,fov,-.2,-3.2,(t-a)/(b-a)*1.1)
         if n=='line':
             for a,b in LINE:
                 if a<t<b: c=pulse(c,cam,fov,-.3,-8*F.S,(t-a)/(b-a)*1.1,w=5.)
-        c=F.put_people(Z,c,None,[m[...,0],m[...,1]],d,t)
+        c=F.put_people(Z,c,None,[m[...,0],m[...,1]],d,T_)
         b=cv2.resize(np.minimum(np.maximum(c-1.1,0),6),(W//4,H//4),interpolation=cv2.INTER_AREA); b=cv2.GaussianBlur(b,(0,0),9)*.6+cv2.GaussianBlur(b,(0,0),30)*.4; c=c+cv2.resize(b,(W,H))*.10
         if n=='men': z_=1.16; c=cv2.warpAffine(c.astype(np.float32),np.float32([[z_,0,(1-z_)*380],[0,z_,0]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)   # the take ends under his knees
-        if n=='study': z_=1.16-.16*sm(32.1,34.6,t); c=cv2.warpAffine(c.astype(np.float32),np.float32([[z_,0,(1-z_)*540],[0,z_,(1-z_)*1120]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)   # back until all 25 are in
+        if n=='study': k=sm(33.62,34.35,T_); c=c*(np.float32([.060,.085,.17])*(1-k)+k)                                  # the night they spent turns into morning while the seats arrive
         if n=='night':                                                 # the projector over their heads, and its picture flickering on them
             fl=1+.10*np.sin(t*23)+.07*np.sin(t*37+1); ax=(XX-1180)*-.985+(YY-420)*-.17; off=np.abs((YY-420)*.985-(XX-1180)*.17*-1*-1); bm=np.exp(-(off/np.maximum(.16*ax,8))**2*2.2)*(ax>0)*np.exp(-ax/1100.)*.16*fl; bm=cv2.GaussianBlur(bm.astype(np.float32),(0,0),6); c=c*(1+.10*(fl-1)*5*(YY>900)[...,None])+bm[...,None]*np.float32([.80,.90,1.05])
         g=Z.tone(c,1.06).astype(np.float32)
         if d['env'][0]=='s': g=g*(1-.20*sm(900,0,0) if 0 else 1)
-    g=np.uint8(np.clip(g*VG+GR[(i//2)%11],0,255)); return words(g,t)
+    g=np.uint8(np.clip(g*VG+GR[(i//2)%11],0,255)); return words(g,T_)
 if __name__=='__main__':
     if '--still' in sys.argv:
         k=sys.argv.index('--still'); os.makedirs(sys.argv[k+2],exist_ok=True)

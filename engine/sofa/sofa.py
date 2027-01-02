@@ -51,9 +51,9 @@ def kit():
         a,b_,h=.345,S/2-.004,.082; p,_=cushion(f'seat{v}',a,b_,h,seed=11+v,crown=.040+.006*v,sit=.0); add(p,T().translate([-.085,0,.40]).rotate([0,0,1],[0,.35,-.3][v]))
         add(piping(f'pa{v}',a+.006,b_+.002,.052),T().translate([-.085,0,.40])); add(piping(f'pb{v}',a+.006,b_+.002,-.056),T().translate([-.085,0,.40]))
         p,_=cushion(f'back{v}',.235,S/2-.006,.085,seed=31+v,crown=.060,wr=.010); B=T().translate([.262,0,.685]).rotate([0,1,0],-76).rotate([0,0,1],[.4,-.5,.2][v]); add(p,B); add(piping(f'pc{v}',.241,S/2-.004,.050),B)
-        p,_=cushion(f'base{v}',.43,S/2,.115,seed=3,crown=.0,r=.02,wr=.0015,n=60); add(p,T().translate([.0,0,.205])); p,_=cushion(f'spine{v}',.33,S/2,.055,seed=4,crown=.0,r=.03,wr=.001,n=60); add(p,T().translate([.405,0,.47]).rotate([0,1,0],-80))
+        p,_=cushion(f'base{v}',.43,S/2,.170,seed=3,crown=.0,r=.02,wr=.0015,n=60); add(p,T().translate([.0,0,.150])); p,_=cushion(f'spine{v}',.33,S/2,.055,seed=4,crown=.0,r=.03,wr=.001,n=60); add(p,T().translate([.405,0,.47]).rotate([0,1,0],-80))
         g[f'mod{v}']={'type':'shapegroup',**sh}
-    p,_=cushion('arm',.43,.095,.155,seed=8,crown=.022,r=.07,wr=.004,n=110); q=piping('parm',.437,.075,.10); g['arm']={'type':'shapegroup','a':{'type':'ply','filename':p,'bsdf':c,'to_world':T().translate([.0,0,.435])},'b':{'type':'ply','filename':p,'bsdf':c,'to_world':T().translate([.0,0,.245])}}
+    p,_=cushion('arm',.43,.095,.155,seed=8,crown=.022,r=.07,wr=.004,n=110); q=piping('parm',.437,.075,.10); g['arm']={'type':'shapegroup','a':{'type':'ply','filename':p,'bsdf':c,'to_world':T().translate([.0,0,.435])},'b':{'type':'ply','filename':p,'bsdf':c,'to_world':T().translate([.0,0,.245])},'e':{'type':'ply','filename':p,'bsdf':c,'to_world':T().translate([.0,0,.130])}}
     _kit=g; return g
 def scene(seats,arms=(),extra=None,tint=BROWN,sun_az=0.,W=540,H=960,spp=16,cam=None,fov=52,env='spruit_sunrise_4k.hdr',light=1.):
     """seats: list of (y, dz, yaw, lean, variant); arms: list of y. cam=(origin,target)"""
@@ -83,14 +83,20 @@ def proxy(y,x=-.02,big=1.,i=0):                                       # an invis
     b={'type':'diffuse','reflectance':{'type':'rgb','value':[.12,.07,.05]}}; q,F=sphere_box(24); q=q/np.linalg.norm(q,axis=1,keepdims=True); fn=ply('ball',q,F,q[:,:2]); E=lambda p,r:{'type':'ply','filename':fn,'to_world':T().translate(p).scale([r[0]*big,r[1]*big,r[2]*big]),'bsdf':b}
     return {f'px{i}a':E([x,y,.80],[.11,.15,.30]),f'px{i}b':E([x-.02,y,1.20],[.085,.075,.11]),f'px{i}c':E([x-.26,y-.08,.54],[.26,.065,.065]),f'px{i}d':E([x-.26,y+.09,.54],[.26,.065,.065])}
 def denoise(c,a,n): import pyoidn; return np.asarray(pyoidn.denoise(c,a,n,hdr=True))
-def shot(cam,seats,arms=(),fov=58,W=1080,H=1920,spp=12,sun_to=102.,env='spruit_sunrise_4k.hdr',bg_env=None,extra=None,tint=BROWN,light=1.,centre=(0,0),far=60.,haze=None,bgk=None,bgsun=None):
+def shot(cam,seats,arms=(),fov=58,W=1080,H=1920,spp=12,sun_to=102.,env='spruit_sunrise_4k.hdr',bg_env=None,extra=None,tint=BROWN,light=1.,centre=(0,0),far=60.,haze=None,bgk=None,bgsun=None,shmin=.22,grass=(.008,.075)):
     """linear picture with the real field behind, plus the mask and depth of what we built"""
     saz=sun_to+SUN; d=scene(seats,arms,extra,tint,saz,W,H,spp,cam,fov,env,light); a=np.array(mi.render(mi.load_dict(d),spp=spp)).astype(np.float32); c=a[...,:3]; dd=a[...,3]; al=a[...,5:8]; nn=a[...,8:11]; c=np.nan_to_num(denoise(np.ascontiguousarray(c),np.ascontiguousarray(al),np.ascontiguousarray(nn)))
     bg,t=background(cam,fov,W,H,saz if bgsun is None else bgsun+SUN,bg_env or env,centre=centre,far=far); o,D=rays(cam,fov,W,H); plane=(D[...,2]<0); m=np.where(dd<=0,0,np.where(plane,np.clip((1-dd/np.maximum(t,1e-3))*60,0,1),1.)).astype(np.float32); m=np.where(t>400,np.where(dd>0,(dd<390)*1.,0),m).astype(np.float32); al1=al.mean(2); m=np.clip(np.where(np.abs(al1-.5)<.004,0,m),0,1); hb=np.abs(D[...,2])<max(.0045,1.6*np.radians(fov)/H); rw=np.flatnonzero(hb.any(1));
     if len(rw) and rw[0]>3 and rw[-1]<H-4: m[rw[0]:rw[-1]+1]=np.minimum(m[rw[0]-2],m[rw[-1]+2])[None]
     m=m+0; hard=cv2.erode(np.float32(m>.97),np.ones((3,3))); k3=(0,0); num=cv2.GaussianBlur(c*hard[...,None],k3,1.6); den=cv2.GaussianBlur(hard,k3,1.6)[...,None]; c=np.where((hard>0)[...,None],c,np.where(den>.02,num/np.maximum(den,1e-3),c)); m=np.clip(cv2.GaussianBlur(np.float32(m>.55),k3,.55),0,1)
-    free=plane&(m<.01); ref=np.percentile(c[free].mean(1),80) if free.sum()>200 else 1.; rat=np.clip(c.mean(2)/max(ref,1e-4),0,1.05); rat=np.where(free,rat,1.); rat=np.where(np.abs(D[...,2])<.014,1.,rat); rat=cv2.erode(rat.astype(np.float32),np.ones((3,3))); sh=(.22+.78*np.clip(rat,0,1))[...,None]*np.float32([1,1,1])
+    free=plane&(m<.01); ref=np.percentile(c[free].mean(1),80) if free.sum()>200 else 1.; rat=np.clip(c.mean(2)/max(ref,1e-4),0,1.05); rat=np.where(free,rat,1.); rat=np.where(np.abs(D[...,2])<.014,1.,rat); rat=cv2.erode(rat.astype(np.float32),np.ones((3,3))); sh=(shmin+(1-shmin)*np.clip(rat,0,1))[...,None]*np.float32([1,1,1])
     g=bg*np.where(plane[...,None],sh,1.)
+    zz=o[2]+D[...,2]*dd; P=o+D*np.minimum(dd,80.)[...,None]; near=(dd>0)&(dd<22)&(zz<.34)&plane                 # the grass stands in front of the base, and the base presses on the grass
+    if near.any():
+        nz=vnoise(np.stack([P[...,0]*120+zz*9,P[...,1]*120+zz*6,np.zeros_like(zz)],-1),3)+.6*vnoise(np.stack([P[...,0]*310-zz*14,P[...,1]*310,np.zeros_like(zz)],-1),5); nz=(np.clip(nz,nz[near].min(),nz[near].max())-nz[near].min())/max(np.ptp(nz[near]),1e-6); hg=(grass[0]+grass[1]*nz**1.3)*np.clip((22-dd)/8,0,1); m=np.where(near,m*ss(hg-.012,hg+.022,zz),m).astype(np.float32)
+    sc=H/1920
+    for sg,ka in((9*sc,.50),(30*sc,.38)):
+        bm=cv2.GaussianBlur(m,(0,0),sg); dm=cv2.GaussianBlur(np.where(dd<390,dd,0).astype(np.float32)*m,(0,0),sg)/np.maximum(bm,1e-3); cl=np.clip(1.25-np.abs(t-dm)/.55,0,1)*plane; g=g*(1-ka*(.35 if grass[0]>.05 else 1.)*np.clip(bm*1.9,0,1)*cl)[...,None]
     if bgk is not None: g=g*np.float32(bgk)
     if haze is not None: hh=np.where(plane,(1-np.exp(-np.maximum(t-haze[3],0)/haze[4]))*.93,.0)[...,None]; up=ss(.10,.0,D[...,2])[...,None]*(~plane)[...,None]*.93; hh=np.maximum(hh,up); g=g*(1-hh)+np.float32(haze[:3])*hh
     hz=(1-np.exp(-np.maximum(dd-9,0)/95.))[...,None]; fog=bg[np.clip(int(H*.5),0,H-1)].mean(0) if 0 else np.float32([1.35,1.12,.80])*(1 if bgk is None else np.float32(bgk)); c=c*(1-hz*.92)+fog*hz*.92
