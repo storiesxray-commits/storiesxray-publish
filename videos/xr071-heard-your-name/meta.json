@@ -21,7 +21,7 @@
   "lab_id": "H24",
   "topic_type": "mystery-perception",
   "duration_bucket": "long",
-  "duration_s": 105.5,
+  "duration_s": 70.2,
   "duration_note": "Owner 24/12: up to 2 minutes when the explanation needs it",
   "x01": "none",
   "hook_type": "personal_situation_with_sound",
@@ -36,11 +36,11 @@
   ],
   "multi_voice": true,
   "voice_tempo": 1.0,
-  "opening": "ring_slides_over_curtain",
-  "ending": "same_frame_ring_gets_its_centre",
-  "brand_line": "This is Stories X-Ray, and this is where it gets strange.",
-  "brand_line_family": "misterio",
-  "brand_position": "pre_key",
+  "opening": "his_name_in_light_goes_into_his_ear",
+  "ending": "whisper_down_the_empty_hallway",
+  "brand_line": "none",
+  "brand_line_family": "none",
+  "brand_position": "none",
   "caption_look": {
    "line": "focus",
    "key": "grow",
@@ -51,7 +51,10 @@
   },
   "footage": true,
   "subject": "perception",
-  "why_this_form": "A sound that is not there cannot be filmed; it can be drawn as a ring that moves no water, and the viewer can be tested"
+  "why_this_form": "A sound that is not there cannot be filmed; it can be drawn as a ring that moves no water, and the viewer can be tested",
+  "cut": "1/1/2027: 105 s -> 70 s, recorded voices, question asked at 4.2 s, the reason at the end",
+  "brand_note": "Logo out of this cut: the brand line stood between the question and its answer, where the blind viewers of the last cuts left",
+  "long_reason": "The viewer takes the listening test (9 s) before hearing what the scientists did; without it the finding is only a fact, with it people argue about the third beep"
  },
  "description": "Hearing your name called when nobody's there is weirdly common. A survey of 375 college students found that more than one in three had been through it while they were alone.\n\nDid you count the beeps? Two were real. The third time, the squares just lit up. A lab at Yale ran a much longer version of that test, and people reported beeps that were never played, including people with nothing wrong with them.\n\nWhy a name, though? Nobody has nailed that part. The bit about your brain's favorite guess is our own reading of the research, so take it as a maybe.\n\nIf voices keep coming back or upset you, please talk to a doctor.\n\nReal clips from Coverr. We made the pool, the empty hallway and every ring of light.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC5802347\nhttps://news.yale.edu/2017/08/10/researchers-explore-what-happens-when-people-hear-voices-others-dont\nhttps://www.julianjaynes.org/resources/articles/auditory-hallucinations-of-hearing-voices-in-375-normal-subjects/\nhttps://doi.org/10.1016/s1388-2457(99)00177-7\n\n#hearingyourname #brain #psychology #perception",
  "tags": [
@@ -206,8 +209,5 @@
   "contrast": 1.06,
   "design_note": "Element: a man from behind, facing his own name glowing in his empty house"
  },
- "brand_sting": {
-  "at": 46.85,
-  "dur": 4.05
- }
+ "brand_sting": false
 }

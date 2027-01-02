@@ -39,7 +39,7 @@
       if (window.TIMING_FULL) TIMING_FULL.sentences[1].words[0].s = 1.29;   // her shout never shows on the shot before
       if (window.TIMING_FULL) { const w = TIMING_FULL.sentences[9].words, k = w.findIndex((x) => x.w === 'And'); w[k].s = 41.57; w[k].e = 41.65; w[k + 1].s = Math.max(w[k + 1].s, 41.67); }
       const IN = (t, ...L) => L.some((id) => { const q = S.find((x) => x[0] === id); return t >= q[1] - .001 && t < q[2]; });
-      const TOP = ["s09", "s10", "s13", "s15p", "s21", "s28l", "s30h", "s33"];
+      const TOP = ["s09", "s10", "s13", "s21", "s28l", "s30h", "s33"];
       X.captions2({ seed: "xr071-heard-your-name", size: 76, chars: 40, words: 8, lockPos: true, cuts: S.map((x) => x[1]).filter((x) => x > 0 && ![7.2167].includes(x)),
         pos: (t) => (IN(Math.max(0, t + 0.1), ...TOP) ? "top" : "bottom"),
         show: {}, fx: { "1": { num: "pop" }, "3": { num: "pop" } },

@@ -18,24 +18,6 @@
    0.4
   ],
   [
-   "Hello? [nervous] Who's there?",
-   0.4,
-   "danny"
-  ],
-  [
-   "The house is empty.",
-   0.4
-  ],
-  [
-   "No. I HEARD it.",
-   0.4,
-   "danny"
-  ],
-  [
-   "You're not the only one. In a survey of 375 college students, more than 1 in 3 had heard a voice call their name when they were alone.",
-   0.45
-  ],
-  [
    "So who's calling us?",
    0.45,
    "danny"
@@ -58,29 +40,15 @@
    0.45
   ],
   [
-   "And people said no. Right?",
-   0.45,
-   "danny"
-  ],
-  [
-   "This is Stories X-Ray, and this is where it gets strange.",
-   0.45
-  ],
-  [
    "Many people said yes. Including perfectly healthy people. They heard a beep that was never played.",
    0.5
-  ],
-  [
-   "Their brain made it up?",
-   0.4,
-   "danny"
   ],
   [
    "Your brain doesn't just wait for sounds. It guesses what comes next. And sometimes, you hear the guess.",
    0.55
   ],
   [
-   "Okay. But why my name?",
+   "But why my name?",
    0.4,
    "danny"
   ],
@@ -93,22 +61,8 @@
    0.5
   ],
   [
-   "So I'm not losing my mind?",
-   0.4,
-   "danny"
-  ],
-  [
    "Once in a while? That's common. But if the voices keep coming, or they scare you, talk to a doctor.",
    0.5
-  ],
-  [
-   "And if I hear it again tonight?",
-   0.45,
-   "danny"
-  ],
-  [
-   "Then you'll know who it might be. Your own brain, calling.",
-   0.7
   ],
   [
    "[whispers] Danny. [pause]",
@@ -122,20 +76,5 @@
  "max_gap": 0.35,
  "max_pause": 0.45,
  "tempo": 1.0,
- "phone_filter_sentences": [
-  1
- ],
- "gain_db": {
-  "25": 16
- },
- "word_fix": {
-  "2": [
-   1.18,
-   1.8
-  ],
-  "25": [
-   103.56,
-   103.93
-  ]
- }
+ "note": "70 s cut of script_full.json (the one the recorded voices read): copy script_full.json over this file before voice.py, then recut.py"
 }
