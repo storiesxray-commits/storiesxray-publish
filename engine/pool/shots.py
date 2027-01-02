@@ -63,7 +63,7 @@ def NO_OTHERS(u):
     global SOLO
     SOLO=True;r=s28(u);SOLO=False;return r
 SOLO=False   # short cut: only his own name arrives
-SH=dict(s15p=(s15p,3.4),s28n=(s28n,3.5),s05=(s05,7.9),s10=(s10,7.23),s13=(s13,3.0),s21=(s21,2.8),s24=(s24,2.95),s28=(s28,6.6),s33=(s33,7.65))
+SH=dict(s15p=(s15p,3.4),s28n=(s28n,3.95),s05=(s05,7.9),s10=(s10,7.23),s13=(s13,3.0),s21=(s21,2.8),s24=(s24,2.95),s28=(s28,6.6),s33=(s33,7.65))
 def assets():
     sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../street'));from brain import make
     v,a,h=make(512);yy,xx=np.mgrid[0:512,0:512]/512.;a1=np.exp(-(((xx-.56)/.13)**2+((yy-.50)/.075)**2));a=cv2.GaussianBlur(a,(0,0),1.2)

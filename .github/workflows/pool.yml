@@ -1,0 +1,27 @@
+# Renders the pool world of xr071 (engine/pool, our own ray tracer), one shot per machine. Only our own world: no bank takes here.
+# gh api -X POST repos/<repo>/actions/workflows/pool.yml/dispatches -f ref=main -f 'inputs[shots]=["s10","s24"]'
+name: pool
+on:
+  workflow_dispatch:
+    inputs:
+      shots: { required: true, type: string }
+permissions:
+  contents: read
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: ${{ fromJSON(inputs.shots) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { filter: "blob:none", sparse-checkout: "/engine/pool/\n/engine/street/\n/assets/fonts/", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy scipy pillow opencv-python-headless && sudo apt-get install -yqq ffmpeg > /dev/null
+      - run: mkdir -p /tmp/w71 && gcc -O3 -march=native -ffast-math -fopenmp engine/pool/pool.c -o /tmp/w71/pool -lm
+      - run: python engine/pool/shots.py ${{ matrix.shot }} && ls -la /tmp/w71
+      - uses: actions/upload-artifact@v4
+        with: { name: "pool-${{ matrix.shot }}", path: "/tmp/w71/p_*.mp4", retention-days: 3, compression-level: 0 }
