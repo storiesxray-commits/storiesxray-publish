@@ -66,8 +66,8 @@ def shot(t):
         o=room(.92); a0=((-.22,-4.05,1.58),(-.02,0,1.37)); a1=((-.10,-3.55,1.60),(0,0,1.40))
         if n=='end': z=se(54.8,58.6,t); a=(mx((-.02,-3.25,1.64),a0[0],z),mx((.02,0,1.45),a0[1],z)); d.update(scan=mx(2.36,.55,se(55.0,57.35,t)),xray=1.); Z.block(o,'B',0,-.5,0.,step=.004); d.update(o=o,cam=a,fov=36.)
         else:
-            k=se(2.55,4.35,t); z=ss(0,2.3,t); a=(mx(mx(a0[0],a1[0],z),(.80,-5.75,1.70),k),mx(mx(a0[1],a1[1],z),(.60,0,1.26),k)); bk=se(2.28,3.55,t); other(o,t,'broken',-50.)
-            relief(o,float(mx(-.56,.140,bk)) if bk>1e-4 else -.56,step=.004); d.update(o=o,cam=a,fov=float(mx(36.,43.,k)))
+            k=se(2.55,4.35,t); z=ss(0,2.3,t); a=(mx(mx(a0[0],a1[0],z),(.80,-5.75,1.70),k),mx(mx(a0[1],a1[1],z),(.60,0,1.26),k)); bk=ss(2.12,3.55,t); other(o,t,'broken',-50.)
+            relief(o,float(mx(-.24,.140,bk)) if bk>1e-4 else -.56,step=.004); d.update(o=o,cam=a,fov=float(mx(36.,43.,k)))
             if t<2.27: d.update(xray=1.,scan=mx(.50,2.36,cl(t/2.08)**1.25),below=0)
     elif n=='why':
         sh=.004*np.sin(t*75)*(bump(6.6,.15,t)+bump(7.05,.15,t)+bump(7.6,.18,t)); o=room(); o['ch']=dict(o['ch'],to_world=T().translate([CH[0]+abs(sh),CH[1],Z.ST+.012+2*abs(sh)]).rotate([0,0,1],float(np.degrees(CH[2])+sh*900)).scale(1.35)); e=.128-.022*ss(5.3,6.4,t)+.018*bump(6.62,.16,t)+.024*bump(7.05,.16,t)+.085*ss(7.2,8.1,t); relief(o,float(e+.012),step=.003,A_=T().translate([sh*.6,0,Z.ST+abs(sh)*.5]))
