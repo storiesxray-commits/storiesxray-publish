@@ -1,0 +1,32 @@
+# Renders the wedding cake of xr081 (engine/cake) in parts at the same time. Only our own world.
+name: cake
+on:
+  workflow_dispatch:
+    inputs:
+      parts: { required: true, type: string }
+      of: { required: true, type: string }
+      spp: { required: false, type: string, default: "16" }
+      fps: { required: false, type: string, default: "30" }
+      w: { required: false, type: string, default: "720" }
+      only: { required: false, type: string, default: "0:7.4" }
+permissions:
+  contents: read
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.parts) }}
+    env: { PART: "${{ matrix.part }}", OF: "${{ inputs.of }}", SPP: "${{ inputs.spp }}", W: "${{ inputs.w }}", ONLY: "${{ inputs.only }}", FPS: "${{ inputs.fps }}", XR_PH: /tmp/ph }
+    steps:
+      - uses: actions/checkout@v4
+        with: { filter: "blob:none", sparse-checkout: "/engine/cake/\n/engine/facades/\n/videos/xr081-last-single-friend/", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy opencv-python-headless mitsuba==3.10.0 pyoidn cffi scikit-image scipy
+      - run: bash engine/cake/get.sh /tmp/ph
+      - run: python videos/xr081-last-single-friend/film.py world out --w "$W" --spp "$SPP" --part "$PART/$OF" --range "$ONLY" --fps "$FPS" && ls out | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "cake-${{ matrix.part }}", path: out, retention-days: 3, compression-level: 0 }

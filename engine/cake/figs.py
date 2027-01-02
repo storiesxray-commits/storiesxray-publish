@@ -17,15 +17,18 @@ def mesh(f,lo,hi,h=.011):
     lo,hi=V3(*lo),V3(*hi); n=np.ceil((hi-lo)/h).astype(int)+1; ax=[lo[i]+h*np.arange(n[i]) for i in range(3)]; P=np.stack(np.meshgrid(*ax,indexing='ij'),-1).astype(np.float32); D=f(P)
     if D.min()>0 or D.max()<0: return None
     v,F,_,_=marching_cubes(D,0,spacing=(h,)*3); return v.astype(np.float32)+lo,F[:,::-1]
-def joints(lean=0.,turn=0.,nod=0.,tilt=0.,hl=(-.20,-.02,.44),hr=(.20,-.02,.44),hip=0.,sh=.118):
+def joints(curl=(.25,.25),lean=0.,turn=0.,nod=0.,tilt=0.,hl=(-.20,-.02,.44),hr=(.20,-.02,.44),hip=0.,sh=.118):
     """hands are targets in body space; elbows by two-bone IK, bent outwards and back"""
-    nk=V3(lean*.16,-.0,.775); hd=V3(lean*.20+tilt*.05,-.012-.03*nod,.885-.006*abs(nod)); J=dict(neck=nk,head=hd,turn=turn,nod=nod,tilt=tilt,hip=hip)
+    nk=V3(lean*.16,-.0,.775); hd=V3(lean*.20+tilt*.05,-.012-.03*nod,.885-.006*abs(nod)); J=dict(neck=nk,head=hd,turn=turn,nod=nod,tilt=tilt,hip=hip,curll=curl[0],curlr=curl[1])
     for s,k,t in((-1,'l',hl),(1,'r',hr)):
         a=V3(s*sh+lean*.15,0,.715); t=V3(*t); d=t-a; L=np.linalg.norm(d); l1,l2=.155,.150; L2=min(L,l1+l2-.002); d/=L; t=a+d*L2; x=(l1*l1-l2*l2+L2*L2)/(2*L2); y=np.sqrt(max(l1*l1-x*x,0)); p=V3(s*.9,.55,-.35); p=p-(p@d)*d; p/=np.linalg.norm(p); J['s'+k],J['e'+k],J['h'+k]=a,a+d*x+p*y,t
     return J
 def hand(P,J,s):
-    h,e=J['h'+s],J['e'+s]; d=(h-e)/np.linalg.norm(h-e); sd=-1 if s=='l' else 1; up=V3(0,-.35,1); up=up-(up@d)*d; up/=np.linalg.norm(up); n=np.cross(d,up); D=smin(cap(P,h,h+d*.022,.021,.022),cap(P,h+up*.012,h+up*.034+d*.018,.010,.008),.010)
-    for i,u in enumerate((-.017,-.006,.006,.017)): D=smin(D,cap(P,h+d*.030+up*u,h+d*(.060-.006*abs(i-1.5))+up*u*1.25+n*sd*.008,.0085,.0070),.006)
+    """a small moulded hand: palm, thumb, four fingers that can curl (J['curl'+s], 0 open .. 1 holding)"""
+    h,e=J['h'+s],J['e'+s]; d=(h-e)/np.linalg.norm(h-e); sd=-1 if s=='l' else 1; up=V3(0,-.35,1); up=up-(up@d)*d; up/=np.linalg.norm(up); n=np.cross(d,up)*(-sd); c=J.get('curl'+s,.25)
+    D=smin(cap(P,h-d*.006,h+d*.026,.021,.025),cap(P,h+up*.014,h+up*.044+d*(.030-.012*c)+n*.016*c,.0115,.0085),.010)
+    for i,u in enumerate((-.021,-.007,.007,.021)):
+        k=1-.16*abs(i-1.4); p0=h+d*.038+up*u; p1=p0+(d*(1-.45*c)+n*.75*c)*.030*k+up*u*.15*(1-c); p2=p1+(d*(1-1.5*c)+n*1.0*c)*.026*k+up*u*.15*(1-c); D=smin(D,np.minimum(cap(P,p0,p1,.0098,.0090),cap(P,p1,p2,.0090,.0074)),.005)
     return D
 def figure(kind,J,h=.011):
     """parts of one figure -> {name:(V,F)}: skin, cloth, hair, shirt..., eyes and mouth are added by face()"""
