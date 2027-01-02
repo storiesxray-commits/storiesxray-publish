@@ -1,0 +1,136 @@
+{
+ "sha256": "fae45969ae54980d5580f7e5601b368dc8a71e233b070b2042cd98919e914b1f",
+ "viewer": "blind viewer on this exact file, 2/1/2027",
+ "told_back": "Your biggest regret is usually not something you did wrong but the person you never became. Of two kinds (letting somebody down, letting yourself down) 76% name the second. When you hurt somebody you apologize and repair it, so it closes; there is nobody to apologize to for the person you never became, so it stays open.",
+ "tells_the_topic": true,
+ "got_lost_at": [
+  8.6,
+  26.5
+ ],
+ "would_swipe_at": "11 s: dark corridor of near-identical blocks while the caption only says researchers asked about regrets",
+ "slow_stretches": [
+  [
+   9,
+   12.5,
+   "travel past blank slabs"
+  ],
+  [
+   22,
+   24.1,
+   "figure already revealed"
+  ],
+  [
+   26.5,
+   29.6,
+   "tiny dark blocks, one light"
+  ],
+  [
+   50.9,
+   54.8,
+   "stone and chisel, point already made"
+  ]
+ ],
+ "first_3s": {
+  "sees": "a mint woman inside a slab; a line wipes up and she comes out as marble",
+  "never_seen_because": "a statue seen inside uncut stone that then grows out of the rock by itself",
+  "score": 7
+ },
+ "first_5s": {
+  "at_1s": "a ghostly statue inside a rock; think of my biggest something",
+  "at_3s": "it is about my biggest regret",
+  "at_5s": "it is not a mistake I made; a second statue breaks on the word mistake",
+  "understood_at": 1.3,
+  "question_in_my_head": "If it is not a mistake I made, then what is it?",
+  "score_understood": 8,
+  "score_want_to_keep_watching": 7,
+  "change": "tie the frame to regret without the caption; breaking statue bigger"
+ },
+ "after_the_end": {
+  "learned": "three in four name letting themselves down, and it lasts because there is nobody to apologize to",
+  "knew_it_before": false,
+  "would_tell_a_friend": "When you hurt someone you can say sorry. Who do you say sorry to for the person you never became?",
+  "image_that_stays": "the glowing woman still trapped in the uncut stone",
+  "score": 7.5
+ },
+ "looks_like_stock": [],
+ "shots": [
+  {
+   "id": "open",
+   "sees": "see blind report 2/1",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "mistake",
+   "sees": "see blind report 2/1",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "why",
+   "sees": "see blind report 2/1",
+   "explains": 5,
+   "belongs": true
+  },
+  {
+   "id": "hall",
+   "sees": "see blind report 2/1",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "down",
+   "sees": "see blind report 2/1",
+   "explains": 7,
+   "belongs": true
+  },
+  {
+   "id": "you",
+   "sees": "see blind report 2/1",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "ask",
+   "sees": "see blind report 2/1",
+   "explains": 5,
+   "belongs": true
+  },
+  {
+   "id": "count",
+   "sees": "see blind report 2/1",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "nohurt",
+   "sees": "see blind report 2/1",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "fix",
+   "sees": "see blind report 2/1",
+   "explains": 9,
+   "belongs": true
+  },
+  {
+   "id": "sorry",
+   "sees": "see blind report 2/1",
+   "explains": 8,
+   "belongs": true
+  },
+  {
+   "id": "years",
+   "sees": "see blind report 2/1",
+   "explains": 6,
+   "belongs": true
+  },
+  {
+   "id": "end",
+   "sees": "see blind report 2/1",
+   "explains": 7,
+   "belongs": true
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "spine": {
+  "person": "the seated woman in the stone",
+  "place": "the sculptor's studio",
+  "series": "own render (engine/marble)",
+  "share": 0.64
+ },
+ "joins": [
+  {
+   "at": 2.4,
+   "from": "open",
+   "to": "mistake",
+   "link": "same_scene",
+   "carries": "one take: the camera pulls back from her and finds the second statue",
+   "score": 9
+  },
+  {
+   "at": 5.3,
+   "from": "mistake",
+   "to": "why",
+   "link": "same_scene",
+   "carries": "same relief, same light",
+   "score": 6
+  },
+  {
+   "at": 8.62,
+   "from": "why",
+   "to": "hall",
+   "link": "match_shape",
+   "carries": "only the stone as material",
+   "score": 4
+  },
+  {
+   "at": 14.12,
+   "from": "hall",
+   "to": "down",
+   "link": "match_shape",
+   "carries": "the standing statue",
+   "score": 5
+  },
+  {
+   "at": 19.95,
+   "from": "down",
+   "to": "you",
+   "link": "same_scene",
+   "carries": "same studio and bench, rubble answered by an untouched block",
+   "score": 6
+  },
+  {
+   "at": 24.15,
+   "from": "you",
+   "to": "ask",
+   "link": "match_shape",
+   "carries": "block matches block in position and size",
+   "score": 6
+  },
+  {
+   "at": 29.62,
+   "from": "ask",
+   "to": "count",
+   "link": "same_scene",
+   "carries": "same crowd, same camera",
+   "score": 9
+  },
+  {
+   "at": 35.0,
+   "from": "count",
+   "to": "nohurt",
+   "link": "match_shape",
+   "carries": "block to block at similar size",
+   "score": 6
+  },
+  {
+   "at": 39.48,
+   "from": "nohurt",
+   "to": "fix",
+   "link": "same_scene",
+   "carries": "studio and palette",
+   "score": 5
+  },
+  {
+   "at": 46.05,
+   "from": "fix",
+   "to": "sorry",
+   "link": "light",
+   "carries": "the mint light goes from the repaired statue to the closed block",
+   "score": 8
+  },
+  {
+   "at": 50.9,
+   "from": "sorry",
+   "to": "years",
+   "link": "light",
+   "carries": "dark stone to dark stone, then daylight",
+   "score": 8
+  },
+  {
+   "at": 54.8,
+   "from": "years",
+   "to": "end",
+   "link": "same_scene",
+   "carries": "same stone, same daylight",
+   "score": 7
+  }
+ ],
+ "one_film": {
+  "score": 8,
+  "by": "independent reviewer on fae45969 (2/1/2027)",
+  "note": "one visual system; held down by the black hall with other stone colour and light, and block to block swaps"
+ }
+}
