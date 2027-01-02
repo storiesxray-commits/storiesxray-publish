@@ -57,13 +57,13 @@ def words(g,t):
             q=f(w); k=w.lower().strip('.,?!:') in KEY or w[0].isdigit(); t0=c[0][1]; on=sm(ts-.05,ts+.12,t) if ts>=0 else 1; a=sm(t0-.06,t0+.12,t) if t0>=0 else 1; y=150+r*96+22*(1-a)**2; a*=out; k=k and on>.02; mixc=tuple(int(255+(q_-255)*on) for q_ in (134,232,219)); A=int(255*a); d.text((x+2,y+4),w,font=q,anchor='ls',fill=(6,10,14,int(A*.55)),stroke_width=5,stroke_fill=(6,10,14,int(A*.30))); d.text((x,y),w,font=q,anchor='ls',fill=(mixc if k else (255,255,255))+(A,),stroke_width=2,stroke_fill=(10,16,20,int(A*.8))); x+=q.getlength(w)+sp
     q=np.asarray(im); a=q[...,3:].astype(np.float32)/255; y=1275; z=g[y:y+330].astype(np.float32); sh=cv2.GaussianBlur(a,(0,0),26)[...,None]; z=z*(1-.42*np.clip(sh*1.5,0,1)); g=g.copy(); g[y:y+330]=np.uint8(z*(1-a)+q[...,2::-1]*a); return g
 # ---- light that runs along the seam: a call
-def pulse(c,cam,fov,y0,y1,k,side=-.43,z=.462):
+def pulse(c,cam,fov,y0,y1,k,side=-.43,z=.462,w=1.):
     """k 0..1 along the seam from y0 to y1"""
     ys=np.linspace(y0,y1,260); u=np.linspace(0,1,260); P=[Z.project(cam,fov,W,H,(side,y,z)) for y in ys]; e=np.zeros((H,W),np.float32); g=np.zeros((H//4,W//4),np.float32)
     for j in range(259):
         a=max(0,1-abs(u[j]-k)/.10)*(u[j]<=k+.01)
         if a<=0 or P[j][3]<.2: continue
-        p,q=P[j],P[j+1]; cv2.line(e,(int(p[0]*8),int(p[1]*8)),(int(q[0]*8),int(q[1]*8)),float(a),max(1,int(.010*p[2])),cv2.LINE_AA,3); cv2.line(g,(int(p[0]*2),int(p[1]*2)),(int(q[0]*2),int(q[1]*2)),float(a),max(1,int(.018*p[2]/4)),cv2.LINE_AA,3)
+        p,q=P[j],P[j+1]; cv2.line(e,(int(p[0]*8),int(p[1]*8)),(int(q[0]*8),int(q[1]*8)),float(a),max(1,int(.010*w*p[2])),cv2.LINE_AA,3); cv2.line(g,(int(p[0]*2),int(p[1]*2)),(int(q[0]*2),int(q[1]*2)),float(a),max(1,int(.018*w*p[2]/4)),cv2.LINE_AA,3)
     g=cv2.resize(cv2.GaussianBlur(g,(0,0),5)+.6*cv2.GaussianBlur(g,(0,0),16),(W,H)); return c+(e*1.3+g*.9)[...,None]*MINT
 CALLS=[(17.55,18.45),(18.05,18.95),(18.55,19.45)]; WOMEN=[(20.35,20.95),(21.30,21.90),(21.75,22.30),(22.15,22.67)]; MEN=[(23.75,24.35),(24.35,24.95)]; LINE=[(25.35,26.3),(26.2,27.1)]
 rng=np.random.default_rng(4); GR=[cv2.resize(rng.normal(0,3.0,(H,W,1)).astype(np.float32),(W,H))[...,None]*.9 for _ in range(11)]; YY,XX=np.mgrid[0:H,0:W].astype(np.float32); VG=(1-.24*np.clip(np.hypot((XX-540)/800,(YY-930)/1300)-.55,0,1))[...,None]
@@ -76,7 +76,7 @@ def frame(i):
         c,m=world(i); c=c.copy(); cam,fov=d['cam'],float(d['fov'])
         if n=='crane': c=mist(c,m,cam,fov,t).astype(np.float32)
         if n=='call':
-            xs=sorted(glob.glob(PD+f'/**/x_{i:05d}.jpg',recursive=True)); x=cv2.imread(xs[-1],0).astype(np.float32)/255; Y=m[...,2].astype(np.float32)/255*20-1; on=m[...,2]>6; line=-1.2+21*F.se(17.25,18.9,t)**1.15; a=(1/(1+np.exp(np.clip((Y-line)*9,-30,30))))*on; a=cv2.GaussianBlur(a.astype(np.float32),(0,0),1.2)[...,None]; y=c.mean(2,keepdims=True); q=(y/(1+y))**1.05*np.float32([.13,.40,.39])*1.5; pv=F.pulse(t); gl=np.exp(-((Y-pv)/.55)**2)*on; X=q+x[...,None]*MINT*(1.15+2.2*gl[...,None]); c=c*(1-a)+X*a; e=np.exp(-((Y-line)/.10)**2)*on; c=c+(e+.35*cv2.GaussianBlur(e.astype(np.float32),(0,0),18))[...,None]*MINT*2.2*(1-sm(18.8,18.95,t))
+            xs=sorted(glob.glob(PD+f'/**/x_{i:05d}.jpg',recursive=True)); x=cv2.imread(xs[-1],0).astype(np.float32)/255; Y=m[...,2].astype(np.float32)/255*20-1; on=m[...,2]>6; line=-1.2+21*F.se(17.25,18.9,t)**1.15; a=(1/(1+np.exp(np.clip((Y-line)*9,-30,30))))*on; a=a*np.clip((Y-.40)/.06,0,1); a=cv2.GaussianBlur(a.astype(np.float32),(0,0),1.2)[...,None]; y=c.mean(2,keepdims=True); q=(y/(1+y))**1.05*np.float32([.13,.40,.39])*1.5; pv=F.pulse(t); gl=np.exp(-((Y-pv)/.55)**2)*on; X=q+x[...,None]*MINT*(1.15+2.2*gl[...,None]); c=c*(1-a)+X*a; e=np.exp(-((Y-line)/.10)**2)*on; c=c+(e+.35*cv2.GaussianBlur(e.astype(np.float32),(0,0),18))[...,None]*MINT*2.2*(1-sm(18.8,18.95,t))
         if n=='call':                                                  # the calls: light that leaves her phone and runs through the springs to him
             for a,b in CALLS:
                 if a<t<b: c=pulse(c,cam,fov,.15,d['F'],((t-a)/(b-a))**1.25*1.1)
@@ -88,7 +88,7 @@ def frame(i):
                 if a<t<b+.1: c=pulse(c,cam,fov,-.2,-3.2,(t-a)/(b-a)*1.1)
         if n=='line':
             for a,b in LINE:
-                if a<t<b: c=pulse(c,cam,fov,-.3,-8*F.S,(t-a)/(b-a)*1.1)
+                if a<t<b: c=pulse(c,cam,fov,-.3,-8*F.S,(t-a)/(b-a)*1.1,w=5.)
         c=F.put_people(Z,c,None,[m[...,0],m[...,1]],d,t)
         b=cv2.resize(np.minimum(np.maximum(c-1.1,0),6),(W//4,H//4),interpolation=cv2.INTER_AREA); b=cv2.GaussianBlur(b,(0,0),9)*.6+cv2.GaussianBlur(b,(0,0),30)*.4; c=c+cv2.resize(b,(W,H))*.10
         if n=='men': z_=1.16; c=cv2.warpAffine(c.astype(np.float32),np.float32([[z_,0,(1-z_)*380],[0,z_,0]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)   # the take ends under his knees

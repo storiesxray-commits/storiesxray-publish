@@ -16,7 +16,7 @@ def chain(F,sgn=1,n=80):
     if w>.03: o.append((S/2+w/2-.0,0,0,0,k+1,w/S)) if sgn>0 else None
     return [(sgn*a,b,c,d,int(e),f) for a,b,c,d,e,f in o]
 def far(t):                                                           # metres to the friend in the long view
-    if t<1.83: return S*(5.0+8.5*(t/1.83)**1.25)
+    if t<1.83: return S*(5.0+10.0*(1-(1-t/1.83)**1.9))
     if t<5.95: return S*(13+10*ss(3.75,5.95,t))
     if t<14.62: return S*(7+.25*ss(12.,14.6,t))
     if t<17.05: return S*(7+sum(4.2*se(a,a+.42,t) for a in(14.75,15.0,15.57,16.0,16.45)))
@@ -52,10 +52,12 @@ def shot(t):
         G=S*4.5*(1-se(28.95,30.25,t)) if n=='play' else 0
         q=[(0,0,0,0,0,1.),(-.70-G,0,0,0,1,1.),(-.70-G-S,0,0,0,2,1.)]; y=-.70-G+S
         while y<-.30: q.append((y,0,0,0,int(abs(y)/S)%3,1.)) ; y+=S
+        g_=(-.37)-(y-S+.37)                                            # no grass between them: the seat in the middle is squeezed until it is gone
+        if g_>.03: q.append((-.37-g_/2,0,0,0,1,g_/S))
         d.update(seats=q,arms=[.47,-.70-G-S-.47],sun=102.,bgsun=44.,cam=(mx((-3.02,-1.16,1.42),(-2.88,-1.08,1.41),ss(29,30.6,t)),(.30,-.16,1.50)),fov=45,people=['himb','herb'],G=G)
         if n=='night': d.update(sun=205.,bgsun=205.,light=.030,bgk=(.050,.066,.120),movie=1,cam=(mx((-2.60,-1.22,1.42),(-2.46,-1.15,1.40),ss(30.6,32.2,t)),(.25,-.24,1.42)),people=['hime','here'])
     elif n=='study':
-        k=se(31.9,34.2,t); d.update(grid=5,sun=128.,bgsun=72.,cam=(mx((-4.2,-3.4,2.7),(-11.2,-9.2,7.6),k),mx((0,0,.45),(-.1,.2,-.2),k)),fov=46,far=40.,haze=(1.20,.98,.66,float(mx(20,16,k)),float(mx(40,20,k))))
+        k=se(31.9,34.2,t); d.update(grid=5,centre=(-8.5,-7.),sun=128.,bgsun=72.,cam=(mx((-4.2,-3.4,2.7),(-13.0,-10.7,9.2),k),mx((0,0,.45),(-.1,.2,-.2),k)),fov=46,far=40.,haze=(1.20,.98,.66,float(mx(20,16,k)),float(mx(40,20,k))))
     return d
 def world(t,W,H,spp):
     import sofa as Z; d=shot(t); n=d['name']
@@ -128,8 +130,8 @@ def put_people(Z,c,m,dd,d,t):
     for p in P:
         if p=='far': one('b','h',u%3.9,(-.06,d['F'],.50),640,(770,790),ex=1.9)
         if p=='near':
-            tag,o={'away':('a',2.35),'crane':('a3',.2),'family':('a3',1.2),'drift':('a2',.3),'women':('a3',.2),'again':('a2',.6),'coming':('a2',.35)}[d['name']]; one(tag,'w',o+u,(-.03,0,.50),1120,(1255,915),ex=1.75)
-        if p=='near2': one('a2','w',u+.2,(-.03,0,.50),1120,(1265,930),ex=1.75)
+            tag,o={'away':('a',2.35),'crane':('a3',.2),'family':('a3',1.2),'drift':('a2',.3),'women':('a3',.2),'again':('a2',.6),'coming':('a2',.35)}[d['name']]; one(tag,'w',o+u,(-.03,0,.50),1120,(1255,915),ex=1.75,wrap=.22)
+        if p=='near2': one('a2','w',u+.2,(-.03,0,.50),1120,(1265,930),ex=1.75,wrap=.22)
         if p=='him': one('c','h',.15+u,(-.06,0,.50),760,(960,960),ex=1.9)
         if p=='himfar': one('b','h',(t-25.2)%3.9,(-.06,0,.50),640,(770,790),ex=1.9)
         if p=='herfar': one('b','w',(t-25.2)%3.9,(-.06,d.get('her',-8*S),.50),660,(1180,840),ex=1.9)
