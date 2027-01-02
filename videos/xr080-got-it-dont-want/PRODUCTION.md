@@ -18,3 +18,9 @@ Cold readings: v1 lost at "it dropped below normal", "spark" unannounced, swipe 
 - Sin logo propuesto (como xr077/xr078): decidirlo en el plan.
 
 ## 2/1/2027 10:11: narrator voice recorded (tts/xr080-got-it-dont-want-narrator-xr1-3812259440). Nothing is blocked now; free to continue.
+
+## 2/1/2027 10:30 (Kevin recargó créditos): voz y plan
+- Voces listas: narrador xr1 + ella xr11, 59,33 s (`out/<id>/timing.json` se rehace con `voice.py`). Pausas de apertura recortadas (max_gap 0.4, max_pause 0.5): la pregunta entra a 5,58 s; el plan recorta 0,1 s en el montaje para que quede en 5,48.
+- Tres agentes distintos: creativo (creative.json), director (treatment.json, "Light in the Gap", 15 planos) y viralización (5 fugas con arreglo aplicado). `director.py check`, `creative.py check` y `story.py plan` en PASS. Mezcla planeada: banco plano 4,5 % (solo el mono), aumentado 34,5 %, nuestro 61 %. Sin logo (regla 5 del 1/1).
+- Tomas: hace falta UNA mujer en UNA cama en tres tomas de la misma serie (acostada estirando la mano arriba; sentada con la caja abierta y una zapatilla; primer plano de cara quieta) + un macaco tomando una gota. Coverr: los dos candidatos de cama/caja (`cozy-unboxing-smiling-young-woman-opening-a-package`, `unboxing-a-minimalist-white-gift-box-on-cozy-bedroom-bed`) son IA: descartados. Mixkit respondió 429 el 2/1 10:35: esperar ≥ 1 h. Falta buscar en los otros sitios de REALISMO.md y completar `takes_search` con candidatas reales (hoy son marcadores "not yet compared").
+- Después: storyboard.jpg, mundo propio (mesa de luz en radiografía, neuronas, gota, lámpara, acolchado con monedas, caja fantasma), calce 3D de la caja sobre la toma real, primer corte con bocetos, render, controles.
