@@ -17,3 +17,5 @@ Sources: https://www.sciencedaily.com/releases/2018/05/180529153106.htm https://
 Lo que no pasa: story.json y joins.json. Falta tambien la ficha de 3 aperturas (xr3 opening_test) y los gates 04, 05 y 22.
 Si se retoca: rehacer el salon (8,6-14,1) sin el vacio negro, en el mismo taller. Fecha propuesta si acepta: 9/1 (el 8/1 esta reservado para xr077).
 NO subir ni poner en publish/ sin owner_ok.json escrito despues de su si.
+
+PROGRAMADO 2/1: 9/1 23:13 Cordoba, zZ8FiN9D_bM.
