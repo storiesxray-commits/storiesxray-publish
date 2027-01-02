@@ -1,0 +1,25 @@
+{
+ "date": "2027-01-02 09:20 Cordoba",
+ "quote": "Dal",
+ "quote_note": "typed on the phone in reply to the question below; read as 'Dale' to the recommended option (publish on 8/1)",
+ "asked": "¿Querés que programe xr077 en YouTube para el 8/1 con estas notas, o preferís que le rehaga la apertura? (recommendation given just before: 'Yo lo publicaría')",
+ "told_before": "first 3 s 7.5 (min 9); want to keep watching 7.5 (min 8); end 8 (min 8.5); cuts 15 s 5.5, 35 s 5.5, 42 s 5 (min 6); later shot at 32 s is stronger (9); slow 24-28, 30-32 and the last 2 s; 6.8 s without anything new; lost at 4.3; voice 156 wpm (max 155); 56 % of the real footage is one person (min 60); audio measured, not heard",
+ "sha256": "8dfd3680f3f5df1026baa11a5001c7ed9688be8f16cfea6bd3736e226caba878",
+ "codes": [
+  "xr3:opening_too_weak:7.5(need 9)",
+  "xr3:a_later_shot_grips_more_than_the_opening:9>=7.5",
+  "xr3:gate_04_first_frame:pending",
+  "xr3:gate_05_first_second:pending",
+  "joins:spine_too_weak:0.56(min 0.6: same person, same place)",
+  "joins:weak_join@15.18:5.5(min 6)",
+  "joins:weak_join@34.97:5.5(min 6)",
+  "joins:weak_join@41.85:5(min 6)",
+  "story:viewer_got_lost_at:[4.3]",
+  "story:first_3s_do_not_stop_the_scroll:7.5(min 9)",
+  "story:does_not_leave_you_amazed:8(min 8.5)",
+  "story:first_5s_score_want_to_keep_watching:7.5(min 8)",
+  "story:long_with_slow_stretches:[[24.0, 28.0, 'the same turquoise house smiling for four seconds; the house behind is small and dark'], [29.95, 32.2, 'close-up of the same smile, slow push-in'], [51.5, 53.2, 'final hold, only a blink']]",
+  "dynamics:6.8s_without_a_visual_event",
+  "voice_too_fast_156wpm(max 155)"
+ ]
+}

@@ -9,8 +9,7 @@
     "youtube"
   ],
   "series": "X-Ray Everyday",
-  "status": "hold",
-  "hold_reason": "finished 2/1/2027, waiting for the owner: first 3 s 7.5, want to keep watching 7.5, after the end 8, weakest join 5; see PRODUCTION.md",
+  "status": "ready",
   "title": "Why does everyone seem FINE except you?",
   "brand_sting": false,
   "experiment": {
@@ -55,9 +54,9 @@
   "promise_check": "0:00 asks why everyone seems fine except you; 0:32 answers it: they hide the bad days; 0:48 shows you do it too",
   "description": "Ever wonder \"what's wrong with me\" because everyone around you seems fine? Students got this one wrong too. And not just about strangers.\n\nIn a 2011 paper, first-year college students guessed how many of their peers had been turned down by someone they liked in the past two weeks. They said about 22 percent. The real figure was 31. Upsetting fights: about 30 guessed, about 43 real. Then the researchers checked people who know you well, mostly friends, plus roommates and partners. They still underestimated how lonely and how anxious the person felt.\n\nPart of the reason is simple. Students said they'd hidden about 40 percent of their bad moments from others, but only 13 percent of the good ones.\n\nIt's college students in the US, so don't stretch it to every age or country. And if the bad days keep piling up, tell somebody you trust or a professional.\n\nWe built the whole street, front and back. The woman and the man looking at it come from Coverr and have nothing to do with the study.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4138214\nhttps://bps.org.uk/research-digest/other-people-may-experience-more-misery-you-realise\n\n#loneliness #psychology #friendship",
   "tags": [
+    "what's wrong with me",
     "why does everyone seem fine except me",
     "everyone seems happier than me",
-    "what is wrong with me",
     "feeling lonely",
     "comparing yourself to others",
     "hiding emotions",
@@ -78,7 +77,7 @@
       "url": "https://bps.org.uk/research-digest/other-people-may-experience-more-misery-you-realise"
     }
   ],
-  "caption_instagram": "Send this to the friend who always says \"all good here\" 🏠\n\nNo message needed. They'll know.\n\n(Watch the turquoise house around second 27. It slips.)\n\n#friendship #mentalhealth #psychology",
+  "caption_instagram": "Send this to the friend who always says \"all good here\" 🏠\n\nNo message needed. They'll know. Who came to mind first?\n\n(Watch the turquoise house around second 28. It slips.)\n\n#friendship #mentalhealth #psychology",
   "thumbnail": {
     "time": 4.7,
     "zoom": 1.0,
@@ -155,5 +154,6 @@
     ]
   },
   "id": "xr077-everyone-seems-fine",
-  "duration_s": 53.24
+  "duration_s": 53.24,
+  "publish_time_local": "12:43"
 }

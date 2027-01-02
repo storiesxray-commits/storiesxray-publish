@@ -1,0 +1,48 @@
+{
+  "content_id": "xr-077",
+  "repo_id": "xr077-everyone-seems-fine",
+  "sha256": "8dfd3680f3f5df1026baa11a5001c7ed9688be8f16cfea6bd3736e226caba878",
+  "file_size_bytes": 81980552,
+  "duration_seconds": 53.238,
+  "width": 1080,
+  "height": 1920,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": 59.976,
+  "video_bit_rate": 12177053,
+  "faststart": true,
+  "title_youtube": "Why does everyone seem FINE except you?",
+  "description_youtube": "Ever wonder \"what's wrong with me\" because everyone around you seems fine? Students got this one wrong too. And not just about strangers.\n\nIn a 2011 paper, first-year college students guessed how many of their peers had been turned down by someone they liked in the past two weeks. They said about 22 percent. The real figure was 31. Upsetting fights: about 30 guessed, about 43 real. Then the researchers checked people who know you well, mostly friends, plus roommates and partners. They still underestimated how lonely and how anxious the person felt.\n\nPart of the reason is simple. Students said they'd hidden about 40 percent of their bad moments from others, but only 13 percent of the good ones.\n\nIt's college students in the US, so don't stretch it to every age or country. And if the bad days keep piling up, tell somebody you trust or a professional.\n\nWe built the whole street, front and back. The woman and the man looking at it come from Coverr and have nothing to do with the study.\n\nSources:\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC4138214\nhttps://bps.org.uk/research-digest/other-people-may-experience-more-misery-you-realise\n\n#loneliness #psychology #friendship",
+  "caption_instagram": "Send this to the friend who always says \"all good here\" 🏠\n\nNo message needed. They'll know. Who came to mind first?\n\n(Watch the turquoise house around second 28. It slips.)\n\n#friendship #mentalhealth #psychology",
+  "tags": [
+    "what's wrong with me",
+    "why does everyone seem fine except me",
+    "everyone seems happier than me",
+    "feeling lonely",
+    "comparing yourself to others",
+    "hiding emotions",
+    "friends hiding sadness",
+    "social comparison",
+    "psychology of loneliness",
+    "Jordan 2011 misery has more company",
+    "X-Ray Everyday"
+  ],
+  "series": "X-Ray Everyday",
+  "sources": [
+    {
+      "title": "Jordan et al. (2011), Misery has more company than people think, Personality and Social Psychology Bulletin",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4138214"
+    },
+    {
+      "title": "British Psychological Society, Research Digest: other people may experience more misery than you realise",
+      "url": "https://bps.org.uk/research-digest/other-people-may-experience-more-misery-you-realise"
+    }
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "publishing_targets": [
+    "youtube"
+  ],
+  "publish_time_local": "12:43",
+  "checks_failed": []
+}
